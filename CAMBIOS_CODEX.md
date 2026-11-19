@@ -37,4 +37,4 @@ Se incorporó la muestra de Bárbaro y Especialista a partir del Documento Maest
 
 ## Trayectorias del mandoble y el hacha de guerra
 
-El mandoble barre de lado a lado con giro de torso y el hacha cae desde arriba del hombro. Se verificaron en Godot las 68 combinaciones de arma y gesto y la regresión de lanza en Bajíos.
+El mandoble barre de lado a lado con giro de torso y el hacha cae desde arriba del hombro. Se verificaron en Godot las 68 combinaciones de arma y gesto y la regresión de lanza en Bajíos. El tridente tiene un empuje con más carga y balanceo de torso que la estocada de la lanza.

@@ -13,7 +13,9 @@ extends Node
 func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
 		dano: int, insignia: bool, palanca: bool, al_impactar: Callable, rapida := false, ensayo := false) -> void:
 	var p := ArmaDelGuerrero.Postura
+	var tridente := lanza.id == "trident"
 	var origen := atacante.position
+	var inclinacion_inicial := atacante.rotation.x
 	var destino := blanco.position
 	var hacia := destino - origen
 	hacia.y = 0
@@ -22,24 +24,40 @@ func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
 	if rapida:
 		carga *= .48
 	var avance := avance_de_lanza * (.82 if palanca else 1.0)
+	var recuperacion := regreso_de_lanza
+	if tridente:
+		carga += .14
+		avance += .08
+		recuperacion += .10
 	var contacto := destino - direccion * lanza.alcance()
 	contacto.y = lerpf(origen.y, destino.y, .65)
 	var retroceso := minf(.22 if insignia else .10, hacia.length() * .12)
-	lanza.colocar(p.CARGA_BAJA if palanca else p.CARGA, carga)
+	var pose_de_carga := p.CARGA_BAJA if palanca else p.CARGA
+	if tridente:
+		pose_de_carga = p.CARGA_TRIDENTE
+	lanza.colocar(pose_de_carga, carga)
 	var gesto := create_tween()
 	gesto.tween_property(atacante, "position", origen - direccion * retroceso, carga).set_trans(Tween.TRANS_SINE)
+	if tridente:
+		gesto.parallel().tween_property(atacante, "rotation:x", inclinacion_inicial + .16, carga)
 	await gesto.finished
 	var pose_de_contacto := p.ESTOCADA_BAJA if palanca else p.ESTOCADA
+	if tridente:
+		pose_de_contacto = p.EMPUJE_BAJO_TRIDENTE if palanca else p.EMPUJE_TRIDENTE
 	lanza.colocar(pose_de_contacto, avance)
 	var paso := create_tween()
 	paso.tween_property(atacante, "position", contacto, avance).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if tridente:
+		paso.parallel().tween_property(atacante, "rotation:x", inclinacion_inicial - .09, avance)
 	await paso.finished
 	lanza.colocar(pose_de_contacto)
 	al_impactar.call()
 	var fuerza := 1.45 if insignia else 1.0
-	lanza.colocar(lanza.reposo(), regreso_de_lanza)
+	lanza.colocar(lanza.reposo(), recuperacion)
 	var vuelta := create_tween()
-	vuelta.tween_property(atacante, "position", origen, regreso_de_lanza).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	vuelta.tween_property(atacante, "position", origen, recuperacion).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if tridente:
+		vuelta.parallel().tween_property(atacante, "rotation:x", inclinacion_inicial, recuperacion)
 	await _reaccion(blanco, direccion, dano, false, fuerza, ensayo)
 	if vuelta.is_running():
 		await vuelta.finished
@@ -54,7 +72,7 @@ func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, alternado: b
 	var rotacion := atacante.rotation
 	var diferencia := blanco.position - origen
 	var horizontal := Vector3(diferencia.x, 0, diferencia.z)
-	var avance := minf(horizontal.length(), maxf(horizontal.length() - arma.alcance(), 0.0))
+	var avance := maxf(horizontal.length() - arma.alcance(), 0.0)
 	var marca := origen + horizontal.normalized() * avance
 	marca.y = lerpf(origen.y, blanco.position.y, .75)
 

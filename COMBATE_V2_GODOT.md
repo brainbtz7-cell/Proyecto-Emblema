@@ -85,4 +85,4 @@ La muestra incluye las activas de niveles 2 y 4, las pasivas de nivel 3 represen
 
 El duelo jugable de Bajíos conserva la configuración v2, incluidos sus turnos y su equipo de lanza de guerra. La escena de ensayo sirve para evaluar armas y gestos de alternativas antes de sumarlas al combate. Se verificaron 68 combinaciones de arma y secuencia en la muestra, y las pruebas de la lanza en Bajíos.
 
-El mandoble usa un tajo lateral con rotación del torso. El hacha ejecuta un golpe descendente con el filo por delante. Ambos se acercan antes del golpe y completan el arco después del impacto. Los ataques dobles alternan el lado de carga.
+El mandoble usa un tajo lateral con rotación del torso. El hacha ejecuta un golpe descendente con el filo por delante. Ambos se acercan antes del golpe y completan el arco después del impacto. Los ataques dobles alternan el lado de carga. El tridente tiene un empuje con más carga y balanceo de torso que la estocada de la lanza.

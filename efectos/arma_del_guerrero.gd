@@ -2,7 +2,7 @@ class_name ArmaDelGuerrero
 extends Node3D
 ## Ajusta ambas manos al arma visual del Guerrero.
 
-enum Postura { REPOSO, GUARDIA, INSIGNIA, PALANCA, COMBINADA, CARGA, CARGA_BAJA, ESTOCADA, ESTOCADA_BAJA, PESADA, ALZAR, GANCHO, BUEY, ESCORPION, CAIMAN, TIGRE }
+enum Postura { REPOSO, GUARDIA, INSIGNIA, PALANCA, COMBINADA, CARGA, CARGA_BAJA, ESTOCADA, ESTOCADA_BAJA, TRIDENTE, CARGA_TRIDENTE, EMPUJE_TRIDENTE, EMPUJE_BAJO_TRIDENTE, PESADA, ALZAR, GANCHO, BUEY, ESCORPION, CAIMAN, TIGRE }
 const EMPUNADURAS := {
 	Postura.REPOSO: [Vector3(.32,.04,-.17), Vector3(-.17,.41,-.36)],
 	Postura.GUARDIA: [Vector3(.32,.44,-.36), Vector3(-.33,.32,-.39)],
@@ -13,6 +13,10 @@ const EMPUNADURAS := {
 	Postura.CARGA_BAJA: [Vector3(.32,-.02,.28), Vector3(-.08,.08,-.30)],
 	Postura.ESTOCADA: [Vector3(.025,.22,-.15), Vector3(.025,.12,-.54)],
 	Postura.ESTOCADA_BAJA: [Vector3(.025,.17,-.12), Vector3(.025,.045,-.56)],
+	Postura.TRIDENTE: [Vector3(.36,.07,.14), Vector3(-.10,.29,-.37)],
+	Postura.CARGA_TRIDENTE: [Vector3(.34,.045,.27), Vector3(-.23,.24,-.12)],
+	Postura.EMPUJE_TRIDENTE: [Vector3(.02,.27,-.11), Vector3(.02,.22,-.56)],
+	Postura.EMPUJE_BAJO_TRIDENTE: [Vector3(.03,.22,-.11), Vector3(.03,.13,-.58)],
 	Postura.PESADA: [Vector3(.29,.17,-.20), Vector3(.09,.34,-.34)],
 	Postura.ALZAR: [Vector3(.40,.54,-.12), Vector3(.28,.77,-.14)],
 	Postura.GANCHO: [Vector3(.30,.21,.19), Vector3(.14,.37,-.10)],
@@ -56,6 +60,8 @@ func pesada() -> bool:
 	return id in ["greatsword", "war_axe"]
 
 func reposo() -> Postura:
+	if id == "trident":
+		return Postura.TRIDENTE
 	return Postura.PESADA if pesada() else Postura.REPOSO
 
 func alcance() -> float:
