@@ -26,3 +26,7 @@ Por autorización explícita se adapta la referencia aprobada con cola a una esc
 ## 2026-11-19 · Paleta naranja del Portavoz
 
 Por pedido del creador, el predominio gris/verdoso se reemplaza por naranja: piel y cola en naranja tostado, vientre ámbar claro, placas terracota oscura, aletas naranja vivo y telas cobre. Se mantienen ojos claros y metal del tridente para lectura. Cambian el generador y la escena de arte, sin cambios de geometría ni mecánicas.
+
+## Animaciones del Guerrero Especialista
+
+Lanza a dos manos seleccionada por ID de equipo en el duelo. Estocada básica, Insignia, Punta de Palanca, combinación y Guardia usan agarres diferenciados. El HUD presenta el resultado en el contacto visual. Ver COMBATE_V2_GODOT.md.

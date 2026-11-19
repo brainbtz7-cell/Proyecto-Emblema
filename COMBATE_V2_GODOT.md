@@ -25,7 +25,7 @@ Al ganar y volver se conservan los PV restantes en la instancia del jugador, sin
 
 Una arena de presentación con mundo 3D propio muestra duplicados de los modelos actuales. Portavoz: X negativo / Z positivo (suroeste); Uscita: X positivo / Z negativo (noreste). La proyección se comprobó: propio abajo/izquierda, rival arriba/derecha. No se modifican las posiciones de exploración para componer el duelo.
 
-El nodo Arena de interfaz/combate.tscn expone posiciones, cámara y tamaño del píxel en el Inspector. Las animaciones breves existentes se reutilizan sobre los modelos duplicados. El daño se resuelve en el motor antes de su presentación y no depende del contacto de una animación.
+El nodo Arena de interfaz/combate.tscn expone posiciones, cámara y tamaño del píxel en el Inspector. La copia del Portavoz equipa la lanza de guerra a dos manos cuando la ficha indica war_spear. La estocada muestra el resultado al llegar al rival. El motor calcula el daño antes y la animación señala cuándo se muestra.
 
 El fondo contextual reutiliza el terreno, agua, vegetación y construcciones del lugar real del encuentro; sustituyó la plataforma genérica. Ver LAYOUT_Y_ENTORNOS.md. La figura encapuchada del colega sigue siendo un marcador: este cambio no cierra el diseño anatómico, la cola, la indumentaria ni el arte final del Klaimyr. El nombre de la insignia sigue siendo funcional.
 
@@ -63,3 +63,16 @@ Las capturas incluyen partidas con RNG controlado para reproducir victoria/derro
 Cambios principales: motor/datos/reglas en nucleo/combate; interfaz/arena_de_combate.gd, interfaz/combate.tscn e interfaz/combate_de_prueba.gd; copias legacy; PV y nivel inicial en jugador/jugador.gd; scripts de prueba y documentación. project.godot y las escenas grandes de mundo no se modificaron.
 
 Trabajo en rama local codex/combate-v2-arena-3d. Sin push, merge ni modificaciones al repositorio remoto.
+
+
+## Animaciones del Guerrero Especialista
+
+La ficha de Bajíos define la lanza de guerra a dos manos. En el duelo, el Portavoz empuña esa arma en ambas manos. En exploración se ve el tridente del modelo.
+
+- **Ataque básico.** Retira el asta, se desliza hacia el rival, estoca y vuelve a su marca.
+- **Insignia del Guerrero.** Se afianza con el asta retraída. El siguiente básico tiene una carga más marcada y un empuje perforante.
+- **Punta de Palanca.** Baja el agarre y la punta para la estocada siguiente.
+- **Insignia + Punta.** Si las dos preparaciones están activas, el ataque combina la carga marcada con la estocada baja.
+- **Guardia.** Cubre el frente con el asta y vuelve a la postura preparada al recuperar el turno, si corresponde.
+
+Los agarres, los ángulos y los tiempos son decisiones de animación de esta implementación. La ficha de la maqueta distingue Postura Escorpión, Guardia de Asta y Estocada de Contención como elecciones alternativas. El kit anterior del Guerrero pesado con tridente pertenece a otro prototipo. Para ampliar el catálogo de Guerrero hace falta cotejar las fichas vigentes de ataques y armas.

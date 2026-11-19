@@ -231,11 +231,11 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	_controles.show()
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	arena.presentar(protagonista, rival)
 	var datos := reglas.leer()
 	if _jugador_explorando != null:
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
 	motor = MotorDeCombate.new(reglas, datos)
+	arena.presentar(protagonista, rival, str(motor.jugador.datos.weapon.id))
 	_actualizar()
 	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax), true)
 	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax), true)
@@ -276,25 +276,66 @@ func _actualizar() -> void:
 	_reintentar.visible = motor.terminado()
 	_volver.visible = motor.terminado()
 
-func _preparar(casilla: int) -> void:
-	if _ocupado or _ficha.visible:
+func _preparacion_activa(id: String) -> bool:
+	for casilla: int in motor.jugador.preparados:
+		if motor.jugador.habilidad(casilla).get("id") == id:
+			return true
+	return false
+
+func _postura_preparada() -> void:
+	var lanza := arena.lanza_propia
+	if lanza == null:
 		return
-	motor.preparar(casilla)
+	var p := LanzaDelEspecialista.Postura
+	var insignia := _preparacion_activa("specialist_signature")
+	var palanca := _preparacion_activa("punta_palanca")
+	var pose := p.REPOSO
+	if insignia and palanca:
+		pose = p.COMBINADA
+	elif insignia:
+		pose = p.INSIGNIA
+	elif palanca:
+		pose = p.PALANCA
+	lanza.colocar(pose, .17)
+
+func _preparar(casilla: int) -> void:
+	if _ocupado or _ficha.visible or motor == null:
+		return
+	if motor.preparar(casilla):
+		_postura_preparada()
 	_actualizar()
 
 func _accion(accion: String) -> void:
 	if _ocupado or _ficha.visible or motor == null:
 		return
-	var aceptada := motor.atacar() if accion == "atacar" else motor.cubrirse()
+	var atacar := accion == "atacar"
+	# El motor consume las preparaciones al resolver el intento.
+	var insignia := atacar and _preparacion_activa("specialist_signature")
+	var palanca := atacar and _preparacion_activa("punta_palanca")
+	var aceptada := motor.atacar() if atacar else motor.cubrirse()
 	if not aceptada:
 		return
 	_ocupado = true
-	_actualizar()
-	if accion == "atacar":
+	var lanza := arena.lanza_propia
+	if atacar and lanza != null:
+		_titulo.text = "Resolviendo"
+		_resultado.text = ""
+		_ultimo_resultado = ""
+		_atacar.disabled = true
+		_guardia.disabled = true
+		for habilidad in _habilidades:
+			habilidad.disabled = true
 		var golpe: Dictionary = motor.historial.back()
-		await _gestos.golpear(arena.modelo_propio, arena.modelo_rival, int(golpe.dano), false, func() -> void: pass)
+		await _gestos.estocada(lanza, arena.modelo_propio, arena.modelo_rival, int(golpe.dano), insignia, palanca, _actualizar)
 	else:
-		await _gestos.defender(arena.modelo_propio)
+		_actualizar()
+		if atacar:
+			var golpe: Dictionary = motor.historial.back()
+			await _gestos.golpear(arena.modelo_propio, arena.modelo_rival, int(golpe.dano), false, func() -> void: pass)
+		elif lanza != null:
+			lanza.colocar(LanzaDelEspecialista.Postura.GUARDIA, .16)
+		else:
+			await _gestos.defender(arena.modelo_propio)
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
 	motor.avanzar()
@@ -317,6 +358,7 @@ func _empezar_respuesta() -> void:
 	await _esperar_ficha()
 	motor.avanzar()
 	_ocupado = false
+	_postura_preparada()
 	_actualizar()
 
 func _reiniciar() -> void:
@@ -325,6 +367,7 @@ func _reiniciar() -> void:
 	_gestos.bajar_guardia(arena.modelo_propio)
 	_animador.limpiar()
 	motor.reiniciar()
+	_postura_preparada()
 	_actualizar()
 	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax), true)
 	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax), true)

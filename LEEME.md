@@ -217,3 +217,7 @@ El duelo Especialista/Uscita usa marcos pixelados y animaciones breves que no al
 ## Portavoz Klaimyr integrado
 
 Abrir jugador/modelos/portavoz_klaimyr.tscn para ajustar las piezas y materiales. El nodo Modelo de jugador/jugador.tscn lo usa en exploración y combate. Ritmo de cola, ondulación, respiración y gesto del tridente se editan en el Inspector. Es una primera interpretación 3D de las imágenes aprobadas; no fija el acabado final ni cambia las reglas numéricas. Ver PORTAVOZ_KLAIMYR_3D.md.
+
+## Gestos del Especialista
+
+En el duelo con Uscita el Portavoz usa la lanza de su ficha. Insignia y Punta cambian la postura del siguiente básico y, si se guardó una mediante Guardia, pueden combinarse. Las trayectorias y los tiempos de animación son una primera versión visual.

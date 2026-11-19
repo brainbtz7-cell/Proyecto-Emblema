@@ -29,3 +29,7 @@ El creador autorizó adaptar en 3D las imágenes aprobadas. Primera versión int
 ## Corrección de paleta del Portavoz
 
 El creador pidió predominio naranja y sus matices. Aplicado a piel, cola, armadura, aletas y telas; reemplaza la paleta gris/verdosa de la primera versión. Forma y mecánicas conservadas.
+
+## Animaciones del Guerrero
+
+El Especialista jugable ya anima sus ataques y preparaciones con lanza de guerra a dos manos, y presenta una Guardia con el asta. El resto del catálogo queda pendiente de contrastar con las fichas vigentes de ataques y armas. Ver COMBATE_V2_GODOT.md.

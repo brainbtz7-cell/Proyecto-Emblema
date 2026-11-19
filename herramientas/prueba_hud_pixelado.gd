@@ -68,8 +68,9 @@ func _correr() -> void:
 	panel._atacar.pressed.emit()
 	panel._atacar.pressed.emit()
 	await grabar(12)
-	await create_timer(.4).timeout
-	await esperar(2)
+	var limite := Time.get_ticks_msec() + 3000
+	while int(panel._barra_rival.value) != panel.motor.rival.pv and Time.get_ticks_msec() < limite:
+		await process_frame
 	comprobar(panel.motor.rival.pv == 2 and panel.motor.historial.size() == 2, "crítico preparado y doble clic sin duplicar acción")
 	comprobar(int(panel._barra_rival.value) == panel.motor.rival.pv, "barra termina en el PV vivo")
 	panel._animador.piel = panel.piel.duplicate()

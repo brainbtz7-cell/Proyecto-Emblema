@@ -18,6 +18,7 @@ var camara: Camera3D
 var escenario: Node3D
 var modelo_propio: Node3D
 var modelo_rival: Node3D
+var lanza_propia: LanzaDelEspecialista
 var marca: MeshInstance3D
 var entorno: EntornoDeCombate
 var _camara_origen: Camera3D
@@ -53,7 +54,7 @@ func _ready() -> void:
 	marca.visible = false
 	escenario.add_child(marca)
 
-func presentar(propio: Node3D, rival: Node3D) -> void:
+func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	limpiar()
 	var centro := (propio.global_position + rival.global_position) * .5
 	var puntos: Array[Vector3] = [centro + posicion_propia, centro + posicion_rival]
@@ -65,6 +66,9 @@ func presentar(propio: Node3D, rival: Node3D) -> void:
 	modelo_rival = rival.duplicate() as Node3D
 	escenario.add_child(modelo_propio)
 	escenario.add_child(modelo_rival)
+	if arma == "war_spear" and modelo_propio is FiguraKlaimyr:
+		lanza_propia = LanzaDelEspecialista.new()
+		lanza_propia.instalar(modelo_propio)
 	modelo_propio.position = puntos[0]
 	modelo_rival.position = puntos[1]
 	modelo_propio.rotation = Vector3.ZERO
@@ -92,6 +96,7 @@ func limpiar() -> void:
 		if is_instance_valid(modelo):
 			modelo.get_parent().remove_child(modelo)
 			modelo.queue_free()
+	lanza_propia = null
 	modelo_propio = null
 	modelo_rival = null
 	if is_instance_valid(entorno):
