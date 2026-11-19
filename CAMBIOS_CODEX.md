@@ -18,3 +18,7 @@ Se agruparon las acciones abajo y se acercó el encuadre. El duelo v2 ahora copi
 ## 2026-11-19 · Estilo animado y actualización remota
 
 Corrección del pedido: se conserva la distribución del HUD y se cambia su aspecto a marcos pixelados, sombras duras y respuesta animada. Paleta y tiempos editables en interfaz/piel_salbruma.tres. Se integra origin/claude 8e86a77 (sonidos provisionales) mediante merge local 117de16. Motor, arena contextual y encargos conservados. Ocho comprobaciones del HUD, 32 de reglas y regresiones gráficas sin fallos. Ver HUD_PIXELADO_Y_ACTUALIZACIONES.md. Sin push.
+
+## 2026-11-19 · Primera adaptación 3D del Portavoz Klaimyr
+
+Por autorización explícita se adapta la referencia aprobada con cola a una escena 3D modular: placas, aletas, rostro, telas y tridente. Animación de deslizamiento y gestos compatibles con Figura; materiales privados por copia del duelo. Se cambia la escena jugador/jugador.tscn y se conserva el jugador encapuchado como alternativa. Sin cambios en escenas grandes del mundo, project.godot ni reglas. Ver PORTAVOZ_KLAIMYR_3D.md.

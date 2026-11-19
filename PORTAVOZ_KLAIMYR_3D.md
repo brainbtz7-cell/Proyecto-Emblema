@@ -1,0 +1,36 @@
+# Portavoz Klaimyr — primera adaptación 3D
+
+19/11/2026. Pedido aprobado por el creador: preparar una adaptación 3D a partir de las imágenes aprobadas. No se encontró un GLB aprobado de este personaje; el protagonista.glb existente representa al encapuchado provisional y no se reutiliza como Klaimyr.
+
+## Fuente y alcance
+
+Referencia principal: arte_fuente/referencias_aprobadas/portavoz_deslizamiento_aprobado.png, copia intacta de Portavoz - Deslizamiento con cola aprobado.png de la carpeta de referencias aprobadas del proyecto anterior. Se retoman la cola única apoyada en el suelo, armadura pétrea, aletas cobrizas, ojos claros, telas azul verdosas y tridente. No se incorporan piernas, pies ni emblemas nacionales nuevos. La imagen reciente de Downloads con piernas no se tomó como anatomía de esta adaptación.
+
+Esta es una interpretación low-poly inicial para revisar dentro del render pixel 3D, no un modelo final ni una reproducción exacta de cada detalle del dibujo. No se descargaron modelos, paquetes ni servicios externos. La geometría y los materiales de esta adaptación se construyeron dentro del proyecto.
+
+El pedido actual reemplaza para este personaje la antigua restricción del encapuchado sin cola: la fuente aprobada y la autorización explícita permiten representar su cola. El Documento Maestro no se modificó. No se cambian estadísticas, clase, equipo funcional, daño, alcance ni reglas. El tridente y la armadura son representación visual; la ficha numérica v2 existente sigue vigente.
+
+## Implementación y edición
+
+- Escena de arte: jugador/modelos/portavoz_klaimyr.tscn. Puede abrirse sola y sus grupos Cabeza, Torso, Brazos, Cola y Tridente se editan en el árbol. Los materiales usan la luz por bandas existente; los colores se editan en sus ShaderMaterial. Las escalas y posiciones de cada pieza se editan en el Inspector.
+- Integración: jugador/jugador.tscn instancia esa escena en Modelo. La cápsula física, el alcance de interacción, la cámara, el polvo y los scripts de movimiento se conservan. La misma instancia visual se copia para la arena; también se conserva el contrato Figura de los gestos legacy.
+- Alternativa conservada: jugador/jugador_encapuchado.tscn reproduce el jugador anterior. figura.gd y el GLB original no se modifican.
+- Animación: figura_klaimyr.gd hereda el contrato de Figura; deslizamiento y ondulación de cola, respiración, parpadeo, postura de salto, giro del doble salto, aterrizaje y gestos de ataque/guardia sobre el brazo del tridente. No emplea locomoción con pies. Ritmo, ondulación, respiración y amplitud del tridente quedan exportados.
+- La cola es una malla continua con aletas. shaders/cola_klaimyr.gdshader deforma progresivamente la punta y mantiene la raíz fija. Cada instancia recibe un material propio: el duelo no altera la fase del modelo en exploración.
+- Fuente reproducible: herramientas/construir_portavoz_klaimyr.gd. Genera nuevamente la escena con mallas guardadas como recursos. Regenerar reemplaza la escena generada; conservar una copia si se hicieron retoques manuales.
+- Presentación: herramientas/ver_portavoz_klaimyr.gd guarda vistas de tres cuartos y perfil usando el render del juego.
+
+La cola y el tridente no tienen colisiones nuevas. La silueta decorativa es más amplia que la cápsula y puede atravesar bordes cercanos; se conserva la navegación vigente para evaluar primero el aspecto. El ajuste fino del contacto de la cola, proporciones, rig y acabado sigue abierto a revisión del creador. Esta versión usa articulaciones por nodos y deformación por shader, no un rig de huesos para animaciones externas.
+
+## Verificación
+
+- Diez comprobaciones del personaje: contrato Figura, cápsula original, tridente presente, ausencia de piernas/pies, geometría finita, material independiente por copia, aislamiento de animaciones, respuesta del brazo al ataque/guardia, reposo animado y capas físicas.
+- Arena v2 completa: movimiento inicial, interacción, preparación, fichas, victoria, retorno, derrota y reintento, cero fallos.
+- Recorrido técnico: caminar, saltos, cámara, escalones y reaparición desde el agua.
+- Encargo del pescador: siete victorias y entrega correctas, sin premio previo a activar el encargo ni doble conteo. Importación headless: cero ERROR/WARNING. Registros y capturas en la carpeta Codex contigua al proyecto.
+
+## Archivos
+
+Nuevos: referencia aprobada PNG (archivada bajo arte_fuente, excluida de importación por .gdignore), figura_klaimyr.gd y UID, modelos/portavoz_klaimyr.tscn, jugador_encapuchado.tscn, cola_klaimyr.gdshader y UID, construir_portavoz_klaimyr.gd, ver_portavoz_klaimyr.gd, prueba_portavoz_klaimyr.gd y UID correspondientes, este informe.
+
+Modificados: jugador/jugador.tscn y documentos de continuidad. No se modifican mundo, misiones, estadísticas, motor de combate, HUD ni project.godot. Trabajo local, sin publicación remota.

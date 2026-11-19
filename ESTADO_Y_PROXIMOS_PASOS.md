@@ -6,9 +6,9 @@ Dirección aprobada: continuar en este repositorio Godot, conservar exploración
 
 Implementado: primera adaptación Especialista/Uscita con arena 3D separada, motor v2, HUD compacto, cuatro casillas, fichas, preparaciones, Guardia, CDs, PV restantes y regreso al sendero. Exploración y encargos del colega conservados.
 
-Provisional: encuadre del fondo contextual y figura encapuchada existente; magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
+Provisional: encuadre del fondo contextual y primera adaptación 3D Klaimyr (el encapuchado queda como alternativa); magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
 
-Pendiente: trasladar asaltantes, capitán y lagarto con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar arte/modelo del Portavoz y arena costera con el creador; guardado general solo cuando se autorice ese frente.
+Pendiente: trasladar asaltantes, capitán y lagarto con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; guardado general solo cuando se autorice ese frente.
 
 Los combates no migrados conservan la versión legacy. El Documento Maestro no está en este repositorio ni se modificó. No se infieren estadísticas de otras especies ni recompensas.
 
@@ -21,3 +21,7 @@ HUD agrupado en banda inferior y arena con decorado copiado del lugar real. Nomb
 ## Estilo animado y sonido integrado
 
 La distribución del HUD se conserva; marcos pixelados y efectos breves configurables en interfaz/piel_salbruma.tres. Se integró claude 8e86a77 con sonidos provisionales del colega (main no tenía novedades). Reglas v2 y exploración conservadas. Informe: HUD_PIXELADO_Y_ACTUALIZACIONES.md. Todo local, sin push.
+
+## Portavoz Klaimyr · 19/11/2026
+
+El creador autorizó adaptar en 3D las imágenes aprobadas. Primera versión integrada en exploración y combate: cola única, armadura pétrea, aletas cobrizas, telas azul verdosas y tridente visual. Escena modular y parámetros de animación editables; sin cambios de estadísticas ni movimiento físico. El encapuchado anterior se conserva. Ver PORTAVOZ_KLAIMYR_3D.md. Los demás personajes siguen pendientes; no se sustituyeron automáticamente.

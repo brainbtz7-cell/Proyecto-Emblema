@@ -214,3 +214,7 @@ a mano o en el editor, pero entonces el generador queda desactualizado.
 ## Actualización local · 19/11/2026
 
 El frente actual es la adaptación del duelo Especialista/Uscita a nuestras reglas previas, conservando Godot y la exploración 3D por decisión del creador. Este anexo sustituye para Uscita las reglas de preparación que consume turno, defensa que reduce daño e iniciativa aleatoria descritas arriba. Los demás encuentros permanecen legacy. Punto de reanudación: ESTADO_Y_PROXIMOS_PASOS.md. Detalles y pruebas: COMBATE_V2_GODOT.md. Sin push ni cambios de canon.
+
+## Portavoz Klaimyr · 19/11/2026
+
+La autorización actual del creador reemplaza la restricción anterior de no mostrar cola para el Portavoz: pidió adaptar en 3D las imágenes aprobadas. jugador/modelos/portavoz_klaimyr.tscn y figura_klaimyr.gd aportan cola, armadura y tridente, conservando el contrato Figura y la física del jugador. La adaptación visual sigue abierta a revisión; jugador_encapuchado.tscn conserva el anterior. No se modificaron reglas ni el Documento Maestro. Ver PORTAVOZ_KLAIMYR_3D.md.

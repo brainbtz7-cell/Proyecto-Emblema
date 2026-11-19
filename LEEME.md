@@ -159,9 +159,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   da otra isla.
 - **Los árboles son genéricos:** el documento no describe la vegetación de
   Tierras de Salbruma.
-- **El diseño del protagonista es de prueba.** Su figura low-poly lleva
-  capucha y túnica cerrada hasta el suelo. Los brazos, la capa y el ruedo
-  se mueven por fórmulas.
+- **El Portavoz Klaimyr es una primera adaptación 3D revisable** de la referencia aprobada, autorizada el 19/11/2026. Usa cola única, armadura y tridente visual; las animaciones son por nodos y shader. El encapuchado anterior queda en jugador/jugador_encapuchado.tscn. Ver PORTAVOZ_KLAIMYR_3D.md.
 - **Los conceptos de personajes de Salbruma son propuestas visuales.**
   Las ilustraciones del protagonista, el jefe pesquero y el capitán Klaimyr
   se guardan como referencias en `arte_fuente/conceptos_personajes_v1/`.
@@ -215,3 +213,7 @@ Se agruparon las acciones abajo y se acercó el encuadre. El duelo v2 ahora copi
 ## Aspecto animado del HUD v2
 
 El duelo Especialista/Uscita usa marcos pixelados y animaciones breves que no alteran los turnos. Colores, píxel y tiempos: interfaz/piel_salbruma.tres (Inspector); animaciones permite desactivarlas. Se conserva la distribución existente y el fondo del lugar real. Esta presentación es provisional. Ver HUD_PIXELADO_Y_ACTUALIZACIONES.md para actualización remota y verificación.
+
+## Portavoz Klaimyr integrado
+
+Abrir jugador/modelos/portavoz_klaimyr.tscn para ajustar las piezas y materiales. El nodo Modelo de jugador/jugador.tscn lo usa en exploración y combate. Ritmo de cola, ondulación, respiración y gesto del tridente se editan en el Inspector. Es una primera interpretación 3D de las imágenes aprobadas; no fija el acabado final ni cambia las reglas numéricas. Ver PORTAVOZ_KLAIMYR_3D.md.
