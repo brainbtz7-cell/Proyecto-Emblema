@@ -221,3 +221,7 @@ Abrir jugador/modelos/portavoz_klaimyr.tscn para ajustar las piezas y materiales
 ## Gestos del Especialista
 
 En el duelo con Uscita el Portavoz usa la lanza de su ficha. Insignia y Punta cambian la postura del siguiente básico y, si se guardó una mediante Guardia, pueden combinarse. Las trayectorias y los tiempos de animación son una primera versión visual.
+
+## Probar las animaciones del Guerrero
+
+Abrí herramientas/ensayo_del_guerrero.tscn y presioná F6. Elegí una de las cuatro armas y una secuencia para ver al Portavoz probarla contra el blanco. Las armas determinan la variante. Ver COMBATE_V2_GODOT.md para las fuentes y el alcance.

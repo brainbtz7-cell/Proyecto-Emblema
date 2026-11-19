@@ -1,0 +1,122 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://herramientas/ensayo_del_guerrero.gd" id="1"]
+[ext_resource type="PackedScene" path="res://jugador/modelos/portavoz_klaimyr.tscn" id="2"]
+[ext_resource type="Script" path="res://efectos/gestos_de_combate.gd" id="3"]
+[ext_resource type="Theme" path="res://interfaz/tema.tres" id="4"]
+
+[sub_resource type="Environment" id="entorno"]
+background_mode = 1
+background_color = Color(0.14, 0.22, 0.22, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.81, 0.86, 0.76, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="piso_mat"]
+albedo_color = Color(0.43, 0.49, 0.39, 1)
+
+[sub_resource type="PlaneMesh" id="piso"]
+material = SubResource("piso_mat")
+size = Vector2(30, 24)
+
+[sub_resource type="StandardMaterial3D" id="madera"]
+albedo_color = Color(0.36, 0.24, 0.17, 1)
+
+[sub_resource type="CylinderMesh" id="poste"]
+material = SubResource("madera")
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.6
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="base"]
+material = SubResource("madera")
+top_radius = 0.33
+bottom_radius = 0.49
+height = 0.16
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="cuero"]
+albedo_color = Color(0.63, 0.44, 0.26, 1)
+
+[sub_resource type="CylinderMesh" id="escudo"]
+material = SubResource("cuero")
+top_radius = 0.38
+bottom_radius = 0.36
+height = 0.12
+radial_segments = 10
+
+[node name="EnsayoDelGuerrero" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("entorno")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -34, 0)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="Piso" type="MeshInstance3D" parent="."]
+mesh = SubResource("piso")
+
+[node name="Portavoz" parent="." instance=ExtResource("2")]
+position = Vector3(-2.65, 0, 0.7)
+
+[node name="Blanco" type="Node3D" parent="."]
+position = Vector3(2.0, 0, -0.45)
+
+[node name="Poste" type="MeshInstance3D" parent="Blanco"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("poste")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Blanco"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("base")
+
+[node name="Escudo" type="MeshInstance3D" parent="Blanco"]
+position = Vector3(-0.09, 0.99, 0)
+rotation_degrees = Vector3(0, 0, 75)
+mesh = SubResource("escudo")
+
+[node name="Gestos" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Camara" type="Camera3D" parent="."]
+position = Vector3(-0.20, 3.3, 6.2)
+rotation_degrees = Vector3(-21, 0, 0)
+current = true
+fov = 43.0
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Margen" type="MarginContainer" parent="Interfaz"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 350.0
+theme = ExtResource("4")
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+
+[node name="Panel" type="PanelContainer" parent="Interfaz/Margen"]
+
+[node name="Controles" type="VBoxContainer" parent="Interfaz/Margen/Panel"]
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Interfaz/Margen/Panel/Controles"]
+theme_override_font_sizes/font_size = 22
+text = "Ensayo del Guerrero"
+
+[node name="Variante" type="Label" parent="Interfaz/Margen/Panel/Controles"]
+unique_name_in_owner = true
+
+[node name="Armas" type="OptionButton" parent="Interfaz/Margen/Panel/Controles"]
+unique_name_in_owner = true
+
+[node name="Acciones" type="OptionButton" parent="Interfaz/Margen/Panel/Controles"]
+unique_name_in_owner = true
+
+[node name="Reproducir" type="Button" parent="Interfaz/Margen/Panel/Controles"]
+unique_name_in_owner = true
+text = "Reproducir"

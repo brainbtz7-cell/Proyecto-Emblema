@@ -30,3 +30,7 @@ Por pedido del creador, el predominio gris/verdoso se reemplaza por naranja: pie
 ## Animaciones del Guerrero Especialista
 
 Lanza a dos manos seleccionada por ID de equipo en el duelo. Estocada básica, Insignia, Punta de Palanca, combinación y Guardia usan agarres diferenciados. El HUD presenta el resultado en el contacto visual. Ver COMBATE_V2_GODOT.md.
+
+## Ensayo visual del Guerrero
+
+Se incorporó la muestra de Bárbaro y Especialista a partir del Documento Maestro v66 y Progresión y Clases v16. Las secuencias usan mandoble, hacha de guerra, lanza de guerra o tridente. La muestra se ejecuta por separado y el duelo de Bajíos conserva su configuración.

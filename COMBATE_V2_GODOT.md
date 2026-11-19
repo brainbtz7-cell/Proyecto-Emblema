@@ -75,4 +75,12 @@ La ficha de Bajíos define la lanza de guerra a dos manos. En el duelo, el Porta
 - **Insignia + Punta.** Si las dos preparaciones están activas, el ataque combina la carga marcada con la estocada baja.
 - **Guardia.** Cubre el frente con el asta y vuelve a la postura preparada al recuperar el turno, si corresponde.
 
-Los agarres, los ángulos y los tiempos son decisiones de animación de esta implementación. La ficha de la maqueta distingue Postura Escorpión, Guardia de Asta y Estocada de Contención como elecciones alternativas. El kit anterior del Guerrero pesado con tridente pertenece a otro prototipo. Para ampliar el catálogo de Guerrero hace falta cotejar las fichas vigentes de ataques y armas.
+Los agarres, los ángulos y los tiempos son decisiones de animación de esta implementación. La ficha de la maqueta distingue Postura Escorpión, Guardia de Asta y Estocada de Contención como elecciones alternativas. El kit anterior del Guerrero pesado con tridente pertenece a otro prototipo. El catálogo visual de las fichas vigentes se prueba en la escena de ensayo descrita abajo.
+
+## Ensayo con las fichas vigentes del Guerrero
+
+Fuentes: Documento Maestro v66, sección de clases, y Progresión y Clases v16, sección 10. Abrir herramientas/ensayo_del_guerrero.tscn en Godot y presionar F6. Elegir arma, secuencia y Reproducir. Mandoble y hacha seleccionan Bárbaro; lanza y tridente seleccionan Especialista. La escena usa el modelo 3D del Portavoz y un blanco de práctica.
+
+La muestra incluye las activas de niveles 2 y 4, las pasivas de nivel 3 representadas mediante los gestos que refuerzan, las posturas descritas y el básico inmediato de insignia de nivel 10. El ritmo, las poses y las mallas de equipo son decisiones visuales provisionales. La demostración de un efecto condicional presupone que se cumplió su condición. Las fichas dejan abiertos los abanicos desde nivel 5, los valores correspondientes y el detalle de las mejoras intermedias de insignia.
+
+El duelo jugable de Bajíos conserva la configuración v2, incluidos sus turnos y su equipo de lanza de guerra. La escena de ensayo sirve para evaluar armas y gestos de alternativas antes de sumarlas al combate. Se verificaron 68 combinaciones de arma y secuencia en la muestra, y las pruebas de la lanza en Bajíos.

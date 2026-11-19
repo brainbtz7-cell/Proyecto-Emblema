@@ -283,13 +283,13 @@ func _preparacion_activa(id: String) -> bool:
 	return false
 
 func _postura_preparada() -> void:
-	var lanza := arena.lanza_propia
+	var lanza := arena.arma_propia
 	if lanza == null:
 		return
-	var p := LanzaDelEspecialista.Postura
+	var p := ArmaDelGuerrero.Postura
 	var insignia := _preparacion_activa("specialist_signature")
 	var palanca := _preparacion_activa("punta_palanca")
-	var pose := p.REPOSO
+	var pose := lanza.reposo()
 	if insignia and palanca:
 		pose = p.COMBINADA
 	elif insignia:
@@ -316,7 +316,7 @@ func _accion(accion: String) -> void:
 	if not aceptada:
 		return
 	_ocupado = true
-	var lanza := arena.lanza_propia
+	var lanza := arena.arma_propia
 	if atacar and lanza != null:
 		_titulo.text = "Resolviendo"
 		_resultado.text = ""
@@ -333,7 +333,7 @@ func _accion(accion: String) -> void:
 			var golpe: Dictionary = motor.historial.back()
 			await _gestos.golpear(arena.modelo_propio, arena.modelo_rival, int(golpe.dano), false, func() -> void: pass)
 		elif lanza != null:
-			lanza.colocar(LanzaDelEspecialista.Postura.GUARDIA, .16)
+			lanza.colocar(ArmaDelGuerrero.Postura.GUARDIA, .16)
 		else:
 			await _gestos.defender(arena.modelo_propio)
 	await get_tree().create_timer(pausa_de_resultado).timeout

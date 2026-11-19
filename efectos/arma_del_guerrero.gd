@@ -1,0 +1,155 @@
+class_name ArmaDelGuerrero
+extends Node3D
+## Ajusta ambas manos al arma visual del Guerrero.
+
+enum Postura { REPOSO, GUARDIA, INSIGNIA, PALANCA, COMBINADA, CARGA, CARGA_BAJA, ESTOCADA, ESTOCADA_BAJA, PESADA, ALZAR, CORTE, BARRIDO, GANCHO, BUEY, ESCORPION, CAIMAN, TIGRE }
+const EMPUNADURAS := {
+	Postura.REPOSO: [Vector3(.32,.04,-.17), Vector3(-.17,.41,-.36)],
+	Postura.GUARDIA: [Vector3(.32,.44,-.36), Vector3(-.33,.32,-.39)],
+	Postura.INSIGNIA: [Vector3(.35,.10,.13), Vector3(-.07,.27,-.44)],
+	Postura.PALANCA: [Vector3(.29,-.02,.05), Vector3(-.08,.07,-.49)],
+	Postura.COMBINADA: [Vector3(.31,.02,.20), Vector3(-.08,.15,-.42)],
+	Postura.CARGA: [Vector3(.34,.12,.36), Vector3(-.08,.16,-.26)],
+	Postura.CARGA_BAJA: [Vector3(.32,-.02,.28), Vector3(-.08,.08,-.30)],
+	Postura.ESTOCADA: [Vector3(.025,.22,-.15), Vector3(.025,.12,-.54)],
+	Postura.ESTOCADA_BAJA: [Vector3(.025,.17,-.12), Vector3(.025,.045,-.56)],
+	Postura.PESADA: [Vector3(.29,.17,-.20), Vector3(.09,.34,-.34)],
+	Postura.ALZAR: [Vector3(.40,.54,-.12), Vector3(.28,.77,-.14)],
+	Postura.CORTE: [Vector3(.16,.30,-.19), Vector3(-.02,.24,-.50)],
+	Postura.BARRIDO: [Vector3(.16,.33,-.15), Vector3(.03,.32,-.46)],
+	Postura.GANCHO: [Vector3(.30,.21,.19), Vector3(.14,.37,-.10)],
+	Postura.BUEY: [Vector3(.35,.18,-.34), Vector3(-.28,.31,-.40)],
+	Postura.ESCORPION: [Vector3(.35,.37,.19), Vector3(.10,.51,-.18)],
+	Postura.CAIMAN: [Vector3(.29,-.02,.12), Vector3(-.08,.03,-.46)],
+	Postura.TIGRE: [Vector3(.29,.27,.12), Vector3(-.06,.29,-.36)],
+}
+const ARMAS := {
+	"war_spear": "Lanza de guerra",
+	"trident": "Tridente",
+	"greatsword": "Mandoble",
+	"war_axe": "Hacha de guerra",
+}
+const ALCANCE_VISUAL := 2.02
+
+var id: String
+var derecha: Node3D
+var izquierda: Node3D
+var punto_derecho: Vector3
+var punto_izquierdo: Vector3
+var _mano_derecha: Vector3
+var _mano_izquierda: Vector3
+var _postura: Tween
+
+func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
+	id = arma
+	var torso: Node3D = figura.get_node("Inclinacion/Giro/Torso")
+	derecha = torso.get_node("BrazoDerecho")
+	izquierda = torso.get_node("BrazoIzquierdo")
+	derecha.get_node("Tridente").hide()
+	_mano_derecha = derecha.get_node("Mano").position
+	_mano_izquierda = izquierda.get_node("Mano").position
+	name = ARMAS[id].replace(" ", "")
+	torso.add_child(self)
+	_construir()
+	colocar(reposo())
+
+func pesada() -> bool:
+	return id in ["greatsword", "war_axe"]
+
+func reposo() -> Postura:
+	return Postura.PESADA if pesada() else Postura.REPOSO
+
+func alcance() -> float:
+	if id == "greatsword":
+		return 1.35
+	if id == "war_axe":
+		return 1.45
+	return ALCANCE_VISUAL
+
+func _process(_delta: float) -> void:
+	_aplicar()
+
+func colocar(pose: Postura, segundos := 0.0) -> void:
+	if _postura != null:
+		_postura.kill()
+	var agarres: Array = EMPUNADURAS[pose]
+	if segundos <= 0:
+		punto_derecho = agarres[0]
+		punto_izquierdo = agarres[1]
+		_aplicar()
+		return
+	_postura = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_postura.tween_property(self, "punto_derecho", agarres[0], segundos)
+	_postura.tween_property(self, "punto_izquierdo", agarres[1], segundos)
+
+func _aplicar() -> void:
+	_apuntar_brazo(derecha, _mano_derecha, punto_derecho)
+	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo)
+	position = punto_derecho
+	quaternion = Quaternion(Vector3.UP, (punto_izquierdo - punto_derecho).normalized())
+	if pesada():
+		quaternion *= Quaternion(Vector3.UP, -.45)
+
+func _apuntar_brazo(brazo: Node3D, mano: Vector3, agarre: Vector3) -> void:
+	var hacia := agarre - brazo.position
+	brazo.quaternion = Quaternion(mano.normalized(), hacia.normalized())
+	brazo.scale = Vector3.ONE * hacia.length() / mano.length()
+
+func _construir() -> void:
+	var metal := Color("b9c8c2")
+	var laton := Color("ac8456")
+	var cuero := Color("453530")
+	if pesada():
+		_cilindro("Empunadura", -.15, .44, .04, cuero, .04)
+		_cilindro("Pomo", -.21, .09, .064, laton, .055)
+		if id == "greatsword":
+			_bloque("Guarda", Vector3(0,.29,0), Vector3(.35,.078,.075), laton)
+			_bloque("Hoja", Vector3(0,.66,0), Vector3(.18,.69,.04), metal)
+			_cilindro("Punta", 1.0, .23, .10, metal, .0).scale.z = .28
+		else:
+			_cilindro("AstaDeHacha", -.12, 1.27, .036, Color("744427"), .032)
+			_bloque("OjoDelHacha", Vector3(0,.98,0), Vector3(.18,.23,.105), laton)
+			_bloque("HojaDeHacha", Vector3(.18,1.0,0), Vector3(.33,.34,.067), metal).rotation.z = -.22
+			_bloque("FiloDelHacha", Vector3(.35,1.01,0), Vector3(.065,.43,.047), metal.lightened(.2)).rotation.z = -.22
+		return
+	_cilindro("Asta", -.65, 2.0, .024, Color("744427"), .024)
+	_cilindro("EmpunaduraPosterior", -.11, .28, .037, cuero, .037)
+	_cilindro("EmpunaduraDelantera", .26, .40, .031, Color("694b3b"), .031)
+	_cilindro("Casquillo", 1.29, .18, .041, laton, .034)
+	_cilindro("Contrapeso", -.69, .12, .031, laton, .031)
+	if id == "trident":
+		_bloque("Travesano", Vector3(0,1.43,0), Vector3(.37,.055,.06), metal)
+		for i in 3:
+			var alto := .31 if i == 1 else .24
+			var punta := _cilindro("Diente%d" % i, 1.43, alto, .043, metal, .0)
+			punta.position.x = (i - 1) * .16
+			punta.scale.z = .55
+	else:
+		_cilindro("Hoja", 1.45, .31, .077, metal, .0).scale.z = .40
+
+func _bloque(nombre: String, centro: Vector3, medidas: Vector3, color: Color) -> MeshInstance3D:
+	var forma := BoxMesh.new()
+	forma.size = medidas
+	return _malla(nombre, forma, centro, color)
+
+func _cilindro(nombre: String, base: float, alto: float, radio: float, color: Color, radio_superior: float) -> MeshInstance3D:
+	var forma := CylinderMesh.new()
+	forma.radial_segments = 6
+	forma.rings = 0
+	forma.height = alto
+	forma.bottom_radius = radio
+	forma.top_radius = radio_superior
+	return _malla(nombre, forma, Vector3(0, base + alto * .5, 0), color)
+
+func _malla(nombre: String, forma: Mesh, centro: Vector3, color: Color) -> MeshInstance3D:
+	var pieza := MeshInstance3D.new()
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://shaders/toon.gdshader")
+	material.set_shader_parameter("color", color)
+	material.set_shader_parameter("luz_propia", .18)
+	pieza.name = nombre
+	pieza.mesh = forma
+	pieza.material_override = material
+	add_child(pieza)
+	pieza.position = centro
+	return pieza

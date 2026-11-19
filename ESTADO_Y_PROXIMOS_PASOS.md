@@ -33,3 +33,7 @@ El creador pidió predominio naranja y sus matices. Aplicado a piel, cola, armad
 ## Animaciones del Guerrero
 
 El Especialista jugable ya anima sus ataques y preparaciones con lanza de guerra a dos manos, y presenta una Guardia con el asta. El resto del catálogo queda pendiente de contrastar con las fichas vigentes de ataques y armas. Ver COMBATE_V2_GODOT.md.
+
+## Catálogo visual del Guerrero
+
+Documento Maestro v66 y Progresión y Clases v16, consultados en Proyecto_Emblema_Documentacion_Completa_para_Codex (1).zip, confirman Bárbaro con mandoble/hacha y Especialista con lanza/tridente. La escena de ensayo reúne las activas y pasivas descritas hasta nivel 4, las cuatro posturas y la secuencia de insignia de nivel 10. Quedan abiertos los abanicos posteriores a nivel 4 y el detalle de las mejoras intermedias de insignia. Ver COMBATE_V2_GODOT.md.

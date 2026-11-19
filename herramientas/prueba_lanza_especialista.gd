@@ -41,7 +41,7 @@ func _correr() -> void:
 	panel.iniciar(jugador.modelo, npc.get_node("Modelo"), "Uscita", 12, 4, ManiobrasDeCombate.Estilo.USCITA)
 	panel.motor.tirar = func(_caras: int) -> int: return 1
 	await esperar_turno(panel)
-	var lanza: LanzaDelEspecialista = panel.arena.lanza_propia
+	var lanza: ArmaDelGuerrero = panel.arena.arma_propia
 	if lanza == null:
 		comprobar(false, "lanza visible en la arena")
 		quit(1)
@@ -79,7 +79,7 @@ func _correr() -> void:
 	quit(0 if fallos.is_empty() else 1)
 
 func probar_ataque(panel: Control, nombre: String, critico: bool, combinada: bool) -> void:
-	var lanza: LanzaDelEspecialista = panel.arena.lanza_propia
+	var lanza: ArmaDelGuerrero = panel.arena.arma_propia
 	var antes: int = panel.motor.rival.pv
 	var tiradas := [0]
 	panel.motor.tirar = func(caras: int) -> int:

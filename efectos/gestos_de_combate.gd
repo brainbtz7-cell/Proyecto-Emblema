@@ -10,17 +10,19 @@ extends Node
 @export var regreso_de_lanza := .29
 
 
-func estocada(lanza: LanzaDelEspecialista, atacante: Node3D, blanco: Node3D,
-		dano: int, insignia: bool, palanca: bool, al_impactar: Callable) -> void:
-	var p := LanzaDelEspecialista.Postura
+func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
+		dano: int, insignia: bool, palanca: bool, al_impactar: Callable, rapida := false, ensayo := false) -> void:
+	var p := ArmaDelGuerrero.Postura
 	var origen := atacante.position
 	var destino := blanco.position
 	var hacia := destino - origen
 	hacia.y = 0
 	var direccion := hacia.normalized()
 	var carga := carga_de_lanza * (1.55 if insignia else 1.0)
+	if rapida:
+		carga *= .48
 	var avance := avance_de_lanza * (.82 if palanca else 1.0)
-	var contacto := destino - direccion * LanzaDelEspecialista.ALCANCE_VISUAL
+	var contacto := destino - direccion * lanza.alcance()
 	contacto.y = lerpf(origen.y, destino.y, .65)
 	var retroceso := minf(.22 if insignia else .10, hacia.length() * .12)
 	lanza.colocar(p.CARGA_BAJA if palanca else p.CARGA, carga)
@@ -35,12 +37,49 @@ func estocada(lanza: LanzaDelEspecialista, atacante: Node3D, blanco: Node3D,
 	lanza.colocar(pose_de_contacto)
 	al_impactar.call()
 	var fuerza := 1.45 if insignia else 1.0
-	lanza.colocar(p.REPOSO, regreso_de_lanza)
+	lanza.colocar(lanza.reposo(), regreso_de_lanza)
 	var vuelta := create_tween()
 	vuelta.tween_property(atacante, "position", origen, regreso_de_lanza).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	await _reaccion(blanco, direccion, dano, false, fuerza)
+	await _reaccion(blanco, direccion, dano, false, fuerza, ensayo)
 	if vuelta.is_running():
 		await vuelta.finished
+
+
+## Corte a dos manos, con carga alta o lateral según la acción.
+func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, lateral: bool,
+		intenso: bool, al_impactar: Callable) -> void:
+	var p := ArmaDelGuerrero.Postura
+	var origen := atacante.position
+	var diferencia := blanco.position - origen
+	var direccion := Vector3(diferencia.x, 0, diferencia.z).normalized()
+	var carga := .42 if intenso else .31
+	var avance := .21 if lateral else .25
+	var contacto := blanco.position - direccion * arma.alcance()
+	contacto.y = lerpf(origen.y, blanco.position.y, .75)
+	arma.colocar(p.GANCHO if lateral else p.ALZAR, carga)
+	var gesto := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	gesto.tween_property(atacante, "position", origen - direccion * .20, carga)
+	gesto.tween_property(atacante, "rotation:z", -.14 if lateral else .05, carga)
+	await gesto.finished
+	var pose_de_contacto := p.BARRIDO if lateral else p.CORTE
+	arma.colocar(pose_de_contacto, avance)
+	var giro := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	giro.tween_property(atacante, "position", contacto, avance)
+	giro.tween_property(atacante, "rotation:z", .18, avance)
+	await giro.finished
+	arma.colocar(pose_de_contacto)
+	al_impactar.call()
+	arma.colocar(arma.reposo(), .34)
+	var vuelta := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	vuelta.tween_property(atacante, "position", origen, .34)
+	vuelta.tween_property(atacante, "rotation:z", 0.0, .34)
+	await vuelta.finished
+
+
+func impacto_de_ensayo(atacante: Node3D, blanco: Node3D) -> void:
+	var hacia := blanco.global_position - atacante.global_position
+	hacia.y = 0
+	await _reaccion(blanco, hacia.normalized(), 0, false, 1.0, true)
 
 
 func defender(modelo: Node3D) -> void:
@@ -95,7 +134,7 @@ func golpear(
 	await _reaccion(blanco, direccion, dano, defendido, fuerza)
 
 
-func _reaccion(blanco: Node3D, direccion: Vector3, dano: int, defendido: bool, fuerza: float) -> void:
+func _reaccion(blanco: Node3D, direccion: Vector3, dano: int, defendido: bool, fuerza: float, ensayo := false) -> void:
 	var reposo_blanco := blanco.position
 	var inclinacion := blanco.rotation.x
 	var paso_blanco := (blanco.get_parent() as Node3D).global_basis.inverse() * direccion
@@ -110,7 +149,9 @@ func _reaccion(blanco: Node3D, direccion: Vector3, dano: int, defendido: bool, f
 		texto = "−%d" % dano
 		color = Color(1.0, 0.78, 0.4)
 		retroceso = 0.27 * fuerza
-	_mostrar_impacto(blanco.global_position + Vector3.UP * 0.9, texto, color, dano > 0, fuerza)
+	if ensayo:
+		texto = "Impacto"
+	_mostrar_impacto(blanco.global_position + Vector3.UP * 0.9, texto, color, ensayo or dano > 0, fuerza)
 
 	var reaccion := create_tween().set_parallel(true)
 	reaccion.tween_property(blanco, "position", reposo_blanco + paso_blanco * retroceso, 0.09)
