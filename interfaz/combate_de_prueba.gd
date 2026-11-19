@@ -8,6 +8,8 @@ signal terminado(victoria: bool)
 @export var reglas: ReglasDeCombate = preload("res://nucleo/combate/reglas_especialista.tres")
 ## Duración de lectura entre resultados, independiente del motor.
 @export var pausa_de_resultado := .65
+## Aspecto y respuesta animada, independientes de los turnos.
+@export var piel: PielDeCombate = preload("res://interfaz/piel_salbruma.tres")
 
 var cerrado_en := -100000
 var motor: MotorDeCombate
@@ -35,10 +37,16 @@ var _ficha_propia := true
 var _pestana := 0
 var _gestos: GestosDeCombate
 var _controles: Control
+var _animador: AnimadorDeHud
+var _ultimo_resultado := ""
+var _preparadas_antes: Array[bool] = [false, false, false, false]
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	theme = preload("res://interfaz/tema.tres")
+	theme = piel.tema(preload("res://interfaz/tema.tres"))
+	_animador = AnimadorDeHud.new()
+	_animador.piel = piel
+	add_child(_animador)
 	arena = get_node("Arena")
 	arena.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_gestos = GestosDeCombate.new()
@@ -90,6 +98,9 @@ func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Bu
 		fondo.content_margin_top = 4
 		fondo.content_margin_bottom = 4
 		boton.add_theme_stylebox_override(estado, fondo)
+	boton.mouse_entered.connect(_animador.pulso.bind(boton, Color("fff0c2")))
+	boton.focus_entered.connect(_animador.pulso.bind(boton, Color("fff0c2")))
+	boton.button_down.connect(_animador.pulso.bind(boton, Color("c6d69a")))
 	boton.pressed.connect(accion)
 	return boton
 
@@ -105,10 +116,8 @@ func _construir_hud() -> void:
 	banda.anchor_right = 1
 	banda.offset_top = -148
 	banda.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fondo_banda := StyleBoxFlat.new()
-	fondo_banda.bg_color = Color(.04, .075, .08, .90)
-	fondo_banda.border_color = Color("847255")
-	fondo_banda.border_width_top = 1
+	var fondo_banda := piel.estilo(piel.panel.darkened(.25))
+	fondo_banda.fondo.a = .94
 	banda.add_theme_stylebox_override("panel", fondo_banda)
 	var turno := _caja(_controles, Vector2(24, 20), Vector2(240, 60), Vector2.ZERO)
 	_titulo = _etiqueta(turno, "Turno")
@@ -160,12 +169,9 @@ func _construir_hud() -> void:
 		boton.add_theme_font_size_override("font_size", 12)
 		_habilidades.append(boton)
 		if i == 0:
-			var fondo := StyleBoxFlat.new()
-			fondo.bg_color = Color("654931")
-			fondo.border_color = Color("d8bb83")
-			fondo.set_border_width_all(1)
-			fondo.set_corner_radius_all(5)
-			boton.add_theme_stylebox_override("normal", fondo)
+			boton.add_theme_stylebox_override("normal", piel.estilo(piel.arcilla))
+			boton.add_theme_stylebox_override("hover", piel.estilo(piel.arcilla.lightened(.15)))
+			boton.add_theme_stylebox_override("pressed", piel.estilo(piel.arcilla.darkened(.12), true))
 	var ficha := _boton(_controles, "Ficha", _abrir_ficha.bind(true), Vector2(92, 38))
 	ficha.anchor_left = 1
 	ficha.anchor_right = 1
@@ -189,15 +195,7 @@ func _construir_hud() -> void:
 	_volver = _boton(finales, "Volver al sendero", _cerrar, Vector2(170, 42))
 	_ficha = PopupPanel.new()
 	add_child(_ficha)
-	var fondo_ficha := StyleBoxFlat.new()
-	fondo_ficha.bg_color = Color("18262b")
-	fondo_ficha.border_color = Color("b4a079")
-	fondo_ficha.set_border_width_all(1)
-	fondo_ficha.content_margin_left = 14
-	fondo_ficha.content_margin_right = 14
-	fondo_ficha.content_margin_top = 12
-	fondo_ficha.content_margin_bottom = 12
-	_ficha.add_theme_stylebox_override("panel", fondo_ficha)
+	_ficha.add_theme_stylebox_override("panel", piel.estilo(piel.panel))
 	var contenido := VBoxContainer.new()
 	_ficha.add_child(contenido)
 	var pestanas := HBoxContainer.new()
@@ -213,6 +211,9 @@ func _construir_hud() -> void:
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
 		estilo: ManiobrasDeCombate.Estilo, limite := 0) -> void:
 	_cerrando = false
+	_animador.limpiar()
+	_ultimo_resultado = ""
+	_preparadas_antes = [false, false, false, false]
 	_raton_anterior = Input.mouse_mode
 	_jugador_explorando = protagonista.get_parent() as Node3D
 	if estilo != ManiobrasDeCombate.Estilo.USCITA:
@@ -236,6 +237,9 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
 	motor = MotorDeCombate.new(reglas, datos)
 	_actualizar()
+	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax), true)
+	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax), true)
+	_animador.aparecer(_controles)
 	_empezar_respuesta()
 
 func _actualizar() -> void:
@@ -247,10 +251,11 @@ func _actualizar() -> void:
 	_resultado.text = motor.ultimo_mensaje
 	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
 	_pv_rival.text = "%s · Nivel 1\nPV %d / %d" % [motor.rival.datos.species, motor.rival.pv, motor.rival.datos.hpMax]
-	_barra_propia.max_value = motor.jugador.datos.hpMax
-	_barra_propia.value = motor.jugador.pv
-	_barra_rival.max_value = motor.rival.datos.hpMax
-	_barra_rival.value = motor.rival.pv
+	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax))
+	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax))
+	if _ultimo_resultado != motor.ultimo_mensaje:
+		_ultimo_resultado = motor.ultimo_mensaje
+		_animador.pulso(_resultado, piel.pergamino)
 	_atacar.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
 	_guardia.disabled = _atacar.disabled
 	for i in 4:
@@ -262,6 +267,10 @@ func _actualizar() -> void:
 			estado += " · CD"
 		_habilidades[i].text = ("G · " if i == 0 else "") + estado + "\n" + str(opcion.get("label", "Sin equipar"))
 		_habilidades[i].disabled = _ocupado or not motor.puede_preparar(i + 1)
+		var lista := motor.jugador.preparados.has(i + 1)
+		if lista and not _preparadas_antes[i]:
+			_animador.pulso(_habilidades[i], Color("ffd587"))
+		_preparadas_antes[i] = lista
 	if _ficha.visible:
 		_refrescar_ficha()
 	_reintentar.visible = motor.terminado()
@@ -314,14 +323,18 @@ func _reiniciar() -> void:
 	if _ocupado or motor == null or not motor.terminado():
 		return
 	_gestos.bajar_guardia(arena.modelo_propio)
+	_animador.limpiar()
 	motor.reiniciar()
 	_actualizar()
+	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax), true)
+	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax), true)
 	_empezar_respuesta()
 
 func _cerrar() -> void:
 	if _ocupado or _cerrando or motor == null or not motor.terminado():
 		return
 	_cerrando = true
+	_animador.limpiar()
 	var ganada := motor.fase == MotorDeCombate.Fase.VICTORIA
 	if ganada and _jugador_explorando != null:
 		_jugador_explorando.pv_actuales = motor.jugador.pv

@@ -17,3 +17,7 @@ Informe y verificación: COMBATE_V2_GODOT.md. El antecedente Unity sigue intacto
 ## Ajuste visual posterior del 19/11/2026
 
 HUD agrupado en banda inferior y arena con decorado copiado del lugar real. Nombres compartidos con el mapa; suelo, agua, vegetación y construcciones reutilizados sin duplicar colisiones ni NPC. La exploración conserva su geometría y su cámara se restaura al salir. Ver LAYOUT_Y_ENTORNOS.md.
+
+## Estilo animado y sonido integrado
+
+La distribución del HUD se conserva; marcos pixelados y efectos breves configurables en interfaz/piel_salbruma.tres. Se integró claude 8e86a77 con sonidos provisionales del colega (main no tenía novedades). Reglas v2 y exploración conservadas. Informe: HUD_PIXELADO_Y_ACTUALIZACIONES.md. Todo local, sin push.

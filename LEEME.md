@@ -211,3 +211,7 @@ Qué es provisional en esta adaptación: geometría de la arena, figura encapuch
 ## 2026-11-19 · HUD y fondo del lugar
 
 Se agruparon las acciones abajo y se acercó el encuadre. El duelo v2 ahora copia el entorno real del punto de encuentro: terreno, agua, vegetación y construcciones. Se despeja solo la copia para ver a los combatientes. Las reglas y el mapa original no cambian. Ver LAYOUT_Y_ENTORNOS.md.
+
+## Aspecto animado del HUD v2
+
+El duelo Especialista/Uscita usa marcos pixelados y animaciones breves que no alteran los turnos. Colores, píxel y tiempos: interfaz/piel_salbruma.tres (Inspector); animaciones permite desactivarlas. Se conserva la distribución existente y el fondo del lugar real. Esta presentación es provisional. Ver HUD_PIXELADO_Y_ACTUALIZACIONES.md para actualización remota y verificación.

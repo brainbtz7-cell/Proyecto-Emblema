@@ -14,3 +14,7 @@
 ## 2026-11-19 · HUD y fondo del lugar
 
 Se agruparon las acciones abajo y se acercó el encuadre. El duelo v2 ahora copia el entorno real del punto de encuentro: terreno, agua, vegetación y construcciones. Se despeja solo la copia para ver a los combatientes. Las reglas y el mapa original no cambian. Ver LAYOUT_Y_ENTORNOS.md.
+
+## 2026-11-19 · Estilo animado y actualización remota
+
+Corrección del pedido: se conserva la distribución del HUD y se cambia su aspecto a marcos pixelados, sombras duras y respuesta animada. Paleta y tiempos editables en interfaz/piel_salbruma.tres. Se integra origin/claude 8e86a77 (sonidos provisionales) mediante merge local 117de16. Motor, arena contextual y encargos conservados. Ocho comprobaciones del HUD, 32 de reglas y regresiones gráficas sin fallos. Ver HUD_PIXELADO_Y_ACTUALIZACIONES.md. Sin push.
