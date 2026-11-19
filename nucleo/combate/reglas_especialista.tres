@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ReglasDeCombate" format=3]
+
+[ext_resource type="Script" path="res://nucleo/combate/reglas_de_combate.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+archivo = "res://nucleo/combate/combate_jugable_config.json"
+

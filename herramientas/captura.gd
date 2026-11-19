@@ -10,6 +10,7 @@ var _modo := "vista"
 func _initialize() -> void:
 	var argumentos := OS.get_cmdline_user_args()
 	_salida = argumentos[0]
+	DirAccess.make_dir_recursive_absolute(_salida)
 	if argumentos.size() > 1:
 		_modo = argumentos[1]
 	_correr()
@@ -339,6 +340,8 @@ func _ganar_combate(captura_victoria := "", captura_impacto := "") -> bool:
 
 
 func _encargo(escena: Node, jugador: CharacterBody3D) -> bool:
+	if root.get_node("Interfaz/Combate").has_method("_preparar"):
+		return await _encargo_v2(escena, jugador)
 	var encargos := root.get_node("Encargos")
 	var interfaz := root.get_node("Interfaz")
 	var pescador: Node3D = escena.get_node("Pescador")
@@ -721,3 +724,65 @@ func _guardar(nombre: String) -> void:
 	var ruta := _salida.path_join(nombre + ".png")
 	imagen.save_png(ruta)
 	print("Captura: ", ruta, "  ", imagen.get_size())
+
+
+# Regresión del encargo con el nuevo motor; no altera estadísticas ni recompensas.
+func _victoria_v2(escena: Node, jugador: CharacterBody3D) -> bool:
+	if not await _iniciar_caza(escena, jugador):
+		return false
+	var panel: Control = root.get_node("Interfaz/Combate")
+	panel.motor.tirar = func(caras: int) -> int:
+		return 1 if panel.motor.historial.size() % 2 == 0 else caras
+	for intento in 12:
+		var limite := Time.get_ticks_msec() + 8000
+		while panel._ocupado:
+			await process_frame
+			if Time.get_ticks_msec() > limite:
+				return false
+		if panel.motor.terminado():
+			break
+		panel._accion("atacar")
+	if panel.motor.fase != MotorDeCombate.Fase.VICTORIA:
+		return false
+	panel._cerrar()
+	panel._cerrar()
+	await create_timer(.3).timeout
+	return not panel.visible
+
+func _encargo_v2(escena: Node, jugador: CharacterBody3D) -> bool:
+	var encargos: Node = root.get_node("Encargos")
+	var pescador: Node3D = escena.get_node("Pescador")
+	var encargo: Resource = pescador.encargos[0]
+	if not await _victoria_v2(escena, jugador) or encargos.avance_de(encargo) != 0:
+		push_error("Caza sin encargo activo no debe otorgar lomos.")
+		return false
+	print("ENCARGO_V2: caza sin encargo no otorga lomos")
+	jugador.teletransportar(pescador.global_position + Vector3(-1.2, .3, -1))
+	await _esperar_fisica(8)
+	pescador._al_hablar(jugador)
+	await _esperar(8)
+	var dialogo: Control = root.get_node("Interfaz").dialogo
+	await _accion("interactuar")
+	var opciones: Node = dialogo.get_node("Caja/Columna/Opciones")
+	opciones.get_child(0).pressed.emit()
+	await create_timer(.3).timeout
+	if encargos.estado_de(encargo) != encargos.Estado.ACTIVO:
+		push_error("No se aceptó el encargo.")
+		return false
+	await _guardar("encargo_v2_aceptado")
+	for n in 7:
+		if not await _victoria_v2(escena, jugador) or encargos.avance_de(encargo) != n + 1:
+			push_error("La victoria debe contar exactamente un lomo.")
+			return false
+		print("ENCARGO_V2: avance ", encargos.avance_de(encargo))
+	if encargos.estado_de(encargo) != encargos.Estado.CUMPLIDO:
+		return false
+	pescador._al_hablar(jugador)
+	await _esperar(4)
+	await _guardar("encargo_v2_entrega")
+	await _accion("interactuar")
+	await _accion("interactuar")
+	await create_timer(.3).timeout
+	var exito: bool = encargos.estado_de(encargo) == encargos.Estado.COMPLETADO
+	print("ENCARGO_V2_FINAL: ", exito)
+	return exito

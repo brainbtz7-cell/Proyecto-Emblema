@@ -1,0 +1,206 @@
+{
+  "schema": "proyecto-emblema.playable-battle.v2",
+  "supersedes": "v1: static defense, normalized attack modifier and preparations costing main action",
+  "confirmed": [
+    "opposed_hidden_d20",
+    "base_defense_10",
+    "one_optional_preparation_before_main_action",
+    "guard_plus_2_until_next_own_turn",
+    "gradual_armor_first_piece_in_tutorial",
+    "warrior_level_2_hp_27"
+  ],
+  "prototypeOnly": [
+    "level_training_N_minus_1",
+    "tie_favors_defender",
+    "defensive_naturals_numeric_only",
+    "initiative_fixed_agility",
+    "attribute_weapon_enemy_numbers",
+    "insignia_damage_and_cooldown",
+    "preparation_carryover_stacking"
+  ],
+  "rules": {
+    "training": "level - 1",
+    "attack": "effectiveOffensiveAttribute + weaponAccuracy + training + actionAndStatusBonuses",
+    "defense": "10 + training + sumEquippedArmorAndShield + defensiveBonuses",
+    "hitComparison": ">",
+    "offensiveNaturalOne": "automaticMiss",
+    "offensiveNaturalTwenty": "automaticCritical_maxDamage_interruptConcentration",
+    "defensiveNaturals": "numericOnly",
+    "advantage": "two independent totals, keep higher; no stacking of extra dice",
+    "disadvantage": "two independent totals, keep lower",
+    "cancellation": "advantage and disadvantage cancel per roll independently on each side",
+    "damageAttributeModifier": "floor((effectiveOffensiveAttribute - 10) / 2)",
+    "damage": "max(1, damageDie + weaponFlatDamage + damageAttributeModifier + preparedFlatDamage)",
+    "initiative": "higher effective Agility first, exact tie player; fixed for encounter",
+    "preparationLimitPerOwnTurn": 1,
+    "mainActionLimitPerOwnTurn": 1,
+    "cooldownAvailableTurn": "activationOwnTurn + cooldownOwnTurns + 1",
+    "preparationExpiration": "nextBasicAttempt_hitOrMiss",
+    "guard": {
+      "actionType": "main",
+      "defenseBonus": 2,
+      "expires": "startOfNextOwnTurn",
+      "cooldownOwnTurns": 0,
+      "acceleratesCooldowns": false
+    },
+    "diceVisibility": "hidden_from_player"
+  },
+  "scene": {
+    "region": "Zona 1",
+    "scenario": "Bajíos de Salbruma",
+    "enemyCount": 1,
+    "maxEnemySlots": 3,
+    "initiation": "player_initiated_hunt_of_neutral_fauna",
+    "turnLimit": null
+  },
+  "player": {
+    "id": "player",
+    "race": "Klaimyr",
+    "class": "Guerrero",
+    "variant": "Especialista",
+    "level": 2,
+    "hpMax": 27,
+    "hpInitial": 27,
+    "attributes": {
+      "fuerza": 13,
+      "agilidad": 9,
+      "arcana": 7,
+      "resonancia": 8,
+      "elocuencia": 8
+    },
+    "offensiveAttribute": "fuerza",
+    "defenseBase": 10,
+    "armor": [
+      {
+        "id": "tutorial_piece",
+        "slot": "body",
+        "displayName": "Primera pieza del tutorial",
+        "defense": 1
+      }
+    ],
+    "weapon": {
+      "id": "war_spear",
+      "displayName": "Lanza de guerra",
+      "hands": 2,
+      "accuracy": 2,
+      "damageDice": {
+        "count": 1,
+        "sides": 6
+      },
+      "flatDamage": 1
+    },
+    "abilities": [
+      {
+        "id": "specialist_signature",
+        "slot": 1,
+        "label": "Insignia del Guerrero",
+        "actionType": "preparation",
+        "alwaysEquipped": true,
+        "cooldownOwnTurns": 2,
+        "nextBasic": {
+          "flatDamage": 2
+        },
+        "numberStatus": "prototype"
+      },
+      {
+        "id": "punta_palanca",
+        "slot": 2,
+        "label": "Punta de Palanca",
+        "actionType": "preparation",
+        "cooldownOwnTurns": 2,
+        "nextBasic": {
+          "attackBonus": 2
+        },
+        "penetration": "pending; no effect against unarmored Uscita"
+      }
+    ],
+    "lockedSlots": [
+      3,
+      4
+    ],
+    "passives": [],
+    "expectedDerived": {
+      "training": 1,
+      "attack": 16,
+      "defense": 12,
+      "guardDefense": 14,
+      "basicDamageMin": 3,
+      "basicDamageMax": 8
+    }
+  },
+  "enemy": {
+    "id": "uscita_1",
+    "species": "Uscita",
+    "level": 1,
+    "disposition": "neutral",
+    "hpMax": 12,
+    "hpInitial": 12,
+    "attributes": {
+      "fuerza": 6,
+      "agilidad": 12,
+      "arcana": 2,
+      "resonancia": 5,
+      "elocuencia": 2
+    },
+    "offensiveAttribute": "agilidad",
+    "defenseBase": 10,
+    "armor": [],
+    "weapon": {
+      "id": "hooves",
+      "displayName": "Pezuñas",
+      "accuracy": 0,
+      "damageDice": {
+        "count": 1,
+        "sides": 3
+      },
+      "flatDamage": 0
+    },
+    "abilities": [],
+    "passives": [],
+    "ai": "basic_attack_once_per_own_turn",
+    "expectedDerived": {
+      "training": 0,
+      "attack": 12,
+      "defense": 10,
+      "basicDamageMin": 2,
+      "basicDamageMax": 4
+    }
+  },
+  "armorRoadmap": [
+    {
+      "stage": "tutorial",
+      "operation": "obtain_piece",
+      "pieceDefense": 1,
+      "armorTotal": 1
+    },
+    {
+      "stage": "first_coastal_town",
+      "operation": "obtain_second_piece",
+      "pieceDefense": 1,
+      "armorTotal": 2
+    },
+    {
+      "stage": "second_coastal_town",
+      "operation": "obtain_third_piece",
+      "pieceDefense": 1,
+      "armorTotal": 3
+    },
+    {
+      "stage": "caprine_settlement",
+      "operation": "replace_one_plus1_piece_with_plus2_piece",
+      "armorTotal": 4
+    }
+  ],
+  "rewardMissionAssignments": "pending; roadmap does not grant items at battle start",
+  "result": {
+    "victory": "emitOnVictory_and_sync_existing_player_health",
+    "defeat": "emitOnDefeat",
+    "retry": "fresh_debug_encounter",
+    "rewards": "existing_system_callbacks_only"
+  },
+  "assets": {
+    "arena": "assets/bajios_salbruma_arena.png",
+    "player": "assets/klaimyr_especialista_toon_placeholder.png",
+    "enemy": "assets/uscita_toon_placeholder.png"
+  }
+}

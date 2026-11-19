@@ -1,353 +1,388 @@
 class_name CombateDePrueba
-extends PanelContainer
-## Alterna la decisión del jugador con una respuesta anunciada del rival.
+extends Control
+## Conserva el contrato de encuentros; el Especialista/Uscita usa reglas v2 y arena 3D.
 
 signal terminado(victoria: bool)
 
-const REGLAS := preload("res://nucleo/maniobras_de_combate.gd")
-const INTENCION := REGLAS.Intencion
-const ATAJOS := [&"combate_atacar", &"combate_defender", &"combate_preparar", &"combate_huir"]
-const NOMBRES := ["Atacar", "Defender", "Preparar", "Huir"]
-const GUIAS := [
-	"Tirá para golpear al rival.",
-	"Reducí el daño y dejá listo un golpe certero si el rival embiste.",
-	"Dedicá el turno a asegurar el próximo golpe.",
-	"Terminá el encuentro y volvé a explorar.",
-]
+## Convenciones de prueba y datos del duelo, sin alterar el Documento Maestro.
+@export var reglas: ReglasDeCombate = preload("res://nucleo/combate/reglas_especialista.tres")
+## Duración de lectura entre resultados, independiente del motor.
+@export var pausa_de_resultado := .65
 
 var cerrado_en := -100000
-var _vida_protagonista := 0
-var _vida_rival_actual := 0
-var _vida_rival_maxima := 0
-var _dano_rival := 0
-var _estilo: ManiobrasDeCombate.Estilo
-var _intencion: ManiobrasDeCombate.Intencion
-var _limite_de_turnos := 0
-var _turno := 0
-var _certero_listo := false
-var _en_animacion := false
-var _resuelto := false
-var _victoria := false
-var _modelo_protagonista: Node3D
-var _modelo_rival: Node3D
-var _modelo_caido: Node3D
-var _reposo_del_caido: Transform3D
+var motor: MotorDeCombate
+var arena: ArenaDeCombate
+var _legado: Control
+var _jugador_explorando: Node3D
 var _raton_anterior := Input.MOUSE_MODE_VISIBLE
-var _estilo_de_senal: StyleBoxFlat
-var _animacion_de_vida: Tween
-
-@onready var _estado: Label = $Columna/Cabecera/Estado
-@onready var _relato: Label = $Columna/Relato
-@onready var _nombre: Label = $Columna/Vidas/Rival/Nombre
-@onready var _vida_propia: ProgressBar = $Columna/Vidas/Protagonista/Barra
-@onready var _vida_rival: ProgressBar = $Columna/Vidas/Rival/Barra
-@onready var _cantidad_propia: Label = $Columna/Vidas/Protagonista/Barra/Cantidad
-@onready var _cantidad_rival: Label = $Columna/Vidas/Rival/Barra/Cantidad
-@onready var _senal: PanelContainer = $Columna/Senal
-@onready var _pronostico: Label = $Columna/Senal/Fila/Pronostico
-@onready var _ventaja: Label = $Columna/Senal/Fila/Ventaja
-@onready var _acciones: HBoxContainer = $Columna/Acciones
-@onready var _atacar: Button = $Columna/Acciones/Atacar
-@onready var _defender: Button = $Columna/Acciones/Defender
-@onready var _preparar: Button = $Columna/Acciones/Preparar
-@onready var _huir: Button = $Columna/Acciones/Huir
-@onready var _continuar: Button = $Columna/Continuar
-@onready var _detalle: Label = $Columna/Detalle
-@onready var _gestos: GestosDeCombate = $Gestos
-@onready var _botones: Array[Button] = [_atacar, _defender, _preparar, _huir]
-
+var _ocupado := false
+var _cerrando := false
+var _titulo: Label
+var _resultado: Label
+var _pv_propio: Label
+var _pv_rival: Label
+var _barra_propia: ProgressBar
+var _barra_rival: ProgressBar
+var _atacar: Button
+var _guardia: Button
+var _habilidades: Array[Button] = []
+var _volver: Button
+var _reintentar: Button
+var _ficha: PopupPanel
+var _texto_ficha: RichTextLabel
+var _ficha_propia := true
+var _pestana := 0
+var _gestos: GestosDeCombate
+var _controles: Control
 
 func _ready() -> void:
-	_vida_propia.max_value = REGLAS.VIDA_PROTAGONISTA
-	_estilo_de_senal = _senal.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
-	_senal.add_theme_stylebox_override(&"panel", _estilo_de_senal)
-	_atacar.pressed.connect(_al_atacar)
-	_defender.pressed.connect(_al_defender)
-	_preparar.pressed.connect(_al_preparar)
-	_huir.pressed.connect(_al_huir)
-	_continuar.pressed.connect(_cerrar)
-	for boton in _botones:
-		boton.focus_entered.connect(_mostrar_detalle.bind(boton))
-		boton.mouse_entered.connect(_mostrar_detalle.bind(boton))
-		boton.mouse_exited.connect(_restaurar_detalle)
-	Interfaz.dispositivo_cambiado.connect(_actualizar_atajos)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	theme = preload("res://interfaz/tema.tres")
+	arena = get_node("Arena")
+	arena.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_gestos = GestosDeCombate.new()
+	arena.escenario.add_child(_gestos)
+	_construir_hud()
+	hide()
 
+func _caja(padre: Node, posicion: Vector2, tamano: Vector2, ancla: Vector2) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	padre.add_child(panel)
+	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	panel.anchor_left = ancla.x
+	panel.anchor_right = ancla.x
+	panel.anchor_top = ancla.y
+	panel.anchor_bottom = ancla.y
+	panel.offset_left = posicion.x
+	panel.offset_top = posicion.y
+	panel.offset_right = posicion.x + tamano.x
+	panel.offset_bottom = posicion.y + tamano.y
+	panel.custom_minimum_size = tamano
+	var fondo := panel.get_theme_stylebox("panel").duplicate() as StyleBox
+	fondo.content_margin_left = 10
+	fondo.content_margin_right = 10
+	fondo.content_margin_top = 8
+	fondo.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", fondo)
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 4)
+	panel.add_child(columna)
+	return columna
 
-func _unhandled_input(evento: InputEvent) -> void:
-	if not visible or _en_animacion or _resuelto or evento.is_echo():
-		return
-	for i in ATAJOS.size():
-		if evento.is_action_pressed(ATAJOS[i]):
-			get_viewport().set_input_as_handled()
-			if not _botones[i].disabled:
-				_botones[i].pressed.emit()
-			return
+func _etiqueta(padre: Node, texto: String, fuente := 17) -> Label:
+	var etiqueta := Label.new()
+	etiqueta.text = texto
+	etiqueta.add_theme_font_size_override("font_size", fuente)
+	padre.add_child(etiqueta)
+	return etiqueta
 
+func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Button:
+	var boton := Button.new()
+	boton.text = texto
+	boton.custom_minimum_size = tamano
+	padre.add_child(boton)
+	boton.add_theme_font_size_override("font_size", 14)
+	for estado in ["normal", "hover", "pressed", "disabled"]:
+		var fondo := boton.get_theme_stylebox(estado).duplicate() as StyleBox
+		fondo.content_margin_left = 6
+		fondo.content_margin_right = 6
+		fondo.content_margin_top = 4
+		fondo.content_margin_bottom = 4
+		boton.add_theme_stylebox_override(estado, fondo)
+	boton.pressed.connect(accion)
+	return boton
 
-func iniciar(
-	protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
-	estilo: ManiobrasDeCombate.Estilo, limite := 0
-) -> void:
-	_modelo_protagonista = protagonista
-	_modelo_rival = rival
-	_estilo = estilo
-	_dano_rival = dano
-	_limite_de_turnos = limite
-	_vida_protagonista = REGLAS.VIDA_PROTAGONISTA
-	_vida_rival_actual = vida
-	_vida_rival_maxima = vida
-	_turno = 0
-	_certero_listo = false
-	_resuelto = false
-	_estado.remove_theme_color_override(&"font_color")
+func _construir_hud() -> void:
+	_controles = Control.new()
+	add_child(_controles)
+	_controles.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_controles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var turno := _caja(_controles, Vector2(24, 20), Vector2(230, 60), Vector2.ZERO)
+	_titulo = _etiqueta(turno, "Turno")
+	_etiqueta(turno, "Bajíos de Salbruma", 13)
+	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
+	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
+	_pv_rival = _etiqueta(enemigo, "", 13)
+	_barra_rival = ProgressBar.new()
+	_barra_rival.show_percentage = false
+	_barra_rival.custom_minimum_size.y = 8
+	enemigo.add_child(_barra_rival)
+	var inspeccion := _boton(_controles, "i", _abrir_ficha.bind(false), Vector2(24, 22))
+	inspeccion.anchor_left = 1
+	inspeccion.anchor_right = 1
+	inspeccion.offset_left = -57
+	inspeccion.offset_right = -33
+	inspeccion.offset_top = 28
+	inspeccion.offset_bottom = 50
+	inspeccion.tooltip_text = "Inspeccionar Uscita · clic derecho o I"
+	var jugador := _caja(_controles, Vector2(24, -146), Vector2(260, 120), Vector2(0, 1))
+	_etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
+	_pv_propio = _etiqueta(jugador, "", 14)
+	_barra_propia = ProgressBar.new()
+	_barra_propia.show_percentage = false
+	_barra_propia.custom_minimum_size.y = 9
+	jugador.add_child(_barra_propia)
+	var acciones := HBoxContainer.new()
+	_controles.add_child(acciones)
+	acciones.anchor_left = .5
+	acciones.anchor_right = .5
+	acciones.anchor_top = 1
+	acciones.anchor_bottom = 1
+	acciones.offset_left = -215
+	acciones.offset_right = 327
+	acciones.offset_top = -126
+	acciones.offset_bottom = -26
+	acciones.add_theme_constant_override("separation", 8)
+	_atacar = _boton(acciones, "Atacar", _accion.bind("atacar"), Vector2(105, 72))
+	_guardia = _boton(acciones, "Guardia", _accion.bind("guardia"), Vector2(105, 72))
+	_atacar.size_flags_vertical = Control.SIZE_SHRINK_END
+	_guardia.size_flags_vertical = Control.SIZE_SHRINK_END
+	var casillas := GridContainer.new()
+	casillas.columns = 2
+	casillas.add_theme_constant_override("h_separation", 8)
+	casillas.add_theme_constant_override("v_separation", 8)
+	acciones.add_child(casillas)
+	for i in 4:
+		var boton := _boton(casillas, "", _preparar.bind(i + 1), Vector2(154, 40))
+		boton.add_theme_font_size_override("font_size", 12)
+		_habilidades.append(boton)
+		if i == 0:
+			var fondo := StyleBoxFlat.new()
+			fondo.bg_color = Color("654931")
+			fondo.border_color = Color("d8bb83")
+			fondo.set_border_width_all(1)
+			fondo.set_corner_radius_all(5)
+			boton.add_theme_stylebox_override("normal", fondo)
+	var ficha := _boton(_controles, "Ficha", _abrir_ficha.bind(true), Vector2(92, 38))
+	ficha.anchor_left = 1
+	ficha.anchor_right = 1
+	ficha.anchor_top = 1
+	ficha.anchor_bottom = 1
+	ficha.offset_left = -116
+	ficha.offset_right = -24
+	ficha.offset_top = -65
+	ficha.offset_bottom = -27
+	var resumen := _caja(_controles, Vector2(-280, -190), Vector2(560, 45), Vector2(.5, 1))
+	_resultado = _etiqueta(resumen, "", 15)
+	_resultado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var finales := HBoxContainer.new()
+	_controles.add_child(finales)
+	finales.anchor_left = .5
+	finales.anchor_right = .5
+	finales.anchor_top = .55
+	finales.anchor_bottom = .55
+	finales.offset_left = -150
+	_reintentar = _boton(finales, "Reintentar", _reiniciar, Vector2(145, 42))
+	_volver = _boton(finales, "Volver al sendero", _cerrar, Vector2(170, 42))
+	_ficha = PopupPanel.new()
+	add_child(_ficha)
+	var contenido := VBoxContainer.new()
+	_ficha.add_child(contenido)
+	var pestanas := HBoxContainer.new()
+	contenido.add_child(pestanas)
+	for i in 3:
+		_boton(pestanas, ["Estadísticas", "Equipo", "Pasivas"][i], _cambiar_pestana.bind(i), Vector2(120, 35))
+	_texto_ficha = RichTextLabel.new()
+	_texto_ficha.custom_minimum_size = Vector2(480, 350)
+	_texto_ficha.bbcode_enabled = true
+	contenido.add_child(_texto_ficha)
+	_boton(contenido, "Cerrar", _ficha.hide, Vector2(100, 38))
 
-	_nombre.text = nombre
-	_vida_rival.max_value = vida
-	_acciones.show()
-	_senal.show()
-	_detalle.show()
-	_continuar.hide()
-	_bloquear_acciones(true)
-	_actualizar_vida(true)
-	_actualizar_certero()
-	_mostrar_senal("Tirada de iniciativa", Color("b9c3d9"))
+func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
+		estilo: ManiobrasDeCombate.Estilo, limite := 0) -> void:
+	_cerrando = false
 	_raton_anterior = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_jugador_explorando = protagonista.get_parent() as Node3D
+	if estilo != ManiobrasDeCombate.Estilo.USCITA:
+		# Otros encuentros mantienen sus valores provisionales hasta definir sus fichas v2.
+		if _legado == null:
+			_legado = load("res://interfaz/combate_legacy.tscn").instantiate()
+			add_child(_legado)
+			_legado.terminado.connect(_cerrar_legado)
+		arena.hide()
+		_controles.hide()
+		show()
+		_legado.iniciar(protagonista, rival, nombre, vida, dano, estilo, limite)
+		return
+	arena.show()
+	_controles.show()
 	show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	arena.presentar(protagonista, rival)
+	var datos := reglas.leer()
+	if _jugador_explorando != null:
+		datos.player.hpInitial = _jugador_explorando.pv_actuales
+	motor = MotorDeCombate.new(reglas, datos)
+	_actualizar()
+	_empezar_respuesta()
 
-	var iniciativa_propia := randi_range(1, 20)
-	var iniciativa_rival := randi_range(1, 20)
-	var actuas_primero := iniciativa_propia >= iniciativa_rival
-	var primero := "Vos primero." if actuas_primero else "%s se adelanta." % nombre
-	var relato := "Tiradas de iniciativa · Vos %d / Rival %d. %s" % [iniciativa_propia, iniciativa_rival, primero]
-	_estado.text = "Iniciativa"
-	_relato.text = relato
-	await get_tree().create_timer(0.38).timeout
-	if not actuas_primero:
-		relato += "\n" + await _ataque_rival(false, INTENCION.GOLPE)
-	_mostrar_turno(relato, _atacar)
-
-
-func _al_atacar() -> void:
-	if _resuelto or _en_animacion:
+func _actualizar() -> void:
+	if motor == null:
 		return
-	_bloquear_acciones(true)
-	var certero := _certero_listo
-	_certero_listo = false
-	_actualizar_certero()
-	_estado.text = "Golpe certero" if certero else "Tu ataque"
-	_relato.text = ""
-	var tirada := randi_range(1, 20)
-	var dano := REGLAS.ataque_propio(tirada, certero, _intencion)
-	var protegido := not certero and _intencion == INTENCION.CORAZA
-	var fuerza := 1.33 if certero else 1.0
-	await _gestos.golpear(_modelo_protagonista, _modelo_rival, dano, protegido, _danar_rival.bind(dano), fuerza)
-	var relato := "Tu ataque · %d → falla." % tirada
-	if certero:
-		relato = "Golpe certero · %d de daño." % dano
-	elif dano > 0:
-		relato = "Tu ataque · %d → %d de daño." % [tirada, dano]
-		if protegido:
-			relato += " La coraza lo reduce." if _estilo == REGLAS.Estilo.ACORAZADO else " La guardia lo reduce."
-	if _vida_rival_actual == 0:
-		await _resolver("Victoria", relato, true, _modelo_rival)
+	var nombres := ["Tu turno", "Turno del Uscita", "Resolviendo", "Victoria", "Derrota"]
+	_titulo.text = nombres[motor.fase]
+	_resultado.text = motor.ultimo_mensaje
+	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
+	_pv_rival.text = "%s · Nivel 1\nPV %d / %d" % [motor.rival.datos.species, motor.rival.pv, motor.rival.datos.hpMax]
+	_barra_propia.max_value = motor.jugador.datos.hpMax
+	_barra_propia.value = motor.jugador.pv
+	_barra_rival.max_value = motor.rival.datos.hpMax
+	_barra_rival.value = motor.rival.pv
+	_atacar.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
+	_guardia.disabled = _atacar.disabled
+	for i in 4:
+		var opcion := motor.jugador.habilidad(i + 1)
+		var estado := "Habilidad %d" % (i + 1)
+		if motor.jugador.preparados.has(i + 1):
+			estado += " · Lista"
+		elif motor.jugador.espera(i + 1) > 0:
+			estado += " · CD"
+		_habilidades[i].text = ("G · " if i == 0 else "") + estado + "\n" + str(opcion.get("label", "Sin equipar"))
+		_habilidades[i].disabled = _ocupado or not motor.puede_preparar(i + 1)
+	if _ficha.visible:
+		_refrescar_ficha()
+	_reintentar.visible = motor.terminado()
+	_volver.visible = motor.terminado()
+
+func _preparar(casilla: int) -> void:
+	if _ocupado or _ficha.visible:
+		return
+	motor.preparar(casilla)
+	_actualizar()
+
+func _accion(accion: String) -> void:
+	if _ocupado or _ficha.visible or motor == null:
+		return
+	var aceptada := motor.atacar() if accion == "atacar" else motor.cubrirse()
+	if not aceptada:
+		return
+	_ocupado = true
+	_actualizar()
+	if accion == "atacar":
+		var golpe: Dictionary = motor.historial.back()
+		await _gestos.golpear(arena.modelo_propio, arena.modelo_rival, int(golpe.dano), false, func() -> void: pass)
 	else:
-		await _turno_de_rival(relato, false, _atacar)
+		await _gestos.defender(arena.modelo_propio)
+	await get_tree().create_timer(pausa_de_resultado).timeout
+	await _esperar_ficha()
+	motor.avanzar()
+	_ocupado = false
+	_actualizar()
+	_empezar_respuesta()
 
-
-func _al_defender() -> void:
-	if _resuelto or _en_animacion:
+func _empezar_respuesta() -> void:
+	if motor.fase != MotorDeCombate.Fase.RIVAL:
 		return
-	_bloquear_acciones(true)
-	_estado.text = "En guardia"
-	_relato.text = "Te preparás para recibir el golpe."
-	await _gestos.defender(_modelo_protagonista)
-	await _turno_de_rival(_relato.text, true, _defender)
+	_ocupado = true
+	_actualizar()
+	await get_tree().create_timer(pausa_de_resultado).timeout
+	await _esperar_ficha()
+	motor.responder()
+	_actualizar()
+	var golpe: Dictionary = motor.historial.back()
+	await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
+	await get_tree().create_timer(pausa_de_resultado).timeout
+	await _esperar_ficha()
+	motor.avanzar()
+	_ocupado = false
+	_actualizar()
 
-
-func _al_preparar() -> void:
-	if _resuelto or _en_animacion or _certero_listo:
+func _reiniciar() -> void:
+	if _ocupado or motor == null or not motor.terminado():
 		return
-	_certero_listo = true
-	_bloquear_acciones(true)
-	_actualizar_certero()
-	_estado.text = "Preparás el ataque"
-	_relato.text = "Tu próximo golpe es certero."
-	await _gestos.alistar(_modelo_protagonista, -0.16, "Listo", Color("96e3d3"))
-	await _turno_de_rival(_relato.text, false, _atacar)
-
-
-func _al_huir() -> void:
-	if not _resuelto and not _en_animacion:
-		await _resolver("Huida", "Terminaste el encuentro.", false)
-
-
-func _turno_de_rival(relato: String, defendido: bool, foco: Button) -> void:
-	_estado.text = "Turno rival"
-	_relato.text = relato
-	var respuesta := await _respuesta_rival(defendido)
-	relato += "\n" + respuesta
-	_gestos.bajar_guardia(_modelo_protagonista)
-	if _vida_protagonista == 0:
-		await _resolver("Derrota", relato, false, _modelo_protagonista)
-	elif _limite_de_turnos > 0 and _turno >= _limite_de_turnos:
-		await _resolver("Se acabaron los turnos", relato, false)
-	else:
-		_mostrar_turno(relato, foco)
-
-
-func _respuesta_rival(defendido: bool) -> String:
-	match _intencion:
-		INTENCION.CARGA:
-			await _gestos.alistar(_modelo_rival, 0.30, "Carga", Color("f5b36d"))
-			return "El rival carga la embestida."
-		INTENCION.CORAZA:
-			await _gestos.alistar(_modelo_rival, -0.25, "Cubierto", Color("b9c3d9"))
-			return "El rival se cubre y cambia de postura."
-		_:
-			return await _ataque_rival(defendido, _intencion)
-
-
-func _ataque_rival(defendido: bool, maniobra: ManiobrasDeCombate.Intencion) -> String:
-	var fuerte := maniobra == INTENCION.EMBESTIDA
-	var tirada := randi_range(1, 20)
-	var dano := REGLAS.ataque_rival(tirada, _dano_rival, defendido, maniobra)
-	var fuerza := 1.64 if fuerte else 1.0
-	await _gestos.golpear(_modelo_rival, _modelo_protagonista, dano, defendido, _danar_protagonista.bind(dano), fuerza)
-	var tipo := "Embestida" if fuerte else "Ataque rival"
-	if fuerte and defendido:
-		_certero_listo = true
-		return "%s · %d de daño. Golpe certero listo." % [tipo, dano] if dano > 0 else "%s esquivada. Golpe certero listo." % tipo
-	if dano == 0:
-		return "%s · %d → falla." % [tipo, tirada]
-	var detalle := " (bloqueado en parte)" if defendido else ""
-	return "%s · %d → %d de daño%s." % [tipo, tirada, dano, detalle]
-
-
-func _mostrar_turno(relato: String, foco: Button) -> void:
-	_turno += 1
-	_intencion = REGLAS.intencion_de(_estilo, _turno)
-	var numero := "%d / %d" % [_turno, _limite_de_turnos] if _limite_de_turnos > 0 else str(_turno)
-	_estado.text = "Turno %s · Elegí una acción" % numero
-	_relato.text = relato
-	_actualizar_certero()
-	_anunciar_rival()
-	_bloquear_acciones(false)
-	var elegido := _atacar if foco.disabled else foco
-	elegido.grab_focus()
-	_mostrar_detalle(elegido)
-
-
-func _anunciar_rival() -> void:
-	match _intencion:
-		INTENCION.CARGA:
-			_mostrar_senal("Rival · Carga para el próximo turno", Color("eac891"))
-			_modelo_rival.rotation.x = 0.14
-		INTENCION.EMBESTIDA:
-			_mostrar_senal("Rival · Embestida. Defendé para contraatacar", Color("ffb28b"))
-			_modelo_rival.rotation.x = 0.30
-		INTENCION.CORAZA:
-			var postura := "Coraza" if _estilo == REGLAS.Estilo.ACORAZADO else "Guardia"
-			_mostrar_senal("Rival · %s. Reduce los golpes normales" % postura, Color("b9c3d9"))
-			_modelo_rival.rotation.x = -0.23
-		_:
-			_mostrar_senal("Rival · Ataque rápido", Color("ebd9b0"))
-			_modelo_rival.rotation.x = 0.0
-
-
-func _mostrar_senal(texto: String, color: Color) -> void:
-	_pronostico.text = texto
-	_pronostico.add_theme_color_override(&"font_color", color)
-	_estilo_de_senal.border_color = color.darkened(0.30)
-	_estilo_de_senal.bg_color = Color("1b252d").lerp(color, 0.10)
-
-
-func _actualizar_certero() -> void:
-	_actualizar_atajos()
-	_atacar.theme_type_variation = &"BotonPrincipal" if _certero_listo else &"Button"
-	_ventaja.visible = _certero_listo
-
-
-func _actualizar_atajos() -> void:
-	for i in _botones.size():
-		var etiqueta: String = "Golpe certero" if i == 0 and _certero_listo else NOMBRES[i]
-		var tecla: String = Interfaz.tecla(ATAJOS[i], false)
-		_botones[i].text = etiqueta if Interfaz.con_mando else "%s · %s" % [tecla, etiqueta]
-	var confirmar: String = Interfaz.tecla(&"ui_accept", Interfaz.con_mando)
-	_continuar.text = "%s   Volver a explorar" % confirmar
-
-
-func _mostrar_detalle(boton: Button) -> void:
-	if _en_animacion or _resuelto or boton.disabled:
-		return
-	_detalle.text = "Acierta y atraviesa la protección del rival." if boton == _atacar and _certero_listo else GUIAS[_botones.find(boton)]
-
-
-func _restaurar_detalle() -> void:
-	var foco := get_viewport().gui_get_focus_owner() as Button
-	if foco in _botones:
-		_mostrar_detalle(foco)
-
-
-func _resolver(resultado: String, relato: String, victoria: bool, caido: Node3D = null) -> void:
-	_resuelto = true
-	_victoria = victoria
-	_estado.text = resultado
-	_estado.add_theme_color_override(&"font_color", Color("9cceac") if victoria else Color("f0c69a"))
-	_relato.text = relato
-	_gestos.bajar_guardia(_modelo_protagonista)
-	_modelo_rival.rotation.x = 0.0
-	if caido:
-		_modelo_caido = caido
-		_reposo_del_caido = caido.transform
-		await _gestos.caer(caido)
-	_senal.hide()
-	_acciones.hide()
-	_detalle.hide()
-	_continuar.show()
-	_continuar.grab_focus()
-
-
-func _bloquear_acciones(bloqueadas: bool) -> void:
-	_en_animacion = bloqueadas
-	for boton in _botones:
-		boton.disabled = bloqueadas
-	_preparar.disabled = bloqueadas or _certero_listo
-	if bloqueadas:
-		_detalle.text = ""
-
-
-func _actualizar_vida(inmediata := false) -> void:
-	if _animacion_de_vida and _animacion_de_vida.is_valid():
-		_animacion_de_vida.kill()
-	if inmediata:
-		_vida_propia.value = _vida_protagonista
-		_vida_rival.value = _vida_rival_actual
-	else:
-		_animacion_de_vida = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD)
-		_animacion_de_vida.tween_property(_vida_propia, "value", float(_vida_protagonista), 0.22)
-		_animacion_de_vida.tween_property(_vida_rival, "value", float(_vida_rival_actual), 0.22)
-	_cantidad_propia.text = "%d/%d" % [_vida_protagonista, REGLAS.VIDA_PROTAGONISTA]
-	_cantidad_rival.text = "%d/%d" % [_vida_rival_actual, _vida_rival_maxima]
-
-
-func _danar_protagonista(dano: int) -> void:
-	_vida_protagonista = maxi(_vida_protagonista - dano, 0)
-	_actualizar_vida()
-
-
-func _danar_rival(dano: int) -> void:
-	_vida_rival_actual = maxi(_vida_rival_actual - dano, 0)
-	_actualizar_vida()
-
+	_gestos.bajar_guardia(arena.modelo_propio)
+	motor.reiniciar()
+	_actualizar()
+	_empezar_respuesta()
 
 func _cerrar() -> void:
+	if _ocupado or _cerrando or motor == null or not motor.terminado():
+		return
+	_cerrando = true
+	var ganada := motor.fase == MotorDeCombate.Fase.VICTORIA
+	if ganada and _jugador_explorando != null:
+		_jugador_explorando.pv_actuales = motor.jugador.pv
+	arena.limpiar()
+	_ficha.hide()
 	cerrado_en = Time.get_ticks_msec()
-	if is_instance_valid(_modelo_caido):
-		_modelo_caido.transform = _reposo_del_caido
-	_modelo_caido = null
-	_modelo_protagonista = null
-	_modelo_rival = null
-	Input.mouse_mode = _raton_anterior
 	hide()
-	terminado.emit(_victoria)
+	Input.mouse_mode = _raton_anterior
+	terminado.emit(ganada)
+
+func _cerrar_legado(ganada: bool) -> void:
+	cerrado_en = Time.get_ticks_msec()
+	hide()
+	terminado.emit(ganada)
+
+func _abrir_ficha(propia: bool) -> void:
+	if motor == null:
+		return
+	_ficha_propia = propia
+	_pestana = 0
+	_refrescar_ficha()
+	_ficha.popup_centered()
+
+func _cambiar_pestana(indice: int) -> void:
+	_pestana = indice
+	_refrescar_ficha()
+
+func _refrescar_ficha() -> void:
+	var actor := motor.jugador if _ficha_propia else motor.rival
+	var texto := "[b]%s[/b]\nNivel %d · PV %d / %d\n\n" % ["Portavoz · Especialista" if _ficha_propia else actor.datos.species, actor.datos.level, actor.pv, actor.datos.hpMax]
+	if _pestana == 0:
+		for atributo: String in actor.datos.attributes:
+			texto += "%s: %d\n" % [atributo.capitalize(), actor.atributo(atributo)]
+			for bono: Dictionary in actor.datos.get("permanentBonuses", []):
+				if bono.attribute == atributo:
+					texto += "  %s: %+d\n" % [bono.source, bono.amount]
+		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
+		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
+		texto += "\nEstados: %s\n" % ("Guardia" if actor.guardia > 0 else "Ninguno")
+		for casilla: int in actor.preparados:
+			texto += actor.habilidad(casilla).label + " preparada\n"
+	elif _pestana == 1:
+		texto += "Arma: %s\n" % actor.datos.weapon.displayName
+		for pieza: Dictionary in actor.datos.armor:
+			texto += "%s: +%d Defensa\n" % [pieza.displayName, pieza.defense]
+		texto += "\nArmadura total: +%d Defensa" % actor.armadura()
+	else:
+		texto += "Pasivas: ninguna en este encuentro.\n\n"
+		for habilidad: Dictionary in actor.datos.abilities:
+			var efecto: Dictionary = habilidad.get("nextBasic", {})
+			texto += "%s · preparación adicional\n" % habilidad.label
+			texto += "Siguiente intento básico: +%d Ataque, +%d daño.\n" % [efecto.get("attackBonus", 0), efecto.get("flatDamage", 0)]
+			texto += "CD %d · disponible turno propio %d (actual %d)\n\n" % [habilidad.cooldownOwnTurns, int(actor.disponibles.get(int(habilidad.slot), actor.turno)), actor.turno]
+	_texto_ficha.text = texto
+
+func _esperar_ficha() -> void:
+	while _ficha.visible:
+		await get_tree().process_frame
+
+func _tarjeta_rival(evento: InputEvent) -> void:
+	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_RIGHT:
+		_abrir_ficha(false)
+
+func _gui_input(evento: InputEvent) -> void:
+	if motor == null or not visible or not arena.visible:
+		return
+	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_RIGHT:
+		var punto := arena.camara.unproject_position(arena.modelo_rival.global_position + Vector3.UP * .6) * arena.stretch_shrink
+		if evento.position.distance_to(punto) < 85:
+			_abrir_ficha(false)
+
+func _unhandled_key_input(evento: InputEvent) -> void:
+	if not visible or motor == null or _ocupado or evento.is_echo() or _legado != null and _legado.visible:
+		return
+	if evento.is_action_pressed("combate_atacar"):
+		_accion("atacar")
+	elif evento.is_action_pressed("combate_defender"):
+		_accion("guardia")
+	elif evento.is_action_pressed("combate_preparar"):
+		_preparar(1)
+	elif evento.is_action_pressed("combate_huir"):
+		_preparar(2)
+	elif evento is InputEventKey and evento.pressed and evento.keycode == KEY_I:
+		_abrir_ficha(false)
+	else:
+		return
+	get_viewport().set_input_as_handled()

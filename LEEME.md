@@ -192,3 +192,9 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 - Las reglas para las IA están en `AGENTS.md` (Claude las lee vía `CLAUDE.md`).
 - Los modelos originales de `arte_fuente/personajes/originales/` no están en
   Git por su tamaño; el juego usa los de `exportaciones/`.
+
+## Adaptación local · 19/11/2026
+
+El creador eligió continuar en Godot. El duelo Especialista/Uscita ahora usa las reglas v2 ya acordadas y una arena 3D con Portavoz suroeste y rival noreste. 1 Atacar, 2 Guardia, 3 Insignia y 4 Punta; una preparación opcional antes de la acción principal. Los otros rivales conservan por ahora el combate provisional descrito arriba. Ver COMBATE_V2_GODOT.md y ESTADO_Y_PROXIMOS_PASOS.md para distinguir qué se migró y qué sigue pendiente.
+
+Qué es provisional en esta adaptación: geometría de la arena, figura encapuchada existente y magnitudes operativas del JSON v2. No se consolidó canon ni se modificó el Documento Maestro.

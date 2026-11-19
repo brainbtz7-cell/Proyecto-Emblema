@@ -5,7 +5,8 @@ extends CharacterBody3D
 ## Todos los valores se pueden ajustar en el Inspector sin tocar el código.
 ## Cómo se ve y cómo se anima lo decide la figura (ver figura.gd).
 
-@export var nivel_de_prueba := 1
+@export var nivel_de_prueba := 2
+var pv_actuales := -1
 
 @export_group("Movimiento")
 ## Velocidad máxima al caminar, en metros por segundo.
@@ -60,6 +61,8 @@ var _ultimo_lugar_seguro := Vector3.ZERO
 
 
 func _ready() -> void:
+	if pv_actuales < 0:
+		pv_actuales = int((preload("res://nucleo/combate/reglas_especialista.tres") as ReglasDeCombate).leer().player.hpInitial)
 	_ultimo_lugar_seguro = global_position
 
 
@@ -76,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = maxf(velocity.y - _gravedad() * delta, -velocidad_maxima_de_caida)
 
 	# Durante un diálogo o combate, el protagonista no responde a los controles.
-	var libre := not Interfaz.ocupada()
+	var libre: bool = not Interfaz.ocupada()
 
 	_memoria -= delta
 	if libre and Input.is_action_just_pressed("saltar"):

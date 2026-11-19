@@ -210,3 +210,7 @@ a mano o en el editor, pero entonces el generador queda desactualizado.
 - Prefiere que se avance y se le muestre el resultado con capturas antes que
   responder preguntas; solo preguntarle lo que de verdad sea decisión suya.
 - Sigue la sesión también desde el teléfono (Remote Control activado).
+
+## Actualización local · 19/11/2026
+
+El frente actual es la adaptación del duelo Especialista/Uscita a nuestras reglas previas, conservando Godot y la exploración 3D por decisión del creador. Este anexo sustituye para Uscita las reglas de preparación que consume turno, defensa que reduce daño e iniciativa aleatoria descritas arriba. Los demás encuentros permanecen legacy. Punto de reanudación: ESTADO_Y_PROXIMOS_PASOS.md. Detalles y pruebas: COMBATE_V2_GODOT.md. Sin push ni cambios de canon.
