@@ -45,35 +45,74 @@ func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
 		await vuelta.finished
 
 
-## Corte a dos manos, con carga alta o lateral según la acción.
-func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, lateral: bool,
+## El mandoble cruza el frente en un arco. El hacha cae por encima del hombro.
+func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, alternado: bool,
 		intenso: bool, al_impactar: Callable) -> void:
-	var p := ArmaDelGuerrero.Postura
+	var hacha := arma.id == "war_axe"
+	var lado := -1.0 if alternado else 1.0
 	var origen := atacante.position
+	var rotacion := atacante.rotation
 	var diferencia := blanco.position - origen
-	var direccion := Vector3(diferencia.x, 0, diferencia.z).normalized()
-	var carga := .42 if intenso else .31
-	var avance := .21 if lateral else .25
-	var contacto := blanco.position - direccion * arma.alcance()
-	contacto.y = lerpf(origen.y, blanco.position.y, .75)
-	arma.colocar(p.GANCHO if lateral else p.ALZAR, carga)
-	var gesto := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	gesto.tween_property(atacante, "position", origen - direccion * .20, carga)
-	gesto.tween_property(atacante, "rotation:z", -.14 if lateral else .05, carga)
-	await gesto.finished
-	var pose_de_contacto := p.BARRIDO if lateral else p.CORTE
-	arma.colocar(pose_de_contacto, avance)
-	var giro := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	giro.tween_property(atacante, "position", contacto, avance)
-	giro.tween_property(atacante, "rotation:z", .18, avance)
-	await giro.finished
-	arma.colocar(pose_de_contacto)
-	al_impactar.call()
-	arma.colocar(arma.reposo(), .34)
+	var horizontal := Vector3(diferencia.x, 0, diferencia.z)
+	var avance := minf(horizontal.length(), maxf(horizontal.length() - arma.alcance(), 0.0))
+	var marca := origen + horizontal.normalized() * avance
+	marca.y = lerpf(origen.y, blanco.position.y, .75)
+
+	var alzar := 138.0 if hacha else 116.0
+	var impacto := 10.0 if hacha else 0.0
+	var terminar := -46.0 if hacha else -106.0
+	var carga := (.43 if hacha else .36) + (.10 if intenso else 0.0)
+	var descenso := .18 if hacha else .24
+	var continuar := .27 if hacha else .23
+	var arco := _posar_corte.bind(arma, atacante, rotacion, hacha, lado)
+
+	# Se acerca mientras alza el arma. El cuerpo ya está cerca al barrer con el filo.
+	_aplicar_agarre_corte(alzar, arma, hacha, lado, carga)
+	var preparar := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	preparar.tween_property(atacante, "position", marca, carga)
+	preparar.tween_property(atacante, "rotation", _rotacion_de_corte(rotacion, alzar, hacha, lado), carga)
+	await preparar.finished
+
+	var golpe := create_tween()
+	golpe.tween_method(arco, alzar, impacto, descenso).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	golpe.tween_callback(al_impactar)
+	golpe.tween_method(arco, impacto, terminar, continuar).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await golpe.finished
+
+	var regreso := .40 if hacha else .34
+	arma.colocar(arma.reposo(), regreso)
 	var vuelta := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	vuelta.tween_property(atacante, "position", origen, .34)
-	vuelta.tween_property(atacante, "rotation:z", 0.0, .34)
+	vuelta.tween_property(atacante, "position", origen, regreso)
+	vuelta.tween_property(atacante, "rotation", rotacion, regreso)
 	await vuelta.finished
+
+
+func _posar_corte(angulo: float, arma: ArmaDelGuerrero, atacante: Node3D,
+		rotacion: Vector3, hacha: bool, lado: float) -> void:
+	atacante.rotation = _rotacion_de_corte(rotacion, angulo, hacha, lado)
+	_aplicar_agarre_corte(angulo, arma, hacha, lado)
+
+
+func _aplicar_agarre_corte(angulo: float, arma: ArmaDelGuerrero, hacha: bool, lado: float,
+		segundos := 0.0) -> void:
+	var a := deg_to_rad(angulo)
+	if hacha:
+		var eje := Vector3(.17 * lado, sin(a), -cos(a)).normalized()
+		var centro := Vector3(.22 * lado, .42 + maxf(sin(a), 0.0) * .32, -.23 - cos(a) * .13)
+		var filo := Vector3(0, -cos(a), -sin(a))
+		arma.orientar_corte(centro, eje, filo, segundos)
+	else:
+		var eje := Vector3(sin(a) * lado, .08 + sin(a) * .29, -cos(a)).normalized()
+		var centro := Vector3(sin(a) * lado * .18, .34 + sin(a) * .13, -.34)
+		var filo := Vector3(-cos(a) * lado, 0, -sin(a))
+		arma.orientar_corte(centro, eje, filo, segundos)
+
+
+func _rotacion_de_corte(reposo: Vector3, angulo: float, hacha: bool, lado: float) -> Vector3:
+	var a := deg_to_rad(angulo)
+	if hacha:
+		return reposo + Vector3(-.17 * cos(a), -.12 * lado, -.09 * sin(a) * lado)
+	return reposo + Vector3(0, -.32 * a * lado, .10 * sin(a) * lado)
 
 
 func impacto_de_ensayo(atacante: Node3D, blanco: Node3D) -> void:

@@ -104,8 +104,8 @@ func reproducir(indice: int) -> void:
 		await get_tree().create_timer(.40).timeout
 	for i in golpes:
 		if _arma.pesada():
-			var lateral := _arma.id == "war_axe" or i % 2 != 0
-			await _gestos.corte(_arma, _figura, _blanco, lateral, intenso, _impacto)
+			var alternado := i % 2 != 0
+			await _gestos.corte(_arma, _figura, _blanco, alternado, intenso, _impacto)
 		else:
 			await _gestos.estocada(_arma, _figura, _blanco, 0, intenso, bajo, _sin_accion, rapido or i > 0, true)
 		if i + 1 < golpes:

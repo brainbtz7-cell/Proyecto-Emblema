@@ -84,3 +84,5 @@ Fuentes: Documento Maestro v66, sección de clases, y Progresión y Clases v16, 
 La muestra incluye las activas de niveles 2 y 4, las pasivas de nivel 3 representadas mediante los gestos que refuerzan, las posturas descritas y el básico inmediato de insignia de nivel 10. El ritmo, las poses y las mallas de equipo son decisiones visuales provisionales. La demostración de un efecto condicional presupone que se cumplió su condición. Las fichas dejan abiertos los abanicos desde nivel 5, los valores correspondientes y el detalle de las mejoras intermedias de insignia.
 
 El duelo jugable de Bajíos conserva la configuración v2, incluidos sus turnos y su equipo de lanza de guerra. La escena de ensayo sirve para evaluar armas y gestos de alternativas antes de sumarlas al combate. Se verificaron 68 combinaciones de arma y secuencia en la muestra, y las pruebas de la lanza en Bajíos.
+
+El mandoble usa un tajo lateral con rotación del torso. El hacha ejecuta un golpe descendente con el filo por delante. Ambos se acercan antes del golpe y completan el arco después del impacto. Los ataques dobles alternan el lado de carga.

@@ -34,3 +34,7 @@ Lanza a dos manos seleccionada por ID de equipo en el duelo. Estocada básica, I
 ## Ensayo visual del Guerrero
 
 Se incorporó la muestra de Bárbaro y Especialista a partir del Documento Maestro v66 y Progresión y Clases v16. Las secuencias usan mandoble, hacha de guerra, lanza de guerra o tridente. La muestra se ejecuta por separado y el duelo de Bajíos conserva su configuración.
+
+## Trayectorias del mandoble y el hacha de guerra
+
+El mandoble barre de lado a lado con giro de torso y el hacha cae desde arriba del hombro. Se verificaron en Godot las 68 combinaciones de arma y gesto y la regresión de lanza en Bajíos.

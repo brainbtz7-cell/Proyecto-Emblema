@@ -2,7 +2,7 @@ class_name ArmaDelGuerrero
 extends Node3D
 ## Ajusta ambas manos al arma visual del Guerrero.
 
-enum Postura { REPOSO, GUARDIA, INSIGNIA, PALANCA, COMBINADA, CARGA, CARGA_BAJA, ESTOCADA, ESTOCADA_BAJA, PESADA, ALZAR, CORTE, BARRIDO, GANCHO, BUEY, ESCORPION, CAIMAN, TIGRE }
+enum Postura { REPOSO, GUARDIA, INSIGNIA, PALANCA, COMBINADA, CARGA, CARGA_BAJA, ESTOCADA, ESTOCADA_BAJA, PESADA, ALZAR, GANCHO, BUEY, ESCORPION, CAIMAN, TIGRE }
 const EMPUNADURAS := {
 	Postura.REPOSO: [Vector3(.32,.04,-.17), Vector3(-.17,.41,-.36)],
 	Postura.GUARDIA: [Vector3(.32,.44,-.36), Vector3(-.33,.32,-.39)],
@@ -15,8 +15,6 @@ const EMPUNADURAS := {
 	Postura.ESTOCADA_BAJA: [Vector3(.025,.17,-.12), Vector3(.025,.045,-.56)],
 	Postura.PESADA: [Vector3(.29,.17,-.20), Vector3(.09,.34,-.34)],
 	Postura.ALZAR: [Vector3(.40,.54,-.12), Vector3(.28,.77,-.14)],
-	Postura.CORTE: [Vector3(.16,.30,-.19), Vector3(-.02,.24,-.50)],
-	Postura.BARRIDO: [Vector3(.16,.33,-.15), Vector3(.03,.32,-.46)],
 	Postura.GANCHO: [Vector3(.30,.21,.19), Vector3(.14,.37,-.10)],
 	Postura.BUEY: [Vector3(.35,.18,-.34), Vector3(-.28,.31,-.40)],
 	Postura.ESCORPION: [Vector3(.35,.37,.19), Vector3(.10,.51,-.18)],
@@ -39,6 +37,7 @@ var punto_izquierdo: Vector3
 var _mano_derecha: Vector3
 var _mano_izquierda: Vector3
 var _postura: Tween
+var _filo := Vector3.ZERO
 
 func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 	id = arma
@@ -61,34 +60,52 @@ func reposo() -> Postura:
 
 func alcance() -> float:
 	if id == "greatsword":
-		return 1.35
+		return .93
 	if id == "war_axe":
-		return 1.45
+		return 1.31
 	return ALCANCE_VISUAL
 
 func _process(_delta: float) -> void:
 	_aplicar()
 
 func colocar(pose: Postura, segundos := 0.0) -> void:
+	var agarres: Array = EMPUNADURAS[pose]
+	_colocar_agarres(agarres[0], agarres[1], Vector3.ZERO, segundos)
+
+func orientar_corte(centro: Vector3, eje: Vector3, filo: Vector3, segundos := 0.0) -> void:
+	var mitad := eje * (.17 if id == "war_axe" else .13)
+	_colocar_agarres(centro - mitad, centro + mitad, filo, segundos)
+
+func _colocar_agarres(posterior: Vector3, delantero: Vector3, filo: Vector3, segundos: float) -> void:
 	if _postura != null:
 		_postura.kill()
-	var agarres: Array = EMPUNADURAS[pose]
+		_postura = null
 	if segundos <= 0:
-		punto_derecho = agarres[0]
-		punto_izquierdo = agarres[1]
+		punto_derecho = posterior
+		punto_izquierdo = delantero
+		_filo = filo
 		_aplicar()
 		return
 	_postura = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	_postura.tween_property(self, "punto_derecho", agarres[0], segundos)
-	_postura.tween_property(self, "punto_izquierdo", agarres[1], segundos)
+	_postura.tween_property(self, "punto_derecho", posterior, segundos)
+	_postura.tween_property(self, "punto_izquierdo", delantero, segundos)
+	_postura.tween_property(self, "_filo", filo, segundos)
 
 func _aplicar() -> void:
 	_apuntar_brazo(derecha, _mano_derecha, punto_derecho)
 	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo)
 	position = punto_derecho
-	quaternion = Quaternion(Vector3.UP, (punto_izquierdo - punto_derecho).normalized())
+	var eje := (punto_izquierdo - punto_derecho).normalized()
+	var perpendicular := _filo.slide(eje)
+	var giro_neutro := Quaternion(Vector3.UP, eje)
 	if pesada():
-		quaternion *= Quaternion(Vector3.UP, -.45)
+		giro_neutro *= Quaternion(Vector3.UP, -.45)
+	if perpendicular.length_squared() > .0001:
+		var filo := perpendicular.normalized()
+		var giro_de_corte := Basis(filo, eje, filo.cross(eje)).get_rotation_quaternion()
+		quaternion = giro_neutro.slerp(giro_de_corte, minf(_filo.length(), 1.0))
+	else:
+		quaternion = giro_neutro
 
 func _apuntar_brazo(brazo: Node3D, mano: Vector3, agarre: Vector3) -> void:
 	var hacia := agarre - brazo.position
