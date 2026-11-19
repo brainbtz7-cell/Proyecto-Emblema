@@ -98,7 +98,9 @@ func _correr() -> void:
 	var restantes: int = panel.motor.jugador.pv
 	await guardar("05_victoria")
 	panel._cerrar()
-	await get_tree_safe_timer(.3)
+	var plazo_cierre := Time.get_ticks_msec() + 1500
+	while interfaz.ocupada() and Time.get_ticks_msec() < plazo_cierre:
+		await process_frame
 	comprobar(not panel.visible and not interfaz.ocupada(), "retorno libera controles")
 	comprobar(not is_instance_valid(npc.get_ref()), "Uscita derrotado retirado")
 	comprobar(jugador.pv_actuales == restantes and restantes < 27 and restantes > 0, "PV restantes persisten")

@@ -10,3 +10,7 @@
 - Combates de otras especies conservados en legacy, pendientes de fichas equivalentes.
 - Regresiones de reglas, arena, movimiento y encargo del pescador; capturas gráficas.
 - Sin cambios en project.godot, terreno/escenas grandes, misiones ni Documento Maestro.
+
+## 2026-11-19 · HUD y fondo del lugar
+
+Se agruparon las acciones abajo y se acercó el encuadre. El duelo v2 ahora copia el entorno real del punto de encuentro: terreno, agua, vegetación y construcciones. Se despeja solo la copia para ver a los combatientes. Las reglas y el mapa original no cambian. Ver LAYOUT_Y_ENTORNOS.md.

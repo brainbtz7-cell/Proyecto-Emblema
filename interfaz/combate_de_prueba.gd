@@ -18,6 +18,7 @@ var _raton_anterior := Input.MOUSE_MODE_VISIBLE
 var _ocupado := false
 var _cerrando := false
 var _titulo: Label
+var _lugar: Label
 var _resultado: Label
 var _pv_propio: Label
 var _pv_rival: Label
@@ -97,9 +98,21 @@ func _construir_hud() -> void:
 	add_child(_controles)
 	_controles.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_controles.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var turno := _caja(_controles, Vector2(24, 20), Vector2(230, 60), Vector2.ZERO)
+	var banda := Panel.new()
+	_controles.add_child(banda)
+	banda.anchor_top = 1
+	banda.anchor_bottom = 1
+	banda.anchor_right = 1
+	banda.offset_top = -148
+	banda.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fondo_banda := StyleBoxFlat.new()
+	fondo_banda.bg_color = Color(.04, .075, .08, .90)
+	fondo_banda.border_color = Color("847255")
+	fondo_banda.border_width_top = 1
+	banda.add_theme_stylebox_override("panel", fondo_banda)
+	var turno := _caja(_controles, Vector2(24, 20), Vector2(240, 60), Vector2.ZERO)
 	_titulo = _etiqueta(turno, "Turno")
-	_etiqueta(turno, "Bajíos de Salbruma", 13)
+	_lugar = _etiqueta(turno, "", 13)
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
 	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
 	_pv_rival = _etiqueta(enemigo, "", 13)
@@ -114,8 +127,8 @@ func _construir_hud() -> void:
 	inspeccion.offset_right = -33
 	inspeccion.offset_top = 28
 	inspeccion.offset_bottom = 50
-	inspeccion.tooltip_text = "Inspeccionar Uscita · clic derecho o I"
-	var jugador := _caja(_controles, Vector2(24, -146), Vector2(260, 120), Vector2(0, 1))
+	inspeccion.tooltip_text = "Inspeccionar rival · clic derecho o I"
+	var jugador := _caja(_controles, Vector2(18, -132), Vector2(250, 112), Vector2(0, 1))
 	_etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
 	_pv_propio = _etiqueta(jugador, "", 14)
 	_barra_propia = ProgressBar.new()
@@ -128,10 +141,10 @@ func _construir_hud() -> void:
 	acciones.anchor_right = .5
 	acciones.anchor_top = 1
 	acciones.anchor_bottom = 1
-	acciones.offset_left = -215
-	acciones.offset_right = 327
-	acciones.offset_top = -126
-	acciones.offset_bottom = -26
+	acciones.offset_left = -250
+	acciones.offset_right = 292
+	acciones.offset_top = -118
+	acciones.offset_bottom = -18
 	acciones.add_theme_constant_override("separation", 8)
 	_atacar = _boton(acciones, "Atacar", _accion.bind("atacar"), Vector2(105, 72))
 	_guardia = _boton(acciones, "Guardia", _accion.bind("guardia"), Vector2(105, 72))
@@ -160,9 +173,9 @@ func _construir_hud() -> void:
 	ficha.anchor_bottom = 1
 	ficha.offset_left = -116
 	ficha.offset_right = -24
-	ficha.offset_top = -65
-	ficha.offset_bottom = -27
-	var resumen := _caja(_controles, Vector2(-280, -190), Vector2(560, 45), Vector2(.5, 1))
+	ficha.offset_top = -76
+	ficha.offset_bottom = -38
+	var resumen := _caja(_controles, Vector2(-260, -196), Vector2(520, 36), Vector2(.5, 1))
 	_resultado = _etiqueta(resumen, "", 15)
 	_resultado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var finales := HBoxContainer.new()
@@ -176,6 +189,15 @@ func _construir_hud() -> void:
 	_volver = _boton(finales, "Volver al sendero", _cerrar, Vector2(170, 42))
 	_ficha = PopupPanel.new()
 	add_child(_ficha)
+	var fondo_ficha := StyleBoxFlat.new()
+	fondo_ficha.bg_color = Color("18262b")
+	fondo_ficha.border_color = Color("b4a079")
+	fondo_ficha.set_border_width_all(1)
+	fondo_ficha.content_margin_left = 14
+	fondo_ficha.content_margin_right = 14
+	fondo_ficha.content_margin_top = 12
+	fondo_ficha.content_margin_bottom = 12
+	_ficha.add_theme_stylebox_override("panel", fondo_ficha)
 	var contenido := VBoxContainer.new()
 	_ficha.add_child(contenido)
 	var pestanas := HBoxContainer.new()
@@ -221,6 +243,7 @@ func _actualizar() -> void:
 		return
 	var nombres := ["Tu turno", "Turno del Uscita", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
+	_lugar.text = arena.entorno.nombre
 	_resultado.text = motor.ultimo_mensaje
 	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
 	_pv_rival.text = "%s · Nivel 1\nPV %d / %d" % [motor.rival.datos.species, motor.rival.pv, motor.rival.datos.hpMax]

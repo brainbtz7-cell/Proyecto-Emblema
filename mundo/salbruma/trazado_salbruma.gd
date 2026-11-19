@@ -77,3 +77,17 @@ static func distancia_a_tramo(punto: Vector2, tramo: Array[Vector2]) -> float:
 		var cerca := Geometry2D.get_closest_point_to_segment(punto, tramo[indice - 1], tramo[indice])
 		distancia = minf(distancia, cerca.distance_squared_to(punto))
 	return sqrt(distancia)
+
+## Comparte los nombres del mapa con las arenas; no define SubZonas nuevas.
+static func nombre_en(posicion: Vector2) -> String:
+	if posicion.distance_squared_to(PUERTO) < 32.0 * 32.0:
+		return "Puerto Junco"
+	if posicion.distance_squared_to(CALETA) < 23.0 * 23.0:
+		return "Caleta de las Redes Rotas"
+	if posicion.distance_squared_to(MARISMAS) < 29.0 * 29.0:
+		return "Marismas del Caparazón"
+	if posicion.distance_squared_to(BAJIOS) < 34.0 * 34.0:
+		return "Bajíos de Salbruma"
+	if posicion.x < -103.0:
+		return "Llegada a Salbruma"
+	return "Tierras de Salbruma"

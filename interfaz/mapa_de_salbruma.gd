@@ -94,17 +94,7 @@ func _process(_delta: float) -> void:
 
 func _actualizar_ubicacion() -> void:
 	var posicion := Vector2(jugador.global_position.x, jugador.global_position.z)
-	var lugar := "Tierras de Salbruma"
-	if posicion.distance_squared_to(TRAZADO.PUERTO) < 32.0 * 32.0:
-		lugar = "Puerto Junco"
-	elif posicion.distance_squared_to(TRAZADO.CALETA) < 23.0 * 23.0:
-		lugar = "Caleta de las Redes Rotas"
-	elif posicion.distance_squared_to(TRAZADO.MARISMAS) < 29.0 * 29.0:
-		lugar = "Marismas del Caparazón"
-	elif posicion.distance_squared_to(TRAZADO.BAJIOS) < 34.0 * 34.0:
-		lugar = "Bajíos de Salbruma"
-	elif posicion.x < -103.0:
-		lugar = "Llegada a Salbruma"
+	var lugar := TRAZADO.nombre_en(posicion)
 	if _ubicacion != lugar:
 		_ubicacion = lugar
 		var primer_paso := "Hablá con el pescador del muelle." if lugar == "Puerto Junco" else "Seguí el sendero hasta Puerto Junco."

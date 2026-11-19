@@ -27,7 +27,7 @@ Una arena de presentación con mundo 3D propio muestra duplicados de los modelos
 
 El nodo Arena de interfaz/combate.tscn expone posiciones, cámara y tamaño del píxel en el Inspector. Las animaciones breves existentes se reutilizan sobre los modelos duplicados. El daño se resuelve en el motor antes de su presentación y no depende del contacto de una animación.
 
-La plataforma costera, el agua y las rocas de la arena son geometría provisional original. La figura encapuchada del colega sigue siendo un marcador: este cambio no cierra el diseño anatómico, la cola, la indumentaria ni el arte final del Klaimyr. El nombre de la insignia sigue siendo funcional.
+El fondo contextual reutiliza el terreno, agua, vegetación y construcciones del lugar real del encuentro; sustituyó la plataforma genérica. Ver LAYOUT_Y_ENTORNOS.md. La figura encapuchada del colega sigue siendo un marcador: este cambio no cierra el diseño anatómico, la cola, la indumentaria ni el arte final del Klaimyr. El nombre de la insignia sigue siendo funcional.
 
 ## Reglas y valores
 
