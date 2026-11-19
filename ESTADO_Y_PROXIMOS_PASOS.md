@@ -25,3 +25,7 @@ La distribución del HUD se conserva; marcos pixelados y efectos breves configur
 ## Portavoz Klaimyr · 19/11/2026
 
 El creador autorizó adaptar en 3D las imágenes aprobadas. Primera versión integrada en exploración y combate: cola única, armadura pétrea, aletas cobrizas, telas azul verdosas y tridente visual. Escena modular y parámetros de animación editables; sin cambios de estadísticas ni movimiento físico. El encapuchado anterior se conserva. Ver PORTAVOZ_KLAIMYR_3D.md. Los demás personajes siguen pendientes; no se sustituyeron automáticamente.
+
+## Corrección de paleta del Portavoz
+
+El creador pidió predominio naranja y sus matices. Aplicado a piel, cola, armadura, aletas y telas; reemplaza la paleta gris/verdosa de la primera versión. Forma y mecánicas conservadas.

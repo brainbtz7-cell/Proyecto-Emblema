@@ -34,3 +34,7 @@ La cola y el tridente no tienen colisiones nuevas. La silueta decorativa es más
 Nuevos: referencia aprobada PNG (archivada bajo arte_fuente, excluida de importación por .gdignore), figura_klaimyr.gd y UID, modelos/portavoz_klaimyr.tscn, jugador_encapuchado.tscn, cola_klaimyr.gdshader y UID, construir_portavoz_klaimyr.gd, ver_portavoz_klaimyr.gd, prueba_portavoz_klaimyr.gd y UID correspondientes, este informe.
 
 Modificados: jugador/jugador.tscn y documentos de continuidad. No se modifican mundo, misiones, estadísticas, motor de combate, HUD ni project.godot. Trabajo local, sin publicación remota.
+
+## Corrección de color solicitada
+
+La paleta inicial gris/verdosa queda reemplazada por pedido del creador: naranja tostado #c77a39, placas terracota #8c4725, zonas claras #e5ac69, aletas #e58b32, telas #a35c32, cola #c57a3c y vientre #e2a15e. Ojos claros y tridente metálico conservan contraste. Escena regenerada con la misma geometría y articulaciones. Capturas actualizadas: ../CapturasKlaimyrNaranja/.

@@ -22,3 +22,7 @@ Corrección del pedido: se conserva la distribución del HUD y se cambia su aspe
 ## 2026-11-19 · Primera adaptación 3D del Portavoz Klaimyr
 
 Por autorización explícita se adapta la referencia aprobada con cola a una escena 3D modular: placas, aletas, rostro, telas y tridente. Animación de deslizamiento y gestos compatibles con Figura; materiales privados por copia del duelo. Se cambia la escena jugador/jugador.tscn y se conserva el jugador encapuchado como alternativa. Sin cambios en escenas grandes del mundo, project.godot ni reglas. Ver PORTAVOZ_KLAIMYR_3D.md.
+
+## 2026-11-19 · Paleta naranja del Portavoz
+
+Por pedido del creador, el predominio gris/verdoso se reemplaza por naranja: piel y cola en naranja tostado, vientre ámbar claro, placas terracota oscura, aletas naranja vivo y telas cobre. Se mantienen ojos claros y metal del tridente para lectura. Cambian el generador y la escena de arte, sin cambios de geometría ni mecánicas.

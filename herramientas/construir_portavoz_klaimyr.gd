@@ -108,7 +108,7 @@ func _cola(padre: Node) -> void:
 			var d: Vector3 = anillos[i+1][j]
 			var uv0 := Vector2(float(j)/12, float(i)/10)
 			var uv1 := Vector2(float(j+1)/12, float(i+1)/10)
-			var tono := Color("a39a7e") if j > 6 else Color("777c6e")
+			var tono := Color("e2a15e") if j > 6 else Color("c57a3c")
 			tono = tono.darkened(.04 * ((j+i)%3))
 			triangulo(st,a,b,c,tono,uv0,Vector2(uv1.x,uv0.y),uv1)
 			triangulo(st,a,c,d,tono,uv0,uv1,Vector2(uv0.x,uv1.y))
@@ -117,7 +117,7 @@ func _cola(padre: Node) -> void:
 		var a := centros[i] + Vector3(0, radios[i] * .78, 0)
 		var b := centros[i+1] + Vector3(0, radios[i+1] * .78, 0)
 		var c := a + Vector3(-.025,.13 + .06 * sin(i), .09)
-		triangulo(st,a,b,c,Color("b96935"),Vector2(0,i/10.0),Vector2(0,(i+1)/10.0),Vector2(1,i/10.0))
+		triangulo(st,a,b,c,Color("e58b32"),Vector2(0,i/10.0),Vector2(0,(i+1)/10.0),Vector2(1,i/10.0))
 	malla("Cola",padre,st.commit(),Vector3.ZERO,Vector3.ONE,cola_mat)
 	# Placas sobre el tramo proximal, fuera de la punta flexible.
 	for fila in 3:
@@ -127,13 +127,13 @@ func _cola(padre: Node) -> void:
 			p.rotation.y = lado * .65
 
 func _construir() -> void:
-	piedra = material("78786b")
-	clara = material("b7ac8a")
-	oscura = material("414b49")
-	cobre = material("b96935")
-	tela = material("28616a")
+	piedra = material("c77a39")
+	clara = material("e5ac69")
+	oscura = material("8c4725")
+	cobre = material("e58b32")
+	tela = material("a35c32")
 	metal = material("9bada9")
-	oro = material("bda265")
+	oro = material("dba05a")
 	ojo = StandardMaterial3D.new()
 	ojo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	ojo.albedo_color = Color("88d9d6")
