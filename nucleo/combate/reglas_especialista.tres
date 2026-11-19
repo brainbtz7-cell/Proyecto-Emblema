@@ -5,4 +5,3 @@
 [resource]
 script = ExtResource("1")
 archivo = "res://nucleo/combate/combate_jugable_config.json"
-

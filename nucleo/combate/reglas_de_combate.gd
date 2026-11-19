@@ -16,4 +16,3 @@ func leer() -> Dictionary:
 	assert(datos is Dictionary and datos.get("schema") == "proyecto-emblema.playable-battle.v2", "Se requieren datos v2.")
 	assert(int(datos.scene.enemyCount) == 1, "El duelo de esta entrega es uno contra uno.")
 	return datos.duplicate(true)
-

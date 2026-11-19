@@ -215,4 +215,3 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente) -> void:
 	elif jugador.pv <= 0:
 		fase = Fase.DERROTA
 		derrota.emit()
-
