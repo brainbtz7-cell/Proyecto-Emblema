@@ -8,7 +8,7 @@ ampliado sin suavizado. Hecho en Godot 4.7.
 1. Abrir Godot.
 2. En el gestor de proyectos, elegir **Importar** y seleccionar el archivo
    `project.godot` de esta carpeta.
-3. Dentro del editor, pulsar **F5** para jugar el primer tramo de Salbruma.
+3. Dentro del editor, pulsar **F5** para abrir el menú principal.
    Para volver a la isla de pruebas, abrir `mundo/terreno_de_prueba.tscn`
    y pulsar **F6**.
 
@@ -23,7 +23,8 @@ ampliado sin suavizado. Hecho en Godot 4.7.
 | Elegir una acción de combate | 1 a 4, flechas y Enter, o clic | Cruceta y botón A |
 | Girar la cámara | Clic y mover el ratón | Palanca derecha |
 | Acercar o alejar | Rueda del ratón | — |
-| Soltar el ratón | Esc | — |
+| Soltar el ratón / pausa | Esc (otra vez para pausar si estaba capturado) | Menú |
+| Abrir el diario | Tab | — |
 | Abrir el mapa de Salbruma | M | Vista / Select |
 | Píxel más grande / más chico | F2 / F3 | — |
 
@@ -38,12 +39,39 @@ Rotas queda río arriba, por el sendero que bordea el Gran Río. El sendero
 que sale al noroeste del pueblo lleva a las Marismas del Caparazón.
 
 Con **M** ves el plano del tramo y tu posición. Con **M** o **Esc** volvés
-a explorar. Hay pasto bajo junto al camino y matas altas en las riberas.
+a explorar. El mapa pausa el mundo mientras lo consultás. Hay pasto bajo junto al camino y matas altas en las riberas.
 Al acercarte, las hojas se apartan y vuelven a levantarse cuando pasás.
 Al vadear o caer en el agua se abren ondas y saltan gotas donde toca el
 protagonista. Las pasarelas mantienen los pies secos.
 En tierra firme, mantené **Shift** para correr. El agua va frenando el
 paso a medida que sube.
+
+## Guardar y continuar la partida
+
+En el menú principal, **Continuar** recupera la partida guardada.
+**Nueva partida** pide confirmación si ya hay progreso guardado. También
+podés consultar **Controles** o **Salir** desde el menú. El juego guarda
+al aceptar, avanzar, cumplir o entregar encargos y al cerrar la ventana
+durante la partida. En **Esc → Partida**
+podés **Guardar** manualmente o **Borrar partida** y volver a empezar.
+El borrado pide confirmación; **Esc** cancela esa confirmación.
+
+Se conservan el diario, los contadores, las defensas levantadas, los puntos
+únicos de la emboscada, el rescate en curso, las Fichas Anómalas y su colección,
+el nivel y el doble salto del protagonista. La posición guardada es el último
+apoyo seguro, incluso si guardás durante un salto. Cada escenario conserva
+su propia posición. Los combates se vuelven a iniciar: no se guardan los turnos.
+
+El archivo con versión es `user://partida.json`. En macOS se encuentra en
+`~/Library/Application Support/Godot/app_userdata/Proyecto Emblema/`.
+Se escribe primero un temporal y se conserva una copia `.bak`. Un archivo
+incompatible no altera la sesión; si se recupera el respaldo, guardá manualmente
+para confirmarlo. La pantalla Partida informa el resultado y la fecha. Al explorar también
+aparece un aviso breve de guardado; los errores permanecen visibles.
+
+Las herramientas ejecutadas con `-s` no cargan ni sobrescriben esa partida.
+`-- --sin-guardado` permite abrir el juego sin persistencia automática.
+La prueba `herramientas/prueba_guardado.gd` usa archivos aislados en `/tmp`.
 
 ## Combate y encargos de prueba
 
@@ -122,6 +150,101 @@ Cuando una copa tapa al protagonista, el follaje abre una ventana redonda
 para que no se pierda de vista. El radio se ajusta en `ventana_en_el_follaje`,
 en el nodo `Camara` del jugador.
 
+## Viaje a Puerto Albor
+
+Al entregar *La última marea*, La Voz da la misión dorada *Desenmascara al
+impostor*. El camino sigue al norte de las marismas, cruza la loma por un paso
+(Sendero de los Faros, con Uscita y lagartos) y llega a Puerto Albor, río
+arriba, con su muelle. La misión sigue activa durante todo lo de Albor y se
+cierra al derrotar al profeta (Documento Maestro, 9.7, encargo 7). El plano de
+**M** muestra el trayecto desde Junco hasta Albor y marca el destino mientras
+la misión esté en curso.
+
+- Trazado: `HACIA_ALBOR`, `FAROS` y `PUERTO_ALBOR` en `mundo/salbruma/trazado_salbruma.gd`.
+- Misión: `encargos/la_voz_desenmascara_al_impostor.tres` y `mundo/salbruma/mision_de_la_voz.gd`.
+  Las partidas viejas, que cerraban la misión al llegar, la reabren al cargar.
+- Prueba: `herramientas/prueba_albor.gd -- <carpeta_de_salida>` (con ventana).
+- **Provisional:** el texto de la visión (solo la descripción funcional del
+  documento) y los faros y las casas genéricas.
+
+## Primera tanda de Puerto Albor
+
+Tras la llegada se ofrecen a la vez **La gruta olvidada**, **Arena de tierras
+lejanas** y **Caparazones de la isla**. El habitante abre la gruta del Sendero
+de los Faros al aceptar. El barquero habilita el bote del muelle al Cayo de
+Salcristal. Allí aparecen los montículos mientras haga falta arena, y cada
+Krabchio vencido entrega un caparazón con su encargo activo. La arena recogida
+se conserva al guardar y continuar. El bote bloquea los controles durante
+el fundido y permite regresar a Albor.
+
+Prueba completa, con preparación de Junco y el resto mediante interacciones:
+
+    godot --headless --path . -s herramientas/prueba_albor_encargos.gd
+
+Para guardar imágenes del cayo, su muelle y la gruta, ejecutarla con ventana
+agregando `-- <carpeta_de_salida>`.
+
+## Investigación de Puerto Albor
+
+Los encargos 4 a 7 del apartado 9.7, en orden:
+
+1. **Dudas razonables.** Al entregar la primera tanda aparece el habitante
+   desconfiado. Pide preguntar por el profeta a tres habitantes: el de Albor,
+   el barquero y la pescadora.
+2. **El testigo silenciado.** Lo da el tablón de Albor. En el cayo está el
+   cuerpo del habitante; al examinarlo aparece el sicario del profeta (combate).
+   Después se lee la nota. Al volver a Albor acusan al protagonista y hay que
+   huir a Puerto Junco.
+3. **Echa luz sobre tanta oscuridad.** Aparece en los tablones de los dos
+   pueblos. Se le muestra la nota al jefe pesquero, que acompaña al
+   protagonista: sigue su rastro y no choca con la cámara. En Albor, tres
+   habitantes bloquean el portón del patio del líder; con el jefe presente se
+   los convence y el portón se abre.
+4. **El rostro del engaño.** Lo da el líder. El profeta aparece en el patio y,
+   al confrontarlo, ataca (combate de 15 turnos como máximo). Al vencerlo se
+   esfuma: se cierra *Desenmascara al impostor*, La Voz da la visión y empieza
+   la misión dorada *Desentraña los misterios de la montaña* (destino:
+   Riscabruna, que todavía no está construida).
+
+El seguimiento cambia la indicación en cada paso (`indicaciones_por_paso` en el
+encargo) y muestra el encargo local antes que la misión dorada.
+
+- Lógica: `mundo/salbruma/intriga_de_albor.gd` (nodo `IntrigaAlbor` de la
+  escena) y `personajes/personaje_de_intriga.gd`.
+- Encargos: `encargos/puerto_albor_{dudas_razonables,testigo_silenciado,echa_luz,rostro_del_engano}.tres`
+  y `encargos/la_voz_misterios_de_la_montana.tres`.
+- Prueba: `godot --headless --path . -s herramientas/prueba_intriga_albor.gd`.
+  Con ventana y `-- <carpeta_de_salida>` guarda capturas del patio, el cayo, el
+  acompañante y la visión.
+
+## Interfaz (estilo minimalista pixel)
+
+Referencias: *A Short Hike* (3D pixelado, casi sin HUD) y *Sea of Stars*
+(paneles chicos y finos, letra pixel). Lo que se ve al explorar:
+
+- **Seguimiento** arriba a la izquierda: encargo, objetivo, barra y una
+  indicación que se ve unos segundos cada vez que cambia (el diario la tiene
+  siempre). Acento dorado con La Voz.
+- **Cartel del lugar** arriba al centro: aparece al entrar a una zona y se va.
+- **Nombres** sobre los habitantes cercanos, con la misma fuente (reemplazan a
+  los rótulos 3D, que se veían como garabatos).
+- **Aviso** con la tecla dibujada ([E] Hablar…), avisos de encargo arriba a la
+  derecha y atajos abajo a la derecha.
+
+Cómo está hecho:
+
+- Fuente: `interfaz/fuentes/pixelify_sans.ttf` (Pixelify Sans, licencia OFL en
+  `pixelify_sans.OFL.txt`), importada sin suavizado. **Solo es nítida en
+  múltiplos de 20 px**: 20 para todo y 40 para títulos.
+- Marcos pixel art en `interfaz/marcos/`, generados con
+  `python3 herramientas/generar_marcos.py` (necesita Pillow) y usados por
+  `interfaz/tema.tres`.
+- La interfaz se amplía en pasos enteros (`Pixelado`, `_escalar_interfaz`) para
+  que cada píxel de letra ocupe lo mismo en pantalla.
+- Captura de muestra: `godot --path . -s herramientas/captura_hud.gd -- <carpeta> [ancho alto]`
+  (con `2560 1440` se ve como en una pantalla Retina).
+- Inter y Cormorant Garamond quedan en `interfaz/fuentes/` pero ya no se usan.
+
 ## Sonido
 
 Efectos provisionales sintetizados por código: pasos (pasto, arena, roca,
@@ -163,6 +286,30 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 - **Los conceptos de personajes de Salbruma son propuestas visuales.**
   Las ilustraciones del protagonista, el jefe pesquero y el capitán Klaimyr
   se guardan como referencias en `arte_fuente/conceptos_personajes_v1/`.
+- **La presentación de la interfaz es provisional.** El estilo minimalista
+  pixel (fuente, paleta, marcos, cartel del lugar, nombres sobre los habitantes
+  y la indicación que se oculta sola) es una propuesta elegida por el equipo
+  para probar; el documento solo fija que lo de La Voz va en dorado. El
+  seguimiento usa límites aproximados a partir del trazado jugable.
+- **La primera tanda de Albor usa detalles de prueba.** Los diálogos, los
+  nombres “Barquero” y “Pescadora”, los tres montículos de arena, completar
+  la gruta al alcanzar el fondo, la forma del cayo y sus muelles, y el modelo
+  del Krabchio son provisionales. Las cinco piezas de misión procedentes
+  de cinco Krabchio siguen el Documento Maestro. Su nombre sigue pendiente.
+- **La investigación de Albor sigue el orden del documento, con detalles de
+  prueba.** Son provisionales todos los diálogos, la nota, los testimonios,
+  quiénes son los tres habitantes consultados y los tres de la entrada, el patio
+  amurallado del líder y su portón, la ubicación del cuerpo, el sicario y el
+  profeta (modelos de aldeano, vida, daño y estilo de combate), el texto del
+  cierre y los pasos internos de cada encargo. Mostrarle la nota al jefe es el
+  primer paso de *Echa luz* (el documento lo cuenta junto con el tablón, sin
+  fijar el orden). Siguen pendientes, según el documento: los nombres del líder
+  y del profeta, la identidad y afiliación del profeta, por qué se esfuma, las
+  recompensas, el comercio que se restaura y la mejora de equipo.
+- **La visión de *Desentraña los misterios de la montaña*** dice lo que el
+  documento cuenta de ella (9.3, punto 7: dirigirse a la cumbre de la montaña
+  más alta); el objetivo usa la descripción funcional (9.4) y la indicación,
+  la ruta del anexo cartográfico hasta Riscabruna.
 - **El combate en el lugar es una prueba.** Los patrones, la preparación,
   el contraataque, la vida y los valores de daño sirven para probar el ritmo.
 - **El guardia y los asaltantes son modelos de marcador.** Su apariencia

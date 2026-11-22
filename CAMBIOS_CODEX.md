@@ -38,3 +38,7 @@ Se incorporó la muestra de Bárbaro y Especialista a partir del Documento Maest
 ## Trayectorias del mandoble y el hacha de guerra
 
 El mandoble barre de lado a lado con giro de torso y el hacha cae desde arriba del hombro. Se verificaron en Godot las 68 combinaciones de arma y gesto y la regresión de lanza en Bajíos. El tridente tiene un empuje con más carga y balanceo de torso que la estocada de la lanza.
+
+## Revisión de GitHub · 22/11/2026
+
+Integración local de 1c506f4 en una rama de revisión. Reúne Puerto Albor, menú, guardado y nuevo HUD general con el Portavoz naranja, el duelo v2 y el ensayo del Guerrero. Se conserva la presentación particular del duelo v2 y se aplica el estilo remoto a los demás encuentros. Se compatibiliza el guardado de PV y se unifica la identificación de lugares. Ver ESTADO_Y_PROXIMOS_PASOS.md para los pendientes del plano.

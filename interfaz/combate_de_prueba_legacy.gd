@@ -15,6 +15,9 @@ const GUIAS := [
 	"Terminá el encuentro y volvé a explorar.",
 ]
 
+## Distancia entre el panel y el borde inferior, en píxeles de referencia.
+@export var margen_inferior := 24.0
+
 var cerrado_en := -100000
 var _vida_protagonista := 0
 var _vida_rival_actual := 0
@@ -33,16 +36,16 @@ var _modelo_rival: Node3D
 var _modelo_caido: Node3D
 var _reposo_del_caido: Transform3D
 var _raton_anterior := Input.MOUSE_MODE_VISIBLE
-var _estilo_de_senal: StyleBoxFlat
+var _estilo_de_senal: StyleBox
 var _animacion_de_vida: Tween
 
 @onready var _estado: Label = $Columna/Cabecera/Estado
 @onready var _relato: Label = $Columna/Relato
-@onready var _nombre: Label = $Columna/Vidas/Rival/Nombre
+@onready var _nombre: Label = $Columna/Vidas/Rival/Cabecera/Nombre
 @onready var _vida_propia: ProgressBar = $Columna/Vidas/Protagonista/Barra
 @onready var _vida_rival: ProgressBar = $Columna/Vidas/Rival/Barra
-@onready var _cantidad_propia: Label = $Columna/Vidas/Protagonista/Barra/Cantidad
-@onready var _cantidad_rival: Label = $Columna/Vidas/Rival/Barra/Cantidad
+@onready var _cantidad_propia: Label = $Columna/Vidas/Protagonista/Cabecera/Cantidad
+@onready var _cantidad_rival: Label = $Columna/Vidas/Rival/Cabecera/Cantidad
 @onready var _senal: PanelContainer = $Columna/Senal
 @onready var _pronostico: Label = $Columna/Senal/Fila/Pronostico
 @onready var _ventaja: Label = $Columna/Senal/Fila/Ventaja
@@ -59,7 +62,7 @@ var _animacion_de_vida: Tween
 
 func _ready() -> void:
 	_vida_propia.max_value = REGLAS.VIDA_PROTAGONISTA
-	_estilo_de_senal = _senal.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	_estilo_de_senal = _senal.get_theme_stylebox("panel").duplicate() as StyleBox
 	_senal.add_theme_stylebox_override(&"panel", _estilo_de_senal)
 	_atacar.pressed.connect(_al_atacar)
 	_defender.pressed.connect(_al_defender)
@@ -71,6 +74,7 @@ func _ready() -> void:
 		boton.mouse_entered.connect(_mostrar_detalle.bind(boton))
 		boton.mouse_exited.connect(_restaurar_detalle)
 	Interfaz.dispositivo_cambiado.connect(_actualizar_atajos)
+	minimum_size_changed.connect(Interfaz.ajustar_alto.bind(self, margen_inferior).call_deferred)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -114,6 +118,7 @@ func iniciar(
 	_raton_anterior = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	show()
+	Interfaz.animar_entrada(self)
 
 	var iniciativa_propia := randi_range(1, 20)
 	var iniciativa_rival := randi_range(1, 20)
@@ -258,8 +263,12 @@ func _anunciar_rival() -> void:
 func _mostrar_senal(texto: String, color: Color) -> void:
 	_pronostico.text = texto
 	_pronostico.add_theme_color_override(&"font_color", color)
-	_estilo_de_senal.border_color = color.darkened(0.30)
-	_estilo_de_senal.bg_color = Color("1b252d").lerp(color, 0.10)
+	# El marco toma el color de la intención del rival (pixel art o plano).
+	if _estilo_de_senal is StyleBoxTexture:
+		(_estilo_de_senal as StyleBoxTexture).modulate_color = Color.WHITE.lerp(color, 0.55)
+	elif _estilo_de_senal is StyleBoxFlat:
+		(_estilo_de_senal as StyleBoxFlat).border_color = color.darkened(0.30)
+		(_estilo_de_senal as StyleBoxFlat).bg_color = Color("1b252d").lerp(color, 0.10)
 
 
 func _actualizar_certero() -> void:

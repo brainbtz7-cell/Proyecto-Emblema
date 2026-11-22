@@ -1,6 +1,6 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
-Estado al 17 de noviembre de 2026. Este documento es para quien continúe el
+Estado actualizado al 19 de noviembre de 2026. Este documento es para quien continúe el
 trabajo, sea persona o IA. Para uso diario del proyecto (controles, carpetas,
 cómo agregar un encargo o un árbol) está `LEEME.md`.
 
@@ -20,7 +20,7 @@ porque puede haber una más nueva.
   ampliado sin suavizado, con luz por bandas y colores decididos por téxel.
 - Idioma: todo en español (nodos, scripts, variables, comentarios), sin
   acentos ni ñ en los identificadores.
-- No hay repositorio Git; solo un `.gitignore` preparado.
+- Hay repositorio Git: Codex trabaja en `main` y Claude en su carpeta y rama `claude`.
 
 ## 2. Reglas del canon (obligatorias)
 
@@ -58,6 +58,7 @@ Consultado, el usuario eligió "túnica larga, sin decidir". El protagonista
 | Segundo encargo | Guardia de Puerto Junco: derrotar 7 Asaltantes Klaimyr en la Caleta. Los dos encargos de la primera tanda se juegan en Salbruma y en la isla. |
 | Segunda tanda | Disponible al entregar los dos primeros encargos. El jefe pesquero pide levantar tres defensas, y el pescador siete cueros de lagarto armado. |
 | Tercera tanda | Emboscada con tres asaltantes, rescate y regreso a pie con el jefe pesquero, y defensa de Junco contra el capitán. El tablón ofrece los dos últimos encargos. |
+| Puerto Albor | Viaje por el Sendero de los Faros bajo la misión dorada, primera tanda (gruta, arena del cayo, caparazones de Krabchio) e investigación del profeta (encargos 4 a 7 del 9.7) hasta la visión de La Voz y la misión dorada siguiente. |
 | Fauna | Uscita en los Bajíos y lagarto acorazado en las Marismas. Las manadas se reponen al volver al poblado. |
 | Combate de prueba | En el lugar, 1 contra 1. El rival anuncia una intención según su patrón. Atacar, defender, preparar y huir. Defender una embestida habilita un golpe certero. |
 | Agua | Ondas de pisadas y salpicaduras al vadear o caer. La física de las pasarelas y del agua honda se conserva. |
@@ -71,10 +72,11 @@ Consultado, el usuario eligió "túnica larga, sin decidir". El protagonista
   enfrentamiento final siguen pendientes en el Documento Maestro.
 - Ampliar el recorte jugable a las 16 SubZonas de Tierras de Salbruma y
   dividirlo en etapas. El primer tramo es un escenario continuo.
-- Viaje a Puerto Albor para la misión de La Voz que anuncia el cierre de
-  La última marea. El tablón de Junco ya sirve para los dos últimos encargos.
-  Quedan pendientes la tienda, la forja y la posada.
-- Fauna Anómala (regla del 0,25 % del documento), guardado de partida, sonido.
+- Albor está jugable de punta a punta. Lo siguiente del documento es el
+  trayecto a Riscabruna (Praderas de Piedra y Paso de los Vientos), el bardo y
+  la ciudad minera. Quedan pendientes la tienda, la forja, la posada y las
+  recompensas de Albor (comercio y mejora de equipo), que el documento no define.
+- Fauna Anómala, guardado y sonido provisional implementados.
 - Los jefes deben tener un tope de 15 turnos cuando se implementen.
 
 ## 5. Arquitectura
@@ -85,8 +87,17 @@ Autoloads, en este orden (`project.godot`):
 - `Encargos` (`nucleo/encargos.gd`): estados DISPONIBLE → ACTIVO → CUMPLIDO → COMPLETADO.
   Los IDs de `requisitos` deben estar COMPLETADO para ofrecer el encargo.
   El segundo argumento de `contar` admite el ID de un punto único.
+- `Guardado` (`nucleo/guardado.gd`): JSON versionado en `user://`, respaldo,
+  carga con Continuar y guardado al avanzar en encargos o cerrar el juego
+  durante una partida. Cada sistema
+  expone `a_diccionario()` / `desde_diccionario()`. Los nodos del grupo
+  `persistentes` se identifican por su ruta dentro de cada escena. La carga
+  en una escena abierta la reconstruye; el rescate retoma junto al protagonista.
 - `Interfaz` (`interfaz/interfaz.tscn`): ayuda, seguimiento, aviso,
-  `Interfaz.dialogo` e `Interfaz.combate`.
+  cartel del lugar (`Lugar`), nombres sobre los habitantes (`Rotulos`,
+  `interfaz/rotulos_de_personajes.gd`), `Interfaz.dialogo` e `Interfaz.combate`.
+  Todo usa `interfaz/tema.tres`: fuente Pixelify Sans y marcos de
+  `interfaz/marcos/` (se regeneran con `herramientas/generar_marcos.py`).
 
 Capas de física 3D: 1 mundo · 2 jugador · 3 interactuables · 4 criaturas ·
 5 vegetación. La cámara solo choca con la 1, por eso ignora troncos y animales.
@@ -109,7 +120,8 @@ Piezas principales:
   del asaltante Klaimyr. La prueba de Meshy quedó en `arte_fuente/personajes/`.
 - `mundo/terreno.gd` (`@tool`): malla, colisión y mapa de altura. Emite
   `generado`. `altura_en(x, z)` da la altura sin usar física.
-- `mundo/salbruma/salbruma.tscn` es la escena principal. El trazado fija
+- `interfaz/menu_principal.tscn` abre `mundo/salbruma/salbruma.tscn` al
+  continuar o empezar una partida. El trazado fija
   los hitos y senderos. `terreno_salbruma.gd` crea el relieve y la máscara
   de suelo, y `elementos_de_salbruma.gd` añade puentes, casas y muelle.
   `interfaz/mapa_de_salbruma.gd` dibuja el plano a partir de ese relieve.
@@ -118,7 +130,7 @@ Piezas principales:
   las puntas. Las raíces quedan en su lugar.
 - `defensa_de_junco.tscn` es el acopio reutilizable. Cada instancia tiene
   una `clave` distinta. Al construir cambia de modelo, queda sólida y deja
-  de aparecer en el plano de M. El estado de cada punto dura la sesión.
+  de aparecer en el plano de M. El estado de cada punto se conserva en la partida.
 - `encuentro_de_junco.gd` activa los rivales de la emboscada y del ataque
   final solo con su encargo en curso. El capitán usa `limite_de_turnos`.
   `rescate_de_junco.gd` alterna la presencia del jefe y lo guía por las
@@ -150,7 +162,7 @@ Piezas principales:
     # Pruebas con entradas simuladas y capturas (abre una ventana unos segundos)
     "$G" --path "$P" -s "$P/herramientas/captura.gd" -- <carpeta_de_salida> <modo>
 
-F5 abre Salbruma. Para jugar la isla, abrir `mundo/terreno_de_prueba.tscn`
+F5 abre el menú principal. Para jugar la isla, abrir `mundo/terreno_de_prueba.tscn`
 y pulsar F6. Los modos de `herramientas/captura.gd` usan la isla.
 
 - `vista`: una captura del inicio.
@@ -165,11 +177,66 @@ y pulsar F6. Los modos de `herramientas/captura.gd` usan la isla.
 
 Las pruebas imprimen sus resultados por consola. Los modos `encargo` y
 `guardia` también devuelven un código de error si falla alguna comprobación.
-Las capturas se guardan reducidas a 1600 píxeles de ancho.
+Las capturas se guardan reducidas a 1600 píxeles de ancho. Con `--headless`,
+los modos de movimiento y encargos ejecutan sus comprobaciones sin capturas.
+Las herramientas `-s` tienen el guardado automático desactivado.
+
+Prueba aislada de guardado (no toca la partida real):
+
+    "$G" --headless --path "$P" -s herramientas/prueba_guardado.gd -- /tmp/emblema_guardado
+
+Verifica avance parcial, historial, puntos únicos, apoyo seguro, Fauna Anómala,
+rescate, respaldo, versión incompatible, fallo de escritura y borrado.
+Los argumentos finales `cerrar` y `reabrir`, ejecutados en ese orden con la
+misma carpeta temporal, comprueban el cierre y la recuperación entre procesos.
+
+Validación de la ronda de interfaz del 19/11/2026: movimiento, encargo,
+guardado, viaje a Albor y comprobaciones de interfaz se ejecutaron sin ventana.
+La importación cargó los scripts y el entorno de macOS informó errores al
+leer certificados del sistema y al escribir preferencias del editor. Godot
+abortó al abrir una ventana y el control de escritorio no fue aprobado.
+Quedó pendiente generar e inspeccionar las capturas.
 
 `herramientas/generar_jugador.py` regenera `jugador/jugador.tscn` (ejecutar
 desde la raíz del proyecto). Es opcional: la escena también se puede editar
 a mano o en el editor, pero entonces el generador queda desactualizado.
+
+Prueba de tamaños de interfaz:
+
+    "$G" --headless --path "$P" -s herramientas/prueba_interfaz.gd
+
+La prueba recorre también pausa, guardado manual, cancelación y confirmación
+del borrado, diario, controles, mapa, diálogo, combate y menú principal. Para
+guardar capturas de las pantallas, correrla con ventana y un directorio de salida:
+
+    "$G" --path "$P" --windowed -s herramientas/prueba_interfaz.gd -- /tmp/emblema_pantallas
+
+El seguimiento mantiene su ancho y ajusta solo el alto al cambiar su mínimo.
+No usar `reset_size()` allí: achica el ancho antes de envolver el texto y deja
+un alto obsoleto que puede llegar al borde inferior de la pantalla.
+
+Prueba de la primera tanda de Albor:
+
+    "$G" --headless --path "$P" -s herramientas/prueba_albor_encargos.gd
+
+Valida el viaje y sus controles, las tres ofertas, recolección persistente,
+cinco cacerías, gruta y entrega. Con ventana y `-- <carpeta_de_salida>` guarda
+las vistas del cayo y la gruta. Estas capturas se revisaron el 19/11/2026.
+Las pruebas de movimiento y encargo terminaron correctamente, con el aviso
+previo de cuatro instancias ObjectDB al cerrar. La importación terminó con
+cero errores y advertencias.
+
+Prueba de la investigación de Albor (Dudas razonables → El rostro del engaño):
+
+    "$G" --headless --path "$P" -s herramientas/prueba_intriga_albor.gd
+
+Recorre con interacciones reales las tres consultas, el cuerpo, el sicario, la
+nota, guardar y continuar, la acusación y la huida, los dos tablones, el jefe
+acompañante, los tres habitantes del portón, huir del profeta y volver a
+enfrentarlo, la visión y la misión dorada siguiente. Con ventana y
+`-- <carpeta_de_salida>` guarda capturas. Pasó el 19/11/2026 sin y con ventana,
+junto con todas las pruebas anteriores (`prueba_albor.gd` necesita ventana y
+carpeta de salida).
 
 ## 7. Cosas que no son obvias
 
@@ -196,6 +263,26 @@ a mano o en el editor, pero entonces el generador queda desactualizado.
 - **Nubes sin sombra a propósito:** sus sombras rectas parecían otro tipo de suelo.
 - En el shader de follaje, la ventana y los huecos se saltan con
   `IN_SHADOW_PASS`, para que las sombras salgan enteras.
+- **Capturas con ventana en macOS:** si otra ventana tapa la de Godot, macOS
+  deja de dibujarla y `await RenderingServer.frame_post_draw` espera para
+  siempre (la prueba queda colgada). Las pruebas con capturas ponen la ventana
+  `always_on_top`, `unfocusable` y `mouse_passthrough`: se dibuja siempre y no
+  le roba el foco ni el ratón a quien usa la computadora.
+- **Fuente pixel:** Pixelify Sans solo sale nítida en múltiplos de 20 px (20
+  para todo, 40 para títulos; la negrita no queda pareja a 20). Está importada
+  sin suavizado ni posicionamiento subpíxel, y `Pixelado` amplía la interfaz en
+  pasos enteros (`content_scale_stretch`); si la ventana es más chica que
+  1280 × 720, vuelve a la escala fraccionaria para que todo entre. Los controles
+  del HUD usan filtro de textura "nearest".
+- **Nombres de los personajes:** cada `DadorDeEncargos` oculta sus `Label3D` y
+  entra al grupo `personajes_con_nombre`; `RotulosDePersonajes` dibuja el nombre
+  en 2D (`mostrar_nombre = false` para no mostrarlo).
+- **Primera importación en una copia nueva:** el tema carga los marcos antes de
+  que se importen y Godot avisa "Failed loading resource" una sola vez; la
+  segunda importación da 0.
+- **Figuras de la investigación de Albor:** el acompañante, la víctima y la nota
+  no son sólidos (`HabitanteDeIntriga.solido = false`); si lo fueran, el brazo
+  de la cámara chocaría con el jefe que camina detrás del protagonista.
 
 ## 8. Lo que no se probó
 

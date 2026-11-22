@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-19.
+Actualizado: 2026-11-22.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -8,7 +8,7 @@ Implementado: primera adaptación Especialista/Uscita con arena 3D separada, mot
 
 Provisional: encuadre del fondo contextual y primera adaptación 3D Klaimyr (el encapuchado queda como alternativa); magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
 
-Pendiente: trasladar asaltantes, capitán y lagarto con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; guardado general solo cuando se autorice ese frente.
+Pendiente: trasladar asaltantes, capitán y lagarto con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; revisar el plano de entregas de Albor. El guardado remoto se evaluó en la rama de revisión.
 
 Los combates no migrados conservan la versión legacy. El Documento Maestro no está en este repositorio ni se modificó. No se infieren estadísticas de otras especies ni recompensas.
 
@@ -37,3 +37,11 @@ El Especialista jugable ya anima sus ataques y preparaciones con lanza de guerra
 ## Catálogo visual del Guerrero
 
 Documento Maestro v66 y Progresión y Clases v16, consultados en Proyecto_Emblema_Documentacion_Completa_para_Codex (1).zip, confirman Bárbaro con mandoble/hacha y Especialista con lanza/tridente. La escena de ensayo reúne las activas y pasivas descritas hasta nivel 4, las cuatro posturas y la secuencia de insignia de nivel 10. Quedan abiertos los abanicos posteriores a nivel 4 y el detalle de las mejoras intermedias de insignia. Ver COMBATE_V2_GODOT.md.
+
+## Revisión de GitHub · 22/11/2026
+
+La rama local codex/revision-github-2026-11-22 integra 1c506f4, punta de main y claude. Trae el menú principal, guardado, Sendero de los Faros, Puerto Albor, Cayo de Salcristal, su primera tanda de encargos y la investigación. El rediseño remoto se usa en exploración, menús y combates anteriores. El duelo Especialista/Uscita conserva su arena y HUD compacto animado, con su fuente legible a tamaños chicos. El guardado conserva los PV restantes, y los archivos previos conservan su compatibilidad porque el campo PV es opcional.
+
+Los cinco conflictos de Git afectaban el panel y script de combate, el mapa, el trazado y la inicialización del jugador. La interfaz remota de combate se configuró para las especies que siguen en el sistema anterior. Mapa y arena comparten los nombres de los lugares. Se adaptaron las pruebas de Albor, guardado e interfaz para usar su panel y sus rutas temporales en Windows.
+
+Pendiente en el plano remoto: el límite norte recorta el centro del Cayo, algunos objetivos de Albor no tienen marca y la entrega de encargos cumplidos apunta a Junco. Algunas pruebas dejan una advertencia de cuatro objetos sin liberar al cerrar. La rama de trabajo original sigue disponible en su propia carpeta.

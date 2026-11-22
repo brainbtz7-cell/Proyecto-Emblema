@@ -225,7 +225,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 		arena.hide()
 		_controles.hide()
 		show()
-		_legado.iniciar(protagonista, rival, nombre, vida, dano, estilo, limite)
+		await _legado.iniciar(protagonista, rival, nombre, vida, dano, estilo, limite)
 		return
 	arena.show()
 	_controles.show()

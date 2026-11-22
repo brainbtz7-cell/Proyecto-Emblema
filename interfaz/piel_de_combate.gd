@@ -31,6 +31,10 @@ func estilo(color: Color, presionado := false) -> EstiloPixelado:
 
 func tema(base: Theme) -> Theme:
 	var resultado := base.duplicate() as Theme
+	# El HUD compacto de la arena conserva la fuente de sus etiquetas pequeñas.
+	resultado.default_font = preload("res://interfaz/fuentes/inter_regular.ttf")
+	resultado.default_font_size = 17
+	resultado.set_font("font", "Button", preload("res://interfaz/fuentes/inter_semibold.ttf"))
 	resultado.set_stylebox("panel", "PanelContainer", estilo(panel))
 	resultado.set_stylebox("panel", "PopupPanel", estilo(panel))
 	resultado.set_stylebox("normal", "Button", estilo(boton))

@@ -2,17 +2,18 @@ extends Control
 ## Plano local dibujado a partir de las alturas y el trazado de la escena jugable.
 
 const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
+const LOMOS := preload("res://encargos/puerto_junco_pescador_lomos.tres")
 const EMBOSCADA := preload("res://encargos/puerto_junco_guardia_emboscada.tres")
 const RESCATE := preload("res://encargos/puerto_junco_tablon_rescate.tres")
 const MAREA := preload("res://encargos/puerto_junco_ultima_marea.tres")
-const LETRA := preload("res://interfaz/fuentes/inter_regular.ttf")
-const NEGRITA := preload("res://interfaz/fuentes/inter_semibold.ttf")
-const SERIF := preload("res://interfaz/fuentes/cormorant_garamond.ttf")
-const REGION := Rect2(-158, -137, 326, 214)
+const IMPOSTOR := preload("res://encargos/la_voz_desenmascara_al_impostor.tres")
+## Fuente pixel de toda la interfaz: nítida en múltiplos de 20 px.
+const PIXEL := preload("res://interfaz/fuentes/pixelify_sans.ttf")
+const REGION := Rect2(-196, -185, 392, 257)
 const PANEL := Vector2(1150, 676)
 const LAMINA := Rect2(24, 84, 796, 522)
-const SIDEBAR := Rect2(840, 84, 286, 522)
-const CERRAR := Rect2(941, 620, 185, 38)
+const CONTEXTO := Rect2(840, 84, 286, 522)
+const CERRAR := Rect2(930, 620, 196, 38)
 const TINTA := Color("172027")
 const MARFIL := Color("f2e5c5")
 const LATON := Color("d5b783")
@@ -27,14 +28,21 @@ const OTROS_DESTINOS := {
 
 @export var terreno: Terreno
 @export var jugador: Jugador
+## Distancia en metros al centro de Albor dentro de la que se muestra el nombre del pueblo.
+@export_range(1.0, 100.0, 1.0) var radio_de_puerto_albor := 28.0
+## Distancia en metros a cada lado del trazado donde se muestra Sendero de los Faros.
+@export_range(1.0, 100.0, 1.0) var margen_del_sendero_de_los_faros := 24.0
 
 var _base: ImageTexture
 var _raton_anterior := Input.MOUSE_MODE_VISIBLE
 var _volver := Button.new()
 var _ubicacion := ""
+var _primer_paso := ""
+var _pausado_antes := false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	theme = preload("res://interfaz/tema.tres")
 	Interfaz.establecer_mapa_disponible(true)
 	Interfaz.solicitar_mapa.connect(_abrir)
@@ -69,8 +77,11 @@ func _abrir() -> void:
 		_base = _dibujar_relieve()
 	_raton_anterior = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_pausado_antes = get_tree().paused
+	get_tree().paused = true
 	Interfaz.mapa_abierto = true
 	show()
+	Interfaz.animar_entrada(self)
 	_colocar_boton()
 	_actualizar_boton()
 	_volver.grab_focus()
@@ -94,22 +105,47 @@ func _process(_delta: float) -> void:
 
 func _actualizar_ubicacion() -> void:
 	var posicion := Vector2(jugador.global_position.x, jugador.global_position.z)
-	var lugar := TRAZADO.nombre_en(posicion)
-	if _ubicacion != lugar:
+	var lugar := TRAZADO.nombre_en(posicion, radio_de_puerto_albor, margen_del_sendero_de_los_faros)
+	var primer_paso := "Abrí el plano para orientarte."
+	if lugar == "Cayo de Salcristal":
+		primer_paso = "El bote del muelle vuelve a Puerto Albor."
+	elif lugar == "Puerto Albor":
+		primer_paso = "Recorré el pueblo y su muelle."
+	elif lugar == "Puerto Junco":
+		if Encargos.estado_de(LOMOS) == Encargos.Estado.DISPONIBLE:
+			primer_paso = "Hablá con el pescador del muelle."
+		elif Encargos.estado_de(MAREA) == Encargos.Estado.COMPLETADO:
+			primer_paso = "El camino a Puerto Albor pasa por las marismas."
+		else:
+			primer_paso = "Buscá más encargos entre los habitantes o en el tablón."
+	elif lugar == "Caleta de las Redes Rotas":
+		primer_paso = "El camino de la ribera lleva a Puerto Junco."
+	elif lugar == "Marismas del Caparazón":
+		primer_paso = "El camino del norte continúa hacia el Sendero de los Faros."
+	elif lugar == "Sendero de los Faros":
+		primer_paso = "Seguí el sendero hacia Puerto Albor."
+	elif lugar == "Bajíos de Salbruma":
+		primer_paso = "Seguí el camino hacia el este para llegar a Puerto Junco."
+	elif lugar == "Llegada a Salbruma":
+		primer_paso = "Seguí el sendero hasta Puerto Junco."
+	if _ubicacion != lugar or _primer_paso != primer_paso:
 		_ubicacion = lugar
-		var primer_paso := "Hablá con el pescador del muelle." if lugar == "Puerto Junco" else "Seguí el sendero hasta Puerto Junco."
+		_primer_paso = primer_paso
 		Interfaz.establecer_ubicacion(lugar, primer_paso)
 
 
 func _cerrar() -> void:
 	hide()
+	get_tree().paused = _pausado_antes
 	Input.mouse_mode = _raton_anterior
 	Interfaz.registrar_cierre()
 	Interfaz.mapa_abierto = false
 
 
 func _escala() -> float:
-	return minf((size.x - 30.0) / PANEL.x, (size.y - 24.0) / PANEL.y)
+	# En pasos enteros, como el resto de la interfaz, para que la fuente pixel quede pareja.
+	var escala := minf((size.x - 30.0) / PANEL.x, (size.y - 24.0) / PANEL.y)
+	return floorf(escala) if escala >= 1.0 else escala
 
 
 func _origen_del_panel() -> Vector2:
@@ -124,22 +160,25 @@ func _draw() -> void:
 	draw_set_transform(_origen_del_panel(), 0.0, Vector2.ONE * _escala())
 	draw_style_box(get_theme_stylebox(&"panel", &"PanelContainer"), Rect2(Vector2.ZERO, PANEL))
 
-	draw_string(SERIF, Vector2(24, 55), "Tierras de Salbruma", HORIZONTAL_ALIGNMENT_LEFT, -1, 42, MARFIL)
-	draw_string(LETRA, Vector2(706, 53), "Puerto Junco y alrededores", HORIZONTAL_ALIGNMENT_RIGHT, 420, 16, CLARO)
+	draw_string(PIXEL, Vector2(24, 58), "Tierras de Salbruma", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, MARFIL)
+	draw_string(PIXEL, Vector2(706, 56), "Puerto Junco y Puerto Albor", HORIZONTAL_ALIGNMENT_RIGHT, 420, 20, CLARO)
 	draw_texture_rect(_base, LAMINA, false)
 	_cuadricula()
 	draw_rect(LAMINA, Color("746e58"), false, 1.0)
 
 	_pintar_camino(TRAZADO.HACIA_MARISMAS, SENDERO, 3.2)
+	_pintar_camino(TRAZADO.HACIA_ALBOR, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.CAMINO, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.RIBERA, SENDERO, 3.2)
 
-	_rotulo(TRAZADO.LLEGADA, Vector2(-21, 34), "Llegada", 19, &"llegada")
-	_rotulo(TRAZADO.BAJIOS, Vector2(-73, 47), "Bajíos de Salbruma", 24, &"bajios")
-	_rotulo(TRAZADO.PUERTO, Vector2(-54, 47), "Puerto Junco", 27, &"pueblo")
-	_rotulo(TRAZADO.CALETA, Vector2(-185, -20), "Caleta de las Redes Rotas", 22, &"caleta")
-	_rotulo(TRAZADO.MARISMAS, Vector2(-112, -25), "Marismas del Caparazón", 23, &"bajios")
-	_escribir(_en_plano(Vector2(116, -6)), "Gran Río", 22, Color("b9eaec"))
+	_rotulo(TRAZADO.LLEGADA, Vector2(-21, 34), "Llegada", 20, &"llegada")
+	_rotulo(TRAZADO.BAJIOS, Vector2(-73, 42), "Bajíos de Salbruma", 20, &"bajios")
+	_rotulo(TRAZADO.PUERTO, Vector2(-54, 42), "PUERTO JUNCO", 20, &"pueblo")
+	_rotulo(TRAZADO.CALETA, Vector2(-185, -20), "Caleta de las Redes Rotas", 20, &"caleta")
+	_rotulo(TRAZADO.MARISMAS, Vector2(-112, -25), "Marismas del Caparazón", 20, &"bajios")
+	_rotulo(TRAZADO.FAROS, Vector2(-91, 38), "Sendero de los Faros", 20)
+	_rotulo(TRAZADO.PUERTO_ALBOR, Vector2(17, -13), "PUERTO ALBOR", 20, &"pueblo")
+	_escribir(_en_plano(Vector2(116, -6)), "Gran Río", 20, Color("b9eaec"))
 	_norte()
 	_dibujar_tercera_tanda()
 	_dibujar_encargos()
@@ -154,10 +193,11 @@ func _draw() -> void:
 
 func _cuadricula() -> void:
 	var tono := Color("17272b27")
-	for este in range(-150, 151, 25):
+	var paso := 25
+	for este in range(ceili(REGION.position.x / paso) * paso, ceili(REGION.end.x), paso):
 		var x := _en_plano(Vector2(este, 0)).x
 		draw_line(Vector2(x, LAMINA.position.y), Vector2(x, LAMINA.end.y), tono, 1.0)
-	for norte in range(-125, 76, 25):
+	for norte in range(ceili(REGION.position.y / paso) * paso, ceili(REGION.end.y), paso):
 		var y := _en_plano(Vector2(0, norte)).y
 		draw_line(Vector2(LAMINA.position.x, y), Vector2(LAMINA.end.x, y), tono, 1.0)
 
@@ -168,42 +208,45 @@ func _escala_en_metros() -> void:
 	draw_line(punto, punto + Vector2(longitud, 0), LATON, 2.0)
 	for x in [0.0, longitud * 0.5, longitud]:
 		draw_line(punto + Vector2(x, -4), punto + Vector2(x, 4), LATON, 1.4)
-	draw_string(LETRA, punto + Vector2(longitud + 10, 6), "50 m", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, CLARO)
+	draw_string(PIXEL, punto + Vector2(longitud + 10, 7), "50 m", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, CLARO)
 
 
 func _dibujar_contexto() -> void:
-	draw_style_box(get_theme_stylebox(&"panel", &"PanelBitacora"), SIDEBAR)
-	var x := SIDEBAR.position.x + 18.0
-	var ancho := SIDEBAR.size.x - 36.0
-	draw_string(NEGRITA, Vector2(x, 115), "Ubicación", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, LATON)
-	draw_multiline_string(SERIF, Vector2(x, 145), _ubicacion, HORIZONTAL_ALIGNMENT_LEFT, ancho, 29, 2, MARFIL)
+	draw_style_box(get_theme_stylebox(&"panel", &"PanelBitacora"), CONTEXTO)
+	var x := CONTEXTO.position.x + 18.0
+	var ancho := CONTEXTO.size.x - 36.0
+	draw_string(PIXEL, Vector2(x, 118), "Ubicación", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, LATON)
+	draw_multiline_string(PIXEL, Vector2(x, 148), _ubicacion, HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 2, MARFIL)
 	draw_line(Vector2(x, 190), Vector2(x + ancho, 190), Color("53615e"))
-	draw_string(NEGRITA, Vector2(x, 221), "Encargos en curso", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, LATON)
+	draw_string(PIXEL, Vector2(x, 222), "Encargos en curso", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, LATON)
 	var abiertos := Encargos.en_curso()
 	var y := 248.0
 	if abiertos.is_empty():
-		draw_multiline_string(LETRA, Vector2(x, y), "Los encargos aceptados se marcan en el plano.", HORIZONTAL_ALIGNMENT_LEFT, ancho, 15, 2, CLARO)
+		draw_multiline_string(PIXEL, Vector2(x, y), "Los encargos aceptados se marcan en el plano.", HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 3, CLARO)
 	for encargo in abiertos.slice(0, 3):
 		var cumplido := Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO
 		var avance := "Volvé con %s" % encargo.entregar_a if cumplido else "%d/%d  ·  %s" % [
 			Encargos.avance_de(encargo), encargo.cantidad, encargo.objetivo
 		]
-		draw_multiline_string(NEGRITA, Vector2(x, y), encargo.titulo, HORIZONTAL_ALIGNMENT_LEFT, ancho, 15, 2, MARFIL)
-		draw_multiline_string(LETRA, Vector2(x, y + 36), avance, HORIZONTAL_ALIGNMENT_LEFT, ancho, 14, 2, CLARO)
-		y += 76.0
-	var fila := SIDEBAR.end.y - 57.0
+		var color := get_theme_color(&"font_color", &"EnfasisDeLaVoz") if encargo.de_la_voz else MARFIL
+		# Cada bloque baja según cuántas líneas ocupen el título y el avance.
+		var alto_titulo := PIXEL.get_multiline_string_size(encargo.titulo, HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 2).y
+		draw_multiline_string(PIXEL, Vector2(x, y), encargo.titulo, HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 2, color)
+		draw_multiline_string(PIXEL, Vector2(x, y + alto_titulo), avance, HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 2, CLARO)
+		y += alto_titulo + PIXEL.get_multiline_string_size(avance, HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 2).y + 14.0
+	var fila := CONTEXTO.end.y - 57.0
 	draw_line(Vector2(x, fila - 20), Vector2(x + ancho, fila - 20), Color("53615e"))
 	_marcador(Vector2(x + 10, fila), Vector2.UP)
-	draw_string(LETRA, Vector2(x + 28, fila + 5), "Tu posición", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, MARFIL)
+	draw_string(PIXEL, Vector2(x + 28, fila + 7), "Tu posición", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, MARFIL)
 	_diamante(Vector2(x + 10, fila + 29))
-	draw_string(LETRA, Vector2(x + 28, fila + 34), "Destino de encargo", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, MARFIL)
+	draw_string(PIXEL, Vector2(x + 28, fila + 36), "Destino de encargo", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, MARFIL)
 
 
 func _norte() -> void:
 	var punto := Vector2(781, 127)
 	var punta := PackedVector2Array([punto + Vector2(0, -18), punto + Vector2(-7, 5), punto + Vector2(0, 1), punto + Vector2(7, 5)])
 	draw_colored_polygon(punta, MARFIL)
-	_escribir(punto + Vector2(-7, 23), "N", 17, MARFIL)
+	_escribir(punto + Vector2(-6, 25), "N", 20, MARFIL)
 
 
 func _pintar_camino(tramo: Array[Vector2], color: Color, grosor: float) -> void:
@@ -221,7 +264,7 @@ func _en_plano(punto: Vector2) -> Vector2:
 func _rotulo(punto: Vector2, margen: Vector2, texto: String, alto: int, simbolo: StringName = &"") -> void:
 	var marca := _en_plano(punto)
 	var rotulo := marca + margen
-	var ancho := SERIF.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, alto).x
+	var ancho := PIXEL.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, alto).x
 	var enlace := Vector2(clampf(marca.x, rotulo.x, rotulo.x + ancho), rotulo.y - (alto if margen.y > 0 else 0))
 	draw_line(marca, enlace, Color(0.93, 0.86, 0.70, 0.60), 1.0, true)
 	_dibujar_hito(marca, simbolo)
@@ -255,8 +298,8 @@ func _dibujar_hito(marca: Vector2, simbolo: StringName) -> void:
 
 
 func _escribir(punto: Vector2, texto: String, alto: int, color: Color) -> void:
-	draw_string_outline(SERIF, punto, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, alto, 5, Color(0.06, 0.11, 0.13, 0.86))
-	draw_string(SERIF, punto, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, alto, color)
+	draw_string_outline(PIXEL, punto, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, alto, 4, Color(0.06, 0.11, 0.13, 0.9))
+	draw_string(PIXEL, punto, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, alto, color)
 
 
 func _marcador(punto: Vector2, hacia: Vector2) -> void:
@@ -270,7 +313,9 @@ func _marcador(punto: Vector2, hacia: Vector2) -> void:
 func _dibujar_encargos() -> void:
 	var volver_a_junco := false
 	for encargo in Encargos.en_curso():
-		if Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO:
+		if encargo == IMPOSTOR:
+			_diamante(_en_plano(TRAZADO.PUERTO_ALBOR) + Vector2(15, 15))
+		elif Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO:
 			volver_a_junco = true
 		elif OTROS_DESTINOS.has(encargo.id):
 			_diamante(_en_plano(OTROS_DESTINOS[encargo.id]) + Vector2(14, -13))
@@ -285,7 +330,7 @@ func _dibujar_encargos() -> void:
 func _dibujar_tercera_tanda() -> void:
 	if Encargos.estado_de(EMBOSCADA) == Encargos.Estado.ACTIVO:
 		_pintar_camino(TRAZADO.INVESTIGACION, SENDERO, 2.7)
-		_rotulo(TRAZADO.EMBOSCADA, Vector2(-85, -22), "Punto de investigación", 20, &"encargo")
+		_rotulo(TRAZADO.EMBOSCADA, Vector2(-185, -22), "Punto de investigación", 20, &"encargo")
 	if Encargos.estado_de(RESCATE) == Encargos.Estado.ACTIVO:
 		_pintar_camino(TRAZADO.HACIA_RESCATE, SENDERO, 2.7)
 		if not Encargos.contado(RESCATE, &"liberar"):
@@ -294,8 +339,6 @@ func _dibujar_tercera_tanda() -> void:
 			_diamante(_en_plano(TRAZADO.PUERTO) + Vector2(14, -13))
 	if Encargos.estado_de(MAREA) == Encargos.Estado.ACTIVO:
 		_rotulo(TRAZADO.ULTIMA_MAREA, Vector2(-157, -18), "Capitán Klaimyr", 20, &"encargo")
-	elif Encargos.estado_de(MAREA) == Encargos.Estado.COMPLETADO:
-		_rotulo(TRAZADO.HACIA_MARISMAS.back(), Vector2(25, 5), "Hacia Puerto Albor", 20, &"encargo")
 
 
 func _diamante(punto: Vector2) -> void:

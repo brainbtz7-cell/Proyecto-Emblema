@@ -13,6 +13,16 @@ const PUENTE_MARISMAS_NORTE := Vector2(-61.0, -99.0)
 const EMBOSCADA := Vector2(0.0, -48.0)
 const RESCATE := Vector2(76.0, -88.0)
 const ULTIMA_MAREA := Vector2(89.0, 12.5)
+## Segundo pueblo costero, río arriba, pegado a la orilla del lado de Salbruma.
+const PUERTO_ALBOR := Vector2(84.0, -161.0)
+## Cayo de Salcristal: isla en el río, separada de las orillas, del lado de Salbruma.
+const CAYO := Vector2(112.0, -186.0)
+const MUELLE_ALBOR := Vector2(110.0, -169.0)
+const MUELLE_CAYO := Vector2(108.0, -180.5)
+## Entrada de la gruta olvidada, junto al Sendero de los Faros.
+const GRUTA := Vector2(24.0, -147.0)
+## Sendero de los Faros: a tres cuartos del viaje de Junco a Albor.
+const FAROS := Vector2(36.0, -140.0)
 
 const CAMINO: Array[Vector2] = [
 	Vector2(-147, 27), LLEGADA, Vector2(-123, 24), Vector2(-108, 26),
@@ -33,6 +43,13 @@ const HACIA_MARISMAS: Array[Vector2] = [
 	Vector2(-14, -38), Vector2(-30, -50), Vector2(-40, -62), Vector2(-49, -71),
 	PUENTE_MARISMAS_SUR, MARISMAS, PUENTE_MARISMAS_NORTE,
 	Vector2(-55, -107), Vector2(-45, -114), Vector2(-33, -123),
+]
+
+## Sigue desde la salida norte de las marismas y gira al noreste hasta Albor.
+const HACIA_ALBOR: Array[Vector2] = [
+	Vector2(-33, -123), Vector2(-20, -127), Vector2(-4, -126), Vector2(11, -129),
+	Vector2(24, -135), FAROS, Vector2(49, -147), Vector2(62, -155),
+	Vector2(74, -160), PUERTO_ALBOR, Vector2(95, -161),
 ]
 
 const ARROYO: Array[Vector2] = [
@@ -68,6 +85,7 @@ static func distancia_a_camino(punto: Vector2) -> float:
 		distancia_a_tramo(punto, CAMINO),
 		minf(distancia_a_tramo(punto, RIBERA), distancia_a_tramo(punto, HACIA_MARISMAS))
 	)
+	caminos_principales = minf(caminos_principales, distancia_a_tramo(punto, HACIA_ALBOR))
 	return minf(caminos_principales, minf(distancia_a_tramo(punto, INVESTIGACION), distancia_a_tramo(punto, HACIA_RESCATE)))
 
 
@@ -78,16 +96,38 @@ static func distancia_a_tramo(punto: Vector2, tramo: Array[Vector2]) -> float:
 		distancia = minf(distancia, cerca.distance_squared_to(punto))
 	return sqrt(distancia)
 
-## Comparte los nombres del mapa con las arenas; no define SubZonas nuevas.
-static func nombre_en(posicion: Vector2) -> String:
+## Comparte la ubicación mostrada por el mapa y las arenas.
+static func nombre_en(posicion: Vector2, radio_albor := 28.0, margen_faros := 24.0) -> String:
+	if ((posicion - CAYO) / Vector2(15.0, 11.0)).length_squared() < 1.0:
+		return "Cayo de Salcristal"
+	if posicion.distance_squared_to(PUERTO_ALBOR) < radio_albor * radio_albor:
+		return "Puerto Albor"
 	if posicion.distance_squared_to(PUERTO) < 32.0 * 32.0:
 		return "Puerto Junco"
 	if posicion.distance_squared_to(CALETA) < 23.0 * 23.0:
 		return "Caleta de las Redes Rotas"
 	if posicion.distance_squared_to(MARISMAS) < 29.0 * 29.0:
 		return "Marismas del Caparazón"
+	if distancia_a_tramo(posicion, HACIA_ALBOR) < margen_faros:
+		return "Sendero de los Faros"
 	if posicion.distance_squared_to(BAJIOS) < 34.0 * 34.0:
 		return "Bajíos de Salbruma"
 	if posicion.x < -103.0:
 		return "Llegada a Salbruma"
 	return "Tierras de Salbruma"
+
+## Distancia al tramo (x) y metros recorridos sobre él hasta el punto más cercano (y).
+static func distancia_y_avance(punto: Vector2, tramo: Array[Vector2]) -> Vector2:
+	var mejor := INF
+	var avance := 0.0
+	var recorrido := 0.0
+	for indice in range(1, tramo.size()):
+		var a := tramo[indice - 1]
+		var b := tramo[indice]
+		var cerca := Geometry2D.get_closest_point_to_segment(punto, a, b)
+		var distancia := cerca.distance_squared_to(punto)
+		if distancia < mejor:
+			mejor = distancia
+			avance = recorrido + a.distance_to(cerca)
+		recorrido += a.distance_to(b)
+	return Vector2(sqrt(mejor), avance)
