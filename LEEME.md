@@ -372,3 +372,11 @@ En el duelo con Uscita el Portavoz usa la lanza de su ficha. Insignia y Punta ca
 ## Probar las animaciones del Guerrero
 
 Abrí herramientas/ensayo_del_guerrero.tscn y presioná F6. Elegí una de las cuatro armas y una secuencia para ver al Portavoz probarla contra el blanco. Las armas determinan la variante. Ver COMBATE_V2_GODOT.md para las fuentes y el alcance.
+
+## Instructores y armas del Guerrero
+
+En Puerto Junco, junto al guardia de la entrada oeste, y en Puerto Albor, en la calle central, hay un instructor provisional. Acercate y presioná E. Elegí Especialista o Bárbaro y confirmá Entrenar. El instructor presta una lanza o mandoble compatible. Entrá en Armas para elegir lanza/tridente o mandoble/hacha.
+
+El estilo activo limita el equipo, incluso si ya entrenaste el otro estilo antes. La clase del personaje permanece Guerrero. La elección de estilo y arma se guarda con la partida y se representa tanto en exploración como en los encuentros. Las partidas anteriores comienzan como Especialista con lanza.
+
+La enseñanza es gratuita y las armas son de práctica, una decisión provisional para este prototipo. Las magnitudes de daño y precisión siguen usando el perfil de prueba existente. El Bárbaro dispone de Ataque y Guardia en el duelo v2; su catálogo de habilidades continúa en el ensayo hasta implementar sus reglas. Las habilidades exclusivas de lanza se retiran de sus casillas al adoptar Bárbaro.

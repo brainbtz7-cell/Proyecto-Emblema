@@ -49,6 +49,8 @@
 
 [ext_resource type="Script" path="res://mundo/salbruma/intriga_de_albor.gd" id="45_intriga"]
 
+[ext_resource type="PackedScene" path="res://personajes/instructor_de_estilos.tscn" id="instructor_estilos"]
+
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
 
@@ -580,3 +582,12 @@ jugador = NodePath("../../Jugador")
 
 [node name="IntrigaAlbor" type="Node3D" parent="."]
 script = ExtResource("45_intriga")
+
+
+[node name="InstructorJunco" parent="." instance=ExtResource("instructor_estilos")]
+position = Vector3(59, 1.6, 35)
+nombre = "Instructor de Junco"
+
+[node name="InstructorAlbor" parent="." instance=ExtResource("instructor_estilos")]
+position = Vector3(84, 2, -157)
+nombre = "Instructor de Albor"

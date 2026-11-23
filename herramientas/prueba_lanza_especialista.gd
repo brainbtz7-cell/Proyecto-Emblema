@@ -46,12 +46,14 @@ func _correr() -> void:
 		comprobar(false, "lanza visible en la arena")
 		quit(1)
 		return
-	var tridente: Node3D = jugador.modelo.find_child("Tridente")
-	comprobar(tridente.visible and not (lanza.derecha.get_node("Tridente") as Node3D).visible, "arma del duelo aislada de exploración")
+	var equipo: Node3D = jugador.modelo.find_child("ArmaEquipada", true, false)
+	comprobar(equipo != null and equipo != lanza and equipo.id == "war_spear" and not (lanza.derecha.get_node("Tridente") as Node3D).visible, "arma del duelo aislada de exploración")
 	var inicio: Vector3 = panel.arena.modelo_propio.position
 	await probar_ataque(panel, "01_basico", false, false)
 	panel._preparar(2)
-	await create_timer(.2).timeout
+	var plazo := Time.get_ticks_msec() + 2000
+	while not lanza.punto_izquierdo.is_equal_approx(lanza.EMPUNADURAS[lanza.Postura.PALANCA][1]) and Time.get_ticks_msec() < plazo:
+		await process_frame
 	comprobar(lanza.punto_izquierdo.is_equal_approx(lanza.EMPUNADURAS[lanza.Postura.PALANCA][1]), "Punta de Palanca baja el agarre")
 	await probar_ataque(panel, "02_palanca", false, false)
 	panel._preparar(1)
@@ -70,7 +72,9 @@ func _correr() -> void:
 	await esperar_turno(panel)
 	comprobar(panel.motor.jugador.preparados.has(1), "Guardia conserva la preparación")
 	panel._preparar(2)
-	await create_timer(.2).timeout
+	plazo = Time.get_ticks_msec() + 2000
+	while not lanza.punto_izquierdo.is_equal_approx(lanza.EMPUNADURAS[lanza.Postura.COMBINADA][1]) and Time.get_ticks_msec() < plazo:
+		await process_frame
 	comprobar(lanza.punto_izquierdo.is_equal_approx(lanza.EMPUNADURAS[lanza.Postura.COMBINADA][1]), "agarre combinado")
 	await probar_ataque(panel, "04_combinada", true, true)
 	var regreso: Vector3 = panel.arena.modelo_propio.position

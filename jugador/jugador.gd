@@ -7,6 +7,8 @@ extends CharacterBody3D
 
 @export var nivel_de_prueba := 2
 var pv_actuales := -1
+var estilo_de_pelea := EstiloDelGuerrero.new()
+var _arma_visible: ArmaDelGuerrero
 
 @export_group("Movimiento")
 ## Velocidad máxima al caminar, en metros por segundo.
@@ -65,6 +67,7 @@ func _ready() -> void:
 		pv_actuales = int((preload("res://nucleo/combate/reglas_especialista.tres") as ReglasDeCombate).leer().player.hpInitial)
 	add_to_group(&"persistentes")
 	_ultimo_lugar_seguro = global_position
+	_actualizar_arma_visible()
 
 
 func _physics_process(delta: float) -> void:
@@ -175,7 +178,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "pv": pv_actuales}
+		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "pv": pv_actuales, "equipo_guerrero": estilo_de_pelea.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -191,3 +194,34 @@ func desde_diccionario(datos: Dictionary) -> void:
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
 		var reglas := preload("res://nucleo/combate/reglas_especialista.tres") as ReglasDeCombate
 		pv_actuales = clampi(int(pv_guardados), 0, int(reglas.leer().player.hpMax))
+	var equipo: Variant = datos.get("equipo_guerrero", {})
+	estilo_de_pelea.restaurar(equipo if equipo is Dictionary else {})
+	_actualizar_arma_visible()
+
+
+func entrenar_estilo(instructor: Node3D, estilo: String) -> bool:
+	if not is_instance_valid(instructor) or not instructor.is_in_group("instructores_de_estilos"):
+		return false
+	if global_position.distance_to(instructor.global_position) > 3.2 or Interfaz.combate.visible:
+		return false
+	if not estilo_de_pelea.entrenar(estilo):
+		return false
+	_actualizar_arma_visible()
+	return true
+
+
+func equipar_arma(id: String) -> bool:
+	if Interfaz.combate.visible or not estilo_de_pelea.equipar(id):
+		return false
+	_actualizar_arma_visible()
+	return true
+
+
+func _actualizar_arma_visible() -> void:
+	if not modelo is FiguraKlaimyr:
+		return
+	if is_instance_valid(_arma_visible):
+		_arma_visible.free()
+	_arma_visible = ArmaDelGuerrero.new()
+	_arma_visible.instalar(modelo, estilo_de_pelea.arma)
+	_arma_visible.name = "ArmaEquipada"

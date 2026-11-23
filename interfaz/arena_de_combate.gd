@@ -64,9 +64,14 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	puntos[1].y = entorno.altura(puntos[1].x, puntos[1].z, centro.y)
 	modelo_propio = propio.duplicate() as Node3D
 	modelo_rival = rival.duplicate() as Node3D
+	# El equipo de exploración se vuelve a crear con referencias a los brazos de la copia.
+	for equipo in modelo_propio.find_children("*", "Node3D", true, false):
+		if is_instance_valid(equipo) and equipo is ArmaDelGuerrero:
+			equipo.get_parent().remove_child(equipo)
+			equipo.free()
 	escenario.add_child(modelo_propio)
 	escenario.add_child(modelo_rival)
-	if arma in ["war_spear", "trident"] and modelo_propio is FiguraKlaimyr:
+	if ArmaDelGuerrero.ARMAS.has(arma) and modelo_propio is FiguraKlaimyr:
 		arma_propia = ArmaDelGuerrero.new()
 		arma_propia.instalar(modelo_propio, arma)
 	modelo_propio.position = puntos[0]

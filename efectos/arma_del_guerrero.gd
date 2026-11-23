@@ -33,7 +33,8 @@ const ARMAS := {
 }
 const ALCANCE_VISUAL := 2.02
 
-var id: String
+## Identificador del arma para reconstruir el agarre de una copia.
+@export var id := "war_spear"
 var derecha: Node3D
 var izquierda: Node3D
 var punto_derecho: Vector3
@@ -42,6 +43,15 @@ var _mano_derecha: Vector3
 var _mano_izquierda: Vector3
 var _postura: Tween
 var _filo := Vector3.ZERO
+
+func _ready() -> void:
+	if derecha == null:
+		var torso := get_parent()
+		derecha = torso.get_node("BrazoDerecho")
+		izquierda = torso.get_node("BrazoIzquierdo")
+		_mano_derecha = derecha.get_node("Mano").position
+		_mano_izquierda = izquierda.get_node("Mano").position
+		colocar(reposo())
 
 func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 	id = arma

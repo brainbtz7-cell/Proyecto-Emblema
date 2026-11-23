@@ -45,3 +45,9 @@ La rama local codex/revision-github-2026-11-22 integra 1c506f4, punta de main y 
 Los cinco conflictos de Git afectaban el panel y script de combate, el mapa, el trazado y la inicialización del jugador. La interfaz remota de combate se configuró para las especies que siguen en el sistema anterior. Mapa y arena comparten los nombres de los lugares. Se adaptaron las pruebas de Albor, guardado e interfaz para usar su panel y sus rutas temporales en Windows.
 
 Pendiente en el plano remoto: el límite norte recorta el centro del Cayo, algunos objetivos de Albor no tienen marca y la entrega de encargos cumplidos apunta a Junco. Algunas pruebas dejan una advertencia de cuatro objetos sin liberar al cerrar. La rama de trabajo original sigue disponible en su propia carpeta.
+
+## Instructores del Guerrero · 23/11/2026
+
+El cambio de estilo y arma ya se realiza dentro del juego hablando con instructores en Junco y Albor. El estilo activo habilita su familia de armas y la clase está fija en Guerrero. Cambiar de estilo equipa un arma compatible y la partida conserva la selección. La nueva regla del creador reemplaza la variante automática por arma para este frente.
+
+El préstamo gratuito y las figuras de instructor son provisionales. Los valores de armas siguen siendo los de prueba. El Bárbaro tiene Ataque/Guardia jugables y su kit completo sigue pendiente, con los gestos disponibles en el ensayo. Ver LEEME.md para probar el flujo.

@@ -22,6 +22,7 @@ var _cerrando := false
 var _titulo: Label
 var _lugar: Label
 var _resultado: Label
+var _identidad: Label
 var _pv_propio: Label
 var _pv_rival: Label
 var _barra_propia: ProgressBar
@@ -138,7 +139,7 @@ func _construir_hud() -> void:
 	inspeccion.offset_bottom = 50
 	inspeccion.tooltip_text = "Inspeccionar rival · clic derecho o I"
 	var jugador := _caja(_controles, Vector2(18, -132), Vector2(250, 112), Vector2(0, 1))
-	_etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
+	_identidad = _etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
 	_pv_propio = _etiqueta(jugador, "", 14)
 	_barra_propia = ProgressBar.new()
 	_barra_propia.show_percentage = false
@@ -234,6 +235,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	var datos := reglas.leer()
 	if _jugador_explorando != null:
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
+		_jugador_explorando.estilo_de_pelea.aplicar_al_duelo(datos)
 	motor = MotorDeCombate.new(reglas, datos)
 	arena.presentar(protagonista, rival, str(motor.jugador.datos.weapon.id))
 	_actualizar()
@@ -248,6 +250,7 @@ func _actualizar() -> void:
 	var nombres := ["Tu turno", "Turno del Uscita", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
 	_lugar.text = arena.entorno.nombre
+	_identidad.text = "Portavoz · Guerrero\n" + str(motor.jugador.datos.variant)
 	_resultado.text = motor.ultimo_mensaje
 	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
 	_pv_rival.text = "%s · Nivel 1\nPV %d / %d" % [motor.rival.datos.species, motor.rival.pv, motor.rival.datos.hpMax]
@@ -326,7 +329,13 @@ func _accion(accion: String) -> void:
 		for habilidad in _habilidades:
 			habilidad.disabled = true
 		var golpe: Dictionary = motor.historial.back()
-		await _gestos.estocada(lanza, arena.modelo_propio, arena.modelo_rival, int(golpe.dano), insignia, palanca, _actualizar)
+		if lanza.pesada():
+			var contacto := func() -> void:
+				_actualizar()
+				_gestos.impacto_del_arma(arena.modelo_propio, arena.modelo_rival, int(golpe.dano))
+			await _gestos.corte(lanza, arena.modelo_propio, arena.modelo_rival, false, false, contacto)
+		else:
+			await _gestos.estocada(lanza, arena.modelo_propio, arena.modelo_rival, int(golpe.dano), insignia, palanca, _actualizar)
 	else:
 		_actualizar()
 		if atacar:
@@ -407,7 +416,7 @@ func _cambiar_pestana(indice: int) -> void:
 
 func _refrescar_ficha() -> void:
 	var actor := motor.jugador if _ficha_propia else motor.rival
-	var texto := "[b]%s[/b]\nNivel %d · PV %d / %d\n\n" % ["Portavoz · Especialista" if _ficha_propia else actor.datos.species, actor.datos.level, actor.pv, actor.datos.hpMax]
+	var texto := "[b]%s[/b]\nNivel %d · PV %d / %d\n\n" % ["Portavoz · " + str(actor.datos.variant) if _ficha_propia else actor.datos.species, actor.datos.level, actor.pv, actor.datos.hpMax]
 	if _pestana == 0:
 		for atributo: String in actor.datos.attributes:
 			texto += "%s: %d\n" % [atributo.capitalize(), actor.atributo(atributo)]

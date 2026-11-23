@@ -42,3 +42,7 @@ El mandoble barre de lado a lado con giro de torso y el hacha cae desde arriba d
 ## Revisión de GitHub · 22/11/2026
 
 Integración local de 1c506f4 en una rama de revisión. Reúne Puerto Albor, menú, guardado y nuevo HUD general con el Portavoz naranja, el duelo v2 y el ensayo del Guerrero. Se conserva la presentación particular del duelo v2 y se aplica el estilo remoto a los demás encuentros. Se compatibiliza el guardado de PV y se unifica la identificación de lugares. Ver ESTADO_Y_PROXIMOS_PASOS.md para los pendientes del plano.
+
+## 2026-11-23 · Instructores de estilos dentro del juego
+
+La nueva regla explícita del creador requiere adoptar el estilo con un instructor antes de equipar sus armas y prohíbe cambiar de clase. Reemplaza para el prototipo la variante automática por arma de Progresión y Clases v16. Se integran instructores provisionales en Junco y Albor, préstamo gratuito de armas, validación de estilo activo, persistencia opcional compatible y presentación del equipo en exploración, arena y encuentros anteriores. La clase permanece Guerrero. Se modificó la escena de Salbruma para ubicar dos instancias de instructor.

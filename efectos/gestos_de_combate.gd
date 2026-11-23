@@ -133,6 +133,12 @@ func _rotacion_de_corte(reposo: Vector3, angulo: float, hacha: bool, lado: float
 	return reposo + Vector3(0, -.32 * a * lado, .10 * sin(a) * lado)
 
 
+func impacto_del_arma(atacante: Node3D, blanco: Node3D, dano: int) -> void:
+	var hacia := blanco.global_position - atacante.global_position
+	hacia.y = 0
+	await _reaccion(blanco, hacia.normalized(), dano, false, 1.0)
+
+
 func impacto_de_ensayo(atacante: Node3D, blanco: Node3D) -> void:
 	var hacia := blanco.global_position - atacante.global_position
 	hacia.y = 0
@@ -164,6 +170,19 @@ func golpear(
 	atacante: Node3D, blanco: Node3D, dano: int, defendido: bool, al_impactar: Callable,
 	fuerza := 1.0
 ) -> void:
+	# Los encuentros anteriores también presentan el arma equipada en el mundo.
+	var equipada := atacante.find_child("ArmaEquipada", true, false) as ArmaDelGuerrero
+	if equipada != null:
+		if equipada.pesada():
+			var contacto := func() -> void:
+				al_impactar.call()
+				var hacia := blanco.global_position - atacante.global_position
+				hacia.y = 0
+				_reaccion(blanco, hacia.normalized(), dano, defendido, fuerza)
+			await corte(equipada, atacante, blanco, false, fuerza > 1.0, contacto)
+		else:
+			await estocada(equipada, atacante, blanco, dano, fuerza > 1.0, false, al_impactar)
+		return
 	var origen := atacante.position
 	var hacia := blanco.global_position - atacante.global_position
 	hacia.y = 0.0
