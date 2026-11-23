@@ -46,3 +46,7 @@ Integración local de 1c506f4 en una rama de revisión. Reúne Puerto Albor, men
 ## 2026-11-23 · Instructores de estilos dentro del juego
 
 La nueva regla explícita del creador requiere adoptar el estilo con un instructor antes de equipar sus armas y prohíbe cambiar de clase. Reemplaza para el prototipo la variante automática por arma de Progresión y Clases v16. Se integran instructores provisionales en Junco y Albor, préstamo gratuito de armas, validación de estilo activo, persistencia opcional compatible y presentación del equipo en exploración, arena y encuentros anteriores. La clase permanece Guerrero. Se modificó la escena de Salbruma para ubicar dos instancias de instructor.
+
+## 2026-11-23 · Kit del Guerrero de nivel 2
+
+Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompeguardia, Furia Encadenada, Segundo Aliento, Guardia de Asta, Contención y penetración de Punta. Postura Escorpión activa Cólera/Maestría al segundo turno consecutivo. Se agrega Herida/Sangrado renovable, Ventaja/Desventaja de un uso y estados visibles. El instructor equipa una alternativa, guardada por estilo. Las magnitudes abiertas quedan en un recurso editable con valores provisionales aprobados por el usuario. Se excluyen personajes nombrados de la copia ambiental de la arena.

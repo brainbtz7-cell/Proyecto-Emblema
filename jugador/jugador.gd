@@ -225,3 +225,11 @@ func _actualizar_arma_visible() -> void:
 	_arma_visible = ArmaDelGuerrero.new()
 	_arma_visible.instalar(modelo, estilo_de_pelea.arma)
 	_arma_visible.name = "ArmaEquipada"
+
+
+func elegir_tecnica(instructor: Node3D, id: String) -> bool:
+	if not is_instance_valid(instructor) or not instructor.is_in_group("instructores_de_estilos"):
+		return false
+	if nivel_de_prueba < 2 or global_position.distance_to(instructor.global_position) > 3.2 or Interfaz.combate.visible:
+		return false
+	return estilo_de_pelea.elegir_tecnica(id)

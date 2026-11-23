@@ -22,6 +22,8 @@ var _cerrando := false
 var _titulo: Label
 var _lugar: Label
 var _resultado: Label
+var _estado_propio: Label
+var _estado_rival: Label
 var _identidad: Label
 var _pv_propio: Label
 var _pv_rival: Label
@@ -130,6 +132,8 @@ func _construir_hud() -> void:
 	_barra_rival.show_percentage = false
 	_barra_rival.custom_minimum_size.y = 8
 	enemigo.add_child(_barra_rival)
+	_estado_rival = _etiqueta(enemigo, "", 11)
+	_estado_rival.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var inspeccion := _boton(_controles, "i", _abrir_ficha.bind(false), Vector2(24, 22))
 	inspeccion.anchor_left = 1
 	inspeccion.anchor_right = 1
@@ -145,6 +149,8 @@ func _construir_hud() -> void:
 	_barra_propia.show_percentage = false
 	_barra_propia.custom_minimum_size.y = 9
 	jugador.add_child(_barra_propia)
+	_estado_propio = _etiqueta(jugador, "", 11)
+	_estado_propio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var acciones := HBoxContainer.new()
 	_controles.add_child(acciones)
 	acciones.anchor_left = .5
@@ -235,7 +241,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	var datos := reglas.leer()
 	if _jugador_explorando != null:
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
-		_jugador_explorando.estilo_de_pelea.aplicar_al_duelo(datos)
+		_jugador_explorando.estilo_de_pelea.aplicar_al_duelo(datos, _jugador_explorando.nivel_de_prueba)
 	motor = MotorDeCombate.new(reglas, datos)
 	arena.presentar(protagonista, rival, str(motor.jugador.datos.weapon.id))
 	_actualizar()
@@ -251,6 +257,10 @@ func _actualizar() -> void:
 	_titulo.text = nombres[motor.fase]
 	_lugar.text = arena.entorno.nombre
 	_identidad.text = "Portavoz · Guerrero\n" + str(motor.jugador.datos.variant)
+	_estado_propio.text = motor.estados(motor.jugador)
+	_estado_rival.text = motor.estados(motor.rival)
+	_estado_propio.visible = not _estado_propio.text.is_empty()
+	_estado_rival.visible = not _estado_rival.text.is_empty()
 	_resultado.text = motor.ultimo_mensaje
 	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
 	_pv_rival.text = "%s · Nivel 1\nPV %d / %d" % [motor.rival.datos.species, motor.rival.pv, motor.rival.datos.hpMax]
@@ -267,9 +277,12 @@ func _actualizar() -> void:
 		if motor.jugador.preparados.has(i + 1):
 			estado += " · Lista"
 		elif motor.jugador.espera(i + 1) > 0:
-			estado += " · CD"
+			estado += " · CD %d" % motor.jugador.espera(i + 1)
 		_habilidades[i].text = ("G · " if i == 0 else "") + estado + "\n" + str(opcion.get("label", "Sin equipar"))
-		_habilidades[i].disabled = _ocupado or not motor.puede_preparar(i + 1)
+		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
+		var tipo: String = str(opcion.get("actionType", ""))
+		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else
+			"Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
 		var lista := motor.jugador.preparados.has(i + 1)
 		if lista and not _preparadas_antes[i]:
 			_animador.pulso(_habilidades[i], Color("ffd587"))
@@ -299,14 +312,51 @@ func _postura_preparada() -> void:
 		pose = p.INSIGNIA
 	elif palanca:
 		pose = p.PALANCA
+	if lanza.pesada():
+		if _preparacion_activa("rompeguardia") or _preparacion_activa("barbarian_signature"):
+			pose = p.ALZAR
+		elif motor.jugador.cadena_activa:
+			pose = p.GANCHO
+	if motor.jugador.postura and pose == lanza.reposo():
+		pose = p.ESCORPION
 	lanza.colocar(pose, .17)
 
 func _preparar(casilla: int) -> void:
 	if _ocupado or _ficha.visible or motor == null:
 		return
-	if motor.preparar(casilla):
+	var opcion := motor.jugador.habilidad(casilla)
+	var cantidad := motor.historial.size()
+	if not motor.usar(casilla):
+		return
+	if motor.fase == MotorDeCombate.Fase.JUGADOR:
 		_postura_preparada()
-	_actualizar()
+		_actualizar()
+		return
+	_ocupado = true
+	if motor.historial.size() > cantidad:
+		var golpe: Dictionary = motor.historial.back()
+		var arma := arena.arma_propia
+		_titulo.text = "Resolviendo"
+		_resultado.text = ""
+		_atacar.disabled = true
+		_guardia.disabled = true
+		for habilidad in _habilidades:
+			habilidad.disabled = true
+		if arma.pesada():
+			var contacto := func() -> void:
+				_actualizar()
+				_gestos.impacto_del_arma(arena.modelo_propio, arena.modelo_rival, int(golpe.dano))
+			await _gestos.corte(arma, arena.modelo_propio, arena.modelo_rival, false, true, contacto)
+		else:
+			await _gestos.estocada(arma, arena.modelo_propio, arena.modelo_rival, int(golpe.dano), false, false, _actualizar, true)
+	else:
+		_actualizar()
+		if opcion.id == "guardia_asta":
+			arena.arma_propia.colocar(ArmaDelGuerrero.Postura.GUARDIA, .20)
+		else:
+			_animador.pulso(_pv_propio, Color("b8e0a0"))
+	await _terminar_accion()
+
 
 func _accion(accion: String) -> void:
 	if _ocupado or _ficha.visible or motor == null:
@@ -345,6 +395,9 @@ func _accion(accion: String) -> void:
 			lanza.colocar(ArmaDelGuerrero.Postura.GUARDIA, .16)
 		else:
 			await _gestos.defender(arena.modelo_propio)
+	await _terminar_accion()
+
+func _terminar_accion() -> void:
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
 	motor.avanzar()
@@ -359,7 +412,10 @@ func _empezar_respuesta() -> void:
 	_actualizar()
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
-	motor.responder()
+	if not motor.responder():
+		_ocupado = false
+		_actualizar()
+		return
 	_actualizar()
 	var golpe: Dictionary = motor.historial.back()
 	await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
@@ -425,7 +481,8 @@ func _refrescar_ficha() -> void:
 					texto += "  %s: %+d\n" % [bono.source, bono.amount]
 		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
 		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
-		texto += "\nEstados: %s\n" % ("Guardia" if actor.guardia > 0 else "Ninguno")
+		var estados := motor.estados(actor)
+		texto += "\nEstados: %s\n" % ("Ninguno" if estados.is_empty() else estados)
 		for casilla: int in actor.preparados:
 			texto += actor.habilidad(casilla).label + " preparada\n"
 	elif _pestana == 1:
@@ -437,8 +494,9 @@ func _refrescar_ficha() -> void:
 		texto += "Pasivas: ninguna en este encuentro.\n\n"
 		for habilidad: Dictionary in actor.datos.abilities:
 			var efecto: Dictionary = habilidad.get("nextBasic", {})
-			texto += "%s · preparación adicional\n" % habilidad.label
-			texto += "Siguiente intento básico: +%d Ataque, +%d daño.\n" % [efecto.get("attackBonus", 0), efecto.get("flatDamage", 0)]
+			texto += "[b]%s[/b]\n%s\n" % [habilidad.label, habilidad.get("descripcion", "")]
+			if not efecto.is_empty():
+				texto += "Siguiente básico: +%d Ataque, +%d daño.\n" % [efecto.get("attackBonus", 0), efecto.get("flatDamage", 0)]
 			texto += "CD %d · disponible turno propio %d (actual %d)\n\n" % [habilidad.cooldownOwnTurns, int(actor.disponibles.get(int(habilidad.slot), actor.turno)), actor.turno]
 	_texto_ficha.text = texto
 

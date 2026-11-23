@@ -78,6 +78,7 @@ func _correr() -> void:
 	verificar(not interfaz.dialogo.abierto, "volver cierra diálogo")
 	verificar(not jugador.equipar_arma("war_spear"), "estilo aprendido anteriormente también requiere volver a cambiar")
 	verificar(not jugador.entrenar_estilo(instructor, "Mago") and jugador.estilo_de_pelea.clase == "Guerrero", "cambio de clase rechazado")
+	verificar(jugador.elegir_tecnica(instructor, "segundo_aliento"), "elegir técnica del estilo")
 	var guardado: Dictionary = jugador.a_diccionario()
 	jugador.desde_diccionario({"equipo_guerrero":{"clase":"Guerrero","estilo":"barbaro","arma":"war_spear"}})
 	verificar(jugador.estilo_de_pelea.arma == "greatsword", "carga incompatible valida arma")
@@ -104,8 +105,9 @@ func _correr() -> void:
 	var limite := Time.get_ticks_msec() + 6000
 	while panel._ocupado and Time.get_ticks_msec() < limite:
 		await process_frame
+	verificar(panel.motor.jugador.habilidad(2).id == "segundo_aliento", "partida restaura técnica elegida")
 	verificar(panel.arena.arma_propia.id == "war_axe", "duelo usa hacha equipada")
-	verificar(panel.motor.jugador.datos.variant == "Bárbaro" and panel.motor.jugador.datos.abilities.is_empty(), "duelo identifica Bárbaro sin habilidades de lanza")
+	verificar(panel.motor.jugador.datos.variant == "Bárbaro" and panel.motor.jugador.habilidad(1).id == "barbarian_signature" and panel.motor.jugador.habilidad(2).id == "segundo_aliento", "duelo identifica Bárbaro sin habilidades de lanza")
 	verificar(not jugador.equipar_arma("greatsword"), "no cambia arma durante combate")
 	var posicion: Vector3 = panel.arena.modelo_propio.position
 	panel._accion("atacar")

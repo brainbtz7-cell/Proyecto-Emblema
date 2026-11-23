@@ -11,6 +11,7 @@ const INICIALES := {"especialista": "war_spear", "barbaro": "greatsword"}
 
 var _estilo := "especialista"
 var _arma := "war_spear"
+var _tecnicas := {"especialista": "punta_palanca", "barbaro": "rompeguardia"}
 var estilo: String:
 	get: return _estilo
 var arma: String:
@@ -36,11 +37,12 @@ func entrenar(estilo_nuevo: String) -> bool:
 	return true
 
 func a_diccionario() -> Dictionary:
-	return {"clase": CLASE, "estilo": _estilo, "arma": _arma}
+	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "tecnicas": _tecnicas.duplicate()}
 
 func restaurar(datos: Dictionary) -> void:
 	_estilo = "especialista"
 	_arma = "war_spear"
+	_tecnicas = {"especialista": "punta_palanca", "barbaro": "rompeguardia"}
 	if datos.get("clase", CLASE) != CLASE:
 		return
 	var guardado: Variant = datos.get("estilo", "especialista")
@@ -51,10 +53,26 @@ func restaurar(datos: Dictionary) -> void:
 	if equipo is String:
 		equipar(equipo)
 
-func aplicar_al_duelo(datos: Dictionary) -> void:
+	var tecnicas: Variant = datos.get("tecnicas", {})
+	if tecnicas is Dictionary:
+		for estilo_id: String in _tecnicas:
+			var id: Variant = tecnicas.get(estilo_id)
+			if id is String and id in KitGuerrero.ALTERNATIVAS[estilo_id]:
+				_tecnicas[estilo_id] = id
+
+func elegir_tecnica(id: String) -> bool:
+	if not id in KitGuerrero.ALTERNATIVAS[_estilo]:
+		return false
+	_tecnicas[_estilo] = id
+	return true
+
+func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 	datos.player.variant = ESTILOS[_estilo]
 	datos.player.weapon.id = _arma
 	datos.player.weapon.displayName = ArmaDelGuerrero.ARMAS[_arma]
 	# Se conservan las magnitudes de prueba existentes hasta contar con balance por arma.
-	if _estilo == "barbaro":
-		datos.player.abilities = []
+	var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
+	var insignia := "barbarian_signature" if _estilo == "barbaro" else "specialist_signature"
+	datos.player.abilities = [kit.habilidad(insignia, 1)]
+	if nivel >= 2:
+		datos.player.abilities.append(kit.habilidad(_tecnicas[_estilo], 2))

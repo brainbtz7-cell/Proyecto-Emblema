@@ -21,6 +21,16 @@ class Combatiente extends RefCounted:
 	var ventaja_defensa := 0
 	var desventaja_defensa := 0
 	var concentrado := false
+	var guardia_de_asta := false
+	var ventaja_siguiente := false
+	var desventaja_siguiente := false
+	var postura := false
+	var turnos_en_postura := 0
+	var cambio_postura := false
+	var herida := false
+	var sangrado_restante := 0
+	var cadena_activa := false
+	var cadena_aciertos := 0
 	var reglas: ReglasDeCombate
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
@@ -78,6 +88,10 @@ class Combatiente extends RefCounted:
 	func iniciar_turno() -> void:
 		turno += 1
 		guardia = 0
+		guardia_de_asta = false
+		cambio_postura = false
+		if postura:
+			turnos_en_postura += 1
 		preparaciones_usadas = 0
 		if not reglas.guardar_preparaciones:
 			preparados.clear()
@@ -91,6 +105,7 @@ var historial: Array[Dictionary] = []
 var ultimo_mensaje := ""
 var tirar: Callable
 var _siguiente_jugador := false
+var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
 
 func _init(configuracion: ReglasDeCombate, definicion: Dictionary, dados := Callable()) -> void:
 	reglas = configuracion
@@ -114,7 +129,13 @@ func terminado() -> bool:
 
 func _iniciar_turno(propio: bool) -> void:
 	fase = Fase.JUGADOR if propio else Fase.RIVAL
-	(jugador if propio else rival).iniciar_turno()
+	var actor := jugador if propio else rival
+	actor.iniciar_turno()
+	if actor.sangrado_restante > 0:
+		actor.sangrado_restante -= 1
+		actor.pv = maxi(0, actor.pv - kit.sangrado)
+		ultimo_mensaje = "Sangrado · %d de daño" % kit.sangrado
+		_comprobar_final()
 
 func puede_preparar(casilla: int) -> bool:
 	if fase != Fase.JUGADOR or jugador.preparaciones_usadas >= int(datos.rules.preparationLimitPerOwnTurn):
@@ -131,11 +152,84 @@ func preparar(casilla: int) -> bool:
 		return false
 	var opcion := jugador.habilidad(casilla)
 	jugador.preparados[casilla] = opcion.get("nextBasic", {}).duplicate()
+	if opcion.id == "furia_encadenada":
+		jugador.cadena_activa = true
+		jugador.cadena_aciertos = 0
 	jugador.disponibles[casilla] = jugador.turno + int(opcion.cooldownOwnTurns) + 1
 	jugador.preparaciones_usadas += 1
 	ultimo_mensaje = "%s preparada. Elegí Atacar o Guardia." % opcion.label
 	cambiado.emit()
 	return true
+
+func puede_usar(casilla: int) -> bool:
+	var opcion := jugador.habilidad(casilla)
+	if opcion.is_empty() or fase != Fase.JUGADOR or jugador.espera(casilla) > 0:
+		return false
+	if opcion.actionType == "preparation":
+		return puede_preparar(casilla)
+	if opcion.actionType == "posture":
+		return not jugador.cambio_postura and jugador.preparaciones_usadas == 0
+	if opcion.actionType == "heal":
+		return jugador.pv < int(jugador.datos.hpMax)
+	return true
+
+
+func usar(casilla: int) -> bool:
+	if not puede_usar(casilla):
+		return false
+	var opcion := jugador.habilidad(casilla)
+	if opcion.actionType == "preparation":
+		return preparar(casilla)
+	if opcion.actionType == "posture":
+		jugador.postura = not jugador.postura
+		jugador.turnos_en_postura = 1 if jugador.postura else 0
+		jugador.cambio_postura = true
+		ultimo_mensaje = "Postura Escorpión" if jugador.postura else "Postura neutral"
+		cambiado.emit()
+		return true
+	fase = Fase.RESOLVIENDO
+	_siguiente_jugador = false
+	jugador.disponibles[casilla] = jugador.turno + int(opcion.cooldownOwnTurns) + 1
+	match str(opcion.id):
+		"segundo_aliento":
+			var antes := jugador.pv
+			jugador.pv = mini(int(jugador.datos.hpMax), jugador.pv + kit.curacion)
+			ultimo_mensaje = "Segundo Aliento · +%d PV" % (jugador.pv - antes)
+		"guardia_asta":
+			jugador.guardia = 2
+			jugador.guardia_de_asta = true
+			ultimo_mensaje = "Guardia de Asta · +2 Defensa"
+		"barbarian_signature":
+			_resolver_ataque(jugador, rival, false)
+			# La apertura se aplica después del golpe de la insignia.
+			jugador.preparados[casilla] = opcion.nextBasic.duplicate()
+		"contencion":
+			_resolver_ataque(jugador, rival, false)
+			if int(historial.back().dano) > 0:
+				rival.desventaja_siguiente = true
+	cambiado.emit()
+	return true
+
+
+func estados(actor: Combatiente) -> String:
+	var lista := PackedStringArray()
+	if actor.guardia > 0:
+		lista.append("Guardia +%d" % actor.guardia)
+	if actor.postura:
+		var estado := "Cólera" if actor.datos.get("variant") == "Bárbaro" else "Maestría"
+		lista.append("Escorpión" + (" · " + estado if actor.turnos_en_postura >= 2 else ""))
+	if actor.cadena_activa:
+		lista.append("Furia · %d/2" % actor.cadena_aciertos)
+	if actor.herida:
+		lista.append("Herida")
+	if actor.sangrado_restante > 0:
+		lista.append("Sangrado %d" % actor.sangrado_restante)
+	if actor.ventaja_siguiente:
+		lista.append("Ventaja en el próximo básico")
+	if actor.desventaja_siguiente:
+		lista.append("Próximo ataque con Desventaja")
+	return " · ".join(lista)
+
 
 func atacar() -> bool:
 	if fase != Fase.JUGADOR:
@@ -184,11 +278,34 @@ func _d20(ventaja: int, desventaja: int) -> int:
 	var segundo := _dado(20)
 	return maxi(primero, segundo) if ventaja > 0 else mini(primero, segundo)
 
-func _resolver_ataque(atacante: Combatiente, defensor: Combatiente) -> void:
-	var ofensivo := _d20(atacante.ventaja_ataque, atacante.desventaja_ataque)
+func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true) -> void:
+	var ventaja := atacante.ventaja_ataque
+	var desventaja := atacante.desventaja_ataque + int(atacante.desventaja_siguiente)
+	atacante.desventaja_siguiente = false
+	var penetracion := 0
+	var bono_ataque := 0
+	var bono_dano := 0
+	var cadena := basico and atacante.cadena_activa and atacante.cadena_aciertos == 1
+	if basico:
+		ventaja += int(atacante.ventaja_siguiente)
+		atacante.ventaja_siguiente = false
+		if atacante.preparado("breakGuard") > 0 and defensor.guardia > 0:
+			defensor.guardia = 0
+			defensor.guardia_de_asta = false
+			ventaja += 1
+		penetracion = atacante.preparado("penetration")
+		bono_ataque = atacante.preparado("attackBonus") + int(cadena)
+		bono_dano = atacante.preparado("flatDamage") + int(cadena)
+		if atacante.postura and atacante.datos.get("variant") == "Bárbaro":
+			penetracion += kit.penetracion
+			if atacante.turnos_en_postura >= 2:
+				penetracion += maxi(0, floori((atacante.atributo("fuerza") - 10) / 2.0)) * kit.colera_por_fuerza
+				penetracion += floori(int(atacante.datos.level) / 2.0) * kit.colera_por_dos_niveles
+	var ofensivo := _d20(ventaja, desventaja)
 	var defensivo := _d20(defensor.ventaja_defensa, defensor.desventaja_defensa)
-	var ataque := ofensivo + atacante.ataque() + atacante.preparado("attackBonus")
-	var defensa := defensivo + defensor.defensa()
+	var ataque := ofensivo + atacante.ataque() + bono_ataque
+	penetracion = mini(penetracion, defensor.armadura())
+	var defensa := defensivo + defensor.defensa() - penetracion
 	var critico := reglas.veinte_critico and ofensivo == 20
 	var impacto := ataque > defensa if reglas.empate_para_defensor else ataque >= defensa
 	if critico:
@@ -201,14 +318,35 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente) -> void:
 		var dado: Dictionary = atacante.datos.weapon.damageDice
 		for i in int(dado.count):
 			dano += int(dado.sides) if critico else _dado(int(dado.sides))
-		dano = maxi(1, dano + atacante.bono_dano() + atacante.preparado("flatDamage"))
+		dano = maxi(1, dano + atacante.bono_dano() + bono_dano)
 		defensor.pv = maxi(0, defensor.pv - dano)
-		if critico:
+		if critico or (basico and atacante.preparado("interrupt") > 0):
 			defensor.concentrado = false
-	atacante.preparados.clear()
+		if basico and atacante.postura and atacante.datos.get("variant") == "Especialista":
+			defensor.herida = true
+			if atacante.turnos_en_postura >= 2:
+				defensor.herida = false
+				defensor.sangrado_restante = kit.duracion_sangrado
+	elif defensor.guardia_de_asta:
+		defensor.ventaja_siguiente = true
+	if basico:
+		atacante.preparados.clear()
+		if atacante.cadena_activa:
+			if impacto and atacante.cadena_aciertos == 0:
+				atacante.cadena_aciertos = 1
+			else:
+				atacante.cadena_activa = false
+				atacante.cadena_aciertos = 0
 	var resultado := "Crítico" if critico else ("Impacto" if impacto else "Fallo")
-	historial.append({"ofensivo": ofensivo, "defensivo": defensivo, "ataque": ataque, "defensa": defensa, "dano": dano, "resultado": resultado})
+	historial.append({"ofensivo": ofensivo, "defensivo": defensivo, "ataque": ataque, "defensa": defensa,
+		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion})
 	ultimo_mensaje = resultado + (" · %d de daño" % dano if impacto else "")
+	_comprobar_final()
+
+
+func _comprobar_final() -> void:
+	if terminado():
+		return
 	if rival.pv <= 0:
 		fase = Fase.VICTORIA
 		victoria.emit()

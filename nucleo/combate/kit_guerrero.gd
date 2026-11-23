@@ -1,0 +1,81 @@
+class_name KitGuerrero
+extends Resource
+## Magnitudes de prueba del kit de nivel 2, ajustables desde el Inspector.
+@export var curacion := 6
+@export var penetracion := 1
+@export var bono_punta := 2
+@export var sangrado := 1
+@export var duracion_sangrado := 2
+@export var insignia_dano := 2
+@export var insignia_cd := 2
+## Cólera añade penetración por modificador de Fuerza y por cada dos niveles.
+@export var colera_por_fuerza := 1
+@export var colera_por_dos_niveles := 1
+
+const NOMBRES := {
+	"escorpion": "Postura Escorpión",
+	"rompeguardia": "Golpe Rompeguardia",
+	"furia_encadenada": "Furia Encadenada",
+	"segundo_aliento": "Segundo Aliento",
+	"punta_palanca": "Punta de Palanca",
+	"guardia_asta": "Guardia de Asta",
+	"contencion": "Estocada de Contención",
+}
+const ALTERNATIVAS := {
+	"barbaro": ["escorpion", "rompeguardia", "furia_encadenada", "segundo_aliento"],
+	"especialista": ["escorpion", "punta_palanca", "guardia_asta", "contencion"],
+}
+
+func habilidad(id: String, slot: int) -> Dictionary:
+	var opcion := {"id": id, "label": str(NOMBRES.get(id, "Insignia del Guerrero")),
+		"slot": slot, "actionType": "preparation", "cooldownOwnTurns": 2, "nextBasic": {}}
+	match id:
+		"specialist_signature":
+			opcion.nextBasic = {"flatDamage": insignia_dano}
+			opcion.cooldownOwnTurns = insignia_cd
+		"barbarian_signature":
+			opcion.actionType = "main"
+			opcion.cooldownOwnTurns = insignia_cd
+			opcion.nextBasic = {"flatDamage": insignia_dano, "interrupt": 1}
+		"escorpion":
+			opcion.actionType = "posture"
+			opcion.cooldownOwnTurns = 0
+		"rompeguardia":
+			opcion.nextBasic = {"breakGuard": 1}
+		"furia_encadenada":
+			opcion.nextBasic = {"chain": 1}
+		"segundo_aliento":
+			opcion.actionType = "heal"
+			opcion.cooldownOwnTurns = 3
+		"punta_palanca":
+			opcion.nextBasic = {"attackBonus": bono_punta, "penetration": penetracion}
+		"guardia_asta":
+			opcion.actionType = "defend"
+			opcion.cooldownOwnTurns = 3
+		"contencion":
+			opcion.actionType = "attack"
+			opcion.cooldownOwnTurns = 3
+	opcion["descripcion"] = descripcion(id)
+	return opcion
+
+func descripcion(id: String) -> String:
+	match id:
+		"specialist_signature":
+			return "Afianzamiento. El siguiente intento básico recibe +%d de daño." % insignia_dano
+		"barbarian_signature":
+			return "Golpe inmediato. El siguiente básico recibe +%d de daño y puede interrumpir una canalización." % insignia_dano
+		"rompeguardia":
+			return "Prepara el siguiente básico. Elimina Guardia rival y obtiene Ventaja si el objetivo está defendiéndose."
+		"furia_encadenada":
+			return "Prepara dos básicos consecutivos. Tras acertar el primero, el segundo recibe +1 Ataque y +1 daño. Fallar termina la cadena."
+		"segundo_aliento":
+			return "Recupera hasta %d PV. Consume la acción principal." % curacion
+		"punta_palanca":
+			return "Prepara el siguiente básico con +%d Ataque y %d penetración de armadura." % [bono_punta, penetracion]
+		"guardia_asta":
+			return "+2 Defensa hasta tu próximo turno. Si el rival falla, tu siguiente básico obtiene Ventaja."
+		"contencion":
+			return "Estocada rápida. Si impacta, el próximo ataque enemigo tiene Desventaja."
+		"escorpion":
+			return "Cambio gratuito al inicio del turno. Bárbaro obtiene penetración y Cólera. Especialista abre Herida y obtiene Sangrado con Maestría. El estado avanzado empieza en el segundo turno consecutivo."
+	return ""

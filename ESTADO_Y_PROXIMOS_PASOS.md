@@ -50,4 +50,12 @@ Pendiente en el plano remoto: el límite norte recorta el centro del Cayo, algun
 
 El cambio de estilo y arma ya se realiza dentro del juego hablando con instructores en Junco y Albor. El estilo activo habilita su familia de armas y la clase está fija en Guerrero. Cambiar de estilo equipa un arma compatible y la partida conserva la selección. La nueva regla del creador reemplaza la variante automática por arma para este frente.
 
-El préstamo gratuito y las figuras de instructor son provisionales. Los valores de armas siguen siendo los de prueba. El Bárbaro tiene Ataque/Guardia jugables y su kit completo sigue pendiente, con los gestos disponibles en el ensayo. Ver LEEME.md para probar el flujo.
+El préstamo gratuito y las figuras de instructor son provisionales. Los valores de armas siguen siendo los de prueba. El Bárbaro tiene Ataque/Guardia y el kit de nivel 2 descrito en la actualización siguiente; los gestos posteriores siguen en el ensayo. Ver LEEME.md para probar el flujo.
+
+## Kit jugable de nivel 2 · 23/11/2026
+
+Se implementaron las dos insignias y las ocho alternativas de Bárbaro/Especialista de nivel 2, incluida Postura Escorpión con Cólera/Maestría, Herida y Sangrado. El instructor equipa una alternativa por estilo, persistente en la partida. El usuario aprobó los valores provisionales de curación, penetración, Sangrado y daño de la apertura del Bárbaro. Las cifras están en kit_guerrero_prueba.tres y las convenciones de activación se explican en LEEME.md.
+
+El kit está conectado al duelo v2 con Uscita. Siguen pendientes Buey y las habilidades de nivel 4, las pasivas de nivel 3, el balance por arma y la migración de los demás encuentros. La elección gratuita en instructor es una herramienta provisional de validación.
+
+Verificación del kit: 36 comprobaciones deterministas nuevas y 32 del motor anterior, sin fallos. El flujo por botones de las ocho alternativas, la Insignia del Bárbaro, el guardado de técnica, HUD, arena, recorrido y encargo del pescador pasaron. Importación sin ERROR/WARNING.

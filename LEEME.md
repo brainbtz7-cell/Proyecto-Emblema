@@ -379,4 +379,18 @@ En Puerto Junco, junto al guardia de la entrada oeste, y en Puerto Albor, en la 
 
 El estilo activo limita el equipo, incluso si ya entrenaste el otro estilo antes. La clase del personaje permanece Guerrero. La elección de estilo y arma se guarda con la partida y se representa tanto en exploración como en los encuentros. Las partidas anteriores comienzan como Especialista con lanza.
 
-La enseñanza es gratuita y las armas son de práctica, una decisión provisional para este prototipo. Las magnitudes de daño y precisión siguen usando el perfil de prueba existente. El Bárbaro dispone de Ataque y Guardia en el duelo v2; su catálogo de habilidades continúa en el ensayo hasta implementar sus reglas. Las habilidades exclusivas de lanza se retiran de sus casillas al adoptar Bárbaro.
+La enseñanza es gratuita y las armas son de práctica, una decisión provisional para este prototipo. Las magnitudes de daño y precisión siguen usando el perfil de prueba existente. El Bárbaro dispone de Ataque, Guardia, su Insignia y una técnica de nivel 2 en el duelo v2. Las habilidades exclusivas de lanza se retiran de sus casillas al adoptar Bárbaro.
+
+## Guerrero · técnicas de nivel 2
+
+Hablá con el instructor y elegí Técnicas. Se equipa una alternativa de nivel 2 junto a la insignia permanente. Cada estilo conserva su elección y el guardado la recupera.
+
+Bárbaro puede elegir Postura Escorpión, Golpe Rompeguardia, Furia Encadenada o Segundo Aliento. Su Insignia realiza un golpe inmediato como acción principal y prepara el siguiente básico con daño reforzado e interrupción de canalización al impactar.
+
+Especialista puede elegir Postura Escorpión, Punta de Palanca, Guardia de Asta o Estocada de Contención. Su Insignia sigue siendo preparación adicional. Guardia de Asta, Contención y Segundo Aliento consumen la acción principal. Las preparaciones permiten una principal después.
+
+Escorpión se activa o desactiva gratis, una vez al inicio del turno, antes de preparar. En el segundo turno consecutivo obtiene Cólera (Bárbaro) o Maestría (Especialista). El HUD y la ficha muestran sus estados. La penetración se limita a la armadura del rival. La Maestría aplica Sangrado renovable, sin acumular varias copias.
+
+Valores provisionales aprobados para probar: curación 6 PV, penetración básica 1, Sangrado 1 PV por activación durante 2 activaciones e Insignia de Bárbaro con +2 al siguiente básico. Editables en nucleo/combate/kit_guerrero_prueba.tres. El CD2 de la Insignia y la escala de Cólera (penetración base + modificador de Fuerza + un punto por dos niveles) siguen siendo convenciones de prueba editables. Las cifras de Furia (+1 Ataque/daño), Guardia de Asta (+2 Defensa) y sus CD se toman de la ficha v16.
+
+El instructor permite cambiar gratuitamente la alternativa para probar este prototipo. El respec completo y su coste en posada siguen pendientes. La clase Guerrero permanece fija. El kit jugable continúa en el encuentro v2 con Uscita; los encuentros que conservan el motor anterior siguen usando sus acciones anteriores.
