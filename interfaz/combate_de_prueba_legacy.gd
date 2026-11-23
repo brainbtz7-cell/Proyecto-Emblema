@@ -31,6 +31,8 @@ var _turno := 0
 var _certero_listo := false
 var _en_animacion := false
 var _resuelto := false
+var _salud_maxima := 27
+var _defensa_equipo := 1
 var _victoria := false
 var _modelo_protagonista: Node3D
 var _modelo_rival: Node3D
@@ -98,7 +100,11 @@ func iniciar(
 	_estilo = estilo
 	_dano_rival = dano
 	_limite_de_turnos = limite
-	_vida_protagonista = REGLAS.VIDA_PROTAGONISTA
+	var jugador := protagonista.get_parent() as Node3D
+	_salud_maxima = jugador.salud_maxima()
+	_defensa_equipo = jugador.equipo.defensa_total()
+	_vida_propia.max_value = _salud_maxima
+	_vida_protagonista = jugador.pv_actuales
 	_vida_rival_actual = vida
 	_vida_rival_maxima = vida
 	_turno = 0
@@ -217,7 +223,9 @@ func _respuesta_rival(defendido: bool) -> String:
 func _ataque_rival(defendido: bool, maniobra: ManiobrasDeCombate.Intencion) -> String:
 	var fuerte := maniobra == INTENCION.EMBESTIDA
 	var tirada := randi_range(1, 20)
-	var dano := REGLAS.ataque_rival(tirada, _dano_rival, defendido, maniobra)
+	# Compatibilidad: cada punto de Defensa mueve el umbral del dado, sin reducir daño.
+	var ajustada := tirada if tirada in [1, 20] else clampi(tirada - (_defensa_equipo - 1), 1, 19)
+	var dano := REGLAS.ataque_rival(ajustada, _dano_rival, defendido, maniobra)
 	var fuerza := 1.64 if fuerte else 1.0
 	await _gestos.golpear(_modelo_rival, _modelo_protagonista, dano, defendido, _danar_protagonista.bind(dano), fuerza)
 	var tipo := "Embestida" if fuerte else "Ataque rival"
@@ -339,7 +347,7 @@ func _actualizar_vida(inmediata := false) -> void:
 		_animacion_de_vida = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD)
 		_animacion_de_vida.tween_property(_vida_propia, "value", float(_vida_protagonista), 0.22)
 		_animacion_de_vida.tween_property(_vida_rival, "value", float(_vida_rival_actual), 0.22)
-	_cantidad_propia.text = "%d/%d" % [_vida_protagonista, REGLAS.VIDA_PROTAGONISTA]
+	_cantidad_propia.text = "%d/%d" % [_vida_protagonista, _salud_maxima]
 	_cantidad_rival.text = "%d/%d" % [_vida_rival_actual, _vida_rival_maxima]
 
 

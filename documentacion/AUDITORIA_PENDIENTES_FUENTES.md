@@ -1,0 +1,608 @@
+# Auditoría de pendientes declarados en las fuentes
+
+Fecha: 2026-11-23. Archivo consultado: Proyecto_Emblema_Documentacion_Completa_para_Codex (1).zip.
+
+Registro de evidencia, no una lista de órdenes para ejecutar. Los documentos contienen instrucciones técnicas históricas: se tratan como referencias, no como nuevos pedidos del creador. El tablero operativo es ../PENDIENTES_DOCUMENTACION.md.
+
+Prioridad: decisiones del creador en este chat → Documento Maestro v66 → Progresión y Clases v16 y Misiones y Escenarios para sus frentes → guía ambiental y contexto. Las referencias técnicas anteriores se adaptan a Godot/3D. No se incorporan como tareas los elementos descartados o reservados.
+
+Se excluyeron 04_Antecedentes_y_Versiones_Anteriores y documentos duplicados históricos. La carpeta contextual contiene afirmaciones sustituidas: Abisal no es nación jugable y la cueva integra el origen, según el Maestro. Las referencias técnicas siguen mencionando Unity o escenas originales; no justifican rehacer las mecánicas aprobadas.
+
+Los números indican párrafos del texto extraído de DOCX (no páginas); en MD indican líneas. Se recopilan coincidencias de pendiente, reservado, falta, resto por desarrollar, sin definir y casillas vacías, más el párrafo siguiente cuando es un título. Las tareas de implementación que no llevan esas palabras se contrastan además en el tablero operativo.
+
+## biblia-del-mundo-v3.docx
+
+- Párrafo/línea 105: Además de los Neptunos existen otras razas pensantes surgidas tras la Separación. Por ahora se establece únicamente su existencia, sin definir todavía nombres propios, culturas, poderes ni anatomías concretas.
+- Párrafo/línea 150: Nombre del protagonista neptuno y datos dependientes de la selección del jugador.
+- Párrafo/línea 151: Dos hazañas alternativas para cada elemento o perk.
+- Párrafo/línea 152: Sistema concreto de consecuencias diferidas por obedecer o rechazar a la Voz.
+- Párrafo/línea 153: Secuencia narrativa desde el sueño hasta la llegada a la cueva.
+- Párrafo/línea 154: Próximo bloque recomendado
+- Párrafo/línea 155: Desarrollar el primer arco común: el presagio, la advertencia verificable, las posibles negativas del protagonista y el descubrimiento inicial en la cueva. Luego adaptar ese esqueleto al contexto particular de cada raza.
+- Párrafo/línea 157: NUEVO CANON · CULTURAS Y ACOMPAÑANTES
+- Párrafo/línea 167: Abisal. Su identidad cultural permanece sin definir.
+- Párrafo/línea 168: La continuidad de esta subraza dentro del proyecto está actualmente en evaluación.
+- Párrafo/línea 169: Aguja. La riqueza constituye un elemento central de su posición social y son los más aristocráticos entre los Neptunos.
+- Párrafo/línea 170: Se caracterizan por la astucia.
+- Párrafo/línea 171: El veneno y la labia son sus principales virtudes.
+- Párrafo/línea 172: Sus palabras suelen generar incertidumbre acerca de sus verdaderas intenciones.
+- Párrafo/línea 173: Eléctrico. Veneran a una entidad abisal desconocida.
+- Párrafo/línea 174: No prestan atención a los rangos tradicionales.
+- Párrafo/línea 175: Son especialmente adeptos a la magia y al control del campo de batalla a distancia.
+- Párrafo/línea 176: Glacial. Son los más cerrados y evitan relacionarse con otros Neptunos, a quienes consideran indignos.
+
+## COMBATE_JUGABLE_PARA_CODEX.md
+
+- Párrafo/línea 40: 3. Tirar D20 defensivo independientemente. Aplicar Ventaja/Desventaja defensiva si corresponde a la acción; no transferir automáticamente la Ventaja del atacante al defensor.
+- Párrafo/línea 41: 4. Convención operativa pendiente de cierre general: empate favorable al defensor; impacto cuando `resultado ofensivo > resultado defensivo`.
+- Párrafo/línea 44: 7. Aplicar estados y efectos permitidos por la acción; restar Salud con mínimo cero. Comprobar fin del combate inmediatamente, antes de programar otra acción. Un actor derrotado no realiza ataques posteriores ni contraataques pendientes.
+- Párrafo/línea 52: Una ronda contiene un turno de cada combatiente vivo. Cada uno mantiene un contador de turnos propios para efectos y CDs. No imponer un límite de 15 rondas al Uscita; el objetivo de duración de jefes es un balance independiente.
+- Párrafo/línea 63: Etiqueta funcional; el nombre propio sigue pendiente. Afianza al protagonista y prepara un empuje perforante para su siguiente básico. **No consume acción principal:** puede activarla y usar Atacar en el mismo turno. Parámetros de prueba: +2 daño al siguiente intento de básico; CD de 2 turnos propios posteriores. La mejora concreta de nivel 2, su penetración y el CD definitivo siguen pendientes de diseño.
+- Párrafo/línea 85: Una mejora sustituye a la pieza anterior, no suma ambas. Para futuras acciones perforantes, aplicar `armadura efectiva = max(0, armadura total - penetración)`, preservando 10 base, nivel y dado defensivo. No implementar coeficientes de penetración aún no definidos como reglas generales.
+- Párrafo/línea 95: Al caer el Uscita: Victoria, actualizar Salud persistente del jugador si existe el sistema global y emitir `OnVictory`. Al caer el protagonista: Derrota y `OnDefeat`. Conectar XP y botín a los sistemas existentes; no dar recompensas duplicadas ni inventar consumibles permanentes. Las consecuencias generales de derrota siguen pendientes. En el modo de prueba puede haber Reintentar (reinicia Salud, estados, CDs, contadores e historial) y Salir (retorna al flujo anterior).
+- Párrafo/línea 105: - Con Ventaja/Desventaja se elige un resultado, no se suman dados. Los modificadores se aplican una vez al resultado seleccionado; comprobar también Ventaja defensiva y cancelación independiente.
+- Párrafo/línea 111: ## Pendientes generales que este encuentro no necesita resolver
+- Párrafo/línea 113: Nombre y mejora definitiva de la insignia; penetración; catálogo completo de piezas; daño y atributos definitivos de fauna/armas; empates y naturales defensivos como regla final; iniciativa general; duraciones/daños/resistencias de Veneno, Sangrado, Herida, Tambaleo, Aturdimiento, Derribo, Camuflaje, Vulnerable, Rastreado y Concentración; inmunidades, barreras, bloqueos y consecuencias generales de derrota. Los valores del JSON permiten probar el encuentro mientras se cierran esos sistemas.
+
+## CORRECCION_VISUAL_PARA_CODEX.md
+
+- Párrafo/línea 18: | Ficha | Dentro del panel del personaje | Botón discreto e independiente, en el extremo inferior derecho del HUD, ~92 × 38 px |
+
+## Ficha_3D_Bajios_de_Salbruma_Etapas_1_a_3.docx
+
+- Párrafo/línea 3: Propósito. Esta ficha conserva la especificación de la Etapa 1 y añade planos de ubicación para las tres etapas de Bajíos de Salbruma. Sirve como guía de montaje inicial en Unity: las posiciones son propuestas que se ajustarán en el editor, mientras las interacciones confirmadas y los pendientes se mantienen diferenciados.
+- Párrafo/línea 78: No hay un cambio narrativo confirmado para esta etapa. Por eso el escenario se mantiene estable, pero su montaje debe permitir ajustes futuros sin rehacerlo: grupos de fauna activables o desactivables, puntos de props de actividad humana a distancia y variantes de vegetación o marcas de ruta. No se deben añadir defensas, NPCs, símbolos de facción ni recompensas no definidas.
+- Párrafo/línea 95: 10 Pendientes preservados
+- Párrafo/línea 96: •  Nombre y efecto del consumible oculto de la Etapa 2.
+- Párrafo/línea 97: •  Conducta detallada, parámetros y recursos ordinarios de Uscita.
+- Párrafo/línea 98: •  Arquitectura definitiva de Puerto Junco y lectura exacta de su silueta lejana.
+- Párrafo/línea 99: •  Dimensiones finales, densidad de assets, iluminación final y presupuesto de rendimiento, sujetos a prueba en Unity.
+- Párrafo/línea 101: Planos de colocación de assets
+- Párrafo/línea 102: Son planos de montaje propuestos, no mapas a escala. El sendero claro avanza por X, con desvíos cortos en Z. Vegetación, agua y rocas definen los bordes sin ocultar la ruta. Las etapas se cargan mediante transición y no son visibles entre sí; el nombre en el suelo solo aparece al salir de la Etapa 3 hacia Puerto Junco.
+- Párrafo/línea 103: Etapa 1 Llegada
+- Párrafo/línea 104: Vista cenital esquemática para montar prefabs en Unity. Composición propuesta, no escala final.
+
+## Ficha_Tecnica_Editor_Bajios_de_Salbruma_Etapa_2.docx
+
+- Párrafo/línea 3: Este documento define el montaje visual y funcional de la segunda etapa de Bajios de Salbruma. El editor debe conservar un plano de juego lateral claro, con profundidad creada por capas de parallax, modelado 3D estilizado y animaciones ambientales. Las decisiones pendientes de canon no se cierran aqui.
+- Párrafo/línea 20: Puerto Junco visible como destino, edificios, botes, UI, texto en escena, grilla de combate, isometria o elementos no definidos.
+- Párrafo/línea 25: Usar elevaciones suaves, bancos bajos y depresiones cortas; no introducir cortes de ruta no definidos por el diseno de nivel.
+
+## Proyecto_Emblema_Biblia_Visual.docx
+
+- Párrafo/línea 47: Rastreador Óseo: diseño híbrido cocodrilo + tiburón tigre, más monstruoso. Reservado para personaje o variante especial.
+- Párrafo/línea 73: Tormenta Real: diseño reservado para posible monarca, enemigo o personaje especial.
+- Párrafo/línea 101: La aplicación definitiva sobre la armadura permanece pendiente.
+- Párrafo/línea 102: Debe utilizarse el boceto / símbolo aprobado como referencia directa en futuras aplicaciones.
+- Párrafo/línea 103: 11. Diseños reservados
+- Párrafo/línea 104: Elemento
+- Párrafo/línea 105: Estado / criterio
+- Párrafo/línea 106: Tormenta Real
+- Párrafo/línea 107: Volthyr. Reservado para monarca, enemigo o personaje especial.
+- Párrafo/línea 108: Rastreador Óseo
+- Párrafo/línea 109: Nerakai. Variante más monstruosa; reservado para personaje o variante especial.
+- Párrafo/línea 110: Klaimyr diseño 4
+- Párrafo/línea 111: Alternativo aprobado.
+- Párrafo/línea 118: Diseño reservado Nerakai Rastreador Óseo.
+- Párrafo/línea 119: Diseño femenino Volthyr Soberana Abisal.
+- Párrafo/línea 120: Diseño reservado Volthyr Tormenta Real.
+- Párrafo/línea 121: Diseños Vaelith masculino y femenino.
+- Párrafo/línea 122: Diseños Venyrix masculino y femenino.
+- Párrafo/línea 123: El Marcado: diseño individual vigente.
+- Párrafo/línea 124: El Marcado: lámina con varios perfiles.
+- Párrafo/línea 125: El Marcado: referencias adicionales.
+- Párrafo/línea 126: Boceto / referencia de la Marca.
+- Párrafo/línea 127: Las imágenes deberán incorporarse físicamente a esta Biblia Visual a medida que se consolide el repositorio gráfico definitivo.
+- Párrafo/línea 134: No reutilizar diseños reservados como apariencia estándar.
+- Párrafo/línea 135: Cuando un símbolo deba reproducirse con exactitud, utilizar su referencia directa y no reinterpretarlo libremente.
+- Párrafo/línea 136: Las variantes nuevas deben registrarse como principal, alternativa, genérica, especial, reservada o descartada.
+- Párrafo/línea 137: 14. Pendientes visuales
+- Párrafo/línea 138: Consolidar físicamente todas las imágenes aprobadas dentro de la Biblia Visual.
+- Párrafo/línea 139: Clasificar cada referencia por nación, género y condición: principal / alternativa / reservada.
+- Párrafo/línea 140: Aplicar correctamente la Marca definitiva a El Marcado.
+- Párrafo/línea 141: Definir entornos y arquitectura visual de cada nación.
+- Párrafo/línea 142: Desarrollar símbolos, emblemas y elementos culturales de las cinco naciones.
+- Párrafo/línea 143: Definir reglas visuales para las demás razas del mundo.
+- Párrafo/línea 144: Crear referencias de escala y proporciones.
+- Párrafo/línea 145: Crear paletas y materiales de referencia más precisos para cada nación.
+- Párrafo/línea 146: Definir estética de armas, armaduras y objetos por cultura.
+
+## Proyecto_Emblema_Documento_Maestro_v66.docx
+
+- Párrafo/línea 12: Este documento distingue entre canon confirmado, material pendiente, conceptos reservados y elementos descartados. No completa huecos por inferencia. Cuando una versión antigua contradice una corrección posterior, se conserva únicamente la decisión más reciente.
+- Párrafo/línea 17: Pendiente
+- Párrafo/línea 18: Área reconocida que todavía requiere una decisión del usuario.
+- Párrafo/línea 19: Reservado
+- Párrafo/línea 20: Concepto conservado para un personaje, variante o uso futuro específico.
+- Párrafo/línea 21: Descartado
+- Párrafo/línea 22: Elemento que no debe reutilizarse como parte del canon vigente.
+- Párrafo/línea 51: Oriente fue aislado y preservado por La Voz como testimonio del mundo anterior.
+- Párrafo/línea 52: Los motivos exactos de la rebelión y la mecánica precisa de La Separación continúan pendientes.
+- Párrafo/línea 109: Oriente se encuentra aislado por océano y a una distancia prudencial del Sur. Antes de La Separación era la región más fructífera del mundo. No fue destruida: quedó preservada y separada. El mundo actual la considera perdida, maldita, inhabitable o mítica.
+- Párrafo/línea 120: 3.8 Información geográfica reservada
+- Párrafo/línea 121: SPOILERS  Estos datos no deben revelarse al jugador durante la mayor parte de la historia.
+- Párrafo/línea 123: Oriente sobrevivió y continúa siendo fértil.
+- Párrafo/línea 124: El Marcado conoce personalmente la verdad y recuerda el mundo anterior.
+- Párrafo/línea 125: Impulsó durante siglos expediciones, puertos, observatorios, fortalezas y estudios de corrientes para intentar regresar.
+- Párrafo/línea 126: Leviatán es el antiguo puente viviente y custodio del acceso.
+- Párrafo/línea 127: La Marca, no El Marcado como persona, es lo que no puede ingresar en Oriente.
+- Párrafo/línea 128: La remoción de la Marca permitirá reabrir el camino hacia la Tierra Prometida.
+- Párrafo/línea 160: La secuencia consolidada es: centro-oeste, noroeste, recorrido completo del Sur, centro-este, noreste y archipiélago. La distribución interna de ciudades, rutas y etapas menores continúa pendiente.
+- Párrafo/línea 163: En una pared rocosa cercana a la cima está incrustada una enorme tableta de piedra, demasiado grande para haber sido transportada por medios normales. Su contenido y significado permanecen pendientes.
+- Párrafo/línea 174: El enfrentamiento forma parte de una misión dorada de La Voz cuyo objetivo es ascender a la cumbre y descubrir el llamado del Portavoz. La misión guía la progresión narrativa, pero no impone la resolución: matar a Serrabeak o retirar el anclaje y salvarla permite continuar hasta la Tableta. Si se la perdona, entrega las Lágrimas de [nombre pendiente], material para crear un consumible que aumenta permanentemente una estadística; si se la mata, sólo se obtienen recursos.
+- Párrafo/línea 180: Ramales: Gruta olvidada se representa junto al Sendero de los Faros, como acceso opcional del mismo escenario, no como una nueva SubZona independiente. Cayo de Salcristal es la isla de los Krabchio vinculada al muelle de Puerto Albor; mantiene sus tres etapas y no modifica el total de dieciséis SubZonas y 45 etapas principales.
+- Párrafo/línea 197: Nombre, anatomía base y referencia visual canónicos; conducta y recursos pendientes.
+- Párrafo/línea 198: Escarión de las Profundidades
+- Párrafo/línea 199: Tierras de Salbruma
+- Párrafo/línea 200: Galerías Sin Luz.
+- Párrafo/línea 201: Variante cavernaria del Escarión. Nombre y referencia visual canónicos; conducta y recursos pendientes.
+- Párrafo/línea 202: Desgarracarnes
+- Párrafo/línea 203: Tierras de Salbruma
+- Párrafo/línea 204: Praderas de Piedra; Canteras Escalonadas; Galerías Sin Luz.
+- Párrafo/línea 205: Hostil y carnívoro. Nombre, anatomía y perspectivas técnicas canónicos.
+- Párrafo/línea 206: Krabchio
+- Párrafo/línea 209: Fauna exclusiva de la isla. Nombre, anatomía base y referencia visual canónicos; conducta y recursos ordinarios pendientes.
+- Párrafo/línea 215: Uscita. Herbívoro neutral de nivel bajo inspirado en antílopes o gacelas y adaptado a las costas. Su referencia visual canónica presenta cuerpo esbelto de patas largas, pelaje corto e impermeable en tonos arena, crema y gris azulado, cuernos cortos orientados hacia atrás con estrías semejantes a una concha, orejas anchas con membranas semejantes a aletas, pezuñas partidas y amplias para el barro y cola corta en forma de abanico. Puede cazarse para obtener alimento y materiales; sus parámetros, conducta detallada y recursos ordinarios específicos permanecen pendientes.
+- Párrafo/línea 219: Escarión. Reptil cuadrúpedo de cuerpo bajo, ancho y pesado, cabeza roma y extremidades gruesas y musculosas. Su protección está formada por placas naturales de aspecto pétreo, irregulares y superpuestas, que nacen sobre la frente y continúan por los hombros, el lomo y toda la cola. La cola es gruesa en la base, se afina progresivamente y carece de maza terminal. La coloración combina ocre, arenisca, marrón apagado y gris. El nombre, la anatomía base y la lámina ortográfica aprobada para Meshy son canónicos; su conducta y recursos aprovechables permanecen pendientes.
+- Párrafo/línea 222: Escarión de las Profundidades. Variante cavernaria del Escarión, adaptada a la oscuridad, más pálida y baja, con ojos vestigiales cubiertos, filamentos sensoriales, cabeza inclinada hacia abajo, garras excavadoras largas y placas más delgadas para atravesar pasos estrechos. No constituye una especie inteligente ni reemplaza al remanente caprino de las cavernas. Su nombre y referencia ortográfica para Meshy son canónicos; su conducta y recursos ordinarios permanecen pendientes.
+- Párrafo/línea 226: Desgarracarnes. Depredador hostil y carnívoro de anatomía completamente animal, con cuatro extremidades aviares, grandes garras de uñas largas, cabeza inclinada hacia abajo, pico ganchudo, cuerpo emplumado y mantos alares reducidos que favorecen el equilibrio o los planeos breves. Su nombre, anatomía y perspectivas técnicas aprobadas para Meshy son canónicos. No debe confundirse con el prototipo humanoide aviario rapaz reservado para otra raza futura.
+- Párrafo/línea 234: Krabchio. Especie de cangrejo terrestre-costero exclusiva de Cayo de Salcristal, cercano a Puerto Albor. Tiene aproximadamente el tamaño de un perro mediano, caparazón ancho y bajo en tonos arena, gris azulado y blanco mineral, patas acorazadas y dos pinzas especializadas: una trituradora de mayor tamaño y otra más estrecha para excavar. Su rasgo visual distintivo es un crecimiento mineral fuertemente asimétrico: un lateral del sector posterior sostiene grandes cristales prismáticos rosados, celestes y blancos, de terminaciones rectas y separados entre sí, mientras el lado opuesto presenta depósitos mucho menores y dispersos. La referencia visual aprobada y sus perfiles opuestos, con fondo blanco y anatomía despejada para Meshy, quedan confirmados como diseño canónico. La pinza trituradora, la excavadora y los crecimientos minerales conservan siempre el mismo lado anatómico. La misión Caparazones de la isla exige 5 objetos de misión, uno por ejemplar. Su comportamiento detallado y sus recursos ordinarios permanecen pendientes.
+- Párrafo/línea 248: Cada vez que una SubZona regenera su fauna, cada animal recibe de manera independiente una probabilidad del 0,25 % de aparecer como Anómalo, equivalente en promedio a un ejemplar por cada 400 animales generados. El sistema está concebido como una recompensa repetible para quienes dediquen tiempo a explorar y farmear.
+- Párrafo/línea 289: 5.3 Diseños reservados y descartes
+- Párrafo/línea 290: Concepto
+- Párrafo/línea 291: Uso canónico
+- Párrafo/línea 292: Colmillo Abisal
+- Párrafo/línea 293: Diseño masculino Nerakai estándar: reptiliano, inspirado en cocodrilo marino.
+- Párrafo/línea 294: Rastreador Óseo
+- Párrafo/línea 295: Reservado para un personaje o variante Nerakai especial; no usar como diseño estándar.
+- Párrafo/línea 296: Soberana Abisal
+- Párrafo/línea 297: Diseño femenino Volthyr estándar confirmado.
+- Párrafo/línea 298: Tormenta Real
+- Párrafo/línea 299: Reservado para monarca, enemigo o personaje Volthyr especial.
+- Párrafo/línea 300: Abisal
+- Párrafo/línea 301: Descartada como raza jugable y como sexta nación neptuna. Puede conservarse como posible raza enemiga; decisión aún abierta.
+- Párrafo/línea 303: Se estableció la existencia de cuatro razas bestiales vinculadas con bosques, praderas, montañas y regiones subterráneas. La raza montañesa comienza a definirse como un pueblo humanoide caprino: su asentamiento principal es la ciudad próspera de Tierras de Salbruma y un remanente desterrado habita las cavernas de la cordillera. Se conserva como referencia visual provisional aprobada un habitante urbano adulto de rasgos claramente caprinos, con rostro de cabra, pupilas horizontales, barba moderada, cuernos curvos naturales, pelaje corto, piernas digitígradas y pezuñas partidas. Su constitución es firme y adaptada a la altura, sin apariencia monstruosa ni orientada necesariamente al combate. Viste prendas urbanas de lana, lino y cuero bien confeccionadas, con detalles discretos que sugieren la prosperidad comercial de la ciudad. Este prototipo representa a la población urbana y no define la apariencia del remanente cavernario. Su nombre, anatomía definitiva, cultura, organización y relación con los desterrados permanecen pendientes.
+- Párrafo/línea 304: En Tierras de Salbruma existe una raza humanoide aviaria asentada en las costas. Es un pueblo predominantemente pacífico y su diseño debe inspirarse en aves costeras, especialmente gaviotas o albatros, evitando una apariencia ruda, depredadora u orientada al combate. Su nombre, anatomía definitiva —incluida la presencia y función de alas—, cultura, organización y relación con los asentamientos costeros permanecen pendientes.
+- Párrafo/línea 316: Volthyr: paleta profunda con detalles amarillos o anaranjados sin que el amarillo domine. Hábitat definitivo aún pendiente.
+- Párrafo/línea 377: Origen Klaimyr. El antagonista de origen es Antico, Consejero del rey Nazarak de Kharzun. El Marcado le advierte que alguien con la Marca de Portavoz amenaza el statu quo Klaimyr y aquello que representa. Antico actúa inicialmente por la convicción de proteger a su pueblo, aunque toma decisiones cada vez más cuestionables. Su primer acto confirmado consiste en inventar una patrulla desaparecida para conducir al protagonista hacia la cueva prohibida, antiguo punto de comunicación de La Voz convertido en trampa por El Marcado. Tras el evento en la cueva, Antico denuncia al protagonista ante las autoridades y provoca su expulsión de la ciudad; ese traslado conduce al comienzo del Acto 1. La evolución posterior de Antico hacia un camino más oscuro queda pendiente de desarrollo.
+- Párrafo/línea 421: La decisión respecto de Serrabeak determina sus recompensas: si el protagonista retira el anclaje y le perdona la vida, recibe un recuerdo de gran valor, las Lágrimas de [nombre pendiente], material para crear un consumible que aumenta permanentemente una estadística. Si la mata, obtiene solamente recursos. El nombre final de las Lágrimas continúa pendiente.
+- Párrafo/línea 428: Puerto Junco posee siete encargos ordinarios organizados en tres tandas. Los siete encargos y su orden general quedan confirmados; los nombres propios de las localizaciones y algunos detalles internos permanecen pendientes.
+- Párrafo/línea 438: 7. La última marea. Tras rescatar al jefe pesquero, el pueblo afronta el ataque final de los renegados. Objetivo: defender el pueblo y derrotar al capitán Klaimyr. Al completarlo, el asentamiento recupera su seguridad y su actividad comercial, y se desbloquea la misión dorada Desenmascara al impostor. El diálogo del encargo y la estructura exacta del enfrentamiento permanecen pendientes.
+- Párrafo/línea 457: Las SubZonas pueden incluir pasadizos especiales, secretos o espacios opcionales cuando aporten exploración, recompensa o una función narrativa; no existe una cuota obligatoria por escenario. Salvo los secretos confirmados de los Bajíos de Salbruma y las Marismas del Caparazón, su forma, ubicación, contenido y recompensa permanecen pendientes. La exploración de algunos se habilitará mediante la asignación o el avance de encargos y misiones, sin alterar el orden del recorrido principal. A las quince SubZonas lineales se suma una isla cercana vinculada con el Puerto Albor. Las dieciséis SubZonas confirmadas reúnen un total de 45 etapas principales.
+- Párrafo/línea 461: 1. La gruta olvidada. Un habitante habilita el acceso a una cueva visible al fondo del Sendero de los Faros, que no podía explorarse durante el primer recorrido. El objetivo concreto y su recompensa permanecen pendientes.
+- Párrafo/línea 462: 2. Arena de tierras lejanas. Desde el muelle se habilita el viaje a una isla cercana de tres etapas. El objetivo consiste en recolectar una arena especial; su cantidad, propiedades y uso permanecen pendientes.
+- Párrafo/línea 463: 3. Caparazones de la isla. En la misma isla, el protagonista debe conseguir 5 objetos de misión, cada uno obtenido de un Krabchio y equivalente a derrotar un ejemplar. El nombre definitivo del objeto y su uso posterior permanecen pendientes.
+- Párrafo/línea 522: Cada barra contiene 100 puntos porcentuales. Un encargo vigente otorga 6 % y, después de alcanzar el nivel objetivo de su zona, sus encargos pendientes pasan a otorgar 1 %.
+- Párrafo/línea 537: El Pícaro se define como combatiente de Agilidad y usa armas cortas. Asesino equipa dos dagas, planifica ventanas letales mediante artimañas, Camuflaje, Veneno, Sangrado y Ceguera; privilegia el daño explosivo y asume mayor riesgo al fallar su descarga. Duelista equipa espada corta y daga, juega de frente y progresa durante el combate mediante Lecturas obtenidas con Parry. Las Lecturas, hasta tres y persistentes durante el enfrentamiento, se traducen en Defensa en Guardia cerrada —donde los básicos hacen daño reducido— o en Ataque en Guardia de apertura. Las Guardias no son Posturas de Guerrero ni ocupan espacios activos; alternan gratis al inicio del turno. Parry es su insignia, y Contrarréplica será una activa de reutilización breve que responde a Parry exitosos. Los abanicos concretos de nivel 2 a 4 permanecen pendientes.
+- Párrafo/línea 548: El monarca actual es un usurpador. El verdadero heredero es el cazador más hábil de la nación, pero sus hazañas son saboteadas para impedir que obtenga prestigio, honores y legitimidad. Las pruebas, decisiones y resolución final todavía están pendientes.
+- Párrafo/línea 552: Los Volthyr atribuyen su poder eléctrico y su protección a una entidad abisal. Ante anomalías y amenazas, la autoridad religiosa exige respuestas progresivamente más peligrosas, incluyendo sacrificios o guerra. Un sumo sacerdote o conducto puede ser el rostro del antagonismo. El arco detallado sigue pendiente.
+- Párrafo/línea 554: Un extranjero encarcelado posee información crucial para la supervivencia de la nación. La ley Vaelith discrimina a los extranjeros, y el oficial que la aplica puede ser honorable, disciplinado e incorruptible. El conflicto consiste en lograr que escuchen a quien la institución considera indigno. La información crucial y la resolución siguen pendientes.
+- Párrafo/línea 563: Naturaleza y límites definidos; cultos, agentes y planes pendientes.
+- Párrafo/línea 564: El Marcado
+- Párrafo/línea 565: Concepto, apariencia y voz avanzados; capacidades y progresión completa pendientes.
+- Párrafo/línea 566: La Separación
+- Párrafo/línea 567: Consecuencias y función definidas; mecánica histórica exacta pendiente.
+- Párrafo/línea 568: Mapa general
+- Párrafo/línea 569: Macrogeografía, Gran Río y territorios aprobados. El mapa mundial canónico y la guía interna de Salbruma se encuentran incorporados como anexos diferenciados. Arquitectura definitiva, fronteras y futuras regiones pendientes.
+- Párrafo/línea 570: Cinco naciones
+- Párrafo/línea 571: Identidad base y dirección visual definidas; política, religión, economía y arcos completos pendientes.
+- Párrafo/línea 572: Reclutables
+- Párrafo/línea 573: Sistema definido; faltan los quince personajes y sus condiciones.
+- Párrafo/línea 574: Clases iniciales
+- Párrafo/línea 575: Cinco arquetipos confirmados. Progresión, estadísticas y reglas globales definidas; Guerrero desarrollado hasta nivel 4, Pícaro con Core definido y Clérigo integrado por Muro y Asedio. Muro tiene desarrollo propuesto hasta nivel 4; Asedio tiene Core y desarrollo temprano cerrado hasta nivel 4, incluyendo Detonación de Asedio, Bastión Resonante, Transfusión Profunda y Sello de Ruina. Restan las habilidades tempranas del Pícaro y el Core del Cazador y del Mago; el Core del Domador de bestias ya está definido y resta desarrollar sus habilidades tempranas.
+- Párrafo/línea 576: Otras razas
+- Párrafo/línea 577: Cuatro razas bestiales establecidas: la montañesa ya se define como humanoide caprina. También existe una raza humanoide aviaria costera pacífica en Zona1; nombres, anatomías y culturas permanecen pendientes.
+- Párrafo/línea 578: 12. Decisiones reservadas, pendientes y descartadas
+- Párrafo/línea 579: 12.1 Pendientes
+- Párrafo/línea 580: Nombre definitivo de Los Primeros o Primigenios.
+- Párrafo/línea 581: Motivos y acontecimientos exactos de la rebelión y La Separación.
+- Párrafo/línea 582: Identidad de la entidad venerada por los Volthyr.
+- Párrafo/línea 583: Información crucial del extranjero Vaelith.
+- Párrafo/línea 584: Gobierno, religión, arquitectura, economía y clases de cada nación.
+- Párrafo/línea 585: Quince reclutables, motivaciones, relaciones y destinos posibles.
+- Párrafo/línea 586: Habilidades activas y pasivas posteriores al nivel 4 del guerrero, la progresión del Cazador, las habilidades tempranas y misiones posteriores del Domador de bestias, y las progresiones del pícaro y mago, y el desarrollo de niveles superiores de Clérigo. Muro y Asedio cuentan con su desarrollo temprano hasta nivel 4; sus números siguen sujetos a balance con la vida y el daño de los enemigos. También permanecen pendientes el nombre y diseño del objeto obtenido por cada 10 Fichas Anómalas, así como la presentación definitiva de su intercambio.
+- Párrafo/línea 587: Nombre, raza, personalidad y destino posible del bardo; conocimiento previo sobre la Marca del Portavoz; nombres definitivos, valores numéricos y progresión de sus dos canciones. El punto de vista del sueño y la razón de su presencia en el camino ya están confirmados.
+- Párrafo/línea 588: Nombres de los líderes de Puerto Junco, Puerto Albor y Riscabruna; identidad y afiliación del falso profeta; explicación de su desaparición; recompensas comerciales y mejoras de equipo. También permanecen pendientes el diálogo y la estructura exacta de La última marea, el nombre definitivo del lugar investigado por su quinto encargo, los objetivos, cantidades, recompensas y diálogos todavía no definidos de los encargos de Puerto Albor, y los diálogos y recompensas concretas aún no establecidos de los encargos cuarto a séptimo de Riscabruna.
+- Párrafo/línea 591: Arquitectura definitiva y distribución interna de los asentamientos; nombres y ubicaciones de futuras ciudades; fronteras definitivas; causas del destierro y organización del asentamiento de saqueadores Klaimyr; distribución interna de nuevas razas y fauna regional. Del Uscita, Escarión, Escarión de las Profundidades, Desgarracarnes y Krabchio permanecen pendientes sus parámetros, conducta detallada y recursos ordinarios específicos cuando no estén definidos. En el recorrido aprobado de Tierras de Salbruma continúan pendientes los pasadizos, secretos o espacios opcionales que se decida incorporar: su forma, ubicación, contenido, recompensas y condiciones de acceso. Los secretos de los Bajíos de Salbruma y las Marismas del Caparazón ya están definidos. También permanece pendiente el nombre definitivo del objeto requerido por Caparazones de la isla. Las cinco variantes visuales de Fauna Anómala ya están confirmadas.
+- Párrafo/línea 595: 12.2 Reservados
+- Párrafo/línea 596: Tormenta Real: personaje Volthyr especial, monarca o enemigo.
+- Párrafo/línea 597: Rastreador Óseo: personaje o variante Nerakai especial.
+- Párrafo/línea 598: Diseños alternativos aprobados: personajes genéricos o especiales.
+- Párrafo/línea 599: Prototipo aviario rapaz: diseño de apariencia ruda y combativa reservado como referencia para otra raza aviaria futura; no debe utilizarse como diseño estándar del pueblo costero de Tierras de Salbruma.
+- Párrafo/línea 600: Verdad completa sobre Oriente, Leviatán, expediciones y la Marca: material revelador separado.
+- Párrafo/línea 630: Registro detallado por zonas y SubZonas: encargos, misiones doradas, objetivos, secuencias, condiciones, desbloqueos, recompensas y pendientes.
+- Párrafo/línea 644: Antes de cada actualización, recuperar la versión vigente y conservar los avances de la otra conversación. Reemplazar el mismo documento, sin crear copias independientes para actualizaciones ordinarias.
+
+## Proyecto_Emblema_Guia_de_Escenarios_e_Interacciones_Ambientales.docx
+
+- Párrafo/línea 15: Pendiente
+- Párrafo/línea 16: No inventar una respuesta definitiva. Dejar espacio compositivo o usar un tratamiento neutro hasta que se decida.
+- Párrafo/línea 18: Lectura regional de Tierras de Salbruma
+- Párrafo/línea 19: Salbruma es el primer territorio explorable de Occidente. Su recorrido sale de los bajos costeros próximos al Gran Río, atraviesa dos pueblos aviarios, se desvía por una rama acuática afectada por los Klaimyr renegados, retoma una ruta de humedales y faros hacia Puerto Albor y asciende por praderas rocosas hasta la cordillera caprina. La montaña cierra el arco regional: las canteras, cavernas, nidal y cumbre explican visualmente que la crisis minera y la herida de Serrabeak pertenecen al mismo sistema.
+- Párrafo/línea 20: Tramo
+- Párrafo/línea 21: Variación dominante
+- Párrafo/línea 22: Motivo que debe repetirse
+- Párrafo/línea 23: Costa y río
+- Párrafo/línea 24: Bruma salina, barro, juncos, madera húmeda y vida de puerto.
+- Párrafo/línea 40: Los pueblos aviarios deben verse civiles y costeros: ligeros, prácticos y pacíficos. Evitar rasgos visuales de pueblo depredador o militar por defecto. La arquitectura definitiva de ambas poblaciones sigue pendiente.
+- Párrafo/línea 55: Confirmado en Marismas; llave o medio exacto pendiente.
+- Párrafo/línea 56: Acceso diferido
+- Párrafo/línea 57: La entrada se ve desde el primer recorrido y comunica que existe, pero sus barreras dejan claro por qué aún no se entra.
+- Párrafo/línea 58: Confirmado para Gruta Olvidada y para el último ascenso a la Cumbre.
+- Párrafo/línea 59: Decisión ambiental
+- Párrafo/línea 60: Espacio donde dos lecturas de la misma situación sean visibles: supervivientes, herramientas, huellas y pruebas. No usar decoración que etiquete moralmente a un bando.
+- Párrafo/línea 61: Confirmado en Galerías Sin Luz y en la resolución de Serrabeak.
+- Párrafo/línea 63: Regla de seguridad narrativa: salvo los casos expresamente confirmados, no se fija la ubicación, contenido o recompensa de futuros secretos. El ilustrador puede dejar oportunidades de composición - grietas, ruinas, repisas o puertas selladas - pero no debe presentarlas como acceso real hasta que se definan.
+- Párrafo/línea 64: Recorrido y dependencias espaciales
+- Párrafo/línea 99: Pendiente: Nombre del consumible, conducta específica y recursos ordinarios del Uscita.
+- Párrafo/línea 100: Puerto Junco
+- Párrafo/línea 101: Etapas confirmadas: 3. Primer pueblo pesquero y núcleo del conflicto contra los Klaimyr renegados.
+- Párrafo/línea 102: Función visual confirmada: Pueblo pesquero del sudeste de Salbruma. Tiene siete encargos locales, ataque final y restauración de seguridad y comercio tras la crisis.
+- Párrafo/línea 103: Dirección para ilustración: Asentamiento aviario pequeño, construido sobre terreno firme junto al agua; muelles cortos, redes, saladeros modestos y defensas añadidas con prisa. Debe sentirse civil y vulnerable, no una base militar.
+- Párrafo/línea 104: Subescenarios propuestos
+- Párrafo/línea 105: Etapa 1 Orilla y muelle. Llegada desde los Bajíos. Vistas abiertas al río, botes pequeños y actividad de pesca reducida por el asedio. Dejar un lugar claro para el pescador y sus necesidades sin fijar su diseño personal.
+- Párrafo/línea 106: Etapa 2 Núcleo habitado. Plaza compacta con tablón, servicios de ciudad y casas de materiales ligeros. La distribución debe permitir que las defensas construidas en la misión aparezcan en tres puntos lógicos.
+- Párrafo/línea 107: Etapa 3 Borde defensivo. Extremo expuesto hacia el agua y las rutas de saqueo. Empalizadas bajas, faroles, cuerdas tensadas y puntos desde donde se ve el cauce; debe poder cambiar de estado antes y después de La última marea.
+- Párrafo/línea 108: Interacciones y lectura ambiental
+- Párrafo/línea 111: Pendiente: Arquitectura definitiva, líderes, comercio, diseño de defensas y estructura final de La última marea.
+- Párrafo/línea 123: Pendiente: Identidad del consumible, llave o medio de apertura del cofre y su recompensa.
+- Párrafo/línea 124: Caleta de las Redes Rotas
+- Párrafo/línea 125: Etapas confirmadas: 3. Primera incursión visible en territorio de Asaltantes Klaimyr.
+- Párrafo/línea 126: Función visual confirmada: Tres etapas con Asaltantes Klaimyr. Es territorio hostil asociado a los renegados.
+- Párrafo/línea 127: Dirección para ilustración: Ensenada fluvial estrecha, con corrientes opacas y redes capturadas en troncos o estacas. Los rastros de saqueo deben indicar que los renegados viven del río, sin usar símbolos genéricos de piratería.
+- Párrafo/línea 128: Subescenarios propuestos
+- Párrafo/línea 129: Etapa 1 Redes abandonadas. Orilla baja con botes dañados y redes endurecidas por barro. Dejar una vista breve de entradas bajo el agua o huecos entre piedras, sin confirmar accesos secundarios.
+- Párrafo/línea 130: Etapa 2 Estacas de control. Canal encajonado donde troncos, sogas y postes obligan a tomar rutas definidas. Sirve para comunicar emboscada y dominio del cauce.
+- Párrafo/línea 131: Etapa 3 Mirador de la caleta. Un borde de roca húmeda desde el que se insinúa la continuidad hacia el Campamento del Reflujo. La presencia enemiga aumenta por equipo, marcas de carga y vigilancia.
+- Párrafo/línea 132: Interacciones y lectura ambiental
+- Párrafo/línea 135: Pendiente: Ubicación y contenido de cualquier pasadizo o recompensa adicional.
+- Párrafo/línea 136: Campamento del Reflujo
+- Párrafo/línea 137: Etapas confirmadas: 1. Escenario breve de avance contra los renegados.
+- Párrafo/línea 138: Función visual confirmada: Una etapa única dentro del avance hacia el Bastión Sumergido.
+- Párrafo/línea 139: Dirección para ilustración: Campamento temporal en una terraza de ribera que queda expuesta al bajar el agua. Debe parecer desplazable y oportunista: lonas, fogones apagados, cajas, sogas y puntos de vigía, nunca una ciudad estable.
+- Párrafo/línea 140: Subescenarios propuestos
+- Párrafo/línea 141: Etapa única. Composición compacta con entrada, zona de carga y borde de agua. La salida debe guiar la vista hacia el lugar donde el río se oscurece y el acceso al Bastión resulta verosímil.
+- Párrafo/línea 142: Interacciones y lectura ambiental
+- Párrafo/línea 143: Debe verse: No añadir secreto obligatorio. La escenografía debe admitir combate y lectura clara de ruta, especialmente sobre barro, estacas y sectores inundables.
+- Párrafo/línea 144: Conexión con el conjunto: Es el último espacio de superficie de los renegados: materiales similares a la Caleta, pero más concentrados y organizados.
+- Párrafo/línea 145: Pendiente: Método exacto de acceso jugable al Bastión y composición de enemigos.
+- Párrafo/línea 146: Bastión Sumergido
+- Párrafo/línea 147: Etapas confirmadas: 5. Asentamiento submarino de los Klaimyr renegados y desenlace del arco de Puerto Junco.
+- Párrafo/línea 148: Función visual confirmada: Cinco etapas. Exploración completa durante Salbruma. Está vinculado al rescate del jefe pesquero y al desenlace de Puerto Junco.
+- Párrafo/línea 149: Dirección para ilustración: Fortificación Klaimyr en agua turbia: piedra, arcilla, arena y contraste mineral, con poco dorado. La escala debe revelar que es un asentamiento propio y no una simple cueva. No presupone el método de exploración acuática del protagonista.
+- Párrafo/línea 150: Subescenarios propuestos
+- Párrafo/línea 151: Etapa 1 Umbral inundado. Piedras talladas, estacas y una boca de acceso parcialmente sumergida. El agua limita la visión y se vuelve parte de la arquitectura.
+- Párrafo/línea 152: Etapa 2 Corredor de compuertas. Tramo funcional de tránsito, con muros gruesos, sedimento y mecanismos de cierre. Debe mostrar disciplina defensiva y adaptación al río.
+- Párrafo/línea 153: Etapa 3 Patio de acopio. Espacio de carga con bienes saqueados diferenciables de los recursos propios. Dejar líneas visuales que conecten con los pueblos atacados.
+- Párrafo/línea 154: Etapa 4 Recinto de cautiverio. Zona claramente separada y controlada, apropiada para el rescate. Evitar mostrar al jefe pesquero o su estado antes de que la misión lo requiera.
+- Párrafo/línea 159: Pendiente: Acceso jugable bajo el agua, diseño definitivo del bastión, capitán y recompensas.
+- Párrafo/línea 163: Función visual confirmada: Tres etapas con Uscita y Escariones. La Gruta Olvidada se ve al fondo en el primer recorrido, pero solo se abre mediante un encargo de Puerto Albor y no es una SubZona independiente.
+- Párrafo/línea 172: Pendiente: Objetivo concreto, recompensa y solución visual final de la Gruta; diseño definitivo de los faros.
+- Párrafo/línea 185: Pendiente: Diseño del falso profeta, líderes, arquitectura definitiva, detalles de comercio y recompensas.
+- Párrafo/línea 197: Pendiente: Conducta y recursos ordinarios de Krabchio; naturaleza de la arena y nombre final de los objetos de misión.
+- Párrafo/línea 210: Pendiente: Ubicación exacta del bardo, comportamiento de fauna y nuevas interacciones opcionales.
+- Párrafo/línea 220: Pendiente: Mecánicas específicas de viento, si las hubiera.
+- Párrafo/línea 221: Riscabruna
+- Párrafo/línea 222: Etapas confirmadas: 4. Ciudad minera caprina próspera y centro de la crisis montañosa.
+- Párrafo/línea 223: Función visual confirmada: Cuatro etapas. Siete encargos locales: derrumbes, fauna hostil, materiales de Krabchio, obreros atrapados, remanente caprino, nidal y responsabilidad de la ciudad.
+- Párrafo/línea 224: Dirección para ilustración: Ciudad caprina de comercio y minería, rica pero sobria. La arquitectura debe usar piedra escalonada, plazas de carga, talleres, lana, lino y cuero; el tono de prosperidad no debe borrar signos recientes de colapso.
+- Párrafo/línea 225: Subescenarios propuestos
+- Párrafo/línea 226: Etapa 1 Puerta de carga. Acceso desde el Paso, con animales de tiro o carros no definidos, almacenes y control de llegada. Debe presentar la escala comercial.
+- Párrafo/línea 227: Etapa 2 Plaza de talleres. Forja, tienda, posada y tablón en proximidad suficiente para lectura de ciudad. Incluir materiales de refuerzo y avisos de derrumbe sin convertirlos en texto obligatorio.
+- Párrafo/línea 228: Etapa 3 Barrio de canteros. Viviendas urbanas bien cuidadas junto a rampas y elevadores industriales. La crisis se expresa por polvo, vigas temporales y rutas cerradas.
+- Párrafo/línea 229: Etapa 4 Camino minero. Salida hacia Canteras Escalonadas, con anclajes, cables y marcas de trabajo. Debe dejar claro que la ciudad depende de esa explotación.
+- Párrafo/línea 233: Pendiente: Nombre de líderes, arquitectura definitiva, organización de la raza caprina y recompensas de encargos.
+- Párrafo/línea 245: Pendiente: Diseño final de maquinaria, recursos adicionales y ubicación de secretos futuros.
+- Párrafo/línea 258: Pendiente: Causas históricas del destierro, contenido de pruebas, conducta de fauna cavernaria y comercio del remanente.
+- Párrafo/línea 270: Pendiente: Aspecto específico del nido, pruebas y detalles de Serrabeak previos al combate.
+- Párrafo/línea 278: Debe verse: El entorno debe sostener el combate sin recargarlo: obstáculos desmontables, líneas de ataque legibles y el mecanismo del acompañante fuera de la arena de combate. La acción Retirar el anclaje es una resolución física y no letal; su presentación no debe parecer una ejecución. La Tableta reacciona a la Marca frente al bardo y al jefe caprino, pero sus palabras y visual exactos siguen pendientes.
+- Párrafo/línea 280: Pendiente: Texto y contenido visual de la Tableta, nombre de las Lágrimas, apariencia final del mecanismo y detalles del enfrentamiento no fijados por el canon.
+- Párrafo/línea 319: No agregar señalética, texto literal, botín visible, pasadizos ni símbolos de facción que contradigan los pendientes. Las palabras de la Tableta permanecen fuera del encargo de ilustración hasta nueva definición.
+- Párrafo/línea 320: Pendientes que la guía preserva
+- Párrafo/línea 321: La guía mantiene abiertos los detalles no resueltos: arquitectura definitiva de los asentamientos; nombres y diseño de líderes; naturaleza y recursos de varias criaturas; contenido de consumibles y cofres; recompensas de encargos; método de exploración acuática; objetivo de la Gruta; información visual de la Tableta; motivos históricos del destierro caprino; y cualquier secreto adicional. Estas áreas requieren una decisión posterior antes de convertirse en instrucción cerrada para arte o juego.
+
+## Proyecto_Emblema_Lore_Geografia_La_Separacion_y_Oriente.docx
+
+- Párrafo/línea 9: En el extremo septentrional existe un gran archipiélago habitado por algunas de las bestias más feroces del mundo. Las islas no deben parecer formaciones independientes: sus costas y posiciones sugieren que antiguamente fueron partes de una única masa terrestre.
+- Párrafo/línea 49: Por primera vez desde La Separación quedará abierto el camino hacia Oriente. Entonces podrá revelarse que la supuesta tierra perdida nunca fue destruida: era la tierra fructífera que había quedado preservada y separada del resto del mundo.
+
+## Proyecto_Emblema_Misiones_y_Escenarios.docx
+
+- Párrafo/línea 60: Cuando el protagonista alcanza o supera el nivel objetivo regional, cada encargo pendiente de esa misma zona pasa a otorgar 1 %. La misma recompensa reducida se aplica al regresar más adelante.
+- Párrafo/línea 83: Los jefes no suman por defecto una recompensa de enemigo independiente: su experiencia queda incluida en el encargo o hito que resuelve el enfrentamiento.
+- Párrafo/línea 94: 2. Prueba de La Voz. La Voz entrega una misión que pone a prueba la fe del protagonista. Al resolverla, recibe una bonificación; su naturaleza, condiciones y valor exacto permanecen pendientes.
+- Párrafo/línea 102: Pendientes del origen Klaimyr
+- Párrafo/línea 103: • Diseño de Kharzun y de Nazarak, del guerrero del coliseo y de la cueva prohibida.
+- Párrafo/línea 104: • Detalle de los materiales del equipo, los enemigos iniciales, la bonificación de La Voz y las condiciones de éxito o fracaso de la prueba.
+- Párrafo/línea 105: • Forma exacta en que El Marcado se comunica con Antico, desarrollo del combate en la cueva y mecanismo de salvación de la Marca.
+- Párrafo/línea 106: • Contenido de la denuncia, autoridad que dicta la expulsión y medio de traslado hacia el inicio del Acto 1.
+- Párrafo/línea 107: Zona 1 Tierras de Salbruma
+- Párrafo/línea 108: Arco regional: restaurar la seguridad de Puerto Junco, reparar el vínculo entre ambos pueblos costeros, resolver la crisis minera de Riscabruna y responder al llamado de la Cumbre de la Tableta.
+- Párrafo/línea 109: Escenarios y exploración
+- Párrafo/línea 110: SubZona
+- Párrafo/línea 111: Etapas
+- Párrafo/línea 217: Restaura seguridad y comercio; desbloquea la misión dorada Desenmascara al impostor. Diálogo y estructura final pendientes.
+- Párrafo/línea 222: La cueva no era explorable durante el primer recorrido. Objetivo concreto y recompensa pendientes.
+- Párrafo/línea 225: Cantidad, propiedades y uso pendientes.
+- Párrafo/línea 228: Cada objeto equivale a derrotar un Krabchio. Nombre definitivo y uso posterior pendientes.
+- Párrafo/línea 266: Perdonarla otorga las Lágrimas de nombre pendiente, material para un consumible de aumento permanente de estadística. Matarla entrega solo recursos.
+- Párrafo/línea 270: Pendientes de Zona 1
+- Párrafo/línea 271: Nombres de líderes, bardo y falso profeta; identidad, afiliación y desaparición del profeta.
+- Párrafo/línea 272: Objetivos, cantidades, diálogos y recompensas aún abiertas de Puerto Albor y Riscabruna; diálogo y estructura final de La última marea.
+- Párrafo/línea 273: Nombre de la zona del quinto encargo de Puerto Junco.
+- Párrafo/línea 274: Nombre final de las Lágrimas de Serrabeak y texto visual exacto de la Tableta.
+- Párrafo/línea 275: Nuevos secretos, pasadizos o espacios opcionales que se decida incorporar.
+- Párrafo/línea 276: Zona 2
+- Párrafo/línea 277: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+- Párrafo/línea 278: Zona 3
+- Párrafo/línea 279: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+- Párrafo/línea 281: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+- Párrafo/línea 283: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+- Párrafo/línea 285: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+- Párrafo/línea 287: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+- Párrafo/línea 289: Sin misiones ni escenarios detallados todavía. Esta sección queda reservada para el desarrollo futuro.
+
+## Proyecto_Emblema_Narrativa.docx
+
+- Párrafo/línea 7: Las escenas concretas, diálogos completos y detalles todavía no definidos se incorporarán a medida que avance el desarrollo.
+- Párrafo/línea 12: Los conflictos locales existen independientemente del origen elegido, aunque el vínculo del protagonista con ellos cambia.
+- Párrafo/línea 33: El contenido exacto de la cueva, su recorrido y la información que allí obtiene el protagonista permanecen pendientes de desarrollo narrativo detallado.
+- Párrafo/línea 57: Arco propuesto alrededor de influencia, manipulación e intriga política, con inspiración en Ester y Amán. La resolución debe favorecer inteligencia, relaciones y decisiones por encima de un enfrentamiento exclusivamente físico. El antagonista concreto y el desarrollo completo permanecen pendientes.
+- Párrafo/línea 59: Arco propuesto alrededor de la relación religiosa de los Volthyr con la entidad que veneran, con inspiración en Elías y los profetas de Baal. Una autoridad religiosa puede funcionar como rostro del conflicto. La estructura concreta del arco permanece pendiente.
+- Párrafo/línea 84: El momento exacto de su primera aparición directa y sus encuentros posteriores permanece pendiente.
+- Párrafo/línea 102: 15. Pendientes narrativos
+- Párrafo/línea 103: Definir la escena exacta del primer llamado.
+- Párrafo/línea 104: Definir el contenido y recorrido de la cueva.
+- Párrafo/línea 105: Establecer qué obtiene el protagonista allí y cómo eso impulsa el viaje.
+- Párrafo/línea 106: Definir el motivo concreto para visitar las demás naciones.
+- Párrafo/línea 107: Determinar si el orden de visita será libre, parcialmente libre o dirigido.
+- Párrafo/línea 108: Desarrollar por completo los cinco conflictos locales.
+- Párrafo/línea 109: Crear los personajes principales de cada conflicto.
+- Párrafo/línea 110: Diseñar los 15 potenciales reclutables.
+- Párrafo/línea 111: Definir las primeras cadenas causales además del ejemplo del mendigo.
+
+## Proyecto_Emblema_Personajes_actualizado.docx
+
+- Párrafo/línea 6: Este documento reúne la información de personajes que puede utilizarse sin revelar giros argumentales, verdades ocultas ni información reservada. Sirve como referencia para presentación, escritura, diseño visual y consistencia de caracterización.
+- Párrafo/línea 52: La Marca forma parte esencial de su identidad conceptual, pero su aplicación visual definitiva permanece pendiente y debe respetar exactamente el símbolo aprobado.
+- Párrafo/línea 64: Regla de voz: El Marcado puede estar equivocado, omitir información o interpretar incorrectamente su pasado, pero no debe hablar desde conocimientos reservados que todavía no posee o que constituirían un spoiler.
+- Párrafo/línea 74: Las capacidades sobrenaturales concretas permanecen pendientes de definición.
+- Párrafo/línea 75: Frases para imágenes reveladoras
+- Párrafo/línea 76: “Todos tenemos cicatrices. Son partes de nuestra historia. En mi caso… lo es TODO.”
+- Párrafo/línea 77: “He visto desaparecer reinos enteros. Mi condena siempre permanece.”
+- Párrafo/línea 78: “Hay pecados que te persiguen. El mío decidió quedarse conmigo.”
+- Párrafo/línea 79: “He sobrevivido a hombres que juraron destruirme, a reinos que quisieron encerrarme y a siglos que intentaron olvidarme. Ninguno estuvo a la altura.”
+- Párrafo/línea 80: “He visto nacer reinos que juraban ser eternos. También los vi caer.”
+- Párrafo/línea 81: “He visto generaciones enteras empuñar la misma espada contra mí. Ninguna aprendió de la anterior.”
+- Párrafo/línea 82: “Los reyes cambian. Los reinos se transforman. Los ídolos cambian de nombre. Yo sigo aquí.”
+- Párrafo/línea 83: “Tu historia comenzó mucho antes de que nacieras. Yo ya estaba allí.”
+- Párrafo/línea 104: Pendiente de aplicación exacta
+- Párrafo/línea 105: Personalidad pública
+- Párrafo/línea 106: Definida
+- Párrafo/línea 107: Voz y tono
+- Párrafo/línea 108: En consolidación
+- Párrafo/línea 109: Banco de frases
+- Párrafo/línea 110: En desarrollo
+- Párrafo/línea 111: Capacidades concretas
+- Párrafo/línea 112: Pendientes
+- Párrafo/línea 113: Rol narrativo visible
+- Párrafo/línea 114: Definido a nivel conceptual
+- Párrafo/línea 115: Datos reveladores
+- Párrafo/línea 116: Reservados para documento separado
+- Párrafo/línea 117: Referencias visuales
+- Párrafo/línea 118: Existen referencias aprobadas del diseño individual, lámina de perfiles, boceto de la Marca y material adicional. La consolidación y clasificación definitiva de imágenes corresponderá a la futura Biblia Visual.
+- Párrafo/línea 120: Documento vivo · No incorporar spoilers narrativos en este archivo
+
+## Proyecto_Emblema_Progresion_y_Clases_v16.docx
+
+- Párrafo/línea 289: Los valores numéricos, los abanicos desde nivel 5 y las pasivas posteriores siguen pendientes.
+- Párrafo/línea 291: El Pícaro es un combatiente de Agilidad que usa armas cortas. No emplea Posturas: esa mecánica queda reservada para el Guerrero. Sus dos variantes se definen por el arma equipada y comparten un combate 1 contra 1 de ritmo alto, pero persiguen recompensas opuestas: el Asesino prepara una descarga breve y peligrosa; el Duelista se vuelve más eficaz cuanto más aprende del rival.
+- Párrafo/línea 315: El Asesino no acumula Lecturas. Su planificación consiste en aplicar o aprovechar estados y Camuflaje para crear una oportunidad letal. Veneno y Sangrado se renuevan al reaplicarse, sin acumulación infinita; Ceguera impone Desventaja al próximo ataque enemigo y no le quita el turno. Las incapacidades que niegan turnos se reservan para usos excepcionales. La insignia y los abanicos concretos de niveles 2 a 4 quedan pendientes de diseño.
+- Párrafo/línea 352: Se elige una de dos pasivas: incremento de daño del aura o robo de vida asociado al daño mágico de Asedio. Los valores concretos quedan pendientes de la calibración de enemigos.
+- Párrafo/línea 441: Cada abanico de nivel par ofrece al menos una interacción de escudo, reservada para Represalia, y alternativas ofensivas utilizables fuera de ella. Al subir de nivel se elige una sola de las cuatro opciones disponibles.
+- Párrafo/línea 445: El Domador usa látigo y un compañero animal inicial. Su estadística principal es Agilidad. La especie y la presentación visual del compañero permanecen pendientes. Al inicio el compañero es pasivo: acompaña al protagonista, pero no combate. Tras completar su primera cacería de clase, responde como parte de la acción del Domador, sin turno ni Salud separados; la variante conserva una única acción por turno.
+- Párrafo/línea 450: La primera vez que el Domador ve una especie, se habilita su misión de cacería: debe derrotar 7 ejemplares de esa misma especie, sin mezclar especies. La primera cadena es Rastros de Salbruma, activada al encontrar Uscita; completar 7 Uscita entrega Vínculo de Persecución y vuelve activo al compañero dentro de Marca de Rastreo. Cada especie posterior abre una cadena independiente de siete y desbloquea una habilidad activa o pasiva propia; una vez completada, sus repeticiones no dan más progreso de clase. Las cadenas posteriores definirán qué órdenes de Sangrado, Veneno, Ceguera o Tambaleo recibe el Domador.
+- Párrafo/línea 452: Las variantes expresan direcciones de diseño dentro de cada arquetipo. En el Guerrero no son ramas separadas: Bárbaro corresponde siempre a mandoble o hacha, y Especialista siempre a lanza o tridente. En las demás clases, las variantes orientan la habilidad insignia, sus mejoras, activas y pasivas. Guerrero cuenta con progresión hasta nivel 4; Pícaro tiene su Core definido y sus abanicos 2 a 4 pendientes; Clérigo tiene su Core y habilidades de Muro hasta nivel 4, mientras que Asedio tiene su desarrollo temprano cerrado hasta nivel 4, incluidas sus cuatro alternativas de nivel 4. Cazador y Mago siguen pendientes de desarrollo; Domador de bestias ya posee su Core y su primera misión de clase definidos.
+
+## Proyecto_Emblema_Razas_y_Naciones.docx
+
+- Párrafo/línea 10: Raza bestial de los bosques — pendiente de desarrollo.
+- Párrafo/línea 11: Raza bestial de las praderas — pendiente de desarrollo.
+- Párrafo/línea 12: Raza bestial de las montañas — pendiente de desarrollo.
+- Párrafo/línea 13: Raza bestial subterránea — pendiente de desarrollo.
+- Párrafo/línea 14: Cada una será una raza diferente. Dentro de ellas podrán existir subrazas asociadas a rasgos de distintos animales.
+- Párrafo/línea 42: La variante Abisal permanece registrada como concepto visual y cultural previo, pero su continuidad como nación independiente está actualmente en evaluación.
+- Párrafo/línea 61: Pendientes
+- Párrafo/línea 62: Gobierno detallado y estructura de rangos.
+- Párrafo/línea 63: Religión.
+- Párrafo/línea 64: Arquitectura y economía.
+- Párrafo/línea 65: Clases iniciales.
+- Párrafo/línea 66: Tres personajes potencialmente reclutables.
+- Párrafo/línea 67: Desarrollo narrativo completo del conflicto.
+- Párrafo/línea 79: Rastreador Óseo queda reservado para un personaje o variante especial.
+- Párrafo/línea 80: Cultura y sociedad
+- Párrafo/línea 81: El prestigio se obtiene mediante hazañas de caza.
+- Párrafo/línea 82: Los colmillos de las presas se conservan como trofeos; una mayor colección implica mayor rango.
+- Párrafo/línea 83: Tienden a atacar antes de preguntar.
+- Párrafo/línea 84: Son rápidos y letales.
+- Párrafo/línea 85: Su defensa se basa en esquivar y responder con golpes rápidos.
+- Párrafo/línea 86: Conflicto local base
+- Párrafo/línea 87: Inspirado en Saúl y David. El monarca actual es un usurpador del trono. El verdadero heredero es el cazador más hábil de la nación, pero su entorno encuentra continuamente maneras de sabotearlo para impedir que reciba los honores que podrían legitimar su posición.
+- Párrafo/línea 88: Pendientes
+- Párrafo/línea 89: Gobierno detallado.
+- Párrafo/línea 90: Religión.
+- Párrafo/línea 91: Arquitectura y economía.
+- Párrafo/línea 92: Clases iniciales.
+- Párrafo/línea 93: Tres personajes potencialmente reclutables.
+- Párrafo/línea 94: Desarrollo narrativo completo del conflicto.
+- Párrafo/línea 111: Pendientes
+- Párrafo/línea 112: Definir la información crucial del extranjero.
+- Párrafo/línea 113: Gobierno detallado.
+- Párrafo/línea 114: Religión.
+- Párrafo/línea 115: Arquitectura y economía.
+- Párrafo/línea 116: Clases iniciales.
+- Párrafo/línea 117: Tres personajes potencialmente reclutables.
+- Párrafo/línea 118: Desarrollo narrativo completo del conflicto.
+- Párrafo/línea 136: Pendientes
+- Párrafo/línea 137: Definir antagonista concreto.
+- Párrafo/línea 138: Gobierno detallado.
+- Párrafo/línea 139: Religión.
+- Párrafo/línea 140: Arquitectura y economía.
+- Párrafo/línea 141: Clases iniciales.
+- Párrafo/línea 142: Tres personajes potencialmente reclutables.
+- Párrafo/línea 143: Desarrollo narrativo completo del conflicto.
+- Párrafo/línea 153: Tormenta Real queda reservado para un posible monarca, enemigo o personaje especial.
+- Párrafo/línea 154: Cultura y sociedad
+- Párrafo/línea 155: Veneran a una entidad abisal desconocida.
+- Párrafo/línea 156: No prestan especial atención a los rangos tradicionales.
+- Párrafo/línea 157: Son especialmente adeptos a la magia.
+- Párrafo/línea 158: Destacan en control del campo de batalla y combate a distancia.
+- Párrafo/línea 159: Conflicto local base
+- Párrafo/línea 160: Inspirado en Elías y los profetas de Baal. El antagonismo gira alrededor de una figura religiosa —sacerdote, conducto o autoridad espiritual— y de la relación de la nación con la entidad que venera. El conflicto debe poner a prueba creencias y demostrar que detrás del culto existe una fuerza capaz de producir efectos reales, sin resolver todavía su naturaleza.
+- Párrafo/línea 161: Pendientes
+- Párrafo/línea 162: Definir con mayor precisión la religión y la entidad.
+- Párrafo/línea 163: Definir antagonista concreto.
+- Párrafo/línea 164: Gobierno detallado.
+- Párrafo/línea 165: Arquitectura y economía.
+- Párrafo/línea 166: Clases iniciales.
+- Párrafo/línea 167: Tres personajes potencialmente reclutables.
+- Párrafo/línea 168: Desarrollo narrativo completo del conflicto.
+- Párrafo/línea 183: 10. Pendientes transversales
+- Párrafo/línea 184: Definir las clases iniciales asociadas a cada nación.
+- Párrafo/línea 185: Diseñar los 15 personajes potencialmente reclutables.
+- Párrafo/línea 186: Detallar gobiernos, religiones, economías y arquitectura.
+- Párrafo/línea 187: Desarrollar relaciones diplomáticas y prejuicios entre las cinco naciones.
+- Párrafo/línea 188: Definir rutas de viaje y posición geográfica relativa de los territorios.
+- Párrafo/línea 189: Resolver la continuidad o descarte definitivo de la variante Abisal.
+- Párrafo/línea 190: Consolidar reglas visuales de cada nación en la futura Biblia Visual.
+- Párrafo/línea 191: Documento vivo · Actualizar conforme avance el desarrollo de las razas y naciones
+
+## Proyecto_Emblema_Sistemas_Narrativos.docx
+
+- Párrafo/línea 88: 13. Pendientes de desarrollo
+- Párrafo/línea 89: Definir cómo se representará internamente la alineación humildad/arrogancia.
+- Párrafo/línea 90: Determinar si existirá un valor explícito de confianza en La Voz o si permanecerá completamente oculto.
+- Párrafo/línea 91: Diseñar las primeras cadenas de causalidad diferida además del ejemplo del mendigo.
+- Párrafo/línea 92: Definir los 15 potenciales reclutables neptunianos y sus condiciones.
+- Párrafo/línea 93: Determinar qué decisiones pueden afectar destinos sin bloquear reclutamientos.
+- Párrafo/línea 94: Diseñar consecuencias específicas para cada conflicto local.
+- Párrafo/línea 95: Establecer reglas para relaciones y evolución de acompañantes.
+- Párrafo/línea 96: Definir qué información sobre consecuencias se comunica al jugador y en qué momento.
+- Párrafo/línea 97: Documento vivo · Sistemas sujetos a iteración durante el desarrollo narrativo y jugable
+
+## ROADMAP_Proyecto_Emblema.docx
+
+- Párrafo/línea 11: 🟢 Definido · 🟡 En desarrollo · 🔴 Pendiente · ⚪ Reservado · 🔵 Revisar
+- Párrafo/línea 12: Área
+- Párrafo/línea 13: Estado
+- Párrafo/línea 14: Premisa del universo
+- Párrafo/línea 15: 🟢 Definida
+- Párrafo/línea 16: La Voz
+- Párrafo/línea 17: 🟡 En desarrollo
+- Párrafo/línea 18: El Imitador
+- Párrafo/línea 19: 🟡 En desarrollo
+- Párrafo/línea 20: El Marcado
+- Párrafo/línea 23: 🟡 Concepto definido / historia pendiente
+- Párrafo/línea 24: Neptunos
+- Párrafo/línea 25: 🟡 Avanzado
+- Párrafo/línea 26: Klaimyr
+- Párrafo/línea 27: 🟡 En desarrollo
+- Párrafo/línea 28: Nerakai
+- Párrafo/línea 29: 🟡 En desarrollo
+- Párrafo/línea 30: Vaelith
+- Párrafo/línea 31: 🟡 En desarrollo
+- Párrafo/línea 32: Venyrix
+- Párrafo/línea 39: 🔴 Pendientes
+- Párrafo/línea 40: Sistema de compañeros
+- Párrafo/línea 41: 🟡 Conceptual
+- Párrafo/línea 42: Causalidad diferida
+- Párrafo/línea 43: 🟡 Conceptual
+- Párrafo/línea 44: Historia principal
+- Párrafo/línea 45: 🟡 Esqueleto
+- Párrafo/línea 46: Primer arco jugable
+- Párrafo/línea 47: 🟡 En desarrollo
+- Párrafo/línea 78: ☐ Gobierno detallado
+- Párrafo/línea 79: ☐ Religión
+- Párrafo/línea 80: ☐ Arquitectura/economía
+- Párrafo/línea 81: ☐ Arco completo
+- Párrafo/línea 82: ☐ Intervenciones de La Voz
+- Párrafo/línea 83: ☐ Resoluciones/consecuencias
+- Párrafo/línea 84: ☐ 3 reclutables
+- Párrafo/línea 85: ☐ Clases iniciales
+- Párrafo/línea 86: Nerakai · Depredadores
+- Párrafo/línea 87: ☑ Nombre e identidad
+- Párrafo/línea 88: ☑ Concepto visual
+- Párrafo/línea 89: ☑ Cultura de caza y trofeos
+- Párrafo/línea 90: ☑ Conflicto inspirado en Saúl y David
+- Párrafo/línea 91: ☑ Monarca usurpador
+- Párrafo/línea 92: ☑ Heredero cazador saboteado
+- Párrafo/línea 93: ☐ Gobierno detallado
+- Párrafo/línea 94: ☐ Religión
+- Párrafo/línea 95: ☐ Arquitectura/economía
+- Párrafo/línea 96: ☐ Arco completo
+- Párrafo/línea 97: ☐ Intervenciones de La Voz
+- Párrafo/línea 98: ☐ Resoluciones/consecuencias
+- Párrafo/línea 99: ☐ 3 reclutables
+- Párrafo/línea 100: ☐ Clases iniciales
+- Párrafo/línea 101: Vaelith · Glaciales
+- Párrafo/línea 102: ☑ Nombre e identidad
+- Párrafo/línea 103: ☑ Concepto visual
+- Párrafo/línea 104: ☑ Cultura cerrada
+- Párrafo/línea 105: ☑ Conflicto inspirado en José
+- Párrafo/línea 106: ☑ Discriminación legal de extranjeros
+- Párrafo/línea 107: ☑ Extranjero encarcelado con información crucial
+- Párrafo/línea 108: ☑ Oficial como rostro del conflicto institucional
+- Párrafo/línea 109: ☐ Gobierno detallado
+- Párrafo/línea 110: ☐ Religión
+- Párrafo/línea 111: ☐ Arquitectura/economía
+- Párrafo/línea 112: ☐ Información crucial del extranjero
+- Párrafo/línea 113: ☐ Arco completo
+- Párrafo/línea 114: ☐ Intervenciones de La Voz
+- Párrafo/línea 115: ☐ Resoluciones/consecuencias
+- Párrafo/línea 116: ☐ 3 reclutables
+- Párrafo/línea 117: ☐ Clases iniciales
+- Párrafo/línea 118: Venyrix · Aguja
+- Párrafo/línea 119: ☑ Nombre e identidad
+- Párrafo/línea 120: ☑ Concepto visual
+- Párrafo/línea 121: ☑ Cultura aristocrática: riqueza, astucia, veneno y labia
+- Párrafo/línea 122: ☑ Conflicto propuesto inspirado en Ester y Amán
+- Párrafo/línea 123: ☑ Intriga y manipulación como antagonismo
+- Párrafo/línea 124: ☐ Gobierno detallado
+- Párrafo/línea 125: ☐ Religión
+- Párrafo/línea 126: ☐ Arquitectura/economía
+- Párrafo/línea 127: ☐ Antagonista concreto
+- Párrafo/línea 128: ☐ Arco completo
+- Párrafo/línea 129: ☐ Intervenciones de La Voz
+- Párrafo/línea 130: ☐ Resoluciones/consecuencias
+- Párrafo/línea 131: ☐ 3 reclutables
+- Párrafo/línea 132: ☐ Clases iniciales
+- Párrafo/línea 133: Volthyr · Eléctricos
+- Párrafo/línea 134: ☑ Nombre e identidad
+- Párrafo/línea 135: ☑ Concepto visual
+- Párrafo/línea 136: ☑ Cultura mágica y combate a distancia
+- Párrafo/línea 137: ☑ Veneración de entidad abisal desconocida
+- Párrafo/línea 138: ☑ Conflicto propuesto inspirado en Elías y Baal
+- Párrafo/línea 139: ☑ Sacerdote/conducto como antagonismo
+- Párrafo/línea 140: ☐ Gobierno detallado
+- Párrafo/línea 141: ☐ Arquitectura/economía
+- Párrafo/línea 142: ☐ Religión y entidad
+- Párrafo/línea 143: ☐ Antagonista concreto
+- Párrafo/línea 144: ☐ Arco completo
+- Párrafo/línea 145: ☐ Intervenciones de La Voz
+- Párrafo/línea 146: ☐ Resoluciones/consecuencias
+- Párrafo/línea 147: ☐ 3 reclutables
+- Párrafo/línea 148: ☐ Clases iniciales
+- Párrafo/línea 149: 6. Decisiones pendientes
+- Párrafo/línea 150: Nombre definitivo de la raza ancestral actualmente llamada Primigenios.
+- Párrafo/línea 151: Naturaleza exacta de la Separación y acontecimientos que la provocaron.
+- Párrafo/línea 152: Detalles de la rebelión y qué sabía El Marcado en cada etapa.
+- Párrafo/línea 153: Clases iniciales de cada subraza.
+- Párrafo/línea 154: Destino definitivo de la subraza Abisal.
+- Párrafo/línea 155: Identidad exacta de la entidad venerada por los Volthyr.
+- Párrafo/línea 156: Información crucial que posee el extranjero Vaelith.
+- Párrafo/línea 157: Momento en que el protagonista empieza a comprender qué es realmente La Voz.
+- Párrafo/línea 158: 7. Ideas reservadas
+- Párrafo/línea 159: Tormenta Real — diseño Volthyr reservado para monarca, enemigo o personaje especial.
+- Párrafo/línea 160: Rastreador Óseo — variante Nerakai reservada para personaje o variante especial.
+- Párrafo/línea 161: Diseños alternativos aprobados de subrazas para personajes genéricos o especiales.
+- Párrafo/línea 162: Destinos alternativos de no reclutados: aliado, ayuda indirecta, figura relevante o enemigo.

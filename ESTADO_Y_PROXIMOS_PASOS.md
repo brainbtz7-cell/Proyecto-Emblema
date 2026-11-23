@@ -76,3 +76,14 @@ Pedido del creador: sin reintento al ganar; EXP persistente visible explorando/c
 Implementados los seis ajustes. La progresión usa los porcentajes y reducciones del Maestro v66, excedente y límite 10, y campos opcionales compatibles con partidas existentes (sin otorgar EXP histórica). Comparte guardado y premios entre combate v2 y encuentros anteriores. El inventario presenta pertenencias existentes y el equipo; los instructores y la clase fija se conservan. La brújula reutiliza el trazado y relieve actual. Los refuerzos ofensivos del kit atacan inmediatamente; Escorpión persiste como postura con elección de acción y Guardia de Asta conserva su defensa.
 
 Configuración: reglas_experiencia.tres, kit_guerrero_prueba.tres, nivel objetivo y visibilidad de objetos por Encargo. Las figuras, economía, balance de armas y progresiones de habilidades posteriores al kit actual siguen pendientes. No se amplió el mapa ni se importaron assets. Detalles y pruebas en LEEME.md.
+
+
+## Vida, equipo, natación y auditoría · 23/11/2026
+
+Implementados: barra de vida de exploración; descanso gratuito cancelable en Junco/Albor; inventario con cabeza/torso/brazos/cola, propiedad real, equipar/quitar, Defensa y persistencia; natación de superficie con animación y salida por orillas. El creador aprobó esas ranuras y el descanso gratuito provisional. La protección inicial se migra; no se otorgaron otras piezas ni se inventaron tiendas, monedas o recetas. La presentación visual del vestuario y las fuentes de adquisición siguen pendientes.
+
+Los encuentros anteriores ahora reciben PV reales, los conservan al ganar y contemplan el equipo por un adaptador de su umbral de acierto. La migración completa a v2 sigue pendiente. El nado no añade buceo/oxígeno ni una penalización inventada, y guardar en el agua conserva la última tierra segura. Se comprobó el cruce Albor–Cayo con colisiones y vuelta a tierra.
+
+Punto de continuación: PENDIENTES_DOCUMENTACION.md. Auditoría de 12 documentos principales/contextuales y 4 referencias técnicas, separando Maestro v66/PC v16 de material sustituido. Próximo bloque explícito: revisar desbloqueo y presentación de misiones, en partida nueva y cargada; ya hay requisitos y no se modificaron en esta entrega. Después, ciclo de adquisición/economía, Guerrero N3/N4 y etapas aisladas, con sus decisiones abiertas.
+
+Verificación de esta entrega: 42 comprobaciones nuevas sin fallos, 47 del HUD previo, 36 del kit, arena, movimiento y encargo Uscita; investigación completa de Albor, incluido el profeta, conservada. Se separaron los descansos de los tablones para no robar la interacción E. Importación sin ERROR/WARNING y capturas revisadas. Las advertencias heredadas de cierre headless permanecen registradas en QA-03.

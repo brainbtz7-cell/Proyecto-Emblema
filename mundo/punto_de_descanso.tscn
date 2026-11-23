@@ -1,0 +1,49 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://mundo/punto_de_descanso.gd" id="descanso"]
+[ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]
+[sub_resource type="StandardMaterial3D" id="madera"]
+albedo_color = Color(0.43, 0.28, 0.17, 1)
+roughness = 1.0
+[sub_resource type="BoxMesh" id="asiento"]
+material = SubResource("madera")
+size = Vector3(1.8, 0.18, 0.65)
+[sub_resource type="BoxMesh" id="respaldo"]
+material = SubResource("madera")
+size = Vector3(1.8, 0.55, 0.12)
+[sub_resource type="BoxMesh" id="pata"]
+material = SubResource("madera")
+size = Vector3(0.15, 0.4, 0.5)
+[sub_resource type="BoxShape3D" id="forma_banco"]
+size = Vector3(1.8, 0.7, 0.65)
+[sub_resource type="SphereShape3D" id="alcance"]
+radius = 2.0
+[node name="Descanso" type="Node3D"]
+script = ExtResource("descanso")
+[node name="Banco" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("asiento")
+[node name="Respaldo" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.7, 0.26)
+mesh = SubResource("respaldo")
+[node name="PataIzquierda" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.2, 0)
+mesh = SubResource("pata")
+[node name="PataDerecha" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.2, 0)
+mesh = SubResource("pata")
+[node name="Cuerpo" type="StaticBody3D" parent="."]
+[node name="Forma" type="CollisionShape3D" parent="Cuerpo"]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("forma_banco")
+[node name="Rotulo" type="Label3D" parent="."]
+position = Vector3(0, 1.55, 0)
+billboard = 1
+text = "Descanso"
+font_size = 24
+pixel_size = 0.0035
+[node name="Interactuable" type="Area3D" parent="."]
+position = Vector3(0, 0.7, -0.6)
+script = ExtResource("interactuable")
+accion = "Descansar"
+[node name="Forma" type="CollisionShape3D" parent="Interactuable"]
+shape = SubResource("alcance")

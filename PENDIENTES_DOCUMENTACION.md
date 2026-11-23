@@ -1,0 +1,160 @@
+# Proyecto Emblema — pendientes contrastados con el juego
+
+Actualizado: 2026-11-23. Implementación revisada: Godot 4.7.2, rama codex/revision-github-2026-11-22, carpeta EmblemaGodot-Revision.
+
+Este es el tablero de continuidad. “Definido” significa que hay diseño suficiente para implementar; “parcial” significa que existe una versión incompleta o provisional; “decisión” requiere definición del creador. Un pendiente documentado no autoriza a inventar sus cifras, recompensas, identidades o arte. No significa que todo este tablero se vaya a implementar en una sola entrega.
+
+Fuentes rectoras: Documento Maestro v66 (M), Misiones y Escenarios (ME), Progresión y Clases v16 (PC), Guía de Escenarios e Interacciones Ambientales (GA). Contexto adicional: Biblia Visual (BV), Narrativa (N), Personajes actualizado (P), Razas y Naciones (RN), Sistemas Narrativos (SN), Lore/Geografía (LG), Biblia del Mundo v3 (BM), Roadmap (R). Las referencias técnicas de Bajíos son antecedentes que se adaptan al formato Godot aprobado.
+
+La evidencia literal, con documento y párrafo, está en [Auditoría de fuentes](documentacion/AUDITORIA_PENDIENTES_FUENTES.md). Se revisaron los 12 documentos principales/contextuales y 4 referencias técnicas vigentes del ZIP recibido; se excluyó la carpeta de antecedentes históricos. El Maestro y las decisiones posteriores del creador prevalecen: no se reabre Abisal como nación jugable ni la secuencia antigua que postergaba la cueva hasta resolver todo el conflicto local.
+
+## Cerrado en esta entrega
+
+- [x] VIDA-01. Vida del personaje visible en exploración; los encuentros conservan sus barras de combate.
+- [x] VIDA-02. Descanso gratuito de prueba en Puerto Junco y Puerto Albor, cancelable y con vida persistente.
+- [x] EQ-01. Ranuras aprobadas: cabeza, torso, brazos y cola. Equipar, retirar, validar propiedad/nivel/clase y guardar por pieza.
+- [x] EQ-02. Migrar la protección inicial sin perderla ni regalar otras piezas; la armadura afecta Defensa.
+- [x] AGUA-01. Natación de superficie, animación, controles normales, salida por orillas bajas, ondas y guardado de la última tierra segura.
+- [x] DOC-01. Contrastar documentación, registrar pendientes y separar decisiones de trabajo implementable.
+
+Ya funcionaban: movimiento/cámara 3D, mapa grande, brújula, inventario básico, experiencia guardada, instructores con clase fija, técnicas de Guerrero de nivel 2, Uscita/Escarión/Krabchio en la ruta actual, encargos y arco de Albor prototipados. Esto no equivale a tener el contenido final completo.
+
+## Próximo bloque pedido: desbloqueo de misiones
+
+El creador pidió revisarlo después de vida/equipo/natación. No se cambió la cadena en esta entrega. Ya existen requisitos en los recursos: hay que reproducir la disponibilidad excesiva observada y revisar la presentación, las ofertas y el estado de la partida cargada, antes de reemplazar reglas.
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| MIS-01 | Parcial — próximo | Matriz visible/aceptable/cumplido/entregable para cada misión, en partida nueva y partida cargada; revisar globos, tablones y NPC. | ME; M 9.1 |
+| MIS-02 | Parcial | Puerto Junco por tandas: primera pareja; defensas/cuero tras ella; investigación; rescate; capitán. Conservar la simultaneidad aprobada dentro de cada tanda, no convertir todo en una cadena arbitraria. | ME Zona1; M 9.4 |
+| MIS-03 | Parcial | Albor: primera tanda de tres encargos tras el arco de Junco; luego Dudas → Testigo → Echa luz → Rostro. Probar los estados narrativos y el acceso a sus sectores. | ME; M 9.5 |
+| MIS-04 | Parcial | Doradas por los siete encargos del asentamiento correspondiente; no por un contador global. Revisar desbloqueo y cierre de las tres doradas regionales. | M 9.1–9.3; ME |
+| MIS-05 | Parcial | Gruta visible pero inaccesible antes de su encargo; objetivos y recogibles solo cuando corresponden. Regresión del viaje, arena y cinco caparazones. | ME; GA Sendero/Cayo |
+| MIS-06 | Parcial | Revisar continuidad de nota, víctima, testigos, guardias, líder, acompañamiento y desaparición del profeta; conservar decisiones y avance tras guardar. | ME Albor |
+| MIS-07 | Definido, falta mapa | Incorporar los siete encargos de Riscabruna y su enlace con la misión de piedad, después de construir sus escenarios. | ME Riscabruna |
+| MIS-08 | Parcial | Corregir marcadores/entregas del mapa para que Albor no apunte a Junco y el Cayo no quede recortado. | Estado técnico; M/GA geografía |
+| MIS-09 | Decisión | Nombres de líderes y zona del quinto encargo de Junco; identidad/afiliación del profeta y causa de su desaparición; diálogos y recompensas no fijados. | M 12.1; ME pendientes Zona1 |
+
+## Equipo, salud, economía e inventario
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| EQ-03 | Base lista | Conectar botín real con recibir pieza; definir qué enemigos/contenedores entregan cada objeto y con qué probabilidad. No usar objetos de misión como botín ordinario. | Pedido actual; M fauna/pendientes |
+| EQ-04 | Definido como servicio | Tiendas con existencias, compra/venta, validación de pago y guardado; usar el mismo registro de propiedad del equipo. | M 9.1 |
+| EQ-05 | Definido como servicio | Forja/crafteo con recetas, materiales, consumo atómico y entrega de la pieza; evitar duplicados al repetir una acción o recargar. | M origen/ciudades; ME origen; pedido actual |
+| EQ-06 | Decisión | Moneda, precios, recursos ordinarios, recetas, calidades, valores finales de armadura/armas, recompensas comerciales y mejoras tras Albor. | M 12.1; ME pendientes |
+| EQ-07 | Parcial | Modelos/iconos por pieza equipada y presentación visual en el personaje; hoy las ranuras y estadísticas cambian, el modelo base no cambia su vestuario. | BV; pedido actual |
+| EQ-08 | Base lista | Ampliar catálogo y obtención de armas manteniendo propiedad y familia permitida por estilo; enseñar estilos con instructores y mantener clase fija. | Decisiones del creador; PC |
+| EQ-09 | Decisión/parcial | Consumibles: identidad, cantidades, obtención y reglas de uso; integrar los secretos existentes sin duplicar su premio. | GA Bajíos/Marismas; M 12.1 |
+| EQ-10 | Decisión | Recompensas finales, rareza, límites de capacidad/apilado y comportamiento de objetos desconocidos o retirados del catálogo. La validación básica de guardado existe. | Economía pendiente; implementación |
+| VIDA-03 | Decisión | Precio definitivo del descanso y otros servicios de posada. Por ahora el descanso gratuito está aprobado; no crear una economía implícita. | Pedido actual; M ciudades |
+| VIDA-04 | Definido/parcial | Respec completo en posada de ciudad mayor a cambio de pago; conservar el aprendizaje de estilos y distinguir clase/estilo/carga de habilidades. | PC; M 9.10 |
+| VIDA-05 | Parcial/decisión | Resolver derrota global, recuperación y retorno fuera del origen. El traslado a posada del origen sí está definido; no inferir castigos, pérdida de objetos o muerte permanente. | M 9.2; N |
+| AGUA-02 | Decisión/escenario | Exploración sumergida y acceso al Bastión: buceo, movimiento vertical, visibilidad y condiciones. La natación actual solo cubre superficie. | GA Bastión; M/ME |
+| AGUA-03 | Parcial | Pulir entrada/salida en todos los muelles, bordes y animaciones; validar límites acuáticos y cámara con los escenarios futuros. | Pedido actual; GA |
+
+## Combate y progresión
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| COM-01 | Parcial | Migrar asaltantes, capitán, sicario y profeta al motor v2 con fichas propias; conservar condiciones de misión y límite de turnos. Hoy conservan el encuentro anterior, con vida persistente y compatibilidad de Defensa por equipo. | Estado actual; M/ME |
+| COM-02 | Definido | Guerrero nivel 3: elección persistente entre Furia Ascendente/Piel de Guerra o Presión de Palanca/Línea Inmóvil, con efectos reales y HUD. | PC Guerrero N3 |
+| COM-03 | Definido con cifras abiertas | Guerrero nivel 4: Buey, Martillo de la Manada, Cambio de Presa, Réplica Salvaje; Buey, Compás del Cazador, Fijar al Rival y Quebranto de Asta del Especialista. Llevar del ensayo a combate real. | PC Guerrero N4 |
+| COM-04 | Parcial | Mejoras de insignia de cada nivel par; selección/desbloqueo de activas y pasivas por nivel y hasta cinco espacios activos; incremento de estadística en niveles 4 y 7. | PC; M 9.10 |
+| COM-05 | Decisión | Completar activas/pasivas del Guerrero posteriores al nivel 4 y detalle intermedio de insignias aún no fijado. | M 12.1; PC |
+| COM-06 | Parcial | Validar costes, CDs, acumulaciones, penetración, críticos, interrupciones y equilibrio entre lanza/tridente/mandoble/hacha, sin borrar las diferencias de animación. | PC; decisiones anteriores |
+| COM-07 | Definido con cifras abiertas | Clérigo Muro y Asedio: Core, habilidades tempranas, barreras, curación, resonancia y efectos descritos; luego animación, equipo y pruebas. | PC Clérigo |
+| COM-08 | Core definido | Pícaro Asesino/Duelista: Agilidad, dagas/espada, Camuflaje, estados, Lecturas y Guardias; cerrar sus abanicos tempranos pendientes antes de inventarlos. | PC; M 9.10/12.1 |
+| COM-09 | Core definido/parcial | Domador: compañero pasivo sin turno/PV propios, avistamiento de especies, cacerías de siete y Vínculo dentro de la acción; cerrar habilidades/misiones posteriores. | PC Explorador |
+| COM-10 | Decisión | Core y progresión del Cazador y Mago, abanicos pendientes del Pícaro y desarrollo superior del Clérigo. | M 12.1 |
+| COM-11 | Parcial | Selección inicial de clase/origen y equipo compatible; no permitir cambio de clase dentro de la partida. | M/PC; decisión creador |
+| EXP-01 | Implementado, falta balance | Probar subida regional con 21 encargos, al menos 90 puntos de misiones en ruta prevista, farmeo marginal y ascenso alrededor del último tercio. | M 9.9; ME progresión |
+| EXP-02 | Parcial | Asegurar que cada escenario/encargo futuro configure nivel objetivo, rival, reaparición y exclusión de premio doble en jefes. | M 9.9 |
+| EXP-03 | Definido | Conectar las elecciones de nivel que faltan al ascenso, sin otorgar habilidades inventadas por alcanzar niveles altos. | M 9.10; PC |
+
+## Exploración y contenido regional
+
+El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas completas. Las escenas Unity anteriores son antecedentes; su existencia no cuenta como implementación en Godot.
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| MAP-01 | Definido, pendiente Godot | Aislamiento visual y transiciones bidireccionales entre cada etapa; puntos de entrada/retorno, fundido y guardado coherentes. Rótulo físico solo entre SubZonas. | Decisión definitiva del creador; GA |
+| MAP-02 | Parcial | Bajíos 3 etapas: distribución de los planos, sendero, costa, juncos, obstáculos y secreto de arbusto con hueco/consumible ocultos antes de interactuar. | GA; fichas técnicas Bajíos |
+| MAP-03 | Parcial | Puerto Junco 3 etapas: asentamiento civil, servicios, defensas y desenlace; edificios y objetos finales pendientes. | M/ME/GA |
+| MAP-04 | Parcial | Marismas 3 etapas: roca interactuable con consumible y cofre condicionado por recompensa costera; no mostrar el premio anticipadamente. | ME/GA |
+| MAP-05 | Parcial | Caleta de las Redes Rotas 3 etapas, amenazas y continuidad hacia Campamento. | GA |
+| MAP-06 | Definido | Campamento del Reflujo 1 etapa y enlace aprobado con el Bastión. | ME/GA |
+| MAP-07 | Definido con acceso abierto | Bastión Sumergido 5 etapas, rescate y desenlace; concretar acceso submarino y encuentros sin inventar arquitectura final. | ME/GA |
+| MAP-08 | Parcial | Sendero de los Faros 3 etapas y Gruta opcional, sin convertirla en otra SubZona; diseño final de faros y objetivo/recompensa de gruta abiertos. | ME/GA |
+| MAP-09 | Parcial | Puerto Albor 4 etapas: sectores civiles, muelle, investigación y restauración del comercio. | ME/GA |
+| MAP-10 | Parcial | Cayo de Salcristal 3 etapas: acceso en bote o nado, arena y cinco objetos de misión; revisar bordes, rutas y geometría fuera del recorte. | ME/GA |
+| MAP-11 | Definido | Praderas de Piedra 3 etapas, Escariones/Desgarracarnes y encuentro con el bardo. | ME/GA |
+| MAP-12 | Definido | Paso de los Vientos 1 etapa; no añadir mecánica de viento no definida. | ME/GA |
+| MAP-13 | Definido/parcial de diseño | Riscabruna 4 etapas, servicios y siete encargos de crisis minera. | ME/GA |
+| MAP-14 | Definido | Canteras Escalonadas 3 etapas: derrumbes, maquinaria, recursos y ataques. | ME/GA |
+| MAP-15 | Definido/parcial de diseño | Galerías Sin Luz 4 etapas, rescate, remanente caprino y pruebas. | ME/GA |
+| MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
+| MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
+| MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
+| MAP-19 | Decisión | Arquitectura y distribución definitiva de ciudades, fronteras, futuros asentamientos y territorios de zonas 2–8. | M; ME reservado; LG |
+
+## Fauna, Anómalos, acompañantes y jefe regional
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| FAU-01 | Parcial | Revisar Uscita, Escarión y Krabchio: anatomía, escala, animación, conducta y balance. Los dos últimos son neutrales por decisión del creador; sus números siguen provisionales. | M fauna; decisiones actuales |
+| FAU-02 | Definido/faltan hábitats | Desgarracarnes hostil, Escarión de las Profundidades y Serrabeak en sus escenarios correctos; no insertarlos artificialmente en Bajíos/Cayo. | M fauna; alcance aprobado |
+| FAU-03 | Definido, arte pendiente | Las cinco variantes visuales Anómalas canónicas, sustituyendo cambio de tono/cristales genéricos donde no correspondan. | M 4.3 |
+| FAU-04 | Parcial | Conservar 0,25 % independiente por aparición; experiencia doble ya existe, faltan objetos ordinarios dobles y revisión de reposición persistente. | M 4.3 |
+| FAU-05 | Decisión | Recurso ordinario específico de cada especie, probabilidades y nombre/uso final del objeto de Caparazones de la isla. | M 12.1; ME |
+| FAU-06 | Decisión/base lista | Canje cada diez Fichas Anómalas por objeto que aumenta un atributo al azar; faltan objeto, presentación y reglas finales de intercambio. | M 4.3/12.1 |
+| ACO-01 | Definido con decisiones abiertas | Bardo: encuentro, sueño en primera persona, vínculo con la Marca, dos canciones y salida; faltan nombre, raza, personalidad, valores y progresión. | M bardo; PC |
+| ACO-02 | Definido como sistema | Acompañantes y acciones conjuntas sin añadir turnos/PV propios donde la ficha no los permita. | M/PC; SN |
+| JEF-01 | Definido | Serrabeak: ciclos de 3 turnos, hostigamiento, carga no interrumpible y ataque mitigable; máximo 15 turnos. | M 3.12 |
+| JEF-02 | Definido | Mecanismo del jefe caprino como evento, no unidad; inmovilizaciones 3/6/9/12/15; golpe certero sin multiplicador/crítico automático; máximo un obstáculo. | M 3.12 |
+| JEF-03 | Definido | Turno 12: Retirar el anclaje sustituye al golpe y resuelve sin matar; ambas resoluciones permiten continuar. | M 3.12; ME |
+| JEF-04 | Decisión/parcial | Premio distinto por matar/perdonar, Lágrimas/consumible de estadística, texto/imagen de Tableta y persona clave de Zona2. | M 12.1; GA |
+
+## Origen, narrativa, mundo y arte
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| ORI-01 | Definido/parcial de detalle | Origen Klaimyr: visión/nombre, confección, prueba sin compañeros, segunda visión, Antico, misión falsa, cueva/Marcado, derrota/Marca, posada, denuncia/expulsión y comienzo del Acto1 en nivel2 sin excedente. | M 9.2; ME origen |
+| ORI-02 | Decisión | Diseños de Kharzun/Nazarak, guerrero del coliseo, materiales/enemigos iniciales, prueba de fe y bonificación, comunicación con Antico, salvación, autoridad y traslado. | ME pendientes origen |
+| ORI-03 | Decisión/desarrollo | Orígenes propios de las otras naciones; clases iniciales y contexto cultural, sin copiar el origen Klaimyr a todas. | M; RN; N |
+| NAR-01 | Decisión/desarrollo | Quince potenciales reclutables: tres por nación, condiciones, motivaciones, relaciones y destinos alternativos, no reclutamiento garantizado. | M 12.1; SN/R |
+| NAR-02 | Decisión | Representación de humildad/arrogancia, confianza visible/oculta, decisiones significativas y comunicación de consecuencias. | SN pendientes |
+| NAR-03 | Definido con casos abiertos | Intervenciones de La Voz, causalidad diferida y persistencia de no reclutados; desarrollar cadenas además del ejemplo del mendigo. | SN/N |
+| NAR-04 | Decisión/desarrollo | Gobiernos, religiones, economías, arquitectura, clases, diplomacia y arcos completos de Klaimyr, Nerakai, Vaelith, Venyrix y Volthyr. | M 12.1; RN/R |
+| NAR-05 | Decisión | Identidad de la entidad Volthyr; información del extranjero Vaelith; antagonista concreto Venyrix; resoluciones y consecuencias de cada arco. | M 12.1; N/R |
+| NAR-06 | Decisión | Nombre de los Primeros/Primigenios, motivos de rebelión y Separación, capacidades del Marcado y qué sabía en cada etapa. | M 12.1; BM/P |
+| NAR-07 | Decisión | Nombres/anatomía/cultura de aviarios costeros pacíficos y caprinos; destierro/remanente; desarrollo de razas bestiales de bosque, pradera y subsuelo. | M 12.1; RN |
+| NAR-08 | Reservado/desarrollo futuro | Zonas2–8: misiones, escenarios y distribución interna; preservar las capas de revelaciones sobre Oriente, Leviatán, expediciones y Marca. | M; ME; LG |
+| ART-01 | Parcial | Pulir Portavoz naranja, proporciones, rig/animación, ropa y armas; mantener cola aprobada y materiales coherentes entre exploración/combate. | Decisiones del creador; BV |
+| ART-02 | Parcial | NPC costeros civiles/aviarios y caprinos de montaña según referencias; no sustituirlos por fauna o aviarios rapaces reservados. | M/BV/GA |
+| ART-03 | Decisión/desarrollo | Aplicación exacta de la Marca de El Marcado, símbolos/emblemas y apariencia por cultura, sin reemplazar el símbolo aprobado. | BV/P |
+| ART-04 | Parcial | Consolidar referencias aprobadas y clasificar principal/alternativa/reservada; escalas, paletas y materiales de referencia. | BV pendientes |
+| ART-05 | Parcial | Ambientación final de las etapas a partir de planos, con límites naturales, suelo legible y accesos despejados; importar solo assets autorizados y compatibles. | GA; fichas técnicas; pedidos previos |
+| ART-06 | Parcial | Sonidos de natación, fauna, ataques, descanso y entorno; mantener los existentes hasta contar con reemplazos autorizados. | Presentación del prototipo; BV |
+
+## Verificación y continuidad técnica
+
+| ID | Estado | Pendiente y criterio de cierre | Fuente |
+| --- | --- | --- | --- |
+| QA-01 | Parcial | Pruebas de misión nueva/cargada, premio único, inventario, equipamiento, progreso por nivel, secretos y transición de etapa. | Reglas del repositorio; frentes anteriores |
+| QA-02 | Parcial | Validar mandos, foco y escalado del HUD/inventario, accesibilidad de textos y minimapa en resoluciones soportadas. | Controles actuales |
+| QA-03 | Parcial | Revisar advertencias heredadas de objetos sin liberar al cerrar algunas herramientas headless; no confundirlas con compilación. | Estado técnico |
+| QA-04 | Parcial | Guardado de entradas de etapa, secretos, equipo, compras/recetas y decisiones narrativas al incorporar esos sistemas; compatibilidad y respaldo. | Guardado actual; próximos sistemas |
+| QA-05 | Parcial | Mantener lanzadores y rutas de versión actual, importación sin errores, pruebas reproducibles y capturas después de cada bloque. | Pedidos del creador |
+| QA-06 | Continuo | Actualizar este tablero, estado y registro de cambios al cerrar un frente; no modificar documentos maestros sin pedido. | Skill de continuidad; AGENTS |
+
+## Orden de incorporación
+
+1. Cerrar vida/descanso/ranuras/natación y sus pruebas — esta entrega.
+2. Revisar desbloqueos y presentación de misiones con el creador — siguiente bloque indicado.
+3. Completar el ciclo de equipo (adquisición, tienda, forja, consumibles) una vez definidos recursos, recetas y economía; la base común ya existe.
+4. Guerrero N3/N4 y migración de encuentros, junto con balance de experiencia.
+5. Etapas aisladas y contenido faltante de la ruta regional; luego expansión montañosa previamente dejada para más adelante.
+6. Compañeros, jefe regional y narrativa pendiente cuando estén disponibles sus escenarios y decisiones.
+
+Ningún elemento reservado se convierte automáticamente en una tarea inmediata. Las decisiones abiertas se revisan con el creador; los sistemas existentes no se rehacen para añadir contenido.

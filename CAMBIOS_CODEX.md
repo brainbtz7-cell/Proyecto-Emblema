@@ -69,3 +69,13 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Refuerzos exclusivamente ofensivos ejecutan el básico al activarse; posturas persistentes y acciones defensivas conservan su elección/función. Convención editable en el kit.
 - Prueba integrada de los seis ajustes, guardado temporal y capturas. Expectativas de pruebas anteriores actualizadas para el ataque inmediato.
 - Archivo compartido project.godot: solo agrega la acción ver_inventario en I. La escena grande de Salbruma no se modifica. Capitán/Profeta evitan EXP doble por jefe y encargo.
+
+
+## 23/11/2026 · Vida, descanso, ranuras y natación
+
+- Vida en exploración y avisos de guardado sin superposición. Dos bancos de posada con curación completa gratuita provisional aprobada, confirmación/cancelación y autoguardado.
+- PiezaArmadura/EquipoJugador, catálogo editable y cuatro ranuras aprobadas; propiedad, elegibilidad, equipar/quitar, migración de la protección previa y Defensa real. Inventario ampliado sin cambiar clase ni el instructor de armas. Las piezas nuevas se usan solo en pruebas, sin regalos a la partida.
+- Natación de superficie, cola/brazos, ondas y apoyo de orilla; preserva el último lugar seco al guardar. Cruce real Albor–Cayo verificado. No implementa buceo ni sistemas de oxígeno/resistencia.
+- Compatibilidad de equipo y PV persistentes con encuentros anteriores. No se reemplaza ese motor ni se cambian las cadenas de misiones.
+- Auditoría documental y tablero de pendientes con fuentes/estados/decisiones. Próxima revisión: desbloqueos de misión reportados por el creador.
+- Escena grande mundo/salbruma/salbruma.tscn: solo referencia y dos instancias de punto_de_descanso. Prueba integrada y capturas de los nuevos sistemas.

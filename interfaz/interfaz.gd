@@ -12,7 +12,7 @@ signal dispositivo_cambiado
 @export_range(1.0, 6.0, 0.1) var duracion_del_lugar := 2.6
 
 const MARGEN_TRAS_CIERRE := 200
-const MARGEN_DEL_GUARDADO := 24.0
+const MARGEN_DEL_GUARDADO := 100.0
 const BOTONES_MANDO := {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
 	JOY_BUTTON_BACK: "Vista", JOY_BUTTON_START: "Menú", JOY_BUTTON_LEFT_STICK: "L3",
@@ -22,6 +22,9 @@ const NOMBRES_TECLAS := {KEY_ESCAPE: "Esc", KEY_SPACE: "Espacio", KEY_ENTER: "En
 var inventario: InventarioDeExploracion
 var brujula: BrujulaDeExploracion
 var _boton_inventario: Button
+var _panel_vida: PanelContainer
+var _barra_vida: ProgressBar
+var _texto_vida: Label
 var _panel_experiencia: PanelContainer
 var _barra_experiencia: ProgressBar
 var _texto_experiencia: Label
@@ -131,6 +134,7 @@ func _input(evento: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_actualizar_vida_hud()
 	_actualizar_experiencia()
 	if not _explorando:
 		return
@@ -371,6 +375,7 @@ func _crear_hud_nuevo() -> void:
 	inventario.theme = preload("res://interfaz/tema.tres")
 	add_child(inventario)
 	inventario.cerrar.connect(_cerrar_inventario)
+	_crear_vida_hud()
 
 func _actualizar_experiencia() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
@@ -405,3 +410,36 @@ func _cerrar_inventario() -> void:
 	Input.mouse_mode = _raton_inventario
 	registrar_cierre()
 	_actualizar_hud()
+
+
+func _crear_vida_hud() -> void:
+	_panel_vida = PanelContainer.new()
+	_panel_vida.theme = preload("res://interfaz/tema.tres")
+	_panel_vida.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_panel_vida)
+	_panel_vida.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_panel_vida.offset_left = 24
+	_panel_vida.offset_right = 300
+	_panel_vida.offset_top = -84
+	_panel_vida.offset_bottom = -24
+	var columna := VBoxContainer.new()
+	_panel_vida.add_child(columna)
+	_texto_vida = Label.new()
+	_texto_vida.add_theme_font_size_override("font_size", 18)
+	columna.add_child(_texto_vida)
+	_barra_vida = ProgressBar.new()
+	_barra_vida.show_percentage = false
+	_barra_vida.custom_minimum_size = Vector2(240, 12)
+	var relleno := StyleBoxFlat.new()
+	relleno.bg_color = Color("b76c50")
+	_barra_vida.add_theme_stylebox_override("fill", relleno)
+	columna.add_child(_barra_vida)
+	inventario.move_to_front()
+
+func _actualizar_vida_hud() -> void:
+	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
+	_panel_vida.visible = _explorando and jugador != null
+	if jugador != null:
+		_barra_vida.max_value = jugador.salud_maxima()
+		_barra_vida.value = jugador.pv_actuales
+		_texto_vida.text = "Vida · %d / %d" % [jugador.pv_actuales, jugador.salud_maxima()]

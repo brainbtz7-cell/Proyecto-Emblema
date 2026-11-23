@@ -1,0 +1,17 @@
+class_name PiezaArmadura
+extends Resource
+## Identificador persistente compartido por botín, tiendas y recetas.
+@export var id := ""
+## Nombre del objeto.
+@export var nombre := ""
+## Ranura provisional aprobada para el Klaimyr.
+@export_enum("cabeza", "torso", "brazos", "cola") var ranura := "torso"
+## Aporte a Defensa; no reduce el daño recibido.
+@export_range(0, 20) var defensa := 1
+## Nivel mínimo para equiparla.
+@export_range(1, 10) var nivel_minimo := 1
+## Un listado vacío permite cualquier clase. La clase del protagonista permanece fija.
+@export var clases_permitidas: Array[String] = []
+
+func para_combate() -> Dictionary:
+	return {"id":id, "slot":"body" if ranura == "torso" else ranura, "displayName":nombre, "defense":defensa}

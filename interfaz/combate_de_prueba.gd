@@ -254,7 +254,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 		datos.enemy.species = nombre
 	if _jugador_explorando != null:
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
-		_jugador_explorando.estilo_de_pelea.aplicar_al_duelo(datos, _jugador_explorando.nivel_de_prueba)
+		_jugador_explorando.configurar_duelo(datos)
 	motor = MotorDeCombate.new(reglas, datos)
 	arena.presentar(protagonista, rival, str(motor.jugador.datos.weapon.id))
 	_actualizar()
@@ -561,7 +561,9 @@ func _registrar_victoria() -> void:
 	if _victoria_registrada or not is_instance_valid(_jugador_explorando):
 		return
 	_victoria_registrada = true
-	if motor != null and not _usando_legado:
+	if _usando_legado:
+		_jugador_explorando.pv_actuales = _legado._vida_protagonista
+	elif motor != null:
 		_jugador_explorando.pv_actuales = motor.jugador.pv
 	_jugador_explorando.progreso.por_combate(int(_premio.get("nivel", 1)),
 		bool(_premio.get("repetible", true)), bool(_premio.get("anomalo", false)),

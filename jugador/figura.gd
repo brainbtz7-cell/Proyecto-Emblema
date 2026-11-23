@@ -44,6 +44,7 @@ var _ultimo_paso := 0
 var _ambiente_iniciado := false
 
 ## Aporte de la animación de combate a la postura de cada brazo.
+var nadando := false
 var golpe_de_combate := 0.0
 var guardia_de_combate := 0.0
 

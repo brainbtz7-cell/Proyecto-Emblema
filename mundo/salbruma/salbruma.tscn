@@ -51,6 +51,8 @@
 
 [ext_resource type="PackedScene" path="res://personajes/instructor_de_estilos.tscn" id="instructor_estilos"]
 
+[ext_resource type="PackedScene" path="res://mundo/punto_de_descanso.tscn" id="descanso"]
+
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
 
@@ -591,3 +593,10 @@ nombre = "Instructor de Junco"
 [node name="InstructorAlbor" parent="." instance=ExtResource("instructor_estilos")]
 position = Vector3(84, 2, -157)
 nombre = "Instructor de Albor"
+
+[node name="DescansoJunco" parent="." instance=ExtResource("descanso")]
+position = Vector3(64, 0, 33)
+nombre = "Posada de Puerto Junco"
+[node name="DescansoAlbor" parent="." instance=ExtResource("descanso")]
+position = Vector3(83, 0, -163)
+nombre = "Posada de Puerto Albor"

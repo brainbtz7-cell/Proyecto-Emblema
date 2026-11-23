@@ -77,9 +77,17 @@ func _draw() -> void:
 				if local.length() < radio_mundo - 2.0:
 					draw_circle(_punto(local), 2.3, Color("d88569") if int(animal.get("nivel_hostil")) > 0 else Color("d8d4b0"))
 		for persona: Node3D in get_tree().get_nodes_in_group("personajes_con_nombre"):
+			if persona.is_in_group("puntos_descanso"):
+				continue
 			var local := Vector2(persona.global_position.x, persona.global_position.z) - origen
 			if local.length() < radio_mundo - 2.0:
 				draw_circle(_punto(local), 2.6, DORADO)
+		for descanso: Node3D in get_tree().get_nodes_in_group("puntos_descanso"):
+			var local := Vector2(descanso.global_position.x, descanso.global_position.z) - origen
+			if local.length() < radio_mundo - 2:
+				var centro_descanso := _punto(local)
+				draw_line(centro_descanso - Vector2(4,0), centro_descanso + Vector2(4,0), Color("9cdbbd"), 2)
+				draw_line(centro_descanso - Vector2(0,4), centro_descanso + Vector2(0,4), Color("9cdbbd"), 2)
 		var modelo := jugador.get_node_or_null("Modelo") as Node3D
 		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
 		var punta := Vector2(-sin(giro), -cos(giro))

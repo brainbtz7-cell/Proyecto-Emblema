@@ -13,6 +13,7 @@ var progreso := ProgresoJugador.new()
 		progreso.nivel = nivel_de_prueba
 var pv_actuales := -1
 var estilo_de_pelea := EstiloDelGuerrero.new()
+var equipo := EquipoJugador.new()
 var _arma_visible: ArmaDelGuerrero
 
 @export_group("Movimiento")
@@ -28,6 +29,23 @@ var _arma_visible: ArmaDelGuerrero
 @export var frenado := 55.0
 ## Cuánto control queda en el aire (0 = ninguno, 1 = igual que en el suelo).
 @export_range(0.0, 1.0) var control_en_el_aire := 0.55
+
+@export_group("Natación de superficie")
+## Permite nadar donde hay agua y un fondo del escenario válido.
+@export var puede_nadar := true
+## Velocidad en el agua, en metros por segundo; provisional.
+@export var velocidad_de_nado := 3.2
+## Profundidad de agua necesaria para comenzar a nadar.
+@export var profundidad_para_nadar := 0.75
+## Profundidad donde recupera el apoyo al acercarse a la orilla.
+@export var profundidad_para_salir := 0.5
+## Distancia de los pies a la superficie mientras flota.
+@export var inmersion_al_nadar := 0.65
+## Alcance para apoyar el cuerpo al salir por una orilla baja.
+@export var alcance_de_orilla := 0.7
+## No trepa acantilados al salir del agua.
+@export var altura_maxima_de_orilla := 0.65
+var nadando := false
 
 @export_group("Salto")
 ## Altura máxima del salto, en metros.
@@ -75,17 +93,20 @@ func _ready() -> void:
 	progreso.nivel = nivel_de_prueba
 	progreso.cambiado.connect(_al_cambiar_progreso)
 	Encargos.hito.connect(_al_hito_de_experiencia)
+	equipo.cambiado.connect(_al_cambiar_equipo)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
 
 
 func _physics_process(delta: float) -> void:
+	if _actualizar_natacion(delta):
+		return
 	var en_el_suelo := is_on_floor()
 
 	if en_el_suelo:
 		_coyote = tiempo_coyote
 		_saltos_en_el_aire = 1 if doble_salto else 0
-		if global_position.y > altura_minima + margen_seguro:
+		if global_position.y > maxf(altura_minima + margen_seguro, _superficie_agua()):
 			_ultimo_lugar_seguro = global_position
 	else:
 		_coyote -= delta
@@ -156,7 +177,8 @@ func teletransportar(destino: Vector3) -> void:
 	global_position = destino
 	velocity = Vector3.ZERO
 	camara.impulso_de_carrera = 0.0
-	_ultimo_lugar_seguro = destino
+	if destino.y >= _superficie_agua():
+		_ultimo_lugar_seguro = destino
 	reset_physics_interpolation()
 	camara.centrar()
 
@@ -187,7 +209,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "equipo_guerrero": estilo_de_pelea.a_diccionario()}
+		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -204,8 +226,10 @@ func desde_diccionario(datos: Dictionary) -> void:
 	var pv_guardados: Variant = datos.get("pv")
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
 		pv_actuales = clampi(int(pv_guardados), 0, salud_maxima())
-	var equipo: Variant = datos.get("equipo_guerrero", {})
-	estilo_de_pelea.restaurar(equipo if equipo is Dictionary else {})
+	var estilo_guardado: Variant = datos.get("equipo_guerrero", {})
+	estilo_de_pelea.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
+	var armaduras: Variant = datos.get("armaduras", {})
+	equipo.restaurar(armaduras if armaduras is Dictionary else {}, nivel_de_prueba)
 	_actualizar_arma_visible()
 
 
@@ -256,3 +280,64 @@ func _al_cambiar_progreso() -> void:
 func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
 	if estado == Encargos.Estado.COMPLETADO:
 		progreso.por_encargo(encargo.nivel_objetivo_de_zona, encargo.titulo)
+
+
+func configurar_duelo(datos: Dictionary) -> void:
+	estilo_de_pelea.aplicar_al_duelo(datos, nivel_de_prueba)
+	datos.player.armor = equipo.para_combate()
+	datos.player.hpInitial = clampi(pv_actuales, 0, salud_maxima())
+
+func recuperar_vida(cantidad := -1) -> int:
+	if Interfaz.combate.visible:
+		return 0
+	var antes := pv_actuales
+	pv_actuales = salud_maxima() if cantidad < 0 else clampi(pv_actuales + cantidad, 0, salud_maxima())
+	Guardado.solicitar_guardado()
+	return pv_actuales - antes
+
+func _al_cambiar_equipo() -> void:
+	Guardado.solicitar_guardado()
+
+func _superficie_agua() -> float:
+	var agua := get_parent().get_node_or_null("Agua") as Node3D
+	return agua.global_position.y if agua != null else -INF
+
+func _actualizar_natacion(delta: float) -> bool:
+	var nivel := _superficie_agua()
+	var activo := false
+	if puede_nadar and is_finite(nivel) and global_position.y < nivel - .25:
+		# Consulta bajo los puentes: una pasarela por encima no es el fondo del agua.
+		var desde := Vector3(global_position.x, maxf(global_position.y + .2, nivel + .1), global_position.z)
+		var consulta := PhysicsRayQueryParameters3D.create(desde, desde - Vector3.UP * 100.0, Suelo.CAPA_DEL_MUNDO)
+		consulta.exclude = [get_rid()]
+		var fondo := get_world_3d().direct_space_state.intersect_ray(consulta)
+		if not fondo.is_empty():
+			var profundidad: float = nivel - fondo.position.y
+			activo = profundidad > (profundidad_para_salir if nadando else profundidad_para_nadar)
+	nadando = activo
+	modelo.nadando = activo
+	if not activo:
+		return false
+	_memoria = 0
+	_coyote = 0
+	_saltos_en_el_aire = 0
+	var libre: bool = not Interfaz.ocupada()
+	var entrada := Input.get_vector("mover_izquierda", "mover_derecha", "mover_adelante", "mover_atras") if libre else Vector2.ZERO
+	var direccion := Vector3(entrada.x, 0, entrada.y).rotated(Vector3.UP, camara.rotation.y)
+	var horizontal := Vector3(velocity.x, 0, velocity.z).move_toward(direccion * velocidad_de_nado, aceleracion * delta)
+	velocity = horizontal
+	# Apoya el cuerpo al llegar a una orilla baja; las colisiones siguen activas.
+	var destino_y := nivel - inmersion_al_nadar
+	if direccion.length_squared() > .01:
+		var adelante := global_position + direccion * alcance_de_orilla
+		var consulta_orilla := PhysicsRayQueryParameters3D.create(Vector3(adelante.x,nivel + 1.0,adelante.z),Vector3(adelante.x,nivel - 5.0,adelante.z),Suelo.CAPA_DEL_MUNDO)
+		consulta_orilla.exclude = [get_rid()]
+		var orilla := get_world_3d().direct_space_state.intersect_ray(consulta_orilla)
+		if not orilla.is_empty() and orilla.position.y <= nivel + altura_maxima_de_orilla:
+			destino_y = maxf(destino_y, orilla.position.y + .12)
+	velocity.y = clampf((destino_y - global_position.y) * 8.0, -3.0, 4.0)
+	move_and_slide()
+	_estaba_en_el_suelo = false
+	camara.impulso_de_carrera = 0
+	modelo.animar(delta, velocity, velocidad_de_nado, false, direccion, 0)
+	return true
