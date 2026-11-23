@@ -179,7 +179,9 @@ func usar(casilla: int) -> bool:
 		return false
 	var opcion := jugador.habilidad(casilla)
 	if opcion.actionType == "preparation":
-		return preparar(casilla)
+		if not preparar(casilla):
+			return false
+		return atacar() if opcion.get("ataque_inmediato", false) else true
 	if opcion.actionType == "posture":
 		jugador.postura = not jugador.postura
 		jugador.turnos_en_postura = 1 if jugador.postura else 0

@@ -42,6 +42,10 @@ extends CharacterBody3D
 ## Efecto que aparece en su lugar al ser cazado.
 @export var efecto_al_ser_cazado: PackedScene
 
+## Los jefes pueden dar su experiencia mediante un encargo, sin premio doble.
+@export var experiencia_incluida_en_hito := false
+var clave_de_experiencia := ""
+
 var _hogar := Vector3.ZERO
 var _destino := Vector3.ZERO
 var _pausa := 0.0
@@ -155,7 +159,12 @@ func entrar_en_combate(jugador: Jugador) -> void:
 	jugador.camara.encuadrar_combate(self)
 	Interfaz.combate.iniciar(
 		jugador.modelo, _modelo, nombre_de_combate, vida_de_combate, dano_de_combate,
-		estilo_de_combate, limite_de_turnos, ficha_de_combate
+		estilo_de_combate, limite_de_turnos, ficha_de_combate, {
+			"nivel": ficha_de_combate.nivel if ficha_de_combate != null else maxi(1, nivel_hostil),
+			"repetible": nivel_hostil == 0 and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
+			"anomalo": anomala, "clave": clave_de_experiencia if not clave_de_experiencia.is_empty() else str(get_path()),
+			"incluido_en_hito": experiencia_incluida_en_hito,
+		}
 	)
 	var victoria: bool = await Interfaz.combate.terminado
 	if is_instance_valid(jugador):
@@ -176,4 +185,5 @@ func entrar_en_combate(jugador: Jugador) -> void:
 		var efecto := efecto_al_ser_cazado.instantiate() as Node3D
 		get_parent().add_child(efecto)
 		efecto.global_position = global_position + Vector3.UP * 0.6
+	Guardado.solicitar_guardado()
 	queue_free()

@@ -80,8 +80,10 @@ func _correr() -> void:
 	for boton in [panel._atacar, panel._guardia, panel._habilidades[0], panel._habilidades[1]]:
 		comprobar(root.get_visible_rect().encloses(boton.get_global_rect()), "botón dentro de pantalla: " + boton.text)
 	await guardar("02_arena_3d")
+	panel.motor.jugador.pv = 22
 	panel._preparar(1)
-	comprobar(panel.motor.fase == MotorDeCombate.Fase.JUGADOR and not panel._atacar.disabled and panel._habilidades[1].disabled, "preparación conserva principal")
+	await esperar_turno()
+	comprobar(panel.motor.jugador.espera(1) > 0 and not panel.motor.jugador.preparados.has(1), "insignia ejecuta el ataque y entra en CD")
 	await guardar("03_preparacion")
 	panel._abrir_ficha(true)
 	await guardar("04_ficha")

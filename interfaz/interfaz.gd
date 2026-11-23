@@ -19,6 +19,15 @@ const BOTONES_MANDO := {
 }
 const NOMBRES_TECLAS := {KEY_ESCAPE: "Esc", KEY_SPACE: "Espacio", KEY_ENTER: "Enter"}
 
+var inventario: InventarioDeExploracion
+var brujula: BrujulaDeExploracion
+var _boton_inventario: Button
+var _panel_experiencia: PanelContainer
+var _barra_experiencia: ProgressBar
+var _texto_experiencia: Label
+var _pausa_inventario := false
+var _raton_inventario := Input.MOUSE_MODE_VISIBLE
+
 var con_mando := false
 ## Bloquea las acciones durante el fundido del bote.
 var en_travesia := false:
@@ -65,6 +74,7 @@ var _animacion_del_lugar: Tween
 
 
 func _ready() -> void:
+	_crear_hud_nuevo()
 	dialogo.visibility_changed.connect(_actualizar_hud)
 	combate.visibility_changed.connect(_actualizar_hud)
 	_mapa.pressed.connect(_pedir_mapa)
@@ -93,6 +103,16 @@ func _input(evento: InputEvent) -> void:
 		return
 	var diario := evento.is_action_pressed(&"ver_diario")
 	var pausa := evento.is_action_pressed(&"pausar")
+	var mochila := evento.is_action_pressed(&"ver_inventario")
+	if inventario.visible:
+		if mochila or pausa or evento.is_action_pressed(&"ui_cancel"):
+			_cerrar_inventario()
+			get_viewport().set_input_as_handled()
+		return
+	if mochila and not ocupada():
+		_abrir_inventario()
+		get_viewport().set_input_as_handled()
+		return
 	if _pausa.visible:
 		if pausa or evento.is_action_pressed(&"ui_cancel") or (diario and _pausa.pagina == MenuDePausa.DIARIO):
 			if not _pausa.cancelar_borrado():
@@ -111,6 +131,7 @@ func _input(evento: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_actualizar_experiencia()
 	if not _explorando:
 		return
 	if not _error_de_guardado:
@@ -140,7 +161,7 @@ func _process(delta: float) -> void:
 ## Evita reutilizar la misma pulsación al volver a explorar.
 func ocupada() -> bool:
 	var ultimo_cierre := maxi(_ultimo_cierre, maxi(dialogo.cerrado_en, combate.cerrado_en))
-	return en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
+	return (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
 
 
 ## Suspende los atajos y el HUD hasta que el menú abra el mundo.
@@ -232,7 +253,9 @@ func _anotar_hito(encargo: Encargo, estado: int) -> void:
 
 
 func _actualizar_hud() -> void:
-	_explorando = not (en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
+	_explorando = not ((inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
+	if brujula != null:
+		brujula.visible = _explorando
 	_atajos.visible = _explorando
 	_seguimiento.visible = _explorando
 	_aviso.visible = _explorando and not _accion.text.is_empty()
@@ -303,3 +326,82 @@ func _mostrar_resultado_guardado(correcto: bool, mensaje: String) -> void:
 	_texto_guardado.theme_type_variation = &"Confirmado" if correcto else &"Advertencia"
 	_estado_guardado.visible = _explorando
 	ajustar_alto.call_deferred(_estado_guardado, MARGEN_DEL_GUARDADO)
+
+
+func _crear_hud_nuevo() -> void:
+	_notificacion.offset_top = 244
+	_notificacion.offset_bottom = 244
+	_boton_inventario = Button.new()
+	_boton_inventario.text = "I   Inventario"
+	_boton_inventario.theme_type_variation = &"Atajo"
+	_atajos.add_child(_boton_inventario)
+	_atajos.move_child(_boton_inventario, 0)
+	_boton_inventario.pressed.connect(_abrir_inventario)
+	brujula = BrujulaDeExploracion.new()
+	add_child(brujula)
+	brujula.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	brujula.offset_left = -232
+	brujula.offset_right = -20
+	brujula.offset_top = 16
+	brujula.offset_bottom = 228
+	_panel_experiencia = PanelContainer.new()
+	_panel_experiencia.theme = preload("res://interfaz/tema.tres")
+	_panel_experiencia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_panel_experiencia)
+	_panel_experiencia.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_panel_experiencia.offset_left = -175
+	_panel_experiencia.offset_right = 175
+	_panel_experiencia.offset_top = 4
+	_panel_experiencia.offset_bottom = 38
+	var columna := VBoxContainer.new()
+	columna.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	columna.add_theme_constant_override("separation", 2)
+	_panel_experiencia.add_child(columna)
+	_texto_experiencia = Label.new()
+	_texto_experiencia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_texto_experiencia.add_theme_font_override("font", preload("res://interfaz/fuentes/inter_regular.ttf"))
+	_texto_experiencia.add_theme_font_size_override("font_size", 12)
+	columna.add_child(_texto_experiencia)
+	_barra_experiencia = ProgressBar.new()
+	_barra_experiencia.show_percentage = false
+	_barra_experiencia.custom_minimum_size = Vector2(330, 7)
+	_barra_experiencia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	columna.add_child(_barra_experiencia)
+	inventario = InventarioDeExploracion.new()
+	inventario.theme = preload("res://interfaz/tema.tres")
+	add_child(inventario)
+	inventario.cerrar.connect(_cerrar_inventario)
+
+func _actualizar_experiencia() -> void:
+	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
+	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or inventario.visible or dialogo.visible)
+	if jugador == null:
+		return
+	var progreso: ProgresoJugador = jugador.progreso
+	_barra_experiencia.value = progreso.porcentaje
+	_texto_experiencia.text = "Nivel %d · EXP %s / 100 %%" % [progreso.nivel, String.num(progreso.porcentaje, 10)] if progreso.nivel < progreso.reglas.nivel_maximo else "Nivel %d · Nivel máximo" % progreso.nivel
+	if not progreso.ultimo_aviso.is_empty():
+		_texto_experiencia.text += " · " + progreso.ultimo_aviso.get_slice(" · ", 1)
+	_panel_experiencia.tooltip_text = progreso.ultimo_aviso
+
+func _abrir_inventario() -> void:
+	if ocupada():
+		return
+	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
+	if jugador == null:
+		return
+	inventario.actualizar(jugador)
+	_pausa_inventario = get_tree().paused
+	_raton_inventario = Input.mouse_mode
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	inventario.show()
+	animar_entrada(inventario)
+	_actualizar_hud()
+
+func _cerrar_inventario() -> void:
+	inventario.hide()
+	get_tree().paused = _pausa_inventario
+	Input.mouse_mode = _raton_inventario
+	registrar_cierre()
+	_actualizar_hud()

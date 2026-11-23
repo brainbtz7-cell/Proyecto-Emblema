@@ -7,9 +7,9 @@ extends Object
 ## - Al cazar uno se obtiene una Ficha Anómala, que queda registrada en la
 ##   colección "Fauna Anómala".
 ## - Cada 10 fichas se podrán canjear por un objeto que sube un atributo al
-##   azar en 1 punto. PENDIENTE: el objeto, los atributos, la experiencia y
-##   los objetos ordinarios todavía no existen en el juego, así que el canje
-##   y las recompensas dobles no están implementados.
+##   azar en 1 punto. PENDIENTE: el objeto de canje y los objetos ordinarios.
+##   La experiencia doble la aplica ProgresoJugador después de las reducciones;
+##   el canje y los objetos ordinarios dobles todavía no están implementados.
 ##
 ## Todo es estático: se usa como FaunaAnomala.tirar(), sin autoload.
 

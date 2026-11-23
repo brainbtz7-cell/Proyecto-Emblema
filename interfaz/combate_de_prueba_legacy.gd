@@ -3,6 +3,7 @@ extends PanelContainer
 ## Alterna la decisión del jugador con una respuesta anunciada del rival.
 
 signal terminado(victoria: bool)
+signal victoria_confirmada
 
 const REGLAS := preload("res://nucleo/maniobras_de_combate.gd")
 const INTENCION := REGLAS.Intencion
@@ -315,6 +316,8 @@ func _resolver(resultado: String, relato: String, victoria: bool, caido: Node3D 
 	_detalle.hide()
 	_continuar.show()
 	_continuar.grab_focus()
+	if victoria:
+		victoria_confirmada.emit()
 
 
 func _bloquear_acciones(bloqueadas: bool) -> void:

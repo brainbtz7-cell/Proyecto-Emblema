@@ -1,6 +1,8 @@
 class_name KitGuerrero
 extends Resource
 ## Magnitudes de prueba del kit de nivel 2, ajustables desde el Inspector.
+## Los refuerzos sin alternativa defensiva atacan al activarse.
+@export var unir_refuerzos_ofensivos := true
 @export var curacion := 6
 @export var penetracion := 1
 @export var bono_punta := 2
@@ -55,23 +57,24 @@ func habilidad(id: String, slot: int) -> Dictionary:
 		"contencion":
 			opcion.actionType = "attack"
 			opcion.cooldownOwnTurns = 3
+	opcion["ataque_inmediato"] = unir_refuerzos_ofensivos and id in ["specialist_signature", "rompeguardia", "furia_encadenada", "punta_palanca"]
 	opcion["descripcion"] = descripcion(id)
 	return opcion
 
 func descripcion(id: String) -> String:
 	match id:
 		"specialist_signature":
-			return "Afianzamiento. El siguiente intento básico recibe +%d de daño." % insignia_dano
+			return ("Afianzamiento y empuje inmediato con +%d de daño." if unir_refuerzos_ofensivos else "Afianzamiento. El siguiente intento básico recibe +%d de daño.") % insignia_dano
 		"barbarian_signature":
 			return "Golpe inmediato. El siguiente básico recibe +%d de daño y puede interrumpir una canalización." % insignia_dano
 		"rompeguardia":
-			return "Prepara el siguiente básico. Elimina Guardia rival y obtiene Ventaja si el objetivo está defendiéndose."
+			return ("Golpe inmediato." if unir_refuerzos_ofensivos else "Prepara el siguiente básico.") + " Elimina Guardia rival y obtiene Ventaja si el objetivo está defendiéndose."
 		"furia_encadenada":
 			return "Prepara dos básicos consecutivos. Tras acertar el primero, el segundo recibe +1 Ataque y +1 daño. Fallar termina la cadena."
 		"segundo_aliento":
 			return "Recupera hasta %d PV. Consume la acción principal." % curacion
 		"punta_palanca":
-			return "Prepara el siguiente básico con +%d Ataque y %d penetración de armadura." % [bono_punta, penetracion]
+			return (("Ataque inmediato" if unir_refuerzos_ofensivos else "Prepara el siguiente básico") + " con +%d Ataque y %d penetración de armadura.") % [bono_punta, penetracion]
 		"guardia_asta":
 			return "+2 Defensa hasta tu próximo turno. Si el rival falla, tu siguiente básico obtiene Ventaja."
 		"contencion":

@@ -59,3 +59,13 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Perfiles FichaRival editables para ambos, conectados al motor v2 sin duplicarlo: Guardia, carga, embestida e intenciones. Caza voluntaria y sin recompensas nuevas.
 - Alcance aprobado: recorrido existente. Fauna de montaña/cavernas queda pendiente; humanos existentes conservados.
 - Prueba nueva de fauna y adaptación de prueba de cinco caparazones. Regresiones del Guerrero, reglas, movimiento, Uscita y Albor verificadas. La escena grande mundo/salbruma/salbruma.tscn solo cambia la referencia del lagarto a Escarión.
+
+
+## 23/11/2026 · Seis ajustes de combate y exploración
+
+- Victoria sin reintento; nombres de habilidades sin números de casilla.
+- ProgresoJugador con EXP del Maestro v66, premios únicos, registro de reapariciones, excedente, niveles y autoguardado compatible. Barra compartida entre exploración, combate v2 y encuentros anteriores; encargos entregados actualizan la misma progresión.
+- Brújula/minimapa local translúcido y vista de inventario modal con equipo, objetos de misión y Fichas Anómalas.
+- Refuerzos exclusivamente ofensivos ejecutan el básico al activarse; posturas persistentes y acciones defensivas conservan su elección/función. Convención editable en el kit.
+- Prueba integrada de los seis ajustes, guardado temporal y capturas. Expectativas de pruebas anteriores actualizadas para el ataque inmediato.
+- Archivo compartido project.godot: solo agrega la acción ver_inventario en I. La escena grande de Salbruma no se modifica. Capitán/Profeta evitan EXP doble por jefe y encargo.

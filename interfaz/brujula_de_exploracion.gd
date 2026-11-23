@@ -1,0 +1,94 @@
+class_name BrujulaDeExploracion
+extends Control
+## Mapa local circular: norte fijo, flecha del personaje y trazado del mundo actual.
+## Radio visible en metros. No necesita una segunda cámara.
+@export var radio_mundo := 38.0
+## Opacidad del relieve para dejar ver el mundo detrás.
+@export_range(0.1, 1.0) var opacidad := 0.58
+## Intervalo entre consultas al relieve.
+@export var intervalo := 0.25
+var jugador: Node3D
+var terreno: Node3D
+var _tiempo := 0.0
+var _muestras: Array[Dictionary] = []
+const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
+const FUENTE := preload("res://interfaz/fuentes/inter_regular.ttf")
+const DORADO := Color("dbc18b")
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	jugador = get_tree().get_first_node_in_group("protagonista") as Node3D
+	if not is_instance_valid(jugador) or not jugador.is_inside_tree():
+		return
+	terreno = jugador.get_parent().get_node_or_null("Terreno")
+	_tiempo -= delta
+	if _tiempo <= 0:
+		_tiempo = intervalo
+		_muestrear()
+	queue_redraw()
+
+func _muestrear() -> void:
+	_muestras.clear()
+	if not is_instance_valid(terreno) or not terreno.is_inside_tree() or not terreno.has_method("altura_en"):
+		return
+	var paso := radio_mundo / 14.0
+	for x in range(-13, 14):
+		for z in range(-13, 14):
+			var local := Vector2(x, z) * paso
+			if local.length() > radio_mundo - paso:
+				continue
+			var altura: float = terreno.altura_en(jugador.global_position.x + local.x, jugador.global_position.z + local.y)
+			var color := Color("345e72") if altura < 0 else Color("809167") if altura < 2.0 else Color("97917d")
+			color.a = opacidad
+			_muestras.append({"posicion": local, "color":color})
+
+func _punto(posicion: Vector2) -> Vector2:
+	return size * .5 + posicion * ((size.x * .5 - 24.0) / radio_mundo)
+
+func _draw() -> void:
+	var centro := size * .5
+	var radio := size.x * .5 - 22.0
+	draw_circle(centro, radio + 5.0, Color(0.04, 0.10, 0.12, .52))
+	for muestra: Dictionary in _muestras:
+		var punto := _punto(muestra.posicion)
+		var lado := radio / 14.0 + .6
+		draw_rect(Rect2(punto - Vector2.ONE * lado * .5, Vector2.ONE * lado), muestra.color)
+	if is_instance_valid(jugador) and jugador.is_inside_tree():
+		var origen := Vector2(jugador.global_position.x, jugador.global_position.z)
+		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn":
+			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR]:
+				for i in range(1, camino.size()):
+					var a: Vector2 = camino[i - 1]
+					var b: Vector2 = camino[i]
+					var pasos := maxi(1, ceili(a.distance_to(b) / 1.5))
+					for n in pasos + 1:
+						var local := a.lerp(b, float(n) / pasos) - origen
+						if local.length() < radio_mundo - 2.0:
+							draw_circle(_punto(local), 1.6, Color(.91, .78, .52, .82))
+		for grupo in get_tree().get_nodes_in_group("manadas"):
+			for animal: Node3D in grupo.get_children():
+				if not animal is CharacterBody3D or not animal.is_inside_tree() or animal.is_queued_for_deletion():
+					continue
+				var local := Vector2(animal.global_position.x, animal.global_position.z) - origen
+				if local.length() < radio_mundo - 2.0:
+					draw_circle(_punto(local), 2.3, Color("d88569") if int(animal.get("nivel_hostil")) > 0 else Color("d8d4b0"))
+		for persona: Node3D in get_tree().get_nodes_in_group("personajes_con_nombre"):
+			var local := Vector2(persona.global_position.x, persona.global_position.z) - origen
+			if local.length() < radio_mundo - 2.0:
+				draw_circle(_punto(local), 2.6, DORADO)
+		var modelo := jugador.get_node_or_null("Modelo") as Node3D
+		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
+		var punta := Vector2(-sin(giro), -cos(giro))
+		var lado := punta.orthogonal()
+		draw_colored_polygon(PackedVector2Array([centro + punta * 9, centro - punta * 5 + lado * 5, centro - punta * 5 - lado * 5]), Color("d2f2e7"))
+	draw_arc(centro, radio + 5, 0, TAU, 80, DORADO, 1.5, true)
+	draw_arc(centro, radio + 1, 0, TAU, 80, Color(.86, .76, .55, .4), 1, true)
+	for i in 16:
+		var direccion := Vector2(sin(i * TAU / 16), -cos(i * TAU / 16))
+		draw_line(centro + direccion * (radio + 7), centro + direccion * (radio + (12 if i % 4 == 0 else 9)), DORADO, 1)
+	for par: Array in [["N",Vector2(-5,-radio-14)],["S",Vector2(-4,radio+23)],["O",Vector2(-radio-21,5)],["E",Vector2(radio+14,5)]]:
+		draw_string(FUENTE, centro + par[1], par[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, DORADO)

@@ -30,8 +30,14 @@ func _ready() -> void:
 func reponer() -> void:
 	if animal == null:
 		return
-	for n in cantidad - _vivos():
-		_crear_uno()
+	for n in cantidad:
+		var clave := str(get_path()) + ":" + str(n)
+		var ocupado := false
+		for vivo in get_children():
+			if vivo is CriaturaDePrueba and not vivo.is_queued_for_deletion() and vivo.clave_de_experiencia == clave:
+				ocupado = true
+		if not ocupado:
+			_crear_uno(clave)
 
 
 func _vivos() -> int:
@@ -42,7 +48,7 @@ func _vivos() -> int:
 	return total
 
 
-func _crear_uno() -> void:
+func _crear_uno(clave: String) -> void:
 	# Prueba lugares al azar hasta dar con uno que tenga suelo a buena altura.
 	for intento in 60:
 		var angulo := randf() * TAU
@@ -57,8 +63,10 @@ func _crear_uno() -> void:
 			continue
 		var nuevo := animal.instantiate() as Node3D
 		# Cada animal que aparece tira por su cuenta para ser Anómalo.
-		if nuevo is CriaturaDePrueba and FaunaAnomala.tirar():
-			nuevo.anomala = true
+		if nuevo is CriaturaDePrueba:
+			nuevo.clave_de_experiencia = clave
+			if FaunaAnomala.tirar():
+				nuevo.anomala = true
 		nuevo.position = to_local(sitio)
 		nuevo.rotation.y = randf() * TAU
 		add_child(nuevo)

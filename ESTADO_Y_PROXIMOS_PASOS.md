@@ -67,3 +67,12 @@ Decisión del creador: completar hasta Puerto Albor y Cayo, sin ampliar hacia Ri
 Escarión sustituye al lagarto geométrico en Marismas y Sendero (13 individuos); Krabchio adapta pinzas, paleta y cristales asimétricos en el Cayo (6). Ambos usan el motor v2, el kit del Guerrero y perfiles Resource editables independientes. Intenciones, Guardia y embestida cargada reutilizan los estados y la interrupción existentes. Se conservan claves de encargos/guardado y aparición Anómala. No hay premio nuevo.
 
 Los modelos y patrones son propuestas jugables. Desgarracarnes, Profundidades y Serrabeak esperan a sus hábitats futuros; enemigos humanos conservan su sistema anterior. Próximo trabajo de fauna: revisar estos dos modelos y balance con el creador, y luego ampliar los hábitats antes de introducir especies de montaña. Detalles y pruebas en LEEME.md.
+
+
+## Correcciones de HUD, experiencia y acciones · 23/11/2026
+
+Pedido del creador: sin reintento al ganar; EXP persistente visible explorando/combatiendo y entregando encargos; nombres sin números de habilidad; minimapa circular translúcido arriba a la derecha; inventario con I; unir preparación y ataque para efectos exclusivamente ofensivos.
+
+Implementados los seis ajustes. La progresión usa los porcentajes y reducciones del Maestro v66, excedente y límite 10, y campos opcionales compatibles con partidas existentes (sin otorgar EXP histórica). Comparte guardado y premios entre combate v2 y encuentros anteriores. El inventario presenta pertenencias existentes y el equipo; los instructores y la clase fija se conservan. La brújula reutiliza el trazado y relieve actual. Los refuerzos ofensivos del kit atacan inmediatamente; Escorpión persiste como postura con elección de acción y Guardia de Asta conserva su defensa.
+
+Configuración: reglas_experiencia.tres, kit_guerrero_prueba.tres, nivel objetivo y visibilidad de objetos por Encargo. Las figuras, economía, balance de armas y progresiones de habilidades posteriores al kit actual siguen pendientes. No se amplió el mapa ni se importaron assets. Detalles y pruebas en LEEME.md.

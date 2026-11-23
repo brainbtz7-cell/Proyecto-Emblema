@@ -67,6 +67,9 @@ func elegir_tecnica(id: String) -> bool:
 	return true
 
 func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
+	datos.player.level = nivel
+	datos.player.hpMax = 18 + 9 * (nivel - 1)
+	datos.player.hpInitial = mini(int(datos.player.hpInitial), int(datos.player.hpMax))
 	datos.player.variant = ESTILOS[_estilo]
 	datos.player.weapon.id = _arma
 	datos.player.weapon.displayName = ArmaDelGuerrero.ARMAS[_arma]

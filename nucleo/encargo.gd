@@ -7,6 +7,10 @@ extends Resource
 
 ## Identificador único, sin espacios. No se muestra al jugador.
 @export var id: StringName
+## Salbruma apunta al nivel 3. Al alcanzarlo, sus encargos pasan de 6 % a 1 %.
+@export var nivel_objetivo_de_zona := 3
+## El avance representa objetos llevados y entregados, no derrotas ni pasos narrativos.
+@export var mostrar_objetos_en_inventario := false
 ## Nombre con el que aparece en pantalla.
 @export var titulo := ""
 ## Distingue en dorado las misiones de La Voz.

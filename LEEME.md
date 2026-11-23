@@ -25,6 +25,7 @@ ampliado sin suavizado. Hecho en Godot 4.7.
 | Acercar o alejar | Rueda del ratón | — |
 | Soltar el ratón / pausa | Esc (otra vez para pausar si estaba capturado) | Menú |
 | Abrir el diario | Tab | — |
+| Abrir/cerrar inventario | I (Esc también cierra) | Botón en pantalla |
 | Abrir el mapa de Salbruma | M | Vista / Select |
 | Píxel más grande / más chico | F2 / F3 | — |
 
@@ -412,3 +413,17 @@ Para ajustar, abrir `nucleo/combate/escarion_prueba.tres` o `krabchio_prueba.tre
 **Pendiente por alcance elegido:** Desgarracarnes hostil, Escarión de las Profundidades y Serrabeak, junto con sus escenarios propios (Praderas/Canteras/Galerías/Cumbre). No aparecen artificialmente en la costa.
 
 Prueba integrada: `godot --path . -s herramientas/prueba_fauna_salbruma.gd -- <carpeta_de_capturas>`. Verifica poblaciones, suelo, neutralidad, E, perfiles, Guardia sin golpe, carga/interrupción, victoria y retorno. También pasaron el kit del Guerrero, reglas v2, movimiento/cámara, encargo Uscita y primera tanda de Albor (botes, arena, cinco caparazones y gruta). Importación sin errores ni advertencias. Las pruebas headless del mundo conservan la advertencia previa de cuatro objetos sin liberar al cerrar; no aparece en la prueba gráfica nueva.
+
+
+## Ajustes de combate y exploración · 23/11/2026
+
+- **Final del combate:** una victoria solo permite volver al sendero. Reintentar se muestra únicamente al perder; el motor de presentación también rechaza reiniciar una victoria mediante llamada directa.
+- **Experiencia compartida:** la barra superior aparece explorando y combatiendo. Usa una única progresión del protagonista, registra el premio al ganar y solicita el autoguardado. Los encargos otorgan EXP al entregarlos, una sola vez. Las partidas anteriores se cargan con su nivel y 0 % de barra; no se inventa experiencia histórica.
+- **Reglas del Maestro v66, 9.9:** barra de 100 %, encargo vigente 6 %, atrasado 1 %, rival igual/superior 1 % como máximo, diez veces menos por cada nivel de ventaja, factor adicional 0,1 por reaparición o caza libre repetible y doble final para Anómalos. El excedente se conserva y nivel 10 cierra la barra. Salbruma tiene nivel objetivo 3. Capitán y Profeta incluyen su experiencia en el encargo, sin pago doble. Las cifras se editan en `nucleo/reglas_experiencia.tres`; cada encargo expone su nivel objetivo. La salud máxima del Guerrero sigue 18 + 9 por nivel; sus PV actuales se conservan al ascender y las estadísticas nuevas entran al siguiente encuentro. Las elecciones de habilidades de niveles posteriores al kit implementado siguen pendientes.
+- **Brújula/minimapa:** círculo translúcido arriba a la derecha, norte fijo, relieve costero y trazado real local, flecha del protagonista, puntos claros para fauna, rojizos para hostiles y dorados para habitantes. El mapa grande sigue en M. Se oculta durante combate, diálogos y menús. Solo consulta el mundo actual; no crea una cámara de render adicional.
+- **Inventario:** botón de exploración y tecla I; I o Esc cierran. Pausa y bloquea el movimiento. Muestra equipo actual, objetos de misión llevados y Fichas Anómalas. Los objetos entregados dejan de aparecer. Cada encargo de recolección activa `mostrar_objetos_en_inventario` en el Inspector: no se confunden derrotas/pasos narrativos con pertenencias. Esta primera vista no agrega botín, comercio ni consumo de objetos. Los instructores conservan el cambio de estilo y la clase permanece fija.
+- **Habilidades:** los botones muestran sus nombres, con estado/CD, sin “Habilidad 1/2” ni prefijo de casilla. Afianzamiento del Especialista, Punta de Palanca, Golpe Rompeguardia y Furia Encadenada resuelven refuerzo y primer básico en la misma acción. Sus daños, enfriamientos y efectos posteriores se conservan. Escorpión sigue como modo persistente gratuito: permite elegir la acción después de cambiar de postura. Guardia de Asta mantiene su acción defensiva y Segundo Aliento su curación. `unir_refuerzos_ofensivos` en `kit_guerrero_prueba.tres` permite revisar esta convención sin reescribir el motor; la API de preparación separada sigue disponible para futuras habilidades con alternativas de ataque/defensa.
+
+La progresión se guarda como campo opcional `progreso` del jugador. Incluye victorias por punto de aparición estable para reconocer reapariciones aun después de cargar, sin alterar las claves de los encargos. El panel de combate protege cada premio contra actualizaciones repetidas; los encuentros anteriores notifican su victoria al mismo sistema.
+
+Verificación: `herramientas/prueba_ajustes_hud.gd` cubre reglas de EXP, ascenso, premio único, autoguardado, recarga y compatibilidad, inventario modal, brújula, nombres y ataques inmediatos. Se revisaron capturas de exploración, inventario, combate, victoria y barra cargada. También se ejecutaron reglas/kit, habilidades por botones, fauna, arena, movimiento, Uscita y primera tanda de Albor. Las herramientas usan partidas temporales, sin tocar el guardado del jugador.

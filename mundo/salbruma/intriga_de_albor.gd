@@ -258,6 +258,7 @@ func _actualizar_rivales() -> void:
 	if _activo(ROSTRO) and not is_instance_valid(_profeta):
 		_profeta = _rival("Profeta", PATIO + Vector2(-3.0, -2.0), ROSTRO, &"profeta", 22, 5)
 		_profeta.limite_de_turnos = 15
+		_profeta.experiencia_incluida_en_hito = true
 		_profeta.estilo_de_combate = ManiobrasDeCombate.Estilo.CAPITAN
 		var zona := _profeta.get_node("Interactuable") as Interactuable
 		zona.usado.disconnect(_profeta.entrar_en_combate)

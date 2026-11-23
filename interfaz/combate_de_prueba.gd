@@ -11,6 +11,10 @@ signal terminado(victoria: bool)
 ## Aspecto y respuesta animada, independientes de los turnos.
 @export var piel: PielDeCombate = preload("res://interfaz/piel_salbruma.tres")
 
+var _usando_legado := false
+var _premio: Dictionary = {}
+var _victoria_registrada := false
+
 var cerrado_en := -100000
 var motor: MotorDeCombate
 var arena: ArenaDeCombate
@@ -216,19 +220,25 @@ func _construir_hud() -> void:
 	_boton(contenido, "Cerrar", _ficha.hide, Vector2(100, 38))
 
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
-		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null) -> void:
+		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null, premio: Dictionary = {}) -> void:
+	_usando_legado = estilo != ManiobrasDeCombate.Estilo.USCITA and ficha == null
+	_premio = premio
+	_victoria_registrada = false
 	_cerrando = false
 	_animador.limpiar()
 	_ultimo_resultado = ""
 	_preparadas_antes = [false, false, false, false]
 	_raton_anterior = Input.mouse_mode
 	_jugador_explorando = protagonista.get_parent() as Node3D
+	if _jugador_explorando != null:
+		_jugador_explorando.progreso.ultimo_aviso = ""
 	if estilo != ManiobrasDeCombate.Estilo.USCITA and ficha == null:
 		# Otros encuentros mantienen sus valores provisionales hasta definir sus fichas v2.
 		if _legado == null:
 			_legado = load("res://interfaz/combate_legacy.tscn").instantiate()
 			add_child(_legado)
 			_legado.terminado.connect(_cerrar_legado)
+			_legado.victoria_confirmada.connect(_registrar_victoria)
 		arena.hide()
 		_controles.hide()
 		show()
@@ -256,6 +266,8 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 func _actualizar() -> void:
 	if motor == null:
 		return
+	if motor.fase == MotorDeCombate.Fase.VICTORIA:
+		_registrar_victoria()
 	var nombres := ["Tu turno", "Turno rival", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
 	_lugar.text = arena.entorno.nombre
@@ -267,7 +279,7 @@ func _actualizar() -> void:
 	_estado_propio.visible = not _estado_propio.text.is_empty()
 	_estado_rival.visible = not _estado_rival.text.is_empty()
 	_resultado.text = motor.ultimo_mensaje
-	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
+	_pv_propio.text = "Nivel %d · PV %d / %d" % [motor.jugador.datos.level, motor.jugador.pv, motor.jugador.datos.hpMax]
 	_pv_rival.text = "%s · Nivel %d\nPV %d / %d" % [motor.rival.datos.species, motor.rival.datos.level, motor.rival.pv, motor.rival.datos.hpMax]
 	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax))
 	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax))
@@ -278,23 +290,23 @@ func _actualizar() -> void:
 	_guardia.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
-		var estado := "Habilidad %d" % (i + 1)
+		var estado := ""
 		if motor.jugador.preparados.has(i + 1):
-			estado += " · Lista"
+			estado = " · Lista"
 		elif motor.jugador.espera(i + 1) > 0:
-			estado += " · CD %d" % motor.jugador.espera(i + 1)
-		_habilidades[i].text = ("G · " if i == 0 else "") + estado + "\n" + str(opcion.get("label", "Sin equipar"))
+			estado = " · CD %d" % motor.jugador.espera(i + 1)
+		_habilidades[i].text = str(opcion.get("label", "Sin equipar")) + estado
 		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
 		var tipo: String = str(opcion.get("actionType", ""))
 		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else
-			"Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
+			"Refuerzo y ataque en una acción" if opcion.get("ataque_inmediato", false) else "Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
 		var lista := motor.jugador.preparados.has(i + 1)
 		if lista and not _preparadas_antes[i]:
 			_animador.pulso(_habilidades[i], Color("ffd587"))
 		_preparadas_antes[i] = lista
 	if _ficha.visible:
 		_refrescar_ficha()
-	_reintentar.visible = motor.terminado()
+	_reintentar.visible = motor.fase == MotorDeCombate.Fase.DERROTA
 	_volver.visible = motor.terminado()
 
 func _preparacion_activa(id: String) -> bool:
@@ -353,7 +365,7 @@ func _preparar(casilla: int) -> void:
 				_gestos.impacto_del_arma(arena.modelo_propio, arena.modelo_rival, int(golpe.dano))
 			await _gestos.corte(arma, arena.modelo_propio, arena.modelo_rival, false, true, contacto)
 		else:
-			await _gestos.estocada(arma, arena.modelo_propio, arena.modelo_rival, int(golpe.dano), false, false, _actualizar, true)
+			await _gestos.estocada(arma, arena.modelo_propio, arena.modelo_rival, int(golpe.dano), opcion.id == "specialist_signature", opcion.id == "punta_palanca", _actualizar, opcion.id == "contencion")
 	else:
 		_actualizar()
 		if opcion.id == "guardia_asta":
@@ -436,7 +448,7 @@ func _empezar_respuesta() -> void:
 	_actualizar()
 
 func _reiniciar() -> void:
-	if _ocupado or motor == null or not motor.terminado():
+	if _ocupado or motor == null or motor.fase != MotorDeCombate.Fase.DERROTA:
 		return
 	_gestos.bajar_guardia(arena.modelo_propio)
 	_animador.limpiar()
@@ -463,6 +475,8 @@ func _cerrar() -> void:
 	terminado.emit(ganada)
 
 func _cerrar_legado(ganada: bool) -> void:
+	if ganada:
+		_registrar_victoria()
 	cerrado_en = Time.get_ticks_msec()
 	hide()
 	terminado.emit(ganada)
@@ -541,3 +555,14 @@ func _unhandled_key_input(evento: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+func _registrar_victoria() -> void:
+	if _victoria_registrada or not is_instance_valid(_jugador_explorando):
+		return
+	_victoria_registrada = true
+	if motor != null and not _usando_legado:
+		_jugador_explorando.pv_actuales = motor.jugador.pv
+	_jugador_explorando.progreso.por_combate(int(_premio.get("nivel", 1)),
+		bool(_premio.get("repetible", true)), bool(_premio.get("anomalo", false)),
+		str(_premio.get("clave", "encuentro")), bool(_premio.get("incluido_en_hito", false)))

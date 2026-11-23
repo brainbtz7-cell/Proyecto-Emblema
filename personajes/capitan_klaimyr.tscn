@@ -17,6 +17,7 @@ size = Vector3(0.31, 0.25, 0.22)
 
 [node name="CapitanKlaimyr" instance=ExtResource("asaltante")]
 nombre_de_combate = "Capitán Klaimyr"
+experiencia_incluida_en_hito = true
 estilo_de_combate = 3
 vida_de_combate = 22
 dano_de_combate = 7

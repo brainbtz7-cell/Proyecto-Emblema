@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_encargo")
+mostrar_objetos_en_inventario = true
 id = &"puerto_albor_arena"
 titulo = "Arena de tierras lejanas"
 oferta = "Necesito una arena especial que solo hay en el Cayo de Salcristal. Desde el muelle te llevo en bote. ¿Me traés un poco?"

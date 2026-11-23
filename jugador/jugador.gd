@@ -5,7 +5,12 @@ extends CharacterBody3D
 ## Todos los valores se pueden ajustar en el Inspector sin tocar el código.
 ## Cómo se ve y cómo se anima lo decide la figura (ver figura.gd).
 
-@export var nivel_de_prueba := 2
+var progreso := ProgresoJugador.new()
+## El nivel también se refleja en la progresión y en los datos del próximo combate.
+@export var nivel_de_prueba := 2:
+	set(valor):
+		nivel_de_prueba = clampi(valor, 1, 10)
+		progreso.nivel = nivel_de_prueba
 var pv_actuales := -1
 var estilo_de_pelea := EstiloDelGuerrero.new()
 var _arma_visible: ArmaDelGuerrero
@@ -64,8 +69,12 @@ var _ultimo_lugar_seguro := Vector3.ZERO
 
 func _ready() -> void:
 	if pv_actuales < 0:
-		pv_actuales = int((preload("res://nucleo/combate/reglas_especialista.tres") as ReglasDeCombate).leer().player.hpInitial)
+		pv_actuales = salud_maxima()
 	add_to_group(&"persistentes")
+	add_to_group(&"protagonista")
+	progreso.nivel = nivel_de_prueba
+	progreso.cambiado.connect(_al_cambiar_progreso)
+	Encargos.hito.connect(_al_hito_de_experiencia)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
 
@@ -178,7 +187,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "pv": pv_actuales, "equipo_guerrero": estilo_de_pelea.a_diccionario()}
+		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "equipo_guerrero": estilo_de_pelea.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -190,10 +199,11 @@ func desde_diccionario(datos: Dictionary) -> void:
 				teletransportar(destino + Vector3.UP * 0.05)
 	doble_salto = bool(datos.get("doble_salto", doble_salto))
 	nivel_de_prueba = maxi(1, int(datos.get("nivel", nivel_de_prueba)))
+	var progreso_guardado: Variant = datos.get("progreso", {})
+	progreso.restaurar(progreso_guardado if progreso_guardado is Dictionary else {}, nivel_de_prueba)
 	var pv_guardados: Variant = datos.get("pv")
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
-		var reglas := preload("res://nucleo/combate/reglas_especialista.tres") as ReglasDeCombate
-		pv_actuales = clampi(int(pv_guardados), 0, int(reglas.leer().player.hpMax))
+		pv_actuales = clampi(int(pv_guardados), 0, salud_maxima())
 	var equipo: Variant = datos.get("equipo_guerrero", {})
 	estilo_de_pelea.restaurar(equipo if equipo is Dictionary else {})
 	_actualizar_arma_visible()
@@ -233,3 +243,16 @@ func elegir_tecnica(instructor: Node3D, id: String) -> bool:
 	if nivel_de_prueba < 2 or global_position.distance_to(instructor.global_position) > 3.2 or Interfaz.combate.visible:
 		return false
 	return estilo_de_pelea.elegir_tecnica(id)
+
+
+## Maestro v66: el Guerrero parte de 18 PV y suma 9 por nivel.
+func salud_maxima() -> int:
+	return 18 + 9 * (nivel_de_prueba - 1)
+
+func _al_cambiar_progreso() -> void:
+	nivel_de_prueba = progreso.nivel
+	Guardado.solicitar_guardado()
+
+func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
+	if estado == Encargos.Estado.COMPLETADO:
+		progreso.por_encargo(encargo.nivel_objetivo_de_zona, encargo.titulo)

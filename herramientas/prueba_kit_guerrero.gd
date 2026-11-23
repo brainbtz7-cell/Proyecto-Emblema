@@ -47,7 +47,7 @@ func _correr() -> void:
 	m = crear("barbaro", "rompeguardia", [8, 17, 1, 3])
 	m.rival.guardia = 2
 	m.usar(2)
-	comprobar(m.fase == MotorDeCombate.Fase.JUGADOR, "Rompeguardia es preparación")
+	comprobar(m.fase == MotorDeCombate.Fase.RESOLVIENDO and m.historial.size() == 1, "Rompeguardia refuerza y golpea en una acción")
 	m.atacar()
 	comprobar(m.rival.guardia == 0 and m.historial[0].ofensivo == 17, "rompe Guardia y obtiene Ventaja")
 	m = crear("barbaro", "rompeguardia", [1,1])

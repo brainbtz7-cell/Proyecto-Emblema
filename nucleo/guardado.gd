@@ -206,3 +206,8 @@ func _informar(correcto: bool, mensaje: String) -> bool:
 	cambiado.emit()
 	resultado.emit(correcto, mensaje)
 	return correcto
+
+
+## Permite a equipo y progresión solicitar el mismo guardado diferido.
+func solicitar_guardado() -> void:
+	_programar_guardado()
