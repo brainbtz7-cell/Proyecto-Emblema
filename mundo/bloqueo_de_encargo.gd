@@ -12,7 +12,7 @@ func _ready() -> void:
 
 
 func _actualizar() -> void:
-	var abierto := encargo != null and Encargos.estado_de(encargo) != Encargos.Estado.DISPONIBLE
+	var abierto := encargo != null and Encargos.iniciada(encargo)
 	visible = not abierto
 	process_mode = Node.PROCESS_MODE_DISABLED if abierto else Node.PROCESS_MODE_INHERIT
 	for hijo in get_children():

@@ -19,18 +19,18 @@ La evidencia literal, con documento y párrafo, está en [Auditoría de fuentes]
 
 Ya funcionaban: movimiento/cámara 3D, mapa grande, brújula, inventario básico, experiencia guardada, instructores con clase fija, técnicas de Guerrero de nivel 2, Uscita/Escarión/Krabchio en la ruta actual, encargos y arco de Albor prototipados. Esto no equivale a tener el contenido final completo.
 
-## Próximo bloque pedido: desbloqueo de misiones
+## Desbloqueo de misiones · revisado el 23/11/2026
 
-El creador pidió revisarlo después de vida/equipo/natación. No se cambió la cadena en esta entrega. Ya existen requisitos en los recursos: hay que reproducir la disponibilidad excesiva observada y revisar la presentación, las ofertas y el estado de la partida cargada, antes de reemplazar reglas.
+Revisión completada sobre los requisitos existentes. Se corrigieron los desbloqueos regionales incompletos, el reinicio en memoria y la presentación de ofertas/entregas. Matriz y compatibilidad en MISIONES_DESBLOQUEOS.md. No se eliminan encargos históricos ya iniciados ni se inventan completados retroactivos.
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| MIS-01 | Parcial — próximo | Matriz visible/aceptable/cumplido/entregable para cada misión, en partida nueva y partida cargada; revisar globos, tablones y NPC. | ME; M 9.1 |
-| MIS-02 | Parcial | Puerto Junco por tandas: primera pareja; defensas/cuero tras ella; investigación; rescate; capitán. Conservar la simultaneidad aprobada dentro de cada tanda, no convertir todo en una cadena arbitraria. | ME Zona1; M 9.4 |
-| MIS-03 | Parcial | Albor: primera tanda de tres encargos tras el arco de Junco; luego Dudas → Testigo → Echa luz → Rostro. Probar los estados narrativos y el acceso a sus sectores. | ME; M 9.5 |
-| MIS-04 | Parcial | Doradas por los siete encargos del asentamiento correspondiente; no por un contador global. Revisar desbloqueo y cierre de las tres doradas regionales. | M 9.1–9.3; ME |
-| MIS-05 | Parcial | Gruta visible pero inaccesible antes de su encargo; objetivos y recogibles solo cuando corresponden. Regresión del viaje, arena y cinco caparazones. | ME; GA Sendero/Cayo |
-| MIS-06 | Parcial | Revisar continuidad de nota, víctima, testigos, guardias, líder, acompañamiento y desaparición del profeta; conservar decisiones y avance tras guardar. | ME Albor |
+| MIS-01 | Cerrado | 369 comprobaciones de matriz nueva/cargada, aceptación, entrega, diario, globos y NPC. Exclamación para oferta, marca verde para entrega y puntos suspensivos para conversación. | ME; M 9.1 |
+| MIS-02 | Cerrado | Junco conserva sus tandas simultáneas: lomos/asaltantes; defensas/cuero tras entregar ambos; investigación; rescate; última marea. Nombres ajustados al Maestro, IDs guardados conservados. | ME Zona1; M 9.5 |
+| MIS-03 | Cerrado | Albor ofrece tres encargos tras entregar los siete de Junco; Dudas → Testigo → Echa luz → Rostro. Primera tanda e investigación completa probadas. | ME; M 9.7 |
+| MIS-04 | Parcial | Las dos doradas existentes exigen los siete encargos de su asentamiento; anuncio único y recuperación de cadenas históricas incompletas probados. La tercera dorada y el cierre regional dependen de Riscabruna, aún sin mapa. | M 9.1–9.3; ME |
+| MIS-05 | Cerrado en ruta actual | Gruta y bote exigen aceptar su encargo, no solo desbloquearlo; recogibles, arena, cinco caparazones, viaje y guardado parcial probados. El nado al Cayo sigue permitido. | ME; GA Sendero/Cayo |
+| MIS-06 | Cerrado en prototipo | Continuidad de nota, víctima, testigos, guardias, líder, acompañamiento, desaparición y cierre probada. Se conserva la carga de avance y no se completan decisiones narrativas aún abiertas. | ME Albor |
 | MIS-07 | Definido, falta mapa | Incorporar los siete encargos de Riscabruna y su enlace con la misión de piedad, después de construir sus escenarios. | ME Riscabruna |
 | MIS-08 | Parcial | Corregir marcadores/entregas del mapa para que Albor no apunte a Junco y el Cayo no quede recortado. | Estado técnico; M/GA geografía |
 | MIS-09 | Decisión | Nombres de líderes y zona del quinto encargo de Junco; identidad/afiliación del profeta y causa de su desaparición; diálogos y recompensas no fijados. | M 12.1; ME pendientes Zona1 |
@@ -150,8 +150,8 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 
 ## Orden de incorporación
 
-1. Cerrar vida/descanso/ranuras/natación y sus pruebas — esta entrega.
-2. Revisar desbloqueos y presentación de misiones con el creador — siguiente bloque indicado.
+1. Vida/descanso/ranuras/natación y sus pruebas — cerrado el 23/11/2026.
+2. Desbloqueos y presentación de misiones de Junco/Albor — revisión cerrada el 23/11/2026; pendientes geográficos y montañosos siguen arriba.
 3. Completar el ciclo de equipo (adquisición, tienda, forja, consumibles) una vez definidos recursos, recetas y economía; la base común ya existe.
 4. Guerrero N3/N4 y migración de encuentros, junto con balance de experiencia.
 5. Etapas aisladas y contenido faltante de la ruta regional; luego expansión montañosa previamente dejada para más adelante.

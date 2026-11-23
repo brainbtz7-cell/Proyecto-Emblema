@@ -32,6 +32,8 @@ extends Resource
 @export var cierre := ""
 ## Identificadores de los encargos que se tienen que haber entregado.
 @export var requisitos: Array[StringName] = []
+## Cadena local que debe estar completamente entregada para ofrecer este encargo.
+@export var cadena_previa: CadenaDeEncargos
 ## Indicaciones opcionales para cada paso, en orden de avance (la primera vale
 ## con avance 0). Si hay una para el avance actual, reemplaza a "indicacion".
 @export var indicaciones_por_paso: PackedStringArray = []

@@ -3,8 +3,11 @@
 
 [ext_resource type="Script" path="res://nucleo/encargo.gd" id="1_encargo"]
 
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="cadena"]
+
 [resource]
 script = ExtResource("1_encargo")
+cadena_previa = ExtResource("cadena")
 id = &"puerto_albor_testigo_silenciado"
 titulo = "El testigo silenciado"
 oferta = "El habitante que pidió investigar al profeta fue al Cayo de Salcristal. Buscalo allí."

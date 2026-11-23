@@ -68,6 +68,7 @@ func _pedir_partida_nueva() -> void:
 		_confirmacion.show()
 		_cancelar.grab_focus()
 	else:
+		Guardado.reiniciar_progreso()
 		_abrir_salbruma()
 
 
@@ -87,6 +88,7 @@ func _empezar_de_nuevo() -> void:
 
 
 func _abrir_salbruma() -> void:
+	Interfaz.reiniciar_avisos_de_encargos()
 	if get_tree().change_scene_to_file(SALBRUMA) != OK:
 		_cancelar_borrado()
 		_mostrar_error("No se pudo abrir Salbruma.")

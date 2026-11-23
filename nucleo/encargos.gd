@@ -9,7 +9,8 @@ signal cambiado
 signal hito(encargo: Encargo, estado: int)
 
 enum Estado {
-	DISPONIBLE,  ## Todavía no se aceptó.
+	BLOQUEADO = -1,  ## No cumple los requisitos; no se guarda como misión iniciada.
+	DISPONIBLE = 0,  ## Sin aceptar y con requisitos satisfechos.
 	ACTIVO,  ## Aceptado y sin cumplir.
 	CUMPLIDO,  ## Objetivo logrado; falta volver a entregarlo.
 	COMPLETADO,  ## Entregado.
@@ -23,7 +24,10 @@ var _historial: Array[Encargo] = []
 
 
 func estado_de(encargo: Encargo) -> Estado:
-	return _estados.get(encargo.id, Estado.DISPONIBLE)
+	var guardado: int = _estados.get(encargo.id, Estado.DISPONIBLE)
+	if guardado >= Estado.ACTIVO:
+		return guardado as Estado
+	return Estado.DISPONIBLE if requisitos_cumplidos(encargo) else Estado.BLOQUEADO
 
 
 func avance_de(encargo: Encargo) -> int:
@@ -40,13 +44,26 @@ func historial() -> Array[Encargo]:
 	return _historial
 
 
-func puede_aceptar(encargo: Encargo) -> bool:
-	if estado_de(encargo) != Estado.DISPONIBLE:
-		return false
+## Aceptado, cumplido o entregado; no confunde un bloqueo con haber empezado.
+func iniciada(encargo: Encargo) -> bool:
+	return _estados.get(encargo.id, Estado.DISPONIBLE) >= Estado.ACTIVO
+
+
+func requisitos_cumplidos(encargo: Encargo) -> bool:
 	for requisito in encargo.requisitos:
 		if _estados.get(requisito, Estado.DISPONIBLE) != Estado.COMPLETADO:
 			return false
+	if encargo.cadena_previa != null:
+		if encargo.cadena_previa.encargos.is_empty():
+			return false
+		for requisito in encargo.cadena_previa.encargos:
+			if _estados.get(requisito, Estado.DISPONIBLE) != Estado.COMPLETADO:
+				return false
 	return true
+
+
+func puede_aceptar(encargo: Encargo) -> bool:
+	return estado_de(encargo) == Estado.DISPONIBLE
 
 
 func aceptar(encargo: Encargo) -> void:

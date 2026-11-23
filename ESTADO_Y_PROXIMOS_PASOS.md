@@ -87,3 +87,14 @@ Los encuentros anteriores ahora reciben PV reales, los conservan al ganar y cont
 Punto de continuación: PENDIENTES_DOCUMENTACION.md. Auditoría de 12 documentos principales/contextuales y 4 referencias técnicas, separando Maestro v66/PC v16 de material sustituido. Próximo bloque explícito: revisar desbloqueo y presentación de misiones, en partida nueva y cargada; ya hay requisitos y no se modificaron en esta entrega. Después, ciclo de adquisición/economía, Guerrero N3/N4 y etapas aisladas, con sus decisiones abiertas.
 
 Verificación de esta entrega: 42 comprobaciones nuevas sin fallos, 47 del HUD previo, 36 del kit, arena, movimiento y encargo Uscita; investigación completa de Albor, incluido el profeta, conservada. Se separaron los descansos de los tablones para no robar la interacción E. Importación sin ERROR/WARNING y capturas revisadas. Las advertencias heredadas de cierre headless permanecen registradas en QA-03.
+
+
+## Misiones: desbloqueos y presentación · 23/11/2026
+
+Cerrado el bloque aprobado después de vida/equipo/natación. Los requisitos individuales ya existían: se mantuvieron las tandas canónicas y se añadieron grupos reutilizables de siete entregas para desbloqueos regionales. Estado BLOQUEADO derivado, sin cambiar los valores persistidos de misiones iniciadas. Nombres de Junco alineados al Maestro, sin cambiar IDs.
+
+Se corrigió Nueva partida sin archivo para no heredar memoria/avisos de la sesión previa. NPC y tablones priorizan entrega, encargo activo y oferta válida; una misión histórica iniciada sigue accesible aunque falte un requisito anterior. Gruta/bote requieren aceptación. La Voz se anuncia una sola vez cuando se completa el grupo, aunque el último pendiente histórico no sea La última marea. No se borró ni editó la partida del jugador.
+
+Presentación: ! oferta, marca verde entrega, … conversación; diario sin títulos futuros bloqueados. Pruebas: 369 comprobaciones, primera tanda e investigación completa de Albor, movimiento y Uscita; capturas gráficas revisadas e importación limpia. MISIONES_DESBLOQUEOS.md contiene matriz, compatibilidad y configuración. MIS-01/02/03/05/06 cerrados en el prototipo; tercera dorada/montaña, geografía y decisiones narrativas siguen pendientes.
+
+Siguiente frente propuesto, aún sin implementar: fuentes reales de equipo y ciclo de adquisición. Antes de tiendas/forja/consumibles hay que acordar moneda, precios, materiales, recetas y recompensas que la documentación deja abiertos. Guerrero N3/N4 y migración de encuentros v2 siguen como alternativa definida. Ver PENDIENTES_DOCUMENTACION.md.

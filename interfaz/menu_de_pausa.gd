@@ -92,7 +92,7 @@ func _actualizar_diario() -> void:
 	_vaciar(_lista)
 	var historial := Encargos.historial()
 	if historial.is_empty():
-		_lista.add_child(_rotulo("Todavía no aceptaste encargos. Hablá con el pescador para empezar.", &"Secundario"))
+		_lista.add_child(_rotulo("Todavía no aceptaste encargos. En Puerto Junco, hablá con el pescador o el guardia. Los encargos aparecen acá al aceptarlos.", &"Secundario"))
 		return
 	var en_curso := Encargos.en_curso()
 	if not en_curso.is_empty():
@@ -110,6 +110,7 @@ func _actualizar_diario() -> void:
 
 func _agregar_encargo(encargo: Encargo) -> void:
 	var ficha := PanelContainer.new()
+	ficha.name = String(encargo.id)
 	ficha.theme_type_variation = &"PanelBitacoraDeLaVoz" if encargo.de_la_voz else &"PanelBitacora"
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override(&"separation", 5)

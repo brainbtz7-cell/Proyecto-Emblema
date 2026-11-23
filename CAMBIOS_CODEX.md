@@ -79,3 +79,12 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Compatibilidad de equipo y PV persistentes con encuentros anteriores. No se reemplaza ese motor ni se cambian las cadenas de misiones.
 - Auditoría documental y tablero de pendientes con fuentes/estados/decisiones. Próxima revisión: desbloqueos de misión reportados por el creador.
 - Escena grande mundo/salbruma/salbruma.tscn: solo referencia y dos instancias de punto_de_descanso. Prueba integrada y capturas de los nuevos sistemas.
+
+
+## 23/11/2026 · Desbloqueos de Junco y Albor
+
+- Conservadas las tandas canónicas; grupos reutilizables de siete encargos entregados para Albor y doradas. Estado bloqueado explícito, sin cambiar IDs ni estados persistidos; nombres de Junco alineados al Maestro.
+- Ofertas, entregas y conversaciones tienen marcas diferentes. Diario solo de aceptadas/historial; NPC y tablones mantienen accesibles los encargos históricos iniciados. Gruta/bote exigen aceptación.
+- Nueva partida sin archivo reinicia memoria y avisos. Continuar conserva progreso; La Voz se anuncia una sola vez incluso al recuperar una cadena incompleta. Partida personal intacta.
+- Prueba nueva: 369 comprobaciones; primera tanda e investigación de Albor, movimiento y encargo Uscita verificados. Importación limpia y capturas revisadas. Documentación y tablero actualizados.
+- No se modifican project.godot ni escenas grandes, ni se añaden paquetes externos. Riscabruna, economía y narrativa abierta quedan pendientes.

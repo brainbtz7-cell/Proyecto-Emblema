@@ -8,11 +8,12 @@ extends StaticBody3D
 ## Nombre que aparece en la caja de diálogo.
 @export var nombre := "Aldeano"
 @export var girar_al_hablar := true
-## Encargos que ofrece, en orden. No ofrece el siguiente hasta completar el anterior.
+## Orden de prioridad. Los requisitos de cada recurso determinan el desbloqueo.
 @export var encargos: Array[Encargo] = []
 ## Si la interfaz muestra su nombre sobre la cabeza cuando el protagonista está cerca.
 @export var mostrar_nombre := true
 
+var _accion_base := ""
 var _altura_del_globo := 0.0
 var _tiempo := 0.0
 
@@ -23,6 +24,7 @@ var _tiempo := 0.0
 
 func _ready() -> void:
 	_altura_del_globo = _globo.position.y
+	_accion_base = _zona.accion
 	if _zona.accion == "Hablar":
 		_zona.accion = "Hablar · " + nombre
 	_zona.usado.connect(_al_hablar)
@@ -42,22 +44,29 @@ func _process(delta: float) -> void:
 	_globo.position.y = _altura_del_globo + sin(_tiempo * 3.0) * 0.06
 
 
-# El primer encargo sin entregar, si ya se puede ofrecer o está en curso.
+# Recibir o recordar un encargo iniciado va antes de una oferta nueva.
 func _encargo_actual() -> Encargo:
-	for encargo in encargos:
-		var estado := Encargos.estado_de(encargo)
-		if estado == Encargos.Estado.COMPLETADO:
-			continue
-		if estado == Encargos.Estado.DISPONIBLE and not Encargos.puede_aceptar(encargo):
-			return null
-		return encargo
+	for estado in [Encargos.Estado.CUMPLIDO, Encargos.Estado.ACTIVO, Encargos.Estado.DISPONIBLE]:
+		for encargo in encargos:
+			if Encargos.estado_de(encargo) == estado:
+				return encargo
 	return null
 
 
 func _actualizar() -> void:
 	var encargo := _encargo_actual()
 	_zona.disponible = visible and encargo != null
-	_globo.visible = _zona.disponible and Encargos.estado_de(encargo) != Encargos.Estado.ACTIVO
+	mostrar_marca(encargo)
+	var estado: int = Encargos.estado_de(encargo) if encargo != null else Encargos.Estado.BLOQUEADO
+	_zona.accion = "Entregar · " + nombre if estado == Encargos.Estado.CUMPLIDO else (_accion_base + " · " + nombre if _accion_base == "Hablar" else _accion_base)
+
+
+## La exclamación es una oferta; la marca verde indica un objetivo por entregar.
+func mostrar_marca(encargo: Encargo) -> void:
+	var estado: int = Encargos.estado_de(encargo) if encargo != null else Encargos.Estado.BLOQUEADO
+	_globo.visible = _zona.disponible and estado in [Encargos.Estado.DISPONIBLE, Encargos.Estado.CUMPLIDO]
+	_globo.texture = preload("res://personajes/globo_de_entrega.svg") if estado == Encargos.Estado.CUMPLIDO else preload("res://personajes/globo_de_encargo.svg")
+	_globo.modulate = Color("edc56a") if encargo != null and encargo.de_la_voz else Color.WHITE
 
 
 func establecer_presencia(presente: bool) -> void:
@@ -105,3 +114,9 @@ func _apoyar_en_el_suelo() -> void:
 	var altura := Suelo.altura_en(self, global_position.x, global_position.z, [get_rid()])
 	if not is_nan(altura):
 		global_position.y = altura
+
+
+func mostrar_conversacion(activa: bool) -> void:
+	_globo.visible = visible and activa
+	_globo.texture = preload("res://personajes/globo_de_conversacion.svg")
+	_globo.modulate = Color.WHITE

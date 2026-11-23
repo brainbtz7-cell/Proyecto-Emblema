@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="CadenaDeEncargos" format=3]
+[ext_resource type="Script" path="res://nucleo/cadena_de_encargos.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre = "Puerto Junco"
+encargos = Array[StringName]([&"puerto_junco_pescador_lomos", &"puerto_junco_guardia_asaltantes", &"puerto_junco_jefe_defensas", &"puerto_junco_pescador_cuero", &"puerto_junco_guardia_emboscada", &"puerto_junco_tablon_rescate", &"puerto_junco_ultima_marea"])

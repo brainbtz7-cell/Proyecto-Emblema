@@ -6,7 +6,7 @@
 script = ExtResource("1_encargo")
 mostrar_objetos_en_inventario = true
 id = &"puerto_junco_pescador_lomos"
-titulo = "Encargo del pescador"
+titulo = "Pesca bajo asedio"
 oferta = "Con los constantes ataques de los Klaimyr se me está haciendo difícil conseguir la pesca diaria. ¿Podrías conseguirme carne de Uscita mientras se resuelve esta situación?"
 objetivo = "Lomos de Uscita"
 clave_de_conteo = &"lomo_de_uscita"

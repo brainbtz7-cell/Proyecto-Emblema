@@ -294,8 +294,7 @@ func _detectar_dispositivo(evento: InputEvent) -> void:
 
 func _reiniciar_partida() -> void:
 	_cerrar_pausa()
-	_avisos_pendientes.clear()
-	_tiempo_del_aviso = 0.0
+	reiniciar_avisos_de_encargos()
 	# El autoload conserva la interfaz y la escena repone los valores iniciales.
 	get_tree().reload_current_scene()
 
@@ -443,3 +442,10 @@ func _actualizar_vida_hud() -> void:
 		_barra_vida.max_value = jugador.salud_maxima()
 		_barra_vida.value = jugador.pv_actuales
 		_texto_vida.text = "Vida · %d / %d" % [jugador.pv_actuales, jugador.salud_maxima()]
+
+
+## Evita avisos de una sesión anterior al abrir o reiniciar una partida.
+func reiniciar_avisos_de_encargos() -> void:
+	_avisos_pendientes.clear()
+	_tiempo_del_aviso = 0
+	_notificacion.hide()

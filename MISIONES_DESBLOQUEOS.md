@@ -1,0 +1,57 @@
+# Misiones: desbloqueos, presentación y partidas anteriores
+
+Revisado el 2026-11-23 contra Documento Maestro v66, apartados 9.1, 9.4, 9.5 y 9.7, y Misiones y Escenarios. Mantiene el recorrido y las mecánicas existentes. Los nombres de los encargos de Junco corresponden a la ficha; los identificadores del guardado se conservan.
+
+## Puerto Junco
+
+| Momento | Ofertas locales nuevas | Condición |
+| --- | --- | --- |
+| Llegada | Pesca bajo asedio y Mermar sus filas | Primera tanda; se pueden aceptar las dos |
+| Segunda tanda | Levanta las defensas y Equipo para sobrevivir | Entregar los dos encargos anteriores |
+| Investigación | Sospechas en la calma | Entregar defensas y cuero |
+| Rescate | Rescata al jefe pesquero | Entregar la investigación de la emboscada |
+| Desenlace | La última marea | Entregar el rescate |
+| Continuación | Desenmascara al impostor y primera tanda de Albor | Los siete encargos de Junco entregados |
+
+Cumplir un objetivo no sustituye entregarlo. Un NPC puede recordar un encargo en curso sin estar ofreciendo uno nuevo.
+
+## Puerto Albor
+
+| Momento | Ofertas locales nuevas | Condición |
+| --- | --- | --- |
+| Primera tanda | La gruta olvidada, Arena de tierras lejanas y Caparazones de la isla | Cadena completa de Junco; las tres se habilitan simultáneamente |
+| Investigación | Dudas razonables | Entregar las tres de la primera tanda |
+| Testigo | El testigo silenciado | Entregar Dudas razonables |
+| Regreso | Echa luz sobre tanta oscuridad | Cerrar El testigo silenciado; se ofrece en ambos tablones |
+| Confrontación | El rostro del engaño | Entregar Echa luz; lo ofrece el líder |
+| Continuación | Desentraña los misterios de la montaña | Siete encargos de Albor entregados |
+
+La gruta se abre al aceptar su encargo y el bote de ida al aceptar Arena de tierras lejanas. Que una misión esté desbloqueada no equivale a haberla aceptado. Después de iniciarla esos accesos se conservan. El acceso a nado del Cayo continúa disponible físicamente; no se añadieron bloqueos de exploración ni etapas nuevas.
+
+## Qué cambió
+
+- BLOQUEADO es un estado calculado distinto de DISPONIBLE. No se serializa como misión iniciada. Los valores guardados de activo/cumplido/entregado siguen siendo 1/2/3.
+- CadenaDeEncargos es un recurso compartido por región. La condición no se reduce a comprobar el último encargo: no basta una Última marea o un Rostro aislados en un guardado incompleto.
+- Cada encargo conserva sus requisitos individuales y puede declarar cadena_previa. Las cadenas se editan en encargos/cadenas/puerto_junco.tres y puerto_albor.tres; no hay una lista regional oculta en el código.
+- Las comprobaciones de gruta/bote usan “iniciada”, de modo que un estado bloqueado no abra accesos por accidente.
+- El tablón y los NPC priorizan encargos cumplidos para entregar, luego recordatorios de los activos y después ofertas válidas. Un encargo anterior bloqueado no tapa otro ya aceptado de una partida anterior.
+- Exclamación: oferta nueva. Marca verde: objetivo por entregar. Puntos suspensivos: conversación de investigación. No hay marca de oferta para encargos bloqueados o activos. Los instructores ya estaban separados y no se modificaron.
+- El diario solo muestra lo aceptado y el historial, sin presentar títulos futuros bloqueados como disponibles. Su texto inicial indica al pescador y al guardia.
+- “Nueva partida” sin archivo ahora limpia también el progreso en memoria y el estado de escena anterior. Con archivo, sigue esperando confirmación; cancelar no borra ni altera la partida. Se limpian avisos de encargos de la sesión anterior al abrir el mundo.
+- La Voz se puede anunciar cuando se entrega el último pendiente de la cadena, aunque no sea el último encargo nominal. Al continuar no repite la aceptación ni el premio.
+
+## Compatibilidad
+
+No se borran misiones ni se otorgan completados, recompensas o experiencia retroactiva para rellenar antecedentes. Las misiones ya iniciadas conservan estado y avance, aunque su partida histórica tenga requisitos ausentes; los encargos sin iniciar respetan los requisitos actuales. La migración anterior de la dorada que se cerraba al llegar a Albor se conserva.
+
+Por ejemplo: una Última marea entregada sin los otros seis encargos no desbloquea nuevas ofertas de Albor. Los pendientes anteriores se pueden terminar en Junco. Una misión de Albor que ya estaba aceptada no se elimina del diario por esa corrección.
+
+El archivo personal del jugador no se usó para las pruebas ni se reinició.
+
+## Verificación
+
+herramientas/prueba_desbloqueos_misiones.gd recorre la matriz de tandas y comprueba rechazo de aceptación/conteo prematuros, entrega frente a objetivo cumplido, NPC/globos/acciones, diario, gruta/bote, nueva partida sin archivo con memoria previa, cancelación del reinicio, continuación con experiencia, misión histórica iniciada accesible y anuncio único de La Voz al recuperar una cadena incompleta. Usa un archivo propio en .godot con el ID del proceso.
+
+También se comprobaron los recorridos reales de la primera tanda de Albor y su investigación completa, incluidas nota, acompañamiento, confrontación y cierre. Se mantienen las advertencias heredadas de objetos sin liberar al cerrar algunas herramientas headless; la importación y las capturas gráficas se revisan aparte.
+
+Fuera de este bloque: misiones de Riscabruna, nombres/diálogos/recompensas aún abiertos, etapas aisladas, marcadores geográficos pendientes y economía. No se sustituyen por contenido inventado.

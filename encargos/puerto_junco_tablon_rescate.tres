@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_encargo")
 id = &"puerto_junco_tablon_rescate"
-titulo = "Rescate del jefe pesquero"
+titulo = "Rescata al jefe pesquero"
 oferta = "El jefe pesquero ha sido secuestrado. Rescátalo y tráelo sano y salvo"
 objetivo = "Pasos del rescate"
 indicacion = "Buscalo río arriba y volvé con él a Puerto Junco."

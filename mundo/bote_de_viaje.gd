@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func _actualizar() -> void:
-	_zona.disponible = not _viajando and (habilitado_por == null or Encargos.estado_de(habilitado_por) != Encargos.Estado.DISPONIBLE)
+	_zona.disponible = not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por))
 
 
 func _al_usar(jugador: Jugador) -> void:

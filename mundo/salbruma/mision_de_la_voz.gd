@@ -2,7 +2,7 @@ class_name MisionDeLaVoz
 extends Area3D
 ## Misión dorada "Desenmascara al impostor" (Documento Maestro, 9.3 y 9.4).
 ##
-## Al entregar La última marea, La Voz la anuncia. Sigue activa durante toda la
+## Al entregar los siete encargos de Junco, La Voz la anuncia. Sigue activa durante toda la
 ## investigación de Puerto Albor y se cierra en intriga_de_albor.gd al vencer al
 ## profeta (9.7, encargo 7).
 ##
@@ -13,7 +13,7 @@ const ROSTRO := preload("res://encargos/puerto_albor_rostro_del_engano.tres")
 
 ## Misión dorada de la investigación.
 @export var mision: Encargo
-## Encargo cuya entrega dispara la visión.
+## Encargo final usado al restaurar una partida. La oferta exige además su cadena previa.
 @export var desencadenante: Encargo
 
 var _anunciando := false
@@ -40,8 +40,8 @@ func _restaurar_mision() -> void:
 		Encargos.desde_diccionario(datos)
 
 
-func _al_cambiar_encargo(encargo: Encargo, estado: int) -> void:
-	if encargo == desencadenante and estado == Encargos.Estado.COMPLETADO:
+func _al_cambiar_encargo(_encargo: Encargo, estado: int) -> void:
+	if estado == Encargos.Estado.COMPLETADO:
 		_anunciar()
 
 
@@ -51,6 +51,9 @@ func _anunciar() -> void:
 	_anunciando = true
 	while Interfaz.ocupada():
 		await get_tree().process_frame
+	if not Encargos.puede_aceptar(mision):
+		_anunciando = false
+		return
 	await Interfaz.dialogo.decir("La Voz", mision.oferta)
 	Encargos.aceptar(mision)
 	Interfaz.dialogo.cerrar()

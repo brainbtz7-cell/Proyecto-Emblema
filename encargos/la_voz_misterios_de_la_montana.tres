@@ -3,8 +3,11 @@
 
 [ext_resource type="Script" path="res://nucleo/encargo.gd" id="1_encargo"]
 
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_albor.tres" id="cadena"]
+
 [resource]
 script = ExtResource("1_encargo")
+cadena_previa = ExtResource("cadena")
 id = &"la_voz_misterios_de_la_montana"
 titulo = "Desentraña los misterios de la montaña"
 de_la_voz = true

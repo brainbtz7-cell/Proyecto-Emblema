@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_encargo")
 id = &"puerto_junco_guardia_emboscada"
-titulo = "Investigar las afueras"
+titulo = "Sospechas en la calma"
 oferta = "Todo ha estado demasiado tranquilo. Me temo lo peor. ¿Podrías investigar el punto marcado en el mapa? Allí suele haber un grupo de Klaimyr"
 objetivo = "Asaltantes de la emboscada"
 indicacion = "Buscá el punto de investigación marcado en el mapa."

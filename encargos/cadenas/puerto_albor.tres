@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="CadenaDeEncargos" format=3]
+[ext_resource type="Script" path="res://nucleo/cadena_de_encargos.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre = "Puerto Albor"
+encargos = Array[StringName]([&"puerto_albor_gruta_olvidada", &"puerto_albor_arena", &"puerto_albor_caparazones", &"puerto_albor_dudas_razonables", &"puerto_albor_testigo_silenciado", &"puerto_albor_echa_luz", &"puerto_albor_rostro_del_engano"])

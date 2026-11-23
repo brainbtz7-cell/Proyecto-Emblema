@@ -29,7 +29,7 @@ func establecer_presencia(presente: bool) -> void:
 
 func _actualizar() -> void:
 	_zona.disponible = visible and _habilitado
-	_globo.visible = _zona.disponible
+	mostrar_conversacion(_zona.disponible)
 
 
 func _al_hablar(jugador: Jugador) -> void:

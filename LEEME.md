@@ -444,3 +444,14 @@ Cada pieza se define en objetos/armaduras/*.tres: ID, nombre, ranura, Defensa, n
 **Pendientes:** PENDIENTES_DOCUMENTACION.md contiene 90 pendientes identificados en el tablero operativo, fuentes, estado, decisiones abiertas y orden propuesto. documentacion/AUDITORIA_PENDIENTES_FUENTES.md conserva los rastros de las 16 fuentes revisadas. Los desbloqueos de misiones se dejaron para el siguiente bloque pedido: ya existen requisitos, y hay que contrastar disponibilidad/visibilidad y partida guardada antes de cambiar el orden.
 
 **Verificación:** las 42 comprobaciones de herramientas/prueba_vida_equipo_natacion.gd comprueban propiedad/ranuras/defensa, restricciones, inventario, descanso cancelable, autoguardado, migración, vida del encuentro anterior y travesía real Albor–Cayo. Usa una partida temporal y piezas solo en memoria para la demostración; no escribe el guardado del jugador. Capturas revisadas desde la cámara de juego. Importación sin errores de compilación. Las advertencias heredadas de cierre de algunas herramientas headless siguen anotadas en el tablero.
+
+
+## Desbloqueo de misiones · 23/11/2026
+
+Junco empieza con **Pesca bajo asedio** y **Mermar sus filas**. Tras entregar ambas se ofrecen defensas/cuero; después investigación, rescate y última marea. Las tres primeras misiones de Albor y la dorada requieren los siete encargos entregados de Junco; la segunda dorada exige los siete de Albor. La investigación conserva Dudas → Testigo → Echa luz → Rostro. Cumplir el objetivo no equivale a entregarlo.
+
+Los globos distinguen oferta (!), objetivo por entregar (marca verde) y conversación (…). El diario muestra misiones aceptadas e historial. La gruta y el bote requieren la misión iniciada. Requisitos y grupos regionales se editan en los recursos de encargos y encargos/cadenas; no hay que modificar el motor para cambiar una cadena.
+
+Continuar conserva misiones, avance y experiencia, incluidas las misiones históricas ya iniciadas. Las ofertas sin aceptar respetan los requisitos actuales; no se regalan antecedentes ni EXP retroactiva. Nueva partida limpia el estado en memoria incluso sin archivo previo; si existe partida, mantiene la confirmación habitual. Para probar el inicio desde cero, elegí Nueva partida solo si querés reemplazar tu partida; para conservarla usá Continuar. Esta revisión no modificó el archivo personal.
+
+Orden completo, compatibilidad y criterios en [MISIONES_DESBLOQUEOS.md](MISIONES_DESBLOQUEOS.md). Prueba reproducible: `godot --path . -s herramientas/prueba_desbloqueos_misiones.gd -- <carpeta_capturas>`. Usa un archivo temporal propio. Pasaron 369 comprobaciones, primera tanda e investigación completa de Albor, movimiento y encargo Uscita. Importación sin ERROR/WARNING; advertencias heredadas de cierre headless registradas en QA-03.

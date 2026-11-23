@@ -3,8 +3,11 @@
 
 [ext_resource type="Script" path="res://nucleo/encargo.gd" id="1_encargo"]
 
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="cadena"]
+
 [resource]
 script = ExtResource("1_encargo")
+cadena_previa = ExtResource("cadena")
 id = &"puerto_albor_echa_luz"
 titulo = "Echa luz sobre tanta oscuridad"
 oferta = "Mostrá la nota al jefe pesquero de Puerto Junco. Con su ayuda, regresá a Albor y hablá con los tres habitantes que bloquean el acceso al líder."

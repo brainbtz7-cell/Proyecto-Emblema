@@ -6,7 +6,7 @@
 script = ExtResource("1_encargo")
 mostrar_objetos_en_inventario = true
 id = &"puerto_junco_pescador_cuero"
-titulo = "Cuero para Puerto Junco"
+titulo = "Equipo para sobrevivir"
 oferta = "Gracias por tu colaboración. ¿Podrás traerme cuero de lagarto armado? Ya es hora de equipar a nuestros guerreros"
 objetivo = "Cuero de lagarto armado"
 indicacion = "Seguí el sendero al noroeste, a las Marismas."

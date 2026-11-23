@@ -120,6 +120,12 @@ func borrar() -> bool:
 	for archivo in [ruta, ruta + ".bak", ruta + ".tmp"]:
 		if FileAccess.file_exists(archivo) and DirAccess.remove_absolute(archivo) != OK:
 			return _informar(false, "No se pudo borrar la partida.")
+	reiniciar_progreso()
+	return _informar(true, "Partida borrada. Empezás de nuevo.")
+
+
+## Nueva partida en memoria, aunque no haya archivo previo. No borra ningún archivo.
+func reiniciar_progreso() -> void:
 	_restaurando = true
 	Encargos.desde_diccionario({})
 	FaunaAnomala.desde_diccionario({})
@@ -128,7 +134,6 @@ func borrar() -> bool:
 	_pendiente = false
 	_bloqueado = false
 	_restaurando = false
-	return _informar(true, "Partida borrada. Empezás de nuevo.")
 
 
 func _leer(archivo: String) -> Dictionary:

@@ -105,10 +105,10 @@ func _actualizar() -> void:
 	var dudas_listas := Encargos.estado_de(DUDAS) == Encargos.Estado.CUMPLIDO
 	_vecino.habilitar(Encargos.puede_aceptar(DUDAS) or _activo(DUDAS) or dudas_listas, _hablar_vecino)
 	# El globo avisa solo cuando hay algo para ofrecer o recibir.
-	_vecino.get_node("Globo").visible = _vecino.visible and not _activo(DUDAS)
+	_vecino.mostrar_marca(DUDAS)
 	var abierto := Encargos.estado_de(LUZ) == Encargos.Estado.COMPLETADO
 	_lider.habilitar(abierto and Encargos.estado_de(ROSTRO) != Encargos.Estado.CUMPLIDO, _hablar_lider, true)
-	_lider.get_node("Globo").visible = abierto and Encargos.puede_aceptar(ROSTRO)
+	_lider.mostrar_marca(ROSTRO)
 	_cuerpo.habilitar(_activo(TESTIGO), _investigar_cuerpo)
 	_cuerpo.get_node("Globo").visible = _cuerpo.visible and not _contado(TESTIGO, &"cuerpo")
 	_nota.habilitar(_activo(TESTIGO) and _contado(TESTIGO, &"sicario") and not _contado(TESTIGO, &"nota"), _leer_nota)
@@ -120,27 +120,27 @@ func _actualizar() -> void:
 	_acompanaba = mostrar_jefe
 	_jefe.habilitar(false, Callable(), mostrar_jefe)
 	var jefe_original := _mundo.get_node("JefePesquero") as DadorDeEncargos
-	if Encargos.estado_de(TESTIGO) != Encargos.Estado.DISPONIBLE:
+	if Encargos.iniciada(TESTIGO):
 		jefe_original.establecer_presencia(not mostrar_jefe)
 	var zona_nota := jefe_original.get_node("NotaDeAlbor") as Interactuable
 	zona_nota.disponible = _activo(LUZ) and not _contado(LUZ, &"jefe")
 	if zona_nota.disponible:
 		jefe_original.get_node("Interactuable").disponible = false
-		jefe_original.get_node("Globo").show()
+		jefe_original.mostrar_conversacion(true)
 
 	for i in _conversaciones.size():
 		var investigar := _activo(DUDAS)
 		_conversaciones[i].disponible = investigar
 		if investigar:
 			_habitantes[i].get_node("Interactuable").disponible = false
-			_habitantes[i].get_node("Globo").visible = not _contado(DUDAS, _clave_habitante(i))
+			_habitantes[i].mostrar_conversacion(not _contado(DUDAS, _clave_habitante(i)))
 	# Quedan frente al portón mientras dura Echa luz; se convence a cada uno una vez.
 	for i in _bloqueadores.size():
 		_bloqueadores[i].habilitar(_activo(LUZ) and not _contado(LUZ, _clave_habitante(i)), _convencer.bind(i), _activo(LUZ))
 	_paso.visible = not abierto
 	_paso.get_node("Colision").set_deferred("disabled", abierto)
 	_actualizar_rivales()
-	if Encargos.estado_de(ROSTRO) >= Encargos.Estado.CUMPLIDO and Encargos.estado_de(MONTANA) == Encargos.Estado.DISPONIBLE:
+	if Encargos.estado_de(ROSTRO) == Encargos.Estado.CUMPLIDO or (Encargos.estado_de(ROSTRO) == Encargos.Estado.COMPLETADO and Encargos.puede_aceptar(MONTANA)):
 		_finalizar.call_deferred()
 
 
