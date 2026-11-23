@@ -216,14 +216,14 @@ func _construir_hud() -> void:
 	_boton(contenido, "Cerrar", _ficha.hide, Vector2(100, 38))
 
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
-		estilo: ManiobrasDeCombate.Estilo, limite := 0) -> void:
+		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null) -> void:
 	_cerrando = false
 	_animador.limpiar()
 	_ultimo_resultado = ""
 	_preparadas_antes = [false, false, false, false]
 	_raton_anterior = Input.mouse_mode
 	_jugador_explorando = protagonista.get_parent() as Node3D
-	if estilo != ManiobrasDeCombate.Estilo.USCITA:
+	if estilo != ManiobrasDeCombate.Estilo.USCITA and ficha == null:
 		# Otros encuentros mantienen sus valores provisionales hasta definir sus fichas v2.
 		if _legado == null:
 			_legado = load("res://interfaz/combate_legacy.tscn").instantiate()
@@ -239,6 +239,9 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var datos := reglas.leer()
+	if ficha != null:
+		datos.enemy = ficha.crear()
+		datos.enemy.species = nombre
 	if _jugador_explorando != null:
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
 		_jugador_explorando.estilo_de_pelea.aplicar_al_duelo(datos, _jugador_explorando.nivel_de_prueba)
@@ -253,17 +256,19 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 func _actualizar() -> void:
 	if motor == null:
 		return
-	var nombres := ["Tu turno", "Turno del Uscita", "Resolviendo", "Victoria", "Derrota"]
+	var nombres := ["Tu turno", "Turno rival", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
 	_lugar.text = arena.entorno.nombre
 	_identidad.text = "Portavoz · Guerrero\n" + str(motor.jugador.datos.variant)
 	_estado_propio.text = motor.estados(motor.jugador)
 	_estado_rival.text = motor.estados(motor.rival)
+	if motor.rival.datos.has("patron"):
+		_estado_rival.text = "Intención · " + motor.intencion_rival() + "\n" + _estado_rival.text
 	_estado_propio.visible = not _estado_propio.text.is_empty()
 	_estado_rival.visible = not _estado_rival.text.is_empty()
 	_resultado.text = motor.ultimo_mensaje
 	_pv_propio.text = "Nivel 2 · PV %d / %d" % [motor.jugador.pv, motor.jugador.datos.hpMax]
-	_pv_rival.text = "%s · Nivel 1\nPV %d / %d" % [motor.rival.datos.species, motor.rival.pv, motor.rival.datos.hpMax]
+	_pv_rival.text = "%s · Nivel %d\nPV %d / %d" % [motor.rival.datos.species, motor.rival.datos.level, motor.rival.pv, motor.rival.datos.hpMax]
 	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax))
 	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax))
 	if _ultimo_resultado != motor.ultimo_mensaje:
@@ -412,13 +417,17 @@ func _empezar_respuesta() -> void:
 	_actualizar()
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
+	var golpes_antes := motor.historial.size()
 	if not motor.responder():
 		_ocupado = false
 		_actualizar()
 		return
 	_actualizar()
-	var golpe: Dictionary = motor.historial.back()
-	await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
+	if motor.historial.size() > golpes_antes:
+		var golpe: Dictionary = motor.historial.back()
+		await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
+	else:
+		await _gestos.alistar(arena.modelo_rival, -.12 if motor.rival.concentrado else .12, motor.intencion_rival(), Color("d6c692"))
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
 	motor.avanzar()

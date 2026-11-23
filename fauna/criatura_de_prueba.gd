@@ -3,6 +3,8 @@ extends CharacterBody3D
 ## Criatura que pasea cerca de su punto de aparición y puede iniciar un combate.
 
 @export_group("Combate de prueba")
+## Perfil del sistema actual. Vacío conserva el encuentro anterior.
+@export var ficha_de_combate: FichaRival
 @export var nombre_de_combate := "Uscita"
 @export_range(1, 100) var vida_de_combate := 13
 @export_range(1, 10) var dano_de_combate := 4
@@ -153,7 +155,7 @@ func entrar_en_combate(jugador: Jugador) -> void:
 	jugador.camara.encuadrar_combate(self)
 	Interfaz.combate.iniciar(
 		jugador.modelo, _modelo, nombre_de_combate, vida_de_combate, dano_de_combate,
-		estilo_de_combate, limite_de_turnos
+		estilo_de_combate, limite_de_turnos, ficha_de_combate
 	)
 	var victoria: bool = await Interfaz.combate.terminado
 	if is_instance_valid(jugador):

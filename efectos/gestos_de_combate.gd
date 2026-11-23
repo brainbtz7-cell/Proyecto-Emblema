@@ -183,6 +183,8 @@ func golpear(
 		else:
 			await estocada(equipada, atacante, blanco, dano, fuerza > 1.0, false, al_impactar)
 		return
+	var pinza := atacante.get_node_or_null("PinzaDerecha") as Node3D
+	var giro_pinza := pinza.rotation.y if pinza != null else 0.0
 	var origen := atacante.position
 	var hacia := blanco.global_position - atacante.global_position
 	hacia.y = 0.0
@@ -193,10 +195,14 @@ func golpear(
 	var espera := 0.16 * fuerza
 	golpe.tween_property(atacante, "position", origen - paso * 0.16 * fuerza, espera).set_trans(Tween.TRANS_SINE)
 	golpe.parallel().tween_property(atacante, "rotation:x", -0.20 * fuerza, espera)
+	if pinza != null:
+		golpe.parallel().tween_property(pinza, "rotation:y", giro_pinza - .55, espera)
 	if atacante is Figura:
 		golpe.parallel().tween_property(atacante, "golpe_de_combate", -0.55 * fuerza, espera)
 	golpe.tween_property(atacante, "position", origen + paso * impulso, 0.11).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	golpe.parallel().tween_property(atacante, "rotation:x", 0.24 * fuerza, 0.11)
+	if pinza != null:
+		golpe.parallel().tween_property(pinza, "rotation:y", giro_pinza + .35, .11)
 	if atacante is Figura:
 		golpe.parallel().tween_property(atacante, "golpe_de_combate", 1.60, 0.11)
 	await golpe.finished
@@ -205,6 +211,8 @@ func golpear(
 	var vuelta := create_tween().set_parallel()
 	vuelta.tween_property(atacante, "position", origen, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	vuelta.tween_property(atacante, "rotation:x", 0.0, 0.25)
+	if pinza != null:
+		vuelta.tween_property(pinza, "rotation:y", giro_pinza, .25)
 	if atacante is Figura:
 		vuelta.tween_property(atacante, "golpe_de_combate", 0.0, 0.25)
 	await _reaccion(blanco, direccion, dano, defendido, fuerza)

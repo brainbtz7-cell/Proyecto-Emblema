@@ -24,7 +24,7 @@
 [ext_resource type="Resource" path="res://encargos/puerto_junco_jefe_defensas.tres" id="22_defensas"]
 [ext_resource type="Resource" path="res://encargos/puerto_junco_pescador_cuero.tres" id="23_cuero"]
 [ext_resource type="PackedScene" path="res://mundo/salbruma/defensa_de_junco.tscn" id="24_acopio"]
-[ext_resource type="PackedScene" path="res://fauna/lagarto_acorazado.tscn" id="25_lagarto"]
+[ext_resource type="PackedScene" path="res://fauna/escarion.tscn" id="25_lagarto"]
 
 [ext_resource type="Script" path="res://mundo/agua_con_pisadas.gd" id="agua_con_pisadas"]
 

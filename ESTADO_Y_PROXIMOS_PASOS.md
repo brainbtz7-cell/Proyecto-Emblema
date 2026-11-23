@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-22.
+Actualizado: 2026-11-23.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -8,7 +8,7 @@ Implementado: primera adaptación Especialista/Uscita con arena 3D separada, mot
 
 Provisional: encuadre del fondo contextual y primera adaptación 3D Klaimyr (el encapuchado queda como alternativa); magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
 
-Pendiente: trasladar asaltantes, capitán y lagarto con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; revisar el plano de entregas de Albor. El guardado remoto se evaluó en la rama de revisión.
+Pendiente: trasladar asaltantes y capitán con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; revisar el plano de entregas de Albor. El guardado remoto se evaluó en la rama de revisión.
 
 Los combates no migrados conservan la versión legacy. El Documento Maestro no está en este repositorio ni se modificó. No se infieren estadísticas de otras especies ni recompensas.
 
@@ -59,3 +59,11 @@ Se implementaron las dos insignias y las ocho alternativas de Bárbaro/Especiali
 El kit está conectado al duelo v2 con Uscita. Siguen pendientes Buey y las habilidades de nivel 4, las pasivas de nivel 3, el balance por arma y la migración de los demás encuentros. La elección gratuita en instructor es una herramienta provisional de validación.
 
 Verificación del kit: 36 comprobaciones deterministas nuevas y 32 del motor anterior, sin fallos. El flujo por botones de las ocho alternativas, la Insignia del Bárbaro, el guardado de técnica, HUD, arena, recorrido y encargo del pescador pasaron. Importación sin ERROR/WARNING.
+
+## Fauna de la ruta actual · 23/11/2026
+
+Decisión del creador: completar hasta Puerto Albor y Cayo, sin ampliar hacia Riscabruna/montañas; Escarión y Krabchio neutrales y cazables voluntariamente, con cifras editables. Se consultaron hábitats y referencias del Maestro v66.
+
+Escarión sustituye al lagarto geométrico en Marismas y Sendero (13 individuos); Krabchio adapta pinzas, paleta y cristales asimétricos en el Cayo (6). Ambos usan el motor v2, el kit del Guerrero y perfiles Resource editables independientes. Intenciones, Guardia y embestida cargada reutilizan los estados y la interrupción existentes. Se conservan claves de encargos/guardado y aparición Anómala. No hay premio nuevo.
+
+Los modelos y patrones son propuestas jugables. Desgarracarnes, Profundidades y Serrabeak esperan a sus hábitats futuros; enemigos humanos conservan su sistema anterior. Próximo trabajo de fauna: revisar estos dos modelos y balance con el creador, y luego ampliar los hábitats antes de introducir especies de montaña. Detalles y pruebas en LEEME.md.

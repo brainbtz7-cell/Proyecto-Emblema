@@ -1,0 +1,84 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://fauna/lagarto_acorazado.tscn" id="base"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Resource" path="res://nucleo/combate/escarion_prueba.tres" id="ficha"]
+
+[sub_resource type="ShaderMaterial" id="piedra"]
+shader = ExtResource("toon")
+shader_parameter/color = Color(0.53, 0.39, 0.25, 1)
+[sub_resource type="ShaderMaterial" id="arena"]
+shader = ExtResource("toon")
+shader_parameter/color = Color(0.70, 0.55, 0.34, 1)
+[node name="Escarion" instance=ExtResource("base")]
+ficha_de_combate = ExtResource("ficha")
+nombre_de_combate = "Escarión"
+[node name="Tronco" parent="Modelo"]
+material_override = SubResource("piedra")
+[node name="PlacaDeLaFrente" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="Cuello" parent="Modelo"]
+material_override = SubResource("piedra")
+[node name="Frente" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="Hocico" parent="Modelo"]
+material_override = SubResource("piedra")
+[node name="Quijada" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralIzquierda1" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralIzquierda2" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralIzquierda3" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralIzquierda4" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralDerecha1" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralDerecha2" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralDerecha3" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaLateralDerecha4" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaDelLomo1" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaDelLomo2" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaDelLomo3" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaDelLomo4" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="PlacaDelLomo5" parent="Modelo"]
+material_override = SubResource("arena")
+[node name="Brazo" parent="Modelo/PataDelanteraIzquierda"]
+material_override = SubResource("piedra")
+[node name="Pie" parent="Modelo/PataDelanteraIzquierda"]
+material_override = SubResource("arena")
+[node name="Brazo" parent="Modelo/PataDelanteraDerecha"]
+material_override = SubResource("piedra")
+[node name="Pie" parent="Modelo/PataDelanteraDerecha"]
+material_override = SubResource("arena")
+[node name="Brazo" parent="Modelo/PataTraseraIzquierda"]
+material_override = SubResource("piedra")
+[node name="Pie" parent="Modelo/PataTraseraIzquierda"]
+material_override = SubResource("arena")
+[node name="Brazo" parent="Modelo/PataTraseraDerecha"]
+material_override = SubResource("piedra")
+[node name="Pie" parent="Modelo/PataTraseraDerecha"]
+material_override = SubResource("arena")
+[node name="Base" parent="Modelo/Cola"]
+material_override = SubResource("piedra")
+[node name="Placa" parent="Modelo/Cola"]
+material_override = SubResource("arena")
+[node name="Centro" parent="Modelo/Cola/Tramo"]
+material_override = SubResource("piedra")
+[node name="Placa" parent="Modelo/Cola/Tramo"]
+material_override = SubResource("arena")
+[node name="Extremo" parent="Modelo/Cola/Tramo/Punta"]
+material_override = SubResource("piedra")
+[node name="Terminal" parent="Modelo/Cola/Tramo/Punta"]
+material_override = SubResource("piedra")
+[node name="Terminal" parent="Modelo/Cola/Tramo/Punta"]
+visible = false
+[node name="Interactuable" parent="."]
+accion = "Cazar Escarión"

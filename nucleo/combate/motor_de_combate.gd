@@ -226,6 +226,8 @@ func estados(actor: Combatiente) -> String:
 		lista.append("Sangrado %d" % actor.sangrado_restante)
 	if actor.ventaja_siguiente:
 		lista.append("Ventaja en el próximo básico")
+	if actor.concentrado:
+		lista.append("Preparado")
 	if actor.desventaja_siguiente:
 		lista.append("Próximo ataque con Desventaja")
 	return " · ".join(lista)
@@ -255,9 +257,30 @@ func responder() -> bool:
 		return false
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = true
-	_resolver_ataque(rival, jugador)
+	match intencion_rival():
+		"Cubrirse":
+			rival.guardia = int(datos.rules.guard.defenseBonus)
+			ultimo_mensaje = str(rival.datos.species) + " se cubre · +%d Defensa" % rival.guardia
+		"Preparar embestida":
+			rival.concentrado = true
+			ultimo_mensaje = str(rival.datos.species) + " prepara una embestida"
+		_:
+			var ventaja := rival.ventaja_ataque
+			if intencion_rival() == "Embestir" and rival.concentrado:
+				rival.ventaja_ataque += 1
+			_resolver_ataque(rival, jugador)
+			rival.ventaja_ataque = ventaja
+			rival.concentrado = false
 	cambiado.emit()
 	return true
+
+func intencion_rival() -> String:
+	var patron: Array = rival.datos.get("patron", [])
+	if patron.is_empty():
+		return "Atacar"
+	var indice := rival.turno if fase == Fase.JUGADOR else maxi(0, rival.turno - 1)
+	var id: String = str(patron[indice % patron.size()])
+	return str({"guardia":"Cubrirse", "carga":"Preparar embestida", "embestida":"Embestir"}.get(id, "Atacar"))
 
 func avanzar() -> bool:
 	if fase != Fase.RESOLVIENDO:

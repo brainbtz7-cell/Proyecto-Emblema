@@ -186,27 +186,22 @@ func _cazar() -> bool:
 	_colocar(rival.global_position + Vector3(1.0, 0, 0))
 	await _fisica(8)
 	await _pulsar("interactuar")
-	var panel: Control = _interfaz.combate._legado
-	if not _verificar(panel.visible, "Combate con Krabchio por interacción"):
+	var panel: Control = _interfaz.combate
+	if not _verificar(panel.visible and panel.motor != null, "Combate actual con Krabchio por interacción"):
 		return false
-	var continuar: Button = panel.get_node("Columna/Continuar")
-	var atacar: Button = panel.get_node("Columna/Acciones/Atacar")
+	# Dados controlados en esta prueba: verifica la integración con el encargo.
+	panel.motor.tirar = func(caras: int) -> int: return caras
 	for i in 24:
-		if not await _esperar(func() -> bool: return continuar.visible or not atacar.disabled, "Turno de combate"):
+		if not await _esperar(func() -> bool: return not panel._ocupado, "Turno de combate"):
 			return false
-		if continuar.visible:
+		if panel.motor.terminado():
 			break
-		var pronostico: Label = panel.get_node("Columna/Senal/Fila/Pronostico")
-		var preparar: Button = panel.get_node("Columna/Acciones/Preparar")
-		if "Embestida" in pronostico.text:
-			await _pulsar("combate_defender")
-		elif not preparar.disabled and ("Coraza" in pronostico.text or "Guardia" in pronostico.text):
-			await _pulsar("combate_preparar")
-		else:
-			await _pulsar("combate_atacar")
-	if not _verificar(panel.get_node("Columna/Cabecera/Estado").text == "Victoria", "Victoria del Krabchio"):
+		panel._atacar.pressed.emit()
+		await _fisica(4)
+	if not _verificar(panel.motor.fase == MotorDeCombate.Fase.VICTORIA, "Victoria del Krabchio"):
 		return false
-	await _pulsar("ui_accept")
+	panel._volver.pressed.emit()
+	await _fisica(24)
 	await _reposo()
 	return true
 

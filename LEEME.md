@@ -393,4 +393,22 @@ Escorpión se activa o desactiva gratis, una vez al inicio del turno, antes de p
 
 Valores provisionales aprobados para probar: curación 6 PV, penetración básica 1, Sangrado 1 PV por activación durante 2 activaciones e Insignia de Bárbaro con +2 al siguiente básico. Editables en nucleo/combate/kit_guerrero_prueba.tres. El CD2 de la Insignia y la escala de Cólera (penetración base + modificador de Fuerza + un punto por dos niveles) siguen siendo convenciones de prueba editables. Las cifras de Furia (+1 Ataque/daño), Guardia de Asta (+2 Defensa) y sus CD se toman de la ficha v16.
 
-El instructor permite cambiar gratuitamente la alternativa para probar este prototipo. El respec completo y su coste en posada siguen pendientes. La clase Guerrero permanece fija. El kit jugable continúa en el encuentro v2 con Uscita; los encuentros que conservan el motor anterior siguen usando sus acciones anteriores.
+El instructor permite cambiar gratuitamente la alternativa para probar este prototipo. El respec completo y su coste en posada siguen pendientes. La clase Guerrero permanece fija. El kit jugable continúa en los encuentros v2 con Uscita, Escarión y Krabchio; los encuentros que conservan el motor anterior siguen usando sus acciones anteriores.
+
+## Fauna del recorrido existente · 23/11/2026
+
+El Documento Maestro v66 aporta los hábitats y referencias. El creador eligió completar el recorrido existente hasta Albor/Cayo, sin ampliar a las montañas, y aprobó Escarión y Krabchio neutrales con valores provisionales editables.
+
+- **Uscita:** Bajíos y Sendero de los Faros, neutral, conserva su encuentro.
+- **Escarión:** Marismas del Caparazón (dos grupos de cinco) y Sendero de los Faros (tres). Reemplaza al lagarto provisional mediante una escena heredada, con placas ocres y cola sin maza. El grupo y el encargo conservan sus claves antiguas para no romper guardados.
+- **Krabchio:** seis en el Cayo de Salcristal. Pinza trituradora derecha más grande, pinza izquierda estrecha y cristales prismáticos rosa/celeste/blanco concentrados en el costado posterior derecho. La asimetría no se invierte al girar.
+
+Acercarse no inicia combate: **E → Cazar**. Ambos usan la misma arena, kit del Guerrero y retorno que Uscita. Sus intenciones aparecen en el HUD. Escarión alterna Guardia, golpe, carga y embestida con Ventaja; Krabchio alterna Guardia y dos golpes de pinza. Una interrupción existente o crítico puede cancelar la carga. Estos patrones son propuestas de prueba, no canon.
+
+Para ajustar, abrir `nucleo/combate/escarion_prueba.tres` o `krabchio_prueba.tres` en el Inspector: nivel, PV, atributos, defensa base, armadura, precisión, dado, daño fijo y secuencia de acciones. Escarión empieza con nivel 2, 18 PV, armadura 2 y 1d4; Krabchio con nivel 2, 14 PV, armadura 1 y 1d3. Ambos tienen Fuerza 12 (+1 de daño según el motor). Los atributos que no utilizan empiezan en cero. La ficha se asigna a cada especie mediante `ficha_de_combate`. Un perfil vacío mantiene el encuentro anterior.
+
+**Qué es provisional:** las cifras, patrones y las dos adaptaciones geométricas. No se agregaron premios: el cuero y los caparazones solo cuentan para sus encargos activos, como antes. Las apariciones Anómalas y la reposición al volver a poblado se conservan; sus rasgos físicos genéricos siguen pendientes de adaptación canónica. Los humanos mantienen sus encuentros anteriores.
+
+**Pendiente por alcance elegido:** Desgarracarnes hostil, Escarión de las Profundidades y Serrabeak, junto con sus escenarios propios (Praderas/Canteras/Galerías/Cumbre). No aparecen artificialmente en la costa.
+
+Prueba integrada: `godot --path . -s herramientas/prueba_fauna_salbruma.gd -- <carpeta_de_capturas>`. Verifica poblaciones, suelo, neutralidad, E, perfiles, Guardia sin golpe, carga/interrupción, victoria y retorno. También pasaron el kit del Guerrero, reglas v2, movimiento/cámara, encargo Uscita y primera tanda de Albor (botes, arena, cinco caparazones y gruta). Importación sin errores ni advertencias. Las pruebas headless del mundo conservan la advertencia previa de cuatro objetos sin liberar al cerrar; no aparece en la prueba gráfica nueva.

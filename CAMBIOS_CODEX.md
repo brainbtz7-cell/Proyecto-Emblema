@@ -50,3 +50,12 @@ La nueva regla explícita del creador requiere adoptar el estilo con un instruct
 ## 2026-11-23 · Kit del Guerrero de nivel 2
 
 Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompeguardia, Furia Encadenada, Segundo Aliento, Guardia de Asta, Contención y penetración de Punta. Postura Escorpión activa Cólera/Maestría al segundo turno consecutivo. Se agrega Herida/Sangrado renovable, Ventaja/Desventaja de un uso y estados visibles. El instructor equipa una alternativa, guardada por estilo. Las magnitudes abiertas quedan en un recurso editable con valores provisionales aprobados por el usuario. Se excluyen personajes nombrados de la copia ambiental de la arena.
+
+
+## 23/11/2026 · Fauna de la ruta hasta Albor y Cayo
+
+- Escarión en lugar del lagarto provisional: escena heredada, tonos ocres, placas y cola sin maza. Se conserva la clave del encargo de cuero.
+- Krabchio: gris azulado/arena, pinzas desiguales, cristales asimétricos y gesto de pinza.
+- Perfiles FichaRival editables para ambos, conectados al motor v2 sin duplicarlo: Guardia, carga, embestida e intenciones. Caza voluntaria y sin recompensas nuevas.
+- Alcance aprobado: recorrido existente. Fauna de montaña/cavernas queda pendiente; humanos existentes conservados.
+- Prueba nueva de fauna y adaptación de prueba de cinco caparazones. Regresiones del Guerrero, reglas, movimiento, Uscita y Albor verificadas. La escena grande mundo/salbruma/salbruma.tscn solo cambia la referencia del lagarto a Escarión.

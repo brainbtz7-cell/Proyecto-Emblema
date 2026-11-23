@@ -5,17 +5,19 @@
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
 [ext_resource type="PackedScene" path="res://efectos/polvo.tscn" id="polvo"]
 
+[ext_resource type="Resource" path="res://nucleo/combate/krabchio_prueba.tres" id="ficha"]
+
 [sub_resource type="ShaderMaterial" id="mat_caparazon"]
 shader = ExtResource("toon")
-shader_parameter/color = Color(0.86, 0.45, 0.35, 1)
+shader_parameter/color = Color(0.48, 0.57, 0.61, 1)
 
 [sub_resource type="ShaderMaterial" id="mat_claro"]
 shader = ExtResource("toon")
-shader_parameter/color = Color(0.95, 0.74, 0.58, 1)
+shader_parameter/color = Color(0.78, 0.73, 0.60, 1)
 
 [sub_resource type="ShaderMaterial" id="mat_pinza"]
 shader = ExtResource("toon")
-shader_parameter/color = Color(0.78, 0.36, 0.3, 1)
+shader_parameter/color = Color(0.56, 0.61, 0.62, 1)
 
 [sub_resource type="ShaderMaterial" id="mat_ojo"]
 shader = ExtResource("toon")
@@ -63,10 +65,44 @@ size = Vector3(0.8, 0.35, 0.6)
 [sub_resource type="SphereShape3D" id="forma_alcance"]
 radius = 1.0
 
+[sub_resource type="ShaderMaterial" id="mineral_rosa"]
+shader = ExtResource("toon")
+shader_parameter/color = Color(0.85, 0.57, 0.57, 1)
+
+[sub_resource type="CylinderMesh" id="cristal_rosa"]
+material = SubResource("mineral_rosa")
+top_radius = 0.08
+bottom_radius = 0.10
+height = 0.50
+radial_segments = 5
+
+[sub_resource type="ShaderMaterial" id="mineral_azul"]
+shader = ExtResource("toon")
+shader_parameter/color = Color(0.54, 0.71, 0.84, 1)
+
+[sub_resource type="CylinderMesh" id="cristal_azul"]
+material = SubResource("mineral_azul")
+top_radius = 0.08
+bottom_radius = 0.10
+height = 0.50
+radial_segments = 5
+
+[sub_resource type="ShaderMaterial" id="mineral_blanco"]
+shader = ExtResource("toon")
+shader_parameter/color = Color(0.89, 0.86, 0.76, 1)
+
+[sub_resource type="CylinderMesh" id="cristal_blanco"]
+material = SubResource("mineral_blanco")
+top_radius = 0.08
+bottom_radius = 0.10
+height = 0.50
+radial_segments = 5
+
 [node name="Krabchio" type="CharacterBody3D"]
 collision_layer = 8
 collision_mask = 19
 script = ExtResource("animal")
+ficha_de_combate = ExtResource("ficha")
 nombre_de_combate = "Krabchio"
 vida_de_combate = 11
 dano_de_combate = 3
@@ -100,10 +136,12 @@ mesh = SubResource("malla_brazo")
 
 [node name="PinzaIzquierda" type="MeshInstance3D" parent="Modelo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.34, -0.52)
+scale = Vector3(0.85, 0.85, 1.35)
 mesh = SubResource("malla_pinza")
 
 [node name="DedoIzquierda" type="MeshInstance3D" parent="Modelo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.42, -0.6)
+scale = Vector3(0.8, 0.8, 1.35)
 mesh = SubResource("malla_dedo")
 
 [node name="PedunculoIzquierda" type="MeshInstance3D" parent="Modelo"]
@@ -141,10 +179,12 @@ mesh = SubResource("malla_brazo")
 
 [node name="PinzaDerecha" type="MeshInstance3D" parent="Modelo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.34, -0.52)
+scale = Vector3(1.75, 1.45, 1.50)
 mesh = SubResource("malla_pinza")
 
 [node name="DedoDerecha" type="MeshInstance3D" parent="Modelo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.42, -0.6)
+scale = Vector3(1.4, 1.4, 1.45)
 mesh = SubResource("malla_dedo")
 
 [node name="PedunculoDerecha" type="MeshInstance3D" parent="Modelo"]
@@ -183,3 +223,39 @@ accion = "Cazar"
 [node name="Forma" type="CollisionShape3D" parent="Interactuable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("forma_alcance")
+
+[node name="CristalMineral0" type="MeshInstance3D" parent="Modelo"]
+position = Vector3(0.23, 0.815, 0.15)
+scale = Vector3(1, 1.5, 1)
+rotation_degrees = Vector3(8, 0, -8)
+mesh = SubResource("cristal_rosa")
+
+[node name="CristalMineral1" type="MeshInstance3D" parent="Modelo"]
+position = Vector3(0.36, 0.7150000000000001, 0.1)
+scale = Vector3(1, 1.1, 1)
+rotation_degrees = Vector3(8, 37, -8)
+mesh = SubResource("cristal_azul")
+
+[node name="CristalMineral2" type="MeshInstance3D" parent="Modelo"]
+position = Vector3(0.14, 0.665, 0.26)
+scale = Vector3(1, 0.9, 1)
+rotation_degrees = Vector3(8, 74, -8)
+mesh = SubResource("cristal_blanco")
+
+[node name="CristalMineral3" type="MeshInstance3D" parent="Modelo"]
+position = Vector3(0.36, 0.615, 0.24)
+scale = Vector3(1, 0.7, 1)
+rotation_degrees = Vector3(8, 111, -8)
+mesh = SubResource("cristal_rosa")
+
+[node name="CristalMineral4" type="MeshInstance3D" parent="Modelo"]
+position = Vector3(-0.24, 0.52, 0.19)
+scale = Vector3(1, 0.32, 1)
+rotation_degrees = Vector3(8, 148, 12)
+mesh = SubResource("cristal_rosa")
+
+[node name="CristalMineral5" type="MeshInstance3D" parent="Modelo"]
+position = Vector3(-0.33, 0.4975, 0.05)
+scale = Vector3(1, 0.23, 1)
+rotation_degrees = Vector3(8, 185, 12)
+mesh = SubResource("cristal_azul")
