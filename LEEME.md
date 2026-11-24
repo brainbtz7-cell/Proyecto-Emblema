@@ -476,3 +476,10 @@ Las habilidades insignia usan los nombres aprobados por el creador: **Estocada**
 Al llegar a nivel 3, abrí **I → Pasivas** y confirmá una de las dos alternativas del estilo activo. Bárbaro: Furia Ascendente o Piel de Guerra. Especialista: Presión de Palanca o Línea Inmóvil. La pestaña muestra descripción, bloqueo de nivel y confirmación cancelable. La barra de EXP avisa si falta elegir. La elección se autoguarda y no ocupa casilla activa; cada estilo conserva la suya y solo aplica la activa. No se puede reemplazar gratuitamente en esta versión; respec sigue pendiente.
 
 Presión usa el punto de penetración provisional aprobado; Línea deja un único +1 Ataque para el siguiente intento básico. Valores editables en nucleo/combate/pasivas_guerrero_nivel_3.tres. Los efectos actuales se aplican contra Uscita, Escarión y Krabchio; los encuentros humanos esperan su migración de COM-01 y el panel lo informa. Detalles, guardado y pruebas en [GUERRERO_NIVEL_3.md](GUERRERO_NIVEL_3.md). No se subió de nivel ni se modificó la partida personal.
+
+
+## Mejora gráfica general · 23/11/2026
+
+La presentación conserva el 3D pixelado con más definición por defecto: objetivo de 360 píxeles internos de alto y píxel de 2 en la arena. F2/F3 siguen cambiando la definición del mundo. Luz por cuatro bandas, contacto con el suelo mediante oclusión ambiental moderada, sendero menos moteado, materiales propios para madera/teja/revoque, vegetación de contraste controlado y agua con crestas coherentes. También se corrigió el mar blanco que aparecía detrás del Cayo fuera del mapa de alturas.
+
+La paleta naranja del Klaimyr y las mecánicas se conservan. Sin assets externos. La escena Salbruma solo cambia entorno, luz y colores de materiales. Edición, comparación, mediciones y pruebas en [MEJORA_GRAFICA_SALBRUMA.md](MEJORA_GRAFICA_SALBRUMA.md). Seis capturas antes/después en las carpetas CapturasGraficosAntes/Despues contiguas al proyecto. Es una pasada revisable de presentación; modelos y ambientación final continúan pendientes.

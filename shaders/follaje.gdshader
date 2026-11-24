@@ -11,13 +11,13 @@ render_mode specular_disabled;
 // delante de él. Lo publica la cámara; con radio 0 no se abre nada.
 global uniform vec4 protagonista;
 
-uniform vec3 color : source_color = vec3(0.3, 0.56, 0.3);
-uniform vec3 color_claro : source_color = vec3(0.5, 0.72, 0.34);
-uniform vec3 color_oscuro : source_color = vec3(0.2, 0.43, 0.3);
+uniform vec3 color : source_color = vec3(0.32, 0.49, 0.34);
+uniform vec3 color_claro : source_color = vec3(0.56, 0.66, 0.37);
+uniform vec3 color_oscuro : source_color = vec3(0.22, 0.37, 0.30);
 // Tinte propio de cada árbol. Lo elige la arboleda para que no sean todos iguales.
 instance uniform vec3 tinte : source_color = vec3(1.0, 1.0, 1.0);
 // Tamaño, en metros, de cada téxel pintado sobre las hojas.
-uniform float texel = 0.2;
+uniform float texel = 0.32;
 
 group_uniforms viento;
 // Cuánto se desplaza el follaje, en metros.
@@ -80,7 +80,7 @@ void fragment() {
 
 	float grano = azar(floor(posicion_local / texel));
 	float moteado = clamp(1.0 - distancia / alcance_del_moteado, 0.0, 1.0);
-	float mezcla = mira_hacia_arriba * 0.5 + 0.5 + (grano - 0.5) * 0.9 * moteado;
+	float mezcla = mira_hacia_arriba * 0.5 + 0.5 + (grano - 0.5) * 0.45 * moteado;
 
 	vec3 tono = color;
 	if (mezcla > 0.85) {

@@ -7,7 +7,7 @@ extends SubViewportContainer
 @export var posicion_rival := Vector3(2.6, 0, -2.2)
 @export var posicion_camara := Vector3(0, 6.4, 10.8)
 @export var mira := Vector3(0, .7, 0)
-@export_range(1, 8) var tamano_pixel := 3
+@export_range(1, 8) var tamano_pixel := 2
 ## Campo de visión de la cámara del duelo.
 @export var apertura := 38.0
 ## Alcance del decorado copiado, en metros.

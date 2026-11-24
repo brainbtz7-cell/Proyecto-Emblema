@@ -22,6 +22,8 @@ uniform float profundidad_media = 2.0;
 uniform float alcance_de_destellos = 45.0;
 // x/z de la pisada, edad en segundos y fuerza (cero si está libre).
 uniform vec4 ondas[8];
+uniform float intensidad_oleaje : hint_range(0.0,0.2) = 0.065;
+uniform float intensidad_destellos : hint_range(0.0,1.0) = 0.42;
 
 varying vec3 posicion_mundo;
 
@@ -34,10 +36,13 @@ void fragment() {
 	vec2 centro = (celda + 0.5) * TEXEL;
 	float grano = azar(celda);
 
-	float profundidad = posicion_mundo.y - altura_terreno(centro) + (grano - 0.5) * 0.12;
+	// Fuera de la malla finita hay mar abierto, no una prolongación de la altura del borde.
+	vec2 mapa = ((centro-terreno_origen)/terreno_paso+vec2(0.5))/terreno_puntos;
+	bool mar_abierto = mapa.x < 0.0 || mapa.y < 0.0 || mapa.x > 1.0 || mapa.y > 1.0;
+	float profundidad = mar_abierto ? profundidad_media+2.0 : posicion_mundo.y-altura_terreno(centro)+(grano-0.5)*0.08;
 
 	// La espuma avanza y retrocede con un vaivén lento.
-	float vaiven = 0.5 + 0.5 * sin(TIME * 1.4 + grano * 2.0 + (centro.x + centro.y) * 0.15);
+	float vaiven = 0.5 + 0.5 * sin(TIME * 1.1 + centro.x*0.35 + centro.y*0.20);
 	float ancho_de_espuma = 0.05 + 0.1 * vaiven;
 
 	vec3 tono = color_hondo;
@@ -57,11 +62,12 @@ void fragment() {
 		tono = mix(tono, color_de_humedal, mezcla * 0.60);
 	}
 
-	// Destellos: unos pocos téxeles se encienden y cambian varias veces por segundo.
-	float momento = floor(TIME * 3.0);
-	float destello = azar(celda + momento * vec2(17.0, 31.0));
-	if (destello > 0.992 && profundidad >= ancho_de_espuma && length(VERTEX) < alcance_de_destellos) {
-		tono = mix(tono, color_espuma, 0.8);
+	// Las crestas se desplazan juntas; no se encienden píxeles al azar cada fotograma.
+	float ola = sin(centro.x*0.70+centro.y*1.4-TIME) + sin(centro.x*0.31-centro.y*0.38+TIME*0.6)*0.45;
+	tono *= 1.0 + step(0.8,ola)*intensidad_oleaje;
+	float brillo = step(1.1,ola)*step(0.965,grano)*(1.0-smoothstep(15.0,alcance_de_destellos,length(VERTEX)));
+	if (profundidad >= profundidad_orilla) {
+		tono = mix(tono,color_espuma,brillo*intensidad_destellos);
 	}
 
 	if (length(VERTEX) < alcance_de_destellos) {

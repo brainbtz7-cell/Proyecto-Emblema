@@ -7,9 +7,9 @@ render_mode cull_disabled, specular_disabled;
 global uniform vec4 protagonista;
 global uniform vec4 rival_de_combate;
 
-uniform vec3 color_raiz : source_color = vec3(0.36, 0.47, 0.24);
+uniform vec3 color_raiz : source_color = vec3(0.30, 0.39, 0.23);
 uniform vec3 color_hoja : source_color = vec3(0.42, 0.55, 0.28);
-uniform vec3 color_punta : source_color = vec3(0.60, 0.66, 0.35);
+uniform vec3 color_punta : source_color = vec3(0.62, 0.67, 0.37);
 uniform float radio_de_paso = 1.75;
 instance uniform float alcance = 91.0;
 
@@ -52,9 +52,9 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 hoja = mix(color_hoja * 0.81, color_hoja * 1.15, tono_de_mata);
+	vec3 hoja = mix(color_hoja * 0.93, color_hoja * 1.07, tono_de_mata);
 	vec3 tono = mix(color_raiz, hoja, step(0.34, UV.y));
-	ALBEDO = mix(tono, color_punta, step(0.76, UV.y) * 0.52);
+	ALBEDO = mix(tono, color_punta, step(0.82, UV.y) * 0.32);
 	NORMAL = (VIEW_MATRIX * vec4(0.15, 0.97, 0.16, 0.0)).xyz;
 	ROUGHNESS = 1.0;
 }

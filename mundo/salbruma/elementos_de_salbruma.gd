@@ -4,6 +4,7 @@ extends Node3D
 
 @export var terreno: Terreno
 
+const COSTERO := preload("res://shaders/material_costero.gdshader")
 const TOON := preload("res://shaders/toon.gdshader")
 const ROCA := preload("res://shaders/roca.gdshader")
 const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
@@ -30,16 +31,17 @@ func _construir() -> void:
 	for hijo in get_children():
 		remove_child(hijo)
 		hijo.queue_free()
-	_madera = _color(Color("785743"))
-	_madera_clara = _color(Color("a37d58"))
-	_madera_oscura = _color(Color("4f443c"))
+	_madera = _acabado(Color("785743"),0,true)
+	_madera_clara = _acabado(Color("a37d58"),0)
+	_madera_oscura = _acabado(Color("4f443c"),0,true)
 	_piedra = ShaderMaterial.new()
 	_piedra.shader = ROCA
-	_teja = _color(Color("9d5542"))
-	_teja_oscura = _color(Color("744a41"))
-	_marfil = _color(Color("d5bd91"))
-	_verde = _color(Color("82978b"))
+	_teja = _acabado(Color("9d5542"),1)
+	_teja_oscura = _acabado(Color("744a41"),1)
+	_marfil = _acabado(Color("d5bd91"),2)
+	_verde = _acabado(Color("82978b"),2)
 	_vidrio = _color(Color("efa65e"))
+	_vidrio.set_shader_parameter("luz_propia",.16)
 	_cartel = _color(Color("4d4839"))
 
 	_puerto()
@@ -447,6 +449,15 @@ func _soporte(posicion: Vector3, giro := 0.0) -> Node3D:
 	soporte.position = posicion
 	soporte.rotation.y = giro
 	return soporte
+
+
+func _acabado(color: Color, tipo: int, vertical := false) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = COSTERO
+	material.set_shader_parameter("color",color)
+	material.set_shader_parameter("acabado",tipo)
+	material.set_shader_parameter("veta_vertical",vertical)
+	return material
 
 
 func _color(color: Color) -> ShaderMaterial:

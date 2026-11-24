@@ -111,3 +111,11 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - I → Pasivas: dos alternativas según estilo, bloqueo de nivel, confirmación/cancelación y autoguardado. Elección persistente por estilo; solo aplica la activa, sin cambiar clase ni casillas activas, sin respec gratuito. Guardados anteriores dejan la elección pendiente.
 - HUD/ficha muestran pasivas y estados; tarjeta del jugador crece hacia arriba para que postura/pasiva no salgan de pantalla.
 - 40 comprobaciones de reglas y 25 de interfaz, capturas y regresiones. No cambia escenas grandes ni project.godot. Los encuentros humanos todavía no aplican pasivas y siguen en COM-01; el panel lo informa. Informe: GUERRERO_NIVEL_3.md.
+
+
+## 23/11/2026 · Presentación gráfica de Salbruma
+
+- Mayor definición del mundo/arena conservando pixelado y HUD. Luz por cuatro bandas, ambiente costero, bruma y contacto moderado mediante SSAO.
+- Suelo con normales visuales del mapa de alturas y variación más limpia; materiales procedurales originales de madera/teja/revoque, vegetación y rocas de contraste controlado. Ondas de agua coherentes y corrección de la espuma blanca fuera del mapa junto al Cayo.
+- Capturador comparable de seis vistas y mediciones GPU orientativas. Regresiones de movimiento, encargo, arena y 42 de vida/equipo/natación; importación limpia y render gráfico sin errores.
+- Escena grande mundo/salbruma/salbruma.tscn: solo entorno/luz/paleta. Sin cambios de geometría física ni project.godot, sin assets externos ni modificación del guardado personal. Informe: MEJORA_GRAFICA_SALBRUMA.md.

@@ -136,6 +136,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | ART-04 | Parcial | Consolidar referencias aprobadas y clasificar principal/alternativa/reservada; escalas, paletas y materiales de referencia. | BV pendientes |
 | ART-05 | Parcial | Ambientación final de las etapas a partir de planos, con límites naturales, suelo legible y accesos despejados; importar solo assets autorizados y compatibles. | GA; fichas técnicas; pedidos previos |
 | ART-06 | Parcial | Sonidos de natación, fauna, ataques, descanso y entorno; mantener los existentes hasta contar con reemplazos autorizados. | Presentación del prototipo; BV |
+| ART-07 | Primera pasada cerrada | Definición, luz, contacto, suelo/agua, materiales de edificios y vegetación revisados. Seis vistas comparadas y rendimiento local orientativo. Modelos/ambientación finales siguen en ART-01/02/05. Ver MEJORA_GRAFICA_SALBRUMA.md. | Pedido del creador; presentación Godot aprobada |
 
 ## Verificación y continuidad técnica
 

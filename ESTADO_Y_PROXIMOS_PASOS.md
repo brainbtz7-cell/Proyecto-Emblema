@@ -125,3 +125,12 @@ Reglas y edición en GUERRERO_NIVEL_3.md. Se conservan Furia hasta fallo de bás
 40 comprobaciones de reglas y 25 de interfaz; regresiones del kit, equipo/vida/natación, HUD, arena, movimiento y encargo. Capturas en ../CapturasGuerreroNivel3. Importación limpia; advertencias heredadas de cierre headless siguen en QA-03.
 
 Límite expreso: humanos siguen en legacy y no aplican estas pasivas; se informa en el panel de selección. Siguiente frente recomendado: migrar encuentros humanos a v2 con sus fichas revisables y conservar las condiciones narrativas, antes de extender N4. Equipo/economía y etapas aisladas siguen pendientes. No se modificaron documentos maestros, escenas grandes ni project.godot.
+
+
+## Pasada gráfica general · 23/11/2026
+
+Atendido el pedido de mejorar los gráficos conservando 3D pixelado y Salbruma costera. Más definición por defecto (360 de alto interno; arena píxel 2), cuatro bandas de luz, ambiente/sol y contacto por SSAO moderado, suelo de variación más limpia, materiales originales de madera/teja/revoque, vegetación menos moteada y agua con crestas coherentes. Corregida la espuma blanca fuera del mapa finito detrás del Cayo. No se rediseña al Klaimyr ni se importan assets.
+
+Seis vistas reales comparadas, medición local orientativa y ejecución gráfica sin errores. Movimiento/cámara/colisiones, encargo de siete Uscita, arena/retorno/derrota y 42 comprobaciones de equipo/vida/natación verificadas. Importación y lanzador limpios; QA-03 conserva la advertencia heredada de cierre headless. Detalles y controles en MEJORA_GRAFICA_SALBRUMA.md; capturas en ../CapturasGraficosAntes y ../CapturasGraficosDespues.
+
+Escena grande mundo/salbruma/salbruma.tscn: solo cambios de entorno, luz y colores. Sin cambios a project.godot, geometría física, tamaños, progresión o partida personal. Los modelos definitivos y la distribución final siguen en ART-01/02/05. Próximos frentes de gameplay (humanos v2, equipo, N4 y etapas) continúan pendientes de elección; esta pasada no los inicia.

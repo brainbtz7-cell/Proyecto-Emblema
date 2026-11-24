@@ -28,6 +28,15 @@ uniform float alto_de_franja = 1.1;
 uniform float pendiente_de_roca = 0.85;
 
 varying vec3 posicion_mundo;
+uniform float intensidad_manchas : hint_range(0.0,0.15) = 0.045;
+
+float mancha_suave(vec2 p) {
+	vec2 celda = floor(p);
+	vec2 f = fract(p);
+	f = f*f*(3.0-2.0*f);
+	return mix(mix(azar(celda),azar(celda+vec2(1.0,0.0)),f.x),
+		mix(azar(celda+vec2(0.0,1.0)),azar(celda+vec2(1.0,1.0)),f.x),f.y);
+}
 
 void vertex() {
 	posicion_mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -44,6 +53,9 @@ void fragment() {
 		altura_terreno(centro + vec2(medio_paso, 0.0)) - altura_terreno(centro - vec2(medio_paso, 0.0)),
 		altura_terreno(centro + vec2(0.0, medio_paso)) - altura_terreno(centro - vec2(0.0, medio_paso)));
 	float pendiente = length(desnivel) / terreno_paso;
+	// Suaviza solo la luz a partir del relieve publicado; no cambia malla ni colisiones.
+	vec3 normal_suelo = normalize(vec3(-desnivel.x/terreno_paso,1.0,-desnivel.y/terreno_paso));
+	NORMAL = normalize((VIEW_MATRIX*vec4(normal_suelo,0.0)).xyz);
 
 	// El grano mueve un poco los límites para que no queden líneas perfectas.
 	float h = altura + (grano - 0.5) * 0.2;
@@ -59,20 +71,25 @@ void fragment() {
 		tono = franja < 2.0 ? color_pasto_claro : (franja < 5.0 ? color_pasto : color_pasto_oscuro);
 		// Una línea más oscura al empezar cada franja marca las curvas de nivel.
 		if (fract(nivel) < 0.16 && franja > 0.0) {
-			tono = franja < 2.0 ? color_pasto : color_pasto_oscuro;
+			tono = mix(tono,franja < 2.0 ? color_pasto : color_pasto_oscuro,0.38);
 		}
-		if (grano > 0.95) {
-			tono = mix(tono, color_pasto_claro, 0.5);
+		if (grano > 0.985) {
+			tono = mix(tono, color_pasto_claro, 0.22);
 		}
 	}
 	if (pendiente + (grano - 0.5) * 0.25 > pendiente_de_roca && h > altura_arena_mojada) {
 		tono = grano > 0.45 ? color_roca : color_roca_oscura;
 	}
+	tono *= 1.0 + (mancha_suave(centro*0.22)-0.5)*intensidad_manchas;
 	if (dibujar_caminos && altura > 0.02) {
 		vec2 posicion_en_mapa = (centro - terreno_origen) / terreno_paso;
 		float cobertura = texture(mascara_camino, (posicion_en_mapa + 0.5) / terreno_puntos).r;
-		float borde = smoothstep(0.17, 0.78, cobertura + (grano - 0.5) * 0.33);
-		tono = mix(tono, grano > 0.68 ? color_camino_claro : color_camino, borde);
+		float borde = smoothstep(0.17, 0.78, cobertura + (grano - 0.5) * 0.16);
+		// Manchas agrupadas en vez de confeti de téxeles: el sendero se lee desde lejos.
+		float desgaste = smoothstep(0.40,0.78,mancha_suave(centro*0.72))*0.62;
+		vec3 camino = mix(color_camino,color_camino_claro,desgaste);
+		camino *= (1.0 - cobertura*(1.0-cobertura)*0.16) * (grano > 0.94 ? 1.08 : 1.0);
+		tono = mix(tono,camino,borde);
 	}
 
 	ALBEDO = tono;

@@ -1,7 +1,7 @@
 extends Node
 ## Mantiene el mundo 3D en baja resolución, con píxeles cuadrados y nítidos.
 ##
-## El 3D se dibuja en una imagen pequeña (unos 270 píxeles de alto) y se amplía
+## El 3D se dibuja en una imagen pequeña (unos 360 píxeles de alto) y se amplía
 ## sin suavizado: de ahí sale el aspecto "pixel 3D". La interfaz 2D no se ve
 ## afectada y queda nítida; se amplía en pasos enteros (ver _escalar_interfaz).
 ##
@@ -20,7 +20,7 @@ const ALTOS_INTERNOS: Array[int] = [180, 216, 270, 360, 540]
 const PIXEL_MAXIMO := 10
 
 ## Alto aproximado, en píxeles, de la imagen en la que se dibuja el mundo 3D.
-var alto_interno := 270:
+var alto_interno := 360:
 	set(valor):
 		alto_interno = valor
 		_actualizar()
