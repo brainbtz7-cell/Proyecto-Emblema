@@ -1,12 +1,12 @@
 # Klaimyr · pruebas descartadas
 
-**Estado vigente:** las dos tandas fueron rechazadas por el creador. Además aclaró que las imágenes usadas no son sus diseños correctos para esta adaptación. No reutilizar Bastiones.png ni el concepto del capitán como referencia de este trabajo hasta identificar los archivos correctos con él. La inspección de Blender se detuvo; no se creó otro modelo ni se sustituyeron personajes de campaña.
+**Estado vigente:** las dos tandas fueron rechazadas por el creador. Además aclaró que las imágenes usadas no son sus diseños correctos para esta adaptación. No reutilizar Bastiones.png ni el concepto del capitán como referencia de este trabajo. Después el creador aportó el ZIP correcto y eligió el bandido robusto 12. El trabajo vigente está en BANDIDO_ROBUSTO_ESTUDIO.md; estas pruebas siguen descartadas y no se asignaron a personajes de campaña.
 
 Antecedente: segunda revisión de cuatro adaptaciones 3D editables de la lámina `Bastiones.png` del creador. La Biblia Visual y Razas y Naciones seleccionan el diseño 1 como principal y el 4 como alternativa, en ambos géneros; no se fusionan los diseños ni se incorporan los 2, 3 y 5.
 
 ## Ver los modelos
 
-Abrir **Ver_Modelos_Klaimyr.cmd** en esta carpeta. También se puede abrir `herramientas/galeria_variantes_klaimyr.tscn` en Godot y pulsar F6. La galería es independiente de la campaña y no carga ni modifica la partida personal.
+Para consultar este antecedente descartado, abrir `herramientas/galeria_variantes_klaimyr.tscn` en Godot y pulsar F6. **Ver_Modelos_Klaimyr.cmd ahora abre el estudio vigente del bandido robusto 12.** La galería es independiente de la campaña y no carga ni modifica la partida personal.
 
 - 1–4: aislar una figura; 0: volver a las cuatro.
 - V: alternar tres cuartos, frente, perfil y espalda.

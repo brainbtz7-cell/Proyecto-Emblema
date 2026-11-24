@@ -12,10 +12,10 @@ if errorlevel 1 goto :error
 findstr /C:"ERROR:" "%klaimyr_base%.godot\galeria_importacion.log" >nul
 if not errorlevel 1 goto :error
 if /I "%~1"=="/comprobar" (
-  "%klaimyr_consola%" --headless --path "%klaimyr_proyecto%" res://herramientas/galeria_variantes_klaimyr.tscn --quit-after 5 -- --sin-guardado
+  "%klaimyr_consola%" --headless --path "%klaimyr_proyecto%" res://herramientas/estudio_bandido_robusto.tscn --quit-after 5 -- --sin-guardado
   exit /b
 )
-start "" /D "%klaimyr_proyecto%" "%klaimyr_motor%" --path "%klaimyr_proyecto%" res://herramientas/galeria_variantes_klaimyr.tscn -- --sin-guardado
+start "" /D "%klaimyr_proyecto%" "%klaimyr_motor%" --path "%klaimyr_proyecto%" res://herramientas/estudio_bandido_robusto.tscn -- --sin-guardado
 exit /b 0
 :sin_motor
 echo No se encontro Godot en Codex\Herramientas\Godot_4.7.2.

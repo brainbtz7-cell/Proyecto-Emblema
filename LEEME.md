@@ -284,7 +284,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 - **Los árboles son genéricos:** el documento no describe la vegetación de
   Tierras de Salbruma.
 - **El Portavoz Klaimyr es una primera adaptación 3D revisable** de la referencia aprobada, autorizada el 19/11/2026. Usa cola única, armadura y tridente visual; las animaciones son por nodos y shader. El encapuchado anterior queda en jugador/jugador_encapuchado.tscn. Ver PORTAVOZ_KLAIMYR_3D.md.
-- **Las cuatro variantes Klaimyr están en una galería separada**, como pruebas descartadas; la revisión 2 y las referencias utilizadas fueron rechazadas por el creador. Se espera identificar sus diseños correctos antes de volver a modelar. Todavía no se asignaron a asaltantes, capitán o civiles. Ver MODELOS_KLAIMYR_VARIANTES.md.
+- **Las cuatro variantes Klaimyr están en una galería separada**, como pruebas descartadas; la revisión 2 y las referencias utilizadas fueron rechazadas por el creador. El estudio vigente de la referencia correcta 12 está en BANDIDO_ROBUSTO_ESTUDIO.md. Todavía no se asignaron a asaltantes, capitán o civiles. Ver MODELOS_KLAIMYR_VARIANTES.md.
 - **Los conceptos de personajes de Salbruma son propuestas visuales.**
   Las ilustraciones del protagonista, el jefe pesquero y el capitán Klaimyr
   se guardan como referencias en `arte_fuente/conceptos_personajes_v1/`.
@@ -487,6 +487,12 @@ La paleta naranja del Klaimyr y las mecánicas se conservan. Sin assets externos
 
 ## Galería de pruebas Klaimyr descartadas
 
-**Las dos tandas de esta galería están descartadas.** El creador aclaró que las imágenes utilizadas no corresponden a los diseños que quiere adaptar; el frente espera la identificación de las referencias correctas. Se conservan solo como antecedentes.
+**Las dos tandas de esta galería están descartadas.** El creador aclaró que las imágenes utilizadas no corresponden a los diseños que quiere adaptar; la referencia correcta ya se identificó y el estudio vigente es el bandido robusto 12. Se conservan solo como antecedentes.
 
-Abrí **Ver_Modelos_Klaimyr.cmd** para consultar los cuatro modelos de prueba: principal masculino/femenino y alternativo masculino/femenino. **1–4** aísla cada uno; **0** vuelve al conjunto. **V** cambia entre frente, perfil, espalda y tres cuartos; **S** muestra siluetas; **P** alterna vista de modelado y pixelado del juego. **Espacio** gira, **R** restaura y **Esc** cierra. En Godot, la escena es `herramientas/galeria_variantes_klaimyr.tscn` y se ejecuta con F6. La galería no carga tu partida ni cambia los personajes del mapa. Escenas editables, referencias y pendientes en [MODELOS_KLAIMYR_VARIANTES.md](MODELOS_KLAIMYR_VARIANTES.md).
+Para consultar los cuatro modelos descartados, abrí `herramientas/galeria_variantes_klaimyr.tscn` y pulsá F6. Sus antecedentes están en [MODELOS_KLAIMYR_VARIANTES.md](MODELOS_KLAIMYR_VARIANTES.md).
+
+## Estudio actual · bandido robusto 12
+
+**Ver_Modelos_Klaimyr.cmd** abre el nuevo estudio del bandido de manos vacías elegido por el creador, con piernas y cola. **V** cambia de vista (incluye rostro), **C** oculta el equipo, **M** muestra arcilla, **S** muestra silueta y **P** compara la definición del juego. **Espacio** gira, **R** restablece la vista y **Esc** cierra.
+
+**Abrir_Bandido_en_Blender.cmd** abre el archivo nativo, con anatomía, indumentaria y referencia separadas en colecciones. La forma y el acabado están pendientes de revisión; no hay rig ni animaciones y todavía no reemplaza un NPC. El visor conserva intacta la partida. Fuentes, edición y verificación en [BANDIDO_ROBUSTO_ESTUDIO.md](BANDIDO_ROBUSTO_ESTUDIO.md).

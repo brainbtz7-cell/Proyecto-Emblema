@@ -137,3 +137,12 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 ## 24/11/2026 · Referencia Klaimyr corregida por el creador
 
 Las dos tandas de variantes quedan descartadas. Se autorizó concentrar el trabajo en un modelo orgánico, pero el creador aclaró que las imágenes utilizadas como base no corresponden a sus diseños. Detenida la inspección de Blender del capitán; ningún modelo nuevo o reemplazo de campaña. Se solicitó la ruta/nombre de las referencias correctas. Documentación y pendientes actualizados; sin cambios de mecánicas ni assets originales.
+
+## 24/11/2026 · Estudio Blender del bandido robusto elegido
+
+- ZIP de diseños originales recibido e inventariado; selección explícita del bandido de manos vacías 12. Se corrige la interpretación anatómica: piernas y cola. Referencia intacta y hash de procedencia archivados; ninguna aprobación global de las demás variantes.
+- Una sola pieza de estudio en Blender 5.2.2, con piel corporal fusionada, rostro y extremidades, cola/aletas e indumentaria ocultable. Fuente .blend editable y GLB independiente; no se reutilizan las dos tandas descartadas ni el capitán del colega.
+- Visor Godot para evaluar frente/perfil/espalda/rostro, arcilla, silueta y definición del juego; lanzadores actualizados. Importador conserva COLOR_0 de la piel. Sin rig/animaciones ni integración de campaña; pendiente de revisión visual del creador.
+- Documentación: BANDIDO_ROBUSTO_ESTUDIO.md y estado/pendientes actualizados. Sin cambios a mecánicas, colisiones, guardado, escenas del mundo o project.godot. Sin assets externos, instalaciones ni push.
+
+Verificación: 15 comprobaciones del estudio y sus materiales sin fallos; importación limpia, movimiento/encargo y acceso al visor correctos. Renders y comparación con la referencia en ../EstudioBandidoRobusto.

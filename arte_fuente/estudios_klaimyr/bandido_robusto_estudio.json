@@ -1,0 +1,20 @@
+{
+  "referencia": "Bandido reptiliano de manos vacías.png",
+  "numero_confirmado": 12,
+  "vertices_piel": 92518,
+  "caras_piel": 92332,
+  "objetos_anatomia": 47,
+  "objetos_indumentaria": 10,
+  "altura_exportada": 2.0231075203046203,
+  "minimo": [
+    -0.707761824131012,
+    -0.4711683988571167,
+    0.010047920979559422
+  ],
+  "maximo": [
+    1.3135478496551514,
+    0.9128031134605408,
+    2.0331554412841797
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

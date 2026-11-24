@@ -156,3 +156,13 @@ La nueva adaptación sigue pendiente de revisión visual del creador. No se asig
 El creador rechazó también la revisión 2 y autorizó cambiar a un único modelo orgánico, empezando por rostro/anatomía/silueta. Durante la inspección de herramientas aclaró que las imágenes tomadas como base no son sus diseños correctos. Esa corrección prevalece sobre la selección deducida de Bastiones.png y de la Biblia Visual para este pedido. No modelar a partir de esas imágenes ni del concepto del capitán como alternativa.
 
 Blender 5.2.2 LTS está instalado y se pudo abrir el GLB existente, pero se detuvo la inspección al recibir la corrección. No se creó un modelo nuevo ni se alteró la campaña. Se pidió al creador la ruta/nombre de los archivos correctos; esa identificación es necesaria antes de continuar el frente. Las dos tandas anteriores quedan descartadas y se conservan únicamente como antecedentes. No eliminar ni modificar las referencias originales o el Documento Maestro.
+
+## Klaimyr · referencia correcta recibida y bandido 12
+
+Recibido Emblema_Imagenes_Desde_2026-10-05_Completo.zip (79 originales, con variantes históricas). El creador eligió expresamente **12 · Bandido robusto de manos vacías**. Su anatomía es bípeda con cola; la frase anterior “todos tienen piernas además de colas” describía el diseño y se había interpretado erróneamente como un defecto. Se rectifica esa interpretación. La referencia 12 y su procedencia/hash se conservan junto al estudio; el resto del ZIP no queda aprobado automáticamente.
+
+Nueva pieza en Blender 5.2.2: piel fusionada, volumen abdominal, hocico corto, órbitas/narinas, manos/garras, dos piernas y cola posterior con aleta; indumentaria separada. Archivo nativo editable, exportación GLB y visor independiente con frente/perfil/espalda/rostro, arcilla, siluetas y ocultación de equipo. Ver_Modelos_Klaimyr.cmd abre el estudio vigente; Abrir_Bandido_en_Blender.cmd abre el nativo. Informe: BANDIDO_ROBUSTO_ESTUDIO.md.
+
+Estado: estudio de anatomía/silueta pendiente de revisión visual, no modelo final aprobado. Faltan acabado de escamas, retopología/UV, rig y animación antes de integrarlo en un personaje. No se cambiaron protagonista, NPC, mecánicas, guardado o escenas de campaña. Los antecedentes Bastiones siguen descartados. Siguiente acción: revisar esta única pieza con el creador antes de derivar variantes o animar.
+
+Verificación del estudio: 15 comprobaciones de importación/geometría/materiales/visor sin fallos; importación sin ERROR/WARNING, movimiento y encargo Uscita correctos, lanzador probado. Renders del .blend y capturas Godot revisados. La selección de la referencia está confirmada; la aprobación visual de esta malla sigue pendiente.
