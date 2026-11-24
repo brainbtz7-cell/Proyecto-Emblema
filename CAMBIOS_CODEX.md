@@ -172,3 +172,12 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Verificación: 109/109 del catálogo, importación sin ERROR/WARNING, movimiento y encargo Uscita correctos. Comparación de geometría exportada confirma reducción facial y conservación del cuerpo/equipo/altura/profundidad; primeros planos revisados.
 - Corrección posterior: afinar el hocico con la proporción del Portavoz que usa la partida. Capturado jugador/modelos/portavoz_klaimyr.tscn sin modificarlo. Parámetro ancho_hocico 0.68 para nariz y frente de mandíbula de los dos estudios; se conserva el ancho del cráneo recién corregido.
 - Remate reimportado sin ERROR/WARNING, catálogo 109/109, geometría localizada comprobada y láminas antes/después actualizadas. Fuentes nativas y GLB sincronizados.
+
+## 24/11/2026 · Definición del Portavoz según su diseño
+
+- Comparación con la imagen T frontal correcta: rasgos menos redondeados, menor apertura de ojos, inclinación de cejas y conservación de cara/hocico estrechos.
+- Escamas de bajo relieve en una malla compartida, corona de láminas radiales cerradas en dos capas y pigmentación naranja coherente, con vientre claro y regiones oscuras de hombros/rodillas.
+- Prendas divididas, aros de pecho/cintura, vendas tejidas y nervaduras oscuras. Perfil del Portavoz y módulo de acabado independientes; los demás modelos no se regeneran.
+- Fuentes .blend/GLB y presentación de cinco vistas nativas, comparación y documentación. Estudio pendiente de revisión; sin rig ni integración de campaña. Sin assets externos ni publicación remota.
+- Verificación: cinco renders Blender revisados, construcción/render salida 0, importación final sin ERROR/WARNING y catálogo 109/109. Movimiento y encargo correctos; comparación contra diseño y capturas del modelo final actualizadas.
+- La comparación de siluetas llevó a completar la corona con membrana dentada y nervaduras oscuras entre las puntas, más dos capas interiores de placas; colores propios editables.

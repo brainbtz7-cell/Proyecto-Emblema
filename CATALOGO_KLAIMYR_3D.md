@@ -76,3 +76,7 @@ El creador valoró la reducción, pero pidió afinar específicamente el hocico 
 Se mantienen los anchos cefálicos ya corregidos y se añade `ancho_hocico: 0.68` a ambas piezas. Afinado adicional progresivo hacia la nariz y frente de mandíbula, sin estrechar uniformemente todo el cráneo; incluye narinas y boca para conservar continuidad. El valor 1 mantiene la forma anterior en los demás perfiles. No se copia el equipo ni la anatomía corporal del modelo funcional. Comparaciones en `../AjusteRostrosKlaimyr`, láminas actuales en `../CapturasCatalogoKlaimyr`.
 
 Remate verificado: importación sin ERROR/WARNING y catálogo 109/109. Comparación geométrica antes/después valida la deformación localizada de cara y hocico, con cuerpo/equipo/altura/profundidad conservados. Primeros planos revisados; `comparacion_hocicos.jpg` muestra el afinado respecto de la cabeza ya estrechada, y `comparacion_rostros.jpg` respecto del catálogo inicial. Movimiento y encargo se probaron durante este ajuste; el remate del hocico no cambia sus archivos ni recursos funcionales.
+
+## Definición posterior del Portavoz
+
+Nueva solicitud: comparar con su diseño y definir el modelo de Blender. El Portavoz recibe acabado propio de rostro, escamas superpuestas, corona laminar, prendas y vendas; se conserva la anchura facial corregida. Los demás estudios permanecen iguales. Fuente, comparación, edición y límites en [REFINADO_PORTAVOZ.md](REFINADO_PORTAVOZ.md).

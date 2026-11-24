@@ -11,6 +11,7 @@ from mathutils.bvhtree import BVHTree
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from direccion_klaimyr import Direccion
+import refinar_portavoz
 argumentos_usuario=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 PERFIL=json.loads(Path(argumentos_usuario[argumentos_usuario.index('--perfil')+1]).read_text(encoding='utf-8')) if '--perfil' in argumentos_usuario else {}
 DIRECCION=Direccion(PERFIL)
@@ -224,7 +225,7 @@ for lado in [-1,1]:
     ovalo('Pomulo',(lado*.40,-.39,3.92),(.36,.43,.22),PIEL,True)
     ovalo('Parpado inferior',(lado*.405,-.525,3.985),(.31,.18,.105),PIEL,True)
     ceja = ovalo('Arco orbital',(lado*.335,-.50,4.115),(.48,.33,.155),PIEL,True)
-    ceja.rotation_euler.y = -lado*.10
+    ceja.rotation_euler.y = -lado*PERFIL.get('ceja_inclinacion',.10)
     ovalo('Hombro',(lado*.81,.0,3.03),(.66,.71,.71),PIEL,True)
     ovalo('Brazo',(lado*.97,-.015,2.76),(.58,.59,.80),PIEL,True)
     ovalo('Codo',(lado*1.06,-.025,2.44),(.43,.46,.45),PIEL,True)
@@ -391,6 +392,8 @@ def semilla(celda):
     return cache[clave]
 
 def tono_piel(p):
+    if PERFIL.get('acabado_portavoz'):
+        return refinar_portavoz.pigmento(p,DIRECCION)
     escala = .145
     c = [math.floor(v/escala) for v in p]
     menor,marca = 1e10,0
@@ -430,6 +433,8 @@ def tono_piel(p):
 
 # Escamas en bajo relieve sobre frente y pómulos, integradas a la piel de escultura.
 def detalle_facial(p):
+    if PERFIL.get('acabado_portavoz'):
+        return 0
     if p.z<3.68:
         return 0
     z_original=3.53+(p.z-3.53)/.82
@@ -558,6 +563,7 @@ ROPA.append(curva('Hebilla del cinturon',[(-.16,-.97,1.925),(.16,-.97,1.925),(.1
 ROPA.append(curva('Aguja de hebilla',[(0,-.994,1.935),(0,-.994,2.09)],.015,METAL))
 
 DIRECCION.finalizar(globals())
+refinar_portavoz.construir(globals())
 
 # Colecciones y archivo nativo: la indumentaria se puede ocultar sin borrar piel.
 coleccion_anatomia = bpy.data.collections.new('01_Anatomia')

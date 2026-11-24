@@ -192,3 +192,11 @@ Verificación de esta corrección: catálogo 109/109, importación limpia, movim
 Última indicación: el hocico seguía ancho; usar el Portavoz activo en el juego como referencia. Se identifica la escena funcional jugador/modelos/portavoz_klaimyr.tscn y se captura su rostro. Se conserva el ancho de cráneo corregido y se afina localmente nariz/mandíbula con ancho_hocico 0.68 en ambos perfiles. El modelo funcional permanece intacto. Ver CATALOGO_KLAIMYR_3D.md.
 
 Remate final reimportado sin ERROR/WARNING, catálogo 109/109 y geometría localizada comprobada. Comparaciones actualizadas en ../AjusteRostrosKlaimyr/comparacion_hocicos.jpg y comparacion_rostros.jpg. Fuentes nativas y GLB sincronizados.
+
+## Portavoz · definición contra la referencia frontal
+
+Pedido siguiente: comparar el diseño del Portavoz con el modelo Blender y definirlo más. Acabado propio solo del Portavoz: mejillas/mandíbula menos redondas, ojos más oblicuos, corona laminar radial en dos capas, más de 1100 escamas con relieve controlado, naranja sin manchas de camuflaje, regiones oscuras en hombros/rodillas, paño dividido, aros y vendas. Nativo y GLB actualizados; otros doce modelos y campaña conservados. Informe rector: REFINADO_PORTAVOZ.md; vistas del nativo y comparación en ../RefinadoPortavoz. Continúa sin rig/UV finales y pendiente de revisión visual, sin sustitución funcional.
+
+Verificación: cinco renders nativos revisados, construcción/render salida 0; importación final sin ERROR/WARNING y catálogo 109/109. Movimiento/encargo correctos durante el refinado. Comparación de diseño y rostro, capturas Godot y láminas actualizadas. Siguiente paso: revisión visual del creador antes de preparar rig o extender el acabado a otros diseños.
+
+La comparación final incorpora además la membrana dentada de la corona ilustrada, con borde/nervaduras oscuros y dos capas de placas interiores; no solo puntas separadas. Colores de membrana y borde editables en el perfil.

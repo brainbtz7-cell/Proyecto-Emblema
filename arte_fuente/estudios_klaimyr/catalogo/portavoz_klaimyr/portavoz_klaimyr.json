@@ -4,20 +4,20 @@
   "referencia": "Portavoz reptiliano en pose T frontal.png",
   "numero_confirmado": 0,
   "perfil": "portavoz_klaimyr",
-  "vertices_piel": 132596,
-  "caras_piel": 131826,
-  "objetos_anatomia": 57,
-  "objetos_indumentaria": 19,
-  "altura_exportada": 2.296524118632078,
+  "vertices_piel": 130060,
+  "caras_piel": 129341,
+  "objetos_anatomia": 68,
+  "objetos_indumentaria": 11,
+  "altura_exportada": 2.2706135027110577,
   "minimo": [
     -0.7022718191146851,
-    -0.4937257468700409,
+    -0.5011935234069824,
     0.011840272694826126
   ],
   "maximo": [
     1.3135478496551514,
-    0.8912708759307861,
-    2.3083643913269043
+    0.8964386582374573,
+    2.282453775405884
   ],
   "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
 }

@@ -18,6 +18,15 @@ class Direccion:
         tabla={'Piel arena':'piel','Vientre y membranas':'vientre','Chaleco de cuero':'cuero','Faja granate':'tela','Crestas oseas':'sombra','Membrana':'aleta','Placas de armadura':'armadura'}
         return self.color(tabla.get(nombre,''),defecto)
     def masa(self,nombre,pos,dim,unir):
+        if self.p.get('acabado_portavoz'):
+            if nombre in ['Orbita','Ojo_-1','Ojo_1','Iris_-1','Iris_1','Pupila_-1','Pupila_1']:
+                dim=(dim[0],dim[1],dim[2]*self.p.get('ojo_apertura',.72))
+            rasgos={'Mejilla':((math.copysign(.39,pos[0]),-.27,3.90),(.30,.48,.44)),
+                    'Pomulo':((math.copysign(.37,pos[0]),-.40,3.98),(.32,.40,.20)),
+                    'Hocico':((0,-.58,3.87),(.88,.67,.32)),
+                    'Mandibula':((0,-.44,3.65),(.80,.73,.26)),
+                    'Menton':((0,-.53,3.55),(.52,.49,.18))}
+            if unir and nombre in rasgos:pos,dim=rasgos[nombre]
         if not self.activa or not unir:return pos,dim
         pos=list(pos);dim=list(dim)
         tipo=self.p['cuerpo']
