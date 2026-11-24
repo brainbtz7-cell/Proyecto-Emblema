@@ -779,9 +779,9 @@ func _victoria_v2(escena: Node, jugador: CharacterBody3D) -> bool:
 		panel._accion("atacar")
 	if panel.motor.fase != MotorDeCombate.Fase.VICTORIA:
 		return false
-	panel._cerrar()
-	panel._cerrar()
-	await create_timer(.3).timeout
+	var fin := Time.get_ticks_msec() + 4000
+	while root.get_node("Interfaz").ocupada() and Time.get_ticks_msec() < fin:
+		await process_frame
 	return not panel.visible
 
 func _encargo_v2(escena: Node, jugador: CharacterBody3D) -> bool:

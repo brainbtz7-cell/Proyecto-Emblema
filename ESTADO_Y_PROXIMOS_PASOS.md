@@ -105,3 +105,12 @@ Siguiente frente propuesto, aún sin implementar: fuentes reales de equipo y cic
 Atendido el defecto de orejas invisibles desde atrás: aletas cefálicas cerradas con canto, bisel, dorso, tres puntas y nervaduras; contorno del cráneo con más segmentos. Referencia aprobada y paleta naranja conservadas. No cambia el pixelado global ni las mecánicas. Escena de arte regenerada y fuente reproducible actualizada; informe en PORTAVOZ_KLAIMYR_3D.md.
 
 Verificados siete ángulos de presentación, exploración y arena v2, 14 comprobaciones del personaje, movimiento/cámara y encargo Uscita. Importación limpia y partida personal intacta. ART-01 continúa parcial: proporciones/acabado general, vestuario y futuro rig aún admiten revisión. El siguiente frente de gameplay sigue siendo adquisición de equipo o Guerrero N3/N4, según decisión del creador; este retoque no inicia esos sistemas.
+
+
+## Victoria automática y descanso · 23/11/2026
+
+Implementado el pedido: victorias sin botón de confirmación, cierre común para arena v2/encuentros anteriores, enemigo retirado y bajas persistentes hasta el descanso. Las manadas dejan de reponerse por entrar al poblado; descanso confirmado en Junco/Albor cura y repone comunes, incluso con vida completa. No se resucitan rivales únicos de misiones completadas. Se preservan claves de EXP y premios únicos. La derrota no cambia.
+
+Decisión nueva del creador: nombres de insignia **Estocada** (Especialista) y **Tajo descendente** (Bárbaro). Botones, fichas y ensayo actualizados; nombres exportados en KitGuerrero. No hay cambios de efectos ni clase.
+
+38 comprobaciones integradas nuevas sin fallos; 48 de HUD y 36 de kit correctas, movimiento y encargo Uscita verificados. Capturas reales de ambos nombres y descanso en ../CapturasCicloCombateDescanso. Investigación completa de Albor y arena v2 (victoria, retorno, derrota/reintento) también correctas. Importación sin ERROR/WARNING; advertencias heredadas de cierre headless siguen en QA-03. Ver COMBATE_V2_GODOT.md para persistencia/configuración y LEEME para uso. Sin tocar la partida personal, escenas grandes ni project.godot. Próximos frentes de equipo, progresión y mapas siguen pendientes de elección.

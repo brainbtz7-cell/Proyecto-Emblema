@@ -95,3 +95,11 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Reemplazadas las placas cefálicas abiertas por dos aletas cerradas: visibles desde atrás sin alterar shaders compartidos. Bisel, canto, nervaduras y silueta de tres puntas; cráneo de contorno más definido. Paleta naranja conservada.
 - Fuente procedural y escena de arte jugador/modelos/portavoz_klaimyr.tscn regeneradas. Sin modificaciones a escenas de mundo, project.godot, guardado o lógica de combate.
 - Visor ampliado a siete ángulos; prueba de personaje comprueba cierre/orientación/espesor de las orejas y aísla el gesto heredado del controlador moderno de armas. 14 comprobaciones sin fallos; arena v2, movimiento y encargo correctos. Importación sin ERROR/WARNING y capturas de juego revisadas.
+
+
+## 23/11/2026 · Victoria automática, reposición al descansar y nombres de insignia
+
+- Al ganar, retorno automático tras la animación/pausa configurable, sin botones de victoria. Cierre compartido para v2 y legado con premios/señal únicos; enemigo oculto y retirado.
+- Bajas por punto de manada integradas en el guardado existente. Entrar al poblado deja de reponer; confirmar descanso en Junco/Albor cura y repone comunes, incluso con vida completa. Cancelar no cambia nada; únicos de misión conservan progreso.
+- Nombres aprobados: Estocada y Tajo descendente, editables en KitGuerrero, usados en HUD/fichas/configuración/ensayo sin alterar efectos.
+- Prueba integrada de 38 comprobaciones y capturas de ambos estilos. Regresiones adaptadas al retorno automático. HUD 48 y kit 36 sin fallos; movimiento, encargo, arena e investigación completa de Albor verificados. Importación sin ERROR/WARNING. No se modifican escenas grandes ni project.godot.

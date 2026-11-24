@@ -322,8 +322,9 @@ func _resolver(resultado: String, relato: String, victoria: bool, caido: Node3D 
 	_senal.hide()
 	_acciones.hide()
 	_detalle.hide()
-	_continuar.show()
-	_continuar.grab_focus()
+	_continuar.visible = not victoria
+	if not victoria:
+		_continuar.grab_focus()
 	if victoria:
 		victoria_confirmada.emit()
 
@@ -362,6 +363,8 @@ func _danar_rival(dano: int) -> void:
 
 
 func _cerrar() -> void:
+	if not visible or not _resuelto:
+		return
 	cerrado_en = Time.get_ticks_msec()
 	if is_instance_valid(_modelo_caido):
 		_modelo_caido.transform = _reposo_del_caido

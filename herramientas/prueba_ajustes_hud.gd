@@ -152,8 +152,10 @@ func _correr() -> void:
 	panel._actualizar()
 	verificar(panel.motor.fase == MotorDeCombate.Fase.VICTORIA and is_equal_approx(jugador.progreso.porcentaje, xp), "victoria no reiniciable ni premio duplicado")
 	await foto("04_victoria")
-	panel._volver.pressed.emit()
-	await create_timer(.3).timeout
+	var limite_retorno := Time.get_ticks_msec() + 4000
+	while interfaz.ocupada() and Time.get_ticks_msec() < limite_retorno:
+		await process_frame
+	verificar(not panel.visible, "victoria retorna sin confirmación")
 	var encargos: Node = root.get_node("Encargos")
 	encargos.aceptar(LOMOS)
 	for i in LOMOS.cantidad:

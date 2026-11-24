@@ -172,6 +172,9 @@ func entrar_en_combate(jugador: Jugador) -> void:
 	_en_combate = false
 	if not victoria:
 		return
+	hide()
+	if get_parent() is Manada:
+		(get_parent() as Manada).registrar_derrota(clave_de_experiencia)
 	if anomala:
 		var especie := nombre_de_combate.trim_suffix(" Anómalo")
 		FaunaAnomala.registrar_caza(especie)

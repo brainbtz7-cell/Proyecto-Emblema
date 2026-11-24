@@ -99,11 +99,10 @@ func _correr() -> void:
 	comprobar(panel.motor.fase == MotorDeCombate.Fase.VICTORIA, "victoria")
 	var restantes: int = panel.motor.jugador.pv
 	await guardar("05_victoria")
-	panel._cerrar()
-	var plazo_cierre := Time.get_ticks_msec() + 1500
+	var plazo_cierre := Time.get_ticks_msec() + 4000
 	while interfaz.ocupada() and Time.get_ticks_msec() < plazo_cierre:
 		await process_frame
-	comprobar(not panel.visible and not interfaz.ocupada(), "retorno libera controles")
+	comprobar(not panel.visible and not interfaz.ocupada(), "retorno automático libera controles sin pulsar un botón")
 	comprobar(not is_instance_valid(npc.get_ref()), "Uscita derrotado retirado")
 	comprobar(jugador.pv_actuales == restantes and restantes < 27 and restantes > 0, "PV restantes persisten")
 	comprobar(jugador.global_position.distance_to(posicion) < .2, "regreso al mismo punto")

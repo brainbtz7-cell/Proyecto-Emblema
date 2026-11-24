@@ -10,6 +10,9 @@ extends Resource
 @export var duracion_sangrado := 2
 @export var insignia_dano := 2
 @export var insignia_cd := 2
+## Nombres aprobados; compartidos por botones, fichas y selección de habilidades.
+@export var nombre_insignia_especialista := "Estocada"
+@export var nombre_insignia_barbaro := "Tajo descendente"
 ## Cólera añade penetración por modificador de Fuerza y por cada dos niveles.
 @export var colera_por_fuerza := 1
 @export var colera_por_dos_niveles := 1
@@ -29,7 +32,8 @@ const ALTERNATIVAS := {
 }
 
 func habilidad(id: String, slot: int) -> Dictionary:
-	var opcion := {"id": id, "label": str(NOMBRES.get(id, "Insignia del Guerrero")),
+	var nombre := nombre_insignia_especialista if id == "specialist_signature" else nombre_insignia_barbaro if id == "barbarian_signature" else str(NOMBRES.get(id, id.capitalize()))
+	var opcion := {"id": id, "label": nombre,
 		"slot": slot, "actionType": "preparation", "cooldownOwnTurns": 2, "nextBasic": {}}
 	match id:
 		"specialist_signature":

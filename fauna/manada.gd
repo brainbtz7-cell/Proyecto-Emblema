@@ -2,8 +2,7 @@ class_name Manada
 extends Node3D
 ## Reparte animales por una zona y repone los que falten.
 ##
-## La fauna se repone cuando el protagonista vuelve a un poblado
-## (ver mundo/poblado.gd).
+## Las bajas persisten hasta confirmar el descanso en una posada.
 
 ## Escena del animal que aparece.
 @export var animal: PackedScene
@@ -18,8 +17,11 @@ extends Node3D
 @export var altura_maxima := 2.0
 
 
+var _bajas: Dictionary[int,bool] = {}
+
 func _ready() -> void:
 	add_to_group("manadas")
+	add_to_group("persistentes")
 	# El suelo tarda un par de pasos de física en poder consultarse.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -31,7 +33,9 @@ func reponer() -> void:
 	if animal == null:
 		return
 	for n in cantidad:
-		var clave := str(get_path()) + ":" + str(n)
+		if _bajas.has(n):
+			continue
+		var clave := _clave(n)
 		var ocupado := false
 		for vivo in get_children():
 			if vivo is CriaturaDePrueba and not vivo.is_queued_for_deletion() and vivo.clave_de_experiencia == clave:
@@ -80,3 +84,34 @@ func _hay_espacio(sitio: Vector3) -> bool:
 			if distancia.length_squared() < separacion * separacion:
 				return false
 	return true
+
+func _clave(indice: int) -> String:
+	return str(get_path()) + ":" + str(indice)
+
+## Conserva el punto vacío aunque se vuelva al pueblo o se continúe la partida.
+func registrar_derrota(clave: String) -> void:
+	for indice in cantidad:
+		if _clave(indice) == clave:
+			_bajas[indice] = true
+			return
+
+func reponer_tras_descanso() -> void:
+	_bajas.clear()
+	reponer()
+
+func a_diccionario() -> Dictionary:
+	return {"bajas": _bajas.keys()}
+
+func desde_diccionario(datos: Dictionary) -> void:
+	_bajas.clear()
+	var bajas: Variant = datos.get("bajas", [])
+	if bajas is Array:
+		for indice: Variant in bajas:
+			if (indice is int or indice is float) and indice == int(indice) and indice >= 0 and indice < cantidad:
+				_bajas[int(indice)] = true
+	for criatura in get_children():
+		if criatura is CriaturaDePrueba:
+			for indice in _bajas:
+				if criatura.clave_de_experiencia == _clave(indice):
+					criatura.hide()
+					criatura.queue_free()

@@ -10,7 +10,7 @@ const COMUNES := [
 const BARBARO := [
 	["Caimán · básico", [Pose.CAIMAN], 1],
 	["Tigre · ataque doble con Cólera", [Pose.TIGRE], 2],
-	["Insignia · apertura y básico reforzado", [], 2, true],
+	["Tajo descendente · apertura y básico reforzado", [], 2, true],
 	["Golpe Rompeguardia", [Pose.ALZAR], 1, true],
 	["Furia Encadenada", [Pose.GANCHO], 2],
 	["Segundo Aliento", [Pose.BUEY], 0],
@@ -19,12 +19,12 @@ const BARBARO := [
 	["Réplica Salvaje", [Pose.GUARDIA, Pose.GANCHO], 1, true],
 	["Furia Ascendente", [], 2, true],
 	["Piel de Guerra", [Pose.BUEY], 1],
-	["Insignia · básico inmediato de nivel 10", [], 2, true, false, true],
+	["Tajo descendente · básico inmediato de nivel 10", [], 2, true, false, true],
 ]
 const ESPECIALISTA := [
 	["Caimán · doble estocada con Maestría", [Pose.CAIMAN], 2],
 	["Tigre · relevo de postura", [Pose.TIGRE, Pose.ESCORPION], 1],
-	["Insignia · empuje perforante", [Pose.INSIGNIA], 1, true],
+	["Estocada · empuje perforante", [Pose.INSIGNIA], 1, true],
 	["Punta de Palanca", [Pose.PALANCA], 1, false, true],
 	["Guardia de Asta · defensa y siguiente básico", [Pose.GUARDIA], 1, false, false, false, true],
 	["Estocada de Contención", [], 1, false, false, true],
@@ -34,8 +34,8 @@ const ESPECIALISTA := [
 	["Quebranto de Asta", [Pose.GUARDIA, Pose.PALANCA], 1, true, true],
 	["Presión de Palanca", [Pose.PALANCA], 1, false, true],
 	["Línea Inmóvil", [Pose.BUEY], 1],
-	["Insignia · básico inmediato de nivel 10", [Pose.INSIGNIA], 1, true],
-	["Insignia + Punta de Palanca", [Pose.COMBINADA], 1, true, true],
+	["Estocada · básico inmediato de nivel 10", [Pose.INSIGNIA], 1, true],
+	["Estocada + Punta de Palanca", [Pose.COMBINADA], 1, true, true],
 ]
 
 @onready var _figura: FiguraKlaimyr = $Portavoz

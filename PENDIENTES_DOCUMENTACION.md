@@ -49,7 +49,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | EQ-10 | Decisión | Recompensas finales, rareza, límites de capacidad/apilado y comportamiento de objetos desconocidos o retirados del catálogo. La validación básica de guardado existe. | Economía pendiente; implementación |
 | VIDA-03 | Decisión | Precio definitivo del descanso y otros servicios de posada. Por ahora el descanso gratuito está aprobado; no crear una economía implícita. | Pedido actual; M ciudades |
 | VIDA-04 | Definido/parcial | Respec completo en posada de ciudad mayor a cambio de pago; conservar el aprendizaje de estilos y distinguir clase/estilo/carga de habilidades. | PC; M 9.10 |
-| VIDA-05 | Parcial/decisión | Resolver derrota global, recuperación y retorno fuera del origen. El traslado a posada del origen sí está definido; no inferir castigos, pérdida de objetos o muerte permanente. | M 9.2; N |
+| VIDA-05 | Parcial/decisión | Victoria ya retorna automáticamente; derrota mantiene sus opciones. Resolver derrota global, recuperación y retorno fuera del origen. El traslado a posada del origen sí está definido; no inferir castigos, pérdida de objetos o muerte permanente. | M 9.2; N |
 | AGUA-02 | Decisión/escenario | Exploración sumergida y acceso al Bastión: buceo, movimiento vertical, visibilidad y condiciones. La natación actual solo cubre superficie. | GA Bastión; M/ME |
 | AGUA-03 | Parcial | Pulir entrada/salida en todos los muelles, bordes y animaciones; validar límites acuáticos y cámara con los escenarios futuros. | Pedido actual; GA |
 
@@ -69,7 +69,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | COM-10 | Decisión | Core y progresión del Cazador y Mago, abanicos pendientes del Pícaro y desarrollo superior del Clérigo. | M 12.1 |
 | COM-11 | Parcial | Selección inicial de clase/origen y equipo compatible; no permitir cambio de clase dentro de la partida. | M/PC; decisión creador |
 | EXP-01 | Implementado, falta balance | Probar subida regional con 21 encargos, al menos 90 puntos de misiones en ruta prevista, farmeo marginal y ascenso alrededor del último tercio. | M 9.9; ME progresión |
-| EXP-02 | Parcial | Asegurar que cada escenario/encargo futuro configure nivel objetivo, rival, reaparición y exclusión de premio doble en jefes. | M 9.9 |
+| EXP-02 | Parcial | Ruta actual: bajas de manadas persistentes hasta descansar, claves de reaparición y EXP conservadas. Asegurar nivel objetivo, rival, reaparición y exclusión de premio doble en escenarios/encargos futuros. | M 9.9 |
 | EXP-03 | Definido | Conectar las elecciones de nivel que faltan al ascenso, sin otorgar habilidades inventadas por alcanzar niveles altos. | M 9.10; PC |
 
 ## Exploración y contenido regional

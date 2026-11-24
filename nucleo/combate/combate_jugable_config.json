@@ -93,7 +93,7 @@
       {
         "id": "specialist_signature",
         "slot": 1,
-        "label": "Insignia del Guerrero",
+        "label": "Estocada",
         "actionType": "preparation",
         "alwaysEquipped": true,
         "cooldownOwnTurns": 2,

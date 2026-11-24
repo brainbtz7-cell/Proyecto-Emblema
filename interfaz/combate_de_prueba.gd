@@ -8,12 +8,16 @@ signal terminado(victoria: bool)
 @export var reglas: ReglasDeCombate = preload("res://nucleo/combate/reglas_especialista.tres")
 ## Duración de lectura entre resultados, independiente del motor.
 @export var pausa_de_resultado := .65
+## Breve lectura de victoria antes del retorno automático; no requiere confirmación.
+@export_range(0.0, 3.0, .05) var pausa_de_victoria := .45
 ## Aspecto y respuesta animada, independientes de los turnos.
 @export var piel: PielDeCombate = preload("res://interfaz/piel_salbruma.tres")
 
 var _usando_legado := false
 var _premio: Dictionary = {}
 var _victoria_registrada := false
+var _retorno_pendiente := false
+var _encuentro := 0
 
 var cerrado_en := -100000
 var motor: MotorDeCombate
@@ -224,6 +228,8 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	_usando_legado = estilo != ManiobrasDeCombate.Estilo.USCITA and ficha == null
 	_premio = premio
 	_victoria_registrada = false
+	_retorno_pendiente = false
+	_encuentro += 1
 	_cerrando = false
 	_animador.limpiar()
 	_ultimo_resultado = ""
@@ -238,7 +244,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 			_legado = load("res://interfaz/combate_legacy.tscn").instantiate()
 			add_child(_legado)
 			_legado.terminado.connect(_cerrar_legado)
-			_legado.victoria_confirmada.connect(_registrar_victoria)
+			_legado.victoria_confirmada.connect(_al_ganar_legado)
 		arena.hide()
 		_controles.hide()
 		show()
@@ -268,6 +274,7 @@ func _actualizar() -> void:
 		return
 	if motor.fase == MotorDeCombate.Fase.VICTORIA:
 		_registrar_victoria()
+		_programar_retorno()
 	var nombres := ["Tu turno", "Turno rival", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
 	_lugar.text = arena.entorno.nombre
@@ -307,7 +314,7 @@ func _actualizar() -> void:
 	if _ficha.visible:
 		_refrescar_ficha()
 	_reintentar.visible = motor.fase == MotorDeCombate.Fase.DERROTA
-	_volver.visible = motor.terminado()
+	_volver.visible = motor.fase == MotorDeCombate.Fase.DERROTA
 
 func _preparacion_activa(id: String) -> bool:
 	for casilla: int in motor.jugador.preparados:
@@ -475,14 +482,39 @@ func _cerrar() -> void:
 	terminado.emit(ganada)
 
 func _cerrar_legado(ganada: bool) -> void:
+	if _cerrando:
+		return
+	_cerrando = true
 	if ganada:
 		_registrar_victoria()
 	cerrado_en = Time.get_ticks_msec()
 	hide()
 	terminado.emit(ganada)
 
+func _al_ganar_legado() -> void:
+	_registrar_victoria()
+	_programar_retorno()
+
+func _programar_retorno() -> void:
+	if _retorno_pendiente:
+		return
+	_retorno_pendiente = true
+	_ficha.hide()
+	var encuentro := _encuentro
+	# La victoria puede notificarse al impactar: se deja terminar el gesto del ataque.
+	while _ocupado and visible and encuentro == _encuentro:
+		await get_tree().process_frame
+	await get_tree().create_timer(pausa_de_victoria).timeout
+	if encuentro != _encuentro or not visible or _cerrando:
+		return
+	if _usando_legado:
+		if _legado.visible and _legado._victoria:
+			_legado._cerrar()
+	elif motor != null and motor.fase == MotorDeCombate.Fase.VICTORIA:
+		_cerrar()
+
 func _abrir_ficha(propia: bool) -> void:
-	if motor == null:
+	if motor == null or motor.terminado():
 		return
 	_ficha_propia = propia
 	_pestana = 0

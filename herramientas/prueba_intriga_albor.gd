@@ -257,13 +257,12 @@ func _enfrentar_intriga(ruta: String, confrontar: bool) -> bool:
 
 func _ganar_intriga(nombre: String) -> bool:
 	var panel: Control = _interfaz.combate._legado
-	var continuar: Button = panel.get_node("Columna/Continuar")
 	var atacar: Button = panel.get_node("Columna/Acciones/Atacar")
 	var estado: Label = panel.get_node("Columna/Cabecera/Estado")
 	for turno in 24:
-		if not await _esperar(func() -> bool: return continuar.visible or not atacar.disabled, "Turno de " + nombre):
+		if not await _esperar(func() -> bool: return panel._resuelto or not atacar.disabled, "Turno de " + nombre):
 			return false
-		if continuar.visible:
+		if panel._resuelto:
 			break
 		var pronostico: Label = panel.get_node("Columna/Senal/Fila/Pronostico")
 		var preparar: Button = panel.get_node("Columna/Acciones/Preparar")
@@ -275,6 +274,7 @@ func _ganar_intriga(nombre: String) -> bool:
 			await _pulsar("combate_atacar")
 	if not _verificar(estado.text == "Victoria", "Victoria contra " + nombre):
 		return false
-	await _pulsar("ui_accept")
+	if not await _esperar(func() -> bool: return not _interfaz.combate.visible, "Retorno automático de " + nombre):
+		return false
 	await _reposo()
 	return true

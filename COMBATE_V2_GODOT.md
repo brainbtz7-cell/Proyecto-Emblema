@@ -86,3 +86,16 @@ La muestra incluye las activas de niveles 2 y 4, las pasivas de nivel 3 represen
 El duelo jugable de Bajíos conserva la configuración v2, incluidos sus turnos y su equipo de lanza de guerra. La escena de ensayo sirve para evaluar armas y gestos de alternativas antes de sumarlas al combate. Se verificaron 68 combinaciones de arma y secuencia en la muestra, y las pruebas de la lanza en Bajíos.
 
 El mandoble usa un tajo lateral con rotación del torso. El hacha ejecuta un golpe descendente con el filo por delante. Ambos se acercan antes del golpe y completan el arco después del impacto. Los ataques dobles alternan el lado de carga. El tridente tiene un empuje con más carga y balanceo de torso que la estocada de la lanza.
+
+
+## Retorno, reposición y nombres aprobados · 23/11/2026
+
+Pedido actual: al ganar, terminar la animación y volver automáticamente a la aventura. Ya no se muestra Volver al sendero ni Reintentar en la victoria. El adaptador v2 y los encuentros anteriores comparten la programación de retorno; registra el premio una sola vez y emite terminado una vez. La breve pausa visual de victoria es editable en pausa_de_victoria (0,45 s por defecto). Se cierra cualquier ficha abierta al resolver la victoria para no exigir confirmación. Las opciones de derrota mantienen su comportamiento previo.
+
+El enemigo derrotado se oculta y se retira al regresar al mundo. Las manadas registran sus puntos vacíos y los guardan como bajas por escena; entrar al pueblo o continuar ya no las repone. Descansar en cualquiera de las dos posadas cura y repone la fauna y los enemigos comunes de las manadas. También se puede descansar con toda la vida; cancelar no cambia vida ni población. No se resucitan personajes únicos de misiones entregadas. La EXP mantiene sus claves de aparición y reducciones por reaparición.
+
+Nombres aprobados expresamente por el creador: **Estocada** (Especialista) y **Tajo descendente** (Bárbaro). Sustituyen la etiqueta funcional Insignia del Guerrero en el botón, fichas, configuración base y ensayo. Son exportados en kit_guerrero_prueba.tres a través de KitGuerrero para futuras ediciones. No cambian los IDs, costes ni efectos de las habilidades.
+
+Compatibilidad: el registro opcional de bajas se añade al sistema existente de persistentes, sin cambiar la versión del guardado. Una partida antigua sin esos registros inicia sus poblaciones como antes; no se deducen muertes históricas a partir de la EXP. Las nuevas bajas permanecen ausentes tras guardar/continuar hasta descansar. Las pruebas usan archivos propios y no editan la partida personal.
+
+Prueba reproducible: herramientas/prueba_ciclo_combate_descanso.gd, con carpeta opcional de capturas. Comprueba el ciclo en fauna y asaltante, ambos nombres en HUD real, cancelación, vida completa, persistencia y ausencia de duplicados. Capturas: ../CapturasCicloCombateDescanso. Las pruebas de HUD/arena/captura/intriga se adaptan al retorno automático sin pulsar el botón anterior.

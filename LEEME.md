@@ -460,3 +460,12 @@ Orden completo, compatibilidad y criterios en [MISIONES_DESBLOQUEOS.md](MISIONES
 ## Orejas del Klaimyr · 23/11/2026
 
 Las aletas de la cabeza tienen ahora volumen cerrado: siguen visibles al mirar al personaje desde atrás. Se definieron sus tres puntas, cantos y nervaduras, y se suavizó el contorno del cráneo. Conservan naranja y matices cálidos, con el pixelado global sin cambios. La escena sigue siendo una adaptación revisable. Detalles y edición en PORTAVOZ_KLAIMYR_3D.md; prueba visual de siete ángulos con herramientas/ver_portavoz_klaimyr.gd. Se comprobaron también las cámaras reales de exploración y combate.
+
+
+## Ganar, descansar y volver al camino · 23/11/2026
+
+Al ganar un combate volvés automáticamente a explorar al terminar la animación y una breve pausa. El enemigo desaparece; la experiencia y los objetivos se registran una sola vez. La derrota conserva sus opciones anteriores.
+
+La fauna y los enemigos comunes derrotados vuelven al **confirmar Descansar en la posada de Junco o Albor**, aunque ya tengas toda la vida. Entrar al pueblo, cancelar el descanso o continuar la partida no los repone. Los rivales únicos de misiones mantienen sus reglas de progreso. Las bajas nuevas se guardan por manada; las partidas anteriores sin ese dato siguen siendo compatibles.
+
+Las habilidades insignia usan los nombres aprobados por el creador: **Estocada** para Especialista y **Tajo descendente** para Bárbaro. El mismo nombre aparece en el botón y la ficha; se puede editar en el recurso del kit. Detalles y configuración en COMBATE_V2_GODOT.md.
