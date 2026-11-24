@@ -163,3 +163,12 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Visor compartido ampliado para catálogo: selector/teclas, referencia original y apertura en Blender; controles de cámara, arcilla, silueta y equipo reutilizados. Portavoz sin arma funcional fija; las clases/estilos no cambian.
 - Nuevas piezas pendientes de revisión, sin rig ni integración de campaña. Sin modificaciones a escenas de mundo, project.godot, combate o guardado; sin assets externos ni push.
 - Verificación final: 109/109 del catálogo, 15/15 del visor robusto, importación sin ERROR/WARNING; movimiento, encargo Uscita y lanzador correctos. 39 capturas reales y dos láminas; fuentes aprobadas del robusto sin cambios de hash.
+
+## 24/11/2026 · Rostros del Portavoz y del Jefe gris más estrechos
+
+- Solicitud del creador y ampliación posterior de la reducción: −30 % de ancho facial en Portavoz y −32 % en Jefe gris respecto del catálogo inicial.
+- Parámetro `ancho_cara` por perfil, solo para anatomía de cabeza/cuello, sin modificar altura, profundidad, cuerpo o equipo. Fuentes .blend y GLB de esas dos piezas reexportados; los otros once modelos se conservan.
+- Comparación antes/después en ../AjusteRostrosKlaimyr y capturas actualizadas del catálogo. Sin cambios en la campaña ni publicación remota.
+- Verificación: 109/109 del catálogo, importación sin ERROR/WARNING, movimiento y encargo Uscita correctos. Comparación de geometría exportada confirma reducción facial y conservación del cuerpo/equipo/altura/profundidad; primeros planos revisados.
+- Corrección posterior: afinar el hocico con la proporción del Portavoz que usa la partida. Capturado jugador/modelos/portavoz_klaimyr.tscn sin modificarlo. Parámetro ancho_hocico 0.68 para nariz y frente de mandíbula de los dos estudios; se conserva el ancho del cráneo recién corregido.
+- Remate reimportado sin ERROR/WARNING, catálogo 109/109, geometría localizada comprobada y láminas antes/después actualizadas. Fuentes nativas y GLB sincronizados.

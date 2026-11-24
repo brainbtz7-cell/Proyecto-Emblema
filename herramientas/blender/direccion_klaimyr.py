@@ -99,11 +99,18 @@ class Direccion:
         base=1.78*self.p.get('piernas',1)
         if z<=3.30:return base+(z-1.78)*self.p.get('torso',1)
         return base+1.52*self.p.get('torso',1)+(z-3.30)*self.p.get('rostro',[1,1,1])[2]
-    def punto(self,punto):
+    def punto(self,punto,anatomia=False):
         p=Vector(punto)
         t=max(0,min(1,(p.z-3.28)/.34));t=t*t*(3-2*t)
         ancho,largo,_=self.p.get('rostro',[1,1,1])
         p.x*=1+(ancho-1)*t
+        # Ajuste facial independiente: no estrecha armas, ropa ni el cuerpo.
+        if anatomia:
+            p.x*=1+(self.p.get('ancho_cara',1)-1)*t
+            # Afinar el frente del hocico sin juntar ojos ni comprimir el cráneo.
+            frente=max(0,min(1,(-punto.y-.52)/.40))
+            frente=frente*frente*(3-2*frente)
+            p.x*=1+(self.p.get('ancho_hocico',1)-1)*frente*t
         if p.y<-.35:
             p.y+=((p.y+.35)*(largo-1))*t
             p.x*=1-self.p.get('punta_hocico',0)*t*max(0,min(1,(-p.y-.55)/.55))
@@ -136,7 +143,7 @@ class Direccion:
         # Morfología por regiones: piernas, torso y rostro conservan transiciones continuas.
         for o in anatomia+ropa:
             matriz=o.matrix_world.copy();inversa=matriz.inverted()
-            for v in o.data.vertices:v.co=inversa@self.punto(matriz@v.co)
+            for v in o.data.vertices:v.co=inversa@self.punto(matriz@v.co,o in anatomia)
             o.data.update()
     def equipo(self,ctx):
         ropa=ctx['ROPA'];cuero,tela,metal=ctx['CUERO'],ctx['TELA'],ctx['METAL']

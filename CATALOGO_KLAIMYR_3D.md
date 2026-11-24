@@ -60,3 +60,19 @@ Sin assets externos, instalaciones, servicios 3D, compras ni publicación remota
 - Hash Git de la fuente robusta aprobada: `b245b16f25d1bd81b7183b8a897e1f2dcd2774f9`; de su GLB: `5b0ea747db7d33dbfc9ee2ddff1a9a5e6ed31e19`. Ambos idénticos al commit anterior. Solo cambia la ficha de estado a aprobado.
 
 Las capturas y logs son entregables de revisión locales, contiguos al repositorio. La aprobación visual de los otros doce estudios y su preparación para animación siguen pendientes.
+
+## Corrección de ancho facial · 24/11/2026
+
+El creador pidió estrechar la cara del Portavoz y del Jefe gris y luego aumentar esa reducción. Se aplica `ancho_cara` de **0.70** y **0.68**, respectivamente: 30 % y 32 % menos ancho respecto del catálogo inicial. Es un multiplicador independiente del perfil `rostro`, aplicado solo a la anatomía cefálica con transición suave en el cuello. No altera altura/profundidad del rostro, cuerpo, ropa o armas. Valor por defecto 1 para las demás piezas; no se regeneran sus modelos. Fuentes Blender y exportaciones de estas dos entradas actualizadas, con las referencias originales conservadas.
+
+Comparación antes/después y logs de esta corrección en `../AjusteRostrosKlaimyr`; capturas actuales en `../CapturasCatalogoKlaimyr`. Continúan como estudios sin rig.
+
+Verificación de la reducción cefálica: 109/109 comprobaciones del catálogo; importación sin ERROR/WARNING; movimiento y encargo Uscita completados con salida 0. Comparación de posiciones GLB antes/después confirma conservación de altura/profundidad, cuerpo inferior al cuello y equipo, y factores de ancho cefálico 0.70/0.68. Los GLB pueden reordenar vértices al exportar; se comparan coordenadas ordenadas en el espacio del modelo.
+
+### Afinado localizado del hocico
+
+El creador valoró la reducción, pero pidió afinar específicamente el hocico tomando el Portavoz activo en el juego. Se identifica en `jugador/jugador.tscn` → `jugador/modelos/portavoz_klaimyr.tscn`; su hocico tiene ancho 0.23 frente a cráneo 0.39 (aprox. 59 %), en lugar de la proporción casi pareja del estudio inicial. Se capturó ese modelo funcional sin modificarlo: `../AjusteRostrosKlaimyr/PortavozActivo/cabeza_frente.png`.
+
+Se mantienen los anchos cefálicos ya corregidos y se añade `ancho_hocico: 0.68` a ambas piezas. Afinado adicional progresivo hacia la nariz y frente de mandíbula, sin estrechar uniformemente todo el cráneo; incluye narinas y boca para conservar continuidad. El valor 1 mantiene la forma anterior en los demás perfiles. No se copia el equipo ni la anatomía corporal del modelo funcional. Comparaciones en `../AjusteRostrosKlaimyr`, láminas actuales en `../CapturasCatalogoKlaimyr`.
+
+Remate verificado: importación sin ERROR/WARNING y catálogo 109/109. Comparación geométrica antes/después valida la deformación localizada de cara y hocico, con cuerpo/equipo/altura/profundidad conservados. Primeros planos revisados; `comparacion_hocicos.jpg` muestra el afinado respecto de la cabeza ya estrechada, y `comparacion_rostros.jpg` respecto del catálogo inicial. Movimiento y encargo se probaron durante este ajuste; el remate del hocico no cambia sus archivos ni recursos funcionales.

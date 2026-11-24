@@ -184,3 +184,11 @@ El Portavoz usa la referencia T frontal correcta, con piernas y cola, naranja, c
 Los archivos del robusto aprobado se conservan. Las adaptaciones nuevas requieren revisión visual; son estudios sin retopología/UV finales, rig o animaciones, todavía sin sustitución en la campaña. No se introdujo selección de clase/raza ni se tocaron movimiento, cámara, combate, guardado o escenas de mundo. Próximo paso: revisar cada pieza y preparar el rig antes de integrarlas funcionalmente.
 
 Verificación: catálogo 109/109 y visor original 15/15; importación sin ERROR/WARNING, movimiento, encargo Uscita y lanzador correctos. Treinta y nueve capturas y láminas de comparación en ../CapturasCatalogoKlaimyr. Hashes del .blend y GLB del robusto aprobado idénticos a HEAD anterior.
+
+Corrección posterior solicitada: cara del Portavoz y del Jefe gris más estrecha. Tras pedir una reducción mayor, los factores faciales quedan en 0.70/0.68 respecto de las piezas iniciales (−30 %/−32 %), independientes de cuerpo y equipo. Solo esas dos fuentes/GLB se actualizan. Detalles y verificación en CATALOGO_KLAIMYR_3D.md; comparación en ../AjusteRostrosKlaimyr. Sigue pendiente el rig para integrar funcionalmente estos estudios.
+
+Verificación de esta corrección: catálogo 109/109, importación limpia, movimiento y encargo correctos; comparación geométrica y visual confirma el ajuste localizado. Sin cambios en los demás modelos ni en la campaña.
+
+Última indicación: el hocico seguía ancho; usar el Portavoz activo en el juego como referencia. Se identifica la escena funcional jugador/modelos/portavoz_klaimyr.tscn y se captura su rostro. Se conserva el ancho de cráneo corregido y se afina localmente nariz/mandíbula con ancho_hocico 0.68 en ambos perfiles. El modelo funcional permanece intacto. Ver CATALOGO_KLAIMYR_3D.md.
+
+Remate final reimportado sin ERROR/WARNING, catálogo 109/109 y geometría localizada comprobada. Comparaciones actualizadas en ../AjusteRostrosKlaimyr/comparacion_hocicos.jpg y comparacion_rostros.jpg. Fuentes nativas y GLB sincronizados.

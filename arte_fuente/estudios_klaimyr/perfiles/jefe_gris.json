@@ -19,6 +19,8 @@
     1.04
   ],
   "punta_hocico": 0.04,
+  "ancho_cara": 0.68,
+  "ancho_hocico": 0.68,
   "ojo": 1.0,
   "cresta": "barrida",
   "ropa": "tirante",
