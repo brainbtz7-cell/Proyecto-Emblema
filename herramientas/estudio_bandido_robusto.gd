@@ -74,7 +74,7 @@ func _ready() -> void:
 	var capa := CanvasLayer.new()
 	add_child(capa)
 	var titulo := Label.new()
-	titulo.text = "Bandido robusto · referencia 12"
+	titulo.text = "Bandido robusto · refinado de rostro · ref. 12"
 	titulo.position = Vector2(22,18)
 	titulo.add_theme_font_size_override("font_size",23)
 	capa.add_child(titulo)

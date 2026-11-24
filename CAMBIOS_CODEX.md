@@ -146,3 +146,12 @@ Las dos tandas de variantes quedan descartadas. Se autorizó concentrar el traba
 - Documentación: BANDIDO_ROBUSTO_ESTUDIO.md y estado/pendientes actualizados. Sin cambios a mecánicas, colisiones, guardado, escenas del mundo o project.godot. Sin assets externos, instalaciones ni push.
 
 Verificación: 15 comprobaciones del estudio y sus materiales sin fallos; importación limpia, movimiento/encargo y acceso al visor correctos. Renders y comparación con la referencia en ../EstudioBandidoRobusto.
+
+## 24/11/2026 · Rostro del bandido robusto
+
+- Prioridad explícita del creador: acercar el rostro a la referencia 12, conservando la pieza cuya base valoró como más cercana.
+- Hocico y mandíbula con planos más definidos, boca cerrada esculpida sin curvas superpuestas, párpados/pómulos integrados, narinas laterales y ojos ámbar. Escamas faciales con densidad local y bajo relieve; crestas barridas con material mate.
+- Actualizados generador, archivo Blender, GLB y rótulo del visor. Nuevos renders de rostro en color/arcilla y comparación con la base anterior, sin sobrescribir sus capturas. Continúa como estudio pendiente de revisión, sin rig, animaciones o asignación a NPC.
+- No se modifican escenas de mundo, project.godot, combate, colisiones, guardado ni referencias originales. Todo local, sin assets externos ni push.
+
+Verificación del refinado: 15 comprobaciones del visor sin fallos, importación Godot sin ERROR/WARNING, movimiento y encargo correctos; renders de rostro en color y arcilla y comparación con la cámara anterior revisados. La malla continúa pendiente de aprobación visual.

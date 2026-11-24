@@ -3,14 +3,14 @@
 Las masas se fusionan en una piel orgánica editable. La escena conserva una
 colección de anatomía y otra de indumentaria; no contiene animaciones de juego.
 """
-import bpy, math, json, sys
+import bpy, bmesh, math, json, sys
 from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 RAIZ = Path(__file__).resolve().parents[2]
 FUENTE = RAIZ / 'arte_fuente/estudios_klaimyr'
-SALIDA = RAIZ.parent / 'EstudioBandidoRobusto'
+SALIDA = RAIZ.parent / 'EstudioBandidoRobusto_RefinadoRostro'
 FUENTE.mkdir(parents=True, exist_ok=True)
 SALIDA.mkdir(parents=True, exist_ok=True)
 PIELES = []
@@ -49,6 +49,14 @@ def ovalo(nombre, posicion, dimensiones, mat, unir=False):
     objeto.scale = tuple(v*.5 for v in dimensiones)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     objeto.data.materials.append(mat)
+    # Redondeado de planos, no un hocico esférico: conserva aristas anatómicas suaves.
+    if nombre in ['Hocico','Mandibula','Menton']:
+        potencia = .65 if nombre == 'Hocico' else .78
+        for vertice in objeto.data.vertices:
+            for eje in range(3):
+                radio=dimensiones[eje]*.5
+                valor=vertice.co[eje]/radio
+                vertice.co[eje]=math.copysign(abs(valor)**potencia,valor)*radio
     suavizar(objeto)
     if unir:
         PIELES.append(objeto)
@@ -172,11 +180,12 @@ bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 PIEL = material('Piel arena',(.60,.47,.29),.72)
 CREMA = material('Vientre y membranas',(.76,.64,.43),.72)
-HUESO = material('Garras y crestas',(.105,.083,.066),.48)
+HUESO = material('Garras',(.105,.083,.066),.48)
+CRESTA = material('Crestas oseas',(.105,.075,.045),.80)
 CUERO = material('Chaleco de cuero',(.10,.058,.034),.75)
 TELA = material('Faja granate',(.25,.042,.048),.92)
 METAL = material('Hebillas envejecidas',(.30,.21,.105),.42,.55)
-OJO = material('Ojo profundo',(.018,.012,.008),.16)
+OJO = material('Ojo reptiliano',(.26,.105,.018),.22)
 IRIS = material('Iris ambar',(.73,.29,.038),.25)
 PUPILA = material('Pupila',(.003,.002,.001),.2)
 PLIEGUE = material('Pliegue natural',(.26,.18,.11),.8)
@@ -189,17 +198,19 @@ for nombre,pos,dim in [
  ('Pelvis',(0,.025,1.78),(1.39,.94,.83)),
  ('Espalda',(0,.17,2.82),(1.39,.91,1.05)),
  ('Cuello',(0,.015,3.37),(.93,.86,.80)),
- ('Craneo',(0,-.065,3.94),(1.08,.97,1.08)),
- ('Frente',(0,-.18,4.22),(.87,.77,.43)),
- ('Hocico',(0,-.60,3.87),(.92,.73,.47)),
- ('Mandibula',(0,-.51,3.65),(.89,.73,.34)),
- ('Menton',(0,-.58,3.55),(.69,.53,.23)),
+ ('Craneo',(0,-.065,3.94),(1.04,.91,1.02)),
+ ('Frente',(0,-.18,4.22),(.90,.72,.37)),
+ ('Hocico',(0,-.58,3.87),(.94,.65,.41)),
+ ('Mandibula',(0,-.44,3.65),(.94,.75,.29)),
+ ('Menton',(0,-.53,3.55),(.72,.52,.20)),
 ]:
     ovalo(nombre,pos,dim,PIEL,True)
 for lado in [-1,1]:
-    ovalo('Mejilla',(lado*.39,-.32,3.89),(.45,.69,.61),PIEL,True)
-    ceja = ovalo('Arco orbital',(lado*.32,-.48,4.115),(.55,.33,.165),PIEL,True)
-    ceja.rotation_euler.y = -lado*.13
+    ovalo('Mejilla',(lado*.40,-.285,3.89),(.43,.61,.57),PIEL,True)
+    ovalo('Pomulo',(lado*.40,-.39,3.92),(.36,.43,.22),PIEL,True)
+    ovalo('Parpado inferior',(lado*.405,-.525,3.985),(.31,.18,.105),PIEL,True)
+    ceja = ovalo('Arco orbital',(lado*.335,-.50,4.115),(.48,.33,.155),PIEL,True)
+    ceja.rotation_euler.y = -lado*.10
     ovalo('Hombro',(lado*.81,.0,3.03),(.66,.71,.71),PIEL,True)
     ovalo('Brazo',(lado*.97,-.015,2.76),(.58,.59,.80),PIEL,True)
     ovalo('Codo',(lado*1.06,-.025,2.44),(.43,.46,.45),PIEL,True)
@@ -244,10 +255,12 @@ ANATOMIA.append(cuerpo)
 # Órbitas y narinas excavadas en la piel, en vez de ojos o nariz pegados encima.
 for lado in [-1,1]:
     for nombre,pos,dim in [
-        ('Orbita',(lado*.405,-.54,4.055),(.275,.29,.145)),
-        ('Narina',(lado*.255,-.88,3.965),(.105,.18,.075)),
+        ('Orbita',(lado*.405,-.54,4.055),(.245,.27,.126)),
+        ('Narina',(lado*.31,-.846,4.005),(.09,.16,.065)),
     ]:
         cortador = ovalo(nombre,pos,dim,PIEL)
+        if nombre == 'Narina':
+            cortador.rotation_euler=Vector((0,-1,0)).rotation_difference(Vector((lado*.7,-.68,.22)).normalized()).to_euler()
         activar(cuerpo)
         booleano = cuerpo.modifiers.new(nombre,'BOOLEAN')
         booleano.operation = 'DIFFERENCE'
@@ -258,20 +271,25 @@ for lado in [-1,1]:
     normal = Vector((lado*.52,-.85,.035)).normalized()
     centro = Vector((lado*.405,-.52,4.055))
     globo = ovalo('Ojo_'+str(lado),centro,(.19,.19,.172),OJO)
-    iris = ovalo('Iris_'+str(lado),centro+normal*.086,(.095,.021,.103),IRIS)
+    iris = ovalo('Iris_'+str(lado),centro+normal*.086,(.112,.021,.115),IRIS)
     iris.rotation_euler = Vector((0,-1,0)).rotation_difference(normal).to_euler()
-    pupila = ovalo('Pupila_'+str(lado),centro+normal*.098,(.020,.010,.078),PUPILA)
+    pupila = ovalo('Pupila_'+str(lado),centro+normal*.099,(.022,.010,.084),PUPILA)
     pupila.rotation_euler = iris.rotation_euler
     ANATOMIA.extend([globo,iris,pupila])
-    narina = ovalo('Interior de narina',(lado*.255,-.845,3.965),(.070,.075,.045),PLIEGUE)
-    ANATOMIA.append(narina)
 
-ANATOMIA.append(curva('Linea de boca',[(-.40,-.77,3.765),(-.29,-.91,3.748),(0,-.966,3.742),(.29,-.91,3.748),(.40,-.77,3.765)],.012,PLIEGUE))
-ANATOMIA.append(curva('Labio inferior',[(-.37,-.785,3.744),(-.25,-.92,3.715),(0,-.952,3.705),(.25,-.92,3.715),(.37,-.785,3.744)],.022,CREMA))
+# Densidad local de escultura: agrega detalle al rostro sin cambiar el volumen corporal.
+bm=bmesh.new()
+bm.from_mesh(cuerpo.data)
+bmesh.ops.subdivide_edges(bm,edges=[e for e in bm.edges if all(v.co.z>3.30 for v in e.verts)],cuts=1,use_grid_fill=True)
+bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+bm.to_mesh(cuerpo.data)
+bm.free()
+cuerpo.data.update()
+
 for i in range(3):
     y = -.16+i*.28
     z = 4.38-i*.045
-    cresta = tubo('Cresta craneal',[(0,y,z),(0,y+.10,z+.24),(0,y+.29,z+.34)],[.16-i*.012,.105-i*.01,.004],HUESO,16,6)
+    cresta = tubo('Cresta craneal',[(0,y,z),(0,y+.13,z+.23),(0,y+.36,z+.34)],[.16-i*.012,.105-i*.01,.003],CRESTA,16,6)
     cresta.scale.x = .72
     ANATOMIA.append(cresta)
 for lado in [-1,1]:
@@ -315,6 +333,22 @@ for vertice in cuerpo.data.vertices:
             surco+=.015*math.exp(-dz*dz/(.025*.025))
         vertice.co.y += peso*(surco+.008*math.exp(-x*x/.0009))
 cuerpo.data.update()
+# Boca cerrada, esculpida como una depresión suave de la piel en lugar de una ranura abierta.
+for vertice in cuerpo.data.vertices:
+    x,y,z=vertice.co
+    if z<3.55 or y>-.70:
+        continue
+    x_original=x/.945
+    z_original=3.53+(z-3.53)/.82
+    if abs(x_original)>.44:
+        continue
+    nivel=3.758-.035*(abs(x_original)/.43)**1.2
+    ancho=.012
+    surco=math.exp(-((z_original-nivel)/ancho)**2)
+    apoyo=math.exp(-((z_original-(nivel-.022))/.022)**2)
+    peso=max(0,min(1,(-y-.70)/.12))
+    vertice.co.y+=peso*(.008*surco-.0025*apoyo)
+cuerpo.data.update()
 
 # La pigmentación sigue células amplias e irregulares, sin placas flotantes.
 cache = {}
@@ -351,7 +385,54 @@ def tono_piel(p):
     if z > 3.51 and y < -.62:
         crema = max(crema,.95)
     tono = tono.lerp(Vector((.68,.50,.29)),crema)
+    if z>3.53:
+        x_original=x/.945
+        z_original=3.53+(z-3.53)/.82
+        if abs(x_original)<.44 and y<-.70:
+            nivel_boca=3.758-.035*(abs(x_original)/.43)**1.2
+            peso=math.exp(-((z_original-nivel_boca)/.008)**2)*.50
+            tono=tono.lerp(Vector((.20,.115,.055)),peso)
+        if -.89<y<-.72:
+            peso=math.exp(-((abs(x_original)-.31)/.040)**2-((z_original-4.005)/.032)**2)*.75
+            tono=tono.lerp(Vector((.15,.09,.045)),peso)
     return (*tono,1)
+
+# Escamas en bajo relieve sobre frente y pómulos, integradas a la piel de escultura.
+def detalle_facial(p):
+    if p.z<3.68:
+        return 0
+    z_original=3.53+(p.z-3.53)/.82
+    x_original=p.x/.945
+    frente=max(0,min(1,(z_original-4.00)/.13))
+    mejilla=max(0,min(1,(abs(x_original)-.32)/.12))*max(0,min(1,(z_original-3.75)/.12))
+    nariz=max(0,min(1,(z_original-3.94)/.10)) if p.y<-.72 else 0
+    peso=max(frente,mejilla*.85,nariz*.65)
+    distancia_ojo=min((Vector((lado*.405,-.52,4.055))-Vector((x_original,p.y,z_original))).length for lado in [-1,1])
+    peso*=max(0,min(1,(distancia_ojo-.14)/.07))
+    if peso<=0:
+        return 0
+    escala=.085
+    c=[math.floor(v/escala) for v in p]
+    menores=[1e10,1e10]
+    for dx in [-1,0,1]:
+        for dy in [-1,0,1]:
+            for dz in [-1,0,1]:
+                q=(c[0]+dx,c[1]+dy,c[2]+dz)
+                r=semilla(q)
+                d=sum((p[k]/escala-q[k]-(.15+.70*r[k]))**2 for k in range(3))
+                if d<menores[0]:
+                    menores=[d,menores[0]]
+                elif d<menores[1]:
+                    menores[1]=d
+    borde=(math.sqrt(menores[1])-math.sqrt(menores[0]))*escala
+    t=max(0,min(1,borde/.025))
+    t=t*t*(3-2*t)
+    return peso*(-.0015+.0075*t)
+
+normales=[v.normal.copy() for v in cuerpo.data.vertices]
+for vertice,normal in zip(cuerpo.data.vertices,normales):
+    vertice.co+=normal*detalle_facial(vertice.co)
+cuerpo.data.update()
 
 cuerpo.data.materials.clear()
 cuerpo.data.materials.append(PIEL)
@@ -541,7 +622,7 @@ for espacio in bpy.data.screens:
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'bandido_robusto_estudio.blend'))
 
-resumen={'referencia':'Bandido reptiliano de manos vacías.png','numero_confirmado':12,'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
+resumen={'revision_visual':2,'prioridad':'Rostro, elegida por el creador','referencia':'Bandido reptiliano de manos vacías.png','numero_confirmado':12,'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
 (FUENTE/'bandido_robusto_estudio.json').write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
 print('ESTUDIO_GUARDADO',json.dumps(resumen),flush=True)
 argumentos=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []

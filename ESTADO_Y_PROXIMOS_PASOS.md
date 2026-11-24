@@ -166,3 +166,11 @@ Nueva pieza en Blender 5.2.2: piel fusionada, volumen abdominal, hocico corto, �
 Estado: estudio de anatomía/silueta pendiente de revisión visual, no modelo final aprobado. Faltan acabado de escamas, retopología/UV, rig y animación antes de integrarlo en un personaje. No se cambiaron protagonista, NPC, mecánicas, guardado o escenas de campaña. Los antecedentes Bastiones siguen descartados. Siguiente acción: revisar esta única pieza con el creador antes de derivar variantes o animar.
 
 Verificación del estudio: 15 comprobaciones de importación/geometría/materiales/visor sin fallos; importación sin ERROR/WARNING, movimiento y encargo Uscita correctos, lanzador probado. Renders del .blend y capturas Godot revisados. La selección de la referencia está confirmada; la aprobación visual de esta malla sigue pendiente.
+
+## Bandido robusto · refinado de rostro
+
+El creador valoró la base como más cercana a su idea y pidió seguir refinándola; eligió explícitamente priorizar el rostro. Se conserva la dirección corporal de la referencia 12 y se trabaja hocico/mandíbula con planos redondeados, boca cerrada esculpida en la piel sin labio tubular, párpados/pómulos, narinas laterales y escamas faciales de bajo relieve. Las crestas tienen más barrido y acabado mate. No se generan variantes ni se anima todavía.
+
+Archivo nativo y GLB actualizados; el mismo visor abre esta pasada. Los renders y comparación se guardan en ../EstudioBandidoRobusto_RefinadoRostro y las capturas Godot en ../CapturasBandidoRostroRefinado, conservando las imágenes previas. La aprobación visual final sigue pendiente, así como retopología/UV y rig. Sin cambios en campaña, mecánicas o guardado.
+
+Verificación del refinado: 15 comprobaciones del visor sin fallos, importación Godot sin ERROR/WARNING, movimiento y encargo correctos; renders de rostro en color y arcilla y comparación con la cámara anterior revisados. La malla continúa pendiente de aprobación visual.
