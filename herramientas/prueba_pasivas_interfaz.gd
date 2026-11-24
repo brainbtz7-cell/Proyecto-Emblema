@@ -77,7 +77,7 @@ func _correr() -> void:
 	panel = interfaz.combate
 	guardado.automatico = true
 	await tecla(KEY_I)
-	inventario.secciones.current_tab = 1
+	inventario.secciones.current_tab = 2
 	verificar(inventario.visible and get_tree_paused(), "inventario accesible y mundo pausado")
 	verificar(inventario.pasivas.botones[0].disabled and inventario.pasivas.botones[1].disabled, "nivel 2 muestra alternativas bloqueadas")
 	await foto("01_nivel_2_bloqueado")
@@ -86,7 +86,7 @@ func _correr() -> void:
 	await cuadros()
 	verificar(jugador.nivel_de_prueba == 3 and "Elegí pasiva" in interfaz._texto_experiencia.text, "ascenso a 3 anuncia una elección pendiente")
 	await tecla(KEY_I)
-	verificar(inventario.secciones.current_tab == 1 and not inventario.pasivas.botones[0].disabled, "I abre Pasivas al tener una elección pendiente")
+	verificar(inventario.secciones.current_tab == 2 and not inventario.pasivas.botones[0].disabled, "I abre Pasivas al tener una elección pendiente")
 	inventario.pasivas.botones[1].pressed.emit()
 	await cuadros()
 	verificar(jugador.estilo_de_pelea.pasiva_elegida().is_empty(), "primer clic solo pide confirmación")
@@ -113,7 +113,7 @@ func _correr() -> void:
 	var instructor: Node3D = get_first_node_in_group("instructores_de_estilos")
 	jugador.teletransportar(instructor.global_position + Vector3(.8,.2,.8))
 	await fisica(15)
-	verificar(jugador.entrenar_estilo(instructor,"barbaro"), "instructor cambia estilo sin cambiar clase")
+	verificar(jugador.entrenar_estilo(instructor,"barbaro","escorpion"), "instructor cambia estilo sin cambiar clase")
 	verificar(jugador.elegir_tecnica(instructor,"escorpion"), "puede combinar pasiva y postura del nivel anterior")
 	await tecla(KEY_I)
 	verificar(jugador.estilo_de_pelea.pasiva_elegida().is_empty() and "Piel de Guerra" in inventario.pasivas.botones[1].text, "nuevo estilo muestra sus dos alternativas")

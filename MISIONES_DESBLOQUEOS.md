@@ -26,7 +26,7 @@ Cumplir un objetivo no sustituye entregarlo. Un NPC puede recordar un encargo en
 | Confrontación | El rostro del engaño | Entregar Echa luz; lo ofrece el líder |
 | Continuación | Desentraña los misterios de la montaña | Siete encargos de Albor entregados |
 
-La gruta se abre al aceptar su encargo y el bote de ida al aceptar Arena de tierras lejanas. Que una misión esté desbloqueada no equivale a haberla aceptado. Después de iniciarla esos accesos se conservan. El acceso a nado del Cayo continúa disponible físicamente; no se añadieron bloqueos de exploración ni etapas nuevas.
+La gruta se abre al aceptar su encargo y el bote de ida al aceptar Arena de tierras lejanas. Que una misión esté desbloqueada no equivale a haberla aceptado. Después de iniciarla esos accesos se conservan. El acceso a nado del Cayo continúa disponible físicamente; el pedido posterior del 24/11 añade una admisión física a Albor, sin dividir etapas.
 
 ## Qué cambió
 
@@ -36,7 +36,7 @@ La gruta se abre al aceptar su encargo y el bote de ida al aceptar Arena de tier
 - Las comprobaciones de gruta/bote usan “iniciada”, de modo que un estado bloqueado no abra accesos por accidente.
 - El tablón y los NPC priorizan encargos cumplidos para entregar, luego recordatorios de los activos y después ofertas válidas. Un encargo anterior bloqueado no tapa otro ya aceptado de una partida anterior.
 - Exclamación: oferta nueva. Marca verde: objetivo por entregar. Puntos suspensivos: conversación de investigación. No hay marca de oferta para encargos bloqueados o activos. Los instructores ya estaban separados y no se modificaron.
-- El diario solo muestra lo aceptado y el historial, sin presentar títulos futuros bloqueados como disponibles. Su texto inicial indica al pescador y al guardia.
+- El diario muestra lo aceptado y el historial. Desde la revisión del 24/11 suma las ofertas actualmente habilitadas y el progreso 0/7 de Junco, sin presentar títulos futuros bloqueados como disponibles.
 - “Nueva partida” sin archivo ahora limpia también el progreso en memoria y el estado de escena anterior. Con archivo, sigue esperando confirmación; cancelar no borra ni altera la partida. Se limpian avisos de encargos de la sesión anterior al abrir el mundo.
 - La Voz se puede anunciar cuando se entrega el último pendiente de la cadena, aunque no sea el último encargo nominal. Al continuar no repite la aceptación ni el premio.
 
@@ -55,3 +55,12 @@ herramientas/prueba_desbloqueos_misiones.gd recorre la matriz de tandas y compru
 También se comprobaron los recorridos reales de la primera tanda de Albor y su investigación completa, incluidas nota, acompañamiento, confrontación y cierre. Se mantienen las advertencias heredadas de objetos sin liberar al cerrar algunas herramientas headless; la importación y las capturas gráficas se revisan aparte.
 
 Fuera de este bloque: misiones de Riscabruna, nombres/diálogos/recompensas aún abiertos, etapas aisladas, marcadores geográficos pendientes y economía. No se sustituyen por contenido inventado.
+
+
+## Admisión y orientación · 24/11/2026
+
+Pedido expreso del creador: impedir entrar en la próxima ciudad antes de completar los encargos de Junco. AccesoDeCiudad usa el recurso compartido puerto_junco.tres y exige **todas sus entregas**; no basta cumplir objetivos ni entregar solo La última marea. Recinto, entrada exterior, destino, cadena y altura técnica son exportados. Una barricada visible provisional marca el límite, con colisión de la huella completa y recuperación exterior para cargas históricas dentro del recinto. Contempla tierra, salto y borde inundado. No borra misiones históricas de Albor.
+
+Guardia y Pescador intercambian posiciones y orientaciones, conservando IDs, encargos y persistencia. El diario informa las siguientes ofertas y la entrega avisa cuando habilita una tanda. El objetivo de asaltantes señala Caleta y la brújula mantiene su marca incluso fuera del radio local mientras el encargo está activo. Los ocho enemigos ya existían; se verificó su generación y se redujo el pasto alto en su claro, sin resucitar bajas anteriores automáticamente.
+
+Prueba integrada: herramientas/prueba_revision_jugabilidad.gd; la matriz previa de 369 comprobaciones sigue pasando. Los tests de posada/natación ahora preparan las siete entregas y la dorada aceptada antes de entrar a Albor.

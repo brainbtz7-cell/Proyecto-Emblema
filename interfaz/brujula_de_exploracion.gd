@@ -88,6 +88,11 @@ func _draw() -> void:
 				var centro_descanso := _punto(local)
 				draw_line(centro_descanso - Vector2(4,0), centro_descanso + Vector2(4,0), Color("9cdbbd"), 2)
 				draw_line(centro_descanso - Vector2(0,4), centro_descanso + Vector2(0,4), Color("9cdbbd"), 2)
+		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn" and Encargos.estado_de(preload("res://encargos/puerto_junco_guardia_asaltantes.tres")) == Encargos.Estado.ACTIVO:
+			var hacia_caleta: Vector2 = TRAZADO.CALETA - origen
+			var punto_caleta := _punto(hacia_caleta.limit_length(radio_mundo - 4))
+			draw_circle(punto_caleta,5,Color("e2a25d"))
+			draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Caleta",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
 		var modelo := jugador.get_node_or_null("Modelo") as Node3D
 		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
 		var punta := Vector2(-sin(giro), -cos(giro))

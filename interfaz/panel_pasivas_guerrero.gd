@@ -25,7 +25,7 @@ func _ready() -> void:
 		columna.add_theme_constant_override("separation",6)
 		panel.add_child(columna)
 		explicaciones.append(_rotulo(columna,"",16))
-		var boton := Button.new()
+		var boton := preload("res://interfaz/boton_con_ayuda.gd").new()
 		boton.custom_minimum_size.y = 36
 		boton.pressed.connect(_elegir.bind(i))
 		columna.add_child(boton)
@@ -64,6 +64,7 @@ func actualizar(jugador: Node3D) -> void:
 		var id: String = PasivasGuerrero.ALTERNATIVAS[estilo.estilo][i]
 		explicaciones[i].text = str(PasivasGuerrero.NOMBRES[id]) + "\n" + configuracion.descripcion(id)
 		botones[i].text = ("Aprendida · " if id == elegida else "Elegir · ") + str(PasivasGuerrero.NOMBRES[id])
+		botones[i].tooltip_text = configuracion.descripcion(id)
 		botones[i].disabled = jugador.nivel_de_prueba < 3 or not elegida.is_empty()
 
 func _elegir(indice: int) -> void:

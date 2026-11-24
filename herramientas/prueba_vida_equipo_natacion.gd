@@ -135,6 +135,14 @@ func _correr() -> void:
 	guardado.automatico = false
 	verificar(jugador.pv_actuales == 27, "descanso en Junco recupera toda la vida")
 	jugador.pv_actuales = 11
+	# El descanso de Albor se prueba una vez satisfecha la nueva admisión regional.
+	var entregas: Array[Dictionary] = []
+	for id: StringName in preload("res://encargos/cadenas/puerto_junco.tres").encargos:
+		var encargo := load("res://encargos/%s.tres" % id) as Encargo
+		entregas.append({"id":String(id),"estado":3,"avance":encargo.cantidad,"elementos":[]})
+	root.get_node("Encargos").desde_diccionario({"encargos":entregas})
+	root.get_node("Encargos").aceptar(preload("res://encargos/la_voz_desenmascara_al_impostor.tres"))
+	verificar(current_scene.get_node("AccesoAlbor").abierto,"Albor habilitado para descanso y cruce a nado")
 	await usar_descanso("DescansoAlbor")
 	verificar(jugador.pv_actuales == 27, "descanso en Albor recupera toda la vida")
 	interfaz.combate.show()

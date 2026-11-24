@@ -49,6 +49,28 @@ func iniciada(encargo: Encargo) -> bool:
 	return _estados.get(encargo.id, Estado.DISPONIBLE) >= Estado.ACTIVO
 
 
+func entregados_de(cadena: CadenaDeEncargos) -> int:
+	var total := 0
+	if cadena != null:
+		for id in cadena.encargos:
+			total += int(_estados.get(id, Estado.DISPONIBLE) == Estado.COMPLETADO)
+	return total
+
+func cadena_completa(cadena: CadenaDeEncargos) -> bool:
+	return cadena != null and not cadena.encargos.is_empty() and entregados_de(cadena) == cadena.encargos.size()
+
+## Sólo ofertas habilitadas: el diario no revela títulos futuros bloqueados.
+func ofertas_de(cadena: CadenaDeEncargos) -> Array[Encargo]:
+	var ofertas: Array[Encargo] = []
+	if cadena == null:return ofertas
+	for id in cadena.encargos:
+		var ruta := "res://encargos/%s.tres" % id
+		if ResourceLoader.exists(ruta):
+			var encargo := load(ruta) as Encargo
+			if encargo != null and puede_aceptar(encargo):ofertas.append(encargo)
+	return ofertas
+
+
 func requisitos_cumplidos(encargo: Encargo) -> bool:
 	for requisito in encargo.requisitos:
 		if _estados.get(requisito, Estado.DISPONIBLE) != Estado.COMPLETADO:

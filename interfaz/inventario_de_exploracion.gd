@@ -13,6 +13,10 @@ var pasivas: PanelPasivasGuerrero
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
+var armas: ItemList
+var equipar_arma: Button
+var detalle_arma: Label
+var _arma_elegida := ""
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -84,6 +88,24 @@ func _ready() -> void:
 	texto.bbcode_enabled = true
 	texto.custom_minimum_size = Vector2(840, 124)
 	equipo.add_child(texto)
+	var arsenal := VBoxContainer.new()
+	arsenal.name = "Armas"
+	secciones.add_child(arsenal)
+	var ayuda := Label.new()
+	ayuda.text = "Clase fija: Guerrero · Aprendé estilos y elegí sus técnicas con un instructor."
+	arsenal.add_child(ayuda)
+	armas = ItemList.new()
+	armas.custom_minimum_size = Vector2(820,190)
+	armas.item_selected.connect(_seleccionar_arma)
+	arsenal.add_child(armas)
+	detalle_arma = Label.new()
+	detalle_arma.custom_minimum_size = Vector2(820,100)
+	detalle_arma.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	arsenal.add_child(detalle_arma)
+	equipar_arma = Button.new()
+	equipar_arma.text = "Equipar arma seleccionada"
+	equipar_arma.pressed.connect(_equipar_arma)
+	arsenal.add_child(equipar_arma)
 	pasivas = PanelPasivasGuerrero.new()
 	pasivas.name = "Pasivas"
 	secciones.add_child(pasivas)
@@ -124,11 +146,46 @@ func actualizar(jugador: Node3D) -> void:
 	texto.text = contenido
 	_actualizar_seleccion()
 	pasivas.actualizar(jugador)
-	secciones.set_tab_title(1,"Pasivas · Elegir" if jugador.nivel_de_prueba >= 3 and estilo.pasiva_elegida().is_empty() else "Pasivas")
+	secciones.set_tab_title(2,"Pasivas · Elegir" if jugador.nivel_de_prueba >= 3 and estilo.pasiva_elegida().is_empty() else "Pasivas")
+	_actualizar_armas()
 
 func abrir(jugador: Node3D) -> void:
 	actualizar(jugador)
-	secciones.current_tab = 1 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
+	secciones.current_tab = 2 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
+
+func _actualizar_armas() -> void:
+	var estilo: EstiloDelGuerrero = _jugador.estilo_de_pelea
+	if _arma_elegida.is_empty():_arma_elegida = estilo.arma
+	armas.clear()
+	for id: String in ArmaDelGuerrero.ARMAS:
+		var rol: String = EstiloDelGuerrero.ARMAS[id]
+		var motivo := estilo.motivo_bloqueo(id)
+		var estado := "Equipada" if id == estilo.arma else "Disponible" if motivo.is_empty() else "Bloqueada"
+		armas.add_item("%s · %s · %s" % [ArmaDelGuerrero.ARMAS[id],EstiloDelGuerrero.ESTILOS[rol],estado])
+		var indice := armas.item_count-1
+		armas.set_item_metadata(indice,id)
+		armas.set_item_tooltip(indice,motivo if not motivo.is_empty() else "Equipar activa este estilo aprendido. La clase no cambia.")
+		if not motivo.is_empty() and id != estilo.arma:armas.set_item_custom_fg_color(indice,Color("a4a7a1"))
+		if id == _arma_elegida:armas.select(indice)
+	_describir_arma()
+
+func _describir_arma() -> void:
+	var estilo: EstiloDelGuerrero = _jugador.estilo_de_pelea
+	if not EstiloDelGuerrero.ARMAS.has(_arma_elegida):return
+	var rol: String = EstiloDelGuerrero.ARMAS[_arma_elegida]
+	var tecnica := estilo.tecnica_de(rol)
+	var motivo := estilo.motivo_bloqueo(_arma_elegida)
+	detalle_arma.text = "%s · %s\nTécnica: %s\n%s" % [ArmaDelGuerrero.ARMAS[_arma_elegida],EstiloDelGuerrero.ESTILOS[rol],KitGuerrero.NOMBRES.get(tecnica,"Pendiente de elegir"),motivo if not motivo.is_empty() else "Podés alternar los estilos aprendidos desde este inventario."]
+	equipar_arma.disabled = not motivo.is_empty() or estilo.arma == _arma_elegida
+	equipar_arma.tooltip_text = motivo
+
+func _seleccionar_arma(indice: int) -> void:
+	_arma_elegida = str(armas.get_item_metadata(indice))
+	_describir_arma()
+
+func _equipar_arma() -> void:
+	if is_instance_valid(_jugador) and _jugador.equipar_arma(_arma_elegida):
+		actualizar(_jugador)
 
 func _actualizar_seleccion() -> void:
 	var equipo: EquipoJugador = _jugador.equipo

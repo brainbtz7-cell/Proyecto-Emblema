@@ -7,6 +7,8 @@ extends StaticBody3D
 
 ## Nombre que aparece en la caja de diálogo.
 @export var nombre := "Aldeano"
+## Visual opcional: conserva la colisión, interacción, encargos y orientación del habitante.
+@export var modelo_visual: PackedScene
 @export var girar_al_hablar := true
 ## Orden de prioridad. Los requisitos de cada recurso determinan el desbloqueo.
 @export var encargos: Array[Encargo] = []
@@ -23,6 +25,9 @@ var _tiempo := 0.0
 
 
 func _ready() -> void:
+	if modelo_visual != null:
+		for hijo in _modelo.get_children():hijo.free()
+		_modelo.add_child(modelo_visual.instantiate())
 	_altura_del_globo = _globo.position.y
 	_accion_base = _zona.accion
 	if _zona.accion == "Hablar":
@@ -93,10 +98,16 @@ func _al_hablar(jugador: Jugador) -> void:
 		Encargos.Estado.ACTIVO:
 			await dialogo.decir("", "%s: %d de %d." % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad])
 		Encargos.Estado.CUMPLIDO:
+			var cadena: CadenaDeEncargos = preload("res://encargos/cadenas/puerto_junco.tres")
+			var anteriores := Encargos.ofertas_de(cadena)
 			Encargos.entregar(encargo)
+			var nuevas := PackedStringArray()
+			for oferta: Encargo in Encargos.ofertas_de(cadena):
+				if oferta not in anteriores:nuevas.append("%s · %s" % [oferta.titulo,oferta.entregar_a])
 			var aviso := "Encargo completado: %s." % encargo.titulo
 			if not encargo.cierre.is_empty():
 				aviso += "\n" + encargo.cierre
+			if not nuevas.is_empty():aviso += "\nNuevos encargos: " + "; ".join(nuevas) + ". Consultá el diario con Tab."
 			await dialogo.decir("", aviso)
 	dialogo.cerrar()
 

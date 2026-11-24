@@ -2,12 +2,30 @@ class_name PuntoDeDescanso
 extends Node3D
 ## Servicio gratuito provisional aprobado. No añade economía ni penalización por descansar.
 @export var nombre := "Posada de Puerto Junco"
+## Habitante opcional junto al banco, sin sustituir el servicio de descanso.
+@export var modelo_visual: PackedScene
 ## Utiliza el mismo rótulo cercano que los habitantes.
 @export var mostrar_nombre := true
 ## Apoya la escena sobre el relieve al iniciar.
 @export var apoyar_en_suelo := true
 
 func _ready() -> void:
+	if modelo_visual != null:
+		var visual := modelo_visual.instantiate() as Node3D
+		visual.name = "Tabernera"
+		visual.position = Vector3(1.25,0,-.15)
+		visual.rotation.y = PI
+		add_child(visual)
+		var cuerpo := StaticBody3D.new()
+		cuerpo.position = visual.position
+		add_child(cuerpo)
+		var forma := CollisionShape3D.new()
+		var capsula := CapsuleShape3D.new()
+		capsula.radius = .28
+		capsula.height = 1.65
+		forma.shape = capsula
+		forma.position.y = .825
+		cuerpo.add_child(forma)
 	add_to_group("puntos_descanso")
 	add_to_group("personajes_con_nombre")
 	$Interactuable.usado.connect(_descansar)

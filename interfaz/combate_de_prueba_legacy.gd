@@ -280,6 +280,12 @@ func _mostrar_senal(texto: String, color: Color) -> void:
 		(_estilo_de_senal as StyleBoxFlat).bg_color = Color("1b252d").lerp(color, 0.10)
 
 
+func probabilidad_acierto() -> float:
+	var aciertos := 0
+	for cara in range(1,21):
+		aciertos += int(REGLAS.ataque_propio(cara,_certero_listo,_intencion)>0)
+	return aciertos * 5.0
+
 func _actualizar_certero() -> void:
 	_actualizar_atajos()
 	_atacar.theme_type_variation = &"BotonPrincipal" if _certero_listo else &"Button"
@@ -299,6 +305,8 @@ func _mostrar_detalle(boton: Button) -> void:
 	if _en_animacion or _resuelto or boton.disabled:
 		return
 	_detalle.text = "Acierta y atraviesa la protección del rival." if boton == _atacar and _certero_listo else GUIAS[_botones.find(boton)]
+	if boton == _atacar:_detalle.text += " Acierto: %.1f%%." % probabilidad_acierto()
+	boton.tooltip_text = _detalle.text
 
 
 func _restaurar_detalle() -> void:

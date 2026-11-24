@@ -208,3 +208,20 @@ El creador valoró la mejora y pidió más altura, rostro triangular y melena ha
 Estado operativo: el acceso habitual Jugar_Proyecto_Emblema.cmd carga el protagonista nuevo al Continuar. Informe rector PORTAVOZ_JUGABLE.md. Sigue como integración de prueba; pendientes pulido de pesos/dedos, retopología y UV finales. Siguiente paso: prueba del creador con la cámara de exploración y las cuatro armas, sin migrar todavía los otros diseños.
 
 Verificación: protagonista/armas 50/50, ciclo de combate/descanso 38/38, catálogo 109/109; movimiento y encargo Uscita correctos. Importación sin ERROR/WARNING y lanzador habitual comprobado, salida 0. Capturas en ../PortavozJugable. La prueba de retorno añade diagnóstico de posiciones tras una primera diferencia no reproducida; repetición con distancia 0 en los tres encuentros, sin alterar lógica de juego.
+
+
+## Junco · revisión de jugabilidad y primeros habitantes · 24/11/2026
+
+Pedido actual atendido: marcha por apoyo/recuperación con IK y planta estable; Guardia Klaimyr junto al muelle y Pescador Uscita en la posición anterior del guardia; diario con entregas/ofertas habilitadas y aviso de siguiente tanda. Los ocho asaltantes ya aparecían en Caleta: se comprobó su generación, se aclaró el rumbo en encargo/brújula y se redujo el pasto alto en ese claro. Las bajas siguen ausentes hasta descansar.
+
+Albor exige ahora las siete entregas de Junco mediante un acceso reutilizable por CadenaDeEncargos. Barricada visible provisional, colisión de la huella completa y entrada exterior para una carga histórica dentro del recinto. No elimina avances ni misiones históricas; no divide etapas.
+
+Decisión nueva explícita del creador: alternar estilos aprendidos desde el inventario. I → Armas muestra las cuatro armas de práctica, equipada/disponible/bloqueada. Antes de cambiar hay que aprender el estilo y confirmar una técnica con el instructor; cancelar no enseña/equipa. Técnicas y pasivas propias al alternar, clase fija Guerrero. Campos opcionales de aprendizajes/confirmaciones en el guardado; partidas anteriores conservan su arma y deben confirmar técnica una vez antes de cambiar, sin inventar historial de aprendizajes.
+
+Descripciones al pasar el mouse en instructor/pasivas y porcentaje de acierto en ataque/técnicas ofensivas, con modificadores compartidos con la resolución v2 y sin consumir RNG/estados. Legacy muestra su porcentaje real de umbral/certero; todavía no migra humanos a v2.
+
+Habitantes iniciados según las referencias del ZIP correcto: pescador con sombrero/caña (variante elegida por el creador), jefe pesquero de abrigo azul y tabernera de falda terracota/delantal. Tres fuentes Blender editables, GLB y procedencia con hashes. Primeras adaptaciones integradas para revisión, sin dar por aprobado el parecido 3D ni importar recursos externos. Guardia y otros habitantes aún conservan sus marcadores.
+
+Informe rector REVISION_JUGABILIDAD_JUNCO.md. Verificación: revisión integrada 77, porcentaje 11, kit 36, pasivas 40, interfaz N3 25, desbloqueos 369, Portavoz 50, ciclo/descanso 39 y vida/equipo/nado 43, sin fallos; instructores y ocho técnicas por botones correctos. Movimiento/cámara/agua y encargo Uscita en GPU; importación limpia y lanzador comprobado. Algunas herramientas headless conservan cuatro ObjectDB heredados al cerrar. Capturas y logs en ../RevisionJugabilidad. Partida personal intacta y trabajo local, sin push.
+
+Siguiente paso: revisión del creador de marcha y las tres adaptaciones de habitantes en el juego. Siguen pendientes migración de humanos al combate v2, rig/animación particular de otros Klaimyr, habitantes restantes, economía y etapas aisladas; no se incorporaron por inferencia en este bloque.

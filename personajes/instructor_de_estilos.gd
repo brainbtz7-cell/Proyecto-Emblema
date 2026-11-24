@@ -28,12 +28,17 @@ func _hablar(jugador: Jugador) -> void:
 				var aceptar: int = await dialogo.preguntar(nombre,
 					"¿Querés adoptar el estilo %s? Te prestaré un arma compatible." % EstiloDelGuerrero.ESTILOS[estilo],
 					["Entrenar", "Cancelar"], 1)
-				if aceptar == 0 and jugador.entrenar_estilo(self, estilo):
-					_guardar()
-					await dialogo.decir(nombre, "Ya podés usar %s." % ("lanza y tridente" if estilo == "especialista" else "mandoble y hacha de guerra"))
+				if aceptar == 0:
+					if jugador.nivel_de_prueba < 2:
+						await dialogo.decir(nombre,"Las técnicas se eligen desde el nivel 2. Todavía no cambié tu estilo ni tu arma.")
+						continue
+					var tecnica := await _seleccionar_tecnica(estilo)
+					if not tecnica.is_empty() and jugador.entrenar_estilo(self, estilo, tecnica):
+						_guardar()
+						await dialogo.decir(nombre, "Aprendiste %s y elegiste %s. Podés alternar sus armas desde I → Armas." % [EstiloDelGuerrero.ESTILOS[estilo],KitGuerrero.NOMBRES[tecnica]])
 			2:
 				var seleccion: int = await dialogo.preguntar(nombre,
-					"Estilo activo · %s. Para usar armas de otro estilo, primero tenés que entrenarlo." % actual,
+					"Elegí un arma de los estilos aprendidos y con técnica confirmada. También están en I → Armas.",
 					["Lanza", "Tridente", "Mandoble", "Hacha", "Volver"], 4)
 				if seleccion < 4:
 					var id: String = ArmaDelGuerrero.ARMAS.keys()[seleccion]
@@ -41,18 +46,13 @@ func _hablar(jugador: Jugador) -> void:
 						_guardar()
 						await dialogo.decir(nombre, "Equipaste " + ArmaDelGuerrero.ARMAS[id] + ".")
 					else:
-						await dialogo.decir(nombre, "Primero tenés que adoptar el estilo " + EstiloDelGuerrero.ESTILOS[EstiloDelGuerrero.ARMAS[id]] + " con un instructor.")
+						await dialogo.decir(nombre, jugador.estilo_de_pelea.motivo_bloqueo(id))
 			4:
-				var ids: Array = KitGuerrero.ALTERNATIVAS[jugador.estilo_de_pelea.estilo]
-				var titulos := PackedStringArray()
-				for id: String in ids:
-					titulos.append(KitGuerrero.NOMBRES[id].replace("Postura ", "").replace("Golpe ", "").replace("Estocada de ", ""))
-				titulos.append("Volver")
-				var elegida: int = await dialogo.preguntar(nombre, "Nivel 2 · Elegí una técnica para acompañar tu insignia.", titulos, 4)
-				if elegida < 4:
-					if jugador.elegir_tecnica(self, ids[elegida]):
+				var tecnica := await _seleccionar_tecnica(jugador.estilo_de_pelea.estilo)
+				if not tecnica.is_empty():
+					if jugador.elegir_tecnica(self, tecnica):
 						_guardar()
-						await dialogo.decir(nombre, "Equipaste " + str(KitGuerrero.NOMBRES[ids[elegida]]) + ".")
+						await dialogo.decir(nombre, "Equipaste " + str(KitGuerrero.NOMBRES[tecnica]) + ".")
 					else:
 						await dialogo.decir(nombre, "Esta técnica requiere nivel 2.")
 			3:
@@ -62,3 +62,17 @@ func _hablar(jugador: Jugador) -> void:
 func _guardar() -> void:
 	if Guardado.automatico:
 		Guardado.guardar()
+
+func _seleccionar_tecnica(estilo: String) -> String:
+	var ids: Array = KitGuerrero.ALTERNATIVAS[estilo]
+	var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
+	var titulos := PackedStringArray()
+	var descripciones := PackedStringArray()
+	for id: String in ids:
+		titulos.append(KitGuerrero.NOMBRES[id])
+		descripciones.append(kit.descripcion(id))
+	titulos.append("Volver")
+	var elegida: int = await Interfaz.dialogo.preguntar(nombre,"Nivel 2 · Elegí tu técnica. Pasá el mouse por cada opción para leerla.",titulos,ids.size(),descripciones)
+	if elegida >= ids.size():return ""
+	var confirmar: int = await Interfaz.dialogo.preguntar(nombre,kit.descripcion(ids[elegida])+"\n¿Confirmás esta técnica?",["Confirmar","Cancelar"],1)
+	return str(ids[elegida]) if confirmar == 0 else ""

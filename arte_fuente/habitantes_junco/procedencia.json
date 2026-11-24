@@ -1,0 +1,20 @@
+{
+  "archivo_del_creador": "Emblema_Imagenes_Desde_2026-10-05_Completo.zip",
+  "modelos_originales": [
+    {
+      "id": "pescador",
+      "referencia": "04_Personajes_y_Habitantes/Pescador albatros de estilo toon.png",
+      "sha256": "5a3f3c0a110bb02e8ba63ee1e4f765b42effdbccfd528b1f25fd6c51335abae7"
+    },
+    {
+      "id": "jefe_pesquero",
+      "referencia": "04_Personajes_y_Habitantes/Jefe pescador albatros de Puerto Junco.png",
+      "sha256": "cd2713de2044b18d4cf6c9e765dbb69785e8918b2ff2711bab3a509dd1566d87"
+    },
+    {
+      "id": "tabernera",
+      "referencia": "04_Personajes_y_Habitantes/Tabernera albatros de fantasía.png",
+      "sha256": "1f97df338067f23c7f233572cf185d5915469a33178799239f6b9ddd71967a08"
+    }
+  ]
+}

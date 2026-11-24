@@ -64,6 +64,7 @@ func _correr() -> void:
 	copia.entrenar("especialista")
 	verificar(copia.pasiva_elegida() == "linea_inmovil" and copia.clase == "Guerrero", "volver de estilo recupera elección y mantiene clase")
 	var datos := reglas.leer()
+	copia.elegir_tecnica("punta_palanca")
 	copia.aplicar_al_duelo(datos,2)
 	verificar(datos.player.passives.is_empty() and datos.player.abilities.size() == 2, "nivel insuficiente no aplica pasiva ni ocupa activa")
 	copia.restaurar({"pasivas":{"especialista":"inventada","barbaro":"linea_inmovil"}})

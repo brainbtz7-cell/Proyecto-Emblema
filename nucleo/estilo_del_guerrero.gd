@@ -13,6 +13,9 @@ var _estilo := "especialista"
 var _arma := "war_spear"
 var _pasivas := {"especialista": "", "barbaro": ""}
 var _tecnicas := {"especialista": "punta_palanca", "barbaro": "rompeguardia"}
+var _aprendidos: Array[String] = ["especialista"]
+var _confirmados: Array[String] = []
+var _tecnica_heredada := ""
 var estilo: String:
 	get: return _estilo
 var arma: String:
@@ -24,36 +27,62 @@ func admite(id: String) -> bool:
 	return ARMAS.get(id, "") == _estilo
 
 func equipar(id: String) -> bool:
-	if not admite(id):
+	if not motivo_bloqueo(id).is_empty():
 		return false
+	_estilo = str(ARMAS[id])
 	_arma = id
 	return true
+
+func aprendido(estilo_id: String) -> bool:
+	return estilo_id in _aprendidos
+
+func tecnica_confirmada(estilo_id: String) -> bool:
+	return estilo_id in _confirmados
+
+func tecnica_de(estilo_id: String) -> String:
+	return str(_tecnicas.get(estilo_id,"")) if tecnica_confirmada(estilo_id) else ""
+
+func motivo_bloqueo(id: String) -> String:
+	if not ARMAS.has(id):return "Arma incompatible con la clase Guerrero."
+	var estilo_id: String = ARMAS[id]
+	if not aprendido(estilo_id):return "Aprendé el estilo %s con un instructor." % ESTILOS[estilo_id]
+	if not tecnica_confirmada(estilo_id):return "Elegí y confirmá una técnica de %s con el instructor." % ESTILOS[estilo_id]
+	return ""
 
 func entrenar(estilo_nuevo: String) -> bool:
 	if not ESTILOS.has(estilo_nuevo):
 		return false
 	_estilo = estilo_nuevo
+	if not _aprendidos.has(estilo_nuevo):_aprendidos.append(estilo_nuevo)
 	if not admite(_arma):
 		_arma = INICIALES[_estilo]
 	return true
 
 func a_diccionario() -> Dictionary:
-	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "tecnicas": _tecnicas.duplicate(), "pasivas": _pasivas.duplicate()}
+	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "tecnicas": _tecnicas.duplicate(), "pasivas": _pasivas.duplicate(),"aprendidos":_aprendidos.duplicate(),"confirmados":_confirmados.duplicate(),"tecnica_heredada":_tecnica_heredada}
 
 func restaurar(datos: Dictionary) -> void:
 	_estilo = "especialista"
 	_arma = "war_spear"
 	_tecnicas = {"especialista": "punta_palanca", "barbaro": "rompeguardia"}
 	_pasivas = {"especialista": "", "barbaro": ""}
+	_aprendidos = ["especialista"]
+	_confirmados = []
+	_tecnica_heredada = ""
 	if datos.get("clase", CLASE) != CLASE:
 		return
 	var guardado: Variant = datos.get("estilo", "especialista")
 	if guardado is String and ESTILOS.has(guardado):
 		_estilo = guardado
 		_arma = INICIALES[_estilo]
+		if not _aprendidos.has(_estilo):_aprendidos.append(_estilo)
+	var aprendidos: Variant = datos.get("aprendidos",[])
+	if aprendidos is Array:
+		for id: Variant in aprendidos:
+			if id is String and ESTILOS.has(id) and not _aprendidos.has(id):_aprendidos.append(id)
 	var equipo: Variant = datos.get("arma", _arma)
-	if equipo is String:
-		equipar(equipo)
+	if equipo is String and admite(equipo):
+		_arma = equipo # La partida anterior conserva su arma; los cambios nuevos requieren confirmación.
 
 	var tecnicas: Variant = datos.get("tecnicas", {})
 	if tecnicas is Dictionary:
@@ -61,6 +90,16 @@ func restaurar(datos: Dictionary) -> void:
 			var id: Variant = tecnicas.get(estilo_id)
 			if id is String and id in KitGuerrero.ALTERNATIVAS[estilo_id]:
 				_tecnicas[estilo_id] = id
+				if estilo_id == _estilo and not datos.has("confirmados"):
+					# Conserva la casilla histórica sin inventar una confirmación de aprendizaje.
+					_tecnica_heredada = _estilo
+	var confirmados: Variant = datos.get("confirmados",[])
+	if confirmados is Array:
+		for id: Variant in confirmados:
+			if id is String and aprendido(id) and not _confirmados.has(id):_confirmados.append(id)
+	var heredada: Variant = datos.get("tecnica_heredada","")
+	if heredada is String and aprendido(heredada) and not tecnica_confirmada(heredada):
+		_tecnica_heredada = heredada
 	var pasivas: Variant = datos.get("pasivas", {})
 	if pasivas is Dictionary:
 		for estilo_id: String in _pasivas:
@@ -83,6 +122,8 @@ func elegir_tecnica(id: String) -> bool:
 	if not id in KitGuerrero.ALTERNATIVAS[_estilo]:
 		return false
 	_tecnicas[_estilo] = id
+	if not _confirmados.has(_estilo):_confirmados.append(_estilo)
+	if _tecnica_heredada == _estilo:_tecnica_heredada = ""
 	return true
 
 func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
@@ -100,5 +141,5 @@ func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 		var configuracion: PasivasGuerrero = preload("res://nucleo/combate/pasivas_guerrero_nivel_3.tres")
 		datos.player.passives = [configuracion.definicion(pasiva_elegida())]
 	datos.player.abilities = [kit.habilidad(insignia, 1)]
-	if nivel >= 2:
+	if nivel >= 2 and (tecnica_confirmada(_estilo) or _tecnica_heredada == _estilo):
 		datos.player.abilities.append(kit.habilidad(_tecnicas[_estilo], 2))

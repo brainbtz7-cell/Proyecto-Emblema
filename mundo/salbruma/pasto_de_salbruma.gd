@@ -72,6 +72,7 @@ func _plantar_lote(lote: Rect2, azar: RandomNumberGenerator, manchones: FastNois
 			var probabilidad_alta := lerpf(0.48, 0.89, mancha) if alto_en_la_orilla else smoothstep(0.40, 0.66, mancha) * 0.76
 			# Mantenemos la cobertura del suelo y dejamos ver a los lagartos bajos.
 			probabilidad_alta *= lerpf(1.0, 0.43, TRAZADO.peso_de_marisma(punto))
+			probabilidad_alta *= lerpf(0.15,1.0,smoothstep(10.0,19.0,punto.distance_to(TRAZADO.CALETA)))
 			var es_alta := not dentro_de_junco and azar.randf() < probabilidad_alta
 			var base := i % 2 == 0 and j % 2 == 0
 			var grupo := altas if es_alta else bajas

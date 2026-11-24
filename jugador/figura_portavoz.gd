@@ -2,14 +2,21 @@ class_name FiguraPortavoz
 extends FiguraKlaimyr
 ## Portavoz bípedo: reutiliza Figura y las empuñaduras del Guerrero sobre un esqueleto.
 @export_group("Portavoz jugable")
-## Amplitud de la zancada de marcha, en radianes.
-@export var zancada := .55
 ## Movimiento lateral de cada tramo de cola.
 @export var balanceo_cola := .085
 ## Apertura lateral del codo al seguir una empuñadura.
 @export var apertura_codo := .45
 ## Margen visual para alcanzar las empuñaduras existentes, sin cambiar alcance de combate.
 @export var estiramiento_maximo := 1.6
+## Recorrido del pie durante apoyo/recuperación, sin cambiar velocidad del jugador.
+@export var largo_paso := .38
+## Altura del pie al recuperar el paso.
+@export var altura_paso := .11
+## Fase de marcha por metro recorrido.
+@export var ritmo_pasos := 2.1
+## Corrección máxima por desniveles bajo cada pie.
+@export var ajuste_suelo := .22
+var _rapidez_visual := 0.0
 
 var esqueleto: Skeleton3D
 var _huesos: Dictionary[String,int] = {}
@@ -30,12 +37,16 @@ func _ready() -> void:
 		if pieza.name.begins_with("Ojo_") or pieza.name.begins_with("Iris_") or pieza.name.begins_with("Pupila_"):
 			_ojos_visuales.append(pieza)
 
+func animar(delta: float,velocidad: Vector3,velocidad_maxima: float,en_el_suelo: bool,direccion: Vector3,carrera := 0.0) -> void:
+	_rapidez_visual = Vector2(velocidad.x,velocidad.z).length()
+	super.animar(delta,velocidad,velocidad_maxima,en_el_suelo,direccion,carrera)
+
 func _process(delta: float) -> void:
 	if esqueleto == null:
 		return
 	_tiempo += delta
 	_ritmo += delta * (.8 + _esfuerzo * ritmo_de_cola * 3)
-	_fase_de_paso += delta * _esfuerzo * 8.0
+	_fase_de_paso += delta * _rapidez_visual * ritmo_pasos
 	scale = scale.lerp(Vector3.ONE, _hacia(11,delta))
 	_inclinacion.rotation.x = lerpf(_inclinacion.rotation.x,-.70 if nadando else -.06*_esfuerzo-.04*_carrera,_hacia(8,delta))
 	_inclinacion.position.y = absf(sin(_fase_de_paso))*.018*_esfuerzo + sin(_tiempo*2.1)*.005
@@ -52,12 +63,14 @@ func _process(delta: float) -> void:
 	var paso := sin(_fase_de_paso)
 	for sufijo: String in ["Derecho","Izquierdo"]:
 		var fase := paso if sufijo == "Derecho" else -paso
-		_rotar("Muslo"+sufijo,Vector3.RIGHT,fase*zancada*_esfuerzo*(1-_aire))
-		_rotar("Pierna"+sufijo,Vector3.RIGHT,maxf(0,-fase)*.80*_esfuerzo + .38*_aire)
-		_rotar("Pie"+sufijo,Vector3.RIGHT,-fase*.16*_esfuerzo)
 		if nadando:
 			_rotar("Muslo"+sufijo,Vector3.RIGHT,fase*.32)
 			_rotar("Pierna"+sufijo,Vector3.RIGHT,.25+maxf(0,-fase)*.45)
+		elif _aire > .20:
+			_rotar("Muslo"+sufijo,Vector3.RIGHT,-.12*_aire)
+			_rotar("Pierna"+sufijo,Vector3.RIGHT,.38*_aire)
+		else:
+			_resolver_pierna(sufijo)
 	_rotar("Columna",Vector3.UP,paso*.025*_esfuerzo)
 	_rotar("Cabeza",Vector3.RIGHT,clampf(_vertical*.016,-.12,.12)*_aire)
 	for i in 6:
@@ -97,10 +110,36 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	var superior := _huesos["Brazo"+sufijo]
 	var inferior := _huesos["Antebrazo"+sufijo]
 	var mano := _huesos["Mano"+sufijo]
+	var lado := 1.0 if sufijo == "Derecho" else -1.0
+	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,.60)
+	_resolver_cadena(superior,inferior,mano,objetivo,polo,estiramiento_maximo)
+
+func _resolver_pierna(sufijo: String) -> void:
+	var superior := _huesos["Muslo"+sufijo]
+	var inferior := _huesos["Pierna"+sufijo]
+	var pie := _huesos["Pie"+sufijo]
+	var t := fposmod(_fase_de_paso+(PI if sufijo == "Izquierdo" else 0),TAU)/TAU
+	var apoyo := .58
+	var avance := lerpf(-.5,.5,t/apoyo) if t<apoyo else lerpf(.5,-.5,smoothstep(0,1,(t-apoyo)/(1-apoyo)))
+	var levantar := 0.0 if t<apoyo else sin(PI*(t-apoyo)/(1-apoyo))*altura_paso
+	var objetivo := esqueleto.to_global(_reposos[pie].origin)
+	objetivo += _giro.global_basis.orthonormalized()*Vector3(0,0,avance*largo_paso*_esfuerzo)
+	var tobillo := _reposos[pie].origin.y*esqueleto.global_basis.get_scale().y
+	objetivo.y = global_position.y+tobillo+levantar*_esfuerzo
+	var suelo := Suelo.altura_en(self,objetivo.x,objetivo.z)
+	if not is_nan(suelo):objetivo.y += clampf(suelo-global_position.y,-ajuste_suelo,ajuste_suelo)
+	var polo := _giro.global_basis.orthonormalized()*Vector3(0,0,-1)
+	_resolver_cadena(superior,inferior,pie,objetivo,polo,1.04)
+	# La planta conserva su orientación aunque la tibia gire al flexionar la rodilla.
+	var padre := esqueleto.get_bone_parent(pie)
+	var base_padre := esqueleto.get_bone_global_pose(padre).basis.orthonormalized()
+	esqueleto.set_bone_pose_rotation(pie,(base_padre.inverse()*_reposos[pie].basis.orthonormalized()).get_rotation_quaternion())
+
+func _resolver_cadena(superior: int,inferior: int,mano: int,objetivo: Vector3,polo: Vector3,maximo: float) -> void:
 	var hombro := esqueleto.global_transform*esqueleto.get_bone_global_pose(superior).origin
 	var largo_a := esqueleto.to_global(_reposos[superior].origin).distance_to(esqueleto.to_global(_reposos[inferior].origin))
 	var largo_b := esqueleto.to_global(_reposos[inferior].origin).distance_to(esqueleto.to_global(_reposos[mano].origin))
-	var extension := clampf(hombro.distance_to(objetivo)/(largo_a+largo_b-.005),1,estiramiento_maximo)
+	var extension := clampf(hombro.distance_to(objetivo)/(largo_a+largo_b-.005),1,maximo)
 	for indice in [inferior,mano]:
 		var reposo := esqueleto.get_bone_rest(indice)
 		esqueleto.set_bone_pose_position(indice,reposo.origin*extension)
@@ -108,8 +147,6 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	largo_b *= extension
 	var distancia := clampf(hombro.distance_to(objetivo),.01,largo_a+largo_b-.002)
 	var direccion := hombro.direction_to(objetivo)
-	var lado := 1.0 if sufijo == "Derecho" else -1.0
-	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,.60)
 	polo = polo.slide(direccion).normalized()
 	var avance := (largo_a*largo_a-largo_b*largo_b+distancia*distancia)/(2*distancia)
 	var codo := hombro+direccion*avance+polo*sqrt(maxf(0,largo_a*largo_a-avance*avance))

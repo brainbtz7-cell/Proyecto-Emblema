@@ -106,3 +106,10 @@ Prueba reproducible: herramientas/prueba_ciclo_combate_descanso.gd, con carpeta 
 Motor v2 con las cuatro pasivas del apartado 10.4 de PC v16: Furia Ascendente, Piel de Guerra, Presión de Palanca y Línea Inmóvil. Elección persistente por estilo desde I → Pasivas, confirmación/cancelación, bloqueo antes de N3, autoguardado y descripción en ficha. No ocupa casilla activa ni convierte ataques de habilidad en básicos. Solo aplica la del estilo activo; los bonos transitorios reinician por encuentro. Presión = 1 punto editable y Línea = único +1 pendiente, aprobados por el creador.
 
 La tarjeta del jugador crece hacia arriba cuando se añaden estados para conservarse en pantalla. Las pasivas no se duplicaron en legacy: humanos pendientes de COM-01. Esta limitación aparece en la selección. Reglas, matices y validación en GUERRERO_NIVEL_3.md; fuente ajustable pasivas_guerrero_nivel_3.tres. Sin cambios a escenas grandes ni project.godot.
+
+
+## Ayudas y arsenal aprendido · 24/11/2026
+
+Las opciones del instructor y las pasivas tienen descripciones al pasar el mouse. BotonConAyuda limita su ancho para mantenerlas dentro de la ventana. Atacar y las técnicas ofensivas muestran la probabilidad del primer impacto. MotorDeCombate comparte el cálculo de modificadores entre la vista previa y la resolución: Ataque/Defensa, armadura, Guardia, penetración, ventajas/desventajas, pasivas, 1, 20 y empates. La consulta enumera los resultados del d20, no usa RNG ni consume estados. El panel anterior calcula su propia probabilidad (75 % normal y 100 % certero con sus reglas actuales), sin fingir usar reglas v2.
+
+El inventario permite activar un estilo aprendido al equipar su arma, después de confirmar su técnica con el instructor. La clase sigue fija. Se guardan listas opcionales de estilos aprendidos y confirmados y se recupera la técnica/pasiva de cada uno. Los valores de armas y el préstamo gratuito conservan su carácter provisional. Detalles de migración en REVISION_JUGABILIDAD_JUNCO.md.

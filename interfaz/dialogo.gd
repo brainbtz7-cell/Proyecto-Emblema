@@ -52,16 +52,17 @@ func decir(quien: String, texto: String) -> void:
 
 
 ## Muestra un texto con opciones y devuelve el número de la elegida (0 es la primera).
-func preguntar(quien: String, texto: String, opciones: PackedStringArray, salida := -1) -> int:
+func preguntar(quien: String, texto: String, opciones: PackedStringArray, salida := -1, descripciones := PackedStringArray()) -> int:
 	_mostrar(quien, texto)
 	_salida = salida
 	await _texto_completo
 	_seguir.visible = false
 	_opciones.show()
 	for i in opciones.size():
-		var boton := Button.new()
+		var boton := preload("res://interfaz/boton_con_ayuda.gd").new()
 		boton.custom_minimum_size = Vector2(138, 41)
 		boton.text = opciones[i]
+		if i < descripciones.size():boton.tooltip_text = descripciones[i]
 		if i == 0:
 			boton.theme_type_variation = &"BotonPrincipal"
 		boton.pressed.connect(_elegido.emit.bind(i))

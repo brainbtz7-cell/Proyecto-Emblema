@@ -50,6 +50,7 @@ func _correr() -> void:
 		await process_frame
 	await elegir(4)
 	await elegir(2)
+	await elegir(0)
 	var dialogo: Control = root.get_node("Interfaz").dialogo
 	dialogo._terminar_de_escribir()
 	dialogo._avanzado.emit()
@@ -60,7 +61,7 @@ func _correr() -> void:
 	jugador.estilo_de_pelea.aplicar_al_duelo(perfil)
 	verificar(perfil.player.abilities[1].id == "guardia_asta", "técnica elegida en diálogo real")
 	for estilo: String in KitGuerrero.ALTERNATIVAS:
-		jugador.entrenar_estilo(instructor, estilo)
+		jugador.entrenar_estilo(instructor, estilo, KitGuerrero.ALTERNATIVAS[estilo][0])
 		for id: String in KitGuerrero.ALTERNATIVAS[estilo]:
 			jugador.elegir_tecnica(instructor, id)
 			jugador.pv_actuales = 20
@@ -92,7 +93,7 @@ func _correr() -> void:
 			for i in 4:
 				await process_frame
 	# Se comprueba la insignia desde su botón real.
-	jugador.entrenar_estilo(instructor, "barbaro")
+	jugador.entrenar_estilo(instructor, "barbaro", "rompeguardia")
 	jugador.pv_actuales = 27
 	var rival: CharacterBody3D = load("res://fauna/uscita.tscn").instantiate()
 	current_scene.add_child(rival)

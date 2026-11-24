@@ -97,7 +97,7 @@ func _etiqueta(padre: Node, texto: String, fuente := 17) -> Label:
 	return etiqueta
 
 func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Button:
-	var boton := Button.new()
+	var boton := preload("res://interfaz/boton_con_ayuda.gd").new()
 	boton.text = texto
 	boton.custom_minimum_size = tamano
 	padre.add_child(boton)
@@ -296,6 +296,7 @@ func _actualizar() -> void:
 		_ultimo_resultado = motor.ultimo_mensaje
 		_animador.pulso(_resultado, piel.pergamino)
 	_atacar.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
+	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
 	_guardia.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
@@ -309,6 +310,9 @@ func _actualizar() -> void:
 		var tipo: String = str(opcion.get("actionType", ""))
 		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else
 			"Refuerzo y ataque en una acción" if opcion.get("ataque_inmediato", false) else "Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
+		var probabilidad := motor.probabilidad_acierto(i+1)
+		if probabilidad >= 0:
+			_habilidades[i].tooltip_text += "\n%s: %.1f %%" % ["Acierto del primer impacto" if opcion.get("id") == "furia_encadenada" else "Probabilidad de acierto",probabilidad]
 		var lista := motor.jugador.preparados.has(i + 1)
 		if lista and not _preparadas_antes[i]:
 			_animador.pulso(_habilidades[i], Color("ffd587"))

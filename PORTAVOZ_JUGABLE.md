@@ -43,3 +43,8 @@ Capturas de poses/ataques en `../PortavozJugable/Capturas`, recorrido en `Regres
 Es una integración para prueba con rig y pesos iniciales. Siguen pendientes retopología/UV finales y pulido de deformaciones/agarre de dedos. El estudio de mayor definición queda disponible en Blender y el visor. No se agregaron paquetes, assets externos ni publicaciones remotas.
 
 Resultado de verificación: **50/50** del protagonista/armas, **38/38** del ciclo de combate/descanso y **109/109** del catálogo. Movimiento y encargo Uscita completados; importación sin ERROR/WARNING y acceso habitual con `/comprobar` salida 0. Se revisaron capturas de las cuatro armas, nado, exploración y arena. Logs finales y capturas en `../PortavozJugable`.
+
+
+## Pulido de marcha · 24/11/2026
+
+El pedido posterior reemplaza el balanceo simple de muslo/tibia por una fase de apoyo y otra de recuperación con IK de dos segmentos. La planta conserva su orientación y la altura se ajusta al relieve con un límite visual. `largo_paso`, `altura_paso`, `ritmo_pasos` y `ajuste_suelo` son exportados en FiguraPortavoz. Se comparte el resolvedor geométrico con los brazos; no se modifican el rig Blender, las velocidades del personaje ni las reglas de combate. Salto y natación conservan sus movimientos separados. Se verifican apoyos después del aterrizaje y las cuatro armas en la prueba de revisión y en la regresión de 50 comprobaciones.

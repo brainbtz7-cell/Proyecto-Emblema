@@ -34,8 +34,8 @@ Los controles se cambian en **Proyecto → Configuración del proyecto → Mapa 
 ## Recorrer Salbruma
 
 Desde la llegada al oeste, seguí el sendero por los Bajíos y cruzá la
-pasarela para llegar a Puerto Junco. El pescador espera cerca del muelle.
-El guardia está en el camino al entrar al pueblo. La Caleta de las Redes
+pasarela para llegar a Puerto Junco. El guardia que pide derrotar Klaimyr espera cerca del muelle.
+El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. La Caleta de las Redes
 Rotas queda río arriba, por el sendero que bordea el Gran Río. El sendero
 que sale al noroeste del pueblo lleva a las Marismas del Caparazón.
 
@@ -318,9 +318,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   y el movimiento en tierra de los Klaimyr son de prueba.
   El diálogo inicial del guardia y el objetivo de derrotar a siete asaltantes
   salen del Documento Maestro.
-- **El pescador y los Uscita son modelos de marcador.** El Uscita sigue la
-  descripción del Documento Maestro; el pescador es una figura genérica con
-  pico, a la espera del diseño del pueblo aviario.
+- **Los habitantes están en adaptación.** Pescador con sombrero y caña, jefe pesquero de abrigo azul y tabernera con delantal usan primeras mallas originales por los diseños aprobados; requieren revisión visual. El Uscita conserva su modelo de prueba por la descripción del Documento Maestro.
 - **Las empalizadas y el modelo del jefe pesquero son de prueba.** Los tres
   puntos de obra y su construcción con E sirven para probar el encargo.
 - **El lagarto acorazado es un modelo de marcador.** Su conducta neutral,
@@ -377,9 +375,9 @@ Abrí herramientas/ensayo_del_guerrero.tscn y presioná F6. Elegí una de las cu
 
 ## Instructores y armas del Guerrero
 
-En Puerto Junco, junto al guardia de la entrada oeste, y en Puerto Albor, en la calle central, hay un instructor provisional. Acercate y presioná E. Elegí Especialista o Bárbaro y confirmá Entrenar. El instructor presta una lanza o mandoble compatible. Entrá en Armas para elegir lanza/tridente o mandoble/hacha.
+En Puerto Junco, junto al pescador de la entrada oeste, y en Puerto Albor, en la calle central, hay un instructor provisional. Acercate y presioná E. Elegí Especialista o Bárbaro, Entrenar, una técnica de nivel 2 y Confirmar. Pasá el mouse por las opciones para leer sus efectos. Cancelar la técnica no aprende ni equipa el estilo nuevo.
 
-El estilo activo limita el equipo, incluso si ya entrenaste el otro estilo antes. La clase del personaje permanece Guerrero. La elección de estilo y arma se guarda con la partida y se representa tanto en exploración como en los encuentros. Las partidas anteriores comienzan como Especialista con lanza.
+Con **I → Armas** podés alternar lanza/tridente o mandoble/hacha de los estilos aprendidos, con su técnica confirmada. Elegir el arma activa su estilo y recupera su técnica y pasiva propias. La clase permanece Guerrero. El inventario muestra las cuatro armas, la equipada y los motivos de bloqueo; no permite cambiar durante un combate. La partida conserva aprendizajes y elecciones. Una partida anterior conserva su arma equipada; como antes no se registraba si la técnica era elegida o automática, deberá confirmarla una vez con el instructor antes de cambiar de arma.
 
 La enseñanza es gratuita y las armas son de práctica, una decisión provisional para este prototipo. Las magnitudes de daño y precisión siguen usando el perfil de prueba existente. El Bárbaro dispone de Ataque, Guardia, su Insignia y una técnica de nivel 2 en el duelo v2. Las habilidades exclusivas de lanza se retiran de sus casillas al adoptar Bárbaro.
 
@@ -506,3 +504,16 @@ Las nuevas adaptaciones están para revisión; no sustituyen todavía a personaj
 ## Portavoz predeterminado · prueba jugable
 
 El Portavoz de Blender sustituye al modelo anterior: más alto, cara triangular y melena larga hacia el cuello. Abrí el acceso habitual **Jugar_Proyecto_Emblema.cmd** y elegí **Continuar**; no hace falta borrar la partida. Cerrar/reabrir si el juego ya estaba en ejecución. El nuevo modelo camina, nada y acompaña las armas y animaciones existentes en exploración/combate mediante un rig inicial. Ajustes, fuentes y límites en [PORTAVOZ_JUGABLE.md](PORTAVOZ_JUGABLE.md). La retopología final y el pulido de deformaciones/dedos siguen pendientes.
+
+
+## Revisión de jugabilidad de Junco · 24/11/2026
+
+La marcha del Portavoz usa apoyo y recuperación del pie con IK, planta estable y corrección del relieve. Sus parámetros visuales están en FiguraPortavoz; no cambia la velocidad física, salto, natación ni cámara.
+
+Junco conserva **siete encargos** en tandas. Al principio hay dos; al entregarlos aparecen los siguientes. **Tab → Diario** muestra entregas, ofertas actualmente habilitadas y con quién hablar. El aviso de entrega informa nuevas ofertas sin revelar títulos bloqueados. El guardia del muelle ofrece el encargo Klaimyr; sus ocho asaltantes están en la **Caleta de las Redes Rotas**, siguiendo la ribera hacia el norte. El encargo y la brújula indican ese rumbo y el pasto alto de ese claro se redujo. Si ya derrotaste sus apariciones, descansá en una posada para reponerlas.
+
+**Puerto Albor se abre tras entregar los siete encargos de Junco.** La barricada provisional cubre la entrada y evita el acceso por los bordes inundados. Se retira automáticamente al completar la cadena. Las partidas históricas no pierden misiones ni avances; si aparecen dentro de Albor con entregas de Junco pendientes, vuelven al punto exterior de acceso para terminarlas.
+
+Atacar y las habilidades ofensivas muestran el **porcentaje de acierto** al pasar el mouse, según rival, equipo, Guardia, ventajas y efectos activos. En Furia Encadenada es el del primer impacto. Las acciones de curación/defensa/postura no muestran un acierto ofensivo. Los encuentros anteriores tienen su porcentaje por sus propias reglas, sin atribuirles todavía el kit v2.
+
+Detalles, archivos y pruebas en **REVISION_JUGABILIDAD_JUNCO.md**. Los tres habitantes son una primera adaptación para revisión, no arte final; sus fuentes Blender y referencias están en arte_fuente/habitantes_junco. No se añadieron paquetes ni assets externos.

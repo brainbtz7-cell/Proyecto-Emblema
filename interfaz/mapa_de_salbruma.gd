@@ -113,8 +113,8 @@ func _actualizar_ubicacion() -> void:
 		primer_paso = "Recorré el pueblo y su muelle."
 	elif lugar == "Puerto Junco":
 		if Encargos.estado_de(LOMOS) == Encargos.Estado.DISPONIBLE:
-			primer_paso = "Hablá con el pescador del muelle."
-		elif Encargos.estado_de(MAREA) == Encargos.Estado.COMPLETADO:
+			primer_paso = "El guardia del muelle y el pescador de la entrada ofrecen encargos."
+		elif Encargos.cadena_completa(preload("res://encargos/cadenas/puerto_junco.tres")):
 			primer_paso = "El camino a Puerto Albor pasa por las marismas."
 		else:
 			primer_paso = "Buscá más encargos entre los habitantes o en el tablón."
@@ -123,7 +123,7 @@ func _actualizar_ubicacion() -> void:
 	elif lugar == "Marismas del Caparazón":
 		primer_paso = "El camino del norte continúa hacia el Sendero de los Faros."
 	elif lugar == "Sendero de los Faros":
-		primer_paso = "Seguí el sendero hacia Puerto Albor."
+		primer_paso = "Seguí el sendero hacia Puerto Albor." if Encargos.cadena_completa(preload("res://encargos/cadenas/puerto_junco.tres")) else "Albor está cerrado. Entregá los siete encargos de Junco; Tab muestra las ofertas disponibles."
 	elif lugar == "Bajíos de Salbruma":
 		primer_paso = "Seguí el camino hacia el este para llegar a Puerto Junco."
 	elif lugar == "Llegada a Salbruma":

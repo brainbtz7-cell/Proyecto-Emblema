@@ -338,24 +338,20 @@ func _d20(ventaja: int, desventaja: int) -> int:
 	var segundo := _dado(20)
 	return maxi(primero, segundo) if ventaja > 0 else mini(primero, segundo)
 
-func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true) -> void:
+func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := true, extra := {}) -> Dictionary:
 	var ventaja := atacante.ventaja_ataque
 	var desventaja := atacante.desventaja_ataque + int(atacante.desventaja_siguiente)
-	atacante.desventaja_siguiente = false
 	var penetracion := 0
 	var bono_ataque := 0
 	var bono_dano := 0
-	var cadena := basico and atacante.cadena_activa and atacante.cadena_aciertos == 1
+	var cadena := basico and atacante.cadena_activa and atacante.cadena_aciertos == 1 and int(extra.get("chain",0)) == 0
 	if basico:
 		ventaja += int(atacante.ventaja_siguiente)
-		atacante.ventaja_siguiente = false
-		if atacante.preparado("breakGuard") > 0 and defensor.guardia > 0:
-			defensor.guardia = 0
-			defensor.guardia_de_asta = false
+		if (atacante.preparado("breakGuard")+int(extra.get("breakGuard",0))) > 0 and defensor.guardia > 0:
 			ventaja += 1
-		penetracion = atacante.preparado("penetration")
-		bono_ataque = atacante.preparado("attackBonus") + int(cadena)
-		bono_dano = atacante.preparado("flatDamage") + int(cadena)
+		penetracion = (atacante.preparado("penetration")+int(extra.get("penetration",0)))
+		bono_ataque = (atacante.preparado("attackBonus")+int(extra.get("attackBonus",0))) + int(cadena)
+		bono_dano = (atacante.preparado("flatDamage")+int(extra.get("flatDamage",0))) + int(cadena)
 		if atacante.postura and atacante.datos.get("variant") == "Bárbaro":
 			penetracion += kit.penetracion
 			if atacante.turnos_en_postura >= 2:
@@ -366,15 +362,29 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		if atacante.tiene_pasiva("presion_de_palanca") and atacante.ultimo_basico_acerto and atacante.turno >= atacante.presion_disponible_en:
 			ventaja += 1
 			penetracion += atacante.pasivas.penetracion_presion
-			atacante.presion_disponible_en = atacante.turno + atacante.pasivas.enfriamiento_presion + 1
 		if atacante.tiene_pasiva("linea_inmovil") and atacante.linea_lista:
 			bono_ataque += atacante.pasivas.ataque_linea
-			atacante.linea_lista = false
-	var ofensivo := _d20(ventaja, desventaja)
+	penetracion = mini(penetracion,defensor.armadura())
+	var quitar_guardia := defensor.guardia if basico and (atacante.preparado("breakGuard")+int(extra.get("breakGuard",0)))>0 else 0
+	return {"ventaja":ventaja,"desventaja":desventaja,"penetracion":penetracion,"ataque":atacante.ataque()+bono_ataque,"defensa":defensor.defensa()-quitar_guardia-penetracion,"bono_dano":bono_dano}
+
+func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true) -> void:
+	var ajustes := _ajustes_ataque(atacante,defensor,basico)
+	atacante.desventaja_siguiente = false
+	if basico:
+		atacante.ventaja_siguiente = false
+		if atacante.preparado("breakGuard")>0 and defensor.guardia>0:
+			defensor.guardia = 0
+			defensor.guardia_de_asta = false
+		if atacante.tiene_pasiva("presion_de_palanca") and atacante.ultimo_basico_acerto and atacante.turno>=atacante.presion_disponible_en:
+			atacante.presion_disponible_en = atacante.turno+atacante.pasivas.enfriamiento_presion+1
+		if atacante.tiene_pasiva("linea_inmovil") and atacante.linea_lista:atacante.linea_lista = false
+	var penetracion: int = ajustes.penetracion
+	var bono_dano: int = ajustes.bono_dano
+	var ofensivo := _d20(int(ajustes.ventaja), int(ajustes.desventaja))
 	var defensivo := _d20(defensor.ventaja_defensa, defensor.desventaja_defensa)
-	var ataque := ofensivo + atacante.ataque() + bono_ataque
-	penetracion = mini(penetracion, defensor.armadura())
-	var defensa := defensivo + defensor.defensa() - penetracion
+	var ataque := ofensivo + int(ajustes.ataque)
+	var defensa := defensivo + int(ajustes.defensa)
 	var critico := reglas.veinte_critico and ofensivo == 20
 	var impacto := ataque > defensa if reglas.empate_para_defensor else ataque >= defensa
 	if critico:
@@ -419,6 +429,32 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	ultimo_mensaje = resultado + (" · %d de daño" % dano if impacto else "")
 	_comprobar_final()
 
+
+## Porcentaje exacto del primer impacto, sin tirar dados ni consumir estados/CD.
+func probabilidad_acierto(casilla := 0) -> float:
+	var basico := true
+	var extra := {}
+	if casilla > 0:
+		var opcion := jugador.habilidad(casilla)
+		if opcion.is_empty():return -1
+		var tipo: String = opcion.get("actionType","")
+		if tipo in ["heal","defend","posture"]:return -1
+		basico = tipo == "preparation"
+		if basico and not jugador.preparados.has(casilla):extra = opcion.get("nextBasic",{})
+	var ajustes := _ajustes_ataque(jugador,rival,basico,extra)
+	var probabilidad := 0.0
+	for ofensivo in range(1,21):
+		var peso_a := _peso_d20(ofensivo,int(ajustes.ventaja),int(ajustes.desventaja))
+		for defensivo in range(1,21):
+			var impacto := ofensivo+int(ajustes.ataque)>defensivo+int(ajustes.defensa) if reglas.empate_para_defensor else ofensivo+int(ajustes.ataque)>=defensivo+int(ajustes.defensa)
+			if reglas.veinte_critico and ofensivo == 20:impacto = true
+			if reglas.uno_falla and ofensivo == 1:impacto = false
+			if impacto:probabilidad += peso_a*_peso_d20(defensivo,rival.ventaja_defensa,rival.desventaja_defensa)
+	return probabilidad*100
+
+func _peso_d20(cara: int,ventaja: int,desventaja: int) -> float:
+	if (ventaja>0)==(desventaja>0):return .05
+	return (2.0*cara-1)/400 if ventaja>0 else (41.0-2*cara)/400
 
 func _activar_piel(actor: Combatiente) -> void:
 	if actor.tiene_pasiva("piel_de_guerra") and not actor.piel_activada and actor.pv > 0 and actor.pv < int(actor.datos.hpMax) * actor.pasivas.umbral_piel:

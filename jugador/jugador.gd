@@ -233,14 +233,18 @@ func desde_diccionario(datos: Dictionary) -> void:
 	_actualizar_arma_visible()
 
 
-func entrenar_estilo(instructor: Node3D, estilo: String) -> bool:
+func entrenar_estilo(instructor: Node3D, estilo: String, tecnica := "") -> bool:
 	if not is_instance_valid(instructor) or not instructor.is_in_group("instructores_de_estilos"):
 		return false
 	if global_position.distance_to(instructor.global_position) > 3.2 or Interfaz.combate.visible:
 		return false
+	if nivel_de_prueba < 2 or not KitGuerrero.ALTERNATIVAS.has(estilo) or not tecnica in KitGuerrero.ALTERNATIVAS[estilo]:
+		return false
 	if not estilo_de_pelea.entrenar(estilo):
 		return false
+	estilo_de_pelea.elegir_tecnica(tecnica)
 	_actualizar_arma_visible()
+	Guardado.solicitar_guardado()
 	return true
 
 
@@ -248,6 +252,7 @@ func equipar_arma(id: String) -> bool:
 	if Interfaz.combate.visible or not estilo_de_pelea.equipar(id):
 		return false
 	_actualizar_arma_visible()
+	Guardado.solicitar_guardado()
 	return true
 
 

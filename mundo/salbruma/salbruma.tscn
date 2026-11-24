@@ -53,6 +53,13 @@
 
 [ext_resource type="PackedScene" path="res://mundo/punto_de_descanso.tscn" id="descanso"]
 
+[ext_resource type="Script" path="res://mundo/acceso_de_ciudad.gd" id="acceso_ciudad"]
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="cadena_junco"]
+
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/pescador.glb" id="modelo_pescador"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/jefe_pesquero.glb" id="modelo_jefe"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/tabernera.glb" id="modelo_tabernera"]
+
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
 
@@ -186,9 +193,10 @@ rotation_degrees = Vector3(0, -90, 0)
 doble_salto = false
 
 [node name="Pescador" parent="." instance=ExtResource("10_aldeano")]
-position = Vector3(88.5, 1.6, 24.7)
-rotation_degrees = Vector3(0, 215, 0)
+position = Vector3(61, 1.66, 31)
+rotation_degrees = Vector3(0, 93, 0)
 nombre = "Pescador"
+modelo_visual = ExtResource("modelo_pescador")
 encargos = Array[ExtResource("11_encargo")]([ExtResource("12_lomos"), ExtResource("23_cuero")])
 
 [node name="Nombre" type="Label3D" parent="Pescador"]
@@ -201,8 +209,8 @@ text = "Pescador"
 visibility_range_end = 15.0
 
 [node name="Guardia" parent="." instance=ExtResource("10_aldeano")]
-position = Vector3(61, 1.66, 31)
-rotation_degrees = Vector3(0, 93, 0)
+position = Vector3(88.5, 1.6, 24.7)
+rotation_degrees = Vector3(0, 215, 0)
 nombre = "Guardia"
 encargos = Array[ExtResource("11_encargo")]([ExtResource("13_derrotas"), ExtResource("27_emboscada")])
 
@@ -219,6 +227,7 @@ visibility_range_end = 15.0
 position = Vector3(72.1, 1.66, 25.1)
 rotation_degrees = Vector3(0, 186, 0)
 nombre = "Jefe pesquero"
+modelo_visual = ExtResource("modelo_jefe")
 encargos = Array[ExtResource("11_encargo")]([ExtResource("22_defensas")])
 
 [node name="Nombre" type="Label3D" parent="JefePesquero"]
@@ -603,6 +612,11 @@ nombre = "Instructor de Albor"
 [node name="DescansoJunco" parent="." instance=ExtResource("descanso")]
 position = Vector3(64, 0, 33)
 nombre = "Posada de Puerto Junco"
+modelo_visual = ExtResource("modelo_tabernera")
 [node name="DescansoAlbor" parent="." instance=ExtResource("descanso")]
 position = Vector3(83, 0, -163)
 nombre = "Posada de Puerto Albor"
+
+[node name="AccesoAlbor" type="Node3D" parent="."]
+script = ExtResource("acceso_ciudad")
+cadena = ExtResource("cadena_junco")
