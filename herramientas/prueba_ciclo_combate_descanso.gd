@@ -99,6 +99,7 @@ func cazar(grupo: Node3D, legado := false, nombre := "Estocada") -> String:
 	await cuadros()
 	verificar(not panel.visible and not interfaz.ocupada(), "retorno automático sin confirmación")
 	verificar(not is_instance_valid(referencia.get_ref()), "enemigo retirado del mundo")
+	print("CICLO_POSICION: inicio=",posicion," final=",jugador.global_position," distancia=",jugador.global_position.distance_to(posicion))
 	verificar(jugador.global_position.distance_to(posicion) < .25, "retorno conserva la posición")
 	verificar(emisiones[0] == 1, "fin de encuentro emitido una sola vez")
 	panel.terminado.disconnect(contar)

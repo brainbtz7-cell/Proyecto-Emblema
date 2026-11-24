@@ -1,5 +1,7 @@
 # Portavoz Klaimyr — primera adaptación 3D
 
+**Protagonista vigente:** el modelo Blender bípedo más alto, con cara triangular y melena larga, sustituye ahora al anterior en exploración y combate. Rig inicial y prueba en [PORTAVOZ_JUGABLE.md](PORTAVOZ_JUGABLE.md). El modelo de deslizamiento permanece solo como antecedente.
+
 **Refinado vigente:** comparación del estudio Blender con la imagen frontal correcta, escamas superpuestas, cresta laminar radial, rostro más anguloso, telas y vendas. Ver [REFINADO_PORTAVOZ.md](REFINADO_PORTAVOZ.md). El contenido histórico siguiente corresponde al modelo funcional anterior.
 
 **Actualización 24/11/2026:** el creador pidió aplicar el refinado orgánico al Portavoz de sus diseños correctos. El nuevo estudio bípedo con cola toma 06_Portavoz_Pose_T/Portavoz reptiliano en pose T frontal.png y está en CATALOGO_KLAIMYR_3D.md. Este documento describe el antecedente funcional con deslizamiento, que sigue en la campaña hasta preparar y validar el rig nuevo. La restricción anatómica sin piernas que figura abajo no se aplica al estudio vigente.

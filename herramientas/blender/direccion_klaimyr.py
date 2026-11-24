@@ -85,6 +85,9 @@ class Direccion:
         if not self.activa:return raiz,contorno
         raiz=Vector(raiz);contorno=[Vector(p) for p in contorno]
         if nombre.startswith('Aleta de antebrazo'):
+            if self.p.get('acabado_portavoz'):
+                raiz.z-=self.p.get('aleta_descenso',0)
+                for p in contorno:p.z-=self.p.get('aleta_descenso',0)
             origen=raiz.copy();factor=self.p['aleta_brazo']
             raiz.x*=self.p['brazos_pos']
             contorno=[raiz+(p-origen)*factor for p in contorno]
@@ -116,6 +119,8 @@ class Direccion:
         # Ajuste facial independiente: no estrecha armas, ropa ni el cuerpo.
         if anatomia:
             p.x*=1+(self.p.get('ancho_cara',1)-1)*t
+            mandibula=max(0,min(1,(4.08-punto.z)/.58))*t
+            p.x*=1-self.p.get('triangulo_cara',0)*mandibula
             # Afinar el frente del hocico sin juntar ojos ni comprimir el cráneo.
             frente=max(0,min(1,(-punto.y-.52)/.40))
             frente=frente*frente*(3-2*frente)

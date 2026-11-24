@@ -200,3 +200,11 @@ Pedido siguiente: comparar el diseño del Portavoz con el modelo Blender y defin
 Verificación: cinco renders nativos revisados, construcción/render salida 0; importación final sin ERROR/WARNING y catálogo 109/109. Movimiento/encargo correctos durante el refinado. Comparación de diseño y rostro, capturas Godot y láminas actualizadas. Siguiente paso: revisión visual del creador antes de preparar rig o extender el acabado a otros diseños.
 
 La comparación final incorpora además la membrana dentada de la corona ilustrada, con borde/nervaduras oscuros y dos capas de placas interiores; no solo puntas separadas. Colores de membrana y borde editables en el perfil.
+
+## Portavoz · sustitución predeterminada autorizada
+
+El creador valoró la mejora y pidió más altura, rostro triangular y melena hacia abajo, y reemplazar el modelo por defecto para probarlo. Aplicado al perfil/Blender; exportación estática y jugable separadas. Rig inicial de 24 huesos y pesos editables; FiguraPortavoz conserva el contrato FiguraKlaimyr y sigue las empuñaduras de ArmaDelGuerrero con IK. Piernas, cola, nado, saltos y copia de combate animados. Mismo punto de entrada portavoz_klaimyr.tscn, escena anterior archivada; sin cambios de colisión, reglas, clase, guardado o escenarios.
+
+Estado operativo: el acceso habitual Jugar_Proyecto_Emblema.cmd carga el protagonista nuevo al Continuar. Informe rector PORTAVOZ_JUGABLE.md. Sigue como integración de prueba; pendientes pulido de pesos/dedos, retopología y UV finales. Siguiente paso: prueba del creador con la cámara de exploración y las cuatro armas, sin migrar todavía los otros diseños.
+
+Verificación: protagonista/armas 50/50, ciclo de combate/descanso 38/38, catálogo 109/109; movimiento y encargo Uscita correctos. Importación sin ERROR/WARNING y lanzador habitual comprobado, salida 0. Capturas en ../PortavozJugable. La prueba de retorno añade diagnóstico de posiciones tras una primera diferencia no reproducida; repetición con distancia 0 en los tres encuentros, sin alterar lógica de juego.

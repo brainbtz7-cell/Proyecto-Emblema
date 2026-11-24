@@ -12,6 +12,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from direccion_klaimyr import Direccion
 import refinar_portavoz
+import rig_portavoz
 argumentos_usuario=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 PERFIL=json.loads(Path(argumentos_usuario[argumentos_usuario.index('--perfil')+1]).read_text(encoding='utf-8')) if '--perfil' in argumentos_usuario else {}
 DIRECCION=Direccion(PERFIL)
@@ -617,6 +618,7 @@ propiedades = bpy.ops.export_scene.gltf.get_rna_type().properties.keys()
 if 'export_all_vertex_colors' in propiedades:
     argumentos_exportacion['export_all_vertex_colors'] = True
 bpy.ops.export_scene.gltf(**argumentos_exportacion)
+rig_portavoz.construir(globals(),raiz,argumentos_exportacion)
 
 limites=[o.matrix_world@Vector(v) for o in ANATOMIA+ROPA for v in o.bound_box]
 minimo=Vector(tuple(min(p[i] for p in limites) for i in range(3)))
@@ -671,7 +673,7 @@ for espacio in bpy.data.screens:
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/(ARCHIVO+'.blend')))
 
-resumen={'revision_visual':1 if PERFIL else 2,'prioridad':'Adaptación del diseño por referencia' if PERFIL else 'Rostro, elegida por el creador','referencia':PERFIL.get('archivo_original','Bandido reptiliano de manos vacías.png'),'numero_confirmado':PERFIL.get('numero_referencia',12),'perfil':PERFIL.get('id','robusto_aprobado'),'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
+resumen={'revision_visual':1 if PERFIL else 2,'prioridad':'Adaptación del diseño por referencia' if PERFIL else 'Rostro, elegida por el creador','referencia':PERFIL.get('archivo_original','Bandido reptiliano de manos vacías.png'),'numero_confirmado':PERFIL.get('numero_referencia',12),'perfil':PERFIL.get('id','robusto_aprobado'),'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Portavoz jugable con rig inicial; animación procedural en Godot' if PERFIL.get('rig_jugable') else 'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
 (FUENTE/(ARCHIVO+'.json')).write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
 print('ESTUDIO_GUARDADO',json.dumps(resumen),flush=True)
 argumentos=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []

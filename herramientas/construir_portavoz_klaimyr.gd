@@ -1,5 +1,5 @@
 extends SceneTree
-## Fuente reproducible de la maqueta. Guarda una escena con mallas editables.
+## Fuente de la maqueta histórica; conserva el protagonista nuevo al regenerar.
 var figura: Node3D
 var piedra: ShaderMaterial
 var clara: ShaderMaterial
@@ -249,7 +249,7 @@ func _construir() -> void:
 	var escena := PackedScene.new()
 	var error := escena.pack(figura)
 	if error == OK:
-		error = ResourceSaver.save(escena,"res://jugador/modelos/portavoz_klaimyr.tscn")
+	error = ResourceSaver.save(escena,"res://jugador/modelos/portavoz_deslizamiento_historico.tscn")
 	print("PORTAVOZ_CONSTRUIDO: ",error)
 	figura.free()
 	quit(error)

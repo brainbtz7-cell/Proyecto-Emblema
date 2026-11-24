@@ -1,5 +1,7 @@
 # Portavoz · definición por su diseño frontal
 
+**Actualización posterior:** el creador pidió integrarlo como protagonista predeterminado, con mayor altura, cara triangular y melena más larga. Ya tiene rig inicial y adaptación a las animaciones existentes; ver [PORTAVOZ_JUGABLE.md](PORTAVOZ_JUGABLE.md). Los apartados de alcance siguientes registran el estado previo a esa integración.
+
 24/11/2026. El creador pidió comparar el Portavoz de Blender con su diseño y refinar su definición. La fuente principal sigue siendo **Portavoz reptiliano en pose T frontal.png**, del ZIP correcto recibido, conservada intacta en `arte_fuente/referencias_aprobadas/catalogo_klaimyr/portavoz_klaimyr.png`. La referencia al Portavoz funcional de la partida se mantiene como antecedente del afinado del hocico; no reemplaza la imagen original como dirección del personaje.
 
 ## Comparación y cambios

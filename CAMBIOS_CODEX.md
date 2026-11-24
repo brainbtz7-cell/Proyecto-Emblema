@@ -181,3 +181,11 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Fuentes .blend/GLB y presentación de cinco vistas nativas, comparación y documentación. Estudio pendiente de revisión; sin rig ni integración de campaña. Sin assets externos ni publicación remota.
 - Verificación: cinco renders Blender revisados, construcción/render salida 0, importación final sin ERROR/WARNING y catálogo 109/109. Movimiento y encargo correctos; comparación contra diseño y capturas del modelo final actualizadas.
 - La comparación de siluetas llevó a completar la corona con membrana dentada y nervaduras oscuras entre las puntas, más dos capas interiores de placas; colores propios editables.
+
+## 24/11/2026 · Portavoz alto, rostro triangular y sustitución en el juego
+
+- Pedido explícito de reemplazar al protagonista por el modelo Blender: piernas/torso más altos, mandíbula triangular, boca definida y melena más larga hacia el cuello.
+- Rig inicial de 24 huesos, pesos editables y exportación jugable con piel, conservando una exportación estática del catálogo. Corrección de pesos de garras y aletas y ajuste de su posición en el antebrazo.
+- FiguraPortavoz hereda el contrato anterior; movimiento procedural y manos con IK siguiendo las empuñaduras existentes. Ataques, armas, estadísticas y lógica de juego reutilizados. Réplicas de combate con esqueleto independiente.
+- La escena predeterminada conserva su ruta y el modelo anterior queda archivado. Generador histórico redirigido al antecedente. Sin cambios en jugador.tscn, project.godot, escenas de mundo o guardado personal.
+- Verificación: protagonista y cuatro armas 50/50, ciclo completo de combate/descanso 38/38 y catálogo 109/109. Movimiento y encargo correctos, importación sin ERROR/WARNING, lanzador habitual salida 0. Diagnóstico de posición en la prueba de ciclo tras una primera diferencia no reproducida; retorno exacto en la repetición sin cambios de lógica. Capturas reales de exploración, arena, nado y armas.

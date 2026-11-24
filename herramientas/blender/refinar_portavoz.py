@@ -20,7 +20,13 @@ def pigmento(p,direccion):
     if z>3.32 and y<-.25:
         crema=max(crema,suave(3.88,3.72,z)*suave(-.25,-.52,y))
         crema=max(crema,suave(.18,.35,abs(x))*suave(4.03,3.86,z)*suave(-.28,-.55,y))
-    return (*base.lerp(Vector(direccion.color('vientre',(.8,.58,.32))),crema),1)
+    tono=base.lerp(Vector(direccion.color('vientre',(.8,.58,.32))),crema)
+    if 3.53<z<3.94 and y<-.65:
+        original_z=3.53+(z-3.53)/.82
+        nivel=3.758-.035*(abs(x/.945)/.43)**1.2
+        linea=math.exp(-((original_z-nivel)/.012)**2)*suave(-.65,-.82,y)*.72
+        tono=tono.lerp(Vector(direccion.color('cresta_borde',(.12,.04,.02))),linea)
+    return (*tono,1)
 
 
 def construir(ctx):
@@ -129,13 +135,17 @@ def construir(ctx):
     membrana=mat('Membrana cefalica',d.color('cresta_membrana',(.55,.13,.025)),.8)
     nervadura=mat('Borde y nervios cefalicos',d.color('cresta_borde',(.15,.04,.014)),.8)
     borde=[];raices=[]
+    angulo_max=p.get('melena_angulo',110)
+    def caida(q,a,intensidad=1):
+        q=q.copy();q.z-=p.get('melena_caida',0)*suave(75,angulo_max,abs(math.degrees(a)))*intensidad
+        return q
     for i in range(81):
-        a=math.radians(-110+220*i/80)
+        a=math.radians(-angulo_max+angulo_max*2*i/80)
         t=(i%10)/10
         radio=.80-.22*math.sin(math.pi*t)**.65
         radial=Vector((math.sin(a)*1.32,0,math.cos(a)*.72))
         centro=Vector((0,.13,4.02))
-        borde.append(centro+radial*radio+Vector((0,.11,0)))
+        borde.append(caida(centro+radial*radio+Vector((0,.11,0)),a))
         raices.append(centro+radial*.27)
     vertices_mem=[]
     for fila in range(6):
@@ -152,13 +162,13 @@ def construir(ctx):
     for capa in range(1,3):
         total=9 if capa==1 else 7
         for i in range(total):
-            a=math.radians(-108+216*i/(total-1))
+            a=math.radians(-angulo_max+angulo_max*2*i/(total-1))
             radial=Vector((math.sin(a)*1.32,0,math.cos(a)*.72));tangente=Vector((math.cos(a),0,-math.sin(a)))
             centro=Vector((0,.10-capa*.09,4.02));raiz=centro+radial*(.23+capa*.015)
             largo=(.34 if capa==1 else .22)*(1+.08*math.sin(i*2.4));ancho=.16 if capa==1 else .12
             punta=raiz+radial*largo+Vector((0,.15,0))
             contorno=[raiz-tangente*ancho*.32,raiz+radial*largo*.44-tangente*ancho*.75,punta,raiz+radial*largo*.65+tangente*ancho*.48,raiz+radial*largo*.22+tangente*ancho*.65]
-            cresta=[d.punto(q,True) for q in contorno];cresta.append(d.punto(raiz+radial*largo*.42+Vector((0,-.09,0)),True))
+            cresta=[d.punto(caida(q,a,.75),True) for q in contorno];cresta.append(d.punto(caida(raiz+radial*largo*.42+Vector((0,-.09,0)),a,.75),True))
             o=sup('Cresta laminar '+str(capa)+'_'+str(i),[tuple(q) for q in cresta],[(j,(j+1)%5,5) for j in range(5)],materiales[(i+capa)%3],.025,0)
             anatomia.append(o)
     # Nervaduras oscuras, como las de la aleta ilustrada.

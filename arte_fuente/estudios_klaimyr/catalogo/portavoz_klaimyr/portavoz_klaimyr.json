@@ -8,16 +8,16 @@
   "caras_piel": 129341,
   "objetos_anatomia": 68,
   "objetos_indumentaria": 11,
-  "altura_exportada": 2.2706135027110577,
+  "altura_exportada": 2.3986504497006536,
   "minimo": [
-    -0.7022718191146851,
-    -0.5011935234069824,
-    0.011840272694826126
+    -0.6707900762557983,
+    -0.5011126399040222,
+    0.012953477911651134
   ],
   "maximo": [
     1.3135478496551514,
-    0.8964386582374573,
-    2.282453775405884
+    0.8964400887489319,
+    2.4116039276123047
   ],
-  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+  "estado": "Portavoz jugable con rig inicial; animación procedural en Godot"
 }

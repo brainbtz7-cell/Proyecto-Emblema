@@ -502,3 +502,7 @@ Para consultar los cuatro modelos descartados, abrí `herramientas/galeria_varia
 El refinado del robusto 12 fue aprobado visualmente. **Ver_Modelos_Klaimyr.cmd** ahora abre las trece entradas: doce bandidos y el Portavoz. Elegí con **←/→** o el selector; **F** muestra su diseño original y **B** abre esa pieza en Blender. **V/C/M/S/P** conservan las vistas, ocultación de equipo, arcilla, silueta y definición del juego. El estudio del Portavoz también tiene su lanzador **Abrir_Portavoz_en_Blender.cmd**.
 
 Las nuevas adaptaciones están para revisión; no sustituyen todavía a personajes animados de la partida. Referencias, perfiles editables, fuentes .blend y límites en [CATALOGO_KLAIMYR_3D.md](CATALOGO_KLAIMYR_3D.md).
+
+## Portavoz predeterminado · prueba jugable
+
+El Portavoz de Blender sustituye al modelo anterior: más alto, cara triangular y melena larga hacia el cuello. Abrí el acceso habitual **Jugar_Proyecto_Emblema.cmd** y elegí **Continuar**; no hace falta borrar la partida. Cerrar/reabrir si el juego ya estaba en ejecución. El nuevo modelo camina, nada y acompaña las armas y animaciones existentes en exploración/combate mediante un rig inicial. Ajustes, fuentes y límites en [PORTAVOZ_JUGABLE.md](PORTAVOZ_JUGABLE.md). La retopología final y el pulido de deformaciones/dedos siguen pendientes.

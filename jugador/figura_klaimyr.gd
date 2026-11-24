@@ -1,6 +1,7 @@
 class_name FiguraKlaimyr
 extends Figura
-## Adaptación 3D revisable: deslizamiento sobre una única cola, sin piernas.
+## Animación del modelo histórico deslizante y contrato compartido de armas.
+## FiguraPortavoz hereda este contrato y anima el nuevo esqueleto bípedo.
 @export_group("Deslizamiento Klaimyr")
 ## Ritmo de ondulación por metro.
 @export var ritmo_de_cola := 2.5
@@ -17,7 +18,8 @@ var _aire := 0.0
 var _carrera := 0.0
 var _vertical := 0.0
 var _sonido_acumulado := 0.0
-@onready var _cola_material: ShaderMaterial = $Inclinacion/Giro/Falda/Cola.material_override
+@onready var _cola_visual := get_node_or_null("Inclinacion/Giro/Falda/Cola") as MeshInstance3D
+@onready var _cola_material: ShaderMaterial = _cola_visual.material_override if _cola_visual != null else null
 
 func _ready() -> void:
 	# Cada copia del duelo debe tener su propia fase de cola.
