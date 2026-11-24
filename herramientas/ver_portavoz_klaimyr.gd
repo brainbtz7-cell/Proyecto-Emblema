@@ -39,17 +39,21 @@ func _correr() -> void:
 	escena.add_child(camara)
 	camara.current = true
 	camara.fov = 35
-	camara.position = Vector3(-2.5,2.1,-4.4)
-	camara.look_at(Vector3(-.1,.9,.15))
-	for i in 15:
-		await process_frame
-	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(salida.path_join("portavoz_tres_cuartos.png"))
-	camara.position = Vector3(-3.8,1.8,-1.3)
-	camara.look_at(Vector3(-.1,.9,.2))
-	for i in 5:
-		await process_frame
-	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(salida.path_join("portavoz_perfil.png"))
+	var vistas := [
+		["portavoz_tres_cuartos", Vector3(-2.5,2.1,-4.4), Vector3(-.1,.9,.15)],
+		["portavoz_perfil", Vector3(-3.8,1.8,-1.3), Vector3(-.1,.9,.2)],
+		["portavoz_trasero", Vector3(0,2.1,4.6), Vector3(0,.95,.12)],
+		["portavoz_trasero_alto", Vector3(-2.6,3.8,3.8), Vector3(0,.95,.12)],
+		["cabeza_frente", Vector3(0,1.75,-1.5), Vector3(0,1.51,.02)],
+		["cabeza_detras", Vector3(0,1.9,1.6), Vector3(0,1.51,.02)],
+		["cabeza_perfil", Vector3(1.6,1.8,.25), Vector3(0,1.51,.02)],
+	]
+	for vista in vistas:
+		camara.position = vista[1]
+		camara.look_at(vista[2])
+		for i in 15:
+			await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(salida.path_join(vista[0] + ".png"))
 	print("PORTAVOZ_VISTA_FINAL")
 	quit()

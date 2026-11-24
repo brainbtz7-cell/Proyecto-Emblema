@@ -88,3 +88,10 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Nueva partida sin archivo reinicia memoria y avisos. Continuar conserva progreso; La Voz se anuncia una sola vez incluso al recuperar una cadena incompleta. Partida personal intacta.
 - Prueba nueva: 369 comprobaciones; primera tanda e investigación de Albor, movimiento y encargo Uscita verificados. Importación limpia y capturas revisadas. Documentación y tablero actualizados.
 - No se modifican project.godot ni escenas grandes, ni se añaden paquetes externos. Riscabruna, economía y narrativa abierta quedan pendientes.
+
+
+## 23/11/2026 · Orejas visibles y definición del Klaimyr
+
+- Reemplazadas las placas cefálicas abiertas por dos aletas cerradas: visibles desde atrás sin alterar shaders compartidos. Bisel, canto, nervaduras y silueta de tres puntas; cráneo de contorno más definido. Paleta naranja conservada.
+- Fuente procedural y escena de arte jugador/modelos/portavoz_klaimyr.tscn regeneradas. Sin modificaciones a escenas de mundo, project.godot, guardado o lógica de combate.
+- Visor ampliado a siete ángulos; prueba de personaje comprueba cierre/orientación/espesor de las orejas y aísla el gesto heredado del controlador moderno de armas. 14 comprobaciones sin fallos; arena v2, movimiento y encargo correctos. Importación sin ERROR/WARNING y capturas de juego revisadas.

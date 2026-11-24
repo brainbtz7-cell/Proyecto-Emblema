@@ -220,8 +220,8 @@ radial_segments = 10
 rings = 5
 
 [sub_resource type="SphereMesh" id="SphereMesh_dq8qt"]
-radial_segments = 10
-rings = 5
+radial_segments = 16
+rings = 8
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mxc04"]
 render_priority = 0
@@ -263,38 +263,34 @@ shader_parameter/luz_propia = 0.12
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_775vl"]
 _surfaces = [{
-"aabb": AABB(-0.1, -0.11, -0.045, 0.2, 0.22, 0.045),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"aabb": AABB(-0.405, -0.16, -0.0029999986, 0.26, 0.41, 0.208),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAA"),
 "format": 34359738399,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("zczMveAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzsUTi9zczMPeAtED0AAAAAzczMPeAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzsUTi9zczMveAtED0AAAAAJiJz5vpFZJImInPm+kVkkiYic+b6RWSS2N1z5sWvHYbY3XPmxa8dhtjdc+bFrx2GyO4vJH+blpzI7i8kf5uWnMjuLyR/m5acNhEvJJZb9qE2ES8kllv2oTYRLySWW/ah")
+"vertex_count": 126,
+"vertex_data": PackedByteArray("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")
 }]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_fdvn6"]
-_surfaces = [{
-"aabb": AABB(-0.1, -0.11, -0.045, 0.2, 0.22, 0.045),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("zczMveAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzsUTi9zczMPeAtED0AAAAAzczMPeAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzsUTi9zczMveAtED0AAAAAJiJz5vpFZJImInPm+kVkkiYic+b6RWSS2N1z5sWvHYbY3XPmxa8dhtjdc+bFrx2GyO4vJH+blpzI7i8kf5uWnMjuLyR/m5acNhEvJJZb9qE2ES8kllv2oTYRLySWW/ah")
-}]
+[sub_resource type="CylinderMesh" id="CylinderMesh_fdvn6"]
+top_radius = 0.00656
+bottom_radius = 0.008
+height = 0.24156071
+radial_segments = 8
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_e0r3m"]
-_surfaces = [{
-"aabb": AABB(-0.1, -0.11, -0.045, 0.2, 0.22, 0.045),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("zczMveAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzsUTi9zczMPeAtED0AAAAAzczMPeAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzsUTi9zczMveAtED0AAAAAJiJz5vpFZJImInPm+kVkkiYic+b6RWSS2N1z5sWvHYbY3XPmxa8dhtjdc+bFrx2GyO4vJH+blpzI7i8kf5uWnMjuLyR/m5acNhEvJJZb9qE2ES8kllv2oTYRLySWW/ah")
-}]
+[sub_resource type="CylinderMesh" id="CylinderMesh_e0r3m"]
+top_radius = 0.00656
+bottom_radius = 0.008
+height = 0.22016758
+radial_segments = 8
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_5j5ix"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_5j5ix"]
+top_radius = 0.00656
+bottom_radius = 0.008
+height = 0.26020142
+radial_segments = 8
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3qfw8"]
 _surfaces = [{
 "aabb": AABB(-0.06, -0.07, -0.035, 0.12, 0.14, 0.035),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
@@ -305,46 +301,42 @@ _surfaces = [{
 "vertex_data": PackedByteArray("j8J1vTSAtzwAAAAAAAAAAArXozwpXA+9AAAAAClcjz0AAAAAAAAAAClcjz0AAAAAAAAAAArXozwpXA+9j8J1PTSAtzwAAAAAj8J1PTSAtzwAAAAAAAAAAArXozwpXA+9AAAAAClcj72PwnW8AAAAAClcj72PwnW8AAAAAArXozwpXA+9j8J1vTSAtzwAAAAAuid64Og+rJe6J3rg6D6sl7oneuDoPqyXRNh64MC26YNE2HrgwLbpg0TYeuDAtumDUfDHKeqexZ9R8Mcp6p7Fn1HwxynqnsWfrQ/HKZJYUKWtD8cpklhQpa0PxymSWFCl")
 }]
 
-[sub_resource type="BoxMesh" id="BoxMesh_3qfw8"]
+[sub_resource type="BoxMesh" id="BoxMesh_7awwm"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_7awwm"]
+[sub_resource type="SphereMesh" id="SphereMesh_pkemi"]
 radial_segments = 10
 rings = 5
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_pkemi"]
-_surfaces = [{
-"aabb": AABB(-0.1, -0.11, -0.045, 0.2, 0.22, 0.045),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("zczMveAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzsUTi9zczMPeAtED0AAAAAzczMPeAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzsUTi9zczMveAtED0AAAAAJiJz5vpFZJImInPm+kVkkiYic+b6RWSS2N1z5sWvHYbY3XPmxa8dhtjdc+bFrx2GyO4vJH+blpzI7i8kf5uWnMjuLyR/m5acNhEvJJZb9qE2ES8kllv2oTYRLySWW/ah")
-}]
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_wdy0p"]
 _surfaces = [{
-"aabb": AABB(-0.1, -0.11, -0.045, 0.2, 0.22, 0.045),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"aabb": AABB(0.145, -0.16, -0.0029999986, 0.26, 0.41, 0.208),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA6+vr/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAAoKCg/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA2NjY/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAAlZWV/wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAYGBg/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAAq6ur/wAAAAAAAAAA"),
 "format": 34359738399,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("zczMveAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzsUTi9zczMPeAtED0AAAAAzczMPeAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzsUTi9zczMveAtED0AAAAAJiJz5vpFZJImInPm+kVkkiYic+b6RWSS2N1z5sWvHYbY3XPmxa8dhtjdc+bFrx2GyO4vJH+blpzI7i8kf5uWnMjuLyR/m5acNhEvJJZb9qE2ES8kllv2oTYRLySWW/ah")
+"vertex_count": 126,
+"vertex_data": PackedByteArray("hetRPilcDz2gm0S7LbIdPkw3ib0I1yO7KlyfPlTjBb4aL909LbIdPkw3ib0I1yO74XoUPnsUrr2PwnU8w/WoPgrXI77hehQ+LbIdPkw3ib0I1yO7w/WoPgrXI77hehQ+KlyfPlTjBb4aL9094XoUPnsUrr2PwnU84XoUPnsUrr0pXI89w/WoPgrXI77MzEw+4XoUPnsUrr2PwnU8w/WoPgrXI77MzEw+w/WoPgrXI77hehQ+hetRPilcDz0AAAA+w/WoPgrXI77MzEw+4XoUPnsUrr0pXI89hetRPilcDz2gm0S7KlyfPlTjBb4aL909jGyHPiKF67xQjZc9KlyfPlTjBb4aL909w/WoPgrXI77hehQ+zcyMPgrXI709Ctc9KlyfPlTjBb4aL909zcyMPgrXI709Ctc9jGyHPiKF67xQjZc9w/WoPgrXI77hehQ+w/WoPgrXI77MzEw+zcyMPgrXI70K1yM+w/WoPgrXI77hehQ+zcyMPgrXI70K1yM+zcyMPgrXI709Ctc9hetRPilcDz0AAAA+zcyMPgrXI70K1yM+w/WoPgrXI77MzEw+hetRPilcDz2gm0S7jGyHPiKF67xQjZc9AADAPrx0kzxW4+U9jGyHPiKF67xQjZc9zcyMPgrXI709Ctc9KVzPPo/CdTyamRk+jGyHPiKF67xQjZc9KVzPPo/CdTyamRk+AADAPrx0kzxW4+U9zcyMPgrXI709Ctc9zcyMPgrXI70K1yM+KVzPPo/CdTyG61E+zcyMPgrXI709Ctc9KVzPPo/CdTyG61E+KVzPPo/CdTyamRk+hetRPilcDz0AAAA+KVzPPo/CdTyG61E+zcyMPgrXI70K1yM+hetRPilcDz2gm0S7AADAPrx0kzxW4+U9qMaLPvT9VD0X2Y49AADAPrx0kzxW4+U9KVzPPo/CdTyamRk+heuRPq5HYT3NzMw9AADAPrx0kzxW4+U9heuRPq5HYT3NzMw9qMaLPvT9VD0X2Y49KVzPPo/CdTyamRk+KVzPPo/CdTyG61E+heuRPq5HYT1SuB4+KVzPPo/CdTyamRk+heuRPq5HYT1SuB4+heuRPq5HYT3NzMw9hetRPilcDz0AAAA+heuRPq5HYT1SuB4+KVzPPo/CdTyG61E+hetRPilcDz2gm0S7qMaLPvT9VD0X2Y49jpeuPtv5Xj7D9ag9qMaLPvT9VD0X2Y49heuRPq5HYT3NzMw9SOG6PgAAgD4fhes9qMaLPvT9VD0X2Y49SOG6PgAAgD4fhes9jpeuPtv5Xj7D9ag9heuRPq5HYT3NzMw9heuRPq5HYT1SuB4+SOG6PgAAgD57FC4+heuRPq5HYT3NzMw9SOG6PgAAgD57FC4+SOG6PgAAgD4fhes9hetRPilcDz0AAAA+SOG6PgAAgD57FC4+heuRPq5HYT1SuB4+hetRPilcDz2gm0S7jpeuPtv5Xj7D9ag9LbIdPlYO7T0I1yO7jpeuPtv5Xj7D9ag9SOG6PgAAgD4fhes94XoUPrgeBT6PwnU8jpeuPtv5Xj7D9ag94XoUPrgeBT6PwnU8LbIdPlYO7T0I1yO7SOG6PgAAgD4fhes9SOG6PgAAgD57FC4+4XoUPrgeBT4pXI89SOG6PgAAgD4fhes94XoUPrgeBT4pXI894XoUPrgeBT6PwnU8hetRPilcDz0AAAA+4XoUPrgeBT4pXI89SOG6PgAAgD57FC4+hetRPilcDz2gm0S7LbIdPlYO7T0I1yO7LbIdPkw3ib0I1yO7LbIdPlYO7T0I1yO74XoUPrgeBT6PwnU84XoUPnsUrr2PwnU8LbIdPlYO7T0I1yO74XoUPnsUrr2PwnU8LbIdPkw3ib0I1yO74XoUPrgeBT6PwnU84XoUPrgeBT4pXI894XoUPnsUrr0pXI894XoUPrgeBT6PwnU84XoUPnsUrr0pXI894XoUPnsUrr2PwnU8hetRPilcDz0AAAA+4XoUPnsUrr0pXI894XoUPrgeBT4pXI890OuxJ4CbaZ/Q67EngJtpn9DrsSeAm2mfO8TuDRhc4ac7xO4NGFzhpzvE7g0YXOGnO8TuDRhc4ac7xO4NGFzhpzvE7g0YXOGnE1vsJHUuhtATW+wkdS6G0BNb7CR1LobQE1vsJHUuhtATW+wkdS6G0BNb7CR1LobQQkzEeRWs0aNCTMR5FazRo0JMxHkVrNGjgOyvucGsJb+A7K+5wawlv4Dsr7nBrCW/V+ByrwqEMtFX4HKvCoQy0Vfgcq8KhDLRV+ByrwqEMtFX4HKvCoQy0Vfgcq8KhDLRxNc5qOFvlNHE1zmo4W+U0cTXOajhb5TRxNc5qOFvlNHE1zmo4W+U0cTXOajhb5TRz2eikViTKJXPZ6KRWJMolc9nopFYkyiV5Nv6ImOK+J3k2/oiY4r4neTb+iJjividrsU+JL1fLaiuxT4kvV8tqK7FPiS9Xy2orsU+JL1fLaiuxT4kvV8tqK7FPiS9Xy2oDaYNJhowGK8Npg0mGjAYrw2mDSYaMBivDaYNJhowGK8Npg0mGjAYrw2mDSYaMBivlF7TiPycO5iUXtOI/Jw7mJRe04j8nDuYvM4/3b8NnJu8zj/dvw2cm7zOP92/DZyb17W23vsjptXXtbbe+yOm1de1tt77I6bV17W23vsjptXXtbbe+yOm1de1tt77I6bV/5//32InxM7/n//fYifEzv+f/99iJ8TO/5//32InxM7/n//fYifEzv+f/99iJ8TOqF09hjue6peoXT2GO57ql6hdPYY7nuqX8Os2OlOe2anw6zY6U57ZqfDrNjpTntmp3uOASZmOaa7e44BJmY5prt7jgEmZjmmu3uOASZmOaa7e44BJmY5prt7jgEmZjmmuwtrDWllyXa/C2sNaWXJdr8Law1pZcl2vwtrDWllyXa/C2sNaWXJdr8Law1pZcl2vw11mh+SdRpjDXWaH5J1GmMNdZofknUaYBu5Z5CWm9Y0G7lnkJab1jQbuWeQlpvWNET8I97Qop5gRPwj3tCinmBE/CPe0KKeYET8I97Qop5gRPwj3tCinmBE/CPe0KKeY0lLS0os6Dq3SUtLSizoOrdJS0tKLOg6t0lLS0os6Dq3SUtLSizoOrdJS0tKLOg6tB1eFj6eeOJ8HV4WPp544nwdXhY+nnjifAADA/sF+oIAAAMD+wX6ggAAAwP7BfqCAAAB4q/1ae7YAAHir/Vp7tgAAeKv9Wnu2AAB4q/1ae7YAAHir/Vp7tgAAeKv9Wnu2AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/yEL/f46qyKjIQv9/jqrIqMhC/3+Oqsio")
 }]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_sbotj"]
-_surfaces = [{
-"aabb": AABB(-0.1, -0.11, -0.045, 0.2, 0.22, 0.045),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("zczMveAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzsUTi9zczMPeAtED0AAAAAzczMPeAtED0AAAAAAAAAAArXozzsUTi9AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzsUTi9zczMveAtED0AAAAAJiJz5vpFZJImInPm+kVkkiYic+b6RWSS2N1z5sWvHYbY3XPmxa8dhtjdc+bFrx2GyO4vJH+blpzI7i8kf5uWnMjuLyR/m5acNhEvJJZb9qE2ES8kllv2oTYRLySWW/ah")
-}]
+[sub_resource type="CylinderMesh" id="CylinderMesh_sbotj"]
+top_radius = 0.00656
+bottom_radius = 0.008
+height = 0.24156071
+radial_segments = 8
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_wx055"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_wx055"]
+top_radius = 0.00656
+bottom_radius = 0.008
+height = 0.22016758
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ub8u0"]
+top_radius = 0.00656
+bottom_radius = 0.008
+height = 0.26020142
+radial_segments = 8
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3viqv"]
 _surfaces = [{
 "aabb": AABB(-0.06, -0.07, -0.035, 0.12, 0.14, 0.035),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
@@ -353,28 +345,6 @@ _surfaces = [{
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 12,
 "vertex_data": PackedByteArray("j8J1vTSAtzwAAAAAAAAAAArXozwpXA+9AAAAAClcjz0AAAAAAAAAAClcjz0AAAAAAAAAAArXozwpXA+9j8J1PTSAtzwAAAAAj8J1PTSAtzwAAAAAAAAAAArXozwpXA+9AAAAAClcj72PwnW8AAAAAClcj72PwnW8AAAAAArXozwpXA+9j8J1vTSAtzwAAAAAuid64Og+rJe6J3rg6D6sl7oneuDoPqyXRNh64MC26YNE2HrgwLbpg0TYeuDAtumDUfDHKeqexZ9R8Mcp6p7Fn1HwxynqnsWfrQ/HKZJYUKWtD8cpklhQpa0PxymSWFCl")
-}]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ub8u0"]
-_surfaces = [{
-"aabb": AABB(-0.045, -0.085, -0.03, 0.09, 0.17, 0.03),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("7FE4vYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrj0AAAAAAAAAAHsUrj0AAAAAAAAAAArXozyPwvW87FE4PYnS3jwAAAAA7FE4PYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrr2PwnW8AAAAAHsUrr2PwnW8AAAAAArXozyPwvW87FE4vYnS3jwAAAAAwRwP23RKjZfBHA/bdEqNl8EcD9t0So2XPeMP242z+5M94w/bjbP7kz3jD9uNs/uTBPYqMOSjh6IE9iow5KOHogT2KjDko4ei+gkqMD5XH6b6CSowPlcfpvoJKjA+Vx+m")
-}]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_3viqv"]
-_surfaces = [{
-"aabb": AABB(-0.045, -0.085, -0.03, 0.09, 0.17, 0.03),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("7FE4vYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrj0AAAAAAAAAAHsUrj0AAAAAAAAAAArXozyPwvW87FE4PYnS3jwAAAAA7FE4PYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrr2PwnW8AAAAAHsUrr2PwnW8AAAAAArXozyPwvW87FE4vYnS3jwAAAAAwRwP23RKjZfBHA/bdEqNl8EcD9t0So2XPeMP242z+5M94w/bjbP7kz3jD9uNs/uTBPYqMOSjh6IE9iow5KOHogT2KjDko4ei+gkqMD5XH6b6CSowPlcfpvoJKjA+Vx+m")
 }]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_bdi1u"]
@@ -388,35 +358,35 @@ _surfaces = [{
 "vertex_data": PackedByteArray("7FE4vYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrj0AAAAAAAAAAHsUrj0AAAAAAAAAAArXozyPwvW87FE4PYnS3jwAAAAA7FE4PYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrr2PwnW8AAAAAHsUrr2PwnW8AAAAAArXozyPwvW87FE4vYnS3jwAAAAAwRwP23RKjZfBHA/bdEqNl8EcD9t0So2XPeMP242z+5M94w/bjbP7kz3jD9uNs/uTBPYqMOSjh6IE9iow5KOHogT2KjDko4ei+gkqMD5XH6b6CSowPlcfpvoJKjA+Vx+m")
 }]
 
-[sub_resource type="SphereMesh" id="SphereMesh_mq2tu"]
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="SphereMesh_q84aw"]
-radial_segments = 10
-rings = 5
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_0tcu5"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_mq2tu"]
 _surfaces = [{
-"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
+"aabb": AABB(-0.045, -0.085, -0.03, 0.09, 0.17, 0.03),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
 "format": 34359738399,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 12,
-"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
+"vertex_data": PackedByteArray("7FE4vYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrj0AAAAAAAAAAHsUrj0AAAAAAAAAAArXozyPwvW87FE4PYnS3jwAAAAA7FE4PYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrr2PwnW8AAAAAHsUrr2PwnW8AAAAAArXozyPwvW87FE4vYnS3jwAAAAAwRwP23RKjZfBHA/bdEqNl8EcD9t0So2XPeMP242z+5M94w/bjbP7kz3jD9uNs/uTBPYqMOSjh6IE9iow5KOHogT2KjDko4ei+gkqMD5XH6b6CSowPlcfpvoJKjA+Vx+m")
 }]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_6cvaq"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_q84aw"]
 _surfaces = [{
-"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
+"aabb": AABB(-0.045, -0.085, -0.03, 0.09, 0.17, 0.03),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
 "format": 34359738399,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 12,
-"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
+"vertex_data": PackedByteArray("7FE4vYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrj0AAAAAAAAAAHsUrj0AAAAAAAAAAArXozyPwvW87FE4PYnS3jwAAAAA7FE4PYnS3jwAAAAAAAAAAArXozyPwvW8AAAAAHsUrr2PwnW8AAAAAHsUrr2PwnW8AAAAAArXozyPwvW87FE4vYnS3jwAAAAAwRwP23RKjZfBHA/bdEqNl8EcD9t0So2XPeMP242z+5M94w/bjbP7kz3jD9uNs/uTBPYqMOSjh6IE9iow5KOHogT2KjDko4ei+gkqMD5XH6b6CSowPlcfpvoJKjA+Vx+m")
 }]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0tcu5"]
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_6cvaq"]
+radial_segments = 10
+rings = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_1marx"]
 _surfaces = [{
@@ -462,35 +432,45 @@ _surfaces = [{
 "vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
 }]
 
-[sub_resource type="SphereMesh" id="SphereMesh_vfh0v"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_vfh0v"]
+_surfaces = [{
+"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"format": 34359738399,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8qyns"]
+_surfaces = [{
+"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"format": 34359738399,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
+}]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ns8ea"]
 radial_segments = 10
 rings = 5
-
-[sub_resource type="SphereMesh" id="SphereMesh_8qyns"]
-radial_segments = 10
-rings = 5
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_ns8ea"]
-top_radius = 0.01476
-bottom_radius = 0.018
-height = 0.2
-radial_segments = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_b77bp"]
 radial_segments = 10
 rings = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_0eugt"]
-top_radius = 0.01722
-bottom_radius = 0.021
-height = 0.08062256
+top_radius = 0.01476
+bottom_radius = 0.018
+height = 0.2
 radial_segments = 8
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_cgggx"]
-top_radius = 0.01722
-bottom_radius = 0.021
-height = 0.08062256
-radial_segments = 8
+[sub_resource type="SphereMesh" id="SphereMesh_cgggx"]
+radial_segments = 10
+rings = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ulsrn"]
 top_radius = 0.01722
@@ -498,7 +478,19 @@ bottom_radius = 0.021
 height = 0.08062256
 radial_segments = 8
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_rqimj"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_rqimj"]
+top_radius = 0.01722
+bottom_radius = 0.021
+height = 0.08062256
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n7g3j"]
+top_radius = 0.01722
+bottom_radius = 0.021
+height = 0.08062256
+radial_segments = 8
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fp08c"]
 _surfaces = [{
 "aabb": AABB(-0.08, -0.15, -0.025, 0.16, 0.3, 0.025),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
@@ -509,31 +501,9 @@ _surfaces = [{
 "vertex_data": PackedByteArray("CtejvaabRD0AAAAAAAAAAArXozzNzMy8AAAAAJqZGT4AAAAAAAAAAJqZGT4AAAAAAAAAAArXozzNzMy8CtejPaabRD0AAAAACtejPaabRD0AAAAAAAAAAArXozzNzMy8AAAAAJqZGb6PwnW8AAAAAJqZGb6PwnW8AAAAAArXozzNzMy8CtejvaabRD0AAAAAHxEp6rVbWowfESnqtVtajB8RKeq1W1qM3+4p6rChTYrf7inqsKFNit/uKeqwoU2KlvqhHsabCZWW+qEexpsJlZb6oR7GmwmVaAWhHgVjy5VoBaEeBWPLlWgFoR4FY8uV")
 }]
 
-[sub_resource type="SphereMesh" id="SphereMesh_n7g3j"]
+[sub_resource type="SphereMesh" id="SphereMesh_y24u4"]
 radial_segments = 10
 rings = 5
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_fp08c"]
-_surfaces = [{
-"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
-}]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_y24u4"]
-_surfaces = [{
-"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
-}]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_vynqt"]
 _surfaces = [{
@@ -579,35 +549,45 @@ _surfaces = [{
 "vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
 }]
 
-[sub_resource type="SphereMesh" id="SphereMesh_3dma1"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_3dma1"]
+_surfaces = [{
+"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"format": 34359738399,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ac26m"]
+_surfaces = [{
+"aabb": AABB(-0.07, -0.09, -0.035, 0.14, 0.18, 0.035),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"format": 34359738399,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("KVyPvfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuD0AAAAAAAAAAOxRuD0AAAAAAAAAAArXozwpXA+9KVyPPfrt6zwAAAAAKVyPPfrt6zwAAAAAAAAAAArXozwpXA+9AAAAAOxRuL2PwnW8AAAAAOxRuL2PwnW8AAAAAArXozwpXA+9KVyPvfrt6zwAAAAACSEc421G2pMJIRzjbUbakwkhHONtRtqT9d4c47OxX4n13hzjs7FfifXeHOOzsV+JWPJCJ7qepJ1Y8kInup6knVjyQie6nqSdpg1CJ9xaxaGmDUIn3FrFoaYNQifcWsWh")
+}]
+
+[sub_resource type="SphereMesh" id="SphereMesh_j3i5v"]
 radial_segments = 10
 rings = 5
-
-[sub_resource type="SphereMesh" id="SphereMesh_ac26m"]
-radial_segments = 10
-rings = 5
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_j3i5v"]
-top_radius = 0.01476
-bottom_radius = 0.018
-height = 0.2
-radial_segments = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_gkwnk"]
 radial_segments = 10
 rings = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_1y24s"]
-top_radius = 0.01722
-bottom_radius = 0.021
-height = 0.08062256
+top_radius = 0.01476
+bottom_radius = 0.018
+height = 0.2
 radial_segments = 8
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_fe8yq"]
-top_radius = 0.01722
-bottom_radius = 0.021
-height = 0.08062256
-radial_segments = 8
+[sub_resource type="SphereMesh" id="SphereMesh_fe8yq"]
+radial_segments = 10
+rings = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vkgar"]
 top_radius = 0.01722
@@ -615,7 +595,19 @@ bottom_radius = 0.021
 height = 0.08062256
 radial_segments = 8
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_c5r0w"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_c5r0w"]
+top_radius = 0.01722
+bottom_radius = 0.021
+height = 0.08062256
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cuwfr"]
+top_radius = 0.01722
+bottom_radius = 0.021
+height = 0.08062256
+radial_segments = 8
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7qx8b"]
 _surfaces = [{
 "aabb": AABB(-0.08, -0.15, -0.025, 0.16, 0.3, 0.025),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
@@ -626,28 +618,16 @@ _surfaces = [{
 "vertex_data": PackedByteArray("CtejvaabRD0AAAAAAAAAAArXozzNzMy8AAAAAJqZGT4AAAAAAAAAAJqZGT4AAAAAAAAAAArXozzNzMy8CtejPaabRD0AAAAACtejPaabRD0AAAAAAAAAAArXozzNzMy8AAAAAJqZGb6PwnW8AAAAAJqZGb6PwnW8AAAAAArXozzNzMy8CtejvaabRD0AAAAAHxEp6rVbWowfESnqtVtajB8RKeq1W1qM3+4p6rChTYrf7inqsKFNit/uKeqwoU2KlvqhHsabCZWW+qEexpsJlZb6oR7GmwmVaAWhHgVjy5VoBaEeBWPLlWgFoR4FY8uV")
 }]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_cuwfr"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_v05cm"]
 top_radius = 0.0205
 bottom_radius = 0.025
 height = 1.62
 radial_segments = 8
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_7qx8b"]
-top_radius = 0.02624
-bottom_radius = 0.032
-height = 0.017
-radial_segments = 8
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_v05cm"]
-top_radius = 0.02624
-bottom_radius = 0.032
-height = 0.017
-radial_segments = 8
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_5qc6u"]
 top_radius = 0.02624
 bottom_radius = 0.032
-height = 0.016999999
+height = 0.017
 radial_segments = 8
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_e6g6q"]
@@ -656,39 +636,34 @@ bottom_radius = 0.032
 height = 0.017
 radial_segments = 8
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxoei"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_oxoei"]
+top_radius = 0.02624
+bottom_radius = 0.032
+height = 0.016999999
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j3es7"]
+top_radius = 0.02624
+bottom_radius = 0.032
+height = 0.017
+radial_segments = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bexmc"]
 render_priority = 0
 shader = ExtResource("3_mgqk0")
 shader_parameter/color = Color(0.60784316, 0.6784314, 0.6627451, 1)
 shader_parameter/luz_propia = 0.12
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_j3es7"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_xifwr"]
 top_radius = 0.02952
 bottom_radius = 0.036
 height = 0.38
 radial_segments = 8
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_bexmc"]
-top_radius = 0.02952
-bottom_radius = 0.036
-height = 0.3029954
-radial_segments = 8
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_xifwr"]
-_surfaces = [{
-"aabb": AABB(-0.0475, -0.11, -0.025, 0.095, 0.22, 0.025),
-"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
-"format": 34359738399,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("XI9CveAtED0AAAAAAAAAAArXozzNzMy8AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzNzMy8XI9CPeAtED0AAAAAXI9CPeAtED0AAAAAAAAAAArXozzNzMy8AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzNzMy8XI9CveAtED0AAAAAuhRa31ZTHZO6FFrfVlMdk7oUWt9WUx2TROta3ySrZZFE61rfJKtlkUTrWt8kq2WR8vlRK3KjGJ7y+VErcqMYnvL5UStyoxieDAZRK2Jap58MBlErYlqnnwwGUStiWqef")
-}]
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_hm4xd"]
 top_radius = 0.02952
 bottom_radius = 0.036
-height = 0.39
+height = 0.3029954
 radial_segments = 8
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_p7nh3"]
@@ -705,7 +680,7 @@ _surfaces = [{
 [sub_resource type="CylinderMesh" id="CylinderMesh_ybmd8"]
 top_radius = 0.02952
 bottom_radius = 0.036
-height = 0.3029954
+height = 0.39
 radial_segments = 8
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_mkqys"]
@@ -719,448 +694,473 @@ _surfaces = [{
 "vertex_data": PackedByteArray("XI9CveAtED0AAAAAAAAAAArXozzNzMy8AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzNzMy8XI9CPeAtED0AAAAAXI9CPeAtED0AAAAAAAAAAArXozzNzMy8AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzNzMy8XI9CveAtED0AAAAAuhRa31ZTHZO6FFrfVlMdk7oUWt9WUx2TROta3ySrZZFE61rfJKtlkUTrWt8kq2WR8vlRK3KjGJ7y+VErcqMYnvL5UStyoxieDAZRK2Jap58MBlErYlqnnwwGUStiWqef")
 }]
 
-[node name="PortavozKlaimyr" type="Node3D" unique_id=1216067954]
+[sub_resource type="CylinderMesh" id="CylinderMesh_5023r"]
+top_radius = 0.02952
+bottom_radius = 0.036
+height = 0.3029954
+radial_segments = 8
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_n6g2l"]
+_surfaces = [{
+"aabb": AABB(-0.0475, -0.11, -0.025, 0.095, 0.22, 0.025),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAAAAAAAAA/////wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAA5eXl/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAzc3N/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAAt7e3/wAAAAAAAAAA"),
+"format": 34359738399,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("XI9CveAtED0AAAAAAAAAAArXozzNzMy8AAAAAK5H4T0AAAAAAAAAAK5H4T0AAAAAAAAAAArXozzNzMy8XI9CPeAtED0AAAAAXI9CPeAtED0AAAAAAAAAAArXozzNzMy8AAAAAK5H4b2PwnW8AAAAAK5H4b2PwnW8AAAAAArXozzNzMy8XI9CveAtED0AAAAAuhRa31ZTHZO6FFrfVlMdk7oUWt9WUx2TROta3ySrZZFE61rfJKtlkUTrWt8kq2WR8vlRK3KjGJ7y+VErcqMYnvL5UStyoxieDAZRK2Jap58MBlErYlqnnwwGUStiWqef")
+}]
+
+[node name="PortavozKlaimyr" type="Node3D" unique_id=1576286684]
 script = ExtResource("1_1qx4n")
 
-[node name="Inclinacion" type="Node3D" parent="." unique_id=1875993121]
+[node name="Inclinacion" type="Node3D" parent="." unique_id=653389065]
 
-[node name="Giro" type="Node3D" parent="Inclinacion" unique_id=330926875]
+[node name="Giro" type="Node3D" parent="Inclinacion" unique_id=886180008]
 
-[node name="Falda" type="Node3D" parent="Inclinacion/Giro" unique_id=1328487494]
+[node name="Falda" type="Node3D" parent="Inclinacion/Giro" unique_id=2143375023]
 
-[node name="Cola" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=722523496]
+[node name="Cola" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=108933532]
 material_override = SubResource("ShaderMaterial_45i2m")
 mesh = SubResource("ArrayMesh_u57tp")
 
-[node name="PlacaCaudal0_-1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=1189247864]
+[node name="PlacaCaudal0_-1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=1518662391]
 transform = Transform3D(0.7960838, 0.4740588, -0.37618992, 0, 0.62161, 0.7833269, 0.6051864, -0.62359387, 0.49485365, -0.2, 0.45, 0.18)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_btler")
 
-[node name="PlacaCaudal0_1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=786004788]
+[node name="PlacaCaudal0_1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=557537680]
 transform = Transform3D(0.7960838, -0.4740588, 0.37618992, 0, 0.62161, 0.7833269, -0.6051864, -0.62359387, 0.49485365, 0.2, 0.45, 0.18)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_fqire")
 
-[node name="PlacaCaudal1_-1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=1663369669]
+[node name="PlacaCaudal1_-1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=1766723950]
 transform = Transform3D(0.7960838, 0.4740588, -0.37618992, 0, 0.62161, 0.7833269, 0.6051864, -0.62359387, 0.49485365, -0.2, 0.385, 0.33)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_r2k2y")
 
-[node name="PlacaCaudal1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=1419000090]
+[node name="PlacaCaudal1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=921110001]
 transform = Transform3D(0.7960838, -0.4740588, 0.37618992, 0, 0.62161, 0.7833269, -0.6051864, -0.62359387, 0.49485365, 0.2, 0.385, 0.33)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_ov23l")
 
-[node name="PlacaCaudal2_-1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=539441481]
+[node name="PlacaCaudal2_-1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=1164374796]
 transform = Transform3D(0.7960838, 0.4740588, -0.37618992, 0, 0.62161, 0.7833269, 0.6051864, -0.62359387, 0.49485365, -0.2, 0.32, 0.48)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_yf3sv")
 
-[node name="PlacaCaudal2_1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=154235871]
+[node name="PlacaCaudal2_1" type="MeshInstance3D" parent="Inclinacion/Giro/Falda" unique_id=412733651]
 transform = Transform3D(0.7960838, -0.4740588, 0.37618992, 0, 0.62161, 0.7833269, -0.6051864, -0.62359387, 0.49485365, 0.2, 0.32, 0.48)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_mdsc8")
 
-[node name="Torso" type="Node3D" parent="Inclinacion/Giro" unique_id=284604248]
+[node name="Torso" type="Node3D" parent="Inclinacion/Giro" unique_id=929949517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 
-[node name="Abdomen" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1003417342]
+[node name="Abdomen" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=619335987]
 transform = Transform3D(0.5, 0, 0, 0, 0.48, 0, 0, 0, 0.4, 0, 0.1, 0)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("SphereMesh_uj2ia")
 
-[node name="Torax" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1238013304]
+[node name="Torax" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=208574963]
 transform = Transform3D(0.73, 0, 0, 0, 0.62, 0, 0, 0, 0.43, 0, 0.42, 0)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("SphereMesh_reen0")
 
-[node name="Peto-1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1301933782]
+[node name="Peto-1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1271297840]
 transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, -0.14, 0.59, -0.218)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_1sn3j")
 
-[node name="Peto-1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1804341247]
+[node name="Peto-1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1454502286]
 transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, -0.125, 0.44, -0.218)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_334g5")
 
-[node name="Peto-1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1360095661]
+[node name="Peto-1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=121127585]
 transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, -0.11, 0.29, -0.218)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_wyb6a")
 
-[node name="Pano-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=741608666]
+[node name="Pano-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=493524294]
 transform = Transform3D(0.9887711, -0.14943814, 0, 0.14943814, 0.9887711, 0, 0, 0, 1, -0.19, -0.04, -0.26)
 material_override = SubResource("ShaderMaterial_ice66")
 mesh = SubResource("ArrayMesh_pyvk4")
 
-[node name="Peto1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1169856288]
+[node name="Peto1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=604110013]
 transform = Transform3D(0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 0, 0, 1, 0.14, 0.59, -0.218)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_1mo1t")
 
-[node name="Peto1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1128985810]
+[node name="Peto1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=409375493]
 transform = Transform3D(0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 0, 0, 1, 0.125, 0.44, -0.218)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_5qqmg")
 
-[node name="Peto1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=71131865]
+[node name="Peto1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=639728220]
 transform = Transform3D(0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 0, 0, 1, 0.11, 0.29, -0.218)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_djvjo")
 
-[node name="Pano1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1037154385]
+[node name="Pano1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=58665274]
 transform = Transform3D(0.9887711, 0.14943814, 0, -0.14943814, 0.9887711, 0, 0, 0, 1, 0.19, -0.04, -0.26)
 material_override = SubResource("ShaderMaterial_ice66")
 mesh = SubResource("ArrayMesh_ggms7")
 
-[node name="Cinturon" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1825780183]
+[node name="Cinturon" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1864238910]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, -0.1)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("CylinderMesh_6ou8d")
 
-[node name="Hebilla" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=1045971868]
+[node name="Hebilla" type="MeshInstance3D" parent="Inclinacion/Giro/Torso" unique_id=457379696]
 transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.045, 0, 0, -0.26)
 material_override = SubResource("ShaderMaterial_f3i2x")
 mesh = SubResource("SphereMesh_rcybi")
 
-[node name="Cabeza" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=615271807]
+[node name="Cabeza" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=194913177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.02)
 
-[node name="Craneo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1192467655]
+[node name="Craneo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=792545088]
 transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.33, 0, 0.02, 0)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("SphereMesh_dq8qt")
 
-[node name="Mandibula" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1762750129]
+[node name="Mandibula" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=2087329573]
 transform = Transform3D(0.3, 0, 0, 0, 0.17, 0, 0, 0, 0.24, 0, -0.075, -0.12)
 material_override = SubResource("ShaderMaterial_mxc04")
 mesh = SubResource("SphereMesh_g10un")
 
-[node name="Hocico" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=2075148050]
+[node name="Hocico" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1129646325]
 transform = Transform3D(0.23, 0, 0, 0, 0.11, 0, 0, 0, 0.15, 0, -0.015, -0.21)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("BoxMesh_fep32")
 
-[node name="Boca" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1624043667]
+[node name="Boca" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=889918553]
 transform = Transform3D(0.21, 0, 0, 0, 0.012, 0, 0, 0, 0.045, 0, -0.076, -0.246)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("BoxMesh_rixlj")
 
-[node name="Ojos" type="Node3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1454779921]
+[node name="Ojos" type="Node3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1723346459]
 
-[node name="Ojo-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/Ojos" unique_id=1366416763]
+[node name="Ojo-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/Ojos" unique_id=344684369]
 transform = Transform3D(0.049, 0, 0, 0, 0.03, 0, 0, 0, 0.023, -0.115, 0.037, -0.195)
 material_override = SubResource("StandardMaterial3D_stpk6")
 mesh = SubResource("SphereMesh_54a32")
 
-[node name="Ojo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/Ojos" unique_id=1680336327]
+[node name="Ojo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/Ojos" unique_id=392795168]
 transform = Transform3D(0.049, 0, 0, 0, 0.03, 0, 0, 0, 0.023, 0.115, 0.037, -0.195)
 material_override = SubResource("StandardMaterial3D_stpk6")
 mesh = SubResource("SphereMesh_vic2f")
 
-[node name="Ceja-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=2074838688]
+[node name="Ceja-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1897683775]
 transform = Transform3D(0.122508325, 0.009536128, 0, -0.024833666, 0.047043197, 0, 0, 0, 0.1, -0.116, 0.072, -0.151)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("BoxMesh_84lwf")
 
-[node name="Nariz-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=130202329]
+[node name="Nariz-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=247243980]
 transform = Transform3D(0.021, 0, 0, 0, 0.016, 0, 0, 0, 0.012, -0.06, 0.011, -0.288)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("SphereMesh_gwst5")
 
-[node name="AletaCefalica-1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1724001657]
-transform = Transform3D(0.49485365, -0.37618992, 0.7833269, 0.6051864, 0.7960838, 0, -0.62359387, 0.4740588, 0.62161, -0.18, 0.1, 0.015)
+[node name="AletaCefalica-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=2084869044]
 material_override = SubResource("ShaderMaterial_80qi8")
 mesh = SubResource("ArrayMesh_775vl")
 
-[node name="AletaCefalica-1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=839619478]
-transform = Transform3D(0.49485365, -0.37618992, 0.7833269, 0.6051864, 0.7960838, 0, -0.62359387, 0.4740588, 0.62161, -0.186, 0.015, 0.06)
-material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("ArrayMesh_fdvn6")
+[node name="Nervadura1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/AletaCefalica-1" unique_id=636510171]
+transform = Transform3D(0.16450047, -0.4708962, 0.86671585, 0.4708962, -0.7345979, -0.48849007, 0.86671585, 0.48849007, 0.100901544, -0.261875, -0.053725004, 0.052000005)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_fdvn6")
 
-[node name="AletaCefalica-1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1822407435]
-transform = Transform3D(0.49485365, -0.37618992, 0.7833269, 0.6051864, 0.7960838, 0, -0.62359387, 0.4740588, 0.62161, -0.192, -0.07, 0.105)
-material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("ArrayMesh_e0r3m")
+[node name="Nervadura3" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/AletaCefalica-1" unique_id=1478946857]
+transform = Transform3D(0.25508296, -0.8266432, 0.50159115, 0.8266432, -0.08266425, -0.5566216, 0.50159115, 0.5566216, 0.6622527, -0.296, 0.025899999, 0.05427501)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_e0r3m")
 
-[node name="Pomulo-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1552202964]
+[node name="Nervadura5" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/AletaCefalica-1" unique_id=776170933]
+transform = Transform3D(0.82127315, -0.5595665, 0.11133603, 0.5595665, 0.75191754, -0.34857616, 0.11133603, 0.34857616, 0.9306444, -0.2778, 0.132825, 0.038350005)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_5j5ix")
+
+[node name="Pomulo-1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1048197092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.05, -0.13)
 material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("ArrayMesh_5j5ix")
+mesh = SubResource("ArrayMesh_3qfw8")
 
-[node name="Ceja1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1776999078]
+[node name="Ceja1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=997024460]
 transform = Transform3D(0.122508325, -0.009536128, 0, 0.024833666, 0.047043197, 0, 0, 0, 0.1, 0.116, 0.072, -0.151)
 material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("BoxMesh_3qfw8")
+mesh = SubResource("BoxMesh_7awwm")
 
-[node name="Nariz1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=891424973]
+[node name="Nariz1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=831892334]
 transform = Transform3D(0.021, 0, 0, 0, 0.016, 0, 0, 0, 0.012, 0.06, 0.011, -0.288)
 material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("SphereMesh_7awwm")
+mesh = SubResource("SphereMesh_pkemi")
 
-[node name="AletaCefalica1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1792444705]
-transform = Transform3D(0.49485365, 0.37618992, -0.7833269, -0.6051864, 0.7960838, 0, 0.62359387, 0.4740588, 0.62161, 0.18, 0.1, 0.015)
-material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("ArrayMesh_pkemi")
-
-[node name="AletaCefalica1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=2136793508]
-transform = Transform3D(0.49485365, 0.37618992, -0.7833269, -0.6051864, 0.7960838, 0, 0.62359387, 0.4740588, 0.62161, 0.186, 0.015, 0.06)
+[node name="AletaCefalica1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1336717864]
 material_override = SubResource("ShaderMaterial_80qi8")
 mesh = SubResource("ArrayMesh_wdy0p")
 
-[node name="AletaCefalica1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=635478517]
-transform = Transform3D(0.49485365, 0.37618992, -0.7833269, -0.6051864, 0.7960838, 0, 0.62359387, 0.4740588, 0.62161, 0.192, -0.07, 0.105)
-material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("ArrayMesh_sbotj")
+[node name="Nervadura1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/AletaCefalica1" unique_id=781471641]
+transform = Transform3D(0.16450047, 0.4708962, -0.86671585, -0.4708962, -0.7345979, -0.48849007, -0.86671585, 0.48849007, 0.100901544, 0.261875, -0.053725004, 0.052000005)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_sbotj")
 
-[node name="Pomulo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1942628643]
+[node name="Nervadura3" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/AletaCefalica1" unique_id=312822989]
+transform = Transform3D(0.25508296, 0.8266432, -0.50159115, -0.8266432, -0.08266425, -0.5566216, -0.50159115, 0.5566216, 0.6622527, 0.296, 0.025899999, 0.05427501)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_wx055")
+
+[node name="Nervadura5" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza/AletaCefalica1" unique_id=1212449006]
+transform = Transform3D(0.82127315, 0.5595665, -0.11133603, -0.5595665, 0.75191754, -0.34857616, -0.11133603, 0.34857616, 0.9306444, 0.2778, 0.132825, 0.038350005)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_ub8u0")
+
+[node name="Pomulo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=2137836666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.05, -0.13)
-material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("ArrayMesh_wx055")
-
-[node name="Cresta0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1402301033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.18, -0.025)
-material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("ArrayMesh_ub8u0")
-
-[node name="Cresta1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=178605494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.025)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_3viqv")
 
-[node name="Cresta2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1361527697]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.18, -0.025)
+[node name="Cresta0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1267947370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.18, -0.025)
 material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("ArrayMesh_bdi1u")
 
-[node name="PiedraFrontal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=376909588]
+[node name="Cresta1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=1633352368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.025)
+material_override = SubResource("ShaderMaterial_g6lvc")
+mesh = SubResource("ArrayMesh_mq2tu")
+
+[node name="Cresta2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=232243859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.18, -0.025)
+material_override = SubResource("ShaderMaterial_g6lvc")
+mesh = SubResource("ArrayMesh_q84aw")
+
+[node name="PiedraFrontal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/Cabeza" unique_id=226190245]
 transform = Transform3D(0.07, 0, 0, 0, 0.095, 0, 0, 0, 0.045, 0, 0.15, -0.145)
 material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("SphereMesh_mq2tu")
+mesh = SubResource("SphereMesh_0tcu5")
 
-[node name="BrazoIzquierdo" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=1542940009]
+[node name="BrazoIzquierdo" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=832983225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.57, 0)
 
-[node name="Hombrera" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1356022352]
+[node name="Hombrera" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1876317892]
 transform = Transform3D(0.36, 0, 0, 0, 0.3, 0, 0, 0, 0.38, -0.02, -0.02, 0)
 material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("SphereMesh_q84aw")
+mesh = SubResource("SphereMesh_6cvaq")
 
-[node name="EscamaHombro0_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=214458136]
+[node name="EscamaHombro0_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=2139703150]
 transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.04, -0.17)
-material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("ArrayMesh_0tcu5")
-
-[node name="EscamaHombro0_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=60421833]
-transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.04, -0.17)
-material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("ArrayMesh_6cvaq")
-
-[node name="EscamaHombro0_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1381231028]
-transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.04, -0.17)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_1marx")
 
-[node name="EscamaHombro1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=23698405]
-transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.12, -0.155)
+[node name="EscamaHombro0_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=136664752]
+transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.04, -0.17)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_70o2q")
 
-[node name="EscamaHombro1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1703614241]
-transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.12, -0.155)
+[node name="EscamaHombro0_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=361506579]
+transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.04, -0.17)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_sofj3")
 
-[node name="EscamaHombro1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=546250906]
-transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.12, -0.155)
+[node name="EscamaHombro1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1556256957]
+transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.12, -0.155)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_qqt3v")
 
-[node name="Brazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1319430674]
+[node name="EscamaHombro1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=294245395]
+transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.12, -0.155)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("ArrayMesh_vfh0v")
+
+[node name="EscamaHombro1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1329654981]
+transform = Transform3D(0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.12, -0.155)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("ArrayMesh_8qyns")
+
+[node name="Brazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1128410235]
 transform = Transform3D(0.21, 0, 0, 0, 0.37, 0, 0, 0, 0.22, -0.045, -0.25, 0)
 material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("SphereMesh_vfh0v")
+mesh = SubResource("SphereMesh_ns8ea")
 
-[node name="Brazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1432999661]
+[node name="Brazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1264471811]
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.25, -0.05, -0.42, -0.015)
 material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("SphereMesh_8qyns")
-
-[node name="RibeteBrazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=95355391]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.050000004, -0.38, -0.12)
-material_override = SubResource("ShaderMaterial_f3i2x")
-mesh = SubResource("CylinderMesh_ns8ea")
-
-[node name="Mano" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=568893408]
-transform = Transform3D(0.18, 0, 0, 0, 0.19, 0, 0, 0, 0.17, -0.05, -0.55, -0.02)
-material_override = SubResource("ShaderMaterial_mxc04")
 mesh = SubResource("SphereMesh_b77bp")
 
-[node name="Dedo0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=305929097]
-transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, -0.095, -0.6, -0.105000004)
-material_override = SubResource("ShaderMaterial_mfk1l")
+[node name="RibeteBrazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1676046674]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.050000004, -0.38, -0.12)
+material_override = SubResource("ShaderMaterial_f3i2x")
 mesh = SubResource("CylinderMesh_0eugt")
 
-[node name="Dedo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=378490929]
-transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, -0.05, -0.6, -0.105000004)
-material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("CylinderMesh_cgggx")
+[node name="Mano" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=492277506]
+transform = Transform3D(0.18, 0, 0, 0, 0.19, 0, 0, 0, 0.17, -0.05, -0.55, -0.02)
+material_override = SubResource("ShaderMaterial_mxc04")
+mesh = SubResource("SphereMesh_cgggx")
 
-[node name="Dedo2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=42497809]
-transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, -0.005, -0.6, -0.105000004)
+[node name="Dedo0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=818464691]
+transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, -0.095, -0.6, -0.105000004)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("CylinderMesh_ulsrn")
 
-[node name="AletaAntebrazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1688452713]
+[node name="Dedo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1745857953]
+transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, -0.05, -0.6, -0.105000004)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("CylinderMesh_rqimj")
+
+[node name="Dedo2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=1288476809]
+transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, -0.005, -0.6, -0.105000004)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("CylinderMesh_n7g3j")
+
+[node name="AletaAntebrazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoIzquierdo" unique_id=131413315]
 transform = Transform3D(0.26749888, 0, -0.9635582, 0, 1, 0, 0.9635582, 0, 0.26749888, -0.16, -0.34, 0.045)
 material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("ArrayMesh_rqimj")
-
-[node name="BrazoDerecho" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=2119053857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.57, 0)
-
-[node name="Hombrera" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=163000035]
-transform = Transform3D(0.36, 0, 0, 0, 0.3, 0, 0, 0, 0.38, 0.02, -0.02, 0)
-material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("SphereMesh_n7g3j")
-
-[node name="EscamaHombro0_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=191918647]
-transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.04, -0.17)
-material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_fp08c")
 
-[node name="EscamaHombro0_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1098920726]
-transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.04, -0.17)
-material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("ArrayMesh_y24u4")
+[node name="BrazoDerecho" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=1731675461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.57, 0)
 
-[node name="EscamaHombro0_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1337828057]
-transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.04, -0.17)
+[node name="Hombrera" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1615240235]
+transform = Transform3D(0.36, 0, 0, 0, 0.3, 0, 0, 0, 0.38, 0.02, -0.02, 0)
+material_override = SubResource("ShaderMaterial_g6lvc")
+mesh = SubResource("SphereMesh_y24u4")
+
+[node name="EscamaHombro0_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=893469470]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.04, -0.17)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_vynqt")
 
-[node name="EscamaHombro1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1836315555]
-transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.12, -0.155)
+[node name="EscamaHombro0_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=2018586351]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.04, -0.17)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_8gnjn")
 
-[node name="EscamaHombro1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1211996915]
-transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.12, -0.155)
+[node name="EscamaHombro0_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1200458023]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.04, -0.17)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_jcqby")
 
-[node name="EscamaHombro1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=280749606]
-transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.12, -0.155)
+[node name="EscamaHombro1_0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1669603057]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, -0.095, -0.12, -0.155)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("ArrayMesh_m521u")
 
-[node name="Brazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=363739163]
+[node name="EscamaHombro1_1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1394395209]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0, -0.12, -0.155)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("ArrayMesh_3dma1")
+
+[node name="EscamaHombro1_2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=538858482]
+transform = Transform3D(0.9689124, 0.24740396, 0, -0.24740396, 0.9689124, 0, 0, 0, 1, 0.095, -0.12, -0.155)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("ArrayMesh_ac26m")
+
+[node name="Brazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=357720432]
 transform = Transform3D(0.21, 0, 0, 0, 0.37, 0, 0, 0, 0.22, 0.045, -0.25, 0)
 material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("SphereMesh_3dma1")
+mesh = SubResource("SphereMesh_j3i5v")
 
-[node name="Brazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1552762050]
+[node name="Brazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=369097250]
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.25, 0.05, -0.42, -0.015)
 material_override = SubResource("ShaderMaterial_g6lvc")
-mesh = SubResource("SphereMesh_ac26m")
-
-[node name="RibeteBrazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=500772119]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.050000004, -0.38, -0.12)
-material_override = SubResource("ShaderMaterial_f3i2x")
-mesh = SubResource("CylinderMesh_j3i5v")
-
-[node name="Mano" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=186002958]
-transform = Transform3D(0.18, 0, 0, 0, 0.19, 0, 0, 0, 0.17, 0.05, -0.55, -0.02)
-material_override = SubResource("ShaderMaterial_mxc04")
 mesh = SubResource("SphereMesh_gkwnk")
 
-[node name="Dedo0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=952373427]
-transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, 0.005, -0.6, -0.105000004)
-material_override = SubResource("ShaderMaterial_mfk1l")
+[node name="RibeteBrazal" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1722161995]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.050000004, -0.38, -0.12)
+material_override = SubResource("ShaderMaterial_f3i2x")
 mesh = SubResource("CylinderMesh_1y24s")
 
-[node name="Dedo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1371277900]
-transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, 0.05, -0.6, -0.105000004)
-material_override = SubResource("ShaderMaterial_mfk1l")
-mesh = SubResource("CylinderMesh_fe8yq")
+[node name="Mano" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1050384217]
+transform = Transform3D(0.18, 0, 0, 0, 0.19, 0, 0, 0, 0.17, 0.05, -0.55, -0.02)
+material_override = SubResource("ShaderMaterial_mxc04")
+mesh = SubResource("SphereMesh_fe8yq")
 
-[node name="Dedo2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=386758249]
-transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, 0.095, -0.6, -0.105000004)
+[node name="Dedo0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1886338928]
+transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, 0.005, -0.6, -0.105000004)
 material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("CylinderMesh_vkgar")
 
-[node name="AletaAntebrazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1512835110]
-transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 0.16, -0.34, 0.045)
-material_override = SubResource("ShaderMaterial_80qi8")
-mesh = SubResource("ArrayMesh_c5r0w")
+[node name="Dedo1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=568844372]
+transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, 0.05, -0.6, -0.105000004)
+material_override = SubResource("ShaderMaterial_mfk1l")
+mesh = SubResource("CylinderMesh_c5r0w")
 
-[node name="Tridente" type="Node3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1643213054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.55, -0.1)
-
-[node name="Asta" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=2112757124]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33999997, 0)
-material_override = SubResource("ShaderMaterial_g6lvc")
+[node name="Dedo2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=625778436]
+transform = Transform3D(1, 0, 0, 0, -0.992278, 0.12403402, 0, -0.12403402, -0.992278, 0.095, -0.6, -0.105000004)
+material_override = SubResource("ShaderMaterial_mfk1l")
 mesh = SubResource("CylinderMesh_cuwfr")
 
-[node name="Agarre0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1548668510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0265, -0.001)
-material_override = SubResource("ShaderMaterial_f3i2x")
-mesh = SubResource("CylinderMesh_7qx8b")
+[node name="AletaAntebrazo" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=1661392859]
+transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 0.16, -0.34, 0.045)
+material_override = SubResource("ShaderMaterial_80qi8")
+mesh = SubResource("ArrayMesh_7qx8b")
 
-[node name="Agarre1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=80569842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0004999996, -0.001)
-material_override = SubResource("ShaderMaterial_f3i2x")
+[node name="Tridente" type="Node3D" parent="Inclinacion/Giro/Torso/BrazoDerecho" unique_id=2027507573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.55, -0.1)
+
+[node name="Asta" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=448056316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33999997, 0)
+material_override = SubResource("ShaderMaterial_g6lvc")
 mesh = SubResource("CylinderMesh_v05cm")
 
-[node name="Agarre2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1857660256]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0275, -0.001)
+[node name="Agarre0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1705586028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0265, -0.001)
 material_override = SubResource("ShaderMaterial_f3i2x")
 mesh = SubResource("CylinderMesh_5qc6u")
 
-[node name="Agarre3" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=2008193628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0545, -0.001)
+[node name="Agarre1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1783188866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0004999996, -0.001)
 material_override = SubResource("ShaderMaterial_f3i2x")
 mesh = SubResource("CylinderMesh_e6g6q")
 
-[node name="Travesano" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=772240352]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.88, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
+[node name="Agarre2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=498914974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0275, -0.001)
+material_override = SubResource("ShaderMaterial_f3i2x")
+mesh = SubResource("CylinderMesh_oxoei")
+
+[node name="Agarre3" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1909165699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0545, -0.001)
+material_override = SubResource("ShaderMaterial_f3i2x")
 mesh = SubResource("CylinderMesh_j3es7")
 
-[node name="Diente0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=64673158]
+[node name="Travesano" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=590880300]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.88, 0)
+material_override = SubResource("ShaderMaterial_bexmc")
+mesh = SubResource("CylinderMesh_xifwr")
+
+[node name="Diente0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=708412993]
 transform = Transform3D(0.99011385, -0.14026617, 0, 0.14026617, 0.99011385, 0, 0, 0, 1, -0.19125, 1.02, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
-mesh = SubResource("CylinderMesh_bexmc")
-
-[node name="Punta0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=915402551]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -0.2125, 1.22, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
-mesh = SubResource("ArrayMesh_xifwr")
-
-[node name="Diente1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1910118168]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.065, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
+material_override = SubResource("ShaderMaterial_bexmc")
 mesh = SubResource("CylinderMesh_hm4xd")
 
-[node name="Punta1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1787497790]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0, 1.31, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
+[node name="Punta0" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1809754781]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -0.2125, 1.22, 0)
+material_override = SubResource("ShaderMaterial_bexmc")
 mesh = SubResource("ArrayMesh_p7nh3")
 
-[node name="Diente2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=295252574]
-transform = Transform3D(0.99011385, 0.14026617, 0, -0.14026617, 0.99011385, 0, 0, 0, 1, 0.19125, 1.02, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
+[node name="Diente1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=1089721020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.065, 0)
+material_override = SubResource("ShaderMaterial_bexmc")
 mesh = SubResource("CylinderMesh_ybmd8")
 
-[node name="Punta2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=709737468]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0.2125, 1.22, 0)
-material_override = SubResource("ShaderMaterial_oxoei")
+[node name="Punta1" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=757967157]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0, 1.31, 0)
+material_override = SubResource("ShaderMaterial_bexmc")
 mesh = SubResource("ArrayMesh_mkqys")
 
-[node name="Capa" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=1630584400]
+[node name="Diente2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=350908010]
+transform = Transform3D(0.99011385, 0.14026617, 0, -0.14026617, 0.99011385, 0, 0, 0, 1, 0.19125, 1.02, 0)
+material_override = SubResource("ShaderMaterial_bexmc")
+mesh = SubResource("CylinderMesh_5023r")
 
-[node name="CapaMedia" type="Node3D" parent="Inclinacion/Giro/Torso/Capa" unique_id=220036260]
+[node name="Punta2" type="MeshInstance3D" parent="Inclinacion/Giro/Torso/BrazoDerecho/Tridente" unique_id=787623832]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0.2125, 1.22, 0)
+material_override = SubResource("ShaderMaterial_bexmc")
+mesh = SubResource("ArrayMesh_n6g2l")
 
-[node name="CapaBaja" type="Node3D" parent="Inclinacion/Giro/Torso/Capa/CapaMedia" unique_id=978933481]
+[node name="Capa" type="Node3D" parent="Inclinacion/Giro/Torso" unique_id=3623442]
+
+[node name="CapaMedia" type="Node3D" parent="Inclinacion/Giro/Torso/Capa" unique_id=840950761]
+
+[node name="CapaBaja" type="Node3D" parent="Inclinacion/Giro/Torso/Capa/CapaMedia" unique_id=864493947]

@@ -18,6 +18,10 @@ func _correr() -> void:
 	comprobar(is_equal_approx(forma.radius,.3) and is_equal_approx(forma.height,1.5), "colisión original conservada")
 	comprobar(modelo.find_child("Tridente",true,false) != null, "tridente visual")
 	comprobar(modelo.find_child("*Pierna*",true,false) == null and modelo.find_child("*Pie",true,false) == null, "cola sin piernas ni pies")
+	for lado in [-1,1]:
+		var oreja := modelo.get_node("Inclinacion/Giro/Torso/Cabeza/AletaCefalica%d" % lado) as MeshInstance3D
+		comprobar(_volumen_cerrado(oreja.mesh), "oreja %d con volumen cerrado y orientación exterior" % lado)
+		comprobar(oreja.mesh.get_aabb().size.z > .1, "oreja %d con espesor y relieve" % lado)
 	var cola: MeshInstance3D = modelo.get_node("Inclinacion/Giro/Falda/Cola")
 	var vertices: PackedVector3Array = cola.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	var finitos := true
@@ -31,12 +35,18 @@ func _correr() -> void:
 	var original: float = cola.material_override.get_shader_parameter("amplitud")
 	cola_copia.material_override.set_shader_parameter("amplitud",.34)
 	comprobar(is_equal_approx(cola.material_override.get_shader_parameter("amplitud"),original), "animación de copia no altera original")
+	var brazo: Node3D = copia.get_node("Inclinacion/Giro/Torso/BrazoDerecho")
+	# Los encuentros nuevos gobiernan las manos con ArmaEquipada; aquí se prueba el gesto heredado.
+	var arma_equipada := copia.find_child("ArmaEquipada",true,false)
+	if arma_equipada != null:
+		arma_equipada.set_process(false)
+	var reposo := brazo.quaternion
 	copia.golpe_de_combate = 1.6
 	copia.guardia_de_combate = 1.3
 	await process_frame
 	await process_frame
-	var brazo: Node3D = copia.get_node("Inclinacion/Giro/Torso/BrazoDerecho")
-	comprobar(brazo.rotation.x > 1.3, "gestos de ataque y guardia alcanzan el arma")
+	# Euler cambia de representación al superar 90 grados; se mide el giro completo.
+	comprobar(brazo.quaternion.angle_to(reposo) > 1.3, "gestos heredados de ataque y guardia alcanzan el arma")
 	var fase: float = cola.material_override.get_shader_parameter("fase")
 	for i in 4:
 		await process_frame
@@ -47,3 +57,22 @@ func _correr() -> void:
 	await process_frame
 	print("KLAIMYR_FINAL: ",fallos.size()," fallos")
 	quit(0 if fallos.is_empty() else 1)
+
+# Comprueba la causa del defecto: una superficie abierta no tiene volumen ni cantos compartidos.
+func _volumen_cerrado(malla: Mesh) -> bool:
+	var vertices: PackedVector3Array = malla.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var bordes: Dictionary[String,int] = {}
+	var orientaciones: Dictionary[String,int] = {}
+	var volumen := 0.0
+	for i in range(0,vertices.size(),3):
+		volumen -= vertices[i].dot(vertices[i+1].cross(vertices[i+2])) / 6.0
+		for j in 3:
+			var a := str(vertices[i+j].snapped(Vector3.ONE * .0001))
+			var b := str(vertices[i+(j+1)%3].snapped(Vector3.ONE * .0001))
+			var clave := a + "/" + b if a < b else b + "/" + a
+			bordes[clave] = bordes.get(clave,0) + 1
+			orientaciones[clave] = orientaciones.get(clave,0) + (1 if a < b else -1)
+	for clave in bordes:
+		if bordes[clave] != 2 or orientaciones[clave] != 0:
+			return false
+	return volumen > .00001

@@ -455,3 +455,8 @@ Los globos distinguen oferta (!), objetivo por entregar (marca verde) y conversa
 Continuar conserva misiones, avance y experiencia, incluidas las misiones históricas ya iniciadas. Las ofertas sin aceptar respetan los requisitos actuales; no se regalan antecedentes ni EXP retroactiva. Nueva partida limpia el estado en memoria incluso sin archivo previo; si existe partida, mantiene la confirmación habitual. Para probar el inicio desde cero, elegí Nueva partida solo si querés reemplazar tu partida; para conservarla usá Continuar. Esta revisión no modificó el archivo personal.
 
 Orden completo, compatibilidad y criterios en [MISIONES_DESBLOQUEOS.md](MISIONES_DESBLOQUEOS.md). Prueba reproducible: `godot --path . -s herramientas/prueba_desbloqueos_misiones.gd -- <carpeta_capturas>`. Usa un archivo temporal propio. Pasaron 369 comprobaciones, primera tanda e investigación completa de Albor, movimiento y encargo Uscita. Importación sin ERROR/WARNING; advertencias heredadas de cierre headless registradas en QA-03.
+
+
+## Orejas del Klaimyr · 23/11/2026
+
+Las aletas de la cabeza tienen ahora volumen cerrado: siguen visibles al mirar al personaje desde atrás. Se definieron sus tres puntas, cantos y nervaduras, y se suavizó el contorno del cráneo. Conservan naranja y matices cálidos, con el pixelado global sin cambios. La escena sigue siendo una adaptación revisable. Detalles y edición en PORTAVOZ_KLAIMYR_3D.md; prueba visual de siete ángulos con herramientas/ver_portavoz_klaimyr.gd. Se comprobaron también las cámaras reales de exploración y combate.

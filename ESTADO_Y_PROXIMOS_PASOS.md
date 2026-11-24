@@ -98,3 +98,10 @@ Se corrigió Nueva partida sin archivo para no heredar memoria/avisos de la sesi
 Presentación: ! oferta, marca verde entrega, … conversación; diario sin títulos futuros bloqueados. Pruebas: 369 comprobaciones, primera tanda e investigación completa de Albor, movimiento y Uscita; capturas gráficas revisadas e importación limpia. MISIONES_DESBLOQUEOS.md contiene matriz, compatibilidad y configuración. MIS-01/02/03/05/06 cerrados en el prototipo; tercera dorada/montaña, geografía y decisiones narrativas siguen pendientes.
 
 Siguiente frente propuesto, aún sin implementar: fuentes reales de equipo y ciclo de adquisición. Antes de tiendas/forja/consumibles hay que acordar moneda, precios, materiales, recetas y recompensas que la documentación deja abiertos. Guerrero N3/N4 y migración de encuentros v2 siguen como alternativa definida. Ver PENDIENTES_DOCUMENTACION.md.
+
+
+## Corrección visual del Klaimyr · 23/11/2026
+
+Atendido el defecto de orejas invisibles desde atrás: aletas cefálicas cerradas con canto, bisel, dorso, tres puntas y nervaduras; contorno del cráneo con más segmentos. Referencia aprobada y paleta naranja conservadas. No cambia el pixelado global ni las mecánicas. Escena de arte regenerada y fuente reproducible actualizada; informe en PORTAVOZ_KLAIMYR_3D.md.
+
+Verificados siete ángulos de presentación, exploración y arena v2, 14 comprobaciones del personaje, movimiento/cámara y encargo Uscita. Importación limpia y partida personal intacta. ART-01 continúa parcial: proporciones/acabado general, vestuario y futuro rig aún admiten revisión. El siguiente frente de gameplay sigue siendo adquisición de equipo o Guerrero N3/N4, según decisión del creador; este retoque no inicia esos sistemas.

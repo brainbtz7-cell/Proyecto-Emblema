@@ -130,7 +130,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | NAR-06 | Decisión | Nombre de los Primeros/Primigenios, motivos de rebelión y Separación, capacidades del Marcado y qué sabía en cada etapa. | M 12.1; BM/P |
 | NAR-07 | Decisión | Nombres/anatomía/cultura de aviarios costeros pacíficos y caprinos; destierro/remanente; desarrollo de razas bestiales de bosque, pradera y subsuelo. | M 12.1; RN |
 | NAR-08 | Reservado/desarrollo futuro | Zonas2–8: misiones, escenarios y distribución interna; preservar las capas de revelaciones sobre Oriente, Leviatán, expediciones y Marca. | M; ME; LG |
-| ART-01 | Parcial | Pulir Portavoz naranja, proporciones, rig/animación, ropa y armas; mantener cola aprobada y materiales coherentes entre exploración/combate. | Decisiones del creador; BV |
+| ART-01 | Parcial | Orejas cerradas y visibles desde atrás, con nervaduras y cráneo refinado (23/11). Sigue pendiente pulir proporciones, rig/animación, ropa y armas; mantener cola aprobada y materiales coherentes entre exploración/combate. | Decisiones del creador; BV |
 | ART-02 | Parcial | NPC costeros civiles/aviarios y caprinos de montaña según referencias; no sustituirlos por fauna o aviarios rapaces reservados. | M/BV/GA |
 | ART-03 | Decisión/desarrollo | Aplicación exacta de la Marca de El Marcado, símbolos/emblemas y apariencia por cultura, sin reemplazar el símbolo aprobado. | BV/P |
 | ART-04 | Parcial | Consolidar referencias aprobadas y clasificar principal/alternativa/reservada; escalas, paletas y materiales de referencia. | BV pendientes |

@@ -38,3 +38,14 @@ Modificados: jugador/jugador.tscn y documentos de continuidad. No se modifican m
 ## Corrección de color solicitada
 
 La paleta inicial gris/verdosa queda reemplazada por pedido del creador: naranja tostado #c77a39, placas terracota #8c4725, zonas claras #e5ac69, aletas #e58b32, telas #a35c32, cola #c57a3c y vientre #e2a15e. Ojos claros y tridente metálico conservan contraste. Escena regenerada con la misma geometría y articulaciones. Capturas actualizadas: ../CapturasKlaimyrNaranja/.
+
+
+## Orejas y definición de cabeza · 23/11/2026
+
+Corregido el descarte desde atrás: las seis placas abiertas de las aletas cefálicas se reemplazan por dos mallas cerradas con frente, dorso, cantos y bisel. Se conserva el descarte normal de caras del shader compartido; no se modifica el render global ni se fuerza un material de doble cara. Silueta de tres puntas y nervaduras inspiradas en la referencia aprobada, manteniendo la paleta naranja. El cráneo pasa de 10 segmentos/5 anillos a 16/8 para suavizar el contorno sin perder el estilo low-poly.
+
+Fuente editable: aleta_cefalica en herramientas/construir_portavoz_klaimyr.gd; contorno, espesor de .055 y relieve ajustables allí. Los dos nodos AletaCefalica-1 y AletaCefalica1 y sus nervaduras también admiten recolocación/escala en el Inspector de la escena generada. Es un refinamiento revisable de la adaptación existente, no arte final. El cuerpo, equipo, estadísticas, cápsula, cámara y animaciones del juego se conservan.
+
+herramientas/ver_portavoz_klaimyr.gd ahora captura siete vistas: tres cuartos, perfil, espalda, espalda elevada y acercamientos de cabeza frontal/trasero/lateral. Capturas antes/después en ../CapturasOrejasAntes y ../CapturasOrejasDespues; cámara real de exploración y combate en ../CapturasOrejasJuego.
+
+Verificación: 14 comprobaciones de contrato/instancias/animación, incluidas mallas cerradas, espesor y orientación exterior de ambas orejas. Se actualizó la prueba heredada de brazo para medir el giro con cuaterniones y aislarlo del controlador moderno de agarres; la arena v2 se probó aparte con ese controlador activo. Arena sin fallos, movimiento/cámara y siete Uscita con entrega correctos. Importación sin ERROR/WARNING. Advertencia heredada de cierre headless documentada en QA-03; las capturas gráficas no presentan errores. La partida personal no se modificó.

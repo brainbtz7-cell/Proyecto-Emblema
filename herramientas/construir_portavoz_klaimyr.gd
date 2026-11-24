@@ -41,10 +41,10 @@ func malla(nombre: String, padre: Node, mesh: Mesh, pos: Vector3, escala: Vector
 	n.material_override = mat
 	return n
 
-func ovalo(nombre: String, padre: Node, pos: Vector3, escala: Vector3, mat: Material) -> MeshInstance3D:
+func ovalo(nombre: String, padre: Node, pos: Vector3, escala: Vector3, mat: Material, segmentos := 10, anillos := 5) -> MeshInstance3D:
 	var s := SphereMesh.new()
-	s.radial_segments = 10
-	s.rings = 5
+	s.radial_segments = segmentos
+	s.rings = anillos
 	s.radius = .5
 	s.height = 1
 	return malla(nombre, padre, s, pos, escala, mat)
@@ -80,6 +80,43 @@ func placa(nombre: String, padre: Node, pos: Vector3, ancho: float, alto: float,
 		triangulo(st, puntos[i], centro, puntos[(i + 1) % 4], Color.WHITE.darkened(.045 * i))
 	var n := malla(nombre, padre, st.commit(), pos, Vector3.ONE, mat)
 	return n
+
+# Reflejar una oreja invierte su orientación: se invierte también el orden de sus caras.
+func triangulo_cefalico(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, lado: int, tono: Color) -> void:
+	var espejo := Vector3(lado, 1, 1)
+	triangulo(st, a * espejo, (c if lado < 0 else b) * espejo, (b if lado < 0 else c) * espejo, tono)
+
+func aleta_cefalica(padre: Node, lado: int) -> void:
+	var contorno: Array[Vector3] = [
+		Vector3(.145,-.085,.015), Vector3(.33,-.16,.145),
+		Vector3(.275,-.04,.105), Vector3(.405,.015,.15),
+		Vector3(.285,.055,.10), Vector3(.365,.25,.115), Vector3(.145,.13,.015)]
+	var centro := Vector3(.205,.035,.045)
+	var interior: Array[Vector3] = []
+	for punto in contorno:
+		interior.append(centro.lerp(punto,.85) - Vector3(0,0,.022))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in contorno.size():
+		var siguiente := (i + 1) % contorno.size()
+		var a := contorno[i]
+		var b := contorno[siguiente]
+		var ia := interior[i]
+		var ib := interior[siguiente]
+		var ra := a + Vector3(0,0,.055)
+		var rb := b + Vector3(0,0,.055)
+		# Frente en relieve, bisel, canto y dorso: la aleta queda cerrada, sin caras invisibles.
+		triangulo_cefalico(st, centro - Vector3(0,0,.048), ia, ib, lado, Color.WHITE.darkened(.035 * (i % 3)))
+		triangulo_cefalico(st, ia, a, b, lado, Color.WHITE)
+		triangulo_cefalico(st, ia, b, ib, lado, Color.WHITE)
+		triangulo_cefalico(st, a, ra, rb, lado, Color.WHITE.darkened(.35))
+		triangulo_cefalico(st, a, rb, b, lado, Color.WHITE.darkened(.35))
+		triangulo_cefalico(st, centro + Vector3(0,0,.08), rb, ra, lado, Color.WHITE.darkened(.16 + .025 * (i % 3)))
+	var oreja := malla("AletaCefalica%d" % lado, padre, st.commit(), Vector3.ZERO, Vector3.ONE, cobre)
+	for i in [1,3,5]:
+		var raiz := centro - Vector3(0,0,.052)
+		var punta := centro.lerp(contorno[i],.91) - Vector3(0,0,.025)
+		barra("Nervadura%d" % i, oreja, raiz * Vector3(lado,1,1), punta * Vector3(lado,1,1),.008,oro)
 
 func _cola(padre: Node) -> void:
 	var st := SurfaceTool.new()
@@ -163,7 +200,7 @@ func _construir() -> void:
 	barra("Cinturon",torso,Vector3(-.24,.0,-.10),Vector3(.24,.0,-.10),.065,oscura)
 	ovalo("Hebilla",torso,Vector3(0,.0,-.26),Vector3(.12,.12,.045),oro)
 	var cabeza := nodo("Cabeza",torso,Vector3(0,.80,-.02))
-	ovalo("Craneo",cabeza,Vector3(0,.02,0),Vector3(.39,.39,.33),piedra)
+	ovalo("Craneo",cabeza,Vector3(0,.02,0),Vector3(.39,.39,.33),piedra,16,8)
 	ovalo("Mandibula",cabeza,Vector3(0,-.075,-.12),Vector3(.30,.17,.24),clara)
 	caja("Hocico",cabeza,Vector3(0,-.015,-.21),Vector3(.23,.11,.15),piedra)
 	caja("Boca",cabeza,Vector3(0,-.076,-.246),Vector3(.21,.012,.045),oscura)
@@ -173,10 +210,7 @@ func _construir() -> void:
 		ceja.rotation.z = lado*.20
 		ovalo("Ojo%d"%lado,ojos,Vector3(lado*.115,.037,-.195),Vector3(.049,.030,.023),ojo)
 		ovalo("Nariz%d"%lado,cabeza,Vector3(lado*.06,.011,-.288),Vector3(.021,.016,.012),oscura)
-		for fila in 3:
-			var aleta := placa("AletaCefalica%d_%d"%[lado,fila],cabeza,Vector3(lado*(.18+fila*.006),.10-fila*.085,.015+fila*.045),.20,.22,.045,cobre)
-			aleta.rotation.y = lado * -.9
-			aleta.rotation.z = lado * -.65
+		aleta_cefalica(cabeza,lado)
 		placa("Pomulo%d"%lado,cabeza,Vector3(lado*.14,-.05,-.13),.12,.14,.035,oscura)
 	for i in 3:
 		placa("Cresta%d"%i,cabeza,Vector3((i-1)*.10,.18,-.025),.09,.17,.03,oscura)
