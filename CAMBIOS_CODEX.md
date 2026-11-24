@@ -126,3 +126,10 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Geometría y animación reutilizadas del Portavoz: cola única, respiración, parpadeo, deslizamiento y gestos heredados; aletas cefálicas y placas cerradas, material caudal independiente. No se alteran cuerpos físicos ni reglas.
 - Galería con vista giratoria, restablecimiento y lanzador Ver_Modelos_Klaimyr.cmd. Capturas frontales, traseras e individuales; 42 comprobaciones sin fallos, 14 del Portavoz, movimiento y encargo correctos, importación sin ERROR/WARNING y lanzador verificado.
 - Modelos aún sin asignación a asaltantes/capitán/civiles; prioridad consultada al creador pendiente. GLB y concepto existente de capitán inspeccionados y conservados como propuesta. No se modificaron escenas de campaña ni project.godot, ni se cargó la partida personal. Ver MODELOS_KLAIMYR_VARIANTES.md. Sin push.
+
+## 24/11/2026 · Reconstrucción de anatomía Klaimyr
+
+- Corrección del rechazo explícito del creador: la primera tanda era demasiado parecida y se alejaba de la referencia; además se leían piernas con cola. Se reconstruyen torso, cabeza, brazos, piel caudal y ornamentos; se retiran las formas pares inferiores y el hocico de caja.
+- Proporciones y siluetas propias por referencia/género, placas curvadas, coral o membranas según diseño 1/4. Cuatro perfiles editables en el Inspector; se conserva el contrato de animación. Galería con selección, vistas, siluetas y comparación sin/con pixelado.
+- Prueba ampliada a geometría real de la piel inferior: volumen cerrado, conectividad y una sola malla caudal; 54 comprobaciones sin fallos y revisión gráfica frontal/lateral/trasera. Portavoz existente inspeccionado sin modificarlo. Capturas de la nueva tanda en ../CapturasKlaimyrRevision2.
+- Modelos pendientes de revisión del creador, aún sin asignación a personajes de campaña. Cambian cuatro escenas de arte generadas, herramientas y documentación; no cambian escenas de mundo, mecánicas, colisiones ni project.godot. Sin assets externos ni push.

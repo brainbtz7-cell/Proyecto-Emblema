@@ -284,7 +284,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 - **Los árboles son genéricos:** el documento no describe la vegetación de
   Tierras de Salbruma.
 - **El Portavoz Klaimyr es una primera adaptación 3D revisable** de la referencia aprobada, autorizada el 19/11/2026. Usa cola única, armadura y tridente visual; las animaciones son por nodos y shader. El encapuchado anterior queda en jugador/jugador_encapuchado.tscn. Ver PORTAVOZ_KLAIMYR_3D.md.
-- **Las cuatro variantes Klaimyr están en una galería separada**, como primeras adaptaciones de los diseños aprobados 1 y 4, masculinos y femeninos. Todavía no se asignaron a asaltantes, capitán o civiles. Ver MODELOS_KLAIMYR_VARIANTES.md.
+- **Las cuatro variantes Klaimyr están en una galería separada**, con anatomía reconstruida en la revisión 2 de los diseños 1 y 4, masculinos y femeninos; su acabado sigue pendiente de revisión del creador. Todavía no se asignaron a asaltantes, capitán o civiles. Ver MODELOS_KLAIMYR_VARIANTES.md.
 - **Los conceptos de personajes de Salbruma son propuestas visuales.**
   Las ilustraciones del protagonista, el jefe pesquero y el capitán Klaimyr
   se guardan como referencias en `arte_fuente/conceptos_personajes_v1/`.
@@ -487,4 +487,4 @@ La paleta naranja del Klaimyr y las mecánicas se conservan. Sin assets externos
 
 ## Galería de variantes Klaimyr
 
-Abrí **Ver_Modelos_Klaimyr.cmd** para comparar los cuatro modelos: principal masculino/femenino y alternativo masculino/femenino. **Espacio** los hace girar, **R** restaura la vista y **Esc** cierra. En Godot, la escena es `herramientas/galeria_variantes_klaimyr.tscn` y se ejecuta con F6. La galería no carga tu partida ni cambia los personajes del mapa. Escenas editables, referencias y pendientes en [MODELOS_KLAIMYR_VARIANTES.md](MODELOS_KLAIMYR_VARIANTES.md).
+Abrí **Ver_Modelos_Klaimyr.cmd** para comparar los cuatro modelos: principal masculino/femenino y alternativo masculino/femenino. **1–4** aísla cada uno; **0** vuelve al conjunto. **V** cambia entre frente, perfil, espalda y tres cuartos; **S** muestra siluetas; **P** alterna vista de modelado y pixelado del juego. **Espacio** gira, **R** restaura y **Esc** cierra. En Godot, la escena es `herramientas/galeria_variantes_klaimyr.tscn` y se ejecuta con F6. La galería no carga tu partida ni cambia los personajes del mapa. Escenas editables, referencias y pendientes en [MODELOS_KLAIMYR_VARIANTES.md](MODELOS_KLAIMYR_VARIANTES.md).

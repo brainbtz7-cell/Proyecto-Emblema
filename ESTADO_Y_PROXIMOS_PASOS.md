@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-23.
+Actualizado: 2026-11-24.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -142,3 +142,11 @@ Atendido el pedido de trabajar los otros modelos definidos: cuatro primeras adap
 Importación sin ERROR/WARNING; 42 comprobaciones de variantes y 14 del Portavoz sin fallos. Movimiento, encargo de siete Uscita y lanzador verificados. Capturas reales en ../CapturasVariantesKlaimyr. Informe y edición en MODELOS_KLAIMYR_VARIANTES.md.
 
 Alcance: modelos preparados para revisión, no asignados a personajes de campaña. Queda abierta la prioridad consultada entre asaltantes/capitán y variantes; no se inventa correspondencia de diseño con rol. El concepto y GLB del capitán del colega siguen siendo propuestas sin aprobación confirmada. No se tocaron NPC, estadísticas, misiones, guardado, escenas grandes ni project.godot. La migración humana v2, N4, equipo y etapas aisladas siguen pendientes.
+
+## Klaimyr · revisión de anatomía del 24/11/2026
+
+El creador rechazó la primera tanda: variantes prácticamente iguales, aspecto general alejado de las referencias y lectura de piernas más cola. Esa tanda no está aprobada. Se reconstruyeron los cuatro Bastiones con cuerpo alargado, menor cabeza pétrea, cráneo barrido, brazos continuos, placas curvadas y una sola unión caudal, sin formas pares inferiores. Principal masculino con placas dorsales y femenino con coral; alternativas con membranas de distinta envergadura/altura.
+
+Galería ampliada: 1–4 aislar, 0 conjunto, V vistas, S siluetas y P definición del juego; inicia sin pixelado para revisar anatomía. Perfiles Resource ajustables y regenerador propio. 54 comprobaciones de geometría, conectividad, cierre y animación sin fallos; se revisaron también las vistas reales y el Portavoz existente sin modificarlo. Capturas en ../CapturasKlaimyrRevision2. Informe: MODELOS_KLAIMYR_VARIANTES.md.
+
+La nueva adaptación sigue pendiente de revisión visual del creador. No se asignaron figuras a NPC ni se alteraron combate, cuerpos físicos, escenas de campaña, guardado o project.godot. Los demás pendientes de gameplay conservan su estado. No sustituir la revisión visual por una prueba de nombres de nodos.

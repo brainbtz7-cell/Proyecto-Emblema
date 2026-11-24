@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PerfilVisualKlaimyr" load_steps=2 format=3]
+[ext_resource type="Script" path="res://personajes/modelos/klaimyr/perfiles/perfil_visual_klaimyr.gd" id="1"]
+[resource]
+script = ExtResource("1")
+diseno = 0
+femenina = false
+largo_torso = 1.3
+hombros = 0.49
+pecho = 0.45
+cintura = 0.285
+union_caudal = 0.355
+cabeza = Vector3(0.36, 0.43, 0.34)
+brazo = 0.155
+largo_brazo = 1.05
+largo_cola = 1.55
+grosor_cola = 0.35
+ornamento = Vector2(0.42, 0.43)
+roca = Color(0.4666666666666667, 0.4823529411764706, 0.45098039215686275, 1)
+placa = Color(0.5725490196078431, 0.5686274509803921, 0.5137254901960784, 1)
+hendidura = Color(0.3137254901960784, 0.34901960784313724, 0.3215686274509804, 1)
+membrana = Color(0.6039215686274509, 0.47058823529411764, 0.32941176470588235, 1)

@@ -12,7 +12,7 @@ func foto(nombre: String) -> void:
 		return
 	for i in 8:
 		await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw()
 	root.get_texture().get_image().save_png(salida.path_join(nombre+".png"))
 
 func _correr() -> void:
@@ -45,11 +45,14 @@ func _correr() -> void:
 		for lado in [-1,1]:
 			var oreja: MeshInstance3D = cabeza.get_node("AletaCefalica%d"%lado)
 			revisar(_volumen_cerrado(oreja.mesh),id+" · aleta cerrada %d"%lado)
-		var peto: MeshInstance3D = figura.get_node("Inclinacion/Giro/Torso/Peto-1_0")
+		var peto: MeshInstance3D = figura.get_node("Inclinacion/Giro/Torso/Peto0_0")
 		revisar(_volumen_cerrado(peto.mesh),id+" · placas con dorso y canto")
 		var cola: MeshInstance3D = figura.get_node("Inclinacion/Giro/Falda/Cola")
 		revisar(cola.material_override not in materiales,id+" · fase caudal privada")
 		materiales.append(cola.material_override)
+		revisar(_volumen_cerrado(cola.mesh),id+" · piel caudal cerrada")
+		revisar(_piel_conectada(cola.mesh),id+" · piel caudal de una pieza, sin apéndices separados")
+		revisar(figura.get_node("Inclinacion/Giro/Falda").get_child_count() == 1,id+" · base inferior compuesta solo por la cola")
 		var fase: float = cola.material_override.get_shader_parameter("fase")
 		for i in 3:
 			await process_frame
@@ -63,22 +66,28 @@ func _correr() -> void:
 		figura.golpe_de_combate = 0
 		figura.guardia_de_combate = 0
 	await foto("01_cuatro_variantes")
-	for figura: Node3D in galeria.figuras:
-		figura.rotation.y = PI-.20
+	galeria.establecer_vista(3)
 	await foto("02_vista_trasera")
-	galeria.vista_inicial()
-	for numero in galeria.find_children("Numero*","Label3D",false,false):
-		numero.hide()
-	for figura: Node3D in galeria.figuras:
-		for otra: Node3D in galeria.figuras:
-			otra.visible = otra == figura
+	galeria.establecer_vista(1)
+	await foto("04_frontal")
+	galeria.mostrar_pixelado(true)
+	await foto("04b_frontal_pixelado")
+	galeria.mostrar_pixelado(false)
+	galeria.mostrar_silueta(true)
+	await foto("05_siluetas_frontales")
+	galeria.mostrar_silueta(false)
+	for i in galeria.figuras.size():
+		var figura: Node3D = galeria.figuras[i]
+		galeria.seleccionar(i)
 		figura._proximo_parpadeo = 100.0
 		var id: String = figura.get_meta("variante")
-		galeria.camara.position = figura.global_position+Vector3(-2.4,2.1,-3.7)
-		galeria.camara.look_at(figura.global_position+Vector3(-.10,.96,.20))
+		galeria.establecer_vista(0)
 		await foto("03_"+id)
-	for figura: Node3D in galeria.figuras:
-		figura.show()
+		galeria.establecer_vista(2)
+		await foto("06_perfil_"+id)
+		galeria.mostrar_silueta(true)
+		await foto("07_silueta_"+id)
+		galeria.mostrar_silueta(false)
 	galeria.vista_inicial()
 	galeria.rotar = true
 	var giro: float = galeria.figuras[0].rotation.y
@@ -87,3 +96,31 @@ func _correr() -> void:
 	revisar(galeria.figuras[0].rotation.y != giro,"turntable gira las cuatro vistas")
 	print("VARIANTES_KLAIMYR_FINAL: ",comprobaciones," comprobaciones, ",fallos.size()," fallos")
 	quit(0 if fallos.is_empty() else 1)
+
+# Se recorre la piel real por vértices compartidos, independientemente del nombre de los nodos.
+func _piel_conectada(mesh: Mesh) -> bool:
+	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var vecinos: Dictionary[Vector3,Array] = {}
+	for i in range(0,vertices.size(),3):
+		for j in 3:
+			var a := vertices[i+j].snapped(Vector3.ONE*.00001)
+			var b := vertices[i+(j+1)%3].snapped(Vector3.ONE*.00001)
+			if not vecinos.has(a):
+				vecinos[a] = []
+			if not vecinos.has(b):
+				vecinos[b] = []
+			vecinos[a].append(b)
+			vecinos[b].append(a)
+	if vecinos.is_empty():
+		return false
+	var pendientes: Array[Vector3] = [vecinos.keys()[0]]
+	var vistos: Dictionary[Vector3,bool] = {}
+	while not pendientes.is_empty():
+		var actual: Vector3 = pendientes.pop_back()
+		if vistos.has(actual):
+			continue
+		vistos[actual] = true
+		for vecino: Vector3 in vecinos[actual]:
+			if not vistos.has(vecino):
+				pendientes.append(vecino)
+	return vistos.size() == vecinos.size()
