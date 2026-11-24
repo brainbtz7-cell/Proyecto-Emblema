@@ -2,6 +2,8 @@
 
 24/11/2026. Pedido del creador: refinar los árboles y los pueblos disponibles. Aplicado al modelo de árbol compartido, las catorce casas actuales y los dos puestos de Junco/Albor. Sin nuevas construcciones, distribución, servicios, interacciones ni assets externos.
 
+Actualización posterior del mismo día: dos casas se convirtieron en tabernas transitables por pedido explícito del creador. Ese cambio funcional y sus nuevas colisiones/interiores están descritos en **TABERNAS_Y_SERVICIOS.md**; las cifras de huella física de este informe corresponden al refinado anterior.
+
 ## Dirección y cambios
 
 Se consultó la Guía de Escenarios e Interacciones Ambientales recibida y la Biblia Visual. La guía define pueblos civiles y costeros: Junco pesquero y sencillo, Albor algo más comercial, con madera reparada, piedra local, lona, soga y paleta apagada. La arquitectura definitiva sigue pendiente. Esta pasada es una propuesta editable sobre los edificios existentes; no fija especies de árbol, emblemas, templos ni arquitectura canónica nueva.

@@ -67,7 +67,7 @@ func _puerto() -> void:
 	_casa(Vector2(67, 23), Vector2(7.0, 5.0), 3.4, PI, _marfil, _teja)
 	_casa(Vector2(84, 21), Vector2(5.8, 4.9), 2.8, deg_to_rad(168), _marfil, _teja)
 	_casa(Vector2(58, 40), Vector2(6.3, 5.1), 2.8, deg_to_rad(-8), _marfil, _teja_oscura)
-	_casa(Vector2(69, 39), Vector2(7.7, 5.3), 3.3, deg_to_rad(-5), _verde, _teja)
+	# La misma casa ahora es la taberna transitable DescansoJunco, en salbruma.tscn.
 	_casa(Vector2(80, 37), Vector2(6.4, 4.7), 2.6, deg_to_rad(14), _marfil, _teja_oscura)
 	_casa(Vector2(75, 47), Vector2(5.8, 4.2), 2.5, deg_to_rad(-19), _verde, _teja)
 	_casa(Vector2(91, 34), Vector2(5.2, 4.4), 2.6, deg_to_rad(-13), _verde, _teja_oscura)
@@ -193,7 +193,7 @@ func _faro(punto: Vector2, alto: float) -> void:
 # dice que sus tiendas en el mapa no fijan la arquitectura definitiva.
 func _puerto_albor() -> void:
 	_casa(Vector2(70, -151), Vector2(6.0, 4.8), 2.8, deg_to_rad(176), _marfil, _teja)
-	_casa(Vector2(80, -150), Vector2(6.8, 5.0), 3.3, deg_to_rad(184), _verde, _teja_oscura)
+	# DescansoAlbor conserva esta huella, con la puerta orientada hacia la calle.
 	_casa(Vector2(90, -151.5), Vector2(5.4, 4.4), 2.6, deg_to_rad(172), _marfil, _teja_oscura)
 	_casa(Vector2(68, -170), Vector2(6.2, 4.9), 2.9, deg_to_rad(-4), _verde, _teja)
 	_casa(Vector2(78.5, -171), Vector2(7.4, 5.2), 3.4, deg_to_rad(3), _marfil, _teja)

@@ -274,6 +274,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Las tabernas son una propuesta de arquitectura y mobiliario editable.** La albatros atiende en Junco y Albor por decisión explícita del creador; el diseño específico de Albor queda pendiente. El descanso sigue siendo gratuito en esta prueba.
 - **El tramo de Salbruma es de prueba.** Sigue las ubicaciones del anexo
   cartográfico. El relieve a escala jugable, el arroyo, las distancias,
   los estanques, el trazado fino y las construcciones sirven para evaluar
@@ -523,10 +524,20 @@ Detalles, archivos y pruebas en **REVISION_JUGABILIDAD_JUNCO.md**. Los tres habi
 
 El árbol compartido tiene tres siluetas con tronco curvo, raíces y ramas visibles y copas irregulares; conserva viento y la ventana de follaje para ver al protagonista. Se mantienen los mismos 205 árboles, posiciones y colisiones de Salbruma.
 
-Las catorce casas de Junco/Albor incorporan hastiales, entramados, contraventanas, puertas de tablones y tejas con relieve. Junco conserva madera sencilla y Albor suma remates de piedra más regulares; los dos puestos tienen lona, tablones, telas y cuerdas decorativas. No hay nuevos edificios ni servicios.
+Las catorce casas de Junco/Albor incorporan hastiales, entramados, contraventanas, puertas de tablones y tejas con relieve. Junco conserva madera sencilla y Albor suma remates de piedra más regulares; los dos puestos tienen lona, tablones, telas y cuerdas decorativas. En el cambio posterior descrito abajo, dos de esas casas se convierten en tabernas transitables.
 
 **Provisional:** son un refinado de los modelos del prototipo. La arquitectura definitiva y las especies de árboles siguen abiertas; no se fijan como canon. Mantienen el tamaño de las plantas, caminos, NPC, encargos, accesos y colisiones. No se añaden paquetes ni assets externos.
 
 Para ajustar: `silueta` en el árbol; `refinar_construcciones`, `detalle_tejas` y **Reconstruir visuales** en Elementos. Las construcciones siguen generándose desde las posiciones de `_puerto()` y `_puerto_albor()`. Ver **REFINADO_ARBOLES_Y_PUEBLOS.md** para archivos, edición, comparaciones y pruebas.
 
 Cerrá el juego y volvé a abrir el acceso habitual; **Continuar** muestra los modelos nuevos sin reiniciar la partida.
+
+## Tabernas de Junco y Albor · 24/11/2026
+
+El descanso está **dentro de una taberna**, en lugar del banco de la calle. Buscá el cartel común de **jarra y cama**, sobre una casa verde con toldillo terracota. En Junco está en la calle sur; en Albor, al norte de la calle principal, con entrada orientada hacia ella. Ambos locales conservan el tamaño de las casas existentes.
+
+Entrá caminando por la puerta y acercate al mostrador: **E → Descansar** cura completamente y repone los enemigos comunes. Sigue siendo gratuito por ahora. Cancelar conserva la vida y las bajas. Para salir, caminá por la puerta; no hay cambio de escena. El techo se retira dentro y la cámara se inclina para ver la sala, conservando el giro horizontal y la dirección de movimiento. Al salir recupera su configuración exterior.
+
+**Provisional y aprobado por el creador:** la tabernera albatros atiende en ambos pueblos. La cabra sigue reservada para Riscabruna. Arquitectura, mobiliario y señalética son una propuesta editable del prototipo. No se agregaron paquetes ni assets externos.
+
+**Continuar** funciona también si guardaste dentro de la sala. No hace falta borrar la partida. Albor conserva el requisito de entregar los siete encargos de Junco. Prefab, ajustes y pruebas en **TABERNAS_Y_SERVICIOS.md**.

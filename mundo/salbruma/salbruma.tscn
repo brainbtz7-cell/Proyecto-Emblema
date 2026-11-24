@@ -51,7 +51,7 @@
 
 [ext_resource type="PackedScene" path="res://personajes/instructor_de_estilos.tscn" id="instructor_estilos"]
 
-[ext_resource type="PackedScene" path="res://mundo/punto_de_descanso.tscn" id="descanso"]
+[ext_resource type="PackedScene" path="res://mundo/edificios/taberna_costera.tscn" id="descanso"]
 
 [ext_resource type="Script" path="res://mundo/acceso_de_ciudad.gd" id="acceso_ciudad"]
 [ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="cadena_junco"]
@@ -579,6 +579,7 @@ radio_libre = 12.5
 [node name="Pasto" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
 script = ExtResource("21_pasto")
 terreno = NodePath("../Terreno")
+despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor")])
 
 [node name="InterfazDelMapa" type="CanvasLayer" parent="."]
 layer = 7
@@ -610,12 +611,19 @@ position = Vector3(84, 2, -157)
 nombre = "Instructor de Albor"
 
 [node name="DescansoJunco" parent="." instance=ExtResource("descanso")]
-position = Vector3(64, 0, 33)
-nombre = "Posada de Puerto Junco"
+position = Vector3(69, 0, 39)
+rotation = Vector3(0, -0.08726646, 0)
+nombre = "Tabernera de Puerto Junco"
 modelo_visual = ExtResource("modelo_tabernera")
 [node name="DescansoAlbor" parent="." instance=ExtResource("descanso")]
-position = Vector3(83, 0, -163)
-nombre = "Posada de Puerto Albor"
+position = Vector3(80, 0, -150)
+rotation = Vector3(0, 0.06981317, 0)
+nombre = "Tabernera de Puerto Albor"
+modelo_visual = ExtResource("modelo_tabernera")
+planta = Vector2(6.8, 5.0)
+nombre_del_edificio = "Taberna de Puerto Albor"
+acabado_de_albor = true
+color_de_teja = Color(0.454902, 0.290196, 0.254902, 1)
 
 [node name="AccesoAlbor" type="Node3D" parent="."]
 script = ExtResource("acceso_ciudad")

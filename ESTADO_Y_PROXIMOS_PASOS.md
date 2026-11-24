@@ -238,3 +238,17 @@ Informe rector **REFINADO_ARBOLES_Y_PUEBLOS.md**. Inspector: silueta por árbol;
 Verificación: 296 formas físicas iguales al estado anterior y 205 árboles con posición/giro/escala idénticos; 19 comprobaciones de mallas y 77 de jugabilidad sin fallos; fondos de combate correctos. Diez vistas GPU comparables y lámina de variantes, movimiento/cámara/agua y encargo de siete Uscita con entrega correctos; importación sin ERROR/WARNING y lanzador habitual comprobado. Algunas herramientas headless conservan cuatro ObjectDB heredados al cerrar. Comparaciones/logs en ../RefinadoEntorno. Partida personal intacta; trabajo local, sin push.
 
 Siguiente paso: revisión del creador del acabado de árboles, Junco y Albor en el juego. La arquitectura final, habitantes restantes, modelos enemigos/rigs, migración de combate y etapas aisladas mantienen sus pendientes; este pedido no amplía esos frentes.
+
+## Tabernas reconocibles y descanso interior · 24/11/2026
+
+Pedido actual: servicios reconocibles entre aldeas, comenzando por una taberna real atendida. Decisión explícita: tabernera albatros en Junco y Albor por ahora; la cabra sigue reservada para Riscabruna. Se convierten dos casas existentes, con sus plantas/alturas, en edificios transitables. Cartel común de jarra/cama, toldillo y luz; acabados locales conservados, puerta de Albor orientada hacia la calle.
+
+Entrada/salida caminando por puerta física y rampa con rellano, sin salto, carga ni teletransporte. Interior con mostrador, tabernera, mesa/bancos, barriles y camastro. Cubierta/fachada se retiran al entrar, muros bajos visibles y paredes físicas activas. Cámara interior inclinada sin invertir el giro ni los controles; exterior restaurado al salir. El pasto se excluye de las dos huellas conservando el muestreo exterior.
+
+TabernaCostera hereda PuntoDeDescanso: descanso gratuito, confirmación, curación y reposición común existentes; cancelación sin efecto. Guardado interior compatible y personal intacto durante las pruebas. Prefab y recurso IdentidadTaberna reutilizables, con parámetros de Inspector; jerarquías generadas claras. Salbruma usa los mismos nombres DescansoJunco/Albor; el banco genérico se conserva para otros prototipos. No se añadieron tienda, economía, misiones, arte externo ni cambios al Documento Maestro.
+
+Informe rector **TABERNAS_Y_SERVICIOS.md**, capturas/registros en ../Tabernas. Verificación funcional: 53 comprobaciones de ambas tabernas, 39 de ciclo combate/descanso, 43 de vida/equipo/nado y 77 de revisión integrada, sin fallos. Las dos herramientas anteriores headless de descanso conservan la advertencia heredada de cuatro ObjectDB al cerrar; la prueba nueva de tabernas no la presenta.
+
+Movimiento/cámara/agua y encargo Uscita con siete victorias/entrega completos en GPU. Importación sin ERROR/WARNING y lanzador `/comprobar` correcto. Rama local, sin push.
+
+Siguiente paso: revisión del creador de la arquitectura e interiores en el juego. La tabernera específica de Albor y los demás servicios/habitantes siguen pendientes; no se fijan diseños ni mecánicas nuevos por inferencia. Arquitectura y mobiliario actuales son propuesta provisional editable.

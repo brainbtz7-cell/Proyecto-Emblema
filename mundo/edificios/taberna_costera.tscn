@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mundo/edificios/taberna_costera.gd" id="taberna"]
+[ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/tabernera.glb" id="habitante"]
+
+[sub_resource type="SphereShape3D" id="alcance"]
+radius = 1.15
+
+[node name="TabernaCostera" type="Node3D"]
+script = ExtResource("taberna")
+nombre = "Tabernera de Puerto Junco"
+modelo_visual = ExtResource("habitante")
+posicion_del_habitante = Vector3(0, 0.23, 1.45)
+giro_del_habitante = 0.0
+
+[node name="Interactuable" type="Area3D" parent="."]
+position = Vector3(0, 1.0, -0.05)
+script = ExtResource("interactuable")
+accion = "Hablar con la tabernera"
+
+[node name="Forma" type="CollisionShape3D" parent="Interactuable"]
+shape = SubResource("alcance")

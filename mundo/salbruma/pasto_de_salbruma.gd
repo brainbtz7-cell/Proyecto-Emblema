@@ -14,9 +14,12 @@ const ALCANCE_DE_LAS_MATAS := 91.0
 @export var semilla := 48
 ## Un paso menor rellena más las praderas. Se planta una mata por celda.
 @export_range(0.30, 1.5, 0.01) var paso_de_siembra := 0.44
+## Edificios transitables donde no debe asomar pasto por el suelo interior.
+@export var despejar_edificios: Array[NodePath] = []
 
 var _malla_baja: ArrayMesh
 var _malla_alta: ArrayMesh
+var _edificios: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -26,6 +29,10 @@ func _ready() -> void:
 
 
 func _repartir() -> void:
+	_edificios.clear()
+	for ruta: NodePath in despejar_edificios:
+		var edificio := get_node_or_null(ruta) as Node3D
+		if edificio:_edificios.append(edificio)
 	for hijo in get_children():
 		remove_child(hijo)
 		hijo.queue_free()
@@ -91,14 +98,23 @@ func _plantar_lote(lote: Rect2, azar: RandomNumberGenerator, manchones: FastNois
 func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh, azar: RandomNumberGenerator, alcance: float) -> void:
 	if matas.is_empty():
 		return
+	var conservadas: Array[Transform3D] = []
+	var tonos: Array[float] = []
+	for mata: Transform3D in matas:
+		# Consume las mismas muestras incluso al despejar, conservando el reparto exterior.
+		var tono := azar.randf()
+		if _dentro_de_edificio(mata.origin+Vector3(centro.x,0,centro.y)):continue
+		conservadas.append(mata)
+		tonos.append(tono)
+	if conservadas.is_empty():return
 	var grupo := MultiMesh.new()
 	grupo.transform_format = MultiMesh.TRANSFORM_3D
 	grupo.use_custom_data = true
 	grupo.mesh = malla
-	grupo.instance_count = matas.size()
-	for i in matas.size():
-		grupo.set_instance_transform(i, matas[i])
-		grupo.set_instance_custom_data(i, Color(azar.randf(), 0, 0, 1))
+	grupo.instance_count = conservadas.size()
+	for i in conservadas.size():
+		grupo.set_instance_transform(i, conservadas[i])
+		grupo.set_instance_custom_data(i, Color(tonos[i], 0, 0, 1))
 	var lote := MultiMeshInstance3D.new()
 	lote.multimesh = grupo
 	lote.position = Vector3(centro.x, 0, centro.y)
@@ -107,6 +123,14 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 	lote.visibility_range_end = alcance + LADO_DEL_LOTE
 	add_child(lote)
 	lote.set_instance_shader_parameter(&"alcance", alcance)
+
+func _dentro_de_edificio(punto: Vector3) -> bool:
+	for edificio: Node3D in _edificios:
+		if not is_instance_valid(edificio):continue
+		var p := edificio.to_local(punto)
+		var mitad: Vector2 = edificio.planta*.5+Vector2.ONE*.40
+		if absf(p.x)<mitad.x and absf(p.z)<mitad.y:return true
+	return false
 
 
 func _malla_de_mata(altura: float, hojas: int, semilla_de_malla: int, tono: Color) -> ArrayMesh:

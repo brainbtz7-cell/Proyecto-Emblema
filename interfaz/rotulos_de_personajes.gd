@@ -51,7 +51,7 @@ func _draw() -> void:
 	var ocupados: Array[Rect2] = []
 	for par in cercanos:
 		var cuerpo: Node3D = par[1]
-		var punto := cuerpo.global_position + Vector3.UP * altura
+		var punto: Vector3 = cuerpo.punto_del_rotulo() if cuerpo.has_method("punto_del_rotulo") else cuerpo.global_position+Vector3.UP*altura
 		if camara.is_position_behind(punto):
 			continue
 		var texto: String = cuerpo.get(&"nombre")

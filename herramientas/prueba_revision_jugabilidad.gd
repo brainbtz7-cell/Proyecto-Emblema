@@ -205,7 +205,7 @@ func _correr() -> void:
 	for id: String in ["Pescador","JefePesquero","DescansoJunco"]:
 		var npc: Node3D = mundo.get_node(id)
 		verificar(npc.modelo_visual != null,"referencia propia integrada en "+id)
-		jugador.teletransportar(npc.global_position+Vector3(0,.1,2.7))
+		jugador.teletransportar(npc.punto_de_atencion() if npc.has_method("punto_de_atencion") else npc.global_position+Vector3(0,.1,2.7))
 		jugador.get_node("Camara").rotation.y = 0
 		jugador.get_node("Camara").distancia = 4.8
 		await cuadros(24)

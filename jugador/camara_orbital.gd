@@ -40,6 +40,11 @@ var _giro_de_combate := 0.0
 var _orbita_anterior := Vector2.ZERO
 var _fov_de_exploracion := 42.0
 var impulso_de_carrera := 0.0
+var _edificio: Node3D
+var _mascara_exterior := 1
+var _inclinacion_exterior := -.31
+var _distancia_interior := 7.8
+var _inclinacion_interior := -55.0
 
 @onready var brazo: SpringArm3D = $Brazo
 @onready var _lente: Camera3D = $Brazo/Lente
@@ -59,6 +64,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 		return
 	var boton := evento as InputEventMouseButton
 	var movimiento := evento as InputEventMouseMotion
+	if is_instance_valid(_edificio) and boton and boton.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:return
 	if boton and boton.pressed:
 		match boton.button_index:
 			MOUSE_BUTTON_LEFT:
@@ -84,8 +90,11 @@ func _process(delta: float) -> void:
 		brazo.rotation.x = lerpf(brazo.rotation.x, deg_to_rad(-20.0), ajuste)
 	elif palanca != Vector2.ZERO and not Interfaz.mapa_abierto:
 		_girar(-palanca.x * sensibilidad_del_mando * delta, -palanca.y * sensibilidad_del_mando * delta)
+	if is_instance_valid(_edificio) and not _rival:
+		brazo.rotation.x = lerpf(brazo.rotation.x,deg_to_rad(_inclinacion_interior),1-exp(-8*delta))
 
 	var distancia_objetivo := 5.8 if _rival else distancia
+	if is_instance_valid(_edificio) and not _rival:distancia_objetivo = _distancia_interior
 	brazo.spring_length = lerpf(brazo.spring_length, distancia_objetivo, 1.0 - exp(-10.0 * delta))
 	var fov := _fov_de_exploracion
 	if not _rival:
@@ -142,7 +151,26 @@ func _punto_de_mira() -> Vector3:
 
 func _girar(giro: float, inclinacion: float) -> void:
 	rotation.y = wrapf(rotation.y + giro, -PI, PI)
+	if is_instance_valid(_edificio):return # Conserva el giro horizontal y la dirección de los controles.
 	brazo.rotation.x = clampf(
 		brazo.rotation.x + inclinacion,
 		deg_to_rad(inclinacion_minima),
 		deg_to_rad(inclinacion_maxima))
+
+## Vista de interior sin cambiar la orientación horizontal ni el movimiento.
+func entrar_en_edificio(edificio: Node3D,distancia_nueva: float,inclinacion: float) -> void:
+	if _edificio==edificio:return
+	if not is_instance_valid(_edificio):
+		_mascara_exterior = brazo.collision_mask
+		_inclinacion_exterior = brazo.rotation.x
+	_edificio = edificio
+	_distancia_interior = distancia_nueva
+	_inclinacion_interior = inclinacion
+	brazo.collision_mask = 0
+
+func salir_de_edificio(edificio: Node3D) -> void:
+	if _edificio!=edificio:return
+	_edificio = null
+	if is_instance_valid(brazo):
+		brazo.collision_mask = _mascara_exterior
+		brazo.rotation.x = _inclinacion_exterior

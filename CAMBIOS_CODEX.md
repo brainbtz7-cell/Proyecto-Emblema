@@ -211,3 +211,13 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Se modifica mundo/arbol.tscn y elementos_de_salbruma.gd. No se modifican las escenas grandes salbruma.tscn, terreno_de_prueba.tscn ni project.godot. Rutas, dimensiones físicas, NPC, misiones, servicios y accesos conservados.
 - Verificación: 296 formas físicas y 205 árboles con transformaciones idénticas; 19/19 de geometría y 77/77 de jugabilidad, fondos de combate, movimiento/cámara/agua y encargo Uscita completos. Importación limpia y lanzador comprobado. Diez vistas comparables y variantes en ../RefinadoEntorno. Advertencia heredada de cuatro ObjectDB al cerrar algunas herramientas headless documentada.
 - Informe REFINADO_ARBOLES_Y_PUEBLOS.md; sin descargas, paquetes, assets externos, modificación de partida personal ni publicación remota.
+
+## 24/11/2026 · Tabernas transitables de Junco y Albor
+
+- Se sustituye el descanso del banco por una taberna dentro de una casa existente de cada pueblo. Misma huella y altura; puerta de Albor orientada a la calle. Cartel compartido de jarra/cama y acabados costeros reconocibles. Se conserva el banco genérico fuera de Salbruma.
+- Decisión explícita del creador: tabernera albatros en ambos por ahora. Se reutiliza el GLB existente sin modificarlo; la cabra permanece reservada para Riscabruna. No se incorporan assets externos ni se inventa el diseño de Albor.
+- Puerta abierta, muros físicos, rampa y rellano, mostrador, mobiliario y descanso interior. Cubierta/fachada recortadas y cámara inclinada al entrar, manteniendo yaw/controles; restauración exterior al salir. Pasto despejado únicamente en las huellas de las tabernas.
+- Se hereda la lógica actual de PuntoDeDescanso para curación gratuita y reposición común; interacción bloqueada desde afuera. Se conserva el formato de guardado y se comprueba Continuar dentro. Prefab y recurso de identidad reutilizables, campos exportados y jerarquías separadas.
+- Se modifica la escena grande **mundo/salbruma/salbruma.tscn** para las dos instancias y las exclusiones de pasto. No se modifican project.godot ni terreno_de_prueba.tscn. Los fixtures de descanso anteriores usan el punto de atención interior.
+- Pruebas: tabernas 53, ciclo 39, vida/equipo/nado 43 y revisión integrada 77, sin fallos. Advertencia heredada de cuatro ObjectDB al cierre de las dos herramientas anteriores de descanso documentada; prueba nueva limpia. Informe TABERNAS_Y_SERVICIOS.md y capturas en ../Tabernas. Partida personal intacta; sin publicación remota.
+- Movimiento/cámara/agua y encargo Uscita con siete victorias y entrega completos en GPU; importación sin ERROR/WARNING y lanzador `/comprobar` correcto, salida 0.

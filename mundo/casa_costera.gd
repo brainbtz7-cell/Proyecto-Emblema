@@ -3,14 +3,17 @@ extends RefCounted
 ## Acabado visual original de las casas existentes. La huella física se define en Elementos.
 const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 
-static func construir(padre: Node3D,planta: Vector2,alto: float,m: Dictionary,albor: bool,tejas: bool) -> void:
+static func construir(padre: Node3D,planta: Vector2,alto: float,m: Dictionary,albor: bool,tejas: bool,abierta := false,ancho_acceso := 1.6,alto_acceso := 2.3) -> void:
 	var taller := TALLER.new()
 	var ancho := planta.x
 	var fondo := planta.y
 	var base := alto+.20
 	var cima := base+ancho*.27
 	taller.bloque(Vector3(0,-.12,0),Vector3(ancho+.22,.70,fondo+.22),m.piedra)
-	taller.bloque(Vector3(0,.20+alto*.5,0),Vector3(ancho,alto,fondo),m.pared)
+	if abierta:
+		for muro: Dictionary in muros_con_acceso(planta,alto,ancho_acceso,alto_acceso):
+			taller.bloque(muro.posicion,muro.tamano,m.pared)
+	else:taller.bloque(Vector3(0,.20+alto*.5,0),Vector3(ancho,alto,fondo),m.pared)
 	var tejado := PrismMesh.new()
 	tejado.size = Vector3(ancho+.74,ancho*.27,fondo+.72)
 	taller.agregar(tejado,Transform3D(Basis.IDENTITY,Vector3(0,base+ancho*.135,0)),m.tejado)
@@ -49,7 +52,8 @@ static func construir(padre: Node3D,planta: Vector2,alto: float,m: Dictionary,al
 	for j in ceili((fondo+.8)/.42):
 		var z := -fondo*.5-.4+j*.42+.20
 		taller.bloque(Vector3(0,cima+.14,z),Vector3(.27,.10,.39),m.tejado)
-	_puerta(taller,Vector3(.05,0,-fondo*.5-.10),m,albor)
+	if abierta:_entrada_abierta(taller,Vector3(.05,.23,-fondo*.5-.10),m,ancho_acceso,alto_acceso)
+	else:_puerta(taller,Vector3(.05,0,-fondo*.5-.10),m,albor)
 	var detalle := Node3D.new()
 	detalle.name = "ArquitecturaCostera"
 	padre.add_child(detalle)
@@ -62,6 +66,26 @@ static func construir(padre: Node3D,planta: Vector2,alto: float,m: Dictionary,al
 			vista.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	padre.set_meta("casa_costera",true)
 	padre.set_meta("poblado_visual","Albor" if albor else "Junco")
+
+## La taberna reutiliza estas mismas medidas para sus paredes físicas y visuales.
+static func muros_con_acceso(planta: Vector2,alto: float,ancho: float,alto_acceso: float) -> Array[Dictionary]:
+	var medio := planta*.5
+	var izquierda := .05-ancho*.5
+	var derecha := .05+ancho*.5
+	var y := .2+alto*.5
+	var dintel := .23+alto_acceso
+	return [
+		{"posicion":Vector3(-medio.x+.12,y,0),"tamano":Vector3(.24,alto,planta.y)},
+		{"posicion":Vector3(medio.x-.12,y,0),"tamano":Vector3(.24,alto,planta.y)},
+		{"posicion":Vector3(0,y,medio.y-.12),"tamano":Vector3(planta.x,alto,.24)},
+		{"posicion":Vector3((-medio.x+izquierda)*.5,y,-medio.y+.12),"tamano":Vector3(medio.x+izquierda,alto,.24)},
+		{"posicion":Vector3((derecha+medio.x)*.5,y,-medio.y+.12),"tamano":Vector3(medio.x-derecha,alto,.24)},
+		{"posicion":Vector3(.05,(dintel+alto+.2)*.5,-medio.y+.12),"tamano":Vector3(ancho,alto+.2-dintel,.24)}]
+
+static func _entrada_abierta(taller: RefCounted,p: Vector3,m: Dictionary,ancho: float,alto: float) -> void:
+	for lado in [-1.0,1.0]:taller.bloque(p+Vector3(lado*(ancho*.5+.08),alto*.5,0),Vector3(.16,alto,.24),m.oscura)
+	taller.bloque(p+Vector3(0,alto+.04,0),Vector3(ancho+.35,.17,.30),m.clara)
+	taller.bloque(p+Vector3(-ancho*.5+.02,alto*.5,ancho*.48),Vector3(ancho*.94,alto-.08,.09),m.madera,Vector3(0,PI*.5,0))
 
 static func _ventana(taller: RefCounted,p: Vector3,giro: float,m: Dictionary,albor: bool) -> void:
 	var base := Transform3D(Basis(Vector3.UP,giro),p)

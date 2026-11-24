@@ -2,8 +2,11 @@ class_name PuntoDeDescanso
 extends Node3D
 ## Servicio gratuito provisional aprobado. No añade economía ni penalización por descansar.
 @export var nombre := "Posada de Puerto Junco"
-## Habitante opcional junto al banco, sin sustituir el servicio de descanso.
+## Habitante opcional que atiende el servicio de descanso.
 @export var modelo_visual: PackedScene
+## Posición y orientación del habitante dentro del servicio.
+@export var posicion_del_habitante := Vector3(1.25,0,-.15)
+@export var giro_del_habitante := PI
 ## Utiliza el mismo rótulo cercano que los habitantes.
 @export var mostrar_nombre := true
 ## Apoya la escena sobre el relieve al iniciar.
@@ -13,10 +16,11 @@ func _ready() -> void:
 	if modelo_visual != null:
 		var visual := modelo_visual.instantiate() as Node3D
 		visual.name = "Tabernera"
-		visual.position = Vector3(1.25,0,-.15)
-		visual.rotation.y = PI
+		visual.position = posicion_del_habitante
+		visual.rotation.y = giro_del_habitante
 		add_child(visual)
 		var cuerpo := StaticBody3D.new()
+		cuerpo.name = "CuerpoDelHabitante"
 		cuerpo.position = visual.position
 		add_child(cuerpo)
 		var forma := CollisionShape3D.new()
@@ -35,7 +39,7 @@ func _ready() -> void:
 			position.y = terreno.altura_en(global_position.x, global_position.z) - get_parent().global_position.y
 
 func _descansar(jugador: Jugador) -> void:
-	if Interfaz.combate.visible:
+	if Interfaz.combate.visible or not _puede_descansar(jugador):
 		return
 	var opcion: int = await Interfaz.dialogo.preguntar(nombre, "Podés descansar y recuperar toda tu vida. La fauna y los enemigos comunes volverán a aparecer. No tiene coste.", PackedStringArray(["Descansar", "Ahora no"]), 1)
 	if opcion != 0 or not is_instance_valid(jugador) or Interfaz.combate.visible:
@@ -46,3 +50,9 @@ func _descansar(jugador: Jugador) -> void:
 	Guardado.solicitar_guardado()
 	await Interfaz.dialogo.decir(nombre, ("Recuperaste %d PV. Ya podés volver al camino." % recuperados) if recuperados > 0 else "Descansaste con la vida completa. Ya podés volver al camino.")
 	Interfaz.dialogo.cerrar()
+
+func _puede_descansar(_jugador: Jugador) -> bool:
+	return true
+
+func punto_de_atencion() -> Vector3:
+	return global_position+Vector3(0,.15,-1.5)

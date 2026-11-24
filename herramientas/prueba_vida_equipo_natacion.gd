@@ -53,7 +53,7 @@ func cerrar_dialogo() -> void:
 
 func usar_descanso(nombre: String, cancelar := false) -> void:
 	var descanso: Node3D = current_scene.get_node(nombre)
-	jugador.teletransportar(descanso.global_position + Vector3(0,.15,-1.5))
+	jugador.teletransportar(descanso.punto_de_atencion())
 	await fisica(18)
 	await tecla(KEY_E)
 	verificar(interfaz.dialogo.abierto, nombre + " responde con E")

@@ -41,7 +41,7 @@ func elegir(indice: int) -> void:
 
 func descansar(nombre: String, aceptar := true) -> void:
 	var posada: Node3D = current_scene.get_node(nombre)
-	jugador.teletransportar(posada.global_position + Vector3(0,.15,-1.5))
+	jugador.teletransportar(posada.punto_de_atencion())
 	await fisica(18)
 	var evento := InputEventKey.new()
 	evento.keycode = KEY_E
