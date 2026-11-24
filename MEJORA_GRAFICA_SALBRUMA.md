@@ -49,3 +49,10 @@ Se revisaron las seis capturas con render real: sin errores de shaders ni materi
 Importación sin ERROR/WARNING, ejecución gráfica sin errores y arranque desde el lanzador habitual. Pasaron movimiento/cámara/escalones, siete victorias y entrega del pescador, arena con victoria/retorno/derrota/reintento y las 42 comprobaciones de vida, descanso, inventario, equipo y natación Albor–Cayo. Las advertencias heredadas de cierre de ciertas herramientas headless permanecen en QA-03.
 
 La partida personal no se modifica. No se cambiaron clases, estadísticas, recompensas, progresión, interacción, dimensiones, rutas o transiciones.
+
+
+## Refinado de modelos posterior · 24/11/2026
+
+El pedido posterior del creador autoriza una pasada de geometría sobre árboles y pueblos disponibles. Se sustituye el árbol sencillo por tres siluetas compartidas y se refinan las catorce casas y dos puestos de Junco/Albor: ramas/raíces, copas irregulares, hastiales, entramados, tejas curvas, contraventanas y lona. Se conserva el render y la paleta de esta primera mejora. No se modifican las escenas grandes, la distribución ni las superficies físicas.
+
+Propuesta visual editable, sin cerrar la arquitectura definitiva que la Guía de Escenarios mantiene pendiente. **REFINADO_ARBOLES_Y_PUEBLOS.md** contiene el alcance, controles de Inspector, huella física y comparación. Antes/después en ../RefinadoEntorno. 296 formas físicas idénticas y 205 árboles con las mismas transformaciones; geometría 19/19, jugabilidad 77/77, fondos de combate, movimiento y encargo correctos. Importación limpia y lanzador comprobado. Sin assets externos ni cambios de partida personal.

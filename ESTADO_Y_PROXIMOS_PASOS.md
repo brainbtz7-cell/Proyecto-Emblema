@@ -225,3 +225,16 @@ Habitantes iniciados según las referencias del ZIP correcto: pescador con sombr
 Informe rector REVISION_JUGABILIDAD_JUNCO.md. Verificación: revisión integrada 77, porcentaje 11, kit 36, pasivas 40, interfaz N3 25, desbloqueos 369, Portavoz 50, ciclo/descanso 39 y vida/equipo/nado 43, sin fallos; instructores y ocho técnicas por botones correctos. Movimiento/cámara/agua y encargo Uscita en GPU; importación limpia y lanzador comprobado. Algunas herramientas headless conservan cuatro ObjectDB heredados al cerrar. Capturas y logs en ../RevisionJugabilidad. Partida personal intacta y trabajo local, sin push.
 
 Siguiente paso: revisión del creador de marcha y las tres adaptaciones de habitantes en el juego. Siguen pendientes migración de humanos al combate v2, rig/animación particular de otros Klaimyr, habitantes restantes, economía y etapas aisladas; no se incorporaron por inferencia en este bloque.
+
+
+## Entorno · árboles y pueblos refinados · 24/11/2026
+
+Pedido del creador atendido sobre los modelos disponibles: árbol compartido con tres siluetas, tronco curvo/raíces/ramas y copas irregulares; catorce casas de Junco/Albor con hastiales, entramados, aleros, contraventanas y relieve de tejas; dos puestos con lona y detalles de carga. Geometría original agrupada por material, mallas de árbol compartidas, viento/tintes/ventana de follaje conservados.
+
+Guía de Escenarios recibida: pueblos civiles y costeros, Junco pesquero sencillo y Albor algo más comercial. La arquitectura definitiva permanece abierta: el refinado es una propuesta del prototipo, sin especies ni símbolos nuevos fijados como canon. No cambia distribución, escala física, servicios, NPC, rutas, accesos, misiones, combate o cámara. Las escenas grandes salbruma.tscn/terreno_de_prueba.tscn y project.godot no se modifican.
+
+Informe rector **REFINADO_ARBOLES_Y_PUEBLOS.md**. Inspector: silueta por árbol; refinar_construcciones, detalle_tejas y Reconstruir visuales en Elementos. Sigue siendo geometría procedural editable desde sus generadores, sin assets externos.
+
+Verificación: 296 formas físicas iguales al estado anterior y 205 árboles con posición/giro/escala idénticos; 19 comprobaciones de mallas y 77 de jugabilidad sin fallos; fondos de combate correctos. Diez vistas GPU comparables y lámina de variantes, movimiento/cámara/agua y encargo de siete Uscita con entrega correctos; importación sin ERROR/WARNING y lanzador habitual comprobado. Algunas herramientas headless conservan cuatro ObjectDB heredados al cerrar. Comparaciones/logs en ../RefinadoEntorno. Partida personal intacta; trabajo local, sin push.
+
+Siguiente paso: revisión del creador del acabado de árboles, Junco y Albor en el juego. La arquitectura final, habitantes restantes, modelos enemigos/rigs, migración de combate y etapas aisladas mantienen sus pendientes; este pedido no amplía esos frentes.

@@ -3,7 +3,13 @@ extends Node3D
 ## Construcciones y vegetación de ribera para esta versión de trabajo.
 
 @export var terreno: Terreno
+## Refina las mismas casas sin cambiar su posición ni sus colisiones.
+@export var refinar_construcciones := true
+## Relieve geométrico de tejas; se puede apagar conservando fachadas y estructura.
+@export var detalle_tejas := true
+@export_tool_button("Reconstruir visuales", "Reload") var _boton_reconstruir := _construir
 
+const CASA_COSTERA := preload("res://mundo/casa_costera.gd")
 const COSTERO := preload("res://shaders/material_costero.gdshader")
 const TOON := preload("res://shaders/toon.gdshader")
 const ROCA := preload("res://shaders/roca.gdshader")
@@ -28,6 +34,7 @@ func _ready() -> void:
 
 
 func _construir() -> void:
+	if terreno==null:return
 	for hijo in get_children():
 		remove_child(hijo)
 		hijo.queue_free()
@@ -78,7 +85,7 @@ func _puerto() -> void:
 	_cartel_en(Vector2(47, 34.8), "Puerto Junco", 0.08)
 	_cartel_en(Vector2(74, 20), "Caleta", deg_to_rad(-42))
 	_cartel_en(Vector2(42, 14), "Hacia las marismas", deg_to_rad(22))
-	_puesto(Vector2(78.7, 24.1), deg_to_rad(175))
+	_puesto(Vector2(78.7, 24.1), deg_to_rad(175), true)
 	_poste_con_luz(Vector2(52, 30.4))
 	_poste_con_luz(Vector2(92.2, 24.6))
 
@@ -202,7 +209,7 @@ func _puerto_albor() -> void:
 	_red(_suelo(Vector2(91.0, -156.5)), 0.4, false)
 
 	_cartel_en(Vector2(62.5, -156.0), "Puerto Albor", deg_to_rad(-30))
-	_puesto(Vector2(84.0, -156.0), deg_to_rad(180))
+	_puesto(Vector2(84.0, -156.0), deg_to_rad(180), true)
 	_poste_con_luz(Vector2(66.0, -163.5))
 	_poste_con_luz(Vector2(92.0, -164.5))
 
@@ -272,8 +279,13 @@ func _casa(punto: Vector2, planta: Vector2, alto: float, giro: float, pared: Mat
 	var casa := _soporte(_suelo(punto), giro)
 	var ancho := planta.x
 	var fondo := planta.y
-	_bloque(casa, Vector3(0, -0.12, 0), Vector3(ancho + 0.22, 0.70, fondo + 0.22), _piedra, true)
-	_bloque(casa, Vector3(0, 0.20 + alto * 0.5, 0), Vector3(ancho, alto, fondo), pared, true)
+	_colision(casa, Vector3(0, -0.12, 0), Vector3(ancho + 0.22, 0.70, fondo + 0.22))
+	_colision(casa, Vector3(0, 0.20 + alto * 0.5, 0), Vector3(ancho, alto, fondo))
+	if refinar_construcciones:
+		CASA_COSTERA.construir(casa,planta,alto,{"pared":pared,"tejado":tejado,"madera":_madera,"clara":_madera_clara,"oscura":_madera_oscura,"piedra":_piedra,"vidrio":_vidrio},punto.y < -100,detalle_tejas)
+		return
+	_bloque(casa, Vector3(0, -0.12, 0), Vector3(ancho + 0.22, 0.70, fondo + 0.22), _piedra)
+	_bloque(casa, Vector3(0, 0.20 + alto * 0.5, 0), Vector3(ancho, alto, fondo), pared)
 	var profundo := -fondo * 0.5
 	var alto_techo := ancho * 0.27
 	var forma := PrismMesh.new()
@@ -366,8 +378,12 @@ func _red(posicion: Vector3, giro: float, rota: bool) -> void:
 		horizontal.rotation.z = -0.16 if rota else 0.0
 
 
-func _puesto(punto: Vector2, giro: float) -> void:
+func _puesto(punto: Vector2, giro: float, de_poblado := false) -> void:
 	var puesto := _soporte(_suelo(punto), giro)
+	if de_poblado and refinar_construcciones:
+		_colision(puesto,Vector3(0,.87,.45),Vector3(2.90,.17,.75))
+		CASA_COSTERA.puesto(puesto,{"madera":_madera,"clara":_madera_clara,"oscura":_madera_oscura,"lona":_verde,"cruda":_marfil})
+		return
 	for x in [-1.6, 1.6]:
 		for z in [-0.85, 0.85]:
 			_bloque(puesto, Vector3(x, 1.25, z), Vector3(0.13, 2.75, 0.13), _madera_oscura)

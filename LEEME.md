@@ -517,3 +517,16 @@ Junco conserva **siete encargos** en tandas. Al principio hay dos; al entregarlo
 Atacar y las habilidades ofensivas muestran el **porcentaje de acierto** al pasar el mouse, según rival, equipo, Guardia, ventajas y efectos activos. En Furia Encadenada es el del primer impacto. Las acciones de curación/defensa/postura no muestran un acierto ofensivo. Los encuentros anteriores tienen su porcentaje por sus propias reglas, sin atribuirles todavía el kit v2.
 
 Detalles, archivos y pruebas en **REVISION_JUGABILIDAD_JUNCO.md**. Los tres habitantes son una primera adaptación para revisión, no arte final; sus fuentes Blender y referencias están en arte_fuente/habitantes_junco. No se añadieron paquetes ni assets externos.
+
+
+## Árboles y pueblos refinados · 24/11/2026
+
+El árbol compartido tiene tres siluetas con tronco curvo, raíces y ramas visibles y copas irregulares; conserva viento y la ventana de follaje para ver al protagonista. Se mantienen los mismos 205 árboles, posiciones y colisiones de Salbruma.
+
+Las catorce casas de Junco/Albor incorporan hastiales, entramados, contraventanas, puertas de tablones y tejas con relieve. Junco conserva madera sencilla y Albor suma remates de piedra más regulares; los dos puestos tienen lona, tablones, telas y cuerdas decorativas. No hay nuevos edificios ni servicios.
+
+**Provisional:** son un refinado de los modelos del prototipo. La arquitectura definitiva y las especies de árboles siguen abiertas; no se fijan como canon. Mantienen el tamaño de las plantas, caminos, NPC, encargos, accesos y colisiones. No se añaden paquetes ni assets externos.
+
+Para ajustar: `silueta` en el árbol; `refinar_construcciones`, `detalle_tejas` y **Reconstruir visuales** en Elementos. Las construcciones siguen generándose desde las posiciones de `_puerto()` y `_puerto_albor()`. Ver **REFINADO_ARBOLES_Y_PUEBLOS.md** para archivos, edición, comparaciones y pruebas.
+
+Cerrá el juego y volvé a abrir el acceso habitual; **Continuar** muestra los modelos nuevos sin reiniciar la partida.

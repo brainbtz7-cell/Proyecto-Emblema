@@ -201,3 +201,13 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Se modifica salbruma.tscn: posiciones, visuales y AccesoAlbor; project.godot y la escena grande del terreno de prueba no se modifican. Acceso reusable configurable por cadena/recinto/entrada. Barricada provisional, incluye borde inundado y recuperación de carga exterior.
 - Verificación: 77 integradas, 11 de porcentaje (400/8000 resultados reales), kit 36, pasivas 40, interfaz N3 25, desbloqueos 369, Portavoz 50, ciclo 39, vida/equipo/nado 43, instructores y ocho técnicas: sin fallos. Fixtures de Albor actualizados con la admisión cumplida y dorada aceptada. Importación limpia, movimiento/encargo en GPU y lanzador comprobados. Advertencia heredada de cuatro ObjectDB al cierre de algunas herramientas headless documentada.
 - Informe REVISION_JUGABILIDAD_JUNCO.md y capturas en ../RevisionJugabilidad. No se usó la partida personal, no se añadieron assets externos ni se publicó a GitHub.
+
+
+## 24/11/2026 · Refinado de árboles, Junco y Albor
+
+- Pedido del creador: refinar modelos ambientales disponibles. Árbol con tronco/raíces/ramas y tres copas irregulares, conservando viento, tintes, ventana de visibilidad y colisión histórica.
+- Catorce casas con hastiales, entramados, aleros, contraventanas y tejas curvas; dos puestos de pueblo con lona y detalles de carga. Junco sencillo de madera y Albor con remates de piedra; propuesta provisional según la Guía de Escenarios, sin cerrar arquitectura canónica.
+- Generadores originales y agrupación de geometría por material. Dos mallas compartidas por árbol; opciones de Inspector y reconstrucción de visuales. Se corrigen normales invertidas y el autosombreado del relieve fino de tejados durante la revisión.
+- Se modifica mundo/arbol.tscn y elementos_de_salbruma.gd. No se modifican las escenas grandes salbruma.tscn, terreno_de_prueba.tscn ni project.godot. Rutas, dimensiones físicas, NPC, misiones, servicios y accesos conservados.
+- Verificación: 296 formas físicas y 205 árboles con transformaciones idénticas; 19/19 de geometría y 77/77 de jugabilidad, fondos de combate, movimiento/cámara/agua y encargo Uscita completos. Importación limpia y lanzador comprobado. Diez vistas comparables y variantes en ../RefinadoEntorno. Advertencia heredada de cuatro ObjectDB al cerrar algunas herramientas headless documentada.
+- Informe REFINADO_ARBOLES_Y_PUEBLOS.md; sin descargas, paquetes, assets externos, modificación de partida personal ni publicación remota.
