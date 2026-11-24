@@ -284,7 +284,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 - **Los árboles son genéricos:** el documento no describe la vegetación de
   Tierras de Salbruma.
 - **El Portavoz Klaimyr es una primera adaptación 3D revisable** de la referencia aprobada, autorizada el 19/11/2026. Usa cola única, armadura y tridente visual; las animaciones son por nodos y shader. El encapuchado anterior queda en jugador/jugador_encapuchado.tscn. Ver PORTAVOZ_KLAIMYR_3D.md.
-- **Las cuatro variantes Klaimyr están en una galería separada**, con anatomía reconstruida en la revisión 2 de los diseños 1 y 4, masculinos y femeninos; su acabado sigue pendiente de revisión del creador. Todavía no se asignaron a asaltantes, capitán o civiles. Ver MODELOS_KLAIMYR_VARIANTES.md.
+- **Las cuatro variantes Klaimyr están en una galería separada**, como pruebas descartadas; la revisión 2 y las referencias utilizadas fueron rechazadas por el creador. Se espera identificar sus diseños correctos antes de volver a modelar. Todavía no se asignaron a asaltantes, capitán o civiles. Ver MODELOS_KLAIMYR_VARIANTES.md.
 - **Los conceptos de personajes de Salbruma son propuestas visuales.**
   Las ilustraciones del protagonista, el jefe pesquero y el capitán Klaimyr
   se guardan como referencias en `arte_fuente/conceptos_personajes_v1/`.
@@ -485,6 +485,8 @@ La presentación conserva el 3D pixelado con más definición por defecto: objet
 
 La paleta naranja del Klaimyr y las mecánicas se conservan. Sin assets externos. La escena Salbruma solo cambia entorno, luz y colores de materiales. Edición, comparación, mediciones y pruebas en [MEJORA_GRAFICA_SALBRUMA.md](MEJORA_GRAFICA_SALBRUMA.md). Seis capturas antes/después en las carpetas CapturasGraficosAntes/Despues contiguas al proyecto. Es una pasada revisable de presentación; modelos y ambientación final continúan pendientes.
 
-## Galería de variantes Klaimyr
+## Galería de pruebas Klaimyr descartadas
 
-Abrí **Ver_Modelos_Klaimyr.cmd** para comparar los cuatro modelos: principal masculino/femenino y alternativo masculino/femenino. **1–4** aísla cada uno; **0** vuelve al conjunto. **V** cambia entre frente, perfil, espalda y tres cuartos; **S** muestra siluetas; **P** alterna vista de modelado y pixelado del juego. **Espacio** gira, **R** restaura y **Esc** cierra. En Godot, la escena es `herramientas/galeria_variantes_klaimyr.tscn` y se ejecuta con F6. La galería no carga tu partida ni cambia los personajes del mapa. Escenas editables, referencias y pendientes en [MODELOS_KLAIMYR_VARIANTES.md](MODELOS_KLAIMYR_VARIANTES.md).
+**Las dos tandas de esta galería están descartadas.** El creador aclaró que las imágenes utilizadas no corresponden a los diseños que quiere adaptar; el frente espera la identificación de las referencias correctas. Se conservan solo como antecedentes.
+
+Abrí **Ver_Modelos_Klaimyr.cmd** para consultar los cuatro modelos de prueba: principal masculino/femenino y alternativo masculino/femenino. **1–4** aísla cada uno; **0** vuelve al conjunto. **V** cambia entre frente, perfil, espalda y tres cuartos; **S** muestra siluetas; **P** alterna vista de modelado y pixelado del juego. **Espacio** gira, **R** restaura y **Esc** cierra. En Godot, la escena es `herramientas/galeria_variantes_klaimyr.tscn` y se ejecuta con F6. La galería no carga tu partida ni cambia los personajes del mapa. Escenas editables, referencias y pendientes en [MODELOS_KLAIMYR_VARIANTES.md](MODELOS_KLAIMYR_VARIANTES.md).

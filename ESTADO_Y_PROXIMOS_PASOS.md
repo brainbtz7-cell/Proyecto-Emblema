@@ -150,3 +150,9 @@ El creador rechazó la primera tanda: variantes prácticamente iguales, aspecto 
 Galería ampliada: 1–4 aislar, 0 conjunto, V vistas, S siluetas y P definición del juego; inicia sin pixelado para revisar anatomía. Perfiles Resource ajustables y regenerador propio. 54 comprobaciones de geometría, conectividad, cierre y animación sin fallos; se revisaron también las vistas reales y el Portavoz existente sin modificarlo. Capturas en ../CapturasKlaimyrRevision2. Informe: MODELOS_KLAIMYR_VARIANTES.md.
 
 La nueva adaptación sigue pendiente de revisión visual del creador. No se asignaron figuras a NPC ni se alteraron combate, cuerpos físicos, escenas de campaña, guardado o project.godot. Los demás pendientes de gameplay conservan su estado. No sustituir la revisión visual por una prueba de nombres de nodos.
+
+## Klaimyr · rechazo de las dos tandas y corrección de referencia
+
+El creador rechazó también la revisión 2 y autorizó cambiar a un único modelo orgánico, empezando por rostro/anatomía/silueta. Durante la inspección de herramientas aclaró que las imágenes tomadas como base no son sus diseños correctos. Esa corrección prevalece sobre la selección deducida de Bastiones.png y de la Biblia Visual para este pedido. No modelar a partir de esas imágenes ni del concepto del capitán como alternativa.
+
+Blender 5.2.2 LTS está instalado y se pudo abrir el GLB existente, pero se detuvo la inspección al recibir la corrección. No se creó un modelo nuevo ni se alteró la campaña. Se pidió al creador la ruta/nombre de los archivos correctos; esa identificación es necesaria antes de continuar el frente. Las dos tandas anteriores quedan descartadas y se conservan únicamente como antecedentes. No eliminar ni modificar las referencias originales o el Documento Maestro.

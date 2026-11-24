@@ -1,6 +1,8 @@
-# Klaimyr · variantes principal y alternativa
+# Klaimyr · pruebas descartadas
 
-Segunda revisión de cuatro adaptaciones 3D editables de la lámina `Bastiones.png` del creador. La Biblia Visual y Razas y Naciones seleccionan el diseño 1 como principal y el 4 como alternativa, en ambos géneros; no se fusionan los diseños ni se incorporan los 2, 3 y 5.
+**Estado vigente:** las dos tandas fueron rechazadas por el creador. Además aclaró que las imágenes usadas no son sus diseños correctos para esta adaptación. No reutilizar Bastiones.png ni el concepto del capitán como referencia de este trabajo hasta identificar los archivos correctos con él. La inspección de Blender se detuvo; no se creó otro modelo ni se sustituyeron personajes de campaña.
+
+Antecedente: segunda revisión de cuatro adaptaciones 3D editables de la lámina `Bastiones.png` del creador. La Biblia Visual y Razas y Naciones seleccionan el diseño 1 como principal y el 4 como alternativa, en ambos géneros; no se fusionan los diseños ni se incorporan los 2, 3 y 5.
 
 ## Ver los modelos
 
