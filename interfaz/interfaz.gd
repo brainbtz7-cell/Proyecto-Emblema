@@ -386,6 +386,8 @@ func _actualizar_experiencia() -> void:
 	_texto_experiencia.text = "Nivel %d · EXP %s / 100 %%" % [progreso.nivel, String.num(progreso.porcentaje, 10)] if progreso.nivel < progreso.reglas.nivel_maximo else "Nivel %d · Nivel máximo" % progreso.nivel
 	if not progreso.ultimo_aviso.is_empty():
 		_texto_experiencia.text += " · " + progreso.ultimo_aviso.get_slice(" · ", 1)
+	if progreso.nivel >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty():
+		_texto_experiencia.text += " · Elegí pasiva (I)"
 	_panel_experiencia.tooltip_text = progreso.ultimo_aviso
 
 func _abrir_inventario() -> void:
@@ -394,7 +396,7 @@ func _abrir_inventario() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
 	if jugador == null:
 		return
-	inventario.actualizar(jugador)
+	inventario.abrir(jugador)
 	_pausa_inventario = get_tree().paused
 	_raton_inventario = Input.mouse_mode
 	get_tree().paused = true

@@ -114,3 +114,14 @@ Implementado el pedido: victorias sin botón de confirmación, cierre común par
 Decisión nueva del creador: nombres de insignia **Estocada** (Especialista) y **Tajo descendente** (Bárbaro). Botones, fichas y ensayo actualizados; nombres exportados en KitGuerrero. No hay cambios de efectos ni clase.
 
 38 comprobaciones integradas nuevas sin fallos; 48 de HUD y 36 de kit correctas, movimiento y encargo Uscita verificados. Capturas reales de ambos nombres y descanso en ../CapturasCicloCombateDescanso. Investigación completa de Albor y arena v2 (victoria, retorno, derrota/reintento) también correctas. Importación sin ERROR/WARNING; advertencias heredadas de cierre headless siguen en QA-03. Ver COMBATE_V2_GODOT.md para persistencia/configuración y LEEME para uso. Sin tocar la partida personal, escenas grandes ni project.godot. Próximos frentes de equipo, progresión y mapas siguen pendientes de elección.
+
+
+## Guerrero nivel 3 · 23/11/2026
+
+Implementado el frente elegido por el creador: cuatro pasivas con efectos reales en v2; elección por estilo en I → Pasivas, validación de nivel 3, confirmación/cancelación, autoguardado, recuperación compatible y aviso de elección pendiente. La clase continúa Guerrero; las pasivas no ocupan casillas activas. No hay sustitución gratuita ni respec nuevo. Valores confirmados: Presión 1 penetración editable; Línea único +1 Ataque sin acumulación.
+
+Reglas y edición en GUERRERO_NIVEL_3.md. Se conservan Furia hasta fallo de básico, Piel una vez por encuentro bajo 50 %, CD de un turno para Presión y consumo del bono de Línea aun si falla el intento. HUD/ficha describen los efectos. Las elecciones de ambos estilos persisten, pero solo la del estilo activo aporta efectos. Partida personal sin modificaciones.
+
+40 comprobaciones de reglas y 25 de interfaz; regresiones del kit, equipo/vida/natación, HUD, arena, movimiento y encargo. Capturas en ../CapturasGuerreroNivel3. Importación limpia; advertencias heredadas de cierre headless siguen en QA-03.
+
+Límite expreso: humanos siguen en legacy y no aplican estas pasivas; se informa en el panel de selección. Siguiente frente recomendado: migrar encuentros humanos a v2 con sus fichas revisables y conservar las condiciones narrativas, antes de extender N4. Equipo/economía y etapas aisladas siguen pendientes. No se modificaron documentos maestros, escenas grandes ni project.godot.

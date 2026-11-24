@@ -58,7 +58,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
 | COM-01 | Parcial | Migrar asaltantes, capitán, sicario y profeta al motor v2 con fichas propias; conservar condiciones de misión y límite de turnos. Hoy conservan el encuentro anterior, con vida persistente y compatibilidad de Defensa por equipo. | Estado actual; M/ME |
-| COM-02 | Definido | Guerrero nivel 3: elección persistente entre Furia Ascendente/Piel de Guerra o Presión de Palanca/Línea Inmóvil, con efectos reales y HUD. | PC Guerrero N3 |
+| COM-02 | Implementado en v2 | Guerrero N3: elección confirmada desde I, por estilo y guardada; cuatro efectos, HUD/ficha y valores abiertos confirmados. Aplicación a humanos depende de COM-01, informado en el panel. Ver GUERRERO_NIVEL_3.md. | PC Guerrero N3 |
 | COM-03 | Definido con cifras abiertas | Guerrero nivel 4: Buey, Martillo de la Manada, Cambio de Presa, Réplica Salvaje; Buey, Compás del Cazador, Fijar al Rival y Quebranto de Asta del Especialista. Llevar del ensayo a combate real. | PC Guerrero N4 |
 | COM-04 | Parcial | Mejoras de insignia de cada nivel par; selección/desbloqueo de activas y pasivas por nivel y hasta cinco espacios activos; incremento de estadística en niveles 4 y 7. | PC; M 9.10 |
 | COM-05 | Decisión | Completar activas/pasivas del Guerrero posteriores al nivel 4 y detalle intermedio de insignias aún no fijado. | M 12.1; PC |
@@ -70,7 +70,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | COM-11 | Parcial | Selección inicial de clase/origen y equipo compatible; no permitir cambio de clase dentro de la partida. | M/PC; decisión creador |
 | EXP-01 | Implementado, falta balance | Probar subida regional con 21 encargos, al menos 90 puntos de misiones en ruta prevista, farmeo marginal y ascenso alrededor del último tercio. | M 9.9; ME progresión |
 | EXP-02 | Parcial | Ruta actual: bajas de manadas persistentes hasta descansar, claves de reaparición y EXP conservadas. Asegurar nivel objetivo, rival, reaparición y exclusión de premio doble en escenarios/encargos futuros. | M 9.9 |
-| EXP-03 | Definido | Conectar las elecciones de nivel que faltan al ascenso, sin otorgar habilidades inventadas por alcanzar niveles altos. | M 9.10; PC |
+| EXP-03 | Parcial | Pasiva N3 conectada al ascenso y a I, sin concesión automática. Faltan los hitos de activas/pasivas y estadísticas posteriores; no otorgar habilidades inventadas por alcanzar niveles altos. | M 9.10; PC |
 
 ## Exploración y contenido regional
 

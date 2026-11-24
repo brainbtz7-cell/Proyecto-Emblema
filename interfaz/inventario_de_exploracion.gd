@@ -8,6 +8,8 @@ var lista: ItemList
 var equipar: Button
 var retirar: Button
 var detalle: Label
+var secciones: TabContainer
+var pasivas: PanelPasivasGuerrero
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
@@ -35,9 +37,14 @@ func _ready() -> void:
 	titulo.text = "Inventario y equipo"
 	titulo.add_theme_font_size_override("font_size", 26)
 	columna.add_child(titulo)
+	secciones = TabContainer.new()
+	columna.add_child(secciones)
+	var equipo := VBoxContainer.new()
+	equipo.name = "Equipo"
+	secciones.add_child(equipo)
 	var cuerpo := HBoxContainer.new()
 	cuerpo.add_theme_constant_override("separation", 20)
-	columna.add_child(cuerpo)
+	equipo.add_child(cuerpo)
 	var izquierda := VBoxContainer.new()
 	izquierda.custom_minimum_size.x = 400
 	cuerpo.add_child(izquierda)
@@ -76,7 +83,11 @@ func _ready() -> void:
 	texto = RichTextLabel.new()
 	texto.bbcode_enabled = true
 	texto.custom_minimum_size = Vector2(840, 124)
-	columna.add_child(texto)
+	equipo.add_child(texto)
+	pasivas = PanelPasivasGuerrero.new()
+	pasivas.name = "Pasivas"
+	secciones.add_child(pasivas)
+	pasivas.aprendida.connect(func() -> void: actualizar(_jugador))
 	var cerrar_boton := Button.new()
 	cerrar_boton.text = "Cerrar · I / Esc"
 	cerrar_boton.pressed.connect(func() -> void: cerrar.emit())
@@ -112,6 +123,12 @@ func actualizar(jugador: Node3D) -> void:
 	contenido += "\nFichas Anómalas: %d" % FaunaAnomala.fichas
 	texto.text = contenido
 	_actualizar_seleccion()
+	pasivas.actualizar(jugador)
+	secciones.set_tab_title(1,"Pasivas · Elegir" if jugador.nivel_de_prueba >= 3 and estilo.pasiva_elegida().is_empty() else "Pasivas")
+
+func abrir(jugador: Node3D) -> void:
+	actualizar(jugador)
+	secciones.current_tab = 1 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
 
 func _actualizar_seleccion() -> void:
 	var equipo: EquipoJugador = _jugador.equipo

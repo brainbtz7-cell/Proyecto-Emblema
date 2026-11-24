@@ -103,3 +103,11 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Bajas por punto de manada integradas en el guardado existente. Entrar al poblado deja de reponer; confirmar descanso en Junco/Albor cura y repone comunes, incluso con vida completa. Cancelar no cambia nada; únicos de misión conservan progreso.
 - Nombres aprobados: Estocada y Tajo descendente, editables en KitGuerrero, usados en HUD/fichas/configuración/ensayo sin alterar efectos.
 - Prueba integrada de 38 comprobaciones y capturas de ambos estilos. Regresiones adaptadas al retorno automático. HUD 48 y kit 36 sin fallos; movimiento, encargo, arena e investigación completa de Albor verificados. Importación sin ERROR/WARNING. No se modifican escenas grandes ni project.godot.
+
+
+## 23/11/2026 · Guerrero de nivel 3
+
+- Furia Ascendente, Piel de Guerra, Presión de Palanca y Línea Inmóvil aplicadas en v2 con configuración exportada; penetración 1 y bono único +1 confirmados por el creador.
+- I → Pasivas: dos alternativas según estilo, bloqueo de nivel, confirmación/cancelación y autoguardado. Elección persistente por estilo; solo aplica la activa, sin cambiar clase ni casillas activas, sin respec gratuito. Guardados anteriores dejan la elección pendiente.
+- HUD/ficha muestran pasivas y estados; tarjeta del jugador crece hacia arriba para que postura/pasiva no salgan de pantalla.
+- 40 comprobaciones de reglas y 25 de interfaz, capturas y regresiones. No cambia escenas grandes ni project.godot. Los encuentros humanos todavía no aplican pasivas y siguen en COM-01; el panel lo informa. Informe: GUERRERO_NIVEL_3.md.

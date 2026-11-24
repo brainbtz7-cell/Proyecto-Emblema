@@ -269,6 +269,14 @@ func elegir_tecnica(instructor: Node3D, id: String) -> bool:
 	return estilo_de_pelea.elegir_tecnica(id)
 
 
+## Elegir una pasiva no cambia clase, arma ni la configuración de habilidades activas.
+func elegir_pasiva(id: String) -> bool:
+	if Interfaz.combate.visible or not estilo_de_pelea.elegir_pasiva(id, nivel_de_prueba):
+		return false
+	Guardado.solicitar_guardado()
+	return true
+
+
 ## Maestro v66: el Guerrero parte de 18 PV y suma 9 por nivel.
 func salud_maxima() -> int:
 	return 18 + 9 * (nivel_de_prueba - 1)

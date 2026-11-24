@@ -31,6 +31,12 @@ class Combatiente extends RefCounted:
 	var sangrado_restante := 0
 	var cadena_activa := false
 	var cadena_aciertos := 0
+	var furia_acumulada := 0
+	var piel_activada := false
+	var ultimo_basico_acerto := false
+	var presion_disponible_en := 0
+	var linea_lista := false
+	var pasivas: PasivasGuerrero = preload("res://nucleo/combate/pasivas_guerrero_nivel_3.tres")
 	var reglas: ReglasDeCombate
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
@@ -65,7 +71,21 @@ class Combatiente extends RefCounted:
 		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento()
 
 	func defensa() -> int:
-		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia
+		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia + defensa_pasiva()
+
+	func tiene_pasiva(id: String) -> bool:
+		if int(datos.level) < 3 or datos.get("variant") not in ["Bárbaro","Especialista"]:
+			return false
+		var estilo := "barbaro" if datos.get("variant") == "Bárbaro" else "especialista"
+		if not pasivas.valida(estilo,id):
+			return false
+		for opcion: Dictionary in datos.get("passives", []):
+			if opcion.get("id") == id:
+				return true
+		return false
+
+	func defensa_pasiva() -> int:
+		return (pasivas.defensa_piel if piel_activada else 0) + (pasivas.defensa_linea if tiene_pasiva("linea_inmovil") else 0)
 
 	func bono_dano() -> int:
 		return int(datos.weapon.flatDamage) + floori((atributo(datos.offensiveAttribute) - 10) / 2.0)
@@ -134,6 +154,7 @@ func _iniciar_turno(propio: bool) -> void:
 	if actor.sangrado_restante > 0:
 		actor.sangrado_restante -= 1
 		actor.pv = maxi(0, actor.pv - kit.sangrado)
+		_activar_piel(actor)
 		ultimo_mensaje = "Sangrado · %d de daño" % kit.sangrado
 		_comprobar_final()
 
@@ -222,6 +243,20 @@ func estados(actor: Combatiente) -> String:
 		lista.append("Escorpión" + (" · " + estado if actor.turnos_en_postura >= 2 else ""))
 	if actor.cadena_activa:
 		lista.append("Furia · %d/2" % actor.cadena_aciertos)
+	if actor.tiene_pasiva("furia_ascendente"):
+		lista.append("Furia ascendente %d/%d" % [actor.furia_acumulada, actor.pasivas.furia_maxima])
+	if actor.piel_activada:
+		lista.append("Piel de Guerra · Defensa +%d" % actor.pasivas.defensa_piel)
+	if actor.tiene_pasiva("presion_de_palanca"):
+		var espera := maxi(0,actor.presion_disponible_en - actor.turno)
+		if espera > 0:
+			lista.append("Presión · CD %d" % espera)
+		elif actor.ultimo_basico_acerto:
+			lista.append("Presión lista")
+	if actor.tiene_pasiva("linea_inmovil"):
+		lista.append("Línea · Defensa +%d" % actor.pasivas.defensa_linea)
+		if actor.linea_lista:
+			lista.append("Siguiente básico · Ataque +%d" % actor.pasivas.ataque_linea)
 	if actor.herida:
 		lista.append("Herida")
 	if actor.sangrado_restante > 0:
@@ -326,6 +361,15 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 			if atacante.turnos_en_postura >= 2:
 				penetracion += maxi(0, floori((atacante.atributo("fuerza") - 10) / 2.0)) * kit.colera_por_fuerza
 				penetracion += floori(int(atacante.datos.level) / 2.0) * kit.colera_por_dos_niveles
+		if atacante.tiene_pasiva("furia_ascendente"):
+			bono_dano += atacante.furia_acumulada * atacante.pasivas.dano_por_furia
+		if atacante.tiene_pasiva("presion_de_palanca") and atacante.ultimo_basico_acerto and atacante.turno >= atacante.presion_disponible_en:
+			ventaja += 1
+			penetracion += atacante.pasivas.penetracion_presion
+			atacante.presion_disponible_en = atacante.turno + atacante.pasivas.enfriamiento_presion + 1
+		if atacante.tiene_pasiva("linea_inmovil") and atacante.linea_lista:
+			bono_ataque += atacante.pasivas.ataque_linea
+			atacante.linea_lista = false
 	var ofensivo := _d20(ventaja, desventaja)
 	var defensivo := _d20(defensor.ventaja_defensa, defensor.desventaja_defensa)
 	var ataque := ofensivo + atacante.ataque() + bono_ataque
@@ -345,6 +389,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 			dano += int(dado.sides) if critico else _dado(int(dado.sides))
 		dano = maxi(1, dano + atacante.bono_dano() + bono_dano)
 		defensor.pv = maxi(0, defensor.pv - dano)
+		_activar_piel(defensor)
 		if critico or (basico and atacante.preparado("interrupt") > 0):
 			defensor.concentrado = false
 		if basico and atacante.postura and atacante.datos.get("variant") == "Especialista":
@@ -352,9 +397,15 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 			if atacante.turnos_en_postura >= 2:
 				defensor.herida = false
 				defensor.sangrado_restante = kit.duracion_sangrado
-	elif defensor.guardia_de_asta:
-		defensor.ventaja_siguiente = true
+	else:
+		if defensor.guardia_de_asta:
+			defensor.ventaja_siguiente = true
+		if defensor.tiene_pasiva("linea_inmovil"):
+			defensor.linea_lista = true
 	if basico:
+		atacante.ultimo_basico_acerto = impacto
+		if atacante.tiene_pasiva("furia_ascendente"):
+			atacante.furia_acumulada = mini(atacante.pasivas.furia_maxima, atacante.furia_acumulada + 1) if impacto else 0
 		atacante.preparados.clear()
 		if atacante.cadena_activa:
 			if impacto and atacante.cadena_aciertos == 0:
@@ -367,6 +418,12 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion})
 	ultimo_mensaje = resultado + (" · %d de daño" % dano if impacto else "")
 	_comprobar_final()
+
+
+func _activar_piel(actor: Combatiente) -> void:
+	if actor.tiene_pasiva("piel_de_guerra") and not actor.piel_activada and actor.pv > 0 and actor.pv < int(actor.datos.hpMax) * actor.pasivas.umbral_piel:
+		actor.piel_activada = true
+		actor.ventaja_siguiente = true
 
 
 func _comprobar_final() -> void:

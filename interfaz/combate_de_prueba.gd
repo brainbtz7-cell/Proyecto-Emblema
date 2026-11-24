@@ -151,6 +151,8 @@ func _construir_hud() -> void:
 	inspeccion.offset_bottom = 50
 	inspeccion.tooltip_text = "Inspeccionar rival · clic derecho o I"
 	var jugador := _caja(_controles, Vector2(18, -132), Vector2(250, 112), Vector2(0, 1))
+	# Más estados hacen crecer la tarjeta hacia arriba, sin salir del borde inferior.
+	(jugador.get_parent() as Control).grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_identidad = _etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
 	_pv_propio = _etiqueta(jugador, "", 14)
 	_barra_propia = ProgressBar.new()
@@ -546,7 +548,11 @@ func _refrescar_ficha() -> void:
 			texto += "%s: +%d Defensa\n" % [pieza.displayName, pieza.defense]
 		texto += "\nArmadura total: +%d Defensa" % actor.armadura()
 	else:
-		texto += "Pasivas: ninguna en este encuentro.\n\n"
+		var pasivas: Array = actor.datos.get("passives", [])
+		texto += "Pasivas: ninguna elegida.\n\n" if pasivas.is_empty() else "[b]Pasivas aprendidas[/b]\n"
+		for pasiva: Dictionary in pasivas:
+			texto += "[b]%s[/b]\n%s\n\n" % [pasiva.label,pasiva.descripcion]
+		texto += "[b]Habilidades activas[/b]\n\n"
 		for habilidad: Dictionary in actor.datos.abilities:
 			var efecto: Dictionary = habilidad.get("nextBasic", {})
 			texto += "[b]%s[/b]\n%s\n" % [habilidad.label, habilidad.get("descripcion", "")]

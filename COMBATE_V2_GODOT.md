@@ -99,3 +99,10 @@ Nombres aprobados expresamente por el creador: **Estocada** (Especialista) y **T
 Compatibilidad: el registro opcional de bajas se añade al sistema existente de persistentes, sin cambiar la versión del guardado. Una partida antigua sin esos registros inicia sus poblaciones como antes; no se deducen muertes históricas a partir de la EXP. Las nuevas bajas permanecen ausentes tras guardar/continuar hasta descansar. Las pruebas usan archivos propios y no editan la partida personal.
 
 Prueba reproducible: herramientas/prueba_ciclo_combate_descanso.gd, con carpeta opcional de capturas. Comprueba el ciclo en fauna y asaltante, ambos nombres en HUD real, cancelación, vida completa, persistencia y ausencia de duplicados. Capturas: ../CapturasCicloCombateDescanso. Las pruebas de HUD/arena/captura/intriga se adaptan al retorno automático sin pulsar el botón anterior.
+
+
+## Guerrero N3 · 23/11/2026
+
+Motor v2 con las cuatro pasivas del apartado 10.4 de PC v16: Furia Ascendente, Piel de Guerra, Presión de Palanca y Línea Inmóvil. Elección persistente por estilo desde I → Pasivas, confirmación/cancelación, bloqueo antes de N3, autoguardado y descripción en ficha. No ocupa casilla activa ni convierte ataques de habilidad en básicos. Solo aplica la del estilo activo; los bonos transitorios reinician por encuentro. Presión = 1 punto editable y Línea = único +1 pendiente, aprobados por el creador.
+
+La tarjeta del jugador crece hacia arriba cuando se añaden estados para conservarse en pantalla. Las pasivas no se duplicaron en legacy: humanos pendientes de COM-01. Esta limitación aparece en la selección. Reglas, matices y validación en GUERRERO_NIVEL_3.md; fuente ajustable pasivas_guerrero_nivel_3.tres. Sin cambios a escenas grandes ni project.godot.

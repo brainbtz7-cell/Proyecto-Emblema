@@ -469,3 +469,10 @@ Al ganar un combate volvés automáticamente a explorar al terminar la animació
 La fauna y los enemigos comunes derrotados vuelven al **confirmar Descansar en la posada de Junco o Albor**, aunque ya tengas toda la vida. Entrar al pueblo, cancelar el descanso o continuar la partida no los repone. Los rivales únicos de misiones mantienen sus reglas de progreso. Las bajas nuevas se guardan por manada; las partidas anteriores sin ese dato siguen siendo compatibles.
 
 Las habilidades insignia usan los nombres aprobados por el creador: **Estocada** para Especialista y **Tajo descendente** para Bárbaro. El mismo nombre aparece en el botón y la ficha; se puede editar en el recurso del kit. Detalles y configuración en COMBATE_V2_GODOT.md.
+
+
+## Guerrero · pasivas de nivel 3 · 23/11/2026
+
+Al llegar a nivel 3, abrí **I → Pasivas** y confirmá una de las dos alternativas del estilo activo. Bárbaro: Furia Ascendente o Piel de Guerra. Especialista: Presión de Palanca o Línea Inmóvil. La pestaña muestra descripción, bloqueo de nivel y confirmación cancelable. La barra de EXP avisa si falta elegir. La elección se autoguarda y no ocupa casilla activa; cada estilo conserva la suya y solo aplica la activa. No se puede reemplazar gratuitamente en esta versión; respec sigue pendiente.
+
+Presión usa el punto de penetración provisional aprobado; Línea deja un único +1 Ataque para el siguiente intento básico. Valores editables en nucleo/combate/pasivas_guerrero_nivel_3.tres. Los efectos actuales se aplican contra Uscita, Escarión y Krabchio; los encuentros humanos esperan su migración de COM-01 y el panel lo informa. Detalles, guardado y pruebas en [GUERRERO_NIVEL_3.md](GUERRERO_NIVEL_3.md). No se subió de nivel ni se modificó la partida personal.
