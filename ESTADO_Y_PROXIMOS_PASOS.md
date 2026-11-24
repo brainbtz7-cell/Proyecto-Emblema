@@ -134,3 +134,11 @@ Atendido el pedido de mejorar los gráficos conservando 3D pixelado y Salbruma c
 Seis vistas reales comparadas, medición local orientativa y ejecución gráfica sin errores. Movimiento/cámara/colisiones, encargo de siete Uscita, arena/retorno/derrota y 42 comprobaciones de equipo/vida/natación verificadas. Importación y lanzador limpios; QA-03 conserva la advertencia heredada de cierre headless. Detalles y controles en MEJORA_GRAFICA_SALBRUMA.md; capturas en ../CapturasGraficosAntes y ../CapturasGraficosDespues.
 
 Escena grande mundo/salbruma/salbruma.tscn: solo cambios de entorno, luz y colores. Sin cambios a project.godot, geometría física, tamaños, progresión o partida personal. Los modelos definitivos y la distribución final siguen en ART-01/02/05. Próximos frentes de gameplay (humanos v2, equipo, N4 y etapas) continúan pendientes de elección; esta pasada no los inicia.
+
+## Variantes Klaimyr · preparación de modelos
+
+Atendido el pedido de trabajar los otros modelos definidos: cuatro primeras adaptaciones 3D de Bastiones, diseño 1 principal y 4 alternativo, masculinas y femeninas. Cola única, placas y aletas cerradas, paleta mineral/cobriza coherente; Portavoz naranja intacto. Escenas independientes en personajes/modelos/klaimyr, contrato de animación compartido con FiguraKlaimyr, galería giratoria y Ver_Modelos_Klaimyr.cmd. Referencia del creador archivada, sin assets externos.
+
+Importación sin ERROR/WARNING; 42 comprobaciones de variantes y 14 del Portavoz sin fallos. Movimiento, encargo de siete Uscita y lanzador verificados. Capturas reales en ../CapturasVariantesKlaimyr. Informe y edición en MODELOS_KLAIMYR_VARIANTES.md.
+
+Alcance: modelos preparados para revisión, no asignados a personajes de campaña. Queda abierta la prioridad consultada entre asaltantes/capitán y variantes; no se inventa correspondencia de diseño con rol. El concepto y GLB del capitán del colega siguen siendo propuestas sin aprobación confirmada. No se tocaron NPC, estadísticas, misiones, guardado, escenas grandes ni project.godot. La migración humana v2, N4, equipo y etapas aisladas siguen pendientes.

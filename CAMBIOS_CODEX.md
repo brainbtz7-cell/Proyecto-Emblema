@@ -119,3 +119,10 @@ Insignia de Bárbaro con golpe inmediato y apertura del siguiente básico, Rompe
 - Suelo con normales visuales del mapa de alturas y variación más limpia; materiales procedurales originales de madera/teja/revoque, vegetación y rocas de contraste controlado. Ondas de agua coherentes y corrección de la espuma blanca fuera del mapa junto al Cayo.
 - Capturador comparable de seis vistas y mediciones GPU orientativas. Regresiones de movimiento, encargo, arena y 42 de vida/equipo/natación; importación limpia y render gráfico sin errores.
 - Escena grande mundo/salbruma/salbruma.tscn: solo entorno/luz/paleta. Sin cambios de geometría física ni project.godot, sin assets externos ni modificación del guardado personal. Informe: MEJORA_GRAFICA_SALBRUMA.md.
+
+## Variantes Klaimyr de los diseños aprobados
+
+- Cuatro escenas de arte editables: principal masculino/femenino (diseño 1) y alternativo masculino/femenino (diseño 4). Fuente Bastiones archivada; selección contrastada con Biblia Visual y Razas y Naciones. Sin fusionar diseños, introducir emblemas o alterar al Portavoz naranja.
+- Geometría y animación reutilizadas del Portavoz: cola única, respiración, parpadeo, deslizamiento y gestos heredados; aletas cefálicas y placas cerradas, material caudal independiente. No se alteran cuerpos físicos ni reglas.
+- Galería con vista giratoria, restablecimiento y lanzador Ver_Modelos_Klaimyr.cmd. Capturas frontales, traseras e individuales; 42 comprobaciones sin fallos, 14 del Portavoz, movimiento y encargo correctos, importación sin ERROR/WARNING y lanzador verificado.
+- Modelos aún sin asignación a asaltantes/capitán/civiles; prioridad consultada al creador pendiente. GLB y concepto existente de capitán inspeccionados y conservados como propuesta. No se modificaron escenas de campaña ni project.godot, ni se cargó la partida personal. Ver MODELOS_KLAIMYR_VARIANTES.md. Sin push.
