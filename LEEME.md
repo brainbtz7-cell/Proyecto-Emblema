@@ -493,6 +493,12 @@ Para consultar los cuatro modelos descartados, abrí `herramientas/galeria_varia
 
 ## Estudio actual · bandido robusto 12
 
-**Ver_Modelos_Klaimyr.cmd** abre el nuevo estudio del bandido de manos vacías elegido por el creador, con piernas y cola. **V** cambia de vista (incluye rostro), **C** oculta el equipo, **M** muestra arcilla, **S** muestra silueta y **P** compara la definición del juego. **Espacio** gira, **R** restablece la vista y **Esc** cierra.
+**Ver_Modelos_Klaimyr.cmd** abre el catálogo actual; elegí **12 · Bandido robusto** para ver el estudio de manos vacías aprobado por el creador, con piernas y cola. **V** cambia de vista (incluye rostro), **C** oculta el equipo, **M** muestra arcilla, **S** muestra silueta y **P** compara la definición del juego. **Espacio** gira, **R** restablece la vista y **Esc** cierra.
 
-**Abrir_Bandido_en_Blender.cmd** abre el archivo nativo, con anatomía, indumentaria y referencia separadas en colecciones. La última pasada prioriza el rostro: hocico, mandíbula, párpados, boca y escamas faciales. La forma y el acabado están pendientes de revisión; no hay rig ni animaciones y todavía no reemplaza un NPC. El visor conserva intacta la partida. Fuentes, edición y verificación en [BANDIDO_ROBUSTO_ESTUDIO.md](BANDIDO_ROBUSTO_ESTUDIO.md).
+**Abrir_Bandido_en_Blender.cmd** abre el archivo nativo, con anatomía, indumentaria y referencia separadas en colecciones. La última pasada prioriza el rostro: hocico, mandíbula, párpados, boca y escamas faciales. El refinado visual fue aprobado; no hay rig ni animaciones y todavía no reemplaza un NPC. El visor conserva intacta la partida. Fuentes, edición y verificación en [BANDIDO_ROBUSTO_ESTUDIO.md](BANDIDO_ROBUSTO_ESTUDIO.md).
+
+## Catálogo Klaimyr por referencia
+
+El refinado del robusto 12 fue aprobado visualmente. **Ver_Modelos_Klaimyr.cmd** ahora abre las trece entradas: doce bandidos y el Portavoz. Elegí con **←/→** o el selector; **F** muestra su diseño original y **B** abre esa pieza en Blender. **V/C/M/S/P** conservan las vistas, ocultación de equipo, arcilla, silueta y definición del juego. El estudio del Portavoz también tiene su lanzador **Abrir_Portavoz_en_Blender.cmd**.
+
+Las nuevas adaptaciones están para revisión; no sustituyen todavía a personajes animados de la partida. Referencias, perfiles editables, fuentes .blend y límites en [CATALOGO_KLAIMYR_3D.md](CATALOGO_KLAIMYR_3D.md).

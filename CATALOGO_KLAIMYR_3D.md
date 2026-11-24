@@ -1,0 +1,62 @@
+# Catálogo Klaimyr · adaptación por diseño
+
+El creador aprobó visualmente el refinado del bandido robusto 12 y autorizó trabajar los otros diseños, incluido el Portavoz, pidiendo respetar sus identidades en vez de repetir la misma figura. Se preparan once bandidos adicionales y el Portavoz: doce piezas nuevas, trece entradas contando el robusto aprobado.
+
+## Abrir y comparar
+
+**Ver_Modelos_Klaimyr.cmd** abre el catálogo en Godot. Elegir con el selector o **←/→**; **F** muestra la imagen original exacta de la pieza; **B** abre su archivo nativo en Blender instalado. **V** cambia entre tres cuartos, frente, perfil, espalda y rostro. **C** oculta equipo/arma, **M** muestra arcilla, **S** silueta, **P** definición del juego, **Espacio** gira y **Esc** sale.
+
+**Abrir_Portavoz_en_Blender.cmd** abre directamente el estudio del protagonista Klaimyr. **Abrir_Bandido_en_Blender.cmd** conserva su acceso al robusto aprobado. El catálogo no carga ni modifica la partida.
+
+| Referencia | Pieza | Identificador |
+| --- | --- | --- |
+| 1 | Bandido naranja · tridente | bandido_naranja_tridente |
+| 2 | Bandido ocre · espada | bandido_ocre_espada |
+| 3 | Bandido élite oscuro | elite_oscuro |
+| 4 | Bandido robusto · espada | bandido_robusto_espada |
+| 5 | Bandido verde esbelto | bandido_verde_esbelto |
+| 6 | Guerrera azul | guerrera_azul |
+| 7 | Bandido rojo corpulento | bandido_rojo |
+| 8 | Jefe verde | jefe_verde |
+| 9 | Jefe gris | jefe_gris |
+| 10 | Jefa púrpura | jefa_purpura |
+| 11 | Jefe ocre moteado | jefe_ocre |
+| 12 | Bandido robusto · manos vacías · aprobado | bandido_robusto |
+| Portavoz | Portavoz Klaimyr | portavoz_klaimyr |
+
+## Diferenciación y fuentes
+
+Las piezas usan proporciones propias de pecho, cintura, abdomen, extremidades, piernas, rostro y cola. El esbelto verde, las figuras femeninas azul/púrpura, los corpulentos y los atléticos no son recolores del robusto. Crestas cortas, barridas, largas o en corona; chalecos, tirantes, bandas pectorales, pantalones/faldas y hombreras se configuran por referencia. Las referencias 4 y 12 sí representan el mismo diseño corporal con/sin espada; se conserva esa relación. El naranja 1 y el élite oscuro 3 también comparten la familia anatómica que muestran sus imágenes.
+
+Los PNG del ZIP elegido están copiados intactos en `arte_fuente/referencias_aprobadas/catalogo_klaimyr/`; cada perfil conserva nombre original y SHA-256. El Portavoz usa **06_Portavoz_Pose_T/Portavoz reptiliano en pose T frontal.png**: anatomía atlética bípeda, naranja, cresta en corona, tirante y vendas. No se usa Bastiones.png ni el capitán pétreo. La imagen T es referencia de anatomía/indumentaria; el estudio se presenta en pose relajada, todavía sin rig.
+
+Las armas de los bandidos son elementos visuales extraíbles, según sus ilustraciones. El Portavoz se entrega sin arma incrustada: su arma funcional debe seguir dependiendo del estilo/equipo del personaje. Esto no cambia la clase ni habilita un selector de razas/clases en la partida.
+
+## Archivos y edición
+
+- Perfiles editables: `arte_fuente/estudios_klaimyr/perfiles/<id>.json`.
+- Fuentes nativas con referencia empaquetada: `arte_fuente/estudios_klaimyr/catalogo/<id>/<id>.blend`.
+- Exportaciones: `personajes/modelos/klaimyr/catalogo/<id>.glb`.
+- Índice del visor: `personajes/modelos/klaimyr/catalogo/catalogo.json`.
+- Construcción: `herramientas/blender/construir_bandido_robusto.py -- --sin-render --perfil arte_fuente/estudios_klaimyr/perfiles/<id>.json`, ejecutado con Blender.
+- Dirección reutilizable de anatomía, vestuario y armas: `herramientas/blender/direccion_klaimyr.py`.
+
+El generador conserva su modo por defecto del robusto. Con `--perfil` escribe únicamente la carpeta/GLB de esa pieza. **Regenerar sobrescribe las ediciones manuales de ese estudio**; conservar una copia si se retocó el .blend. Las colecciones de anatomía, equipo y referencia están separadas. Todos los GLB comparten el importador de colores ya existente; los visores comparten cámara y controles.
+
+## Estado y límites
+
+El robusto 12 está aprobado para esta etapa visual y sus archivos de malla se conservan. Las doce adaptaciones nuevas quedan para revisión respecto de sus respectivas imágenes; no se presentan como arte final aprobado. Las espaldas y superficies que no muestran las referencias son interpretaciones de volumen provisionales. Son mallas de estudio densas: faltan retopología/UV finales, rig, pesos y animaciones antes de sustituir personajes funcionales.
+
+El nuevo Portavoz está preparado como candidato visual para elegir un Klaimyr, pero no sustituye todavía al modelo con las animaciones existentes. No se reescribe el movimiento, la cámara, el combate, la selección de estilos/clase, las misiones o el guardado para mostrar arte. Ninguna escena de campaña ni project.godot se modifica.
+
+Sin assets externos, instalaciones, servicios 3D, compras ni publicación remota. Modelado y exportación locales en Blender ya instalado. Verificación: `herramientas/revisar_catalogo_klaimyr.gd`, capturas en `../CapturasCatalogoKlaimyr` y logs contiguos al proyecto con prefijo catalogo_. Los controles técnicos de geometría/materiales complementan la comparación visual; no la sustituyen.
+
+## Verificación del 24/11/2026
+
+- Doce fuentes Blender construidas y exportadas; piel fusionada con una sola isla corporal significativa en cada pieza nueva.
+- Godot 4.7.2: importación final sin ERROR/WARNING; catálogo 109 comprobaciones, 0 fallos; visor robusto 15 comprobaciones, 0 fallos.
+- Regresión de movimiento `captura.gd prueba` y encargo Uscita `captura.gd encargo` completadas, salida 0 y entrega confirmada. Acceso `Ver_Modelos_Klaimyr.cmd /comprobar`: salida 0.
+- Tres vistas por entrada (color, anatomía frontal y rostro), 39 capturas en `../CapturasCatalogoKlaimyr`; `catalogo_color.jpg` reúne las trece entradas y `muestra_modelos.jpg` ofrece cuatro ejemplos. Comparación visual de complexiones, prendas y Portavoz; segunda pasada corrige uniones de brazos delgados, hombreras y bandas pectorales, suaviza pecho atlético y da color naranja a la corona del Portavoz.
+- Hash Git de la fuente robusta aprobada: `b245b16f25d1bd81b7183b8a897e1f2dcd2774f9`; de su GLB: `5b0ea747db7d33dbfc9ee2ddff1a9a5e6ed31e19`. Ambos idénticos al commit anterior. Solo cambia la ficha de estado a aprobado.
+
+Las capturas y logs son entregables de revisión locales, contiguos al repositorio. La aprobación visual de los otros doce estudios y su preparación para animación siguen pendientes.

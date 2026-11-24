@@ -1,0 +1,119 @@
+[
+  {
+    "id": "bandido_naranja_tridente",
+    "nombre": "Bandido naranja · tridente",
+    "numero": 1,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/bandido_naranja_tridente.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/bandido_naranja_tridente/bandido_naranja_tridente.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/bandido_naranja_tridente.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/bandido_naranja_tridente.json"
+  },
+  {
+    "id": "bandido_ocre_espada",
+    "nombre": "Bandido ocre · espada",
+    "numero": 2,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/bandido_ocre_espada.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/bandido_ocre_espada/bandido_ocre_espada.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/bandido_ocre_espada.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/bandido_ocre_espada.json"
+  },
+  {
+    "id": "elite_oscuro",
+    "nombre": "Bandido élite oscuro",
+    "numero": 3,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/elite_oscuro.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/elite_oscuro/elite_oscuro.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/elite_oscuro.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/elite_oscuro.json"
+  },
+  {
+    "id": "bandido_robusto_espada",
+    "nombre": "Bandido robusto · espada",
+    "numero": 4,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/bandido_robusto_espada.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/bandido_robusto_espada/bandido_robusto_espada.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/bandido_robusto_espada.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/bandido_robusto_espada.json"
+  },
+  {
+    "id": "bandido_verde_esbelto",
+    "nombre": "Bandido verde esbelto",
+    "numero": 5,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/bandido_verde_esbelto.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/bandido_verde_esbelto/bandido_verde_esbelto.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/bandido_verde_esbelto.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/bandido_verde_esbelto.json"
+  },
+  {
+    "id": "guerrera_azul",
+    "nombre": "Guerrera azul",
+    "numero": 6,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/guerrera_azul.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/guerrera_azul/guerrera_azul.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/guerrera_azul.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/guerrera_azul.json"
+  },
+  {
+    "id": "bandido_rojo",
+    "nombre": "Bandido rojo corpulento",
+    "numero": 7,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/bandido_rojo.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/bandido_rojo/bandido_rojo.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/bandido_rojo.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/bandido_rojo.json"
+  },
+  {
+    "id": "jefe_verde",
+    "nombre": "Jefe verde",
+    "numero": 8,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/jefe_verde.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/jefe_verde/jefe_verde.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/jefe_verde.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/jefe_verde.json"
+  },
+  {
+    "id": "jefe_gris",
+    "nombre": "Jefe gris",
+    "numero": 9,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/jefe_gris.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/jefe_gris/jefe_gris.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/jefe_gris.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/jefe_gris.json"
+  },
+  {
+    "id": "jefa_purpura",
+    "nombre": "Jefa púrpura",
+    "numero": 10,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/jefa_purpura.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/jefa_purpura/jefa_purpura.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/jefa_purpura.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/jefa_purpura.json"
+  },
+  {
+    "id": "jefe_ocre",
+    "nombre": "Jefe ocre moteado",
+    "numero": 11,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/jefe_ocre.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/jefe_ocre/jefe_ocre.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/jefe_ocre.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/jefe_ocre.json"
+  },
+  {
+    "id": "bandido_robusto",
+    "nombre": "Bandido robusto · manos vacías · aprobado",
+    "numero": 12,
+    "modelo": "res://personajes/modelos/klaimyr/bandido_robusto_estudio.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/bandido_robusto_estudio.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/bandido_robusto_manos_vacias_referencia.png",
+    "perfil": ""
+  },
+  {
+    "id": "portavoz_klaimyr",
+    "nombre": "Portavoz Klaimyr",
+    "numero": 0,
+    "modelo": "res://personajes/modelos/klaimyr/catalogo/portavoz_klaimyr.glb",
+    "nativo": "res://arte_fuente/estudios_klaimyr/catalogo/portavoz_klaimyr/portavoz_klaimyr.blend",
+    "referencia": "res://arte_fuente/referencias_aprobadas/catalogo_klaimyr/portavoz_klaimyr.png",
+    "perfil": "res://arte_fuente/estudios_klaimyr/perfiles/portavoz_klaimyr.json"
+  }
+]

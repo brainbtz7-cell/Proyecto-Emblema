@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Jefe bandido reptiliano con tridente.png",
+  "numero_confirmado": 8,
+  "perfil": "jefe_verde",
+  "vertices_piel": 148874,
+  "caras_piel": 148088,
+  "objetos_anatomia": 43,
+  "objetos_indumentaria": 16,
+  "altura_exportada": 2.1734380358830094,
+  "minimo": [
+    -0.8128529191017151,
+    -0.4712602496147156,
+    0.009961879812180996
+  ],
+  "maximo": [
+    1.3135478496551514,
+    0.9211552143096924,
+    2.1833999156951904
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

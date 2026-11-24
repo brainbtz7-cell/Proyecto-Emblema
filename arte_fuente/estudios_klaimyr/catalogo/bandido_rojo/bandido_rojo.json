@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Bandido reptiliano con espada y cola marina.png",
+  "numero_confirmado": 7,
+  "perfil": "bandido_rojo",
+  "vertices_piel": 144894,
+  "caras_piel": 144099,
+  "objetos_anatomia": 43,
+  "objetos_indumentaria": 13,
+  "altura_exportada": 1.8862492023035884,
+  "minimo": [
+    -0.7379790544509888,
+    -0.4904633164405823,
+    0.008555871434509754
+  ],
+  "maximo": [
+    1.1034759283065796,
+    0.8157280683517456,
+    1.8948050737380981
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

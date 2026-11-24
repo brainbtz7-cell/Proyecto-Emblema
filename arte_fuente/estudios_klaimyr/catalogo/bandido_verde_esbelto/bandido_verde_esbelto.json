@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Bandido reptiliano con espada y cola acuática.png",
+  "numero_confirmado": 5,
+  "perfil": "bandido_verde_esbelto",
+  "vertices_piel": 99130,
+  "caras_piel": 98380,
+  "objetos_anatomia": 48,
+  "objetos_indumentaria": 12,
+  "altura_exportada": 2.350578023120761,
+  "minimo": [
+    -0.5627490282058716,
+    -0.5684425234794617,
+    0.016472624614834785
+  ],
+  "maximo": [
+    1.4487438201904297,
+    1.061967134475708,
+    2.3670506477355957
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

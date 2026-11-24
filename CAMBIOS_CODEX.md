@@ -155,3 +155,11 @@ Verificación: 15 comprobaciones del estudio y sus materiales sin fallos; import
 - No se modifican escenas de mundo, project.godot, combate, colisiones, guardado ni referencias originales. Todo local, sin assets externos ni push.
 
 Verificación del refinado: 15 comprobaciones del visor sin fallos, importación Godot sin ERROR/WARNING, movimiento y encargo correctos; renders de rostro en color y arcilla y comparación con la cámara anterior revisados. La malla continúa pendiente de aprobación visual.
+
+## 24/11/2026 · Catálogo Klaimyr por diseño y nuevo Portavoz
+
+- Aprobación visual explícita del robusto refinado; doce adaptaciones nuevas a partir de once bandidos restantes y Portavoz T. Perfiles por referencia y familias anatómicas, crestas, cola, equipo y armas; conservación del robusto aprobado.
+- Dirección de modelado reutilizable y perfiles JSON editables, fuentes nativas con imágenes empaquetadas y GLB independientes. Comprobación de conectividad de piel antes de completar cada estudio.
+- Visor compartido ampliado para catálogo: selector/teclas, referencia original y apertura en Blender; controles de cámara, arcilla, silueta y equipo reutilizados. Portavoz sin arma funcional fija; las clases/estilos no cambian.
+- Nuevas piezas pendientes de revisión, sin rig ni integración de campaña. Sin modificaciones a escenas de mundo, project.godot, combate o guardado; sin assets externos ni push.
+- Verificación final: 109/109 del catálogo, 15/15 del visor robusto, importación sin ERROR/WARNING; movimiento, encargo Uscita y lanzador correctos. 39 capturas reales y dos láminas; fuentes aprobadas del robusto sin cambios de hash.

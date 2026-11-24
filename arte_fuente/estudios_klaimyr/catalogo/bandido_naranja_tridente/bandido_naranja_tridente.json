@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Bandido reptiliano con tridente y cola acuática.png",
+  "numero_confirmado": 1,
+  "perfil": "bandido_naranja_tridente",
+  "vertices_piel": 130816,
+  "caras_piel": 130046,
+  "objetos_anatomia": 48,
+  "objetos_indumentaria": 15,
+  "altura_exportada": 2.298539842478931,
+  "minimo": [
+    -0.6967818140983582,
+    -0.501197338104248,
+    0.01194003690034151
+  ],
+  "maximo": [
+    1.3135478496551514,
+    0.8912708759307861,
+    2.3104798793792725
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

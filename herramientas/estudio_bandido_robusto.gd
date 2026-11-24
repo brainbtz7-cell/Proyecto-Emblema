@@ -1,6 +1,8 @@
 extends Node3D
 ## Visor de una pieza: no carga partidas ni asigna el estudio a NPC.
 @export var modelo: PackedScene
+## Nombre que identifica la referencia de la pieza en el visor.
+@export var nombre_modelo := "Bandido robusto · refinado de rostro · ref. 12"
 ## Fondo y escala visual del estudio, independientes de la campaña.
 @export var fondo := Color("303b3d")
 var figura: Node3D
@@ -19,6 +21,7 @@ var _silueta: StandardMaterial3D
 var _entorno: WorldEnvironment
 var _piso: MeshInstance3D
 var _texto: Label
+var _titulo: Label
 
 func _ready() -> void:
 	get_node("/root/Interfaz").establecer_en_menu_principal(true)
@@ -60,24 +63,18 @@ func _ready() -> void:
 	_silueta = StandardMaterial3D.new()
 	_silueta.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_silueta.albedo_color = Color("1f2927")
-	figura = modelo.instantiate()
-	add_child(figura)
-	for pieza: MeshInstance3D in figura.find_children("*","MeshInstance3D",true,false):
-		_piezas.append(pieza)
-		_originales[pieza] = pieza.material_override
-	for nodo in figura.find_children("Equipo_*","Node3D",true,false):
-		_equipo.append(nodo)
+	_instanciar_modelo()
 	camara = Camera3D.new()
 	camara.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camara.current = true
 	add_child(camara)
 	var capa := CanvasLayer.new()
 	add_child(capa)
-	var titulo := Label.new()
-	titulo.text = "Bandido robusto · refinado de rostro · ref. 12"
-	titulo.position = Vector2(22,18)
-	titulo.add_theme_font_size_override("font_size",23)
-	capa.add_child(titulo)
+	_titulo = Label.new()
+	_titulo.text = nombre_modelo
+	_titulo.position = Vector2(22,18)
+	_titulo.add_theme_font_size_override("font_size",23)
+	capa.add_child(_titulo)
 	_texto = Label.new()
 	capa.add_child(_texto)
 	_texto.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -87,6 +84,33 @@ func _ready() -> void:
 	_texto.offset_bottom = -12
 	_texto.add_theme_font_size_override("font_size",17)
 	get_window().size_changed.connect(encuadrar)
+	encuadrar()
+
+func _instanciar_modelo() -> void:
+	_piezas.clear()
+	_equipo.clear()
+	_originales.clear()
+	if is_instance_valid(figura):
+		remove_child(figura)
+		figura.free()
+	figura = modelo.instantiate()
+	add_child(figura)
+	for pieza: MeshInstance3D in figura.find_children("*","MeshInstance3D",true,false):
+		_piezas.append(pieza)
+		_originales[pieza] = pieza.material_override
+	for nodo in figura.find_children("Equipo_*","Node3D",true,false):
+		_equipo.append(nodo)
+	_actualizar_materiales()
+	for pieza in _equipo:
+		pieza.visible = equipo_visible
+
+func cambiar_modelo(recurso: PackedScene, nombre: String) -> void:
+	modelo = recurso
+	nombre_modelo = nombre
+	rotar = false
+	_instanciar_modelo()
+	if _titulo != null:
+		_titulo.text = nombre
 	encuadrar()
 
 func caja_visual() -> AABB:
@@ -109,7 +133,8 @@ func encuadrar() -> void:
 	camara.size = maxf(caja.size.y*1.30,maxf(caja.size.x,caja.size.z)/aspecto*1.35)
 	var direcciones: Array[Vector3] = [Vector3(3.4,1.3,6),Vector3(0,.25,7),Vector3(7,.25,0),Vector3(0,.4,-7),Vector3(1.2,.35,4)]
 	if vista == 4:
-		centro = Vector3(0,caja.end.y-.23,.08)
+		var foco := figura.find_child("FocoRostro",true,false) as Node3D
+		centro = foco.global_position if foco != null else Vector3(0,caja.end.y-.23,.08)
 		camara.size = .80
 	camara.position = centro+direcciones[vista]
 	camara.look_at(centro)

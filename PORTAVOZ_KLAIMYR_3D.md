@@ -1,5 +1,7 @@
 # Portavoz Klaimyr — primera adaptación 3D
 
+**Actualización 24/11/2026:** el creador pidió aplicar el refinado orgánico al Portavoz de sus diseños correctos. El nuevo estudio bípedo con cola toma 06_Portavoz_Pose_T/Portavoz reptiliano en pose T frontal.png y está en CATALOGO_KLAIMYR_3D.md. Este documento describe el antecedente funcional con deslizamiento, que sigue en la campaña hasta preparar y validar el rig nuevo. La restricción anatómica sin piernas que figura abajo no se aplica al estudio vigente.
+
 19/11/2026. Pedido aprobado por el creador: preparar una adaptación 3D a partir de las imágenes aprobadas. No se encontró un GLB aprobado de este personaje; el protagonista.glb existente representa al encapuchado provisional y no se reutiliza como Klaimyr.
 
 ## Fuente y alcance

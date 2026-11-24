@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Bandido reptiliano de cola marina.png",
+  "numero_confirmado": 4,
+  "perfil": "bandido_robusto_espada",
+  "vertices_piel": 138808,
+  "caras_piel": 138005,
+  "objetos_anatomia": 43,
+  "objetos_indumentaria": 13,
+  "altura_exportada": 2.0214736377820373,
+  "minimo": [
+    -0.7114290595054626,
+    -0.4711683988571167,
+    0.010047920979559422
+  ],
+  "maximo": [
+    1.3135478496551514,
+    0.9128031134605408,
+    2.0315215587615967
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

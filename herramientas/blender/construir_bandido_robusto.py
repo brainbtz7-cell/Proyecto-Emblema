@@ -9,8 +9,17 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from direccion_klaimyr import Direccion
+argumentos_usuario=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+PERFIL=json.loads(Path(argumentos_usuario[argumentos_usuario.index('--perfil')+1]).read_text(encoding='utf-8')) if '--perfil' in argumentos_usuario else {}
+DIRECCION=Direccion(PERFIL)
+ARCHIVO=PERFIL.get('id','bandido_robusto_estudio')
 FUENTE = RAIZ / 'arte_fuente/estudios_klaimyr'
 SALIDA = RAIZ.parent / 'EstudioBandidoRobusto_RefinadoRostro'
+if PERFIL:
+    FUENTE=FUENTE/'catalogo'/ARCHIVO
+    SALIDA=RAIZ.parent/'CatalogoKlaimyr'/ARCHIVO
 FUENTE.mkdir(parents=True, exist_ok=True)
 SALIDA.mkdir(parents=True, exist_ok=True)
 PIELES = []
@@ -19,6 +28,7 @@ ROPA = []
 
 
 def material(nombre, color, rugosidad=.65, metal=0):
+    color=DIRECCION.material(nombre,color)
     resultado = bpy.data.materials.new(nombre)
     resultado.diffuse_color = (*color, 1)
     resultado.use_nodes = True
@@ -43,6 +53,7 @@ def suavizar(objeto):
 
 
 def ovalo(nombre, posicion, dimensiones, mat, unir=False):
+    posicion,dimensiones=DIRECCION.masa(nombre,posicion,dimensiones,unir)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, location=posicion)
     objeto = bpy.context.object
     objeto.name = nombre
@@ -76,6 +87,7 @@ def interpolar(puntos, pasos=6):
 
 
 def tubo(nombre, puntos, radios, mat, lados=16, pasos=5, unir=False):
+    puntos,radios=DIRECCION.trayecto(nombre,puntos,radios,unir)
     centros = interpolar(puntos,pasos)
     vertices, caras = [], []
     for i, centro in enumerate(centros):
@@ -150,6 +162,8 @@ def superficie(nombre, vertices, caras, mat, grosor=.025, subdivision=2):
 
 
 def membrana(nombre, raiz, contorno, mat):
+    raiz,contorno=DIRECCION.aleta(nombre,raiz,contorno)
+    if PERFIL:mat=material('Membrana',(.5,.4,.2),.75)
     borde = interpolar(contorno,5)
     r = Vector(raiz)
     vertices = [tuple(r)]
@@ -231,6 +245,8 @@ for lado in [-1,1]:
         x = lado*.71+(dedo-1)*.20
         ovalo('Dedo del pie',(x,-.59-.025*(dedo==1),.14),(.24,.54,.24),PIEL,True)
 
+DIRECCION.extras_piel(globals())
+
 puntos_cola = [(0,.30,1.68),(0,.77,1.38),(.22,1.25,1.09),(.63,1.63,.91),(1.11,1.80,.89),(1.55,1.81,1.01),(1.94,1.78,1.17)]
 tubo('Cola posterior',puntos_cola,[.43,.41,.34,.28,.23,.18,.13],PIEL,24,8,True)
 
@@ -251,6 +267,21 @@ modificador.factor = .65
 modificador.iterations = 7
 bpy.ops.object.modifier_apply(modifier=modificador.name)
 ANATOMIA.append(cuerpo)
+if PERFIL:
+    # Una masa desconectada aquí se vería como un brazo o una mano flotante.
+    vecinos=[[] for _ in cuerpo.data.vertices]
+    for e in cuerpo.data.edges:
+        a,b=e.vertices;vecinos[a].append(b);vecinos[b].append(a)
+    pendientes=set(range(len(vecinos)));islas=[]
+    while pendientes:
+        origen=pendientes.pop();cola=[origen];cantidad=0
+        while cola:
+            actual=cola.pop();cantidad+=1
+            for vecino in vecinos[actual]:
+                if vecino in pendientes:pendientes.remove(vecino);cola.append(vecino)
+        islas.append(cantidad)
+    print('PIEL_ISLAS',sorted(islas,reverse=True),flush=True)
+    assert len([n for n in islas if n>30])==1,'La anatomía contiene masas desconectadas'
 
 # Órbitas y narinas excavadas en la piel, en vez de ojos o nariz pegados encima.
 for lado in [-1,1]:
@@ -371,11 +402,11 @@ def tono_piel(p):
                 distancia = sum((p[k]/escala-q[k]-(.15+.70*r[k]))**2 for k in range(3))
                 if distancia < menor:
                     menor,marca = distancia,r[3]
-    tono = Vector((.45,.30,.15))
-    if marca < 31:
-        tono = Vector((.205,.135,.072))
+    tono = Vector(DIRECCION.color('piel',(.45,.30,.15)))
+    if marca < (15 if PERFIL.get('escamas') else 31):
+        tono = Vector(DIRECCION.color('sombra',(.205,.135,.072)))
     elif marca < 47:
-        tono = Vector((.32,.22,.115))
+        tono = Vector(DIRECCION.color('piel',(.32,.22,.115)))*.78 if PERFIL else Vector((.32,.22,.115))
     crema = 0
     x,y,z = p
     if 1.93 < z < 3.30 and y < -.34:
@@ -384,7 +415,7 @@ def tono_piel(p):
         crema = max(crema,max(0,min(1,(-y-.18)/.22)))
     if z > 3.51 and y < -.62:
         crema = max(crema,.95)
-    tono = tono.lerp(Vector((.68,.50,.29)),crema)
+    tono = tono.lerp(Vector(DIRECCION.color('vientre',(.68,.50,.29))),crema)
     if z>3.53:
         x_original=x/.945
         z_original=3.53+(z-3.53)/.82
@@ -460,8 +491,9 @@ usados={}
 for cara in cuerpo.data.polygons:
     centro=cara.center
     x,y,z=centro
-    abertura=.43 if z<2.80 else .43-(z-2.80)*.30
-    if not (2.18<z<3.34 and abs(x)<.79):
+    factor_chaleco={'delgado':.55,'medio':.80,'femenino':.7,'femenino_fino':.65,'fornido':1.06}.get(PERFIL.get('cuerpo'),1)
+    abertura=(.43 if z<2.80 else .43-(z-2.80)*.30)*factor_chaleco
+    if not (2.18<z<3.34 and abs(x)<.79*factor_chaleco):
         continue
     if y<-.05 and abs(x)<abertura:
         continue
@@ -504,8 +536,8 @@ for j in range(9):
     t=j/8
     for i in range(9):
         u=(i-4)/4
-        ancho=.40*(1-.44*t)
-        z=1.94-t*(.92-.15*abs(u)+.025*math.sin(i*2.3))
+        ancho=PERFIL.get('pano_ancho',.40)*(1-.44*t)
+        z=1.94-t*(PERFIL.get('pano_largo',.92)-.15*abs(u)+.025*math.sin(i*2.3))
         vertices.append((u*ancho,-.72-.035*math.cos(u*7)-.025*t,z))
 caras=[]
 for j in range(8):
@@ -525,13 +557,15 @@ ROPA.append(superficie('Cinturon',vertices,caras,CUERO,.045,1))
 ROPA.append(curva('Hebilla del cinturon',[(-.16,-.97,1.925),(.16,-.97,1.925),(.16,-.97,2.10),(-.16,-.97,2.10),(-.16,-.97,1.925)],.026,METAL))
 ROPA.append(curva('Aguja de hebilla',[(0,-.994,1.935),(0,-.994,2.09)],.015,METAL))
 
+DIRECCION.finalizar(globals())
+
 # Colecciones y archivo nativo: la indumentaria se puede ocultar sin borrar piel.
 coleccion_anatomia = bpy.data.collections.new('01_Anatomia')
 coleccion_ropa = bpy.data.collections.new('02_Indumentaria')
 coleccion_referencia = bpy.data.collections.new('03_Referencia_elegida')
 for coleccion in [coleccion_anatomia,coleccion_ropa,coleccion_referencia]:
     bpy.context.scene.collection.children.link(coleccion)
-raiz = bpy.data.objects.new('BandidoRobusto_Estudio',None)
+raiz = bpy.data.objects.new(PERFIL.get('id','BandidoRobusto_Estudio'),None)
 bpy.context.scene.collection.objects.link(raiz)
 for lista,coleccion in [(ANATOMIA,coleccion_anatomia),(ROPA,coleccion_ropa)]:
     for objeto in lista:
@@ -544,9 +578,9 @@ for lista,coleccion in [(ANATOMIA,coleccion_anatomia),(ROPA,coleccion_ropa)]:
 raiz.scale = (.45,)*3
 bpy.context.view_layer.update()
 
-imagen = bpy.data.images.load(str(RAIZ/'arte_fuente/referencias_aprobadas/bandido_robusto_manos_vacias_referencia.png'))
+imagen = bpy.data.images.load(str(RAIZ/PERFIL.get('referencia','arte_fuente/referencias_aprobadas/bandido_robusto_manos_vacias_referencia.png')))
 imagen.pack()
-referencia = bpy.data.objects.new('Referencia_12_confirmada_por_creador',None)
+referencia = bpy.data.objects.new('Referencia_'+PERFIL.get('id','12_confirmada_por_creador'),None)
 coleccion_referencia.objects.link(referencia)
 referencia.empty_display_type = 'IMAGE'
 referencia.data = imagen
@@ -554,16 +588,25 @@ referencia.empty_display_size = 2.1
 referencia.location = (-1.7,.25,1.1)
 referencia.rotation_euler = (math.pi*.5,0,0)
 referencia.hide_render = True
-referencia['origen'] = 'Emblema_Imagenes_Desde_2026-10-05_Completo.zip / 05_Bandidos_Klaimyr / Bandido reptiliano de manos vacías.png'
-referencia['seleccion'] = 'Número 12 elegido explícitamente por el creador el 24/11/2026'
+referencia['origen'] = PERFIL.get('archivo_original','Bandido reptiliano de manos vacías.png')
+referencia['seleccion'] = PERFIL.get('nombre','Número 12 elegido explícitamente por el creador el 24/11/2026')
 raiz['estado'] = 'Estudio de forma pendiente de revisión visual; no integrado en campaña'
 raiz['anatomia'] = 'Bípedo: dos piernas, dos brazos, una cola posterior con aleta'
+
+foco=None
+if PERFIL:
+    foco=bpy.data.objects.new('FocoRostro',None)
+    bpy.context.scene.collection.objects.link(foco)
+    foco.parent=raiz
+    foco.location=DIRECCION.punto(Vector((0,-.15,3.88)))
 
 # Exportación de la pieza visible; no exportar el estudio de luces o la referencia.
 activar(raiz)
 for objeto in ANATOMIA+ROPA:
     objeto.select_set(True)
-argumentos_exportacion = dict(filepath=str(RAIZ/'personajes/modelos/klaimyr/bandido_robusto_estudio.glb'),export_format='GLB',use_selection=True,export_animations=False,export_cameras=False,export_lights=False,export_apply=True,export_materials='EXPORT')
+if foco is not None:foco.select_set(True)
+exportacion=RAIZ/'personajes/modelos/klaimyr/catalogo'/(ARCHIVO+'.glb') if PERFIL else RAIZ/'personajes/modelos/klaimyr/bandido_robusto_estudio.glb'
+argumentos_exportacion = dict(filepath=str(exportacion),export_format='GLB',use_selection=True,export_animations=False,export_cameras=False,export_lights=False,export_apply=True,export_materials='EXPORT')
 propiedades = bpy.ops.export_scene.gltf.get_rna_type().properties.keys()
 if 'export_all_vertex_colors' in propiedades:
     argumentos_exportacion['export_all_vertex_colors'] = True
@@ -620,10 +663,10 @@ for espacio in bpy.data.screens:
             area.spaces.active.region_3d.view_perspective='CAMERA'
             area.spaces.active.shading.type='MATERIAL'
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'bandido_robusto_estudio.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/(ARCHIVO+'.blend')))
 
-resumen={'revision_visual':2,'prioridad':'Rostro, elegida por el creador','referencia':'Bandido reptiliano de manos vacías.png','numero_confirmado':12,'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
-(FUENTE/'bandido_robusto_estudio.json').write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
+resumen={'revision_visual':1 if PERFIL else 2,'prioridad':'Adaptación del diseño por referencia' if PERFIL else 'Rostro, elegida por el creador','referencia':PERFIL.get('archivo_original','Bandido reptiliano de manos vacías.png'),'numero_confirmado':PERFIL.get('numero_referencia',12),'perfil':PERFIL.get('id','robusto_aprobado'),'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
+(FUENTE/(ARCHIVO+'.json')).write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
 print('ESTUDIO_GUARDADO',json.dumps(resumen),flush=True)
 argumentos=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 if '--sin-render' not in argumentos:

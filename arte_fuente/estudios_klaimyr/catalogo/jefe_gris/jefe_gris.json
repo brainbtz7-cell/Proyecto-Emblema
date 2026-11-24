@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Jefe bandido reptiliano con tridente y aleta.png",
+  "numero_confirmado": 9,
+  "perfil": "jefe_gris",
+  "vertices_piel": 134944,
+  "caras_piel": 134174,
+  "objetos_anatomia": 48,
+  "objetos_indumentaria": 15,
+  "altura_exportada": 2.4247061144560575,
+  "minimo": [
+    -0.7242785096168518,
+    -0.4787822961807251,
+    0.012673722580075264
+  ],
+  "maximo": [
+    1.3135478496551514,
+    0.8912708759307861,
+    2.437379837036133
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

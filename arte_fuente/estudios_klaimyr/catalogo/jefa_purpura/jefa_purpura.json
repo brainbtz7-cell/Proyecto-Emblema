@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Jefa reptil púrpura con tridente.png",
+  "numero_confirmado": 10,
+  "perfil": "jefa_purpura",
+  "vertices_piel": 103030,
+  "caras_piel": 102284,
+  "objetos_anatomia": 48,
+  "objetos_indumentaria": 13,
+  "altura_exportada": 2.6378654278814793,
+  "minimo": [
+    -0.550010085105896,
+    -0.5709331035614014,
+    0.016324397176504135
+  ],
+  "maximo": [
+    1.6873316764831543,
+    1.166545033454895,
+    2.6541898250579834
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

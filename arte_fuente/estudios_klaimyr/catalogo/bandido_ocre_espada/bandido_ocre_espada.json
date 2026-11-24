@@ -1,0 +1,23 @@
+{
+  "revision_visual": 1,
+  "prioridad": "Adaptación del diseño por referencia",
+  "referencia": "Bandido reptiliano de espada y cola.png",
+  "numero_confirmado": 2,
+  "perfil": "bandido_ocre_espada",
+  "vertices_piel": 117296,
+  "caras_piel": 116527,
+  "objetos_anatomia": 48,
+  "objetos_indumentaria": 14,
+  "altura_exportada": 2.2493369672447443,
+  "minimo": [
+    -0.6477090716362,
+    -0.5186312794685364,
+    0.01273130439221859
+  ],
+  "maximo": [
+    1.3135478496551514,
+    0.884172260761261,
+    2.262068271636963
+  ],
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+}

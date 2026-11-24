@@ -174,3 +174,13 @@ El creador valoró la base como más cercana a su idea y pidió seguir refinánd
 Archivo nativo y GLB actualizados; el mismo visor abre esta pasada. Los renders y comparación se guardan en ../EstudioBandidoRobusto_RefinadoRostro y las capturas Godot en ../CapturasBandidoRostroRefinado, conservando las imágenes previas. La aprobación visual final sigue pendiente, así como retopología/UV y rig. Sin cambios en campaña, mecánicas o guardado.
 
 Verificación del refinado: 15 comprobaciones del visor sin fallos, importación Godot sin ERROR/WARNING, movimiento y encargo correctos; renders de rostro en color y arcilla y comparación con la cámara anterior revisados. La malla continúa pendiente de aprobación visual.
+
+## Klaimyr · catálogo y Portavoz por sus diseños
+
+El creador aprobó visualmente el refinado del robusto 12 y pidió trabajar los otros Klaimyr y el Portavoz, conservando identidades específicas de cada imagen. Doce estudios nuevos (once bandidos y el Portavoz), más el robusto aprobado, en un catálogo de trece entradas. Anatomías atléticas/esbeltas/femeninas/corpulentas, rostros, crestas, colas, vestuario y armas por referencia; no un único cuerpo recoloreado. Las variantes 4/12 comparten el diseño corporal de sus imágenes.
+
+El Portavoz usa la referencia T frontal correcta, con piernas y cola, naranja, corona, tirante y vendas; sin arma incrustada para conservar las armas funcionales por estilo. Fuentes .blend y perfiles JSON por pieza, GLB y visor con selector, imagen original y apertura en Blender. Ver_Modelos_Klaimyr.cmd abre el catálogo. Informe: CATALOGO_KLAIMYR_3D.md.
+
+Los archivos del robusto aprobado se conservan. Las adaptaciones nuevas requieren revisión visual; son estudios sin retopología/UV finales, rig o animaciones, todavía sin sustitución en la campaña. No se introdujo selección de clase/raza ni se tocaron movimiento, cámara, combate, guardado o escenas de mundo. Próximo paso: revisar cada pieza y preparar el rig antes de integrarlas funcionalmente.
+
+Verificación: catálogo 109/109 y visor original 15/15; importación sin ERROR/WARNING, movimiento, encargo Uscita y lanzador correctos. Treinta y nueve capturas y láminas de comparación en ../CapturasCatalogoKlaimyr. Hashes del .blend y GLB del robusto aprobado idénticos a HEAD anterior.
