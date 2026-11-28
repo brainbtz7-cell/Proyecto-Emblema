@@ -119,7 +119,7 @@ func _actualizar_ubicacion() -> void:
 		else:
 			primer_paso = "Buscá más encargos entre los habitantes o en el tablón."
 	elif lugar == "Caleta de las Redes Rotas":
-		primer_paso = "El camino de la ribera lleva a Puerto Junco."
+		primer_paso = "Buscá los Klaimyr en los claros de la ribera. Acercate y pulsá E para enfrentarlos."
 	elif lugar == "Marismas del Caparazón":
 		primer_paso = "El camino del norte continúa hacia el Sendero de los Faros."
 	elif lugar == "Sendero de los Faros":

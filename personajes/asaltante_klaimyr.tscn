@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://fauna/criatura_de_prueba.gd" id="criatura"]
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
 [ext_resource type="PackedScene" path="res://efectos/polvo.tscn" id="polvo"]
+[ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]
 
 [sub_resource type="ShaderMaterial" id="mat_roca"]
 shader = ExtResource("toon")
@@ -74,6 +75,9 @@ height = 1.8
 
 [sub_resource type="SphereShape3D" id="alcance"]
 radius = 2.6
+
+[sub_resource type="SphereShape3D" id="interaccion"]
+radius = 0.96
 
 [node name="AsaltanteKlaimyr" type="CharacterBody3D"]
 collision_layer = 8
@@ -171,3 +175,11 @@ monitorable = false
 [node name="Forma" type="CollisionShape3D" parent="Deteccion"]
 position = Vector3(0, 0.9, 0)
 shape = SubResource("alcance")
+
+[node name="Interactuable" type="Area3D" parent="."]
+position = Vector3(0, 0.7, 0)
+script = ExtResource("interactuable")
+accion = "Enfrentar Klaimyr"
+
+[node name="Forma" type="CollisionShape3D" parent="Interactuable"]
+shape = SubResource("interaccion")

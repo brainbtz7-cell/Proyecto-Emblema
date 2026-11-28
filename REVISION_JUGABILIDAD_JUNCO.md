@@ -16,6 +16,8 @@ Cerrar una instancia anterior y abrir `Jugar_Proyecto_Emblema.cmd` desde la carp
 
 Los ocho asaltantes ya se generaban en Caleta. Se comprobó su presencia y visibilidad y se aclaró su localización; no se movieron al pueblo ni se alteraron bajas persistentes. Los puntos derrotados siguen vacíos hasta descansar en una posada.
 
+Corrección posterior del 28/11/2026: faltaba la interacción manual del prefab. Un protagonista de nivel 2 ya no desencadenaba la agresión automática del rival de nivel 1 y tampoco podía enfrentarlo con E. Se añadió **E → Enfrentar Klaimyr**, conservando esa regla de agresión, distribución, bajas y reposición al descansar. Emboscada/Última Marea reutilizan la zona para no duplicarla. Los modelos enemigos siguen siendo provisionales. Ver **AUDIO_Y_KLAIMYR.md**.
+
 ## Cambios y configuración
 
 | Frente | Implementación |

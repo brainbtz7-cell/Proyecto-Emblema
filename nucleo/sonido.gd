@@ -14,8 +14,8 @@ const VARIANTES := {&"paso_pasto": 3, &"paso_arena": 3, &"paso_roca": 3, &"paso_
 
 ## Volumen general de los efectos, en decibeles.
 static var volumen_efectos := -4.0
-## Volumen del ambiente, en decibeles.
-static var volumen_ambiente := -14.0
+## Ajuste general del ambiente, añadido a los volúmenes del recurso ambiente_salbruma.tres.
+static var volumen_ambiente := 0.0
 ## Apaga todo el sonido (por ejemplo, en las pruebas automáticas).
 static var silencio := false
 
@@ -23,7 +23,7 @@ static var _cache: Dictionary[String, AudioStream] = {}
 static var _voces: Array[AudioStreamPlayer3D] = []
 static var _voces_planas: Array[AudioStreamPlayer] = []
 static var _siguiente := 0
-static var _ambiente: Array[AudioStreamPlayer] = []
+static var _ambiente: Node
 
 
 ## Efecto que se oye igual en todas partes (interfaz, el propio protagonista).
@@ -68,24 +68,14 @@ static func efecto_en(nombre: StringName, posicion: Vector3, variacion_de_tono :
 	voz.play()
 
 
-## Arranca los sonidos de fondo (olas y viento). Llamarlo más de una vez no los duplica.
+## Un único controlador mezcla olas cercanas y viento, sin duplicarlos al combatir o continuar.
 static func iniciar_ambiente(arbol: SceneTree) -> void:
-	if silencio or not _ambiente.is_empty():
+	if silencio or is_instance_valid(_ambiente):
 		return
-	for nombre in [&"ambiente_olas", &"ambiente_viento"]:
-		var corriente := _cargar(nombre) as AudioStreamWAV
-		if corriente == null:
-			continue
-		corriente = corriente.duplicate()
-		corriente.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		corriente.loop_begin = 0
-		corriente.loop_end = corriente.data.size() / 2
-		var reproductor := AudioStreamPlayer.new()
-		reproductor.stream = corriente
-		reproductor.volume_db = volumen_ambiente
-		reproductor.autoplay = true
-		arbol.root.add_child.call_deferred(reproductor)
-		_ambiente.append(reproductor)
+	# Carga diferida: el controlador consulta Sonido, sin dependencia circular de preloads.
+	_ambiente = load("res://nucleo/ambiente_de_exploracion.gd").new() as Node
+	_ambiente.name = "AmbienteDeExploracion"
+	arbol.root.add_child.call_deferred(_ambiente)
 
 
 static func _cargar(nombre: StringName) -> AudioStream:

@@ -253,7 +253,13 @@ agua), salto, doble salto, aterrizaje, Ficha Anómala y ambiente de olas y
 viento. Están en `sonido/` y se regeneran con
 `python3 herramientas/generar_sonidos.py`. Se reproducen con `nucleo/sonido.gd`
 (`Sonido.efecto(&"nombre")`, sin autoload). Volúmenes en
-`Sonido.volumen_efectos` y `Sonido.volumen_ambiente`.
+`Sonido.volumen_efectos` y el recurso **nucleo/ambiente_salbruma.tres**.
+Las olas aumentan al acercarse al agua real y desaparecen a 18 m; su máximo
+provisional es −32 dB, bastante menor al anterior. Dentro de las tabernas
+el ambiente se atenúa y al volver al menú se silencia. El viento queda a
+−24 dB. `Sonido.volumen_ambiente` es ahora un ajuste general adicional,
+con 0 dB por defecto. Alcances, volúmenes y fundidos se editan en el recurso.
+Ver **AUDIO_Y_KLAIMYR.md** para los cambios y las pruebas.
 
 ## Fauna Anómala
 
@@ -275,6 +281,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 ## Qué es provisional
 
 - **Las tabernas son una propuesta de arquitectura y mobiliario editable.** La albatros atiende en Junco y Albor por decisión explícita del creador; el diseño específico de Albor queda pendiente. El descanso sigue siendo gratuito en esta prueba.
+- **La mezcla de ambiente es provisional y editable:** olas por proximidad y viento más bajo en nucleo/ambiente_salbruma.tres. Los enemigos Klaimyr del mundo siguen usando modelos provisionales; los estudios nuevos aún están en el catálogo separado.
 - **El tramo de Salbruma es de prueba.** Sigue las ubicaciones del anexo
   cartográfico. El relieve a escala jugable, el arroyo, las distancias,
   los estanques, el trazado fino y las construcciones sirven para evaluar
@@ -541,3 +548,12 @@ Entrá caminando por la puerta y acercate al mostrador: **E → Descansar** cura
 **Provisional y aprobado por el creador:** la tabernera albatros atiende en ambos pueblos. La cabra sigue reservada para Riscabruna. Arquitectura, mobiliario y señalética son una propuesta editable del prototipo. No se agregaron paquetes ni assets externos.
 
 **Continuar** funciona también si guardaste dentro de la sala. No hace falta borrar la partida. Albor conserva el requisito de entregar los siete encargos de Junco. Prefab, ajustes y pruebas en **TABERNAS_Y_SERVICIOS.md**.
+
+## Encontrar y enfrentar Klaimyr · 28/11/2026
+
+Hay ocho asaltantes en la **Caleta de las Redes Rotas**, al norte de Junco.
+Seguí el sendero de la ribera río arriba; **M** permite ubicar la Caleta.
+Al aceptar **Mermar sus filas**, la brújula marca el destino y los hostiles cercanos.
+**E → Enfrentar Klaimyr** inicia el combate aunque por tu nivel ya no te ataquen.
+Sus bajas duran hasta descansar en una taberna y se conservan al continuar.
+Siguen usando modelos provisionales; los diseños del catálogo todavía no se asignaron a estos enemigos.

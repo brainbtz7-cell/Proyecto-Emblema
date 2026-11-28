@@ -221,3 +221,11 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Se modifica la escena grande **mundo/salbruma/salbruma.tscn** para las dos instancias y las exclusiones de pasto. No se modifican project.godot ni terreno_de_prueba.tscn. Los fixtures de descanso anteriores usan el punto de atención interior.
 - Pruebas: tabernas 53, ciclo 39, vida/equipo/nado 43 y revisión integrada 77, sin fallos. Advertencia heredada de cuatro ObjectDB al cierre de las dos herramientas anteriores de descanso documentada; prueba nueva limpia. Informe TABERNAS_Y_SERVICIOS.md y capturas en ../Tabernas. Partida personal intacta; sin publicación remota.
 - Movimiento/cámara/agua y encargo Uscita con siete victorias y entrega completos en GPU; importación sin ERROR/WARNING y lanzador `/comprobar` correcto, salida 0.
+
+## 28/11/2026 · Agua por proximidad y encuentro manual con Klaimyr
+
+- Olas a −32 dB como máximo, 18 dB por debajo del fondo anterior; aumentan al acercarse a agua real y se silencian fuera de 18 m. Fundido, viento a −24 dB, tabernas atenuadas y menú en silencio. Controlador único, compatible con continuar y combatir; configuración exportada en ambiente_salbruma.tres. No se cambian WAV ni efectos de acción.
+- Se comprueba que los ocho asaltantes aparecen en Caleta. Se corrige la ausencia de interacción manual que impedía combatirlos desde nivel 2: E usa el combate anterior, conservando agresión automática a nivel 1, niveles, estadísticas y recompensas.
+- Emboscada y Última Marea reutilizan la zona de interacción heredada sin duplicarla. Encargo y ayuda de Caleta explican la ubicación, E y la reposición mediante descanso. Modelos enemigos actuales siguen provisionales; catálogo/rigs no se migran por inferencia.
+- Prueba integrada GPU 54/54: mezcla medida, distancia real, cámara, arroyo, interior, silencio, menú, apariciones, E, victoria/avance únicos, baja persistente y descanso sin duplicados. Regresiones gráficas de movimiento y siete Uscita/entrega completas. Importación sin ERROR/WARNING y lanzador correcto.
+- Informe AUDIO_Y_KLAIMYR.md; registros en ../AudioYCaleta. Sin cambios en project.godot ni escenas grandes, sin modificar la partida personal y sin publicación remota.

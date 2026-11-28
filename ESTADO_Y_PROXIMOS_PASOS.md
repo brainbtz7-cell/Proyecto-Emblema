@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-24.
+Actualizado: 2026-11-28.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -252,3 +252,13 @@ Informe rector **TABERNAS_Y_SERVICIOS.md**, capturas/registros en ../Tabernas. V
 Movimiento/cámara/agua y encargo Uscita con siete victorias/entrega completos en GPU. Importación sin ERROR/WARNING y lanzador `/comprobar` correcto. Rama local, sin push.
 
 Siguiente paso: revisión del creador de la arquitectura e interiores en el juego. La tabernera específica de Albor y los demás servicios/habitantes siguen pendientes; no se fijan diseños ni mecánicas nuevos por inferencia. Arquitectura y mobiliario actuales son propuesta provisional editable.
+
+## Agua por proximidad y Klaimyr accesibles · 28/11/2026
+
+Retomado y completado el último pedido: las olas dejan de ser un fondo constante. Controlador único junto al jugador real, máximo −32 dB frente a −14 anterior, fundido por distancia entre 2 y 18 m, pausa lejos del agua, viento a −24 dB, atenuación interior y silencio al regresar al menú. Se consulta relieve inundado real, incluyendo arroyos y agua bajo puentes; recurso PerfilDeAmbiente editable. WAV y efectos existentes conservados.
+
+Los ocho asaltantes están en Caleta, al norte de Junco. Corregido el bloqueo a nivel 2: faltaba zona manual y su agresión automática solo alcanza protagonistas de nivel 1. Ahora **E → Enfrentar Klaimyr** reutiliza el combate existente, sin cambiar nivel ni regla de agresión. Se mantienen baja, avance único, guardado/continuación y reposición al descansar. Emboscada/Última Marea reutilizan la zona heredada. Las indicaciones de Caleta/encargo explican E y el descanso.
+
+Informe rector **AUDIO_Y_KLAIMYR.md**. Prueba integrada GPU **54/54**, incluidos niveles de mezcla, cámara independiente, interior, menú, ocho apariciones, encuentro con E a nivel 2, victoria, avance, continuar, descanso y agresión original a nivel 1. Movimiento/cámara/agua y encargo de siete Uscita con entrega completos en GPU; importación limpia y lanzador comprobado. Registros/capturas en ../AudioYCaleta. Partida personal intacta; sin push, assets externos ni cambios de escenas grandes.
+
+Siguiente paso: prueba del creador del volumen percibido y la ruta a Caleta. Los Klaimyr enemigos todavía muestran las figuras provisionales; la incorporación/rig de los estudios nuevos y su migración de combate siguen pendientes, no se dieron por implementadas en esta corrección.

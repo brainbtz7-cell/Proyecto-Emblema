@@ -66,6 +66,10 @@ func _desplegar() -> void:
 
 
 func _agregar_interaccion(rival: CriaturaDePrueba) -> void:
+	var existente := rival.get_node_or_null("Interactuable") as Interactuable
+	if existente:
+		existente.accion = "Enfrentar " + rival.nombre_de_combate
+		return
 	var zona := Interactuable.new()
 	zona.name = "Interactuable"
 	zona.accion = "Enfrentar " + rival.nombre_de_combate
