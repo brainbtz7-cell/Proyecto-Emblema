@@ -41,6 +41,8 @@ extends CharacterBody3D
 @export var objeto_de_encargo: StringName
 ## Efecto que aparece en su lugar al ser cazado.
 @export var efecto_al_ser_cazado: PackedScene
+## Visual opcional con esqueleto; conserva cuerpo, detección, recompensas y clave persistente.
+@export var modelo_visual: PackedScene
 
 ## Los jefes pueden dar su experiencia mediante un encargo, sin premio doble.
 @export var experiencia_incluida_en_hito := false
@@ -61,6 +63,13 @@ var _patas: Array[Node] = []
 
 
 func _ready() -> void:
+	if modelo_visual:
+		var anterior := _modelo
+		remove_child(anterior)
+		anterior.queue_free()
+		_modelo = modelo_visual.instantiate() as Node3D
+		_modelo.name = "Modelo"
+		add_child(_modelo)
 	_hogar = global_position
 	_destino = _hogar
 	_pausa = randf_range(0.0, pausa_maxima)
@@ -124,6 +133,9 @@ func _animar(delta: float) -> void:
 		var angulo := atan2(-velocity.x, -velocity.z)
 		_modelo.global_rotation.y = lerp_angle(_modelo.global_rotation.y, angulo, 1.0 - exp(-6.0 * delta))
 		_fase_de_paso += delta * 8.0 * rapidez
+	if _modelo.has_method("animar_movimiento"):
+		_modelo.animar_movimiento(delta,get_real_velocity() if not _en_combate else Vector3.ZERO,velocidad,is_on_floor())
+		return
 	# Las patas se mueven en diagonal: delantera izquierda con trasera derecha.
 	var balanceo := sin(_fase_de_paso) * 0.5 * clampf(rapidez, 0.0, 1.0)
 	for i in _patas.size():

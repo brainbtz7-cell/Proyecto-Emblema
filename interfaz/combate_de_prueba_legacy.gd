@@ -267,6 +267,9 @@ func _anunciar_rival() -> void:
 		_:
 			_mostrar_senal("Rival · Ataque rápido", Color("ebd9b0"))
 			_modelo_rival.rotation.x = 0.0
+	if _modelo_rival.has_method("preparar_postura"):
+		_modelo_rival.preparar_postura(_modelo_rival.rotation.x)
+		_modelo_rival.rotation.x = 0.0
 
 
 func _mostrar_senal(texto: String, color: Color) -> void:
@@ -376,6 +379,8 @@ func _cerrar() -> void:
 	cerrado_en = Time.get_ticks_msec()
 	if is_instance_valid(_modelo_caido):
 		_modelo_caido.transform = _reposo_del_caido
+	if is_instance_valid(_modelo_rival) and _modelo_rival.has_method("restaurar_pose"):
+		_modelo_rival.restaurar_pose()
 	_modelo_caido = null
 	_modelo_protagonista = null
 	_modelo_rival = null

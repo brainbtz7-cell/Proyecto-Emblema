@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-28.
+Actualizado: 2026-11-29.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -262,3 +262,15 @@ Los ocho asaltantes están en Caleta, al norte de Junco. Corregido el bloqueo a 
 Informe rector **AUDIO_Y_KLAIMYR.md**. Prueba integrada GPU **54/54**, incluidos niveles de mezcla, cámara independiente, interior, menú, ocho apariciones, encuentro con E a nivel 2, victoria, avance, continuar, descanso y agresión original a nivel 1. Movimiento/cámara/agua y encargo de siete Uscita con entrega completos en GPU; importación limpia y lanzador comprobado. Registros/capturas en ../AudioYCaleta. Partida personal intacta; sin push, assets externos ni cambios de escenas grandes.
 
 Siguiente paso: prueba del creador del volumen percibido y la ruta a Caleta. Los Klaimyr enemigos todavía muestran las figuras provisionales; la incorporación/rig de los estudios nuevos y su migración de combate siguen pendientes, no se dieron por implementadas en esta corrección.
+
+## Bandido robusto jugable y revisión de misiones · 29/11/2026
+
+Pedido autorizado: comenzar un enemigo completo con el robusto 12 aprobado y revisar las misiones activas/desbloqueos. Asaltantes comunes de Caleta y emboscada ahora instancian una copia jugable del estudio, con 24 huesos, pesos editables, marcha con IK/apoyo, respiración/cola, golpe sin arma, guardia, reacción y derrota articulados. Se conservan forma/color aprobados; fuente/GLB estáticos con hashes idénticos. No se replica el Portavoz ni se asigna un arma a un diseño de manos vacías.
+
+Protocolo visual opcional entre CriaturaDePrueba, gestos y encuentro anterior: cápsula, detección, estadísticas, daño, misiones, bajas y guardado sin cambios. El capitán conserva su marcador propio y las otras variantes siguen separadas. No se migran todavía encuentros humanos al motor v2. Copia nativa/GLB/escena/generador reproducible; sin assets externos ni cambios de escenas grandes.
+
+Auditoría de 16 misiones: partida personal leída, sin escribirla. Pesca bajo asedio activa 0/7; Mermar sus filas disponible con el guardia; catorce bloqueadas. Tandas/requisitos coherentes con Maestro v66 y las siete entregas previas de Junco para Albor. Sin misiones históricas adelantadas en esta lectura. No se cambiaron requisitos, avances ni recompensas. Los objetivos/cantidades aún abiertos del documento mantienen los valores provisionales anteriores.
+
+Informes rectores **BANDIDO_ROBUSTO_JUGABLE.md** y **REVISION_MISIONES_SALBRUMA.md**. Capturas/registros en ../BandidoJugable. Sigue siendo una integración visual para prueba: retopología/UV finales, pulido de pesos y aprobación del movimiento pendientes. Siguiente paso: revisión del creador del robusto en Caleta; luego otras variantes/rigs y fichas humanas v2, con decisiones pendientes consultadas antes de fijar valores.
+
+Verificado: robusto GPU 27, Caleta/audio GPU 54, desbloqueos 369, Portavoz/armas 50 y ciclo combate/descanso 39, sin fallos. Movimiento/cámara/agua y siete Uscita/entrega completos en GPU; importación limpia y lanzador comprobado. Inspección visual corrige estiramientos de torso, escala de piel y caída; geometría deformada con altura de presentación ~1,87 m. Advertencia heredada de cuatro ObjectDB al cerrar algunas herramientas headless anteriores documentada. Trabajo local, sin push.

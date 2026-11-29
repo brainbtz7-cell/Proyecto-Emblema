@@ -281,7 +281,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 ## Qué es provisional
 
 - **Las tabernas son una propuesta de arquitectura y mobiliario editable.** La albatros atiende en Junco y Albor por decisión explícita del creador; el diseño específico de Albor queda pendiente. El descanso sigue siendo gratuito en esta prueba.
-- **La mezcla de ambiente es provisional y editable:** olas por proximidad y viento más bajo en nucleo/ambiente_salbruma.tres. Los enemigos Klaimyr del mundo siguen usando modelos provisionales; los estudios nuevos aún están en el catálogo separado.
+- **La mezcla de ambiente es provisional y editable:** olas por proximidad y viento más bajo en nucleo/ambiente_salbruma.tres. Los asaltantes comunes ahora usan una copia jugable del robusto aprobado, con rig/pesos iniciales; capitán y otras variantes siguen pendientes.
 - **El tramo de Salbruma es de prueba.** Sigue las ubicaciones del anexo
   cartográfico. El relieve a escala jugable, el arroyo, las distancias,
   los estanques, el trazado fino y las construcciones sirven para evaluar
@@ -556,4 +556,14 @@ Seguí el sendero de la ribera río arriba; **M** permite ubicar la Caleta.
 Al aceptar **Mermar sus filas**, la brújula marca el destino y los hostiles cercanos.
 **E → Enfrentar Klaimyr** inicia el combate aunque por tu nivel ya no te ataquen.
 Sus bajas duran hasta descansar en una taberna y se conservan al continuar.
-Siguen usando modelos provisionales; los diseños del catálogo todavía no se asignaron a estos enemigos.
+Desde el 29/11, los asaltantes comunes usan el **bandido robusto aprobado**, con marcha, golpe sin arma, guardia, reacción y derrota articulados. El capitán conserva su visual provisional. El combate humano sigue con sus reglas anteriores; no se cambiaron estadísticas ni recompensas.
+
+El archivo estático aprobado y su fuente Blender permanecen intactos. La copia jugable, su edición y límites están en **BANDIDO_ROBUSTO_JUGABLE.md**. Cerrá y reabrí el acceso habitual; **Continuar** muestra el modelo nuevo sin borrar la partida.
+
+## Revisión de misiones · 29/11/2026
+
+La partida consultada tiene **Pesca bajo asedio activa, 0/7**, y **Mermar sus filas disponible con el guardia del muelle**. Las otras catorce misiones actuales están bloqueadas por sus entregas previas. No se cambiaron requisitos ni avances.
+
+Junco: entregar las dos primeras habilita **Levanta las defensas** y **Equipo para sobrevivir**; entregar ambas habilita **Sospechas en la calma**, seguida de **Rescata al jefe pesquero** y **La última marea**. Las siete entregas permiten entrar a Albor. **Cumplida** todavía requiere entregar; **Tab → Diario** distingue misiones aceptadas de ofertas habilitadas.
+
+El detalle de Junco, Albor y las misiones doradas está en **REVISION_MISIONES_SALBRUMA.md**. Es una instantánea de la lectura realizada: después de jugar, el diario refleja el estado nuevo.

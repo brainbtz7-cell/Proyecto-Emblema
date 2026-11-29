@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
 [ext_resource type="PackedScene" path="res://efectos/polvo.tscn" id="polvo"]
 [ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/bandido_robusto_jugable.tscn" id="robusto"]
 
 [sub_resource type="ShaderMaterial" id="mat_roca"]
 shader = ExtResource("toon")
@@ -84,6 +85,7 @@ collision_layer = 8
 collision_mask = 19
 script = ExtResource("criatura")
 nombre_de_combate = "Asaltante Klaimyr"
+modelo_visual = ExtResource("robusto")
 estilo_de_combate = 2
 vida_de_combate = 16
 nivel_hostil = 1

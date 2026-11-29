@@ -146,6 +146,10 @@ func impacto_de_ensayo(atacante: Node3D, blanco: Node3D) -> void:
 
 
 func defender(modelo: Node3D) -> void:
+	if modelo.has_method("poner_guardia"):
+		modelo.poner_guardia(true)
+		await get_tree().create_timer(.16).timeout
+		return
 	var gesto := create_tween()
 	gesto.tween_property(modelo, "rotation:x", -0.26, 0.16).set_trans(Tween.TRANS_QUAD)
 	if modelo is Figura:
@@ -155,6 +159,10 @@ func defender(modelo: Node3D) -> void:
 
 func alistar(modelo: Node3D, angulo: float, texto: String, color: Color) -> void:
 	_mostrar_impacto(modelo.global_position + Vector3.UP * 0.9, texto, color, false)
+	if modelo.has_method("preparar_postura"):
+		modelo.preparar_postura(angulo)
+		await get_tree().create_timer(.29).timeout
+		return
 	var gesto := create_tween()
 	gesto.tween_property(modelo, "rotation:x", angulo, 0.29).set_trans(Tween.TRANS_SINE)
 	await gesto.finished
@@ -162,6 +170,7 @@ func alistar(modelo: Node3D, angulo: float, texto: String, color: Color) -> void
 
 func bajar_guardia(modelo: Node3D) -> void:
 	modelo.rotation.x = 0.0
+	if modelo.has_method("poner_guardia"):modelo.poner_guardia(false)
 	if modelo is Figura:
 		modelo.guardia_de_combate = 0.0
 
@@ -193,14 +202,16 @@ func golpear(
 	var paso := (atacante.get_parent() as Node3D).global_basis.inverse() * direccion
 	var golpe := create_tween()
 	var espera := 0.16 * fuerza
+	var articulado := atacante.has_method("preparar_golpe")
+	if articulado:atacante.preparar_golpe(espera,.11,.25,fuerza)
 	golpe.tween_property(atacante, "position", origen - paso * 0.16 * fuerza, espera).set_trans(Tween.TRANS_SINE)
-	golpe.parallel().tween_property(atacante, "rotation:x", -0.20 * fuerza, espera)
+	if not articulado:golpe.parallel().tween_property(atacante, "rotation:x", -0.20 * fuerza, espera)
 	if pinza != null:
 		golpe.parallel().tween_property(pinza, "rotation:y", giro_pinza - .55, espera)
 	if atacante is Figura:
 		golpe.parallel().tween_property(atacante, "golpe_de_combate", -0.55 * fuerza, espera)
 	golpe.tween_property(atacante, "position", origen + paso * impulso, 0.11).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	golpe.parallel().tween_property(atacante, "rotation:x", 0.24 * fuerza, 0.11)
+	if not articulado:golpe.parallel().tween_property(atacante, "rotation:x", 0.24 * fuerza, 0.11)
 	if pinza != null:
 		golpe.parallel().tween_property(pinza, "rotation:y", giro_pinza + .35, .11)
 	if atacante is Figura:
@@ -210,7 +221,7 @@ func golpear(
 
 	var vuelta := create_tween().set_parallel()
 	vuelta.tween_property(atacante, "position", origen, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	vuelta.tween_property(atacante, "rotation:x", 0.0, 0.25)
+	if not articulado:vuelta.tween_property(atacante, "rotation:x", 0.0, 0.25)
 	if pinza != null:
 		vuelta.tween_property(pinza, "rotation:y", giro_pinza, .25)
 	if atacante is Figura:
@@ -219,6 +230,8 @@ func golpear(
 
 
 func _reaccion(blanco: Node3D, direccion: Vector3, dano: int, defendido: bool, fuerza: float, ensayo := false) -> void:
+	var articulado := blanco.has_method("recibir_impacto")
+	if articulado:blanco.recibir_impacto(dano,defendido)
 	var reposo_blanco := blanco.position
 	var inclinacion := blanco.rotation.x
 	var paso_blanco := (blanco.get_parent() as Node3D).global_basis.inverse() * direccion
@@ -239,15 +252,18 @@ func _reaccion(blanco: Node3D, direccion: Vector3, dano: int, defendido: bool, f
 
 	var reaccion := create_tween().set_parallel(true)
 	reaccion.tween_property(blanco, "position", reposo_blanco + paso_blanco * retroceso, 0.09)
-	reaccion.tween_property(blanco, "rotation:x", inclinacion - 0.35, 0.09)
+	if not articulado:reaccion.tween_property(blanco, "rotation:x", inclinacion - 0.35, 0.09)
 	reaccion.chain().tween_property(blanco, "position", reposo_blanco, 0.18).set_trans(Tween.TRANS_SINE)
-	reaccion.parallel().tween_property(blanco, "rotation:x", 0.0, 0.18)
+	if not articulado:reaccion.parallel().tween_property(blanco, "rotation:x", 0.0, 0.18)
 	if blanco is Figura and defendido:
 		reaccion.parallel().tween_property(blanco, "guardia_de_combate", 0.0, 0.18)
 	await reaccion.finished
 
 
 func caer(modelo: Node3D) -> void:
+	if modelo.has_method("animar_caida"):
+		await modelo.animar_caida(.30)
+		return
 	var gesto := create_tween().set_parallel(true)
 	gesto.tween_property(modelo, "rotation:z", 0.7, 0.30).set_trans(Tween.TRANS_CUBIC)
 	gesto.tween_property(modelo, "position:y", modelo.position.y - 0.27, 0.30)

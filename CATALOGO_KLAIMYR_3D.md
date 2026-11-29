@@ -1,5 +1,7 @@
 # Catálogo Klaimyr · adaptación por diseño
 
+**Integración del robusto, 29/11/2026:** la referencia 12 aprobada tiene una copia con rig y animaciones en exploración/combate. Fuente y exportación estáticas del catálogo conservadas, sin reconstruir su anatomía. Ver **BANDIDO_ROBUSTO_JUGABLE.md**. El capitán y las otras variantes siguen con su estado previo.
+
 **Actualización del Portavoz:** el creador autorizó su sustitución como protagonista predeterminado después de refinar altura, rostro y melena. La versión jugable con rig es independiente del GLB estático del catálogo; ver [PORTAVOZ_JUGABLE.md](PORTAVOZ_JUGABLE.md). Los otros doce estudios conservan su estado anterior.
 
 El creador aprobó visualmente el refinado del bandido robusto 12 y autorizó trabajar los otros diseños, incluido el Portavoz, pidiendo respetar sus identidades en vez de repetir la misma figura. Se preparan once bandidos adicionales y el Portavoz: doce piezas nuevas, trece entradas contando el robusto aprobado.

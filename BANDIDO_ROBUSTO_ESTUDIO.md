@@ -1,6 +1,6 @@
 # Bandido robusto · estudio 3D de la referencia 12
 
-**Estado vigente:** el creador aprobó visualmente esta pasada y autorizó continuar con los otros diseños. El catálogo actual está en CATALOGO_KLAIMYR_3D.md; el rig y la integración funcional siguen pendientes.
+**Estado vigente:** el creador aprobó visualmente esta pasada y autorizó continuar con los otros diseños. El catálogo actual está en CATALOGO_KLAIMYR_3D.md. El 29/11/2026 se incorporó una **copia jugable con rig**, descrita en BANDIDO_ROBUSTO_JUGABLE.md; este estudio y su GLB aprobado permanecen intactos. Los apartados siguientes conservan el historial de modelado estático.
 
 El creador eligió expresamente **12 · Bandido robusto de manos vacías**, del ZIP `Emblema_Imagenes_Desde_2026-10-05_Completo.zip`. La imagen concreta es `05_Bandidos_Klaimyr/Bandido reptiliano de manos vacías.png`; copia intacta en `arte_fuente/referencias_aprobadas/bandido_robusto_manos_vacias_referencia.png`. Procedencia y SHA-256 en `arte_fuente/estudios_klaimyr/referencia_bandido_robusto.json`.
 
