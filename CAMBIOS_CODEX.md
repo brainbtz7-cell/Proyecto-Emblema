@@ -314,3 +314,15 @@ Cierre de asaltantes: 933 comprobaciones sin fallos (54 de campaña, 58 de ficha
 
 
 Verificación final sin ventanas: movimiento/cámara/agua completados y encargo Uscita con ocho combates y entrega completado (ENCARGO_V2_FINAL: true), salida 0. Importación final sin ERROR/WARNING; registros sin errores de scripts. Las advertencias heredadas de cierre headless siguen descritas en QA-03. No se vuelve a lanzar el juego ni el depurador.
+
+
+## 30/11/2026 · Secreto de Bajíos e inventario de consumibles
+
+Por aprobación del creador se incorpora el arbusto documentado al mapa Godot existente, con desvío en Z y pistas naturales. Examinar revela sin entregar; recoger entrega una unidad y retira el objeto. BolsaConsumibles registra propiedad y recibos, y el secreto conserva el estado revelado. Consumible curativo de prueba configurable (6 PV/1 unidad), pestaña después de Pasivas, tope de salud y bloqueo de uso durante combate. Campos opcionales de guardado; no duplicar al cargar/descansar ni regalar objetos en partidas antiguas.
+
+Aviso de hallazgo reutiliza HUD y la repetición de teclado no vuelve a ejecutar E. Claro local en el pasto conserva azar exterior, terreno y rutas. Se corrige una medición prematura de piel en RasgoAnomalo mediante la caja importada de reposo, comprobando aparición forzada de las tres especies actuales. Sin alterar probabilidades/recompensas.
+
+salbruma.tscn agrega prefab SecretoBajios y referencia de despeje, sin rediseñar la escena. Sin assets externos, cambios en project.godot/Documento Maestro/partida personal o push. Informe EXPLORACION_BAJIOS.md; verificación sin ventanas, por preferencia del creador.
+
+
+Cierre verificado: 60/60 nuevas, equipo/vida/natación 43/43 y pasivas 25/25; 128 comprobaciones sin fallos. Movimiento/cámara/agua y encargo Uscita completo (ocho combates/entrega) sin ventana; importación final limpia. La prueba nueva fuerza Anómalos de tres especies y no registra errores. Advertencia headless heredada de cuatro ObjectDB en herramientas anteriores, documentada en QA-03. Registros en ../ExploracionBajios. Sin tocar partida personal ni abrir juego/depurador.

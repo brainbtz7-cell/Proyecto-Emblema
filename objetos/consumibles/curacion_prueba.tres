@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Consumible" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://nucleo/objetos/consumible.gd" id="consumible"]
+
+[resource]
+script = ExtResource("consumible")
+id = "curacion_prueba"
+nombre = "Consumible de curación"
+descripcion = "Se usa durante la exploración, sin superar tu vida máxima."
+curacion = 6

@@ -45,7 +45,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | EQ-06 | Decisión | Moneda, precios, recursos ordinarios, recetas, calidades, valores finales de armadura/armas, recompensas comerciales y mejoras tras Albor. | M 12.1; ME pendientes |
 | EQ-07 | Parcial | Modelos/iconos por pieza equipada y presentación visual en el personaje; hoy las ranuras y estadísticas cambian, el modelo base no cambia su vestuario. | BV; pedido actual |
 | EQ-08 | Base lista | Ampliar catálogo y obtención de armas manteniendo propiedad y familia permitida por estilo; enseñar estilos con instructores y mantener clase fija. | Decisiones del creador; PC |
-| EQ-09 | Decisión/parcial | Consumibles: identidad, cantidades, obtención y reglas de uso; integrar los secretos existentes sin duplicar su premio. | GA Bajíos/Marismas; M 12.1 |
+| EQ-09 | Parcial | Primer consumible curativo e inventario funcional desde el secreto de Bajíos, con recibo único y persistencia. Prueba editable: 1 unidad/6 PV, solo exploración. Identidad, balance final, otras fuentes, Marismas y uso en combate pendientes. Ver EXPLORACION_BAJIOS.md. | GA Bajíos/Marismas; M 12.1; aprobación del creador |
 | EQ-10 | Decisión | Recompensas finales, rareza, límites de capacidad/apilado y comportamiento de objetos desconocidos o retirados del catálogo. La validación básica de guardado existe. | Economía pendiente; implementación |
 | VIDA-03 | Decisión | Precio definitivo del descanso y otros servicios de posada. Por ahora el descanso gratuito está aprobado; no crear una economía implícita. | Pedido actual; M ciudades |
 | VIDA-04 | Definido/parcial | Respec completo en posada de ciudad mayor a cambio de pago; conservar el aprendizaje de estilos y distinguir clase/estilo/carga de habilidades. | PC; M 9.10 |
@@ -79,7 +79,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
 | MAP-01 | Definido, pendiente Godot | Aislamiento visual y transiciones bidireccionales entre cada etapa; puntos de entrada/retorno, fundido y guardado coherentes. Rótulo físico solo entre SubZonas. | Decisión definitiva del creador; GA |
-| MAP-02 | Parcial | Bajíos 3 etapas: distribución de los planos, sendero, costa, juncos, obstáculos y secreto de arbusto con hueco/consumible ocultos antes de interactuar. | GA; fichas técnicas Bajíos |
+| MAP-02 | Parcial | Secreto de arbusto implementado en el recorte Godot: desvío en Z, raíces/tierra hundida, hueco y consumible ocultos hasta examinar; recoger, usar y guardar sin duplicados. Faltan separación en 3 etapas y distribución completa de planos. Ver EXPLORACION_BAJIOS.md. | GA; fichas técnicas Bajíos |
 | MAP-03 | Parcial | Puerto Junco 3 etapas: asentamiento civil, servicios, defensas y desenlace; edificios y objetos finales pendientes. | M/ME/GA |
 | MAP-04 | Parcial | Marismas 3 etapas: roca interactuable con consumible y cofre condicionado por recompensa costera; no mostrar el premio anticipadamente. | ME/GA |
 | MAP-05 | Parcial | Caleta de las Redes Rotas 3 etapas, amenazas y continuidad hacia Campamento. | GA |
@@ -145,7 +145,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | QA-01 | Parcial | Pruebas de misión nueva/cargada, premio único, inventario, equipamiento, progreso por nivel, secretos y transición de etapa. | Reglas del repositorio; frentes anteriores |
 | QA-02 | Parcial | Validar mandos, foco y escalado del HUD/inventario, accesibilidad de textos y minimapa en resoluciones soportadas. | Controles actuales |
 | QA-03 | Parcial | Revisar advertencias heredadas de objetos sin liberar al cerrar algunas herramientas headless; no confundirlas con compilación. | Estado técnico |
-| QA-04 | Parcial | Guardado de entradas de etapa, secretos, equipo, compras/recetas y decisiones narrativas al incorporar esos sistemas; compatibilidad y respaldo. | Guardado actual; próximos sistemas |
+| QA-04 | Parcial | Hallazgo de Bajíos y consumibles persistentes verificados con partidas anteriores, premio pendiente y consumido, autoguardado y descanso. Continúan entradas de etapa, otros secretos, compras/recetas y decisiones narrativas al incorporarse; conservar compatibilidad y respaldo. | Guardado actual; próximos sistemas |
 | QA-05 | Parcial | Mantener lanzadores y rutas de versión actual, importación sin errores, pruebas reproducibles y capturas después de cada bloque. | Pedidos del creador |
 | QA-06 | Continuo | Actualizar este tablero, estado y registro de cambios al cerrar un frente; no modificar documentos maestros sin pedido. | Skill de continuidad; AGENTS |
 

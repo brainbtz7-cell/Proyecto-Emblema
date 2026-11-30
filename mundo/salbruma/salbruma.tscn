@@ -68,6 +68,7 @@
 [ext_resource type="PackedScene" path="res://personajes/oficios/mercader_costero.tscn" id="oficio_mercader"]
 [ext_resource type="PackedScene" path="res://personajes/oficios/herrero_costero.tscn" id="oficio_herrero"]
 [ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque_costero"]
+[ext_resource type="PackedScene" path="res://mundo/secretos/arbusto_bajios.tscn" id="secreto_bajios"]
 
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
@@ -595,6 +596,7 @@ script = ExtResource("21_pasto")
 terreno = NodePath("../Terreno")
 despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor")])
 despejar_habitantes = Array[NodePath]([NodePath("../HerreroJunco"), NodePath("../MercaderAlbor")])
+despejar_recorridos = Array[NodePath]([NodePath("../SecretoBajios")])
 
 [node name="InterfazDelMapa" type="CanvasLayer" parent="."]
 layer = 7
@@ -656,3 +658,7 @@ nombre = "Herrero de Junco"
 
 [node name="Yunque" parent="HerreroJunco" instance=ExtResource("yunque_costero")]
 position = Vector3(-1.2, 0, 0)
+
+[node name="SecretoBajios" parent="." node_paths=PackedStringArray("terreno") instance=ExtResource("secreto_bajios")]
+position = Vector3(-12, 0, 31)
+terreno = NodePath("../Terreno")

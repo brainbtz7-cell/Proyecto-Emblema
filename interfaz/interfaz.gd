@@ -20,6 +20,7 @@ const BOTONES_MANDO := {
 const NOMBRES_TECLAS := {KEY_ESCAPE: "Esc", KEY_SPACE: "Espacio", KEY_ENTER: "Enter"}
 
 var inventario: InventarioDeExploracion
+var _hallazgos_pendientes: Array[Dictionary] = []
 var brujula: BrujulaDeExploracion
 var _boton_inventario: Button
 var _panel_vida: PanelContainer
@@ -160,6 +161,13 @@ func _process(delta: float) -> void:
 				_estado_del_aviso.text = "Objetivo cumplido"
 			Encargos.Estado.COMPLETADO:
 				_estado_del_aviso.text = "Encargo entregado"
+		_tiempo_del_aviso = duracion_del_aviso
+		ajustar_alto.call_deferred(_notificacion)
+	if _tiempo_del_aviso<=0 and not _hallazgos_pendientes.is_empty():
+		var hallazgo: Dictionary = _hallazgos_pendientes.pop_front()
+		_titulo_del_aviso.text = hallazgo.titulo
+		_titulo_del_aviso.theme_type_variation = &"Enfasis"
+		_estado_del_aviso.text = "Añadido al inventario · I → Consumibles"
 		_tiempo_del_aviso = duracion_del_aviso
 		ajustar_alto.call_deferred(_notificacion)
 	_notificacion.visible = _tiempo_del_aviso > 0.0
@@ -457,5 +465,9 @@ func _actualizar_vida_hud() -> void:
 ## Evita avisos de una sesión anterior al abrir o reiniciar una partida.
 func reiniciar_avisos_de_encargos() -> void:
 	_avisos_pendientes.clear()
+	_hallazgos_pendientes.clear()
 	_tiempo_del_aviso = 0
 	_notificacion.hide()
+
+func mostrar_hallazgo(nombre: String, cantidad: int) -> void:
+	_hallazgos_pendientes.append({"titulo":"Encontraste %s ×%d"%[nombre,cantidad]})

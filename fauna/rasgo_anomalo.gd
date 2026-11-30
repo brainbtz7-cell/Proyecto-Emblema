@@ -99,9 +99,7 @@ static func _caja_del_modelo(modelo: Node3D) -> AABB:
 		if malla.mesh == null:
 			continue
 		var geometria := malla.mesh
-		if malla.skin != null:
-			var posada := malla.bake_mesh_from_current_skeleton_pose()
-			if posada != null:geometria = posada
+		# Al aparecer aún puede faltar el esqueleto del render. La caja importada describe el reposo.
 		var parte := inversa * malla.global_transform * geometria.get_aabb()
 		caja = parte if primera else caja.merge(parte)
 		primera = false

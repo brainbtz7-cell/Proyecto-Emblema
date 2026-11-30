@@ -19,7 +19,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed("interactuar") and _a_mano and not Interfaz.ocupada():
+	if evento.is_action_pressed("interactuar") and not evento.is_echo() and _a_mano and not Interfaz.ocupada():
 		get_viewport().set_input_as_handled()
 		_a_mano.usar(_jugador)
 

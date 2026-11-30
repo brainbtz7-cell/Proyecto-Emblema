@@ -14,6 +14,7 @@ var progreso := ProgresoJugador.new()
 var pv_actuales := -1
 var estilo_de_pelea := EstiloDelGuerrero.new()
 var equipo := EquipoJugador.new()
+var consumibles := BolsaConsumibles.new()
 var _arma_visible: ArmaDelGuerrero
 
 @export_group("Movimiento")
@@ -94,6 +95,7 @@ func _ready() -> void:
 	progreso.cambiado.connect(_al_cambiar_progreso)
 	Encargos.hito.connect(_al_hito_de_experiencia)
 	equipo.cambiado.connect(_al_cambiar_equipo)
+	consumibles.cambiado.connect(_al_cambiar_equipo)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
 
@@ -209,7 +211,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario()}
+		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -230,6 +232,8 @@ func desde_diccionario(datos: Dictionary) -> void:
 	estilo_de_pelea.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
 	var armaduras: Variant = datos.get("armaduras", {})
 	equipo.restaurar(armaduras if armaduras is Dictionary else {}, nivel_de_prueba)
+	var bolsa: Variant = datos.get("consumibles",{})
+	consumibles.restaurar(bolsa if bolsa is Dictionary else {})
 	_actualizar_arma_visible()
 
 
@@ -307,6 +311,20 @@ func recuperar_vida(cantidad := -1) -> int:
 	pv_actuales = salud_maxima() if cantidad < 0 else clampi(pv_actuales + cantidad, 0, salud_maxima())
 	Guardado.solicitar_guardado()
 	return pv_actuales - antes
+
+func motivo_bloqueo_consumible(id: String) -> String:
+	if not consumibles.catalogo.has(id) or consumibles.cantidad(id)<=0:return "No llevás ese consumible."
+	if Interfaz.combate.visible:return "Se usa durante la exploración."
+	if Interfaz.dialogo.abierto or pv_actuales<=0:return "No podés usarlo en este momento."
+	if pv_actuales>=salud_maxima():return "Ya tenés toda tu vida; no se consumirá el objeto."
+	return ""
+
+func usar_consumible(id: String) -> int:
+	if not motivo_bloqueo_consumible(id).is_empty():return 0
+	var ficha: Consumible = consumibles.catalogo[id]
+	if ficha.curacion<=0 or not consumibles.consumir(id):return 0
+	# Sin esperas entre consumo y curación: el guardado diferido recibe ambos cambios juntos.
+	return recuperar_vida(ficha.curacion)
 
 func _al_cambiar_equipo() -> void:
 	Guardado.solicitar_guardado()

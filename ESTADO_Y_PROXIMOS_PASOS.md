@@ -364,3 +364,15 @@ Cierre de asaltantes: 933 comprobaciones sin fallos (54 de campaña, 58 de ficha
 
 
 Verificación final sin ventanas: movimiento/cámara/agua completados y encargo Uscita con ocho combates y entrega completado (ENCARGO_V2_FINAL: true), salida 0. Importación final sin ERROR/WARNING; registros sin errores de scripts. Las advertencias heredadas de cierre headless siguen descritas en QA-03. No se vuelve a lanzar el juego ni el depurador.
+
+
+## Primer hallazgo útil en Bajíos · 30/11/2026
+
+Aprobado por el creador: empezar el ciclo explorar → descubrir → recoger → usar con el arbusto documentado y un consumible curativo. Se coloca en el recorte Godot actual, al sur de la salida de la pasarela, con desvío corto en Z, tierra/raíces y entorno de matas. Primer E revela; segundo E entrega una unidad al inventario real. I → Consumibles permite curarse durante la exploración. Se prueban 6 PV/1 unidad editables y nombre/aspecto genéricos, sin convertirlos en canon.
+
+Recibos por origen y estado revelado conservan premio pendiente/recogido/consumido al continuar y evitan duplicados por carga o descanso. Campos opcionales compatibles con partidas anteriores; sin regalos automáticos. Equipo/Armas/Pasivas conservan sus pestañas. El combate bloquea ese uso, sin inventar costes. Se corrige además la medición de fauna Anómala al aparecer para usar cajas importadas de reposo antes de disponer del esqueleto del render; sin cambiar probabilidad o premios.
+
+Informe rector EXPLORACION_BAJIOS.md. Cambia salbruma.tscn solo para instanciar el prefab y reservar el claro en el pasto; terreno, dimensiones, movimiento, cámara, misiones, modelos aprobados y transiciones previas conservados. No se modifican project.godot, Documento Maestro, remoto o partida personal. Pruebas únicamente en segundo plano, sin ventanas. Próximo paso: revisar el hallazgo con el creador; después roca de Marismas. El cofre de Marismas sigue esperando medio de apertura y premio; separación de etapas continúa en MAP-01/02.
+
+
+Cierre verificado: 60/60 nuevas, equipo/vida/natación 43/43 y pasivas 25/25; 128 comprobaciones sin fallos. Movimiento/cámara/agua y encargo Uscita completo (ocho combates/entrega) sin ventana; importación final limpia. La prueba nueva fuerza Anómalos de tres especies y no registra errores. Advertencia headless heredada de cuatro ObjectDB en herramientas anteriores, documentada en QA-03. Registros en ../ExploracionBajios. Sin tocar partida personal ni abrir juego/depurador.

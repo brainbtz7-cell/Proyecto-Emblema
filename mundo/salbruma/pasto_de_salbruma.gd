@@ -18,6 +18,8 @@ const ALCANCE_DE_LAS_MATAS := 91.0
 @export var despejar_edificios: Array[NodePath] = []
 ## Vecinos con un pequeño espacio de trabajo visible y libre de matas.
 @export var despejar_habitantes: Array[NodePath] = []
+## Desvíos de exploración que deben seguir legibles entre las matas.
+@export var despejar_recorridos: Array[NodePath] = []
 ## Radio del claro alrededor de cada puesto, en metros.
 @export var radio_de_trabajo := 3.0
 
@@ -25,6 +27,7 @@ var _malla_baja: ArrayMesh
 var _malla_alta: ArrayMesh
 var _edificios: Array[Node3D] = []
 var _puestos: Array[Vector2] = []
+var _recorridos: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -34,6 +37,11 @@ func _ready() -> void:
 
 
 func _repartir() -> void:
+	_recorridos.clear()
+	for ruta: NodePath in despejar_recorridos:
+		var recorrido := get_node_or_null(ruta) as Node3D
+		if recorrido and recorrido.has_method("limites_del_desvio"):
+			_recorridos.append({"nodo":recorrido,"limites":recorrido.limites_del_desvio()})
 	_puestos.clear()
 	for ruta: NodePath in despejar_habitantes:
 		var habitante := get_node_or_null(ruta) as Node3D
@@ -114,7 +122,7 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 	for mata: Transform3D in matas:
 		# Consume las mismas muestras incluso al despejar, conservando el reparto exterior.
 		var tono := azar.randf()
-		if _dentro_de_edificio(mata.origin+Vector3(centro.x,0,centro.y)) or _en_puesto(mata.origin+Vector3(centro.x,0,centro.y)):continue
+		if _dentro_de_edificio(mata.origin+Vector3(centro.x,0,centro.y)) or _en_puesto(mata.origin+Vector3(centro.x,0,centro.y)) or _en_recorrido(mata.origin+Vector3(centro.x,0,centro.y)):continue
 		conservadas.append(mata)
 		tonos.append(tono)
 	if conservadas.is_empty():return
@@ -134,6 +142,11 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 	lote.visibility_range_end = alcance + LADO_DEL_LOTE
 	add_child(lote)
 	lote.set_instance_shader_parameter(&"alcance", alcance)
+
+func _en_recorrido(punto: Vector3) -> bool:
+	for recorrido: Dictionary in _recorridos:
+		if recorrido.limites.has_point(Vector2(punto.x,punto.z)) and recorrido.nodo.despeja_pasto_en(punto):return true
+	return false
 
 func _en_puesto(punto: Vector3) -> bool:
 	var plano := Vector2(punto.x,punto.z)

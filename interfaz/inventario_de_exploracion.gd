@@ -10,6 +10,7 @@ var retirar: Button
 var detalle: Label
 var secciones: TabContainer
 var pasivas: PanelPasivasGuerrero
+var consumibles: PanelConsumibles
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
@@ -110,6 +111,9 @@ func _ready() -> void:
 	pasivas.name = "Pasivas"
 	secciones.add_child(pasivas)
 	pasivas.aprendida.connect(func() -> void: actualizar(_jugador))
+	consumibles = PanelConsumibles.new()
+	consumibles.name = "Consumibles"
+	secciones.add_child(consumibles)
 	var cerrar_boton := Button.new()
 	cerrar_boton.text = "Cerrar · I / Esc"
 	cerrar_boton.pressed.connect(func() -> void: cerrar.emit())
@@ -148,8 +152,10 @@ func actualizar(jugador: Node3D) -> void:
 	pasivas.actualizar(jugador)
 	secciones.set_tab_title(2,"Pasivas · Elegir" if jugador.nivel_de_prueba >= 3 and estilo.pasiva_elegida().is_empty() else "Pasivas")
 	_actualizar_armas()
+	consumibles.actualizar(jugador)
 
 func abrir(jugador: Node3D) -> void:
+	consumibles.limpiar_aviso()
 	actualizar(jugador)
 	secciones.current_tab = 2 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
 
