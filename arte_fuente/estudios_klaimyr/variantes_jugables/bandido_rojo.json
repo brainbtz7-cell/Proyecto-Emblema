@@ -1,0 +1,12 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\bandido_rojo\\bandido_rojo.blend",
+  "sha256_fuente": "42aca83e70ba212671e8600558d6d2a92ad8f8a744078b72c7ec9a47ec713961",
+  "huesos": 25,
+  "caras_antes": 268603,
+  "caras_juego": 169217,
+  "vertices_sin_peso": 0,
+  "metodo_piel": "regional",
+  "perfil": "bandido_rojo",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

@@ -1,6 +1,6 @@
 # Proyecto Emblema — pendientes contrastados con el juego
 
-Actualizado: 2026-11-23. Implementación revisada: Godot 4.7.2, rama codex/revision-github-2026-11-22, carpeta EmblemaGodot-Revision.
+Actualizado: 2026-11-30 (frente de arte; otras filas conservan sus auditorías indicadas). Implementación revisada: Godot 4.7.2, rama codex/revision-github-2026-11-22, carpeta EmblemaGodot-Revision.
 
 Este es el tablero de continuidad. “Definido” significa que hay diseño suficiente para implementar; “parcial” significa que existe una versión incompleta o provisional; “decisión” requiere definición del creador. Un pendiente documentado no autoriza a inventar sus cifras, recompensas, identidades o arte. No significa que todo este tablero se vaya a implementar en una sola entrega.
 
@@ -130,10 +130,10 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | NAR-06 | Decisión | Nombre de los Primeros/Primigenios, motivos de rebelión y Separación, capacidades del Marcado y qué sabía en cada etapa. | M 12.1; BM/P |
 | NAR-07 | Decisión | Nombres/anatomía/cultura de aviarios costeros pacíficos y caprinos; destierro/remanente; desarrollo de razas bestiales de bosque, pradera y subsuelo. | M 12.1; RN |
 | NAR-08 | Reservado/desarrollo futuro | Zonas2–8: misiones, escenarios y distribución interna; preservar las capas de revelaciones sobre Oriente, Leviatán, expediciones y Marca. | M; ME; LG |
-| ART-01 | Parcial | Orejas cerradas y visibles desde atrás, con nervaduras y cráneo refinado (23/11). Sigue pendiente pulir proporciones, rig/animación, ropa y armas; mantener cola aprobada y materiales coherentes entre exploración/combate. | Decisiones del creador; BV |
-| ART-02 | Parcial | NPC costeros civiles/aviarios y caprinos de montaña según referencias; no sustituirlos por fauna o aviarios rapaces reservados. | M/BV/GA |
+| ART-01 | Parcial | Portavoz y doce bandidos tienen rigs/animación; hocicos acortados aprobados el 30/11. Mantener diferenciación, cola y materiales. Siguen pendientes retopología, UV, dedos, pesos/ropa y revisión de movimiento. | Decisiones del creador; BV; HOCICOS_KLAIMYR.md |
+| ART-02 | Parcial | Diez diseños costeros tienen copias articuladas, incluidos mercader/herrero ambientales. Otros civiles y caprinos de montaña pendientes; servicios de economía requieren sus decisiones. | M/BV/GA; HABITANTES_ANIMADOS.md; OFICIOS_COSTEROS.md |
 | ART-03 | Decisión/desarrollo | Aplicación exacta de la Marca de El Marcado, símbolos/emblemas y apariencia por cultura, sin reemplazar el símbolo aprobado. | BV/P |
-| ART-04 | Catálogo y Portavoz jugable en revisión | Robusto 12 aprobado visualmente; once bandidos restantes y Portavoz adaptados por sus referencias del ZIP correcto. El Portavoz ahora sustituye al protagonista por pedido expreso, con rig inicial, rostro triangular y melena larga; pendiente prueba del creador y pulido de pesos/dedos. Los otros diseños esperan revisión/optimización/rig antes de sustituir NPC. Ver PORTAVOZ_JUGABLE.md y CATALOGO_KLAIMYR_3D.md. | Pedido/aprobación explícitos del creador |
+| ART-04 | Integración para revisión | Trece diseños vigentes; Portavoz predeterminado, siete diseños comunes en ocho puntos y capitán ocre 11. Diez rigs nuevos completan doce bandidos animados con espada/tridente/manos vacías; élite y otros jefes listos en galería, sin asignación de encuentros/ficha. Pulido de pesos/dedos/ropa y retopología pendientes. | Elección explícita del creador; VARIANTES_KLAIMYR_ANIMADAS.md |
 | ART-05 | Parcial | Ambientación final de las etapas a partir de planos, con límites naturales, suelo legible y accesos despejados; importar solo assets autorizados y compatibles. | GA; fichas técnicas; pedidos previos |
 | ART-06 | Parcial | Sonidos de natación, fauna, ataques, descanso y entorno; mantener los existentes hasta contar con reemplazos autorizados. | Presentación del prototipo; BV |
 | ART-07 | Primera pasada cerrada | Definición, luz, contacto, suelo/agua, materiales de edificios y vegetación revisados. Seis vistas comparadas y rendimiento local orientativo. Modelos/ambientación finales siguen en ART-01/02/05. Ver MEJORA_GRAFICA_SALBRUMA.md. | Pedido del creador; presentación Godot aprobada |
@@ -159,3 +159,5 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 6. Compañeros, jefe regional y narrativa pendiente cuando estén disponibles sus escenarios y decisiones.
 
 Ningún elemento reservado se convierte automáticamente en una tarea inmediata. Las decisiones abiertas se revisan con el creador; los sistemas existentes no se rehacen para añadir contenido.
+
+Seguimiento ART-01/04, 30/11: verificadas las variantes con 189 comprobaciones y galería con 18; fuentes/mallas previas preservadas. Caleta y misiones conservan su ciclo. La medición del adorno al aparecer ya no depende del render; los diseños Anómalos canónicos de FAU-03 siguen pendientes. Ver VARIANTES_KLAIMYR_ANIMADAS.md.

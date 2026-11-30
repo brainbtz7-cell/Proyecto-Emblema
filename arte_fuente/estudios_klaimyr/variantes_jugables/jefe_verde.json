@@ -1,0 +1,12 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\jefe_verde\\jefe_verde.blend",
+  "sha256_fuente": "ac813aa55b86e69a4e2e6773df7c737bd4e7dd6e67e841034bc99da9427b32d2",
+  "huesos": 25,
+  "caras_antes": 235756,
+  "caras_juego": 141078,
+  "vertices_sin_peso": 0,
+  "metodo_piel": "difusion",
+  "perfil": "jefe_verde",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

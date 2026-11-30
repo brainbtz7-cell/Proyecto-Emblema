@@ -41,11 +41,11 @@ func correr() -> void:
 	jugador = current_scene.get_node("Jugador")
 	var grupo: Node3D = current_scene.get_node("Asaltantes")
 	verificar(grupo.get_child_count()==8,"ocho apariciones conservadas")
-	var rival: CharacterBody3D = grupo.get_child(0)
+	var rival: CharacterBody3D
 	for otro: CharacterBody3D in grupo.get_children():
 		otro.set_physics_process(false)
-		verificar(otro.get_node("Modelo") is FiguraBandidoRobusto,"robusto jugable instalado en cada asaltante")
-		if otro.global_position.distance_to(grupo.global_position)<rival.global_position.distance_to(grupo.global_position):rival = otro
+		verificar(otro.get_node("Modelo") is FiguraBandidoRobusto,"protocolo articulado instalado en cada asaltante")
+		if otro.modelo_visual.resource_path.ends_with("bandido_robusto_jugable.tscn"):rival = otro
 	modelo = rival.get_node("Modelo")
 	verificar(modelo.esqueleto!=null and modelo.esqueleto.get_bone_count()==24,"esqueleto completo de 24 huesos")
 	verificar(modelo.find_children("*","CollisionObject3D",true,false).is_empty(),"visual sin cuerpos físicos adicionales")

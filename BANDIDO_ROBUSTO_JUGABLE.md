@@ -64,3 +64,7 @@ Movimiento/cámara/agua y encargo de siete Uscita con entrega completos en GPU. 
 ## Hocico acortado · 30/11/2026
 
 El nuevo pedido explícito para todos los Klaimyr modifica el hocico del estudio y de la copia jugable sin reconstruirlos. Los hashes de preservación anteriores describen el antecedente previo a esta corrección autorizada. Pesos, rig, cuerpo, ropa, colores y golpe sin arma intactos; imágenes de referencia conservadas. Ver **HOCICOS_KLAIMYR.md**.
+
+## Reparto de comunes ampliado · 30/11/2026
+
+El creador elige continuar con variantes/animaciones. El robusto de manos vacías se conserva como diseño de los puntos 0 y 7 de Caleta; comparte las ocho apariciones con otros seis diseños, sin cambios de cápsulas/estadísticas/encargo. Sus mallas y animador no se regeneran. Las variantes con arma reutilizan su marcha/reacciones/derrota; la prueba del robusto ahora selecciona expresamente uno de sus puntos. Ver **VARIANTES_KLAIMYR_ANIMADAS.md**.

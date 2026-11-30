@@ -601,3 +601,11 @@ Se ve al aceptar La última marea tras entregar el rescate y acercarse a la ribe
 Actualizados todos los diseños vigentes, incluido el protagonista, el robusto y el capitán ocre. Se acorta la proyección de nariz/boca conservando sus diferencias, ancho facial, ojos, colores, equipo y animaciones. Cerrá y reabrí el acceso habitual → **Continuar**; no hace falta reiniciar ni cambiar misiones. Los otros diseños se ven en el catálogo habitual.
 
 La proporción queda configurable para revisión en arte_fuente/estudios_klaimyr/ajustes_hocicos.json. Comparaciones y fuentes en **HOCICOS_KLAIMYR.md**. Las referencias aprobadas se conservan; esta modificación posterior de las mallas fue pedida expresamente por el creador.
+
+## Asaltantes Klaimyr variados · 30/11/2026
+
+Los ocho asaltantes de Caleta muestran ahora siete diseños: robusto de manos vacías, naranja con tridente, ocre con espada, robusto con espada, verde esbelto, guerrera azul y rojo. Cada punto conserva su aspecto al continuar o descansar. Caminan, se cubren y atacan según el arma; las espadas cortan y los tridentes realizan estocadas. Las reglas del encuentro y sus premios se conservan. El capitán sigue siendo el jefe ocre.
+
+Reabrí el acceso habitual → **Continuar** y buscá Caleta al norte de Junco. E permite enfrentarlos; descansar repone los comunes derrotados. **Ver_Klaimyr_Animados.cmd**, dentro del proyecto, abre una galería sin guardado: ←/→ cambia diseño; W marcha, G guardia, J ataque, K impacto, L derrota y R restaura. Incluye los otros jefes/élite preparados, todavía sin encuentro asignado.
+
+**Provisional:** reparto visual de los comunes, presentación de animaciones y pesos; retopología/dedos/ropa final pendientes. No se agregan fichas humanas v2, estadísticas ni botín por el arma visual. Edición y pruebas en **VARIANTES_KLAIMYR_ANIMADAS.md**.

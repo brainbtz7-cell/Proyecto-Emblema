@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/jefe_ocre_jugable.tscn" id="modelo"]
 [node name="CapitanKlaimyr" instance=ExtResource("asaltante")]
 nombre_de_combate = "Capitán Klaimyr"
+alternar_disenos = false
 modelo_visual = ExtResource("modelo")
 experiencia_incluida_en_hito = true
 estilo_de_combate = 3

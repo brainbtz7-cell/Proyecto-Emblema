@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CatalogoVariantesKlaimyr" format=3]
+[ext_resource type="Script" path="res://personajes/catalogo_variantes_klaimyr.gd" id="catalogo"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/bandido_robusto_jugable.tscn" id="v0"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn" id="v1"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.tscn" id="v2"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn" id="v3"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_verde_esbelto.tscn" id="v4"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/guerrera_azul.tscn" id="v5"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_rojo.tscn" id="v6"]
+
+[resource]
+script = ExtResource("catalogo")
+disenos = Array[PackedScene]([ExtResource("v0"),ExtResource("v1"),ExtResource("v2"),ExtResource("v3"),ExtResource("v4"),ExtResource("v5"),ExtResource("v6"),ExtResource("v0")])

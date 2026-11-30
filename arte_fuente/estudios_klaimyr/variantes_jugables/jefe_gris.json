@@ -1,0 +1,12 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\jefe_gris\\jefe_gris.blend",
+  "sha256_fuente": "97e757d6393b9410cf644709ada13603bf4b7bb1e17e3a7f34e9ac3db0f4465b",
+  "huesos": 25,
+  "caras_antes": 214156,
+  "caras_juego": 129016,
+  "vertices_sin_peso": 0,
+  "metodo_piel": "difusion",
+  "perfil": "jefe_gris",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

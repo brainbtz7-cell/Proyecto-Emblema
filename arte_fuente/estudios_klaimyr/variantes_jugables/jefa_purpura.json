@@ -1,0 +1,12 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\jefa_purpura\\jefa_purpura.blend",
+  "sha256_fuente": "842245377e2c777a8d05d6e9de640edfb58007c760d9b0fd710e51baa7c4901b",
+  "huesos": 25,
+  "caras_antes": 133586,
+  "caras_juego": 74468,
+  "vertices_sin_peso": 0,
+  "metodo_piel": "regional",
+  "perfil": "jefa_purpura",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

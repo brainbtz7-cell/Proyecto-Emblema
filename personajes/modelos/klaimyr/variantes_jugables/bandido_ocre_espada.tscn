@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://personajes/figura_klaimyr_armado.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.glb" id="modelo"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+caja_visual_de_referencia = AABB(-1.20846402,0.01171280,-0.42348409,1.80435637,2.06939001,1.23692257)
+arma_visual = 1
+[node name="Visual" parent="." instance=ExtResource("modelo")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.92,0.92,0.92)

@@ -52,3 +52,7 @@ Movimiento/cámara/agua y encargo Uscita con ocho encuentros y entrega completad
 ## Hocico acortado · 30/11/2026
 
 El nuevo pedido del creador para todos los Klaimyr incluye al capitán. Actualizados el estudio ocre y su copia articulada sin regenerar el rig ni los pesos del tridente/manos. La referencia de imagen permanece intacta; el hash de fuente citado arriba corresponde a la versión previa a este pedido. La ficha JSON jugable contiene ahora el hash de la fuente actual. Ver **HOCICOS_KLAIMYR.md**.
+
+## Animador de armas compartido · 30/11/2026
+
+La ampliación de variantes extrae los gestos a FiguraKlaimyrArmado. FiguraCapitanOcre conserva su identidad, tridente, agarre anterior y reglas, y queda excluido del reparto común. Los otros jefes están solo preparados en la galería. Fuente y GLB del capitán no se regeneran. Ver **VARIANTES_KLAIMYR_ANIMADAS.md**.

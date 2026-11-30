@@ -88,6 +88,9 @@ static func _cristales(modelo: Node3D) -> Node3D:
 
 
 static func _caja_del_modelo(modelo: Node3D) -> AABB:
+	if modelo.has_method("caja_visual_en_reposo"):
+		var referencia: AABB = modelo.caja_visual_en_reposo()
+		if referencia.size.length_squared()>0:return referencia
 	var caja := AABB()
 	var primera := true
 	var inversa := modelo.global_transform.affine_inverse()

@@ -90,3 +90,7 @@ Nueva solicitud: comparar con su diseño y definir el modelo de Blender. El Port
 ## Hocicos más cortos · 30/11/2026
 
 El creador pide reducirlos en todos los diseños, incluido el Portavoz. Actualizados los trece nativos/GLB del catálogo y las copias de juego del robusto, capitán y protagonista. Las menciones anteriores a conservar las mallas describen su estado histórico: esta modificación de forma está autorizada por el nuevo pedido. Imágenes aprobadas intactas. Configuración compartida, continuidad del perfil, comparaciones y pruebas en **HOCICOS_KLAIMYR.md**.
+
+## Copias animadas completas de bandidos · 30/11/2026
+
+Las diez variantes pendientes ya tienen copias con rig y animación por arma, además del robusto y el capitán existentes. **Ver_Klaimyr_Animados.cmd** permite ensayar sus doce figuras enemigas; el catálogo estático conserva las trece fuentes, incluido el Portavoz. Siete diseños comunes se reparten por Caleta; otros jefes/élite esperan asignación. No se reconstruyeron las anatomías ni se sobrescribieron las fuentes aprobadas. Ver **VARIANTES_KLAIMYR_ANIMADAS.md**.

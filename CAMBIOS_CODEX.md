@@ -281,3 +281,13 @@ Por pedido explícito se modifican los trece diseños actuales y las tres export
 No cambian animadores, mecánicas, cámara, misiones, equipo, escenas grandes o project.godot. Las referencias de imagen permanecen intactas; las fuentes aprobadas previas cambian ahora por autorización del creador. Ver HOCICOS_KLAIMYR.md. Sin assets externos ni push.
 
 Cierre verificado: 105 controles nativos, catálogo 109/109, Portavoz 50/50, robusto 27/27 y capitán 36/36; movimiento/cámara/agua y encargo Uscita con ocho encuentros/entrega completos en GPU, salida 0. Importación y lanzador correctos, sin errores/advertencias del motor en estas pruebas. Referencias PNG intactas 13/13; partida personal intacta. Capturas/registros en ../HocicosKlaimyr.
+
+## 30/11/2026 · Variantes Klaimyr y animaciones por arma
+
+Diez copias nuevas con rig a partir de sus estudios actuales. Preparador compartido adaptado a colas/alturas/indumentaria y espada; alternativa regional en tres pieles sin solución de difusión, evitando arrastre de vientre por brazos. Animador espada/tridente común reutiliza marcha, reacciones, derrota y protocolo de contacto. El capitán mantiene su clase/agarre y diseño ocre.
+
+Reparto estable de siete diseños en los ocho puntos de Caleta, sin consumir azar ni cambiar datos/reglas de manada o guardado; mismas estadísticas/recompensas y emboscada por claves únicas. Otros jefes/élite preparados para la galería, sin encuentros inventados. Galería animada y acceso propios; catálogo estático conservado. El actualizador de hocicos incluye las nuevas copias para ajustes posteriores.
+
+Informe VARIANTES_KLAIMYR_ANIMADAS.md. Sin cambios de escenas grandes, project.godot, Documento Maestro, modelos fuente o partida personal; sin assets externos ni push.
+
+Cierre verificado de variantes: 189/189 nuevas y 18/18 de galería, robusto 27/27, capitán 36/36, catálogo 109/109, Caleta/audio 54/54 y desbloqueos 369/369. Movimiento y Uscita/entrega completos; importación y accesos correctos. Se corrige la medición temprana de piel del adorno Anómalo mediante caja de referencia en los doce visuales; las pruebas nuevas no presentan errores. Advertencia headless heredada de cuatro ObjectDB documentada. Fuentes, referencias y mallas anteriores intactas; partida personal intacta. Capturas/logs en ../VariantesKlaimyr. Sin push.

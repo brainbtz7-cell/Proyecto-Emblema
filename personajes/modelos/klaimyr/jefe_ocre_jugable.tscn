@@ -3,5 +3,6 @@
 [ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/jefe_ocre_jugable.glb" id="modelo"]
 [node name="Modelo" type="Node3D"]
 script = ExtResource("figura")
+caja_visual_de_referencia = AABB(-1.31354785,0.00991439,-0.47123274,2.08477038,2.09923555,1.38403586)
 [node name="Visual" parent="." instance=ExtResource("modelo")]
 rotation = Vector3(0, 3.14159265, 0)

@@ -1,0 +1,11 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\bandido_naranja_tridente\\bandido_naranja_tridente.blend",
+  "sha256_fuente": "cb38f3ce4d0da1d2064856469640722399b06402d37b51749bc429c829179cec",
+  "huesos": 25,
+  "caras_antes": 206816,
+  "caras_juego": 124095,
+  "vertices_sin_peso": 0,
+  "perfil": "bandido_naranja_tridente",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

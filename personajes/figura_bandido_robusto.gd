@@ -11,6 +11,8 @@ extends Node3D
 @export var balanceo_cola := .07
 ## Intensidad del gesto visual, sin modificar daño ni alcance.
 @export var amplitud_golpe := 1.0
+## Límites locales de la malla en reposo, para adornos sin depender del render al aparecer.
+@export var caja_visual_de_referencia := AABB()
 
 var esqueleto: Skeleton3D
 var _huesos: Dictionary[String,int] = {}
@@ -27,6 +29,9 @@ var _esquiva := 0.0
 var _caida := 0.0
 var _accion: Tween
 var _reaccion: Tween
+
+func caja_visual_en_reposo() -> AABB:
+	return caja_visual_de_referencia
 
 func _ready() -> void:
 	var encontrados := find_children("*","Skeleton3D",true,false)

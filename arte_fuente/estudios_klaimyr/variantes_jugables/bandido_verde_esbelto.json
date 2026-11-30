@@ -1,0 +1,11 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\bandido_verde_esbelto\\bandido_verde_esbelto.blend",
+  "sha256_fuente": "b7dc0bd074c63a3caae6064b5225d529f92903546dae701d60ee950534108a3e",
+  "huesos": 25,
+  "caras_antes": 163958,
+  "caras_juego": 100658,
+  "vertices_sin_peso": 0,
+  "perfil": "bandido_verde_esbelto",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

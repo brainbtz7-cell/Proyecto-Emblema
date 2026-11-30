@@ -1,0 +1,12 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\guerrera_azul\\guerrera_azul.blend",
+  "sha256_fuente": "29af77a7fad3f7ab76fb729fb734bf2c974a82ab6b87ebc710644adae39761cd",
+  "huesos": 25,
+  "caras_antes": 137719,
+  "caras_juego": 76827,
+  "vertices_sin_peso": 0,
+  "metodo_piel": "regional",
+  "perfil": "guerrera_azul",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

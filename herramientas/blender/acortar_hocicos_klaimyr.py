@@ -144,8 +144,15 @@ def ejecutar():
         resultados.append(actualizar({'id':ident+'_jugable',
             'nativo':f'res://arte_fuente/estudios_klaimyr/{ident}_jugable.blend',
             'modelo':f'res://personajes/modelos/klaimyr/{ident}_jugable.glb','perfil':perfil},True))
+    for dato in catalogo:
+        ident=dato['id']
+        nativo=RAIZ/f'arte_fuente/estudios_klaimyr/variantes_jugables/{ident}.blend'
+        if not nativo.exists():continue
+        resultados.append(actualizar({'id':ident+'_animado',
+            'nativo':'res://'+nativo.relative_to(RAIZ).as_posix(),
+            'modelo':f'res://personajes/modelos/klaimyr/variantes_jugables/{ident}.glb','perfil':dato['perfil']},True))
     (SALIDA/'auditoria.json').write_text(json.dumps(resultados,ensure_ascii=False,indent=2),encoding='utf-8')
-    print('HOCICOS_KLAIMYR_FINAL',len(resultados),'nativos; 16 GLB; controles correctos',flush=True)
+    print('HOCICOS_KLAIMYR_FINAL',len(resultados),'nativos;',len(resultados)+1,'GLB; controles correctos',flush=True)
 
 
 if __name__=='__main__':ejecutar()

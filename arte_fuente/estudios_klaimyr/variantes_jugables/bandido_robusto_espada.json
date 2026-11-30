@@ -1,0 +1,11 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\bandido_robusto_espada\\bandido_robusto_espada.blend",
+  "sha256_fuente": "b677ea2c5921496971afb46b3eba1d00a025118440be9b408b1da3e71f830093",
+  "huesos": 25,
+  "caras_antes": 261325,
+  "caras_juego": 165242,
+  "vertices_sin_peso": 0,
+  "perfil": "bandido_robusto_espada",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

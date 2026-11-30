@@ -35,6 +35,7 @@ def preparar(fuente, destino, exportacion, nombre_raiz, identidad, perfil=None):
             if direccion:
                 if nombre.startswith(('Brazo','Antebrazo','Mano')):v.x *= perfil['brazos_pos']
                 elif nombre.startswith(('Muslo','Pierna','Pie')):v.x *= perfil['piernas_sep']
+                elif nombre.startswith('Cola'):v=direccion.cola(v)
                 v = direccion.punto(v, True)
             return v
         huesos[nombre] = (adaptar(a),adaptar(b),padre)
@@ -52,7 +53,7 @@ def preparar(fuente, destino, exportacion, nombre_raiz, identidad, perfil=None):
         hueso('Pie'+sufijo,c,(lado*.71,-.69,.14),'Pierna'+sufijo)
     cola = [(0,.30,1.68),(0,.77,1.38),(.22,1.25,1.09),(.63,1.63,.91),(1.11,1.80,.89),(1.55,1.81,1.01),(1.94,1.78,1.17)]
     for i in range(len(cola)-1):hueso('Cola'+str(i),cola[i],cola[i+1],'Pelvis' if i==0 else 'Cola'+str(i-1))
-    if perfil and perfil.get('arma') == 'tridente':
+    if perfil and perfil.get('arma') in ['tridente','espada']:
         # Agarre en el asta a la altura de la mano derecha del estudio.
         a = direccion.punto(Vector((-1.18*perfil['brazos_pos'],-.29,1.70)))
         huesos['Arma'] = (a, a+Vector((0,0,.25)), 'Raiz')
@@ -75,7 +76,10 @@ def preparar(fuente, destino, exportacion, nombre_raiz, identidad, perfil=None):
         t=max(0,min(1,(q-a).dot(eje)/eje.length_squared))
         return (q-a-eje*t).length
 
+    def alto(z):return direccion.alto(z) if direccion else z
+
     sin_peso=0
+    metodo_piel='difusion'
     for objeto in piezas:
         if objeto.name == 'Cuerpo_organico':
             # Difusión de pesos sobre la piel conectada: evita arrastrar el vientre con el antebrazo.
@@ -90,20 +94,26 @@ def preparar(fuente, destino, exportacion, nombre_raiz, identidad, perfil=None):
             objeto.matrix_world=transformacion_original
             bpy.context.view_layer.update()
             vacios=sum(1 for v in objeto.data.vertices if not v.groups or sum(g.weight for g in v.groups)<.001)
-            if vacios:raise RuntimeError(f'La piel tiene {vacios} vertices sin peso; no exportar')
-            continue
+            if not vacios:continue
+            # Algunas siluetas estrechas no admiten difusión. Se asignan regiones anatómicas,
+            # sin dejar vértices libres ni acercar el vientre a los huesos de los brazos.
+            metodo_piel='regional'
+            objeto.vertex_groups.clear()
+            for modificador in list(objeto.modifiers):
+                if modificador.type=='ARMATURE':objeto.modifiers.remove(modificador)
         matriz=raiz.matrix_world.inverted()@objeto.matrix_world
         for nombre in huesos:objeto.vertex_groups.new(name=nombre)
         nombre=objeto.name
         centro=sum(((matriz@v.co).x for v in objeto.data.vertices))/max(1,len(objeto.data.vertices))
         sufijo_objeto='Derecho' if centro<0 else 'Izquierdo'
         rigido=None
-        if nombre.startswith(('Cresta','Ojo_','Iris_','Pupila_')):rigido='Cabeza'
+        if nombre.startswith(('Cresta','Corona','Ojo_','Iris_','Pupila_')):rigido='Cabeza'
         elif nombre.startswith('Aleta de antebrazo'):rigido='Antebrazo'+sufijo_objeto
         elif nombre.startswith(('Garra de mano','Garra de pulgar')):rigido='Mano'+sufijo_objeto
         elif nombre.startswith('Garra del pie'):rigido='Pie'+sufijo_objeto
-        elif 'tridente' in nombre and 'Arma' in huesos:rigido='Arma'
+        elif ('tridente' in nombre or 'espada' in nombre) and 'Arma' in huesos:rigido='Arma'
         elif nombre.startswith('Equipo_Chaleco') or (perfil and nombre.startswith('Equipo_Broche del chaleco')):rigido='Torax'
+        elif perfil and nombre.startswith(('Equipo_Tahal','Equipo_Hebilla tahal','Equipo_Banda pectoral','Equipo_Tirante pectoral','Equipo_Pañuelo')):rigido='Torax'
         elif perfil and nombre.startswith('Equipo_Hombrera'):rigido='Brazo'+sufijo_objeto
         elif nombre.startswith('Equipo_') and not (perfil and nombre.startswith('Equipo_Pantalon')):rigido='Pelvis'
         for v in objeto.data.vertices:
@@ -112,10 +122,10 @@ def preparar(fuente, destino, exportacion, nombre_raiz, identidad, perfil=None):
             else:
                 sufijo='Derecho' if q.x<0 else 'Izquierdo'
                 if perfil and nombre.startswith('Equipo_Pantalon'):candidatos=['Muslo'+sufijo_objeto,'Pierna'+sufijo_objeto,'Pelvis']
-                elif (q.y>.48 and q.z<2.12) or abs(q.x)>1.65:candidatos=['Cola'+str(i) for i in range(6)]
-                elif q.z>3.50:candidatos=['Cuello','Cabeza']
-                elif (abs(q.x)>.90 and q.z>1.20) or (abs(q.x)>.58 and q.z>1.95):candidatos=['Brazo'+sufijo,'Antebrazo'+sufijo,'Mano'+sufijo,'Torax']
-                elif q.z<1.83:candidatos=['Muslo'+sufijo,'Pierna'+sufijo,'Pie'+sufijo,'Pelvis']
+                elif (q.y>.48 and q.z<alto(2.12)) or abs(q.x)>1.65:candidatos=['Cola'+str(i) for i in range(6)]
+                elif q.z>alto(3.50):candidatos=['Cuello','Cabeza']
+                elif ((abs(q.x)>.90*(perfil['brazos_pos'] if perfil else 1) and q.z>alto(1.20)) or (abs(q.x)>.58*(perfil['brazos_pos'] if perfil else 1) and q.z>alto(2.72 if nombre=='Cuerpo_organico' else 1.95))) and not (nombre=='Cuerpo_organico' and q.y<-.45 and q.z<alto(2.72)):candidatos=['Brazo'+sufijo,'Antebrazo'+sufijo,'Mano'+sufijo,'Torax']
+                elif q.z<alto(1.83):candidatos=['Muslo'+sufijo,'Pierna'+sufijo,'Pie'+sufijo,'Pelvis']
                 else:candidatos=['Pelvis','Columna','Torax','Cuello','Cabeza']
                 cercanos=sorted((distancia(q,n),n) for n in candidatos)[:3]
                 minimo=cercanos[0][0]
@@ -138,6 +148,6 @@ def preparar(fuente, destino, exportacion, nombre_raiz, identidad, perfil=None):
     bpy.ops.export_scene.gltf(**argumentos)
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(destino))
-    resumen={'fuente':str(fuente.relative_to(RAIZ)),'sha256_fuente':hashlib.sha256(fuente.read_bytes()).hexdigest(),'huesos':len(huesos),'caras_antes':antes,'caras_juego':sum(len(o.data.polygons) for o in piezas),'vertices_sin_peso':sin_peso,'perfil':perfil.get('id') if perfil else 'bandido_robusto', 'animaciones':'Procedurales en Godot; no son clips horneados','estado':'Integracion de prueba; retopologia y pulido de pesos pendientes'}
+    resumen={'fuente':str(fuente.relative_to(RAIZ)),'sha256_fuente':hashlib.sha256(fuente.read_bytes()).hexdigest(),'huesos':len(huesos),'caras_antes':antes,'caras_juego':sum(len(o.data.polygons) for o in piezas),'vertices_sin_peso':sin_peso,'metodo_piel':metodo_piel,'perfil':perfil.get('id') if perfil else 'bandido_robusto', 'animaciones':'Procedurales en Godot; no son clips horneados','estado':'Integracion de prueba; retopologia y pulido de pesos pendientes'}
     destino.with_suffix('.json').write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
     print('KLAIMYR_JUGABLE',json.dumps(resumen,ensure_ascii=False),flush=True)

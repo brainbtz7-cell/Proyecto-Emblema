@@ -1,0 +1,11 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\elite_oscuro\\elite_oscuro.blend",
+  "sha256_fuente": "f58986196f271cbaf7a1a9307c4e6545fca80bdde5b98629d342b619a87bed0b",
+  "huesos": 25,
+  "caras_antes": 206816,
+  "caras_juego": 124091,
+  "vertices_sin_peso": 0,
+  "perfil": "elite_oscuro",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://personajes/figura_klaimyr_armado.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/jefe_verde.glb" id="modelo"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+caja_visual_de_referencia = AABB(-1.20846402,0.00916493,-0.43355943,1.95628871,1.99956299,1.28102223)
+arma_visual = 0
+agarre_de_combate = Vector3(-0.06,1.34,-0.25)
+avance_tridente = 0.12
+separacion_manos = 0.20
+agarre_secundario_delante = true
+[node name="Visual" parent="." instance=ExtResource("modelo")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.92,0.92,0.92)

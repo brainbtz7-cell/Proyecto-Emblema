@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://personajes/figura_klaimyr_armado.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.glb" id="modelo"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+caja_visual_de_referencia = AABB(-1.20846402,0.00924409,-0.43347493,1.86297876,1.85975575,1.27325379)
+arma_visual = 1
+guardia_espada = Vector3(0.30,1.35,-0.34)
+anticipacion_espada = Vector3(0.38,1.45,-0.25)
+final_espada = Vector3(0.12,1.25,-0.42)
+guardia_mano_libre = Vector3(-0.36,1.32,-0.34)
+[node name="Visual" parent="." instance=ExtResource("modelo")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.92,0.92,0.92)

@@ -43,3 +43,7 @@ Es un ajuste de forma del prototipo. Retopología/UV finales y pulido de pesos/d
 Las fuentes y fichas de procedencia reflejan el ajuste nuevo; las animaciones y la partida personal conservan su estado. Los registros están en ../HocicosKlaimyr.
 
 Cierre verificado: 105 controles nativos, catálogo 109/109, Portavoz 50/50, robusto 27/27 y capitán 36/36; movimiento/cámara/agua y encargo Uscita con ocho encuentros/entrega completos en GPU, salida 0. Importación y lanzador correctos, sin errores/advertencias del motor en estas pruebas. Referencias PNG intactas 13/13; partida personal intacta. Capturas/registros en ../HocicosKlaimyr.
+
+## Continuidad con las variantes animadas · 30/11/2026
+
+Las diez copias articuladas posteriores heredan los hocicos ya aprobados de sus fuentes. El actualizador también las incluye para futuras correcciones; el conjunto pasa a 25 nativos y 26 GLB contando catálogos y copias de juego. Este cambio de herramienta no vuelve a modificar los hocicos actuales. Ver **VARIANTES_KLAIMYR_ANIMADAS.md**.

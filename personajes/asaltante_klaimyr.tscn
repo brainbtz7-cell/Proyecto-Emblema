@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://fauna/criatura_de_prueba.gd" id="criatura"]
+[ext_resource type="Script" path="res://personajes/asaltante_klaimyr.gd" id="criatura"]
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
 [ext_resource type="PackedScene" path="res://efectos/polvo.tscn" id="polvo"]
 [ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]

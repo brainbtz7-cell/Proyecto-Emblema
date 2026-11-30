@@ -1,0 +1,11 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\bandido_ocre_espada\\bandido_ocre_espada.blend",
+  "sha256_fuente": "a53d7dacb4c2b09e1905978d869fef0d973bac2b92a44f1c0439172e5731c6a8",
+  "huesos": 25,
+  "caras_antes": 212961,
+  "caras_juego": 135073,
+  "vertices_sin_peso": 0,
+  "perfil": "bandido_ocre_espada",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}
