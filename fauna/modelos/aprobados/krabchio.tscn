@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/krabchio.glb" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 2
+largo_paso = 0.18
+[node name="Visual" parent="." instance=ExtResource("visual")]

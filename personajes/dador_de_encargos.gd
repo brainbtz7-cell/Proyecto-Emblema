@@ -98,16 +98,21 @@ func _al_hablar(jugador: Jugador) -> void:
 		Encargos.Estado.ACTIVO:
 			await dialogo.decir("", "%s: %d de %d." % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad])
 		Encargos.Estado.CUMPLIDO:
-			var cadena: CadenaDeEncargos = preload("res://encargos/cadenas/puerto_junco.tres")
-			var anteriores := Encargos.ofertas_de(cadena)
+			var cadena: CadenaDeEncargos = Encargos.cadena_de(encargo)
+			var anteriores := Encargos.ofertas_habilitadas()
 			Encargos.entregar(encargo)
 			var nuevas := PackedStringArray()
-			for oferta: Encargo in Encargos.ofertas_de(cadena):
+			for oferta: Encargo in Encargos.ofertas_habilitadas():
 				if oferta not in anteriores:nuevas.append("%s · %s" % [oferta.titulo,oferta.entregar_a])
 			var aviso := "Encargo completado: %s." % encargo.titulo
 			if not encargo.cierre.is_empty():
 				aviso += "\n" + encargo.cierre
 			if not nuevas.is_empty():aviso += "\nNuevos encargos: " + "; ".join(nuevas) + ". Consultá el diario con Tab."
+			elif cadena!=null and not Encargos.cadena_completa(cadena):
+				var disponibles := Encargos.ofertas_de(cadena)
+				if not disponibles.is_empty():
+					aviso += "\nTodavía hay encargos disponibles en %s. Consultá el diario con Tab para saber con quién hablar."%cadena.nombre
+				else:aviso += "\nEntregá también los encargos en curso del pueblo para habilitar la siguiente tanda."
 			await dialogo.decir("", aviso)
 	dialogo.cerrar()
 

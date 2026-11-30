@@ -1,0 +1,41 @@
+{
+  "archivo_del_creador": "Emblema_Imagenes_Desde_2026-10-05_Completo.zip",
+  "modelos": [
+    {
+      "id": "uscita",
+      "huesos": 16,
+      "mallas": 63,
+      "vertices": 6350,
+      "original": "01_Fauna_Toon/Gacela costera estilizada en cuatro vistas.png",
+      "sha256": "aba6b170d0d6b3855f9251c3430a73a1a7d6684f602e3123b48207a8fdbbafc7",
+      "estado": "Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable"
+    },
+    {
+      "id": "escarion",
+      "huesos": 17,
+      "mallas": 89,
+      "vertices": 5613,
+      "original": "01_Fauna_Toon/Escarión en estilo toon 3D.png",
+      "sha256": "39ed602a6a20652eb3cc30e8784d65ae76b9e58d00fd737d81fda1f4a20574f0",
+      "estado": "Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable"
+    },
+    {
+      "id": "krabchio",
+      "huesos": 23,
+      "mallas": 157,
+      "vertices": 21328,
+      "original": "01_Fauna_Toon/Krabchio cristalino en estilo toon 3D.png",
+      "sha256": "8a0f8aa867b8e5cd9d284d65523e298d7a14c1871b9f14492f28c26503adeb33",
+      "estado": "Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable"
+    },
+    {
+      "id": "desgarracarnes",
+      "huesos": 16,
+      "mallas": 115,
+      "vertices": 7590,
+      "original": "01_Fauna_Toon/Desgarracarnes en estilo toon 3D.png",
+      "sha256": "0f509932307e1e3663b235ccf20d673db3b40c4825f6cefa5bddfc764faf4e6c",
+      "estado": "Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable"
+    }
+  ]
+}

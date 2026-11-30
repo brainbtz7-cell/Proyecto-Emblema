@@ -3,6 +3,8 @@
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
 [ext_resource type="Resource" path="res://nucleo/combate/escarion_prueba.tres" id="ficha"]
 
+[ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/escarion.tscn" id="visual_aprobado"]
+
 [sub_resource type="ShaderMaterial" id="piedra"]
 shader = ExtResource("toon")
 shader_parameter/color = Color(0.53, 0.39, 0.25, 1)
@@ -10,6 +12,7 @@ shader_parameter/color = Color(0.53, 0.39, 0.25, 1)
 shader = ExtResource("toon")
 shader_parameter/color = Color(0.70, 0.55, 0.34, 1)
 [node name="Escarion" instance=ExtResource("base")]
+modelo_visual = ExtResource("visual_aprobado")
 ficha_de_combate = ExtResource("ficha")
 nombre_de_combate = "Escarión"
 [node name="Tronco" parent="Modelo"]

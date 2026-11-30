@@ -7,6 +7,8 @@
 
 [ext_resource type="Resource" path="res://nucleo/combate/krabchio_prueba.tres" id="ficha"]
 
+[ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/krabchio.tscn" id="visual_aprobado"]
+
 [sub_resource type="ShaderMaterial" id="mat_caparazon"]
 shader = ExtResource("toon")
 shader_parameter/color = Color(0.48, 0.57, 0.61, 1)
@@ -102,6 +104,7 @@ radial_segments = 5
 collision_layer = 8
 collision_mask = 19
 script = ExtResource("animal")
+modelo_visual = ExtResource("visual_aprobado")
 ficha_de_combate = ExtResource("ficha")
 nombre_de_combate = "Krabchio"
 vida_de_combate = 11

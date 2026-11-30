@@ -96,8 +96,9 @@ func _correr() -> void:
 	var copia := krabchio.crear()
 	copia.patron.clear()
 	comprobar(krabchio.patron.size() == 3, "encuentros no mutan el recurso compartido")
-	var escena: Node3D = load("res://mundo/salbruma/salbruma.tscn").instantiate()
-	root.add_child(escena)
+	change_scene_to_file("res://mundo/salbruma/salbruma.tscn")
+	await scene_changed
+	var escena := current_scene as Node3D
 	await esperar(45)
 	panel = root.get_node("Interfaz").combate
 	jugador = escena.get_node("Jugador")

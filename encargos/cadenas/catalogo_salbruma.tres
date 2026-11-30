@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CatalogoDeCadenas" format=3]
+[ext_resource type="Script" path="res://nucleo/catalogo_de_cadenas.gd" id="catalogo"]
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="junco"]
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_albor.tres" id="albor"]
+[resource]
+script = ExtResource("catalogo")
+cadenas = Array[Resource]([ExtResource("junco"), ExtResource("albor")])

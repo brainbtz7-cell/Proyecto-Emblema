@@ -57,3 +57,7 @@ El gestor conserva las misiones antiguas ya aceptadas aunque una versión anteri
 `herramientas/prueba_desbloqueos_misiones.gd`: **369 comprobaciones sin fallos**, incluyendo tandas, rechazo de aceptar/contar misiones bloqueadas, interfaz, Nueva partida, continuación, anuncio único de La Voz y compatibilidad histórica. Usa archivos temporales distintos de la partida personal.
 
 El resultado de la auditoría no requiere cambios de lógica de misiones. Para ver el estado durante la partida: **Tab → Diario**. Las ofertas habilitadas se distinguen de lo ya aceptado; los títulos futuros bloqueados no se revelan en el diario.
+
+## Presentación ampliada posterior · 29/11/2026
+
+La revisión de población incorpora un catálogo común para Junco y Albor: el diario presenta las ofertas actualmente habilitadas de ambas regiones y los avisos tras una entrega indican el nuevo contacto. No se modificó la secuencia de esta tabla, no hay autoaceptación y continuar no repite avisos. Se corrigió el apoyo de habitantes que tomaba como suelo la barrera técnica de Albor. Ver `POBLACION_Y_PROGRESION_SALBRUMA.md` para figuras, fauna, pruebas y capturas de esa tanda.

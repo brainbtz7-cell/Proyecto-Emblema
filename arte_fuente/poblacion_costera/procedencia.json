@@ -1,0 +1,50 @@
+{
+  "archivo_del_creador": "Emblema_Imagenes_Desde_2026-10-05_Completo.zip",
+  "modelos": [
+    {
+      "id": "lider_albor",
+      "huesos": 0,
+      "mallas": 11,
+      "vertices": 9144,
+      "original": "04_Personajes_y_Habitantes/Líder albatros de Puerto Albor.png",
+      "sha256": "7a64f77fc531b5c1779144e7dbc775768291f7b29ad09452175c4de743f69284",
+      "estado": "Adaptación 3D nueva para revisión; oficios civiles provisionales, sin nombres nuevos"
+    },
+    {
+      "id": "anciano",
+      "huesos": 0,
+      "mallas": 11,
+      "vertices": 9472,
+      "original": "04_Personajes_y_Habitantes/Albatros anciano de túnica rústica.png",
+      "sha256": "f18caab1363d4198e2ab28d6c33ca159c0bf9ec9a1f369886e5e9130ddc983f5",
+      "estado": "Adaptación 3D nueva para revisión; oficios civiles provisionales, sin nombres nuevos"
+    },
+    {
+      "id": "salvia",
+      "huesos": 0,
+      "mallas": 10,
+      "vertices": 8294,
+      "original": "04_Personajes_y_Habitantes/Albatros humanoide de vestido salvia.png",
+      "sha256": "7385766cd5cf1cb912bf5e78a75efd6aec29491de8f14f9d7a6736cd6f4e3d6f",
+      "estado": "Adaptación 3D nueva para revisión; oficios civiles provisionales, sin nombres nuevos"
+    },
+    {
+      "id": "civil_gris",
+      "huesos": 0,
+      "mallas": 10,
+      "vertices": 8344,
+      "original": "04_Personajes_y_Habitantes/Albatros civil de plumaje gris.png",
+      "sha256": "4d4ade54cbe0b6f50be5a02c9f850ffdc0167ddf7ad96bb543b78752668c4f3b",
+      "estado": "Adaptación 3D nueva para revisión; oficios civiles provisionales, sin nombres nuevos"
+    },
+    {
+      "id": "mostaza",
+      "huesos": 0,
+      "mallas": 10,
+      "vertices": 9280,
+      "original": "04_Personajes_y_Habitantes/Albatros humano de chaleco mostaza.png",
+      "sha256": "4e05ce6a0bf47f90109c535c1dce1a4318abed009f5fdfd04dac996395da9e15",
+      "estado": "Adaptación 3D nueva para revisión; oficios civiles provisionales, sin nombres nuevos"
+    }
+  ]
+}

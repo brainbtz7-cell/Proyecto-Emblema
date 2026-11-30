@@ -27,20 +27,27 @@ static func _recolorear(modelo: Node3D, giro_de_tono: float) -> void:
 	for nodo in modelo.find_children("*", "MeshInstance3D", true, false):
 		var malla := nodo as MeshInstance3D
 		var original := _material_de(malla)
-		var shader := original as ShaderMaterial
-		if shader == null or shader.get_shader_parameter("color") == null:
-			continue
-		# Varias partes comparten material: se cambia una sola vez cada uno.
-		var nuevo: ShaderMaterial = ya_cambiados.get(original)
+		if original == null:continue
+		var nuevo: Material = ya_cambiados.get(original)
 		if nuevo == null:
-			nuevo = shader.duplicate()
-			var color: Color = shader.get_shader_parameter("color")
-			var tono := fposmod(color.h + giro_de_tono, 1.0)
-			color = Color.from_hsv(tono, clampf(color.s * 1.35 + 0.12, 0.0, 1.0), clampf(color.v * 1.05, 0.0, 1.0))
-			nuevo.set_shader_parameter("color", color)
-			nuevo.set_shader_parameter("luz_propia", 0.25)
+			var shader := original as ShaderMaterial
+			var estandar := original as StandardMaterial3D
+			if shader != null and shader.get_shader_parameter("color") != null:
+				nuevo = shader.duplicate()
+				nuevo.set_shader_parameter("color",_tono(shader.get_shader_parameter("color"),giro_de_tono))
+				nuevo.set_shader_parameter("luz_propia",.25)
+			elif estandar != null:
+				var copia := estandar.duplicate() as StandardMaterial3D
+				copia.albedo_color = _tono(estandar.albedo_color,giro_de_tono)
+				copia.emission_enabled = true
+				copia.emission = copia.albedo_color*.15
+				nuevo = copia
+			else:continue
 			ya_cambiados[original] = nuevo
 		malla.material_override = nuevo
+
+static func _tono(color: Color,giro: float) -> Color:
+	return Color.from_hsv(fposmod(color.h+giro,1.0),clampf(color.s*1.35+.12,0,1),clampf(color.v*1.05,0,1),color.a)
 
 
 static func _material_de(malla: MeshInstance3D) -> Material:
@@ -88,7 +95,11 @@ static func _caja_del_modelo(modelo: Node3D) -> AABB:
 		var malla := nodo as MeshInstance3D
 		if malla.mesh == null:
 			continue
-		var parte := inversa * malla.global_transform * malla.mesh.get_aabb()
+		var geometria := malla.mesh
+		if malla.skin != null:
+			var posada := malla.bake_mesh_from_current_skeleton_pose()
+			if posada != null:geometria = posada
+		var parte := inversa * malla.global_transform * geometria.get_aabb()
 		caja = parte if primera else caja.merge(parte)
 		primera = false
 	# Sin el cuello y la cabeza (lo que sobresale hacia adelante) el lomo queda en el medio.

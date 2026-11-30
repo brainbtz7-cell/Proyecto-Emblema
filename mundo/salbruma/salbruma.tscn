@@ -60,6 +60,11 @@
 [ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/jefe_pesquero.glb" id="modelo_jefe"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/tabernera.glb" id="modelo_tabernera"]
 
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/anciano.glb" id="costero_anciano"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/salvia.glb" id="costero_salvia"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/civil_gris.glb" id="costero_civil_gris"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/mostaza.glb" id="costero_mostaza"]
+
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
 
@@ -209,6 +214,7 @@ text = "Pescador"
 visibility_range_end = 15.0
 
 [node name="Guardia" parent="." instance=ExtResource("10_aldeano")]
+modelo_visual = ExtResource("costero_civil_gris")
 position = Vector3(88.5, 1.6, 24.7)
 rotation_degrees = Vector3(0, 215, 0)
 nombre = "Guardia"
@@ -306,6 +312,7 @@ jefe_de_junco = NodePath("../JefePesquero")
 poblado = NodePath("../Poblado")
 
 [node name="Jefe" parent="Rescate" instance=ExtResource("10_aldeano")]
+modelo_visual = ExtResource("modelo_jefe")
 visible = false
 position = Vector3(0, 0, -0.88)
 collision_layer = 0
@@ -438,6 +445,7 @@ altura_minima = 0.31
 altura_maxima = 18.0
 
 [node name="HabitanteDeAlbor" parent="." instance=ExtResource("10_aldeano")]
+modelo_visual = ExtResource("costero_anciano")
 position = Vector3(74, 2, -157)
 rotation_degrees = Vector3(0, 90, 0)
 nombre = "Habitante de Albor"
@@ -453,6 +461,7 @@ text = "Habitante de Albor"
 visibility_range_end = 15.0
 
 [node name="Barquero" parent="." instance=ExtResource("10_aldeano")]
+modelo_visual = ExtResource("costero_mostaza")
 position = Vector3(91, 1, -157)
 rotation_degrees = Vector3(0, 120, 0)
 nombre = "Barquero"
@@ -468,7 +477,8 @@ text = "Barquero"
 visibility_range_end = 15.0
 
 [node name="Pescadora" parent="." instance=ExtResource("10_aldeano")]
-position = Vector3(84, 2, -155.5)
+modelo_visual = ExtResource("costero_salvia")
+position = Vector3(87, 2, -157.2)
 rotation_degrees = Vector3(0, 160, 0)
 nombre = "Pescadora"
 encargos = Array[ExtResource("11_encargo")]([ExtResource("39_caparazones")])
@@ -607,7 +617,7 @@ position = Vector3(59, 1.6, 35)
 nombre = "Instructor de Junco"
 
 [node name="InstructorAlbor" parent="." instance=ExtResource("instructor_estilos")]
-position = Vector3(84, 2, -157)
+position = Vector3(77, 2, -160)
 nombre = "Instructor de Albor"
 
 [node name="DescansoJunco" parent="." instance=ExtResource("descanso")]

@@ -4,7 +4,7 @@ extends Node3D
 ## del engaño. Al derrotar al profeta se cierra la misión dorada y La Voz da la
 ## siguiente.
 ##
-## PROVISIONAL: los diálogos, las figuras (todas con el modelo de aldeano), el
+## PROVISIONAL: los diálogos, el reparto de civiles según su vestimenta, el
 ## patio del líder y la ubicación de cada cosa. El documento deja pendientes los
 ## diálogos y objetivos internos de estos encargos, las recompensas, la
 ## identidad del profeta y la explicación de su desaparición.
@@ -21,6 +21,11 @@ const TABLON := preload("res://personajes/tablon_de_junco.tscn")
 const PERSONAJE := preload("res://personajes/personaje_de_intriga.gd")
 const POLVO := preload("res://efectos/polvo.tscn")
 const TOON := preload("res://shaders/toon.gdshader")
+## Referencias del creador. Los oficios civiles siguen siendo un reparto provisional.
+@export var figura_del_lider: PackedScene = preload("res://personajes/modelos/habitantes/costeros/lider_albor.glb")
+@export var figura_del_vecino: PackedScene = preload("res://personajes/modelos/habitantes/costeros/anciano.glb")
+@export var figura_del_jefe: PackedScene = preload("res://personajes/modelos/habitantes/jefe_pesquero.glb")
+@export var figuras_de_la_entrada: Array[PackedScene] = [preload("res://personajes/modelos/habitantes/costeros/civil_gris.glb"),preload("res://personajes/modelos/habitantes/costeros/salvia.glb"),preload("res://personajes/modelos/habitantes/costeros/mostaza.glb")]
 ## Centro y medio tamaño del patio del líder, al oeste del pueblo (provisional).
 const PATIO := Vector2(55, -164)
 const MEDIO_PATIO := Vector2(6.5, 6.0)
@@ -316,6 +321,11 @@ func _persona(id: String, nombre: String, sitio: Vector2, accion := "", con_rotu
 	var actor := base as HabitanteDeIntriga
 	actor.name = id
 	actor.nombre = nombre
+	if id=="LiderAlbor":actor.modelo_visual = figura_del_lider
+	elif id in ["HabitanteDesconfiado","Testigo"]:actor.modelo_visual = figura_del_vecino
+	elif id=="JefeAcompanante":actor.modelo_visual = figura_del_jefe
+	elif id.begins_with("Entrada") and not figuras_de_la_entrada.is_empty():
+		actor.modelo_visual = figuras_de_la_entrada[int(id.trim_prefix("Entrada"))%figuras_de_la_entrada.size()]
 	add_child(actor)
 	actor.position = _suelo(sitio)
 	if not accion.is_empty():

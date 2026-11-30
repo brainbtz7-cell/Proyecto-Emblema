@@ -12,7 +12,11 @@ static func altura_en(nodo: Node3D, x: float, z: float, excluir: Array[RID] = []
 	var espacio := nodo.get_world_3d().direct_space_state
 	var consulta := PhysicsRayQueryParameters3D.create(
 		Vector3(x, 200.0, z), Vector3(x, -200.0, z), CAPA_DEL_MUNDO)
-	consulta.exclude = excluir
+	# El volumen técnico de admisión frena al jugador, pero no es un piso para los vecinos.
+	var omitidos: Array[RID] = excluir.duplicate()
+	for cuerpo: Node in nodo.get_tree().get_nodes_in_group(&"sin_superficie_de_apoyo"):
+		if cuerpo is CollisionObject3D:omitidos.append((cuerpo as CollisionObject3D).get_rid())
+	consulta.exclude = omitidos
 	var golpe := espacio.intersect_ray(consulta)
 	if golpe.is_empty():
 		return NAN

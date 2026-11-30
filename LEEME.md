@@ -567,3 +567,11 @@ La partida consultada tiene **Pesca bajo asedio activa, 0/7**, y **Mermar sus fi
 Junco: entregar las dos primeras habilita **Levanta las defensas** y **Equipo para sobrevivir**; entregar ambas habilita **Sospechas en la calma**, seguida de **Rescata al jefe pesquero** y **La última marea**. Las siete entregas permiten entrar a Albor. **Cumplida** todavía requiere entregar; **Tab → Diario** distingue misiones aceptadas de ofertas habilitadas.
 
 El detalle de Junco, Albor y las misiones doradas está en **REVISION_MISIONES_SALBRUMA.md**. Es una instantánea de la lectura realizada: después de jugar, el diario refleja el estado nuevo.
+
+## Nuevas ofertas y población costera · 29/11/2026
+
+Al entregar los encargos de cada tanda aparecen avisos de las siguientes ofertas y con quién hablar. **Tab → Diario** muestra también Albor después de completar Junco. No se aceptan misiones automáticamente: cumplir el objetivo y entregarlo siguen siendo pasos distintos. Las dos primeras entregas de Junco habilitan defensas y cuero; terminar las siete habilita Albor. El guardado anterior conserva su avance.
+
+Se incorporó otra tanda de adaptaciones de los diseños aprobados: líder de Albor y cuatro civiles con vestimentas diferentes, repartidos provisionalmente por rol con autorización del creador. Uscita, Escarión y Krabchio tienen nuevas figuras articuladas en sus poblaciones habituales; se cazan con E y conservan sus reglas. El jefe del rescate/acompañamiento mantiene el diseño del jefe pesquero. Se corrigió la barrera de Albor que se tomaba como suelo de los vecinos.
+
+**Provisional:** las nuevas mallas y animaciones esperan revisión visual; los civiles aún no tienen rig/marcha. Desgarracarnes está preparado como estudio fuera del mundo, sin ficha ni aparición costera. No se añadieron especies en hábitats ajenos, tiendas, recetas o premios. Fuentes editables, procedencia, reparto y verificaciones en `POBLACION_Y_PROGRESION_SALBRUMA.md`.

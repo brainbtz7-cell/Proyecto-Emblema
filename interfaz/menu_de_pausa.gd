@@ -90,11 +90,18 @@ func _actualizar_diario() -> void:
 		return
 	var desplazamiento := _interior.scroll_vertical
 	_vaciar(_lista)
-	var cadena: CadenaDeEncargos = preload("res://encargos/cadenas/puerto_junco.tres")
-	_lista.add_child(_rotulo("Puerto Junco · %d/%d encargos entregados" % [Encargos.entregados_de(cadena), cadena.encargos.size()], &"Enfasis"))
-	_lista.add_child(_rotulo("Las nuevas tandas aparecen al entregar la anterior. Completá las siete entregas para acceder a Puerto Albor.", &"Secundario"))
-	for oferta: Encargo in Encargos.ofertas_de(cadena):
-		_lista.add_child(_rotulo("Disponible · %s — Hablá con %s." % [oferta.titulo,oferta.entregar_a], &"Confirmado"))
+	var previa: CadenaDeEncargos
+	for cadena: CadenaDeEncargos in Encargos.catalogo.cadenas:
+		var habilitada := previa==null or Encargos.cadena_completa(previa)
+		var iniciada := false
+		for id: StringName in cadena.encargos:
+			if Encargos.iniciada(load("res://encargos/%s.tres"%id)):iniciada = true
+		if habilitada or iniciada:
+			_lista.add_child(_rotulo("%s · %d/%d encargos entregados" % [cadena.nombre,Encargos.entregados_de(cadena),cadena.encargos.size()],&"Enfasis"))
+			_lista.add_child(_rotulo("Las nuevas tandas aparecen al entregar la anterior. Completá las siete entregas para acceder a Puerto Albor." if previa==null else "Las nuevas ofertas de Albor aparecen al entregar los encargos de su tanda. Cumplir el objetivo todavía requiere entregarlo.",&"Secundario"))
+			for oferta: Encargo in Encargos.ofertas_de(cadena):
+				_lista.add_child(_rotulo("Disponible · %s — Hablá con %s."%[oferta.titulo,oferta.entregar_a],&"Confirmado"))
+		previa = cadena
 	var historial := Encargos.historial()
 	if historial.is_empty():
 		_lista.add_child(_rotulo("Todavía no aceptaste encargos. En Puerto Junco, hablá con el pescador o el guardia. Los encargos aparecen acá al aceptarlos.", &"Secundario"))

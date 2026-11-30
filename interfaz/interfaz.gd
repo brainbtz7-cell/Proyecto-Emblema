@@ -86,6 +86,7 @@ func _ready() -> void:
 	_pausa.volver.connect(_cerrar_pausa)
 	_pausa.reiniciar.connect(_reiniciar_partida)
 	Encargos.hito.connect(_anotar_hito)
+	Encargos.nuevas_ofertas.connect(_anotar_ofertas)
 	Guardado.resultado.connect(_mostrar_resultado_guardado)
 	_estado_guardado.minimum_size_changed.connect(ajustar_alto.bind(_estado_guardado, MARGEN_DEL_GUARDADO).call_deferred)
 	_notificacion.minimum_size_changed.connect(ajustar_alto.bind(_notificacion).call_deferred)
@@ -150,6 +151,9 @@ func _process(delta: float) -> void:
 		_titulo_del_aviso.text = encargo.titulo
 		_titulo_del_aviso.theme_type_variation = &"EnfasisDeLaVoz" if encargo.de_la_voz else &"Enfasis"
 		match estado:
+			Encargos.Estado.DISPONIBLE:
+				_estado_del_aviso.text = "Nuevo encargo disponible"
+				_titulo_del_aviso.text += "\nHablá con " + encargo.entregar_a
 			Encargos.Estado.ACTIVO:
 				_estado_del_aviso.text = "Encargo aceptado"
 			Encargos.Estado.CUMPLIDO:
@@ -254,6 +258,10 @@ func _cerrar_pausa() -> void:
 
 func _anotar_hito(encargo: Encargo, estado: int) -> void:
 	_avisos_pendientes[encargo] = estado
+
+func _anotar_ofertas(ofertas: Array[Encargo]) -> void:
+	for oferta in ofertas:
+		if Encargos.puede_aceptar(oferta):_avisos_pendientes[oferta] = Encargos.Estado.DISPONIBLE
 
 
 func _actualizar_hud() -> void:

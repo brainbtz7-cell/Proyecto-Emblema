@@ -7,6 +7,10 @@ extends Node
 ## Se emite cada vez que un encargo cambia de estado o de avance.
 signal cambiado
 signal hito(encargo: Encargo, estado: int)
+## Se emite solo al habilitar ofertas mediante una entrega; continuar no repite el aviso.
+signal nuevas_ofertas(encargos: Array[Encargo])
+## Lista editable de regiones del recorrido actual.
+@export var catalogo: CatalogoDeCadenas = preload("res://encargos/cadenas/catalogo_salbruma.tres")
 
 enum Estado {
 	BLOQUEADO = -1,  ## No cumple los requisitos; no se guarda como misión iniciada.
@@ -69,6 +73,18 @@ func ofertas_de(cadena: CadenaDeEncargos) -> Array[Encargo]:
 			var encargo := load(ruta) as Encargo
 			if encargo != null and puede_aceptar(encargo):ofertas.append(encargo)
 	return ofertas
+
+func ofertas_habilitadas() -> Array[Encargo]:
+	var ofertas: Array[Encargo] = []
+	for cadena in catalogo.cadenas:
+		for encargo in ofertas_de(cadena):
+			if not ofertas.has(encargo):ofertas.append(encargo)
+	return ofertas
+
+func cadena_de(encargo: Encargo) -> CadenaDeEncargos:
+	for cadena in catalogo.cadenas:
+		if cadena.encargos.has(encargo.id):return cadena
+	return null
 
 
 func requisitos_cumplidos(encargo: Encargo) -> bool:
@@ -140,10 +156,15 @@ func contar(clave: StringName, elemento: StringName = &"") -> void:
 func entregar(encargo: Encargo) -> void:
 	if estado_de(encargo) != Estado.CUMPLIDO:
 		return
+	var anteriores := ofertas_habilitadas()
 	_estados[encargo.id] = Estado.COMPLETADO
 	_en_curso.erase(encargo)
 	cambiado.emit()
 	hito.emit(encargo, Estado.COMPLETADO)
+	var nuevas: Array[Encargo] = []
+	for oferta in ofertas_habilitadas():
+		if not anteriores.has(oferta):nuevas.append(oferta)
+	if not nuevas.is_empty():nuevas_ofertas.emit(nuevas)
 
 
 ## Estado público de los encargos, con recursos identificados por su ID.
@@ -158,13 +179,13 @@ func a_diccionario() -> Dictionary:
 
 ## Restaura solamente encargos conocidos; no carga recursos desde el archivo.
 func desde_diccionario(datos: Dictionary) -> void:
-	var catalogo: Dictionary[String, Encargo] = {}
+	var recursos_conocidos: Dictionary[String, Encargo] = {}
 	for archivo in DirAccess.get_files_at("res://encargos"):
 		if archivo.ends_with(".tres") or archivo.ends_with(".tres.remap"):
 			var ruta := "res://encargos/" + archivo.trim_suffix(".remap")
 			var encargo := load(ruta) as Encargo
 			if encargo:
-				catalogo[String(encargo.id)] = encargo
+				recursos_conocidos[String(encargo.id)] = encargo
 	_estados.clear()
 	_avances.clear()
 	_elementos_contados.clear()
@@ -175,7 +196,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 		for registro: Variant in registros:
 			if not registro is Dictionary:
 				continue
-			var encargo: Encargo = catalogo.get(str(registro.get("id", "")))
+			var encargo: Encargo = recursos_conocidos.get(str(registro.get("id", "")))
 			if encargo == null or _estados.has(encargo.id):
 				continue
 			var estado := clampi(int(registro.get("estado", 0)), Estado.DISPONIBLE, Estado.COMPLETADO)

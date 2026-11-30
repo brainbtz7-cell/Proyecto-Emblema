@@ -43,14 +43,13 @@ func _correr() -> void:
 		return
 	if not _verificar(not current_scene.get_node("BoteAlCayo/Interactuable").disponible, "Viaje bloqueado antes del encargo"):
 		return
-	# Preparación de las siete entregas de Junco. Desde aquí se juega el viaje.
+	# La preparación usa el mismo historial serializable que una partida real.
+	var entregas: Array[Dictionary] = []
 	for recurso in DirAccess.get_files_at("res://encargos"):
 		if recurso.begins_with("puerto_junco_") and recurso.ends_with(".tres"):
 			var encargo: Resource = load("res://encargos/" + recurso)
-			if encargo != MAREA:
-				_encargos._estados[encargo.id] = 3
-	_encargos._estados[MAREA.id] = 2
-	_encargos._en_curso.append(MAREA)
+			entregas.append({"id":String(encargo.id),"estado":2 if encargo==MAREA else 3,"avance":encargo.cantidad})
+	_encargos.desde_diccionario({"encargos":entregas})
 	_encargos.entregar(MAREA)
 	if not await _esperar(func() -> bool: return _interfaz.dialogo.abierto, "Visión de La Voz"):
 		return
@@ -140,7 +139,10 @@ func _hablar(nombre: String, encargo: Resource, entregar: bool) -> bool:
 	var habitante: Node3D = current_scene.get_node(nombre)
 	_colocar(habitante.global_position + Vector3(-1.15, 0, -0.8))
 	await _fisica(12)
+	await _reposo() # Respeta el bloqueo breve de E al terminar una travesía.
 	await _pulsar("interactuar")
+	if not _interfaz.dialogo.abierto:
+		print("DIAGNOSTICO_DIALOGO: ",nombre," npc=",habitante.global_position," jugador=",_jugador.global_position," alcance=",_jugador.get_node("Alcance").get("_a_mano")," disponible=",habitante.get_node("Interactuable").disponible," ocupada=",_interfaz.ocupada())
 	if not _verificar(_interfaz.dialogo.abierto, "Diálogo de " + nombre):
 		return false
 	await _pulsar("interactuar")

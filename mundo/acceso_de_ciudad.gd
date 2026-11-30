@@ -15,6 +15,7 @@ var _rotulo: Label3D
 func _ready() -> void:
 	_barrera = StaticBody3D.new()
 	_barrera.name = "BarricadaProvisional"
+	_barrera.add_to_group(&"sin_superficie_de_apoyo")
 	add_child(_barrera)
 	var forma := CollisionShape3D.new()
 	var caja := BoxShape3D.new()

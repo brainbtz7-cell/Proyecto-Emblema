@@ -5,6 +5,8 @@
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
 [ext_resource type="PackedScene" path="res://efectos/polvo.tscn" id="polvo"]
 
+[ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/uscita.tscn" id="visual_aprobado"]
+
 [sub_resource type="ShaderMaterial" id="mat_pelaje"]
 shader = ExtResource("toon")
 shader_parameter/color = Color(0.84, 0.74, 0.56, 1)
@@ -80,6 +82,7 @@ radius = 1.1
 collision_layer = 8
 collision_mask = 19
 script = ExtResource("animal")
+modelo_visual = ExtResource("visual_aprobado")
 objeto_de_encargo = &"lomo_de_uscita"
 efecto_al_ser_cazado = ExtResource("polvo")
 
