@@ -1,8 +1,10 @@
 class_name FichaRival
 extends Resource
-## Datos provisionales de una especie. Separados de los atributos del protagonista.
+## Datos editables de un rival. Separados de los atributos del protagonista.
 ## Nombre mostrado en el encuentro.
 @export var nombre := "Escarión"
+## Disposición mostrada en la ficha; la agresión en exploración sigue a cargo de la criatura.
+@export_enum("neutral", "hostile") var disposicion := "neutral"
 ## Nivel usado para el entrenamiento de ataque y defensa.
 @export_range(1, 10) var nivel := 2
 ## PV al comenzar cada encuentro.
@@ -11,23 +13,29 @@ extends Resource
 @export var fuerza := 12
 ## Decide quién actúa primero.
 @export var agilidad := 6
-## Atributo sin uso ofensivo en estos dos perfiles.
+## Atributo sin uso ofensivo en estos perfiles.
 @export var arcana := 0
-## Atributo sin uso ofensivo en estos dos perfiles.
+## Atributo sin uso ofensivo en estos perfiles.
 @export var resonancia := 0
-## Atributo sin uso ofensivo en estos dos perfiles.
+## Atributo sin uso ofensivo en estos perfiles.
 @export var elocuencia := 0
 ## Defensa antes de entrenamiento, armadura y Guardia.
 @export var defensa_base := 10
-## Bonificación de Ataque del arma natural.
+## Bonificación de Ataque del arma.
 @export var precision := 0
-## Protección natural sumada a Defensa, no reducción de daño.
+## Protección sumada a Defensa, no reducción de daño.
 @export_range(0, 10) var armadura := 2
-## Caras del único dado de daño del animal.
+## Identificador de la protección, independiente de su valor.
+@export var id_proteccion := "proteccion_natural"
+## Nombre de la protección mostrado en la ficha.
+@export var nombre_proteccion := "Protección natural"
+## Caras del único dado de daño del rival.
 @export_range(2, 12) var dado_dano := 4
 ## Daño adicional al dado y al modificador de Fuerza.
 @export var dano_fijo := 0
-## Nombre del ataque natural mostrado en la ficha.
+## Identificador del arma, independiente de su modelo visual y estadísticas.
+@export var id_arma := "natural"
+## Nombre del arma o ataque mostrado en la ficha.
 @export var arma := "Golpe corporal"
 ## Entradas válidas: guardia, golpe, carga, embestida. Cada una consume un turno rival. Una carga da Ventaja a la embestida posterior.
 @export var patron: Array[String] = ["guardia", "golpe", "carga", "embestida"]
@@ -35,13 +43,13 @@ extends Resource
 func crear() -> Dictionary:
 	var placas: Array = []
 	if armadura > 0:
-		placas.append({"id":"proteccion_natural","slot":"body","displayName":"Protección natural","defense":armadura})
+		placas.append({"id":id_proteccion,"slot":"body","displayName":nombre_proteccion,"defense":armadura})
 	return {
-		"id": nombre, "species":nombre, "level":nivel, "disposition":"neutral",
+		"id": nombre, "species":nombre, "level":nivel, "disposition":disposicion,
 		"hpMax":salud, "hpInitial":salud,
 		"attributes":{"fuerza":fuerza,"agilidad":agilidad,"arcana":arcana,"resonancia":resonancia,"elocuencia":elocuencia},
 		"offensiveAttribute":"fuerza","defenseBase":defensa_base,"armor":placas,
-		"weapon":{"id":"natural","displayName":arma,"accuracy":precision,
+		"weapon":{"id":id_arma,"displayName":arma,"accuracy":precision,
 			"damageDice":{"count":1,"sides":dado_dano},"flatDamage":dano_fijo},
 		"abilities":[],"passives":[],"patron":patron.duplicate(),
 	}

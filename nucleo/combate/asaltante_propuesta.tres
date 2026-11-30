@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+
+[resource]
+script = ExtResource("ficha")
+nombre = "Asaltante Klaimyr"
+disposicion = "hostile"
+nivel = 1
+salud = 16
+fuerza = 12
+agilidad = 8
+armadura = 1
+id_proteccion = "proteccion_asaltante"
+nombre_proteccion = "Protección del asaltante"
+dado_dano = 4
+dano_fijo = 0
+id_arma = "klaimyr_punos"
+arma = "Puños"
+patron = Array[String](["golpe", "carga", "embestida", "guardia"])

@@ -334,3 +334,15 @@ Caleta conserva sus ocho apariciones, ahora con siete diseños comunes y el mism
 Informe rector **VARIANTES_KLAIMYR_ANIMADAS.md**. **Ver_Klaimyr_Animados.cmd** abre la galería independiente de doce bandidos (marcha/guardia/ataque/impacto/derrota), con referencias y acceso al rig. Catálogo estático y protagonista conservados; sin cambios en escenas grandes, project.godot o partida personal. Fuentes/copias y capturas en sus carpetas y ../VariantesKlaimyr. Trabajo local, sin push.
 
 Cierre verificado de variantes: 189/189 nuevas y 18/18 de galería, robusto 27/27, capitán 36/36, catálogo 109/109, Caleta/audio 54/54 y desbloqueos 369/369. Movimiento y Uscita/entrega completos; importación y accesos correctos. Se corrige la medición temprana de piel del adorno Anómalo mediante caja de referencia en los doce visuales; las pruebas nuevas no presentan errores. Advertencia headless heredada de cuatro ObjectDB documentada. Fuentes, referencias y mallas anteriores intactas; partida personal intacta. Capturas/logs en ../VariantesKlaimyr. Sin push.
+
+
+## Preparación de asaltantes v2 y prioridad de exploración · 30/11/2026
+
+El creador pide continuar el combate y, después, hacer que la exploración valga la pena. Se prepara una ficha editable de comunes y se ensaya en copias aisladas: siete apariencias, arma por modelo, kit/pasiva N3, patrón, interrupción, victoria, EXP y retorno. 55/55 comprobaciones, más motor 32, kit 36 y pasivas 40, sin fallos. Se corrigen poses invertidas de carga/guardia y su persistencia visual tras una interrupción.
+
+**Pendiente de respuesta:** confirmar la propuesta nivel 1/16 PV/Fuerza 12/Agilidad 8/armadura 1/1d4+1, con mismo perfil para siete apariencias. No se asignó el recurso a las escenas de campaña; comunes y únicos siguen legacy. No presentar COM-01 como cerrado. ASALTANTES_V2_PREPARACION.md detalla el siguiente paso, la retirada que debe conservarse y las regresiones necesarias al activarlo. Sin cambios al mapa, modelos, project.godot, Documento Maestro, partida personal o remoto.
+
+Prioridad posterior registrada: explorar el recorrido existente con desvíos y secretos documentados, empezando por Bajíos/Marismas. Señales, revelación y persistencia antes de ampliar mapa; premios concretos y economía por acordar. No se colocó contenido ni se fijaron recompensas por inferencia.
+
+
+Verificación final de esta preparación: movimiento/cámara/agua y encargo Uscita con ocho combates y entrega en GPU completos, salida 0. Ensayo de fichas 55/55 y reglas/kit/pasivas 108/108. Capturas y registros en ../AsaltantesV2. La migración en campaña sigue pendiente de confirmar la ficha; no se confunde el ensayo con su activación.

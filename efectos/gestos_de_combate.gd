@@ -170,7 +170,10 @@ func alistar(modelo: Node3D, angulo: float, texto: String, color: Color) -> void
 
 func bajar_guardia(modelo: Node3D) -> void:
 	modelo.rotation.x = 0.0
-	if modelo.has_method("poner_guardia"):modelo.poner_guardia(false)
+	if modelo.has_method("preparar_postura"):
+		modelo.preparar_postura(0.0)
+	elif modelo.has_method("poner_guardia"):
+		modelo.poner_guardia(false)
 	if modelo is Figura:
 		modelo.guardia_de_combate = 0.0
 

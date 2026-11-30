@@ -274,6 +274,8 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 func _actualizar() -> void:
 	if motor == null:
 		return
+	if is_instance_valid(arena.modelo_rival) and arena.modelo_rival.has_method("preparar_postura"):
+		arena.modelo_rival.preparar_postura(.30 if motor.rival.concentrado else (-.25 if motor.rival.guardia > 0 else 0.0))
 	if motor.fase == MotorDeCombate.Fase.VICTORIA:
 		_registrar_victoria()
 		_programar_retorno()
@@ -452,7 +454,7 @@ func _empezar_respuesta() -> void:
 		var golpe: Dictionary = motor.historial.back()
 		await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
 	else:
-		await _gestos.alistar(arena.modelo_rival, -.12 if motor.rival.concentrado else .12, motor.intencion_rival(), Color("d6c692"))
+		await _gestos.alistar(arena.modelo_rival, .30 if motor.rival.concentrado else -.25, motor.intencion_rival(), Color("d6c692"))
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
 	motor.avanzar()

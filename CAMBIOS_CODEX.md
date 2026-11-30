@@ -291,3 +291,13 @@ Reparto estable de siete diseños en los ocho puntos de Caleta, sin consumir aza
 Informe VARIANTES_KLAIMYR_ANIMADAS.md. Sin cambios de escenas grandes, project.godot, Documento Maestro, modelos fuente o partida personal; sin assets externos ni push.
 
 Cierre verificado de variantes: 189/189 nuevas y 18/18 de galería, robusto 27/27, capitán 36/36, catálogo 109/109, Caleta/audio 54/54 y desbloqueos 369/369. Movimiento y Uscita/entrega completos; importación y accesos correctos. Se corrige la medición temprana de piel del adorno Anómalo mediante caja de referencia en los doce visuales; las pruebas nuevas no presentan errores. Advertencia headless heredada de cuatro ObjectDB documentada. Fuentes, referencias y mallas anteriores intactas; partida personal intacta. Capturas/logs en ../VariantesKlaimyr. Sin push.
+
+
+## 30/11/2026 · Preparación de ficha Klaimyr y poses del motor compartido
+
+FichaRival generaliza metadatos de arma/protección/disposición manteniendo valores anteriores de fauna. Asaltante crea una copia por aparición si se le asigna ficha, mostrando puños/espada/tridente sin cambiar sus números. Recurso de propuesta aislado, pendiente de confirmar atributos; ninguna escena de campaña lo referencia todavía.
+
+Presentador v2 corrige carga/guardia invertidas y sincroniza preparación con el motor; bajar guardia limpia también carga visual. Ensayo de siete apariencias y duelo real con N3: 55/55, motor 32/32, kit 36/36, pasivas 40/40. Informe ASALTANTES_V2_PREPARACION.md. COM-01 sigue abierto y se registra exploración significativa como siguiente prioridad después del combate. Sin push ni cambios al mapa/project.godot/partida personal.
+
+
+Verificación final de esta preparación: movimiento/cámara/agua y encargo Uscita con ocho combates y entrega en GPU completos, salida 0. Ensayo de fichas 55/55 y reglas/kit/pasivas 108/108. Capturas y registros en ../AsaltantesV2. La migración en campaña sigue pendiente de confirmar la ficha; no se confunde el ensayo con su activación.

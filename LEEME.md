@@ -609,3 +609,10 @@ Los ocho asaltantes de Caleta muestran ahora siete diseños: robusto de manos va
 Reabrí el acceso habitual → **Continuar** y buscá Caleta al norte de Junco. E permite enfrentarlos; descansar repone los comunes derrotados. **Ver_Klaimyr_Animados.cmd**, dentro del proyecto, abre una galería sin guardado: ←/→ cambia diseño; W marcha, G guardia, J ataque, K impacto, L derrota y R restaura. Incluye los otros jefes/élite preparados, todavía sin encuentro asignado.
 
 **Provisional:** reparto visual de los comunes, presentación de animaciones y pesos; retopología/dedos/ropa final pendientes. No se agregan fichas humanas v2, estadísticas ni botín por el arma visual. Edición y pruebas en **VARIANTES_KLAIMYR_ANIMADAS.md**.
+
+
+## Preparación de combate Klaimyr · 30/11/2026
+
+La migración de asaltantes al combate compartido está ensayada, aún sin activar en la campaña: falta confirmar sus atributos. La propuesta editable está en nucleo/combate/asaltante_propuesta.tres y no la referencia ninguna escena jugable. Los nombres de arma pueden adaptarse a cada modelo sin alterar sus cifras ni el recurso compartido. Carga/guardia del sistema nuevo ahora usan las poses correctas y se limpian al consumirse o interrumpirse.
+
+**Provisional y pendiente de aprobación:** perfil común N1/16 PV/F12/A8/armadura 1/1d4+1. El ensayo herramientas/prueba_fichas_klaimyr_v2.gd lo inyecta únicamente en copias, con guardado aislado. No son estadísticas definitivas ni cambios aplicados a tu partida. Ver ASALTANTES_V2_PREPARACION.md para decisión pendiente, pruebas y cierre de integración.

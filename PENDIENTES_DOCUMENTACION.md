@@ -57,7 +57,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| COM-01 | Parcial | Migrar asaltantes, capitán, sicario y profeta al motor v2 con fichas propias; conservar condiciones de misión y límite de turnos. Hoy conservan el encuentro anterior, con vida persistente y compatibilidad de Defensa por equipo. | Estado actual; M/ME |
+| COM-01 | Parcial | Migrar asaltantes, capitán, sicario y profeta al motor v2 con fichas propias; conservar condiciones de misión y límite de turnos. Hoy conservan el encuentro anterior, con vida persistente y compatibilidad de Defensa por equipo. Preparación 30/11: ficha de comunes propuesta y ensayada, sin activar en campaña hasta confirmar atributos. Ver ASALTANTES_V2_PREPARACION.md. | Estado actual; M/ME |
 | COM-02 | Implementado en v2 | Guerrero N3: elección confirmada desde I, por estilo y guardada; cuatro efectos, HUD/ficha y valores abiertos confirmados. Aplicación a humanos depende de COM-01, informado en el panel. Ver GUERRERO_NIVEL_3.md. | PC Guerrero N3 |
 | COM-03 | Definido con cifras abiertas | Guerrero nivel 4: Buey, Martillo de la Manada, Cambio de Presa, Réplica Salvaje; Buey, Compás del Cazador, Fijar al Rival y Quebranto de Asta del Especialista. Llevar del ensayo a combate real. | PC Guerrero N4 |
 | COM-04 | Parcial | Mejoras de insignia de cada nivel par; selección/desbloqueo de activas y pasivas por nivel y hasta cinco espacios activos; incremento de estadística en niveles 4 y 7. | PC; M 9.10 |
