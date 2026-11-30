@@ -195,7 +195,7 @@ def red(p):
         curva('Malla_de_red',[(x+.07*math.cos(ang),y+.035*math.sin(ang),z),(x+.06*math.cos(ang+.6),y+.035*math.sin(ang+.6),z-.12),(x+.025*math.cos(ang+1.2),y+.025*math.sin(ang+1.2),z-.21),(x,y,z-.24)],.003,cuerda)
     for dz in [.08,.15,.20]:aro('Trama_red',(x,y,z-dz),.075*(1-dz*2.8),.003,cuerda,(1,.6,1))
 
-def crear(id,ancho,alto,ref):
+def crear(id,ancho,alto,ref,vestir=None):
     global blanco,claro,gris,crema,oro,pico_sombra,azul,azul_oscuro,gris_oscuro,cuero,laton,cuerda,oscuro,iris,teal,oxido
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     blanco=material('Pluma_marfil',(.86,.85,.79));claro=material('Ojo_marfil',(.97,.95,.84));gris=material('Pluma_gris',(.45,.45,.46));crema=material('Lino_crudo',(.73,.67,.52))
@@ -209,7 +209,9 @@ def crear(id,ancho,alto,ref):
         superficie('Cuello_de_camisa',[(lado*.055,-.14,alto-.37),(lado*.185,-.12,alto-.39),(lado*.13,-.212,alto-.54)],[(0,1,2)],crema,.015)
     if not femenina:
         for z in [1.03,1.10,1.17]:ovalo('Boton_camisa',(0,-.175,z),(.022,.013,.025),cuero)
-    if id=='jefe_pesquero':
+    if vestir is not None:
+        vestir(ancho,alto)
+    elif id=='jefe_pesquero':
         prenda_abierta('Abrigo_azul',[(.52,.31*ancho,.23),(.81,.27*ancho,.20),(1.12,.28*ancho,.20),(alto-.46,.25*ancho,.17)],azul)
         for lado in [-1,1]:
             for z in [.69,.85,1.01,1.17]:tubo('Alamar',(lado*.14*ancho,-.207,z),(lado*.22*ancho,-.18,z),.012,cuerda)
@@ -296,6 +298,7 @@ def crear(id,ancho,alto,ref):
     original=next(r['original'] for r in indice if r['id']==ref)
     return {'id':id,'referencia':original,'sha256':hashlib.sha256(origen.read_bytes()).hexdigest()}
 
-registros=[crear('pescador',1,1.75,'pescador_toon'),crear('jefe_pesquero',1.16,1.84,'jefe_pesquero'),crear('tabernera',1.05,1.78,'tabernera')]
-(FUENTE/'procedencia.json').write_text(json.dumps({'archivo_del_creador':'Emblema_Imagenes_Desde_2026-10-05_Completo.zip','modelos_originales':registros},ensure_ascii=False,indent=2),encoding='utf-8')
-print('HABITANTES_JUNCO: tres fuentes y tres GLB exportados')
+if __name__=='__main__':
+    registros=[crear('pescador',1,1.75,'pescador_toon'),crear('jefe_pesquero',1.16,1.84,'jefe_pesquero'),crear('tabernera',1.05,1.78,'tabernera')]
+    (FUENTE/'procedencia.json').write_text(json.dumps({'archivo_del_creador':'Emblema_Imagenes_Desde_2026-10-05_Completo.zip','modelos_originales':registros},ensure_ascii=False,indent=2),encoding='utf-8')
+    print('HABITANTES_JUNCO: tres fuentes y tres GLB exportados')

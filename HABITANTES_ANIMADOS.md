@@ -49,3 +49,7 @@ Antes de regenerar una copia editada a mano, guardarla aparte: el generador cons
 La medición de forma compara los vértices transformados reales: la caja aproximada de algunas piezas estáticas rotadas exageraba sus límites. Para la marcha se revisa un ciclo completo; una sola captura puede coincidir con la rodilla extendida. No se confunde tener huesos con validación visual: también se inspeccionaron las poses renderizadas y la secuencia de pasos.
 
 La prueba antigua de investigación conserva la advertencia heredada de cuatro ObjectDB al cerrar. Las pruebas nuevas de habitantes y tabernas no presentan errores de scripts o materiales. Trabajo local, sin assets externos, instalaciones o publicación remota.
+
+## Continuación: oficios específicos
+
+Se agregan mercader de Albor y herrero de Junco con fuentes propias, vestuario por sus láminas y rig/animador compartido. Son presencia ambiental; los servicios de economía siguen abiertos. El catálogo de copias articuladas pasa de ocho a diez entradas, conservando las ocho anteriores. Ver `OFICIOS_COSTEROS.md` para ubicación, alcance y pruebas.

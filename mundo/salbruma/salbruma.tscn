@@ -65,6 +65,10 @@
 [ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/civil_gris.tscn" id="costero_civil_gris"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/mostaza.tscn" id="costero_mostaza"]
 
+[ext_resource type="PackedScene" path="res://personajes/oficios/mercader_costero.tscn" id="oficio_mercader"]
+[ext_resource type="PackedScene" path="res://personajes/oficios/herrero_costero.tscn" id="oficio_herrero"]
+[ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque_costero"]
+
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
 
@@ -590,6 +594,7 @@ radio_libre = 12.5
 script = ExtResource("21_pasto")
 terreno = NodePath("../Terreno")
 despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor")])
+despejar_habitantes = Array[NodePath]([NodePath("../HerreroJunco"), NodePath("../MercaderAlbor")])
 
 [node name="InterfazDelMapa" type="CanvasLayer" parent="."]
 layer = 7
@@ -638,3 +643,16 @@ color_de_teja = Color(0.454902, 0.290196, 0.254902, 1)
 [node name="AccesoAlbor" type="Node3D" parent="."]
 script = ExtResource("acceso_ciudad")
 cadena = ExtResource("cadena_junco")
+
+[node name="MercaderAlbor" parent="." instance=ExtResource("oficio_mercader")]
+position = Vector3(81.8, 2, -156.5)
+rotation_degrees = Vector3(0, 0, 0)
+nombre = "Mercader de Albor"
+
+[node name="HerreroJunco" parent="." instance=ExtResource("oficio_herrero")]
+position = Vector3(63.5, 2, 43.7)
+rotation_degrees = Vector3(0, 15, 0)
+nombre = "Herrero de Junco"
+
+[node name="Yunque" parent="HerreroJunco" instance=ExtResource("yunque_costero")]
+position = Vector3(-1.2, 0, 0)

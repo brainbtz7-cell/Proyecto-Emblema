@@ -581,3 +581,9 @@ Se incorporó otra tanda de adaptaciones de los diseños aprobados: líder de Al
 Las ocho figuras costeras tienen copias articuladas con respiración, parpadeo y gestos discretos. Durante el rescate y el acompañamiento de Albor, el jefe articula las piernas según su desplazamiento real. Los vecinos que atienden en un puesto permanecen allí. Las animaciones respetan pausa, ocultación y la pose tendida del testigo.
 
 Se aplican al **Continuar** desde el acceso habitual; no hace falta reiniciar ni cambiar misiones. Fuentes estáticas preservadas, copias y ajustes de Inspector en habitantes/animados. Las nuevas animaciones son una pasada inicial revisable, con pulido de pesos/ropa pendiente. Ver `HABITANTES_ANIMADOS.md` y las muestras de `../HabitantesAnimados/`.
+
+## Oficios costeros · 30/11/2026
+
+Se incorporaron el **herrero de Junco**, al sur de las casas junto a un yunque, y el **mercader de Albor**, al lado del puesto de la plaza. Sus diseños parten de las láminas específicas del creador y reutilizan reposo/parpadeo de habitantes. Tienen nombre y colisión, con una zona despejada para acercarse.
+
+Son presencia ambiental: **compras y forja todavía no están habilitadas**; faltan moneda, precios, materiales y recetas. No muestran falsas ofertas ni capturan E de los encargos. Se aplican al Continuar sin reiniciar la partida. Fuentes, parámetros y verificación en `OFICIOS_COSTEROS.md`. Las mallas nuevas siguen siendo revisables.

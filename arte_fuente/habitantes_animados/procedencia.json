@@ -145,6 +145,44 @@
       },
       "componentes_parpado": 10,
       "falda": false
+    },
+    {
+      "id": "mercader",
+      "origen": "arte_fuente\\oficios_costeros\\mercader.blend",
+      "sha256_fuente": "7e35d9258b80b24ecc17f70db2ee0d961e26ebaf6f0620a50838fbf9dd2c7da6",
+      "huesos": 21,
+      "vertices": 21540,
+      "sin_peso": 0,
+      "componentes": {
+        "pierna": 32,
+        "cabeza": 29,
+        "brazo": 28,
+        "parpado": 10,
+        "torso": 17,
+        "cuello": 32,
+        "accesorio": 34
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    },
+    {
+      "id": "herrero",
+      "origen": "arte_fuente\\oficios_costeros\\herrero.blend",
+      "sha256_fuente": "7c30a76594a7f2b8d9757832585a6f74677daa970c601cbb51fe0bfb44a340af",
+      "huesos": 21,
+      "vertices": 20396,
+      "sin_peso": 0,
+      "componentes": {
+        "pierna": 32,
+        "cabeza": 29,
+        "brazo": 30,
+        "parpado": 10,
+        "torso": 15,
+        "cuello": 29,
+        "accesorio": 27
+      },
+      "componentes_parpado": 10,
+      "falda": false
     }
   ]
 }

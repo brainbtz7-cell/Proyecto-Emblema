@@ -1,0 +1,51 @@
+[gd_scene format=3]
+[sub_resource type="StandardMaterial3D" id="madera"]
+albedo_color = Color(0.32,0.21,0.13,1)
+roughness = 0.9
+[sub_resource type="StandardMaterial3D" id="hierro"]
+albedo_color = Color(0.31,0.33,0.34,1)
+metallic = 0.55
+roughness = 0.65
+[sub_resource type="CylinderMesh" id="tocon"]
+top_radius = 0.29
+bottom_radius = 0.34
+height = 0.67
+radial_segments = 10
+[sub_resource type="BoxMesh" id="pie"]
+size = Vector3(0.61,0.09,0.40)
+[sub_resource type="BoxMesh" id="cuerpo"]
+size = Vector3(0.35,0.18,0.28)
+[sub_resource type="BoxMesh" id="mesa"]
+size = Vector3(0.72,0.10,0.31)
+[sub_resource type="CylinderMesh" id="cuerno"]
+top_radius = 0.015
+bottom_radius = 0.12
+height = 0.36
+radial_segments = 10
+[sub_resource type="BoxShape3D" id="forma"]
+size = Vector3(1.05,0.96,0.65)
+[node name="Yunque" type="StaticBody3D"]
+[node name="Tocon" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.335,0)
+mesh = SubResource("tocon")
+material_override = SubResource("madera")
+[node name="Pie" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.70,0)
+mesh = SubResource("pie")
+material_override = SubResource("hierro")
+[node name="Cuerpo" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.80,0)
+mesh = SubResource("cuerpo")
+material_override = SubResource("hierro")
+[node name="Mesa" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.93,0)
+mesh = SubResource("mesa")
+material_override = SubResource("hierro")
+[node name="Cuerno" type="MeshInstance3D" parent="."]
+position = Vector3(-0.52,0.91,0)
+rotation_degrees = Vector3(0,0,90)
+mesh = SubResource("cuerno")
+material_override = SubResource("hierro")
+[node name="Colision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.13,0.48,0)
+shape = SubResource("forma")

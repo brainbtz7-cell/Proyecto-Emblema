@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-29.
+Actualizado: 2026-11-30.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -296,3 +296,13 @@ Informe rector **HABITANTES_ANIMADOS.md**. La escena grande salbruma.tscn solo c
 Verificado: 63/63 de figuras/integración y 53/53 de tabernas, investigación completa de Albor, movimiento/cámara/agua y encargo Uscita con ocho combates/entrega, sin fallos. Muestras gráficas 48/48. Importación limpia y lanzador comprobado. Advertencia heredada de cuatro ObjectDB al cerrar la herramienta anterior de investigación.
 
 El rig/marcha inicial de estos habitantes queda incorporado; continúan revisión visual y pulido de pesos/manos/vestuario. Otros diseños civiles, capitán/variantes Klaimyr y modelos/escenarios de fauna posterior siguen pendientes. Economía/servicios de mercader y herrero requieren sus decisiones abiertas; no se inventaron precios, recetas o premios. Trabajo local sin push.
+
+## Mercader y herrero costeros · cierre 30/11/2026
+
+Continuación pedida por el creador: dos adaptaciones por referencias de oficio específicas, con reposo/parpadeo y rig común. Mercader con abrigo oliva, faja, bolsa y mapas junto al puesto de Albor; herrero de delantal/tirantes con herramientas y yunque original al sur de las casas de Junco. Presencia ambiental con nombre/colisión; no muestra ofertas ni captura E. Economía, precios, recetas y servicios siguen pendientes.
+
+Informe rector **OFICIOS_COSTEROS.md**. Fuentes estáticas y articuladas, imágenes exactas/SHA-256 y prefabs separados. Generadores de anatomía/rig reutilizados y convertidos en módulos importables; ocho figuras anteriores intactas. La escena grande salbruma.tscn agrega ambos habitantes/yunque y claros de pasto de 3 m, conservando reparto exterior, relieve, dimensiones, rutas y cámara. Sin cambios a project.godot, Documento Maestro o partida personal; sin assets externos ni push.
+
+Verificado: 23/23 de oficios (incluidas uñas/patas y claros), 53/53 tabernas y 77/77 jugabilidad. Movimiento y encargo Uscita con ocho combates/entrega en GPU completos. Importación y lanzador limpios. Capturas/registros en ../OficiosCosteros. Nuevas mallas revisables; no se declaran modelos finales aprobados.
+
+Pendiente de decisión: diseño del Capitán Klaimyr (consulta abierta: jefe gris 9, verde 8 u ocre 11). Capitán no sustituido; sin ficha humana v2 inventada. Continúan pulido de figuras, otros civiles/variantes, economía y hábitats de fauna posterior.

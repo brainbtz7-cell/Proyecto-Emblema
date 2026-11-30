@@ -257,3 +257,11 @@ Verificación de esta tanda: 115/115 nuevas, 369/369 desbloqueos y 77/77 jugabil
 - Escena grande salbruma.tscn: únicamente referencias de visuales. IntrigaAlbor y prefab de taberna adoptan las mismas copias. Sin cambios en lógica de misiones, servicios, combate, movimiento del jugador, cámara, guardado o project.godot. Partida personal intacta; sin assets externos ni push.
 - 63 comprobaciones de figuras/integración, 53 de tabernas y 48 de muestras gráficas, sin fallos. Investigación completa de Albor y controles gráficos de movimiento/encargo Uscita correctos. Importación y lanzador limpios. Advertencia heredada de cuatro ObjectDB en la prueba anterior de investigación.
 - Informe HABITANTES_ANIMADOS.md; fuentes Blender/GLB/escenas y muestras en ../HabitantesAnimados. Pulido visual pendiente; no se añadieron rutinas de paseo, economía o fauna fuera de su hábitat.
+
+## 30/11/2026 · Mercader y herrero por sus láminas (iniciado el 29/11)
+
+- Dos figuras nuevas desde referencias específicas del ZIP del creador: mercader de abrigo oliva/faja/mapas y herrero con delantal/herramientas. Fuentes Blender, GLB estáticos y copias de 21 huesos, prefabs y procedencia con SHA-256. Reutilizan anatomía y animador anteriores; generadores importables sin regenerar modelos previos.
+- MercaderAlbor junto al puesto y HerreroJunco al sur de las casas, con yunque simple original. Son presencia ambiental, sin ofertas, comercio, recetas o recompensas inventadas. Despeje de pasto configurable de 3 m por puesto sin desplazar el reparto exterior.
+- Se modifica salbruma.tscn para ambos habitantes/prop y enlaces de despeje. Sin cambios en project.godot, Documento Maestro, partida personal o mecánicas existentes; sin assets externos ni publicación remota.
+- 23 comprobaciones nuevas, 53 de tabernas y 77 de jugabilidad, sin fallos. Movimiento y encargo Uscita completos en GPU, importación/lanzador correctos. QA detecta y corrige uñas que no seguían al pie; geometría de la pose verificada después del render.
+- Informe OFICIOS_COSTEROS.md; capturas/registros en ../OficiosCosteros. Sigue pendiente elegir el diseño del Capitán entre las opciones consultadas. Precios, recetas y servicios comerciales requieren sus definiciones abiertas.

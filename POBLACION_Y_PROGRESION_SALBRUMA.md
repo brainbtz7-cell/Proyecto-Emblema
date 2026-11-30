@@ -77,3 +77,7 @@ Revisión del creador de estas adaptaciones y su acabado; rig/marcha de habitant
 ## Continuación: habitantes animados
 
 Las ocho figuras antes estáticas ya tienen copias articuladas y un animador común. El jefe da pasos en sus desplazamientos de misión; el resto conserva sus puestos con reposo/parpadeo. Las fuentes estáticas permanecen intactas. El pendiente de rig/marcha inicial se sustituye por revisión/pulido de esta primera integración. Ver `HABITANTES_ANIMADOS.md` para alcance, pruebas y muestras; los demás pendientes de este informe se mantienen.
+
+## Continuación de oficios · 29/11/2026
+
+Mercader y herrero ya tienen adaptaciones visuales, prefabs y presencia ambiental en Albor/Junco; el pendiente pasa a pulido y servicios de economía. No se agregaron precios o recetas. Ver `OFICIOS_COSTEROS.md`. El Capitán espera asignación del diseño consultado; otros civiles y fauna de escenarios posteriores siguen pendientes.

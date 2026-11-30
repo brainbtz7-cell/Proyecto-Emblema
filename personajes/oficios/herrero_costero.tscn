@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://personajes/aldeano.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/herrero.tscn" id="visual"]
+[node name="Herrero" instance=ExtResource("base")]
+nombre = "Herrero"
+modelo_visual = ExtResource("visual")

@@ -1,4 +1,4 @@
-"""Copia y articula las ocho figuras existentes; conserva intactas las fuentes estáticas."""
+"""Copia y articula figuras costeras; conserva intactas las fuentes estáticas."""
 import bpy, math, json, hashlib
 from pathlib import Path
 from mathutils import Vector, Matrix
@@ -37,7 +37,7 @@ def componentes(m):
         yield grupo
 
 def construir(id,p):
-    carpeta,alto,ancho,cabeza,falda=p;viejo=carpeta=='habitantes_junco'
+    carpeta,alto,ancho,cabeza,falda=p;viejo=carpeta in ['habitantes_junco','oficios_costeros']
     origen=R/'arte_fuente'/carpeta/(id+'.blend')
     huella=hashlib.sha256(origen.read_bytes()).hexdigest()
     bpy.ops.wm.open_mainfile(filepath=str(origen))
@@ -91,6 +91,7 @@ def construir(id,p):
             tam=maximo-minimo;suf='Derecho' if centro.x<0 else 'Izquierdo'
             tipo='torso'
             if id=='pescador' and centro.x<-.43 and centro.y<.05:tipo='cana'
+            elif id in ['mercader','herrero'] and centro.y<-.19 and .48<centro.z<1.14:tipo='accesorio'
             elif abs(centro.x)>.045 and abs(centro.x)<.16 and -.19<centro.y<-.11 and cabeza+.008<centro.z<cabeza+.082 and tam.x<.12 and tam.z<.13 and tam.y<.065:tipo='parpado';parpados+=1
             elif centro.z>cabeza-.11 or (centro.y<-.18 and centro.z>cabeza-.15):tipo='cabeza'
             elif abs(centro.x)>hombro*.75 and .50<centro.z<z_hombro+.10 and tam.x<.35:tipo='brazo'
@@ -99,7 +100,8 @@ def construir(id,p):
             contados[tipo]=contados.get(tipo,0)+1
             for i in ids:
                 q=o.data.vertices[i].co;pesos={}
-                if tipo=='cana':pesos={'ManoDerecho':1}
+                if tipo=='accesorio':pesos={'Pelvis':1}
+                elif tipo=='cana':pesos={'ManoDerecho':1}
                 elif tipo=='parpado':pesos={'Parpado'+suf:1}
                 elif tipo=='cabeza':pesos={'Cabeza':1}
                 elif tipo=='cuello':
@@ -134,6 +136,14 @@ def construir(id,p):
     assert hashlib.sha256(origen.read_bytes()).hexdigest()==huella
     return {'id':id,'origen':str(origen.relative_to(R)),'sha256_fuente':huella,'huesos':len(huesos),'vertices':vertices_antes,'sin_peso':sin_peso,'componentes':contados,'componentes_parpado':parpados,'falda':falda}
 
-registros=[construir(id,p) for id,p in PERFILES.items()]
-(F/'procedencia.json').write_text(json.dumps({'estado':'Copias articuladas revisables; fuentes estáticas intactas','modelos':registros},ensure_ascii=False,indent=2),encoding='utf-8')
-print('HABITANTES_ARTICULADOS',json.dumps(registros,ensure_ascii=False),flush=True)
+def guardar_registros(nuevos):
+    archivo=F/'procedencia.json'
+    existentes=json.loads(archivo.read_text(encoding='utf-8'))['modelos'] if archivo.exists() else []
+    por_id={r['id']:r for r in existentes}
+    por_id.update({r['id']:r for r in nuevos})
+    archivo.write_text(json.dumps({'estado':'Copias articuladas revisables; fuentes estáticas intactas','modelos':list(por_id.values())},ensure_ascii=False,indent=2),encoding='utf-8')
+
+if __name__=='__main__':
+    registros=[construir(id,p) for id,p in PERFILES.items()]
+    guardar_registros(registros)
+    print('HABITANTES_ARTICULADOS',json.dumps(registros,ensure_ascii=False),flush=True)

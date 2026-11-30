@@ -1,0 +1,14 @@
+[
+  {
+    "id": "mercader",
+    "original": "04_Personajes_y_Habitantes/Mercader albatros de fantasía.png",
+    "archivo": "mercader.png",
+    "sha256": "a0c3ced2df785ebb4fa8475266e3b5ffb49aa7cbeb00cf67204361eb2bceaebd"
+  },
+  {
+    "id": "herrero",
+    "original": "04_Personajes_y_Habitantes/Herrero albatros costero de fantasía.png",
+    "archivo": "herrero.png",
+    "sha256": "9adccf35f66cf10f1c4c3bbcb25811b8fddcb013e303d91a44f246da3380e7f5"
+  }
+]
