@@ -611,8 +611,13 @@ Reabrí el acceso habitual → **Continuar** y buscá Caleta al norte de Junco. 
 **Provisional:** reparto visual de los comunes, presentación de animaciones y pesos; retopología/dedos/ropa final pendientes. No se agregan fichas humanas v2, estadísticas ni botín por el arma visual. Edición y pruebas en **VARIANTES_KLAIMYR_ANIMADAS.md**.
 
 
-## Preparación de combate Klaimyr · 30/11/2026
+## Combate actualizado de los asaltantes · 30/11/2026
 
-La migración de asaltantes al combate compartido está ensayada, aún sin activar en la campaña: falta confirmar sus atributos. La propuesta editable está en nucleo/combate/asaltante_propuesta.tres y no la referencia ninguna escena jugable. Los nombres de arma pueden adaptarse a cada modelo sin alterar sus cifras ni el recurso compartido. Carga/guardia del sistema nuevo ahora usan las poses correctas y se limpian al consumirse o interrumpirse.
+Los asaltantes de Caleta y de la emboscada usan el combate compartido: habilidades y pasivas elegidas del Guerrero, arena con el fondo real, armas animadas por variante, intención rival y vuelta automática al ganar. **Retirarse** conserva los PV restantes y al enemigo, sin premio ni avance; solo se permite en tu turno. Los atajos de habilidades v2 se conservan.
 
-**Provisional y pendiente de aprobación:** perfil común N1/16 PV/F12/A8/armadura 1/1d4+1. El ensayo herramientas/prueba_fichas_klaimyr_v2.gd lo inyecta únicamente en copias, con guardado aislado. No son estadísticas definitivas ni cambios aplicados a tu partida. Ver ASALTANTES_V2_PREPARACION.md para decisión pendiente, pruebas y cierre de integración.
+Reabrí el acceso habitual → **Continuar**. En Caleta, al norte de Junco, usá E; en nivel 1 también atacan por proximidad. Los derrotados siguen ausentes hasta descansar en una taberna. No hace falta nueva partida. Capitán, sicario y profeta todavía conservan el combate anterior.
+
+**Provisional aprobado para probar:** nivel 1, 16 PV, Fuerza 12, Agilidad 8, armadura 1 y 1d4+1; se edita en nucleo/combate/asaltante_prueba.tres. Los siete diseños comparten cifras, sin premios distintos por apariencia/arma. El capitán conserva 22 PV/7 daño/15 turnos. Informe y pruebas aisladas: ASALTANTES_V2.md. La preparación anterior queda como antecedente en ASALTANTES_V2_PREPARACION.md.
+
+
+Preferencia del creador (30/11/2026): no abrir repetidamente ventanas del juego ni del depurador durante el trabajo. Hacer las verificaciones en segundo plano, con Godot --headless y consola oculta; no lanzar pruebas gráficas automáticamente. La solicitud actual prevalece sobre la receta histórica de QA con ventana.

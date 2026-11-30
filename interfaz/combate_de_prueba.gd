@@ -1,6 +1,6 @@
 class_name CombateDePrueba
 extends Control
-## Conserva el contrato de encuentros; el Especialista/Uscita usa reglas v2 y arena 3D.
+## Presenta los encuentros con ficha en v2 y conserva el adaptador para rivales pendientes.
 
 signal terminado(victoria: bool)
 
@@ -39,6 +39,8 @@ var _barra_propia: ProgressBar
 var _barra_rival: ProgressBar
 var _atacar: Button
 var _guardia: Button
+var _retirada: Button
+var _permite_retirada := false
 var _habilidades: Array[Button] = []
 var _volver: Button
 var _reintentar: Button
@@ -198,6 +200,16 @@ func _construir_hud() -> void:
 	ficha.offset_right = -24
 	ficha.offset_top = -76
 	ficha.offset_bottom = -38
+	_retirada = _boton(_controles, "Retirarse", _retirarse, Vector2(92, 38))
+	_retirada.anchor_left = 1
+	_retirada.anchor_right = 1
+	_retirada.anchor_top = 1
+	_retirada.anchor_bottom = 1
+	_retirada.offset_left = -116
+	_retirada.offset_right = -24
+	_retirada.offset_top = -122
+	_retirada.offset_bottom = -84
+	_retirada.tooltip_text = "Abandonar el encuentro conservando los PV restantes, sin EXP ni avance de encargos."
 	var resumen := _caja(_controles, Vector2(-260, -196), Vector2(520, 36), Vector2(.5, 1))
 	_resultado = _etiqueta(resumen, "", 15)
 	_resultado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -228,6 +240,7 @@ func _construir_hud() -> void:
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
 		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null, premio: Dictionary = {}) -> void:
 	_usando_legado = estilo != ManiobrasDeCombate.Estilo.USCITA and ficha == null
+	_permite_retirada = ficha != null and ficha.permite_retirada
 	_premio = premio
 	_victoria_registrada = false
 	_retorno_pendiente = false
@@ -300,6 +313,8 @@ func _actualizar() -> void:
 	_atacar.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
 	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
 	_guardia.disabled = _atacar.disabled
+	_retirada.visible = _permite_retirada and not motor.terminado()
+	_retirada.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
 		var estado := ""
@@ -477,10 +492,17 @@ func _reiniciar() -> void:
 func _cerrar() -> void:
 	if _ocupado or _cerrando or motor == null or not motor.terminado():
 		return
+	_finalizar_encuentro(motor.fase == MotorDeCombate.Fase.VICTORIA, motor.fase == MotorDeCombate.Fase.VICTORIA)
+
+func _retirarse() -> void:
+	if not visible or _usando_legado or not _permite_retirada or _ocupado or _cerrando or _ficha.visible or motor == null or motor.fase != MotorDeCombate.Fase.JUGADOR:
+		return
+	_finalizar_encuentro(false, true)
+
+func _finalizar_encuentro(ganada: bool, conservar_vida: bool) -> void:
 	_cerrando = true
 	_animador.limpiar()
-	var ganada := motor.fase == MotorDeCombate.Fase.VICTORIA
-	if ganada and _jugador_explorando != null:
+	if conservar_vida and _jugador_explorando != null:
 		_jugador_explorando.pv_actuales = motor.jugador.pv
 	arena.limpiar()
 	_ficha.hide()
@@ -488,6 +510,8 @@ func _cerrar() -> void:
 	hide()
 	Input.mouse_mode = _raton_anterior
 	terminado.emit(ganada)
+	if conservar_vida and not ganada:
+		Guardado.solicitar_guardado()
 
 func _cerrar_legado(ganada: bool) -> void:
 	if _cerrando:

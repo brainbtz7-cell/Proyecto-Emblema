@@ -124,19 +124,19 @@ func victoria(rival: CharacterBody3D,nombre: String) -> void:
 	rival.get_node("Interactuable").usado.emit(jugador)
 	await cuadros(20)
 	var panel: Control = interfaz.combate
-	verificar(panel.visible and panel._usando_legado,"E inicia encuentro conservado: "+nombre)
+	verificar(panel.visible and not panel._usando_legado,"E inicia encuentro v2: "+nombre)
 	var limite := Time.get_ticks_msec()+10000
-	while panel._legado._en_animacion and Time.get_ticks_msec()<limite:await process_frame
+	while panel._ocupado and Time.get_ticks_msec()<limite:await process_frame
 	await foto("caleta_"+nombre+"_combate")
 	# Un turno rival real y un cierre acelerado para comprobar baja/recompensa/retorno.
-	panel._legado._al_defender()
+	panel._accion("guardia")
 	await cuadros(3)
 	limite = Time.get_ticks_msec()+10000
-	while panel._legado._en_animacion and Time.get_ticks_msec()<limite:await process_frame
+	while panel._ocupado and Time.get_ticks_msec()<limite:await process_frame
 	var referencia: WeakRef = weakref(rival)
-	panel._legado._vida_rival_actual = 1
-	panel._legado._certero_listo = true
-	panel._legado._al_atacar()
+	panel.motor.rival.pv = 1
+	panel.motor.tirar = func(caras: int) -> int:return caras
+	panel._accion("atacar")
 	limite = Time.get_ticks_msec()+10000
 	while interfaz.ocupada() and Time.get_ticks_msec()<limite:await process_frame
 	await cuadros()
@@ -161,7 +161,7 @@ func probar_mundo() -> void:
 	verificar(inicial.size()==8,"ocho apariciones originales")
 	for criatura: CharacterBody3D in grupo.get_children():
 		disenos[criatura.modelo_visual.resource_path] = true
-		verificar(criatura.vida_de_combate==16 and criatura.dano_de_combate==4 and criatura.nivel_hostil==1,"reglas originales: "+criatura.clave_de_experiencia)
+		verificar(criatura.ficha_de_combate.salud==16 and criatura.ficha_de_combate.fuerza==12 and criatura.ficha_de_combate.agilidad==8 and criatura.nivel_hostil==1,"ficha provisional aprobada: "+criatura.clave_de_experiencia)
 		verificar(is_equal_approx((criatura.get_node("Colision").shape as CapsuleShape3D).height,1.8),"cápsula original")
 		criatura.set_physics_process(false)
 	verificar(disenos.size()==7,"siete diseños de asaltantes; jefes y élite reservados")

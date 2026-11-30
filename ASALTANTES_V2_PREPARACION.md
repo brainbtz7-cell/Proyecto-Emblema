@@ -1,4 +1,6 @@
-# Asaltantes Klaimyr · preparación del combate compartido
+# Asaltantes Klaimyr · antecedente de preparación
+
+**Actualización:** el creador confirmó los valores provisionales con «Sí dale». La activación posterior se documenta en ASALTANTES_V2.md. El resto de este archivo conserva el estado anterior a esa confirmación.
 
 30/11/2026. Continuación solicitada: comunes primero, capitán después; exploración con descubrimientos y recompensas como frente posterior.
 

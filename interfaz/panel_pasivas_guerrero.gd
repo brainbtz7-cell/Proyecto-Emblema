@@ -17,7 +17,7 @@ var _estilo_pendiente := ""
 func _ready() -> void:
 	add_theme_constant_override("separation",12)
 	estado = _rotulo(self,"",18)
-	_rotulo(self,"Una pasiva del estilo activo, sin ocupar casilla. Por ahora se aplica contra Uscita, Escarión y Krabchio; los encuentros humanos aún no la usan.",16)
+	_rotulo(self,"Una pasiva del estilo activo, sin ocupar casilla. Se aplica contra Uscita, Escarión, Krabchio y asaltantes Klaimyr. Capitán, sicario y profeta todavía conservan el combate anterior.",16)
 	for i in 2:
 		var panel := PanelContainer.new()
 		add_child(panel)

@@ -1,6 +1,6 @@
 extends SceneTree
-## Ensayo aislado: la ficha propuesta se inyecta en copias; no activa cifras nuevas en la campaña.
-const PROPUESTA := preload("res://nucleo/combate/asaltante_propuesta.tres")
+## Ficha aprobada provisionalmente, poses y ciclo de campaña; guardado aislado.
+const FICHA := preload("res://nucleo/combate/asaltante_prueba.tres")
 var total := 0
 var fallos := 0
 var panel: Control
@@ -49,25 +49,25 @@ func correr() -> void:
 	panel = root.get_node("Interfaz").combate
 	jugador.nivel_de_prueba = 3
 	jugador.pv_actuales = jugador.salud_maxima()
+	jugador.estilo_de_pelea.elegir_tecnica("punta_palanca")
 	jugador.estilo_de_pelea.elegir_pasiva("presion_de_palanca",3)
-	var base := PROPUESTA.crear()
+	var base := FICHA.crear()
 	var escena_asaltante: PackedScene = load("res://personajes/asaltante_klaimyr.tscn")
 	var ensayo: CharacterBody3D
 	for i in 7:
 		var rival: CharacterBody3D = escena_asaltante.instantiate()
 		rival.clave_de_experiencia = "EnsayoFicha:"+str(i)
-		rival.ficha_de_combate = PROPUESTA
 		rival.position = Vector3(100+i*3,4,-50)
 		current_scene.add_child(rival)
 		rival.set_physics_process(false)
 		var ficha: Dictionary = rival.ficha_de_combate.crear()
-		verificar(rival.ficha_de_combate!=PROPUESTA,"ficha por aparición sin mutación compartida: "+str(i))
+		verificar(rival.ficha_de_combate!=FICHA,"ficha por aparición sin mutación compartida: "+str(i))
 		verificar(ficha.attributes==base.attributes and ficha.hpMax==base.hpMax and ficha.weapon.damageDice==base.weapon.damageDice and ficha.armor==base.armor,"misma ficha numérica entre apariencias: "+str(i))
 		var arma := "Puños" if i==0 else ("Tridente" if i==1 else "Espada")
 		verificar(ficha.weapon.displayName==arma and ficha.weapon.id!="natural" and ficha.disposition=="hostile","arma y disposición correctas: "+str(i))
 		if i==1:ensayo = rival
 		else:rival.free()
-	verificar(PROPUESTA.crear()==base,"la presentación de siete armas no cambia el recurso")
+	verificar(FICHA.crear()==base,"la presentación de siete armas no cambia el recurso")
 	for ruta_fauna: String in ["res://nucleo/combate/escarion_prueba.tres","res://nucleo/combate/krabchio_prueba.tres"]:
 		var ficha: FichaRival = load(ruta_fauna)
 		var fauna := ficha.crear()
@@ -86,6 +86,7 @@ func correr() -> void:
 	verificar(panel.visible and not panel._usando_legado,"la ficha habilita el motor compartido en encuentro real")
 	await turno()
 	verificar(panel.motor.jugador.tiene_pasiva("presion_de_palanca"),"pasiva elegida se aplica contra el Klaimyr")
+	verificar(panel._habilidades[1].text.begins_with("Punta de Palanca"),"técnica confirmada presente en el HUD del asaltante")
 	verificar(panel.arena.modelo_rival!=modelo_original and panel.arena.modelo_rival.esqueleto!=modelo_original.esqueleto,"rig de arena independiente del mundo")
 	var propio: Vector2 = panel.arena.camara.unproject_position(panel.arena.modelo_propio.global_position)
 	var enemigo: Vector2 = panel.arena.camara.unproject_position(panel.arena.modelo_rival.global_position)
@@ -116,6 +117,12 @@ func correr() -> void:
 	verificar(not panel.motor.rival.concentrado,"crítico interrumpe la carga del asaltante")
 	await turno()
 	verificar(panel.arena.modelo_rival._carga==0,"la pose no conserva una carga interrumpida")
+	var golpes: int = panel.motor.historial.size()
+	dados([20,2])
+	panel._habilidades[1].pressed.emit()
+	verificar(panel.motor.historial.size()==golpes+1 and panel.motor.jugador.espera(2)>0 and panel.motor.historial.back().penetracion>=1,"Punta ataca de inmediato con penetración y enfriamiento")
+	await turno()
+	await foto("habilidades_guerrero")
 	panel.motor.rival.pv = 1
 	dados([20,2])
 	var emisiones := [0]

@@ -113,3 +113,10 @@ La tarjeta del jugador crece hacia arriba cuando se añaden estados para conserv
 Las opciones del instructor y las pasivas tienen descripciones al pasar el mouse. BotonConAyuda limita su ancho para mantenerlas dentro de la ventana. Atacar y las técnicas ofensivas muestran la probabilidad del primer impacto. MotorDeCombate comparte el cálculo de modificadores entre la vista previa y la resolución: Ataque/Defensa, armadura, Guardia, penetración, ventajas/desventajas, pasivas, 1, 20 y empates. La consulta enumera los resultados del d20, no usa RNG ni consume estados. El panel anterior calcula su propia probabilidad (75 % normal y 100 % certero con sus reglas actuales), sin fingir usar reglas v2.
 
 El inventario permite activar un estilo aprendido al equipar su arma, después de confirmar su técnica con el instructor. La clase sigue fija. Se guardan listas opcionales de estilos aprendidos y confirmados y se recupera la técnica/pasiva de cada uno. Los valores de armas y el préstamo gratuito conservan su carácter provisional. Detalles de migración en REVISION_JUGABILIDAD_JUNCO.md.
+
+
+## Asaltantes comunes y emboscada · 30/11/2026
+
+Ficha provisional aprobada por el creador y activada en el prefab común: N1/16 PV/F12/A8/armadura 1/1d4+1. Los siete diseños comparten números editables y reciben el kit y la pasiva del Guerrero mediante el mismo motor. Patrón golpe → carga → embestida → guardia; carga con Ventaja e interrupción según v2, sin multiplicador legacy. Nombres/gestos de puños, espada y tridente por modelo, sin inferir estadísticas del arte.
+
+Se conserva retirada gratuita para estos rivales, configurable por ficha, con botón disponible en turno propio; autoguarda los PV restantes sin EXP/derrota de enemigo/avance. La arena comparte su cierre y restaura la cámara original. Fauna sin permiso de retirada conserva su interfaz. Capitán, sicario y profeta siguen legacy; capitán anula expresamente la ficha heredada, con 22 PV/7 daño/15 turnos. COM-01 parcial, no cerrado. Detalles y pruebas en ASALTANTES_V2.md.

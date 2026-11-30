@@ -301,3 +301,16 @@ Presentador v2 corrige carga/guardia invertidas y sincroniza preparación con el
 
 
 Verificación final de esta preparación: movimiento/cámara/agua y encargo Uscita con ocho combates y entrega en GPU completos, salida 0. Ensayo de fichas 55/55 y reglas/kit/pasivas 108/108. Capturas y registros en ../AsaltantesV2. La migración en campaña sigue pendiente de confirmar la ficha; no se confunde el ensayo con su activación.
+
+
+## 30/11/2026 · Activación de asaltantes en combate v2
+
+Confirmación del creador a la ficha provisional preparada. Recurso renombrado asaltante_prueba.tres y asignado al prefab común; la emboscada lo hereda. Capitán tiene anulación explícita de ficha para conservar 22 PV/7 daño/15 turnos y su sistema anterior. Sin cambios a escenas grandes/project.godot.
+
+Botón Retirarse configurable por ficha: mantiene la salida gratuita del marcador anterior, solo entre acciones, conserva/autoguarda los PV y no registra victoria, premio ni avance. Comparte cierre de arena con resultados v2; sin nuevas reglas en el motor. Panel N3 actualizado a su alcance real. Pruebas de Caleta, variantes, descanso y modo guardia adaptadas, más una regresión de campaña nueva. Ver ASALTANTES_V2.md. Trabajo local, sin push ni cambio de partida personal.
+
+
+Cierre de asaltantes: 933 comprobaciones sin fallos (54 de campaña, 58 de fichas/kit, 189 variantes, 36 capitán, 54 Caleta/audio, 40 ciclo, 108 reglas/kit/pasivas, 25 interfaz y 369 desbloqueos). Encargo del guardia completo; importación final limpia. Reporte/capturas en ASALTANTES_V2.md y ../AsaltantesV2/Activacion. Preferencia posterior del creador: verificaciones sin ventanas de juego/depurador; se cierra la prueba gráfica y se continúa con --headless. Advertencia headless heredada de cuatro ObjectDB registrada en QA-03.
+
+
+Verificación final sin ventanas: movimiento/cámara/agua completados y encargo Uscita con ocho combates y entrega completado (ENCARGO_V2_FINAL: true), salida 0. Importación final sin ERROR/WARNING; registros sin errores de scripts. Las advertencias heredadas de cierre headless siguen descritas en QA-03. No se vuelve a lanzar el juego ni el depurador.

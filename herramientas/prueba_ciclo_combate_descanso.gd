@@ -42,7 +42,12 @@ func elegir(indice: int) -> void:
 func descansar(nombre: String, aceptar := true) -> void:
 	var posada: Node3D = current_scene.get_node(nombre)
 	jugador.teletransportar(posada.punto_de_atencion())
-	await fisica(18)
+	# Al mover la prueba entre pueblos, esperar el apoyo y el alcance reales del interior.
+	for i in 120:
+		await physics_frame
+		if posada.en_interior and not interfaz.ocupada() and jugador.get_node("Alcance")._a_mano==posada.get_node("Interactuable"):
+			break
+	print("CICLO_DESCANSO: ",nombre," jugador=",jugador.global_position," interior=",posada.en_interior," dentro=",posada.contiene(jugador.global_position)," ocupada=",interfaz.ocupada()," alcance=",jugador.get_node("Alcance")._a_mano)
 	var evento := InputEventKey.new()
 	evento.keycode = KEY_E
 	evento.physical_keycode = KEY_E
@@ -157,7 +162,7 @@ func _correr() -> void:
 	await descansar("DescansoJunco")
 	verificar(contar_clave(grupo,clave) == 1, "descanso con vida completa no duplica población")
 	var hostiles: Node3D = current_scene.get_node("Asaltantes")
-	var clave_hostil := await cazar(hostiles,true)
+	var clave_hostil := await cazar(hostiles)
 	verificar(contar_clave(hostiles,clave_hostil) == 0, "asaltante común retirado tras victoria anterior")
 	# El acceso a Albor ahora exige las siete entregas; el ciclo de descanso prepara ese estado.
 	var gestor: Node = root.get_node("Encargos")

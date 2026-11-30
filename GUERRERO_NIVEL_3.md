@@ -25,7 +25,7 @@ Las acumulaciones, bonos pendientes, activación de Piel y enfriamiento de Presi
 
 ## Alcance actual
 
-Los efectos funcionan en el motor v2 usado por Uscita, Escarión y Krabchio. Asaltantes, capitán, sicario y profeta continúan en el motor anterior y todavía no aplican las pasivas; es el pendiente COM-01. El panel de elección informa esta limitación. No se duplicaron reglas del nuevo motor en el anterior ni se inventaron fichas humanas para ampliar el alcance. El retorno automático y las reglas de misión de esos encuentros se conservan.
+Actualizado el 30/11: los efectos funcionan contra Uscita, Escarión, Krabchio y asaltantes Klaimyr comunes, incluidos los tres de la emboscada. Capitán, sicario y profeta mantienen el motor anterior y siguen pendientes de COM-01; el panel informa ese alcance. Se usa el mismo motor y las fichas provisionales aprobadas, sin duplicar pasivas en legacy. Retorno, guardado y reglas de misión se conservan. Ver ASALTANTES_V2.md.
 
 ## Edición y guardado
 

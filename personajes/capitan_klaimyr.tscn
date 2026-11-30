@@ -5,6 +5,7 @@
 nombre_de_combate = "Capitán Klaimyr"
 alternar_disenos = false
 modelo_visual = ExtResource("modelo")
+ficha_de_combate = null
 experiencia_incluida_en_hito = true
 estilo_de_combate = 3
 vida_de_combate = 22

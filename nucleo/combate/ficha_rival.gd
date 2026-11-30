@@ -5,6 +5,8 @@ extends Resource
 @export var nombre := "Escarión"
 ## Disposición mostrada en la ficha; la agresión en exploración sigue a cargo de la criatura.
 @export_enum("neutral", "hostile") var disposicion := "neutral"
+## Conserva la retirada gratuita de los encuentros anteriores que la permitían.
+@export var permite_retirada := false
 ## Nivel usado para el entrenamiento de ataque y defensa.
 @export_range(1, 10) var nivel := 2
 ## PV al comenzar cada encuentro.

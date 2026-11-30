@@ -81,3 +81,8 @@ Integración para prueba, pendiente de revisión del creador del movimiento. Ret
 Se detectó que el adorno Anómalo intentaba hornear una piel antes de su registro en el render. Las figuras Klaimyr ahora ofrecen una caja de referencia local en reposo, calculada desde su fuente y configurable en el visual. RasgoAnomalo la utiliza al aparecer, sin depender de un cuadro dibujado. No cambia probabilidades, recompensa, paleta ni diseño del adorno. Se comprueba forzándolo antes del primer dibujo en las diez variantes y el robusto. Los modelos sin este contrato conservan su medición anterior.
 
 La inspección gráfica complementa las comprobaciones de huesos: se revisan piel/prendas en marcha, posición de manos delante del torso, anticipación/corte/estocada y derrota. Los tres pesos regionales y los dedos siguen admitiendo refinado; no se declara que tener rig equivalga a arte final aprobado.
+
+
+## Actualización posterior: combate compartido
+
+Tras esta integración visual, el creador aprobó la ficha provisional de los comunes. Caleta y emboscada usan ahora v2, conservando estos diseños y gestos; el capitán mantiene su ficha anterior. El alcance y las pruebas vigentes están en ASALTANTES_V2.md. Las afirmaciones anteriores de estadísticas/combate conservados describen la entrega visual previa.

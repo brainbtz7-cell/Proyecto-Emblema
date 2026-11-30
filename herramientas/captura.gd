@@ -471,77 +471,65 @@ func _encargo(escena: Node, jugador: CharacterBody3D) -> bool:
 
 
 func _encargo_del_guardia(escena: Node, jugador: CharacterBody3D) -> bool:
-	var encargos := root.get_node("Encargos")
-	var interfaz := root.get_node("Interfaz")
+	var encargos: Node = root.get_node("Encargos")
+	var interfaz: Node = root.get_node("Interfaz")
 	var guardia: Node3D = escena.get_node("Guardia")
 	var grupo: Node3D = escena.get_node("Asaltantes")
 	var encargo: Resource = guardia.encargos[0]
-	var panel: Control = interfaz.get_node("Combate")
-	var estado: Label = panel.get_node("Columna/Cabecera/Estado")
-	var nombre: Label = panel.get_node("Columna/Vidas/Rival/Nombre")
-	var charla := guardia.global_position + Vector3(-1.15, 0.25, 0.85)
-	jugador.teletransportar(charla)
-	await _esperar_fisica(12)
-	await _accion("interactuar")
-	await _accion("interactuar")
-	await _accion("ui_accept")
-	await create_timer(0.25).timeout
-	if encargos.estado_de(encargo) != encargos.Estado.ACTIVO:
-		push_error("No se pudo aceptar el encargo del guardia.")
-		return false
-
-	# Un asaltante ignora a un protagonista de nivel superior.
-	var rival := grupo.get_child(0) as Node3D
+	var panel: Control = interfaz.combate
+	guardia._al_hablar(jugador)
+	await _esperar(8)
+	interfaz.dialogo._terminar_de_escribir()
+	await _esperar(4)
+	interfaz.dialogo.get_node("Caja/Columna/Opciones").get_child(0).pressed.emit()
+	await create_timer(.3).timeout
+	if encargos.estado_de(encargo) != encargos.Estado.ACTIVO:return false
+	var rival: Node3D = grupo.get_child(0)
 	jugador.nivel_de_prueba = 2
-	jugador.teletransportar(rival.global_position + Vector3(1.95, 0.35, 0.0))
-	await _esperar_fisica(10)
-	if panel.visible:
-		push_error("Un enemigo de nivel inferior inició combate.")
-		return false
+	jugador.teletransportar(rival.global_position+Vector3(1.8,.1,0))
+	await _esperar_fisica(15)
+	if panel.visible:return false
 	jugador.nivel_de_prueba = 1
-	await _esperar_fisica(6)
-	if not panel.visible or nombre.text != "Asaltante Klaimyr":
-		push_error("El asaltante de igual nivel no inició combate.")
-		return false
-	print("HOSTILIDAD: nivel inferior ignora, nivel igual inicia combate.")
-	if not await _esperar_acciones():
-		return false
-	await _accion("combate_huir")
-	if estado.text != "Huida":
-		push_error("No se pudo huir del Asaltante Klaimyr.")
-		return false
-	await _accion("ui_accept")
-	await create_timer(0.3).timeout
-	if encargos.avance_de(encargo) != 0:
-		push_error("Huir contó como derrota de un asaltante.")
-		return false
-
+	await _esperar_fisica(15)
+	if not panel.visible or panel._usando_legado:return false
+	var limite := Time.get_ticks_msec()+10000
+	while panel._ocupado and Time.get_ticks_msec()<limite:await process_frame
+	panel._retirada.pressed.emit()
+	await _esperar(8)
+	if panel.visible or encargos.avance_de(encargo)!=0:return false
+	print("GUARDIA_V2: hostilidad por nivel y retirada sin derrota comprobadas")
+	jugador.nivel_de_prueba = 2
 	for numero in 7:
-		if numero == 0:
-			jugador.teletransportar(charla)
-			await _esperar_fisica(12)
-		rival = grupo.get_child(0) as Node3D
-		jugador.teletransportar(rival.global_position + Vector3(1.95, 0.35, 0.0))
-		await _esperar_fisica(12)
-		var es_primero := numero == 0
-		if not panel.visible or not await _ganar_combate(
-			"klaimyr_victoria" if es_primero else "", "klaimyr_impacto" if es_primero else ""
-		):
-			push_error("No se pudo derrotar al Asaltante Klaimyr.")
-			return false
-		if encargos.avance_de(encargo) != numero + 1:
-			push_error("La victoria no contó exactamente una derrota.")
-			return false
-		print("ASALTANTES: ", encargos.avance_de(encargo), " / ", encargo.cantidad)
-
-	jugador.teletransportar(charla)
-	await _esperar_fisica(10)
+		jugador.recuperar_vida() # Aísla el flujo de misión; no es una prueba de balance.
+		rival = grupo.get_child(0)
+		rival.set_physics_process(false)
+		jugador.teletransportar(rival.global_position+Vector3(1.5,.1,0))
+		await _esperar_fisica(10)
+		rival.get_node("Interactuable").usado.emit(jugador)
+		await _esperar(8)
+		limite = Time.get_ticks_msec()+10000
+		while panel._ocupado and Time.get_ticks_msec()<limite:await process_frame
+		panel.motor.tirar = func(caras: int) -> int:return caras
+		for intento in 8:
+			if panel.motor.terminado():break
+			panel._accion("atacar")
+			limite = Time.get_ticks_msec()+10000
+			while panel._ocupado and Time.get_ticks_msec()<limite:await process_frame
+		if panel.motor.fase!=MotorDeCombate.Fase.VICTORIA:return false
+		limite = Time.get_ticks_msec()+5000
+		while panel.visible and Time.get_ticks_msec()<limite:await process_frame
+		if panel.visible or encargos.avance_de(encargo)!=numero+1:return false
+		print("GUARDIA_V2: avance ",numero+1," / 7")
+		await _esperar(6)
+	guardia._al_hablar(jugador)
+	await _esperar(6)
+	await _guardar("guardia_v2_entrega")
 	await _accion("interactuar")
 	await _accion("interactuar")
-	await _guardar("guardia_entrega")
-	await _accion("interactuar")
-	print("GUARDIA: estado ", encargos.estado_de(encargo), "  asaltantes repuestos ", grupo.get_child_count())
-	return encargos.estado_de(encargo) == encargos.Estado.COMPLETADO
+	await create_timer(.3).timeout
+	var exito: bool = encargos.estado_de(encargo)==encargos.Estado.COMPLETADO
+	print("GUARDIA_V2_FINAL: ",exito)
+	return exito
 
 
 # Lanzar con "--anomalia-forzada" para que todos los animales sean Anómalos.

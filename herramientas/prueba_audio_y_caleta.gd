@@ -44,10 +44,10 @@ func tecla(codigo: Key) -> void:
 func terminar_victoria() -> void:
 	var panel: Control = interfaz.combate
 	var limite := Time.get_ticks_msec()+10000
-	while panel._legado._en_animacion and Time.get_ticks_msec()<limite:await process_frame
-	panel._legado._vida_rival_actual = 1
-	panel._legado._certero_listo = true
-	panel._legado._al_atacar()
+	while panel._ocupado and Time.get_ticks_msec()<limite:await process_frame
+	panel.motor.rival.pv = 1
+	panel.motor.tirar = func(caras: int) -> int:return caras
+	panel._accion("atacar")
 	limite = Time.get_ticks_msec()+10000
 	while interfaz.ocupada() and Time.get_ticks_msec()<limite:await process_frame
 	await cuadros()
@@ -118,7 +118,7 @@ func probar_klaimyr() -> void:
 	await foto("01_klaimyr_caleta")
 	await tecla(KEY_E)
 	await cuadros(12)
-	verificar(interfaz.combate.visible and interfaz.combate._usando_legado,"E inicia su combate existente desde nivel 2")
+	verificar(interfaz.combate.visible and not interfaz.combate._usando_legado,"E inicia combate v2 desde nivel 2")
 	if interfaz.combate.visible:
 		await foto("02_combate_klaimyr")
 		await terminar_victoria()
@@ -161,8 +161,8 @@ func probar_klaimyr() -> void:
 	verificar(interfaz.combate.visible,"nivel 1 conserva el ataque automático")
 	if interfaz.combate.visible:
 		var limite := Time.get_ticks_msec()+10000
-		while interfaz.combate._legado._en_animacion and Time.get_ticks_msec()<limite:await process_frame
-		interfaz.combate._legado._al_huir()
+		while interfaz.combate._ocupado and Time.get_ticks_msec()<limite:await process_frame
+		interfaz.combate._retirada.pressed.emit()
 		await create_timer(1).timeout
 	guardado.automatico = false
 

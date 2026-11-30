@@ -8,7 +8,7 @@ Implementado: primera adaptación Especialista/Uscita con arena 3D separada, mot
 
 Provisional: encuadre del fondo contextual y primera adaptación 3D Klaimyr (el encapuchado queda como alternativa); magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
 
-Pendiente: trasladar asaltantes y capitán con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; revisar el plano de entregas de Albor. El guardado remoto se evaluó en la rama de revisión.
+Pendiente: trasladar capitán, sicario y profeta con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; revisar el plano de entregas de Albor. El guardado remoto se evaluó en la rama de revisión.
 
 Los combates no migrados conservan la versión legacy. El Documento Maestro no está en este repositorio ni se modificó. No se infieren estadísticas de otras especies ni recompensas.
 
@@ -346,3 +346,21 @@ Prioridad posterior registrada: explorar el recorrido existente con desvíos y s
 
 
 Verificación final de esta preparación: movimiento/cámara/agua y encargo Uscita con ocho combates y entrega en GPU completos, salida 0. Ensayo de fichas 55/55 y reglas/kit/pasivas 108/108. Capturas y registros en ../AsaltantesV2. La migración en campaña sigue pendiente de confirmar la ficha; no se confunde el ensayo con su activación.
+
+
+## Asaltantes v2 activados · 30/11/2026
+
+El creador confirmó la ficha provisional propuesta: N1, 16 PV, F12, A8, armadura 1 y 1d4+1. Se activa en los ocho puntos de Caleta y los tres de la emboscada, con el mismo motor, habilidades y pasivas del Guerrero que la fauna actual. Puños/espada/tridente conservan sus gestos y nombres propios, sin diferencias numéricas inventadas. Ficha editable: nucleo/combate/asaltante_prueba.tres. Esta confirmación resuelve el pendiente de la preparación anterior.
+
+Retirada gratuita conservada mediante botón, solo en turno del jugador: guarda heridas, sin EXP ni baja. Victoria automática, derrota/reintento, claves de encargos, bajas hasta descanso y guardado se mantienen. Capitán excluido expresamente de la ficha heredada: sigue ocre, 22 PV/7 daño/15 turnos en legacy; sicario/profeta también pendientes. COM-01 continúa parcial. Informe rector ASALTANTES_V2.md.
+
+Sin cambios al mapa, modelos, project.godot, Documento Maestro, partida personal o remoto. Próximo frente pedido después del combate: exploración con desvíos/secretos documentados y recompensas por acordar; la ficha del capitán aún requiere su propia revisión.
+
+
+Preferencia del creador (30/11/2026): no abrir repetidamente ventanas del juego ni del depurador durante el trabajo. Hacer las verificaciones en segundo plano, con Godot --headless y consola oculta; no lanzar pruebas gráficas automáticamente. La solicitud actual prevalece sobre la receta histórica de QA con ventana.
+
+
+Cierre de asaltantes: 933 comprobaciones sin fallos (54 de campaña, 58 de fichas/kit, 189 variantes, 36 capitán, 54 Caleta/audio, 40 ciclo, 108 reglas/kit/pasivas, 25 interfaz y 369 desbloqueos). Encargo del guardia completo; importación final limpia. Reporte/capturas en ASALTANTES_V2.md y ../AsaltantesV2/Activacion. Preferencia posterior del creador: verificaciones sin ventanas de juego/depurador; se cierra la prueba gráfica y se continúa con --headless. Advertencia headless heredada de cuatro ObjectDB registrada en QA-03.
+
+
+Verificación final sin ventanas: movimiento/cámara/agua completados y encargo Uscita con ocho combates y entrega completado (ENCARGO_V2_FINAL: true), salida 0. Importación final sin ERROR/WARNING; registros sin errores de scripts. Las advertencias heredadas de cierre headless siguen descritas en QA-03. No se vuelve a lanzar el juego ni el depurador.

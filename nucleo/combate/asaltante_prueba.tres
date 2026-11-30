@@ -6,6 +6,7 @@
 script = ExtResource("ficha")
 nombre = "Asaltante Klaimyr"
 disposicion = "hostile"
+permite_retirada = true
 nivel = 1
 salud = 16
 fuerza = 12
