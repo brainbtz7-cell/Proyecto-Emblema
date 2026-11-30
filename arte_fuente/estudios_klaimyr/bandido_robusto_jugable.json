@@ -1,10 +1,18 @@
 {
   "fuente": "arte_fuente\\estudios_klaimyr\\bandido_robusto_estudio.blend",
-  "sha256_fuente": "e0cff1e2d97c37ed01f6efad58f17c6e66f79b00d70be261ce9f62842d4c144c",
+  "sha256_fuente": "1ef037621f0d124e4675ba537039ea26284ac2bdecf6be1a7ddb410b37815877",
   "huesos": 24,
   "caras_antes": 260955,
   "caras_juego": 165199,
   "vertices_sin_peso": 0,
   "animaciones": "Procedurales en Godot; no son clips horneados",
-  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes",
+  "ajuste_hocico": {
+    "factor_proyeccion": 0.6,
+    "raiz_hocico_y": -0.68,
+    "inicio_cuello_z": 3.34,
+    "base_hocico_z": 3.55,
+    "inicio_orbita_z": 4.04,
+    "fin_orbita_z": 4.18
+  }
 }

@@ -595,3 +595,9 @@ El capitán de **La última marea** ahora usa el jefe ocre moteado elegido por e
 Se ve al aceptar La última marea tras entregar el rescate y acercarse a la ribera al norte de Junco. Cerrá y reabrí el acceso habitual → **Continuar**: no hace falta reiniciar ni cambiar misiones. Si ya lo venciste, permanece derrotado; descansar solo repone enemigos comunes.
 
 **Provisional:** rig/animaciones y densidad de la copia son una integración para revisión; quedan dedos, pesos y retopología final. Sus cifras y reglas siguen siendo las anteriores (22 PV, 7 daño, 15 turnos), sin nueva ficha v2. Fuentes, ajustes de Inspector y prueba independiente del guardado personal: **CAPITAN_KLAIMYR_OCRE.md**.
+
+## Hocicos Klaimyr más cortos · 30/11/2026
+
+Actualizados todos los diseños vigentes, incluido el protagonista, el robusto y el capitán ocre. Se acorta la proyección de nariz/boca conservando sus diferencias, ancho facial, ojos, colores, equipo y animaciones. Cerrá y reabrí el acceso habitual → **Continuar**; no hace falta reiniciar ni cambiar misiones. Los otros diseños se ven en el catálogo habitual.
+
+La proporción queda configurable para revisión en arte_fuente/estudios_klaimyr/ajustes_hocicos.json. Comparaciones y fuentes en **HOCICOS_KLAIMYR.md**. Las referencias aprobadas se conservan; esta modificación posterior de las mallas fue pedida expresamente por el creador.

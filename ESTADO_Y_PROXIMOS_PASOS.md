@@ -316,3 +316,11 @@ Capitán de La última marea conserva 22 PV/7 daño/15 turnos y motor anterior, 
 Informe rector **CAPITAN_KLAIMYR_OCRE.md**; capturas/registros en ../CapitanOcre. Preparador de rigs compartido y puntos de entrada separados de robusto/capitán. La selección de diseño está resuelta; quedan revisión visual/movimiento, pulido de pesos/dedos y retopología final. Otros diseños/rigs, fichas humanas v2, economía y hábitats posteriores siguen pendientes.
 
 Verificación de cierre del capitán: 36/36 nuevas, robusto 27/27 y desbloqueos 369/369; movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completos en GPU. Importación y lanzador sin errores. Capturas y registros en ../CapitanOcre. Partida personal y fuentes aprobadas intactas. Sin push.
+
+## Hocicos más cortos · 30/11/2026
+
+Nuevo pedido explícito: acortar trompas/bocas de todos los Klaimyr, incluido el protagonista. Se actualizan trece diseños vigentes y sus tres GLB articulados (15 fuentes nativas/16 GLB). Compresión localizada configurable, continuidad de mandíbula/nariz, ancho y altura conservados; ojos, colores, equipo, huesos y pesos intactos. No se reconstruyen anatomías ni rigs, ni cambian las mecánicas o la partida personal.
+
+Este pedido reemplaza la conservación de las mallas de los informes anteriores; referencias PNG y Documento Maestro intactos. Informe rector **HOCICOS_KLAIMYR.md**, configuración ajustes_hocicos.json y capturas antes/después en ../HocicosKlaimyr. El generador y el actualizador de mallas comparten la corrección, sin acortamiento acumulativo. Trabajo local sin push. Luego se retoman los otros pendientes; esta tanda solo cambia los rostros.
+
+Cierre verificado: 105 controles nativos, catálogo 109/109, Portavoz 50/50, robusto 27/27 y capitán 36/36; movimiento/cámara/agua y encargo Uscita con ocho encuentros/entrega completos en GPU, salida 0. Importación y lanzador correctos, sin errores/advertencias del motor en estas pruebas. Referencias PNG intactas 13/13; partida personal intacta. Capturas/registros en ../HocicosKlaimyr.

@@ -11,7 +11,7 @@
   "altura_exportada": 2.298539842478931,
   "minimo": [
     -0.6967818140983582,
-    -0.501197338104248,
+    -0.4710765779018402,
     0.01194003690034151
   ],
   "maximo": [
@@ -19,5 +19,13 @@
     0.8912708759307861,
     2.3104798793792725
   ],
-  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador",
+  "ajuste_hocico": {
+    "factor_proyeccion": 0.6,
+    "raiz_hocico_y": -0.68,
+    "inicio_cuello_z": 3.34,
+    "base_hocico_z": 3.55,
+    "inicio_orbita_z": 4.04,
+    "fin_orbita_z": 4.18
+  }
 }

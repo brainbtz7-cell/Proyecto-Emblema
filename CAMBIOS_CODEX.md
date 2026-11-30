@@ -273,3 +273,11 @@ El creador elige referencia 11. Copia articulada del estudio ocre con tridente, 
 Prefab de capitán sustituye únicamente el visual y retira placas del marcador previo. Se conservan encuentro La última marea, 22 PV/7 daño/15 turnos, claves de misión, baja/persistencia, premio incluido en hito y regreso automático. Sin ficha humana v2 ni nuevos premios. No cambian escenas grandes, cámara, mapa o project.godot. Ver CAPITAN_KLAIMYR_OCRE.md. Trabajo local, sin push ni assets externos.
 
 Verificación de cierre del capitán: 36/36 nuevas, robusto 27/27 y desbloqueos 369/369; movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completos en GPU. Importación y lanzador sin errores. Capturas y registros en ../CapitanOcre. Partida personal y fuentes aprobadas intactas. Sin push.
+
+## 30/11/2026 · Hocicos más cortos en todos los Klaimyr
+
+Por pedido explícito se modifican los trece diseños actuales y las tres exportaciones articuladas del juego. Ajuste localizado sobre las mallas existentes, sin regenerar topología/rigs/colores; fuentes Blender/GLB y fichas de medidas/procedencia actualizadas. Configuración compartida y excepciones por modelo, generador conectado y actualización reversible sin acortar dos veces. Se corrige durante QA un borde saliente del puente nasal.
+
+No cambian animadores, mecánicas, cámara, misiones, equipo, escenas grandes o project.godot. Las referencias de imagen permanecen intactas; las fuentes aprobadas previas cambian ahora por autorización del creador. Ver HOCICOS_KLAIMYR.md. Sin assets externos ni push.
+
+Cierre verificado: 105 controles nativos, catálogo 109/109, Portavoz 50/50, robusto 27/27 y capitán 36/36; movimiento/cámara/agua y encargo Uscita con ocho encuentros/entrega completos en GPU, salida 0. Importación y lanzador correctos, sin errores/advertencias del motor en estas pruebas. Referencias PNG intactas 13/13; partida personal intacta. Capturas/registros en ../HocicosKlaimyr.

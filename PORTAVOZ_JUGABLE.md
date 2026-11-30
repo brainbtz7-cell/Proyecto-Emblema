@@ -48,3 +48,7 @@ Resultado de verificación: **50/50** del protagonista/armas, **38/38** del cicl
 ## Pulido de marcha · 24/11/2026
 
 El pedido posterior reemplaza el balanceo simple de muslo/tibia por una fase de apoyo y otra de recuperación con IK de dos segmentos. La planta conserva su orientación y la altura se ajusta al relieve con un límite visual. `largo_paso`, `altura_paso`, `ritmo_pasos` y `ajuste_suelo` son exportados en FiguraPortavoz. Se comparte el resolvedor geométrico con los brazos; no se modifican el rig Blender, las velocidades del personaje ni las reglas de combate. Salto y natación conservan sus movimientos separados. Se verifican apoyos después del aterrizaje y las cuatro armas en la prueba de revisión y en la regresión de 50 comprobaciones.
+
+## Hocico acortado · 30/11/2026
+
+Pedido nuevo del creador para todos los Klaimyr, incluido el protagonista. Se actualizan el rostro del nativo del Portavoz, su GLB estático y el articulado. Se conserva rig de 24 huesos, pesos, detalle/color facial, melena, manos/armas y animaciones. No se altera el ancho de la cara aprobado. Configuración y comprobaciones en **HOCICOS_KLAIMYR.md**.

@@ -86,3 +86,7 @@ Remate verificado: importación sin ERROR/WARNING y catálogo 109/109. Comparaci
 ## Definición posterior del Portavoz
 
 Nueva solicitud: comparar con su diseño y definir el modelo de Blender. El Portavoz recibe acabado propio de rostro, escamas superpuestas, corona laminar, prendas y vendas; se conserva la anchura facial corregida. Los demás estudios permanecen iguales. Fuente, comparación, edición y límites en [REFINADO_PORTAVOZ.md](REFINADO_PORTAVOZ.md).
+
+## Hocicos más cortos · 30/11/2026
+
+El creador pide reducirlos en todos los diseños, incluido el Portavoz. Actualizados los trece nativos/GLB del catálogo y las copias de juego del robusto, capitán y protagonista. Las menciones anteriores a conservar las mallas describen su estado histórico: esta modificación de forma está autorizada por el nuevo pedido. Imágenes aprobadas intactas. Configuración compartida, continuidad del perfil, comparaciones y pruebas en **HOCICOS_KLAIMYR.md**.

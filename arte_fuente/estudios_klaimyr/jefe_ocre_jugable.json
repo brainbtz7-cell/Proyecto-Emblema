@@ -1,11 +1,19 @@
 {
   "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\jefe_ocre\\jefe_ocre.blend",
-  "sha256_fuente": "4960cac8b2cb743c5a4034dec77f4b4635d09409ca5c6a3a9ce68fbfe0fc70a1",
+  "sha256_fuente": "f59156a7719a403c3d85a8c60d55b54140f662c6e97af33ea9d92bb393f756b5",
   "huesos": 25,
   "caras_antes": 338534,
   "caras_juego": 225703,
   "vertices_sin_peso": 0,
   "perfil": "jefe_ocre",
   "animaciones": "Procedurales en Godot; no son clips horneados",
-  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes",
+  "ajuste_hocico": {
+    "factor_proyeccion": 0.6,
+    "raiz_hocico_y": -0.68,
+    "inicio_cuello_z": 3.34,
+    "base_hocico_z": 3.55,
+    "inicio_orbita_z": 4.04,
+    "fin_orbita_z": 4.18
+  }
 }

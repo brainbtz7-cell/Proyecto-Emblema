@@ -48,3 +48,7 @@ Registros/capturas en `../CapitanOcre`. La prueba acelera únicamente el último
 Resultados del rig y ciclo real: **36/36** en GPU, con error de agarre inferior a 0,02 m (medido menor de 0,00002 m en guardia/estocada). Regresión del robusto **27/27** en GPU y desbloqueos **369/369**. La prueba headless anterior de misiones conserva su advertencia heredada de cuatro ObjectDB al cerrar; no aparece en la prueba gráfica nueva del capitán. Importación sin ERROR/WARNING y acceso habitual `/comprobar` correcto. Hashes de fuente y referencia comprobados.
 
 Movimiento/cámara/agua y encargo Uscita con ocho encuentros y entrega completados en GPU, ambos con salida 0 y sin errores.
+
+## Hocico acortado · 30/11/2026
+
+El nuevo pedido del creador para todos los Klaimyr incluye al capitán. Actualizados el estudio ocre y su copia articulada sin regenerar el rig ni los pesos del tridente/manos. La referencia de imagen permanece intacta; el hash de fuente citado arriba corresponde a la versión previa a este pedido. La ficha JSON jugable contiene ahora el hash de la fuente actual. Ver **HOCICOS_KLAIMYR.md**.

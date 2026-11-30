@@ -1,0 +1,10 @@
+{
+  "descripcion": "Acortamiento pedido por el creador el 30/11/2026. Solo proyeccion del hocico; factor 1 conserva el largo anterior.",
+  "factor_proyeccion": 0.60,
+  "raiz_hocico_y": -0.68,
+  "inicio_cuello_z": 3.34,
+  "base_hocico_z": 3.55,
+  "inicio_orbita_z": 4.04,
+  "fin_orbita_z": 4.18,
+  "por_modelo": {}
+}

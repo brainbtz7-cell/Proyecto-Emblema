@@ -13,6 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from direccion_klaimyr import Direccion
 import refinar_portavoz
 import rig_portavoz
+import hocicos_klaimyr
 argumentos_usuario=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 PERFIL=json.loads(Path(argumentos_usuario[argumentos_usuario.index('--perfil')+1]).read_text(encoding='utf-8')) if '--perfil' in argumentos_usuario else {}
 DIRECCION=Direccion(PERFIL)
@@ -565,6 +566,7 @@ ROPA.append(curva('Aguja de hebilla',[(0,-.994,1.935),(0,-.994,2.09)],.015,METAL
 
 DIRECCION.finalizar(globals())
 refinar_portavoz.construir(globals())
+hocicos_klaimyr.aplicar(ANATOMIA,DIRECCION)
 
 # Colecciones y archivo nativo: la indumentaria se puede ocultar sin borrar piel.
 coleccion_anatomia = bpy.data.collections.new('01_Anatomia')
@@ -674,6 +676,7 @@ bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/(ARCHIVO+'.blend')))
 
 resumen={'revision_visual':1 if PERFIL else 2,'prioridad':'Adaptación del diseño por referencia' if PERFIL else 'Rostro, elegida por el creador','referencia':PERFIL.get('archivo_original','Bandido reptiliano de manos vacías.png'),'numero_confirmado':PERFIL.get('numero_referencia',12),'perfil':PERFIL.get('id','robusto_aprobado'),'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Portavoz jugable con rig inicial; animación procedural en Godot' if PERFIL.get('rig_jugable') else 'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
+resumen['ajuste_hocico']=hocicos_klaimyr.configuracion(DIRECCION)
 (FUENTE/(ARCHIVO+'.json')).write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
 print('ESTUDIO_GUARDADO',json.dumps(resumen),flush=True)
 argumentos=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []

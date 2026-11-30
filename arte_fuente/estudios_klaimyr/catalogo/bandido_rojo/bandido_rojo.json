@@ -19,5 +19,13 @@
     0.8157280683517456,
     1.8948050737380981
   ],
-  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador"
+  "estado": "Estudio; sin rig ni animaciones, pendiente de revisión del creador",
+  "ajuste_hocico": {
+    "factor_proyeccion": 0.6,
+    "raiz_hocico_y": -0.68,
+    "inicio_cuello_z": 3.34,
+    "base_hocico_z": 3.55,
+    "inicio_orbita_z": 4.04,
+    "fin_orbita_z": 4.18
+  }
 }

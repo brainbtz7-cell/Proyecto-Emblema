@@ -60,3 +60,7 @@ Registros/capturas en `../BandidoJugable`: poses `01b_robusto_reposo.png` a `07_
 Resultados: **27/27** del robusto en GPU, **54/54** del ciclo real de Caleta/audio, **369/369** de desbloqueos, **50/50** del Portavoz/armas y **39/39** del ciclo de combate/descanso. Geometría deformada medida en la pose inicial: altura aproximada 1,87 m de presentación, coherente con la escala elegida. Se mide la piel deformada, no solamente el AABB de sus vértices antes del skinning.
 
 Movimiento/cámara/agua y encargo de siete Uscita con entrega completos en GPU. Importación sin ERROR/WARNING y lanzador `/comprobar` correcto. Algunas herramientas headless anteriores conservan la advertencia heredada de cuatro ObjectDB al cerrar; no aparece en la prueba nueva del robusto ni en el ciclo GPU de Caleta. Los guardados de pruebas son temporales, la partida personal solo se leyó para la auditoría y las fuentes aprobadas conservan sus hashes.
+
+## Hocico acortado · 30/11/2026
+
+El nuevo pedido explícito para todos los Klaimyr modifica el hocico del estudio y de la copia jugable sin reconstruirlos. Los hashes de preservación anteriores describen el antecedente previo a esta corrección autorizada. Pesos, rig, cuerpo, ropa, colores y golpe sin arma intactos; imágenes de referencia conservadas. Ver **HOCICOS_KLAIMYR.md**.

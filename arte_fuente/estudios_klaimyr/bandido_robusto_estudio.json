@@ -19,5 +19,13 @@
     2.0315215587615967
   ],
   "estado": "Estudio visual aprobado por el creador; sin rig ni animaciones",
-  "validacion_visual": "Aprobado por el creador para esta etapa; rig e integración pendientes"
+  "validacion_visual": "Aprobado por el creador para esta etapa; rig e integración pendientes",
+  "ajuste_hocico": {
+    "factor_proyeccion": 0.6,
+    "raiz_hocico_y": -0.68,
+    "inicio_cuello_z": 3.34,
+    "base_hocico_z": 3.55,
+    "inicio_orbita_z": 4.04,
+    "fin_orbita_z": 4.18
+  }
 }

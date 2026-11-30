@@ -11,7 +11,7 @@
   "altura_exportada": 2.3986504497006536,
   "minimo": [
     -0.6707900762557983,
-    -0.5011126399040222,
+    -0.47111332416534424,
     0.012953477911651134
   ],
   "maximo": [
@@ -19,5 +19,13 @@
     0.8964400887489319,
     2.4116039276123047
   ],
-  "estado": "Portavoz jugable con rig inicial; animación procedural en Godot"
+  "estado": "Portavoz jugable con rig inicial; animación procedural en Godot",
+  "ajuste_hocico": {
+    "factor_proyeccion": 0.6,
+    "raiz_hocico_y": -0.68,
+    "inicio_cuello_z": 3.34,
+    "base_hocico_z": 3.55,
+    "inicio_orbita_z": 4.04,
+    "fin_orbita_z": 4.18
+  }
 }
