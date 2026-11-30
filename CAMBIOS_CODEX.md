@@ -249,3 +249,11 @@ Verificación del refinado: 15 comprobaciones del visor sin fallos, importación
 - Informe POBLACION_Y_PROGRESION_SALBRUMA.md; capturas y registros en ../PoblacionYFauna. Las nuevas adaptaciones quedan para revisión del creador.
 
 Verificación de esta tanda: 115/115 nuevas, 369/369 desbloqueos y 77/77 jugabilidad. Fauna integrada y primera tanda de Albor (viaje, guardado/continuación, cinco caparazones, arena, gruta y entregas) sin fallos; investigación de Albor comprobada. Movimiento/cámara/agua y encargo Uscita con ocho combates y entrega en GPU, sin errores. Importación limpia y lanzador correcto. Advertencia heredada de cuatro ObjectDB al cerrar algunas herramientas headless anteriores. Fuentes y referencias de los nueve estudios comprobadas; sin modificar modelos aprobados anteriores ni publicar a GitHub.
+
+## 29/11/2026 · Rig y animación de habitantes costeros
+
+- Ocho copias de las figuras existentes con 21 huesos y pesos editables, sin remodelar ni sobrescribir fuentes estáticas. Comparación en reposo de vértices transformados confirma dimensiones; fuentes con SHA-256 y pesos normalizados registrados.
+- FiguraHabitante compartida: respiración/mirada/parpadeo, brazos y prendas, marcha/carrera al detectar desplazamiento, apoyos con IK y exclusión del cuerpo propio. El jefe conserva la ruta/velocidad de rescate y acompañamiento. Traslados grandes no disparan pasos; pausa/ocultación/testigo tendido tratados explícitamente. Azar de parpadeo independiente del juego.
+- Escena grande salbruma.tscn: únicamente referencias de visuales. IntrigaAlbor y prefab de taberna adoptan las mismas copias. Sin cambios en lógica de misiones, servicios, combate, movimiento del jugador, cámara, guardado o project.godot. Partida personal intacta; sin assets externos ni push.
+- 63 comprobaciones de figuras/integración, 53 de tabernas y 48 de muestras gráficas, sin fallos. Investigación completa de Albor y controles gráficos de movimiento/encargo Uscita correctos. Importación y lanzador limpios. Advertencia heredada de cuatro ObjectDB en la prueba anterior de investigación.
+- Informe HABITANTES_ANIMADOS.md; fuentes Blender/GLB/escenas y muestras en ../HabitantesAnimados. Pulido visual pendiente; no se añadieron rutinas de paseo, economía o fauna fuera de su hábitat.

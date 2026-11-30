@@ -22,10 +22,10 @@ const PERSONAJE := preload("res://personajes/personaje_de_intriga.gd")
 const POLVO := preload("res://efectos/polvo.tscn")
 const TOON := preload("res://shaders/toon.gdshader")
 ## Referencias del creador. Los oficios civiles siguen siendo un reparto provisional.
-@export var figura_del_lider: PackedScene = preload("res://personajes/modelos/habitantes/costeros/lider_albor.glb")
-@export var figura_del_vecino: PackedScene = preload("res://personajes/modelos/habitantes/costeros/anciano.glb")
-@export var figura_del_jefe: PackedScene = preload("res://personajes/modelos/habitantes/jefe_pesquero.glb")
-@export var figuras_de_la_entrada: Array[PackedScene] = [preload("res://personajes/modelos/habitantes/costeros/civil_gris.glb"),preload("res://personajes/modelos/habitantes/costeros/salvia.glb"),preload("res://personajes/modelos/habitantes/costeros/mostaza.glb")]
+@export var figura_del_lider: PackedScene = preload("res://personajes/modelos/habitantes/animados/lider_albor.tscn")
+@export var figura_del_vecino: PackedScene = preload("res://personajes/modelos/habitantes/animados/anciano.tscn")
+@export var figura_del_jefe: PackedScene = preload("res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn")
+@export var figuras_de_la_entrada: Array[PackedScene] = [preload("res://personajes/modelos/habitantes/animados/civil_gris.tscn"),preload("res://personajes/modelos/habitantes/animados/salvia.tscn"),preload("res://personajes/modelos/habitantes/animados/mostaza.tscn")]
 ## Centro y medio tamaño del patio del líder, al oeste del pueblo (provisional).
 const PATIO := Vector2(55, -164)
 const MEDIO_PATIO := Vector2(6.5, 6.0)

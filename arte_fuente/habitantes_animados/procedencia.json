@@ -1,0 +1,150 @@
+{
+  "estado": "Copias articuladas revisables; fuentes estáticas intactas",
+  "modelos": [
+    {
+      "id": "pescador",
+      "origen": "arte_fuente\\habitantes_junco\\pescador.blend",
+      "sha256_fuente": "3da1dc820cabd456b481b2b2f9f75f65e4bdf9d83c4b9675a383ddeccc34d7ec",
+      "huesos": 21,
+      "vertices": 22960,
+      "sin_peso": 0,
+      "componentes": {
+        "pierna": 31,
+        "cabeza": 61,
+        "torso": 21,
+        "brazo": 35,
+        "parpado": 10,
+        "cana": 14,
+        "cuello": 20
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    },
+    {
+      "id": "jefe_pesquero",
+      "origen": "arte_fuente\\habitantes_junco\\jefe_pesquero.blend",
+      "sha256_fuente": "73745efd76042fc1d2e464cda9de2cc4e21ce8511219e58e8b5d7e7f39223b79",
+      "huesos": 21,
+      "vertices": 19608,
+      "sin_peso": 0,
+      "componentes": {
+        "pierna": 38,
+        "cabeza": 29,
+        "brazo": 45,
+        "parpado": 10,
+        "torso": 16,
+        "cuello": 25
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    },
+    {
+      "id": "tabernera",
+      "origen": "arte_fuente\\habitantes_junco\\tabernera.blend",
+      "sha256_fuente": "4470a0f3bbdbb245902860753cd92ae52a2ae677347f89f1b065a449c8b58b1b",
+      "huesos": 21,
+      "vertices": 19294,
+      "sin_peso": 0,
+      "componentes": {
+        "pierna": 34,
+        "cabeza": 29,
+        "brazo": 33,
+        "parpado": 12,
+        "torso": 25,
+        "cuello": 25
+      },
+      "componentes_parpado": 12,
+      "falda": true
+    },
+    {
+      "id": "lider_albor",
+      "origen": "arte_fuente\\poblacion_costera\\lider_albor.blend",
+      "sha256_fuente": "daeec6a1203b93200fd9187d8eadbd545f8dd432fa5a44c5360abc2bff3e52d2",
+      "huesos": 21,
+      "vertices": 9144,
+      "sin_peso": 0,
+      "componentes": {
+        "torso": 7,
+        "pierna": 20,
+        "brazo": 32,
+        "cabeza": 15,
+        "parpado": 10,
+        "cuello": 16
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    },
+    {
+      "id": "anciano",
+      "origen": "arte_fuente\\poblacion_costera\\anciano.blend",
+      "sha256_fuente": "fdba55986d3c73510fd9d7b23ed29cf5bdf8bb3d2727d198a4d7c176e64d9672",
+      "huesos": 21,
+      "vertices": 9472,
+      "sin_peso": 0,
+      "componentes": {
+        "torso": 8,
+        "pierna": 20,
+        "cabeza": 15,
+        "brazo": 24,
+        "parpado": 10,
+        "cuello": 19
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    },
+    {
+      "id": "salvia",
+      "origen": "arte_fuente\\poblacion_costera\\salvia.blend",
+      "sha256_fuente": "c918b1a188f936ec81e42ad7b36dad6cb5d36cdc3d544d05d44a6e2993bf713c",
+      "huesos": 21,
+      "vertices": 8294,
+      "sin_peso": 0,
+      "componentes": {
+        "torso": 6,
+        "pierna": 18,
+        "cabeza": 15,
+        "brazo": 24,
+        "parpado": 10,
+        "cuello": 13
+      },
+      "componentes_parpado": 10,
+      "falda": true
+    },
+    {
+      "id": "civil_gris",
+      "origen": "arte_fuente\\poblacion_costera\\civil_gris.blend",
+      "sha256_fuente": "288ec0f79167c389bea63f425508fba97377564d233ce6234918b2094a37fe8e",
+      "huesos": 21,
+      "vertices": 8344,
+      "sin_peso": 0,
+      "componentes": {
+        "torso": 4,
+        "pierna": 20,
+        "cabeza": 15,
+        "brazo": 24,
+        "cuello": 13,
+        "parpado": 10
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    },
+    {
+      "id": "mostaza",
+      "origen": "arte_fuente\\poblacion_costera\\mostaza.blend",
+      "sha256_fuente": "9aa67b0e87456a3b2ef96dc3b6edea8fead31cce27e88f50813b499225be3fd8",
+      "huesos": 21,
+      "vertices": 9280,
+      "sin_peso": 0,
+      "componentes": {
+        "torso": 8,
+        "pierna": 20,
+        "brazo": 26,
+        "cabeza": 15,
+        "parpado": 10,
+        "cuello": 13
+      },
+      "componentes_parpado": 10,
+      "falda": false
+    }
+  ]
+}

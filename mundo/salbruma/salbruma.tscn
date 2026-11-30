@@ -56,14 +56,14 @@
 [ext_resource type="Script" path="res://mundo/acceso_de_ciudad.gd" id="acceso_ciudad"]
 [ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="cadena_junco"]
 
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/pescador.glb" id="modelo_pescador"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/jefe_pesquero.glb" id="modelo_jefe"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/tabernera.glb" id="modelo_tabernera"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/pescador.tscn" id="modelo_pescador"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn" id="modelo_jefe"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/tabernera.tscn" id="modelo_tabernera"]
 
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/anciano.glb" id="costero_anciano"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/salvia.glb" id="costero_salvia"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/civil_gris.glb" id="costero_civil_gris"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/costeros/mostaza.glb" id="costero_mostaza"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/anciano.tscn" id="costero_anciano"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/salvia.tscn" id="costero_salvia"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/civil_gris.tscn" id="costero_civil_gris"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/mostaza.tscn" id="costero_mostaza"]
 
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")

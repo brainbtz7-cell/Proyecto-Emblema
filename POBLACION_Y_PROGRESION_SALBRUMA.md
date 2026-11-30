@@ -73,3 +73,7 @@ Revisión del creador de estas adaptaciones y su acabado; rig/marcha de habitant
 - Fauna: escenas Uscita/Escarión/Krabchio, `figura_fauna.gd`, `lagarto_acorazado.gd`, `rasgo_anomalo.gd`, fuentes/modelos y `construir_fauna_costera.py`/`taller_costero.py`.
 - Apoyo técnico: `nucleo/suelo.gd`, `mundo/acceso_de_ciudad.gd` y la carga normal de escena en `herramientas/prueba_fauna_salbruma.gd` y la preparación serializable de `herramientas/prueba_albor_encargos.gd`.
 - Prueba nueva, documentación de estado y cambios; sus `.uid`/`.import` correspondientes. `project.godot` y el guardado personal no se modifican.
+
+## Continuación: habitantes animados
+
+Las ocho figuras antes estáticas ya tienen copias articuladas y un animador común. El jefe da pasos en sus desplazamientos de misión; el resto conserva sus puestos con reposo/parpadeo. Las fuentes estáticas permanecen intactas. El pendiente de rig/marcha inicial se sustituye por revisión/pulido de esta primera integración. Ver `HABITANTES_ANIMADOS.md` para alcance, pruebas y muestras; los demás pendientes de este informe se mantienen.

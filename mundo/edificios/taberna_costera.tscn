@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://mundo/edificios/taberna_costera.gd" id="taberna"]
 [ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/tabernera.glb" id="habitante"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/tabernera.tscn" id="habitante"]
 
 [sub_resource type="SphereShape3D" id="alcance"]
 radius = 1.15

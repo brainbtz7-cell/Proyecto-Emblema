@@ -575,3 +575,9 @@ Al entregar los encargos de cada tanda aparecen avisos de las siguientes ofertas
 Se incorporó otra tanda de adaptaciones de los diseños aprobados: líder de Albor y cuatro civiles con vestimentas diferentes, repartidos provisionalmente por rol con autorización del creador. Uscita, Escarión y Krabchio tienen nuevas figuras articuladas en sus poblaciones habituales; se cazan con E y conservan sus reglas. El jefe del rescate/acompañamiento mantiene el diseño del jefe pesquero. Se corrigió la barrera de Albor que se tomaba como suelo de los vecinos.
 
 **Provisional:** las nuevas mallas y animaciones esperan revisión visual; los civiles aún no tienen rig/marcha. Desgarracarnes está preparado como estudio fuera del mundo, sin ficha ni aparición costera. No se añadieron especies en hábitats ajenos, tiendas, recetas o premios. Fuentes editables, procedencia, reparto y verificaciones en `POBLACION_Y_PROGRESION_SALBRUMA.md`.
+
+## Animación de habitantes · 29/11/2026
+
+Las ocho figuras costeras tienen copias articuladas con respiración, parpadeo y gestos discretos. Durante el rescate y el acompañamiento de Albor, el jefe articula las piernas según su desplazamiento real. Los vecinos que atienden en un puesto permanecen allí. Las animaciones respetan pausa, ocultación y la pose tendida del testigo.
+
+Se aplican al **Continuar** desde el acceso habitual; no hace falta reiniciar ni cambiar misiones. Fuentes estáticas preservadas, copias y ajustes de Inspector en habitantes/animados. Las nuevas animaciones son una pasada inicial revisable, con pulido de pesos/ropa pendiente. Ver `HABITANTES_ANIMADOS.md` y las muestras de `../HabitantesAnimados/`.
