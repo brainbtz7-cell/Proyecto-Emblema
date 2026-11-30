@@ -281,7 +281,7 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 ## Qué es provisional
 
 - **Las tabernas son una propuesta de arquitectura y mobiliario editable.** La albatros atiende en Junco y Albor por decisión explícita del creador; el diseño específico de Albor queda pendiente. El descanso sigue siendo gratuito en esta prueba.
-- **La mezcla de ambiente es provisional y editable:** olas por proximidad y viento más bajo en nucleo/ambiente_salbruma.tres. Los asaltantes comunes ahora usan una copia jugable del robusto aprobado, con rig/pesos iniciales; capitán y otras variantes siguen pendientes.
+- **La mezcla de ambiente es provisional y editable:** olas por proximidad y viento más bajo en nucleo/ambiente_salbruma.tres. Los asaltantes comunes usan una copia jugable del robusto aprobado; el capitán usa el jefe ocre 11 seleccionado. Sus rigs/pesos son iniciales y revisables; otras variantes siguen pendientes.
 - **El tramo de Salbruma es de prueba.** Sigue las ubicaciones del anexo
   cartográfico. El relieve a escala jugable, el arroyo, las distancias,
   los estanques, el trazado fino y las construcciones sirven para evaluar
@@ -556,7 +556,7 @@ Seguí el sendero de la ribera río arriba; **M** permite ubicar la Caleta.
 Al aceptar **Mermar sus filas**, la brújula marca el destino y los hostiles cercanos.
 **E → Enfrentar Klaimyr** inicia el combate aunque por tu nivel ya no te ataquen.
 Sus bajas duran hasta descansar en una taberna y se conservan al continuar.
-Desde el 29/11, los asaltantes comunes usan el **bandido robusto aprobado**, con marcha, golpe sin arma, guardia, reacción y derrota articulados. El capitán conserva su visual provisional. El combate humano sigue con sus reglas anteriores; no se cambiaron estadísticas ni recompensas.
+Desde el 29/11, los asaltantes comunes usan el **bandido robusto aprobado**, con marcha, golpe sin arma, guardia, reacción y derrota articulados. Desde el 30/11, el capitán usa el jefe ocre 11 elegido por el creador, con tridente articulado. El combate humano sigue con sus reglas anteriores; no se cambiaron estadísticas ni recompensas.
 
 El archivo estático aprobado y su fuente Blender permanecen intactos. La copia jugable, su edición y límites están en **BANDIDO_ROBUSTO_JUGABLE.md**. Cerrá y reabrí el acceso habitual; **Continuar** muestra el modelo nuevo sin borrar la partida.
 
@@ -587,3 +587,11 @@ Se aplican al **Continuar** desde el acceso habitual; no hace falta reiniciar ni
 Se incorporaron el **herrero de Junco**, al sur de las casas junto a un yunque, y el **mercader de Albor**, al lado del puesto de la plaza. Sus diseños parten de las láminas específicas del creador y reutilizan reposo/parpadeo de habitantes. Tienen nombre y colisión, con una zona despejada para acercarse.
 
 Son presencia ambiental: **compras y forja todavía no están habilitadas**; faltan moneda, precios, materiales y recetas. No muestran falsas ofertas ni capturan E de los encargos. Se aplican al Continuar sin reiniciar la partida. Fuentes, parámetros y verificación en `OFICIOS_COSTEROS.md`. Las mallas nuevas siguen siendo revisables.
+
+## Capitán Klaimyr · jefe ocre · 30/11/2026
+
+El capitán de **La última marea** ahora usa el jefe ocre moteado elegido por el creador. Conserva tridente, hombrera y vestuario propios; camina, se pone en guardia, ataca con el asta y cae al ser derrotado. Los asaltantes comunes siguen usando al robusto de manos vacías.
+
+Se ve al aceptar La última marea tras entregar el rescate y acercarse a la ribera al norte de Junco. Cerrá y reabrí el acceso habitual → **Continuar**: no hace falta reiniciar ni cambiar misiones. Si ya lo venciste, permanece derrotado; descansar solo repone enemigos comunes.
+
+**Provisional:** rig/animaciones y densidad de la copia son una integración para revisión; quedan dedos, pesos y retopología final. Sus cifras y reglas siguen siendo las anteriores (22 PV, 7 daño, 15 turnos), sin nueva ficha v2. Fuentes, ajustes de Inspector y prueba independiente del guardado personal: **CAPITAN_KLAIMYR_OCRE.md**.

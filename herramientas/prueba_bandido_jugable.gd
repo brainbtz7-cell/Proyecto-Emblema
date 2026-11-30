@@ -80,7 +80,7 @@ func correr() -> void:
 	var capitan: CharacterBody3D = load("res://personajes/capitan_klaimyr.tscn").instantiate()
 	current_scene.add_child(capitan)
 	capitan.position = Vector3(-180,30,75)
-	verificar(capitan.modelo_visual==null and not capitan.get_node("Modelo") is FiguraBandidoRobusto,"capitán conserva su visual propio provisional")
+	verificar(capitan.get_node("Modelo") is FiguraCapitanOcre and capitan.modelo_visual!=rival.modelo_visual,"capitán usa el jefe ocre elegido y no el robusto común")
 	capitan.queue_free()
 	# Cámara real de juego, desde la entrada norte de este claro sin el cartel delante.
 	var p := rival.global_position+Vector3(0,.1,2)

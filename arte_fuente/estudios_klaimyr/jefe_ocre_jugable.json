@@ -1,0 +1,11 @@
+{
+  "fuente": "arte_fuente\\estudios_klaimyr\\catalogo\\jefe_ocre\\jefe_ocre.blend",
+  "sha256_fuente": "4960cac8b2cb743c5a4034dec77f4b4635d09409ca5c6a3a9ce68fbfe0fc70a1",
+  "huesos": 25,
+  "caras_antes": 338534,
+  "caras_juego": 225703,
+  "vertices_sin_peso": 0,
+  "perfil": "jefe_ocre",
+  "animaciones": "Procedurales en Godot; no son clips horneados",
+  "estado": "Integracion de prueba; retopologia y pulido de pesos pendientes"
+}

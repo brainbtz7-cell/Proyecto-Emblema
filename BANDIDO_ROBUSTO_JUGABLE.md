@@ -1,5 +1,7 @@
 # Bandido robusto aprobado · integración jugable
 
+**Actualización 30/11:** el capitán ya tiene su propio jefe ocre 11, elegido por el creador, sin sustituir al robusto común. Ver **CAPITAN_KLAIMYR_OCRE.md**. Las menciones al capitán provisional de este informe describen el estado histórico del 29/11. El preparador Blender se extrajo a rig_klaimyr.py y las poses de torso/brazos son sustituibles; el robusto mantiene sus archivos de malla y movimiento.
+
 29/11/2026. Pedido del creador: comenzar con un enemigo completo a partir del robusto aprobado y revisar las misiones activas/desbloqueos. La auditoría de misiones está en **REVISION_MISIONES_SALBRUMA.md**.
 
 ## Qué se incorpora

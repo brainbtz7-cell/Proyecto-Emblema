@@ -265,3 +265,11 @@ Verificación de esta tanda: 115/115 nuevas, 369/369 desbloqueos y 77/77 jugabil
 - Se modifica salbruma.tscn para ambos habitantes/prop y enlaces de despeje. Sin cambios en project.godot, Documento Maestro, partida personal o mecánicas existentes; sin assets externos ni publicación remota.
 - 23 comprobaciones nuevas, 53 de tabernas y 77 de jugabilidad, sin fallos. Movimiento y encargo Uscita completos en GPU, importación/lanzador correctos. QA detecta y corrige uñas que no seguían al pie; geometría de la pose verificada después del render.
 - Informe OFICIOS_COSTEROS.md; capturas/registros en ../OficiosCosteros. Sigue pendiente elegir el diseño del Capitán entre las opciones consultadas. Precios, recetas y servicios comerciales requieren sus definiciones abiertas.
+
+## 30/11/2026 · Capitán Klaimyr como jefe ocre
+
+El creador elige referencia 11. Copia articulada del estudio ocre con tridente, rig 25, marcha/reacciones compartidas y agarres/estocada propios por IK. Fuente y exportación estáticas preservadas. Preparador Blender extraído en módulo común con entradas independientes; el robusto conserva sus mallas/animaciones y su regresión.
+
+Prefab de capitán sustituye únicamente el visual y retira placas del marcador previo. Se conservan encuentro La última marea, 22 PV/7 daño/15 turnos, claves de misión, baja/persistencia, premio incluido en hito y regreso automático. Sin ficha humana v2 ni nuevos premios. No cambian escenas grandes, cámara, mapa o project.godot. Ver CAPITAN_KLAIMYR_OCRE.md. Trabajo local, sin push ni assets externos.
+
+Verificación de cierre del capitán: 36/36 nuevas, robusto 27/27 y desbloqueos 369/369; movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completos en GPU. Importación y lanzador sin errores. Capturas y registros en ../CapitanOcre. Partida personal y fuentes aprobadas intactas. Sin push.

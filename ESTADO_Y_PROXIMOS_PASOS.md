@@ -305,4 +305,14 @@ Informe rector **OFICIOS_COSTEROS.md**. Fuentes estáticas y articuladas, imáge
 
 Verificado: 23/23 de oficios (incluidas uñas/patas y claros), 53/53 tabernas y 77/77 jugabilidad. Movimiento y encargo Uscita con ocho combates/entrega en GPU completos. Importación y lanzador limpios. Capturas/registros en ../OficiosCosteros. Nuevas mallas revisables; no se declaran modelos finales aprobados.
 
-Pendiente de decisión: diseño del Capitán Klaimyr (consulta abierta: jefe gris 9, verde 8 u ocre 11). Capitán no sustituido; sin ficha humana v2 inventada. Continúan pulido de figuras, otros civiles/variantes, economía y hábitats de fauna posterior.
+Decisión resuelta el 30/11: el creador eligió al jefe ocre 11 para el Capitán Klaimyr; incorporación descrita debajo. En el cierre de esta tanda todavía no estaba sustituido; sin ficha humana v2 inventada. Continúan pulido de figuras, otros civiles/variantes, economía y hábitats de fauna posterior.
+
+## Capitán Klaimyr ocre · 30/11/2026
+
+Elección explícita del creador: jefe ocre moteado 11 con tridente. Copia jugable derivada de su estudio, 25 huesos, pigmentos originales, prendas/hombrera y arma articulados. Marcha/reacciones/derrota del robusto reutilizadas; presentación de tridente, agarres a dos manos y estocada propios, configurables en Inspector. Fuente estática, catálogo y referencias intactos.
+
+Capitán de La última marea conserva 22 PV/7 daño/15 turnos y motor anterior, requisitos, baja única, EXP incluida en misión, guardado, descanso y retorno automático. No hay ficha v2 nueva ni cambio de recompensas, rutas, cámara o dimensiones. Sin cambios en escenas grandes/project.godot, assets externos o partida personal; trabajo local sin push.
+
+Informe rector **CAPITAN_KLAIMYR_OCRE.md**; capturas/registros en ../CapitanOcre. Preparador de rigs compartido y puntos de entrada separados de robusto/capitán. La selección de diseño está resuelta; quedan revisión visual/movimiento, pulido de pesos/dedos y retopología final. Otros diseños/rigs, fichas humanas v2, economía y hábitats posteriores siguen pendientes.
+
+Verificación de cierre del capitán: 36/36 nuevas, robusto 27/27 y desbloqueos 369/369; movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completos en GPU. Importación y lanzador sin errores. Capturas y registros en ../CapitanOcre. Partida personal y fuentes aprobadas intactas. Sin push.

@@ -1,6 +1,8 @@
 # Catálogo Klaimyr · adaptación por diseño
 
-**Integración del robusto, 29/11/2026:** la referencia 12 aprobada tiene una copia con rig y animaciones en exploración/combate. Fuente y exportación estáticas del catálogo conservadas, sin reconstruir su anatomía. Ver **BANDIDO_ROBUSTO_JUGABLE.md**. El capitán y las otras variantes siguen con su estado previo.
+**Capitán, 30/11/2026:** selección explícita del jefe ocre moteado 11. Copia con rig/tridente y animaciones integrada en La última marea; estudio estático conservado. Ver **CAPITAN_KLAIMYR_OCRE.md**. El catálogo sigue mostrando las fuentes estáticas, no los rigs de juego.
+
+**Integración del robusto, 29/11/2026:** la referencia 12 aprobada tiene una copia con rig y animaciones en exploración/combate. Fuente y exportación estáticas del catálogo conservadas, sin reconstruir su anatomía. Ver **BANDIDO_ROBUSTO_JUGABLE.md**. El capitán fue incorporado posteriormente como jefe ocre 11 el 30/11; las otras variantes conservan su estado previo.
 
 **Actualización del Portavoz:** el creador autorizó su sustitución como protagonista predeterminado después de refinar altura, rostro y melena. La versión jugable con rig es independiente del GLB estático del catálogo; ver [PORTAVOZ_JUGABLE.md](PORTAVOZ_JUGABLE.md). Los otros doce estudios conservan su estado anterior.
 

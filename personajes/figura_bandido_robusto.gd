@@ -9,7 +9,7 @@ extends Node3D
 @export var ajuste_suelo := .18
 ## Amplitud lateral de la cola en reposo y marcha.
 @export var balanceo_cola := .07
-## Intensidad visual del golpe sin arma, sin modificar daño ni alcance.
+## Intensidad del gesto visual, sin modificar daño ni alcance.
 @export var amplitud_golpe := 1.0
 
 var esqueleto: Skeleton3D
@@ -56,9 +56,16 @@ func _process(delta: float) -> void:
 	esqueleto.set_bone_pose_position(pelvis,p)
 	for sufijo: String in ["Derecho","Izquierdo"]:
 		_pisada(sufijo)
+	_animar_tronco()
+	_animar_brazos()
+	for i in 6:_girar("Cola%d"%i,Vector3.UP,sin(_tiempo*2.1-i*.55)*balanceo_cola*(.2+_marcha)*(1-_caida))
+
+func _animar_tronco() -> void:
 	_girar("Columna",Vector3.RIGHT,.18*_impacto-.12*_carga-.65*_caida)
 	_girar("Torax",Vector3.UP,-.30*_golpe*amplitud_golpe+.025*sin(_fase)*_marcha)
 	_girar("Cabeza",Vector3.RIGHT,.12*_impacto-.10*_guardia)
+
+func _animar_brazos() -> void:
 	var guardia := maxf(_guardia,.35*_carga)
 	for sufijo: String in ["Derecho","Izquierdo"]:
 		var derecho := sufijo=="Derecho"
@@ -76,7 +83,7 @@ func _process(delta: float) -> void:
 		_girar("Brazo"+sufijo,Vector3.RIGHT,brazo-.4*_caida)
 		_girar("Brazo"+sufijo,Vector3.FORWARD,(.10 if derecho else -.10)*(guardia+_caida))
 		_girar("Antebrazo"+sufijo,Vector3.RIGHT,codo)
-	for i in 6:_girar("Cola%d"%i,Vector3.UP,sin(_tiempo*2.1-i*.55)*balanceo_cola*(.2+_marcha)*(1-_caida))
+
 
 func preparar_golpe(carga: float,avance: float,regreso: float,_fuerza: float) -> void:
 	if _accion and _accion.is_valid():_accion.kill()
