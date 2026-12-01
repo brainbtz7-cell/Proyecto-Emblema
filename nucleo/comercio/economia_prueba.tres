@@ -1,0 +1,5 @@
+[gd_resource type="Resource" script_class="ReglasEconomia" format=3]
+[ext_resource type="Script" path="res://nucleo/comercio/reglas_economia.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre_moneda = "Monedas de prueba"

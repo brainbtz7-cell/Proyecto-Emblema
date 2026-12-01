@@ -1,5 +1,5 @@
 extends SceneTree
-## Revisa oficio, figura y colocación sin escribir la partida personal ni crear servicios comerciales.
+## Revisa oficio, figura y colocación sin escribir la partida personal.
 var total := 0
 var fallos := 0
 var salida := ""
@@ -113,6 +113,9 @@ func correr() -> void:
 	camara.look_at(Vector3(0,1,0))
 	await foto("oficios_tres_cuartos")
 	for i in figuras.size():
+		if DisplayServer.get_name()=="headless":
+			print("OFICIOS: elevación de vértices deformados requiere render; se omite sin ventana: ",figuras[i].name)
+			continue
 		comprobar(await probar_unas(figuras[i]),"uñas y pata se elevan juntas: "+["mercader","herrero"][i])
 	await foto("oficios_marcha")
 	estudio.queue_free()
@@ -136,12 +139,12 @@ func correr() -> void:
 		var altura: float = mundo.get_node("Terreno").altura_en(npc.global_position.x,npc.global_position.z)
 		comprobar(absf(npc.global_position.y-altura)<.25,"pies apoyados: "+nombre)
 		comprobar(npc.get_node("Modelo").get_child(0) is FiguraHabitante,"figura articulada integrada: "+nombre)
-		comprobar(not npc.get_node("Interactuable").disponible and not npc.get_node("Globo").visible,"sin falsas ofertas ni servicio comercial: "+nombre)
+		comprobar(npc.get_node("Interactuable").disponible == (nombre=="MercaderAlbor") and not npc.get_node("Globo").visible,"mercader consultable y herrero ambiental, sin falsas ofertas: "+nombre)
 		jugador.teletransportar(npc.global_position+Vector3(0,.15,-1.6))
 		for i in 20:await physics_frame
 		comprobar(not interfaz.dialogo.abierto and not interfaz.ocupada(),"aproximarse conserva exploración: "+nombre)
 		var alcance: Node = jugador.get_node("Alcance")
-		comprobar(alcance.get("_a_mano")!=npc.get_node("Interactuable"),"no roba E a los encargos: "+nombre)
+		comprobar((alcance.get("_a_mano")==npc.get_node("Interactuable")) == (nombre=="MercaderAlbor"),"E solo para el mercader consultable: "+nombre)
 		jugador.camara.objetivo = npc
 		jugador.camara.rotation.y = npc.global_rotation.y+PI+.25
 		jugador.camara.distancia = 5.3

@@ -16,6 +16,7 @@ var estilo_de_pelea := EstiloDelGuerrero.new()
 var equipo := EquipoJugador.new()
 var consumibles := BolsaConsumibles.new()
 var llaves := LlavesJugador.new()
+var monedero := Monedero.new()
 var _arma_visible: ArmaDelGuerrero
 
 @export_group("Movimiento")
@@ -98,6 +99,7 @@ func _ready() -> void:
 	equipo.cambiado.connect(_al_cambiar_equipo)
 	consumibles.cambiado.connect(_al_cambiar_equipo)
 	llaves.cambiado.connect(_al_cambiar_equipo)
+	monedero.cambiado.connect(_al_cambiar_equipo)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
 	_recuperar_recompensas_de_encargos.call_deferred()
@@ -214,7 +216,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario(), "llaves":llaves.a_diccionario()}
+		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario(), "llaves":llaves.a_diccionario(), "monedero":monedero.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -239,6 +241,8 @@ func desde_diccionario(datos: Dictionary) -> void:
 	consumibles.restaurar(bolsa if bolsa is Dictionary else {})
 	var llaves_guardadas: Variant = datos.get("llaves",[])
 	llaves.restaurar(llaves_guardadas if llaves_guardadas is Array else [])
+	var dinero: Variant = datos.get("monedero",{})
+	monedero.restaurar(dinero if dinero is Dictionary else {})
 	_recuperar_recompensas_de_encargos()
 	_actualizar_arma_visible()
 
@@ -307,6 +311,9 @@ func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
 
 func _recibir_recompensas_de_encargo(encargo: Encargo, avisar: bool) -> bool:
 	var nuevas := false
+	if monedero.recibir(encargo.recompensa_monedas,"encargo:"+str(encargo.id)):
+		nuevas = true
+		if avisar:Interfaz.mostrar_aviso_contextual("Recompensa de encargo","%s +%d"%[monedero.reglas.nombre_moneda,encargo.recompensa_monedas])
 	if encargo.recompensa_llave!=null and llaves.recibir(encargo.recompensa_llave.id):
 		nuevas = true
 		if avisar:Interfaz.mostrar_hallazgo(encargo.recompensa_llave.nombre,1,"Objetos clave")

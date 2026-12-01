@@ -370,3 +370,15 @@ Movimiento/cámara/agua y encargo Uscita con ocho combates y entrega completados
 El creador reduce en 1 el daño del Uscita: pasa de 2–4 a 1–3; crítico máximo 3. Cambio editable en enemy.weapon.flatDamage (0 → −1) del JSON de combate. Ataque, Defensa, iniciativa, vida y demás rivales conservados.
 
 Verificado sin ventanas: motor 36/36 (incluye los tres resultados de daño y crítico del Uscita), kit 36/36, importación sin ERROR/WARNING, movimiento/cámara/agua y encargo Uscita completo con ocho combates/entrega, salida 0 y ENCARGO_V2_FINAL: true. El encargo conserva el aviso headless heredado de cuatro ObjectDB al cerrar (QA-03). Registros ../AjusteUscita. Sin tocar partida personal ni remoto.
+
+## Primer puesto de comercio · 01/12/2026
+
+Continuación del ciclo de equipo por pedido del creador. Valores provisionales explícitamente aprobados: 20 monedas de prueba por entregar La última marea, curativo compra 5/venta 2, tres unidades iniciales y sin reposición por descanso. El Maestro reserva restauración del comercio para el desenlace de Albor: servicio habilitado por El rostro del engaño COMPLETADO, conservando cierre y visión actuales. Antes el mercader responde con E que sigue cerrado.
+
+Monedero con recibos, oferta/catálogo editables y transacciones de una unidad que actualizan saldo/bolsa/stock antes de avisar/guardar. Inventario muestra saldo; el puesto pausa exploración, muestra precios/cantidades/bloqueos, cierra con Esc y libera referencias al cambiar escena. Curativo comprado usa los mismos 6 PV y los recibos de secretos no se borran por vender o usar. Pagos históricos se recuperan una vez sin EXP extra; stock y saldo gastado persisten. Primer conjunto, llaves y objetos de misión fuera del comercio.
+
+Informe COMERCIO_ALBOR.md. Se extiende el prefab pequeño del mercader, sin cambiar salbruma.tscn/project.godot, modelos, movimiento/cámara, Documento Maestro, partida personal o remoto. No hay assets externos. EQ-04/06 siguen parciales; forja/recetas, otras mercancías y vestuario 3D siguen pendientes. Pruebas únicamente sin ventanas.
+
+Cierre funcional: comercio 31/31, puesto real 36/36, oficios 21/21 sin render, Bajíos 60/60, primer equipo 58/58 y desbloqueos 369/369: 575 comprobaciones sin fallos. Dos mediciones GPU de uñas omitidas expresamente por el modo sin ventanas, sin cambiar modelos. Un waypoint del bot de Bajíos falló en una ejecución y el reintento completo pasó sin cambiar el recorrido; causa sin determinar. Importación final limpia y movimiento/cámara/agua completos. Avisos ObjectDB heredados en herramientas anteriores (QA-03). Registros ../ComercioAlbor; pruebas nuevas limpias, sin tocar partida personal o remoto.
+
+Verificación general cerrada: movimiento/cámara/agua y encargo Uscita con ocho combates y entrega completados sin ventanas, ambos con salida 0; ENCARGO_V2_FINAL: true. Registros finales sin ERROR ni SCRIPT ERROR; sin cambios a la partida personal o al remoto.

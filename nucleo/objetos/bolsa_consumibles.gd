@@ -19,7 +19,7 @@ func recogido(origen: String) -> bool:
 	return origenes_recogidos.get(origen,false)
 
 func reclamar(origen: String, id: String, unidades: int) -> bool:
-	if origen.is_empty() or recogido(origen) or not catalogo.has(id) or unidades<=0:
+	if origen.is_empty() or recogido(origen) or not puede_recibir(id,unidades):
 		return false
 	propiedad[id] = cantidad(id)+unidades
 	origenes_recogidos[origen] = true
@@ -27,10 +27,22 @@ func reclamar(origen: String, id: String, unidades: int) -> bool:
 	return true
 
 func consumir(id: String) -> bool:
-	if cantidad(id)<=0:return false
-	propiedad[id] -= 1
+	return retirar(id)
+
+func puede_recibir(id: String, unidades: int) -> bool:
+	return catalogo.has(id) and unidades>0 and unidades<=2147483647-cantidad(id)
+
+func recibir(id: String, unidades := 1, notificar := true) -> bool:
+	if not puede_recibir(id,unidades):return false
+	propiedad[id] = cantidad(id)+unidades
+	if notificar:cambiado.emit()
+	return true
+
+func retirar(id: String, unidades := 1, notificar := true) -> bool:
+	if unidades<=0 or cantidad(id)<unidades:return false
+	propiedad[id] -= unidades
 	if propiedad[id]==0:propiedad.erase(id)
-	cambiado.emit()
+	if notificar:cambiado.emit()
 	return true
 
 func a_diccionario() -> Dictionary:

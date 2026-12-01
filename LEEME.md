@@ -280,6 +280,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Comercio inicial:** moneda genérica de prueba, pago 20 por La última marea, curativo a 5/venta 2, stock inicial 3 sin reposición automática; valores aprobados como prueba y editables. No fija economía ni recetas finales. Ver COMERCIO_ALBOR.md.
+
 - **Primer conjunto costero:** distribución aprobada como prueba: torso inicial, casco por Pesca bajo asedio, brazales en el cofre de Marismas y cola por Equipo para sobrevivir; +1 Defensa por pieza. Valores/nombres/iconos editables; el retrato conserva el vestuario aprobado y no sustituye mallas al equipar.
 
 - **Las tabernas son una propuesta de arquitectura y mobiliario editable.** La albatros atiende en Junco y Albor por decisión explícita del creador; el diseño específico de Albor queda pendiente. El descanso sigue siendo gratuito en esta prueba.
@@ -655,3 +657,10 @@ I → Equipo muestra al personaje con su arma activa, cuatro ranuras, piezas pro
 Conservás la Protección sencilla inicial de torso. Al entregar Pesca bajo asedio recibís el Casco sencillo; al entregar Equipo para sobrevivir, el Protector de cola. Los Brazales sencillos siguen en el cofre de Marismas, cuya llave entrega el jefe con Levanta las defensas. Todo es obtenible antes del viaje a Albor. Si ya entregaste las misiones, Continuar recupera sus piezas sin repetir EXP ni equiparlas por vos.
 
 El retrato usa el modelo vigente: las ranuras/iconos representan lo equipado y las estadísticas se aplican; cambiar las prendas 3D sobre el cuerpo sigue pendiente. Ver PRIMER_EQUIPO_SALBRUMA.md.
+
+
+## Comprar y vender en Albor · 01/12/2026
+
+Entregar La última marea concede 20 monedas de prueba; el saldo aparece en I. Si ya la entregaste, Continuar recupera el pago una vez. El Mercader de Albor, junto al puesto de la plaza, abre su servicio después del cierre del conflicto del profeta (El rostro del engaño y sus diálogos de desenlace). Antes permite consultar con E y explica que está cerrado.
+
+E → Comprar 1 cuesta 5, Vender 1 paga 2. Solo el curativo existente está admitido, con tres unidades iniciales. Esc vuelve a explorar; I → Consumibles permite usarlo para recuperar hasta 6 PV. Se guardan saldo, objetos y existencias después de cada operación. Vender devuelve una unidad al puesto; descansar no repone. El equipo, llaves y objetos de misión conservan sus fuentes y no se venden aquí. Todo es provisional y editable; detalles en COMERCIO_ALBOR.md.

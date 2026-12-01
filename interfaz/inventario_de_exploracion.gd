@@ -15,6 +15,7 @@ var objetos_clave: PanelLlaves
 var retrato: RetratoDeEquipo
 var resumen_equipo: Label
 var pista_ranura: Label
+var saldo: Label
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
@@ -42,10 +43,16 @@ func _ready() -> void:
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override("separation", 12)
 	margen.add_child(columna)
+	var cabecera := HBoxContainer.new()
+	columna.add_child(cabecera)
 	var titulo := Label.new()
 	titulo.text = "Inventario y equipo"
 	titulo.add_theme_font_size_override("font_size", 26)
-	columna.add_child(titulo)
+	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cabecera.add_child(titulo)
+	saldo = Label.new()
+	saldo.add_theme_font_size_override("font_size",16)
+	cabecera.add_child(saldo)
 	secciones = TabContainer.new()
 	columna.add_child(secciones)
 	var equipo := VBoxContainer.new()
@@ -150,6 +157,7 @@ func _ready() -> void:
 
 func actualizar(jugador: Node3D) -> void:
 	_jugador = jugador
+	saldo.text = "%s: %d"%[jugador.monedero.reglas.nombre_moneda,jugador.monedero.saldo]
 	var equipo: EquipoJugador = jugador.equipo
 	for ranura: String in ranuras:
 		var id: String = str(equipo.equipados.get(ranura, ""))

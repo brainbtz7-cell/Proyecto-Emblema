@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CatalogoTienda" format=3]
+[ext_resource type="Script" path="res://nucleo/comercio/catalogo_tienda.gd" id="1"]
+[ext_resource type="Script" path="res://nucleo/comercio/oferta_tienda.gd" id="2"]
+[ext_resource type="Resource" path="res://objetos/consumibles/curacion_prueba.tres" id="3"]
+[ext_resource type="Resource" path="res://encargos/puerto_albor_rostro_del_engano.tres" id="4"]
+[sub_resource type="Resource" id="curativo"]
+script = ExtResource("2")
+objeto = ExtResource("3")
+precio_compra = 5
+precio_venta = 2
+existencias_iniciales = 3
+[resource]
+script = ExtResource("1")
+nombre = "Puesto de Puerto Albor"
+encargo_requerido = ExtResource("4")
+ofertas = Array[ExtResource("2")]([SubResource("curativo")])

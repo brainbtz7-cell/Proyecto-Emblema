@@ -20,6 +20,9 @@ const BOTONES_MANDO := {
 const NOMBRES_TECLAS := {KEY_ESCAPE: "Esc", KEY_SPACE: "Espacio", KEY_ENTER: "Enter"}
 
 var inventario: InventarioDeExploracion
+var comercio: PanelComercio
+var _pausa_comercio := false
+var _raton_comercio := Input.MOUSE_MODE_VISIBLE
 var _hallazgos_pendientes: Array[Dictionary] = []
 var brujula: BrujulaDeExploracion
 var _boton_inventario: Button
@@ -109,6 +112,11 @@ func _input(evento: InputEvent) -> void:
 	var diario := evento.is_action_pressed(&"ver_diario")
 	var pausa := evento.is_action_pressed(&"pausar")
 	var mochila := evento.is_action_pressed(&"ver_inventario")
+	if comercio.visible:
+		if pausa or mochila or evento.is_action_pressed(&"ui_cancel"):
+			_cerrar_comercio()
+			get_viewport().set_input_as_handled()
+		return
 	if inventario.visible:
 		if mochila or pausa or evento.is_action_pressed(&"ui_cancel"):
 			_cerrar_inventario()
@@ -177,7 +185,7 @@ func _process(delta: float) -> void:
 ## Evita reutilizar la misma pulsación al volver a explorar.
 func ocupada() -> bool:
 	var ultimo_cierre := maxi(_ultimo_cierre, maxi(dialogo.cerrado_en, combate.cerrado_en))
-	return (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
+	return (comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
 
 
 ## Suspende los atajos y el HUD hasta que el menú abra el mundo.
@@ -273,7 +281,7 @@ func _anotar_ofertas(ofertas: Array[Encargo]) -> void:
 
 
 func _actualizar_hud() -> void:
-	_explorando = not ((inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
+	_explorando = not ((comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
 	if brujula != null:
 		brujula.visible = _explorando
 	_atajos.visible = _explorando
@@ -390,11 +398,15 @@ func _crear_hud_nuevo() -> void:
 	inventario.theme = preload("res://interfaz/tema.tres")
 	add_child(inventario)
 	inventario.cerrar.connect(_cerrar_inventario)
+	comercio = PanelComercio.new()
+	comercio.theme = inventario.theme
+	add_child(comercio)
+	comercio.cerrar.connect(_cerrar_comercio)
 	_crear_vida_hud()
 
 func _actualizar_experiencia() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
-	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or inventario.visible or dialogo.visible)
+	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or inventario.visible or comercio.visible or dialogo.visible)
 	if jugador == null:
 		return
 	var progreso: ProgresoJugador = jugador.progreso
@@ -425,6 +437,27 @@ func _cerrar_inventario() -> void:
 	inventario.hide()
 	get_tree().paused = _pausa_inventario
 	Input.mouse_mode = _raton_inventario
+	registrar_cierre()
+	_actualizar_hud()
+
+func abrir_comercio(mercader: Node3D, jugador: Node3D) -> void:
+	if ocupada() or not mercader.accesible(jugador) or not mercader.habilitado():return
+	comercio.abrir(mercader,jugador)
+	_pausa_comercio = get_tree().paused
+	_raton_comercio = Input.mouse_mode
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	comercio.show()
+	comercio.move_to_front()
+	animar_entrada(comercio)
+	_actualizar_hud()
+
+func _cerrar_comercio() -> void:
+	if not comercio.visible:return
+	comercio.hide()
+	comercio.liberar()
+	get_tree().paused = _pausa_comercio
+	Input.mouse_mode = _raton_comercio
 	registrar_cierre()
 	_actualizar_hud()
 

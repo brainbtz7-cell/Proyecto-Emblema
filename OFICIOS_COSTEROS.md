@@ -49,3 +49,8 @@ La inspección de las poses detectó y corrigió las uñas desacopladas. La medi
 ## Pendientes que siguen abiertos
 
 Revisión/pulido visual de estas adaptaciones y servicios reales de comercio/forja: moneda, precios, materiales, recetas y obtención de equipo. Para el Capitán Klaimyr sigue pendiente asignar un diseño específico del catálogo; se consultó al creador entre los jefes gris (9), verde (8) u ocre (11). No se sustituyó su figura por inferencia. Las otras variantes, civiles aún no usados y fauna de escenarios posteriores conservan su estado.
+
+
+## Servicio añadido posteriormente · 01/12/2026
+
+La descripción anterior de ambos oficios como exclusivamente ambientales queda sustituida solo para el mercader: ahora ofrece consulta y tienda de consumibles después del desenlace de Albor. Se conservan modelo, rig, posición y claro. Herrero sigue ambiental. Moneda, precios y existencias iniciales aprobados como prueba; ver COMERCIO_ALBOR.md.

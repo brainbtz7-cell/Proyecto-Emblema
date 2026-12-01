@@ -1,6 +1,10 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://personajes/aldeano.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/habitantes/animados/mercader.tscn" id="visual"]
+[ext_resource type="Script" path="res://personajes/oficios/mercader_costero.gd" id="servicio"]
+[ext_resource type="Resource" path="res://objetos/comercio/albor.tres" id="catalogo"]
 [node name="Mercader" instance=ExtResource("base")]
+script = ExtResource("servicio")
+catalogo = ExtResource("catalogo")
 nombre = "Mercader"
 modelo_visual = ExtResource("visual")
