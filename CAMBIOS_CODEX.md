@@ -326,3 +326,16 @@ salbruma.tscn agrega prefab SecretoBajios y referencia de despeje, sin rediseña
 
 
 Cierre verificado: 60/60 nuevas, equipo/vida/natación 43/43 y pasivas 25/25; 128 comprobaciones sin fallos. Movimiento/cámara/agua y encargo Uscita completo (ocho combates/entrega) sin ventana; importación final limpia. La prueba nueva fuerza Anómalos de tres especies y no registra errores. Advertencia headless heredada de cuatro ObjectDB en herramientas anteriores, documentada en QA-03. Registros en ../ExploracionBajios. Sin tocar partida personal ni abrir juego/depurador.
+
+
+## 30/11/2026 · Roca de Marismas con hallazgos compartidos
+
+Se incorpora roca con fisura y consumible en la entrada de Marismas, con acceso corto al este del camino y colisión dentro de su cuerpo visible. Se reutiliza el objeto curativo provisional actual (1 unidad/6 PV editables); no se define identidad narrativa ni botín adicional. Claves distintas acumulan dos unidades sin agotar otro secreto.
+
+Lógica de interacción, recibos, estado y guardado extraída del arbusto a hallazgo_oculto.gd; dos presentaciones separadas, clave y guardado de Bajíos conservados. salbruma.tscn agrega prefab y claro local; sin cambiar relieve, dimensiones, cámara, combate o misiones. Cofre pendiente de medio de apertura/premio. Sin project.godot, assets externos, partida personal o push. Informe EXPLORACION_MARISMAS.md; comprobaciones sin ventanas.
+
+
+Verificación de roca y compatibilidad: Marismas 35/35, Bajíos 60/60; 95 comprobaciones sin fallos ni errores/advertencias en esos dos scripts. Importación final limpia. Claves/partida anterior, recogidas independientes, colisión visible, recorrido, cámara, curación y descanso comprobados sin ventanas. Registros en ../ExploracionMarismas.
+
+
+Cierre sin ventanas: movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completados, salida 0. Importación final sin ERROR/WARNING; los 95 controles de hallazgos no registran errores ni advertencias. Advertencia heredada de cuatro ObjectDB al salir de la herramienta anterior de encargos, registrada en QA-03. Altura mínima medida del desvío: 1,103 m. Partida personal y remoto intactos.

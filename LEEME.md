@@ -628,3 +628,10 @@ Preferencia del creador (30/11/2026): no abrir repetidamente ventanas del juego 
 Después de cruzar la pasarela de Bajíos hacia Junco, buscá el desvío hacia el sur del mapa: raíces expuestas y tierra hundida junto a un arbusto. E revela el hueco; otra pulsación de E recoge el objeto. El aviso indica **I → Consumibles → Usar**. Se recuperan hasta 6 PV durante la exploración; la vida completa no gasta el objeto. Se conserva al cerrar/continuar y no vuelve a aparecer por descansar. No hace falta nueva partida.
 
 **Provisional:** 1 unidad, 6 PV, nombre funcional Consumible de curación y envase geométrico. El creador aprobó ese tipo de premio y el ciclo; las cifras son valores iniciales editables, no balance definitivo. Ficha objetos/consumibles/curacion_prueba.tres; prefab mundo/secretos/arbusto_bajios.tscn. SecretoBajios permite recolocar desvío, cantidad y decoración en el Inspector. El uso en combate, otras fuentes y los secretos de Marismas quedan pendientes; no se inventaron costes de turno, monedas, recetas o premios extra. Ver EXPLORACION_BAJIOS.md.
+
+
+## Exploración: roca de Marismas · 30/11/2026
+
+Antes de la pasarela larga de Marismas, buscá el ramal al este del sendero: una roca baja con fisura y veta clara. E examina y aparta una laja; otro E recoge un consumible. Se reutiliza por ahora el curativo de 6 PV, una unidad editable. I → Consumibles permite usarlo. La roca y el arbusto de Bajíos tienen premios independientes y persistentes; no se reponen por descansar.
+
+No hace falta nueva partida. Interacción/guardado compartidos en hallazgo_oculto.gd, con prefabs visuales separados. El cofre sigue pendiente de definir su apertura y contenido. Sin ventanas automáticas durante verificación. Detalles en EXPLORACION_MARISMAS.md.

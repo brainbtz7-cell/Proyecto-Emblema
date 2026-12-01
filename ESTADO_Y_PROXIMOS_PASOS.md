@@ -376,3 +376,18 @@ Informe rector EXPLORACION_BAJIOS.md. Cambia salbruma.tscn solo para instanciar 
 
 
 Cierre verificado: 60/60 nuevas, equipo/vida/natación 43/43 y pasivas 25/25; 128 comprobaciones sin fallos. Movimiento/cámara/agua y encargo Uscita completo (ocho combates/entrega) sin ventana; importación final limpia. La prueba nueva fuerza Anómalos de tres especies y no registra errores. Advertencia headless heredada de cuatro ObjectDB en herramientas anteriores, documentada en QA-03. Registros en ../ExploracionBajios. Sin tocar partida personal ni abrir juego/depurador.
+
+
+## Roca de Marismas · 30/11/2026
+
+Continuación solicitada: segundo hallazgo documentado, junto a la entrada de Marismas antes de la pasarela larga. Fisura/veta, placas y barro; ramal al este sobre tierra firme, colisión dentro de roca visible. Examinar revela y recoger entrega una unidad del mismo curativo provisional de 6 PV, editable. Su clave marismas_roca_01 es independiente del arbusto; ambos se apilan en el inventario y conservan recibos al consumir/cargar/descansar.
+
+Se extrae la lógica existente a mundo/secretos/hallazgo_oculto.gd. Arbusto y roca solo cambian su presentación. Se conserva clave histórica bajios_arbusto_01, nodo y campos guardados. Sin duplicar entregas, cambiar avatar/cámara/terreno/rutas/misiones o inventar otra recompensa. salbruma.tscn agrega prefab y claro; sin cambios a project.godot, partida personal, Documento Maestro o remoto. Informe EXPLORACION_MARISMAS.md. Pruebas sin ventanas.
+
+Siguiente decisión para el cofre de Marismas: medio de apertura, misión costera que lo entrega y premio. No se coloca un cofre funcional por inferencia. Separación de etapas sigue pendiente.
+
+
+Verificación de roca y compatibilidad: Marismas 35/35, Bajíos 60/60; 95 comprobaciones sin fallos ni errores/advertencias en esos dos scripts. Importación final limpia. Claves/partida anterior, recogidas independientes, colisión visible, recorrido, cámara, curación y descanso comprobados sin ventanas. Registros en ../ExploracionMarismas.
+
+
+Cierre sin ventanas: movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completados, salida 0. Importación final sin ERROR/WARNING; los 95 controles de hallazgos no registran errores ni advertencias. Advertencia heredada de cuatro ObjectDB al salir de la herramienta anterior de encargos, registrada en QA-03. Altura mínima medida del desvío: 1,103 m. Partida personal y remoto intactos.

@@ -8,6 +8,8 @@ radius = 1.4
 
 [node name="SecretoBajios" type="Node3D"]
 script = ExtResource("secreto")
+clave = "bajios_arbusto_01"
+accion_examinar = "Examinar raíces expuestas"
 
 [node name="Visual" type="Node3D" parent="."]
 

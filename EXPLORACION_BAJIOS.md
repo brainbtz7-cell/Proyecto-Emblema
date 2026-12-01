@@ -51,3 +51,8 @@ Herramienta principal: herramientas/prueba_exploracion_bajios.gd. Partidas por p
 ## Continuación
 
 Primero revisar la legibilidad y el valor del hallazgo con el creador. Después, la roca documentada de Marismas puede usar el mismo catálogo, inventario y recibos con otra presentación. El cofre de esa zona mantiene pendientes su medio de apertura y su recompensa; no se incorporó en esta entrega.
+
+
+## Actualización posterior · roca de Marismas
+
+La continuación pedida por el creador añade el segundo hallazgo documentado. Interacción y guardado se extraen a hallazgo_oculto.gd; secreto_de_arbusto.gd conserva solo su presentación. El prefab declara explícitamente la misma clave histórica bajios_arbusto_01 y conserva nodo, posiciones y datos. Ambas recogidas son independientes. Informe vigente de esa extensión: EXPLORACION_MARISMAS.md.
