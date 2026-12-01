@@ -4,6 +4,12 @@ extends Resource
 @export var id := ""
 ## Nombre del objeto.
 @export var nombre := ""
+## Icono de inventario; no cambia la malla del personaje.
+@export var icono: Texture2D
+## Descripción breve de esta pieza.
+@export_multiline var descripcion := ""
+## Dónde se obtiene; visible al consultar la pieza en el inventario.
+@export_multiline var obtencion := ""
 ## Ranura provisional aprobada para el Klaimyr.
 @export_enum("cabeza", "torso", "brazos", "cola") var ranura := "torso"
 ## Aporte a Defensa; no reduce el daño recibido.

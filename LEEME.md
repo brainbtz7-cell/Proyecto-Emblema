@@ -280,6 +280,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Primer conjunto costero:** distribución aprobada como prueba: torso inicial, casco por Pesca bajo asedio, brazales en el cofre de Marismas y cola por Equipo para sobrevivir; +1 Defensa por pieza. Valores/nombres/iconos editables; el retrato conserva el vestuario aprobado y no sustituye mallas al equipar.
+
 - **Las tabernas son una propuesta de arquitectura y mobiliario editable.** La albatros atiende en Junco y Albor por decisión explícita del creador; el diseño específico de Albor queda pendiente. El descanso sigue siendo gratuito en esta prueba.
 - **La mezcla de ambiente es provisional y editable:** olas por proximidad y viento más bajo en nucleo/ambiente_salbruma.tres. Los asaltantes comunes usan una copia jugable del robusto aprobado; el capitán usa el jefe ocre 11 seleccionado. Sus rigs/pesos son iniciales y revisables; otras variantes siguen pendientes.
 - **El tramo de Salbruma es de prueba.** Sigue las ubicaciones del anexo
@@ -644,3 +646,12 @@ El jefe pesquero entrega una llave al **entregar Levanta las defensas**, no solo
 Después de la pasarela larga de Marismas, buscá el ramal al este: cofre sobre soporte de madera. Sin llave permanece cerrado; con ella E abre y otro E recoge **Brazales sencillos**. Desde I → Equipo podés equiparlos en brazos: **+1 Defensa**. No se equipan automáticamente. Se conservan llave, pieza y cofre vacío al guardar/descansar. No hace falta nueva partida.
 
 Decisión aprobada para esta prueba: misión de origen y premio; sus campos siguen editables. Modelo original temporal, sin assets externos. La apariencia del vestuario al equipar piezas sigue pendiente; la ranura y las estadísticas sí funcionan. COFRE_MARISMAS.md contiene configuración y comprobaciones. Verificación sin ventanas.
+
+
+## Primer conjunto completo · 01/12/2026
+
+I → Equipo muestra al personaje con su arma activa, cuatro ranuras, piezas propias y Defensa total. Elegí una pieza o ranura y pulsá Equipar; Quitar conserva la pieza en la bolsa. La procedencia y el nivel se ven en el detalle. Con las cuatro ranuras ocupadas, este conjunto de prueba suma +4 Defensa sin otro bono.
+
+Conservás la Protección sencilla inicial de torso. Al entregar Pesca bajo asedio recibís el Casco sencillo; al entregar Equipo para sobrevivir, el Protector de cola. Los Brazales sencillos siguen en el cofre de Marismas, cuya llave entrega el jefe con Levanta las defensas. Todo es obtenible antes del viaje a Albor. Si ya entregaste las misiones, Continuar recupera sus piezas sin repetir EXP ni equiparlas por vos.
+
+El retrato usa el modelo vigente: las ranuras/iconos representan lo equipado y las estadísticas se aplican; cambiar las prendas 3D sobre el cuerpo sigue pendiente. Ver PRIMER_EQUIPO_SALBRUMA.md.

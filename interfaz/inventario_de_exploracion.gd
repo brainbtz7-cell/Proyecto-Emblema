@@ -12,6 +12,9 @@ var secciones: TabContainer
 var pasivas: PanelPasivasGuerrero
 var consumibles: PanelConsumibles
 var objetos_clave: PanelLlaves
+var retrato: RetratoDeEquipo
+var resumen_equipo: Label
+var pista_ranura: Label
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
@@ -54,12 +57,21 @@ func _ready() -> void:
 	var izquierda := VBoxContainer.new()
 	izquierda.custom_minimum_size.x = 400
 	cuerpo.add_child(izquierda)
-	var rejilla := GridContainer.new()
-	rejilla.columns = 2
-	izquierda.add_child(rejilla)
+	var personaje := HBoxContainer.new()
+	personaje.add_theme_constant_override("separation",12)
+	izquierda.add_child(personaje)
+	retrato = RetratoDeEquipo.new()
+	personaje.add_child(retrato)
+	var rejilla := VBoxContainer.new()
+	rejilla.add_theme_constant_override("separation",4)
+	personaje.add_child(rejilla)
 	for ranura: String in EquipoJugador.RANURAS:
 		var boton := Button.new()
-		boton.custom_minimum_size = Vector2(196, 82)
+		boton.custom_minimum_size = Vector2(204, 55)
+		boton.add_theme_font_size_override("font_size",16)
+		boton.toggle_mode = true
+		boton.expand_icon = true
+		boton.add_theme_constant_override("icon_max_width",32)
 		boton.pressed.connect(_elegir_ranura.bind(ranura))
 		rejilla.add_child(boton)
 		ranuras[ranura] = boton
@@ -76,19 +88,31 @@ func _ready() -> void:
 	derecha.custom_minimum_size.x = 400
 	cuerpo.add_child(derecha)
 	var bolsa := Label.new()
-	bolsa.text = "Piezas que llevás"
+	bolsa.text = "Piezas que llevás · Elegí una para equipar"
+	bolsa.add_theme_font_size_override("font_size",16)
 	derecha.add_child(bolsa)
 	lista = ItemList.new()
 	lista.custom_minimum_size = Vector2(400, 184)
+	lista.fixed_icon_size = Vector2i(32,32)
+	lista.add_theme_font_size_override("font_size",16)
 	lista.item_selected.connect(_seleccionar)
 	derecha.add_child(lista)
 	equipar = Button.new()
 	equipar.text = "Equipar pieza seleccionada"
 	equipar.pressed.connect(_equipar)
 	derecha.add_child(equipar)
+	resumen_equipo = Label.new()
+	resumen_equipo.add_theme_font_size_override("font_size",16)
+	derecha.add_child(resumen_equipo)
+	pista_ranura = Label.new()
+	pista_ranura.custom_minimum_size = Vector2(400,64)
+	pista_ranura.add_theme_font_size_override("font_size",16)
+	pista_ranura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	derecha.add_child(pista_ranura)
 	texto = RichTextLabel.new()
 	texto.bbcode_enabled = true
-	texto.custom_minimum_size = Vector2(840, 124)
+	texto.custom_minimum_size = Vector2(840, 92)
+	texto.add_theme_font_size_override("normal_font_size",16)
 	equipo.add_child(texto)
 	var arsenal := VBoxContainer.new()
 	arsenal.name = "Armas"
@@ -129,16 +153,21 @@ func actualizar(jugador: Node3D) -> void:
 	var equipo: EquipoJugador = jugador.equipo
 	for ranura: String in ranuras:
 		var id: String = str(equipo.equipados.get(ranura, ""))
-		ranuras[ranura].text = EquipoJugador.RANURAS[ranura] + "\n" + ("%s\nDefensa +%d" % [equipo.catalogo[id].nombre, equipo.catalogo[id].defensa] if not id.is_empty() else "Sin equipar")
-		ranuras[ranura].tooltip_text = "Seleccionar " + EquipoJugador.RANURAS[ranura].to_lower()
+		ranuras[ranura].text = EquipoJugador.RANURAS[ranura] + "\n" + (equipo.catalogo[id].nombre if not id.is_empty() else "Sin equipar")
+		ranuras[ranura].icon = equipo.catalogo[id].icono if not id.is_empty() else null
+		ranuras[ranura].set_pressed_no_signal(ranura == _ranura)
+		ranuras[ranura].tooltip_text = ("%s · Equipada · Defensa +%d"%[equipo.catalogo[id].nombre,equipo.catalogo[id].defensa]) if not id.is_empty() else "Ranura vacía · Seleccioná una pieza que lleves."
 	lista.clear()
 	for id: String in equipo.propiedad:
 		var pieza: PiezaArmadura = equipo.catalogo[id]
-		lista.add_item("%s ×%d%s" % [pieza.nombre, int(equipo.propiedad[id]), " · Equipada" if id in equipo.equipados.values() else ""])
+		lista.add_item("%s%s" % [pieza.nombre, " · Equipada" if id in equipo.equipados.values() else " ×%d"%int(equipo.propiedad[id])],pieza.icono)
 		var indice := lista.item_count - 1
 		lista.set_item_metadata(indice, id)
+		lista.set_item_tooltip(indice,"%s · Defensa +%d\n%s\n%s"%[EquipoJugador.RANURAS[pieza.ranura],pieza.defensa,pieza.descripcion,pieza.obtencion])
 		if id == _id_elegido:
 			lista.select(indice)
+	resumen_equipo.text = "Ranuras ocupadas: %d / %d · Defensa +%d"%[equipo.equipados.size(),EquipoJugador.RANURAS.size(),equipo.defensa_total()]
+	retrato.actualizar(jugador)
 	var estilo: EstiloDelGuerrero = jugador.estilo_de_pelea
 	var contenido := "[b]Guerrero · Nivel %d · Defensa por armadura +%d[/b]\nEstilo: %s · Arma: %s\n" % [jugador.nivel_de_prueba, equipo.defensa_total(), EstiloDelGuerrero.ESTILOS[estilo.estilo], ArmaDelGuerrero.ARMAS[estilo.arma]]
 	contenido += "[b]Objetos de misión[/b]"
@@ -203,18 +232,38 @@ func _actualizar_seleccion() -> void:
 	retirar.disabled = not equipo.equipados.has(_ranura)
 	equipar.disabled = _id_elegido.is_empty() or not equipo.puede_equipar(_id_elegido, _jugador.nivel_de_prueba) or _id_elegido in equipo.equipados.values()
 	detalle.text = "Ranura: " + EquipoJugador.RANURAS[_ranura]
+	pista_ranura.text = ""
+	equipar.tooltip_text = "Seleccioná una pieza de tu inventario."
+	if _id_elegido.is_empty():
+		for pieza: PiezaArmadura in equipo.catalogo.values():
+			if pieza.ranura == _ranura and not pieza.obtencion.is_empty():
+				pista_ranura.text = pieza.obtencion
+				break
 	if equipo.catalogo.has(_id_elegido):
 		var pieza: PiezaArmadura = equipo.catalogo[_id_elegido]
 		detalle.text = "%s · %s\nDefensa +%d · Nivel requerido %d" % [pieza.nombre, EquipoJugador.RANURAS[pieza.ranura], pieza.defensa, pieza.nivel_minimo]
+		pista_ranura.text = pieza.descripcion+"\n"+pieza.obtencion
+		var actual: String = str(equipo.equipados.get(pieza.ranura,""))
+		if actual == pieza.id:equipar.tooltip_text = "Esta pieza ya está equipada."
+		elif not equipo.puede_equipar(pieza.id,_jugador.nivel_de_prueba):equipar.tooltip_text = "No cumplís el nivel o la clase de esta pieza."
+		else:
+			var antes: int = equipo.catalogo[actual].defensa if not actual.is_empty() else 0
+			equipar.tooltip_text = "Defensa total: %d → %d. Reemplaza solo esta ranura."%[equipo.defensa_total(),equipo.defensa_total()-antes+pieza.defensa]
 
 func _elegir_ranura(ranura: String) -> void:
 	_ranura = ranura
 	_id_elegido = str(_jugador.equipo.equipados.get(ranura, ""))
+	if _id_elegido.is_empty():
+		for id: String in _jugador.equipo.propiedad:
+			if _jugador.equipo.catalogo[id].ranura == ranura:
+				_id_elegido = id
+				break
 	actualizar(_jugador)
 
 func _seleccionar(indice: int) -> void:
 	_id_elegido = str(lista.get_item_metadata(indice))
 	_ranura = _jugador.equipo.catalogo[_id_elegido].ranura
+	for ranura: String in ranuras:ranuras[ranura].set_pressed_no_signal(ranura == _ranura)
 	_actualizar_seleccion()
 
 func _equipar() -> void:

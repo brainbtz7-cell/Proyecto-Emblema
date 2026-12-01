@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="Encargo" format=3]
 
 [ext_resource type="Script" path="res://nucleo/encargo.gd" id="1_encargo"]
+[ext_resource type="Resource" path="res://objetos/armaduras/protector_cola.tres" id="2_cola"]
+[ext_resource type="Script" path="res://nucleo/equipo/pieza_armadura.gd" id="3_pieza"]
 
 [resource]
 script = ExtResource("1_encargo")
@@ -13,4 +15,6 @@ indicacion = "Seguí el sendero al noroeste, a las Marismas."
 clave_de_conteo = &"cuero_de_lagarto_armado"
 cantidad = 7
 entregar_a = "el pescador"
+cierre = "El pescador te entrega un protector de cola. Podés equiparlo desde I → Equipo."
+recompensas_equipo = Array[ExtResource("3_pieza")]([ExtResource("2_cola")])
 requisitos = Array[StringName]([&"puerto_junco_pescador_lomos", &"puerto_junco_guardia_asaltantes"])

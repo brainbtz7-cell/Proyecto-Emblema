@@ -109,7 +109,7 @@ func _correr() -> void:
 	root.mode = Window.MODE_WINDOWED
 	root.size = Vector2i(1280,720)
 	var guardado: Node = root.get_node("Guardado")
-	guardado.ruta = ProjectSettings.globalize_path("res://.godot/prueba_vida_equipo.json")
+	guardado.ruta = ProjectSettings.globalize_path("res://.godot/prueba_vida_equipo_%d.json"%OS.get_process_id())
 	change_scene_to_file("res://mundo/salbruma/salbruma.tscn")
 	await scene_changed
 	await fisica(35)
@@ -195,7 +195,7 @@ func _correr() -> void:
 	var antiguos: Dictionary = jugador.a_diccionario()
 	antiguos.erase("armaduras")
 	jugador.desde_diccionario(antiguos)
-	verificar(jugador.equipo.defensa_total() == 1 and jugador.equipo.propiedad.size() == 1, "partida anterior conserva solo protección previa")
+	verificar(jugador.equipo.defensa_total() == 1 and jugador.equipo.equipados == {"torso":"tutorial_piece"} and jugador.equipo.propiedad.size() == 3 and jugador.equipo.propiedad.get("casco_sencillo") == 1 and jugador.equipo.propiedad.get("protector_cola") == 1 and not jugador.equipo.propiedad.has("brazales_sencillos"), "partida anterior conserva protección equipada y recupera solo premios de misiones entregadas")
 	# Cruce real de la franja de agua entre Albor y Cayo.
 	var terreno: Node3D = current_scene.get_node("Terreno")
 	for z in [-176,-179,-182,-186]:
@@ -230,6 +230,9 @@ func _correr() -> void:
 	print("NADO_FINAL: ",jugador.global_position," nadando=",jugador.nadando," suelo=",jugador.is_on_floor())
 	verificar(not jugador.nadando and jugador.is_on_floor() and jugador.global_position.z < -182, "sale del agua y alcanza el Cayo")
 	await foto("04_llegada_a_nado")
-	verificar(jugador.equipo.propiedad.size() == 1, "no se otorgó botín ni compras ficticias al jugador")
+	verificar(jugador.equipo.propiedad.size() == 3 and jugador.equipo.origenes_recogidos.size() == 2, "solo protección inicial y dos premios únicos de misiones entregadas, sin compras ni botín ficticio")
+	guardado.automatico = false
+	for sufijo in ["",".bak",".tmp"]:
+		if FileAccess.file_exists(guardado.ruta+sufijo):DirAccess.remove_absolute(guardado.ruta+sufijo)
 	print("VIDA_EQUIPO_NATACION_FINAL: ",comprobaciones," comprobaciones, ",fallos," fallos")
 	quit(0 if fallos == 0 else 1)

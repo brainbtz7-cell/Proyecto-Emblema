@@ -405,3 +405,14 @@ Informe COFRE_MARISMAS.md. salbruma.tscn agrega cofre/soporte y claro; sin cambi
 Cierre funcional del cofre: 44/44 nuevas, Bajíos 60/60, roca 35/35, equipo/vida/natación 43/43 y desbloqueos 369/369; 551 comprobaciones sin fallos. Importación final limpia; prueba nueva sin errores/avisos, con entrega real del jefe, Defensa de equipo y autoguardado de llave histórica verificados. Las herramientas anteriores conservan el aviso headless heredado de cuatro ObjectDB (QA-03). Registros en ../CofreMarismas; sin ventanas, partida personal o remoto.
 
 Movimiento/cámara/agua y encargo Uscita verificados también sin ventanas: ambas ejecuciones terminaron con salida 0; entrega final ENCARGO_V2_FINAL: true.
+
+
+## Primer conjunto completo e inventario visual · 01/12/2026
+
+Pedido del creador: mostrar equipo y permitir conseguir un conjunto completo en este acto. Distribución provisional expresamente aprobada: torso inicial, casco por entregar Pesca bajo asedio, brazos en el cofre ya existente, cola por entregar Equipo para sobrevivir. +1 Defensa por pieza, sin bono adicional. Misiones conservan objetivos y requisitos; no entrega anticipada ni equipamiento automático.
+
+Inventario incorpora retrato 3D aislado del personaje vigente y su arma, iconos originales, ranuras seleccionables, procedencia y contador/Defensa. Copia liberada al cerrar o cambiar pestaña; no modifica figura/cámara de exploración. El vestuario intercambiable sobre el cuerpo sigue en EQ-07. Entrega de llaves/equipo comparte procedimiento y recibos; partidas anteriores recuperan premios de misiones entregadas una vez, sin repetir EXP ni sustituir el equipo guardado. Informe PRIMER_EQUIPO_SALBRUMA.md. Sin cambios a salbruma.tscn/project.godot, modelos, terreno, Documento Maestro, partida personal o remoto.
+
+Cierre funcional: primer equipo 58/58, cofre 44/44, vida/equipo/natación 43/43, pasivas de interfaz 25/25 y desbloqueos 369/369: 539 comprobaciones sin fallos. Importación final sin ERROR/WARNING; cinco herramientas funcionales sin errores/avisos. Movimiento/cámara/agua completados, salida 0, con aviso heredado ObjectDB en la herramienta de captura (QA-03). Registros ../EquipoPrimerActo. Pruebas sin ventanas; no se afirma revisión gráfica nueva del retrato.
+
+Movimiento/cámara/agua y encargo Uscita con ocho combates y entrega completados sin ventanas, salida 0; ENCARGO_V2_FINAL: true. Las dos herramientas de captura conservan únicamente el aviso heredado de cuatro ObjectDB al cerrar (QA-03).

@@ -32,6 +32,8 @@ extends Resource
 @export var cierre := ""
 ## Objeto clave que se recibe al entregar, no al aceptar o cumplir el objetivo.
 @export var recompensa_llave: Llave
+## Piezas entregadas una sola vez al entregar el encargo; no se equipan automáticamente.
+@export var recompensas_equipo: Array[PiezaArmadura] = []
 ## Identificadores de los encargos que se tienen que haber entregado.
 @export var requisitos: Array[StringName] = []
 ## Cadena local que debe estar completamente entregada para ofrecer este encargo.

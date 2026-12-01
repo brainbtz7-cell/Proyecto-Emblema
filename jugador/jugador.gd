@@ -100,7 +100,7 @@ func _ready() -> void:
 	llaves.cambiado.connect(_al_cambiar_equipo)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
-	_recuperar_llaves_de_encargos.call_deferred()
+	_recuperar_recompensas_de_encargos.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -239,7 +239,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 	consumibles.restaurar(bolsa if bolsa is Dictionary else {})
 	var llaves_guardadas: Variant = datos.get("llaves",[])
 	llaves.restaurar(llaves_guardadas if llaves_guardadas is Array else [])
-	_recuperar_llaves_de_encargos()
+	_recuperar_recompensas_de_encargos()
 	_actualizar_arma_visible()
 
 
@@ -303,14 +303,26 @@ func _al_cambiar_progreso() -> void:
 func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
 	if estado == Encargos.Estado.COMPLETADO:
 		progreso.por_encargo(encargo.nivel_objetivo_de_zona, encargo.titulo)
-		if encargo.recompensa_llave!=null and llaves.recibir(encargo.recompensa_llave.id):
-			Interfaz.mostrar_hallazgo(encargo.recompensa_llave.nombre,1,"Objetos clave")
+		_recibir_recompensas_de_encargo(encargo,true)
 
-func _recuperar_llaves_de_encargos() -> void:
+func _recibir_recompensas_de_encargo(encargo: Encargo, avisar: bool) -> bool:
+	var nuevas := false
+	if encargo.recompensa_llave!=null and llaves.recibir(encargo.recompensa_llave.id):
+		nuevas = true
+		if avisar:Interfaz.mostrar_hallazgo(encargo.recompensa_llave.nombre,1,"Objetos clave")
+	for pieza: PiezaArmadura in encargo.recompensas_equipo:
+		if pieza == null:continue
+		var origen := "encargo:%s:%s"%[encargo.id,pieza.id]
+		if equipo.recibir(pieza.id,1,origen):
+			nuevas = true
+			if avisar:Interfaz.mostrar_hallazgo(pieza.nombre,1,"Equipo")
+	return nuevas
+
+func _recuperar_recompensas_de_encargos() -> void:
 	var nuevas := false
 	for encargo: Encargo in Encargos.historial():
-		if Encargos.estado_de(encargo)==Encargos.Estado.COMPLETADO and encargo.recompensa_llave!=null:
-			if llaves.recibir(encargo.recompensa_llave.id):nuevas = true
+		if Encargos.estado_de(encargo)==Encargos.Estado.COMPLETADO:
+			if _recibir_recompensas_de_encargo(encargo,false):nuevas = true
 	# Se espera al final de la restauración de todos los nodos, sin repetir EXP ni avisos.
 	if nuevas:Guardado.solicitar_guardado.call_deferred()
 
