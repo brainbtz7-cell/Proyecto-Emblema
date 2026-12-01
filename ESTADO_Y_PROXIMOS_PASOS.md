@@ -416,3 +416,9 @@ Inventario incorpora retrato 3D aislado del personaje vigente y su arma, iconos 
 Cierre funcional: primer equipo 58/58, cofre 44/44, vida/equipo/natación 43/43, pasivas de interfaz 25/25 y desbloqueos 369/369: 539 comprobaciones sin fallos. Importación final sin ERROR/WARNING; cinco herramientas funcionales sin errores/avisos. Movimiento/cámara/agua completados, salida 0, con aviso heredado ObjectDB en la herramienta de captura (QA-03). Registros ../EquipoPrimerActo. Pruebas sin ventanas; no se afirma revisión gráfica nueva del retrato.
 
 Movimiento/cámara/agua y encargo Uscita con ocho combates y entrega completados sin ventanas, salida 0; ENCARGO_V2_FINAL: true. Las dos herramientas de captura conservan únicamente el aviso heredado de cuatro ObjectDB al cerrar (QA-03).
+
+## Ajuste de daño Uscita · 01/12/2026
+
+El creador reduce en 1 el daño del Uscita: pasa de 2–4 a 1–3; crítico máximo 3. Cambio editable en enemy.weapon.flatDamage (0 → −1) del JSON de combate. Ataque, Defensa, iniciativa, vida y demás rivales conservados.
+
+Verificado sin ventanas: motor 36/36 (incluye los tres resultados de daño y crítico del Uscita), kit 36/36, importación sin ERROR/WARNING, movimiento/cámara/agua y encargo Uscita completo con ocho combates/entrega, salida 0 y ENCARGO_V2_FINAL: true. El encargo conserva el aviso headless heredado de cuatro ObjectDB al cerrar (QA-03). Registros ../AjusteUscita. Sin tocar partida personal ni remoto.

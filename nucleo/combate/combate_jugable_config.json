@@ -153,7 +153,7 @@
         "count": 1,
         "sides": 3
       },
-      "flatDamage": 0
+      "flatDamage": -1
     },
     "abilities": [],
     "passives": [],
@@ -162,8 +162,8 @@
       "training": 0,
       "attack": 12,
       "defense": 10,
-      "basicDamageMin": 2,
-      "basicDamageMax": 4
+      "basicDamageMin": 1,
+      "basicDamageMax": 3
     }
   },
   "armorRoadmap": [

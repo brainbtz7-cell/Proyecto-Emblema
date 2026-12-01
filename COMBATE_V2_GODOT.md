@@ -120,3 +120,9 @@ El inventario permite activar un estilo aprendido al equipar su arma, después d
 Ficha provisional aprobada por el creador y activada en el prefab común: N1/16 PV/F12/A8/armadura 1/1d4+1. Los siete diseños comparten números editables y reciben el kit y la pasiva del Guerrero mediante el mismo motor. Patrón golpe → carga → embestida → guardia; carga con Ventaja e interrupción según v2, sin multiplicador legacy. Nombres/gestos de puños, espada y tridente por modelo, sin inferir estadísticas del arte.
 
 Se conserva retirada gratuita para estos rivales, configurable por ficha, con botón disponible en turno propio; autoguarda los PV restantes sin EXP/derrota de enemigo/avance. La arena comparte su cierre y restaura la cámara original. Fauna sin permiso de retirada conserva su interfaz. Capitán, sicario y profeta siguen legacy; capitán anula expresamente la ficha heredada, con 22 PV/7 daño/15 turnos. COM-01 parcial, no cerrado. Detalles y pruebas en ASALTANTES_V2.md.
+
+## Ajuste de daño Uscita · 01/12/2026
+
+El creador reduce en 1 el daño del Uscita: pasa de 2–4 a 1–3; crítico máximo 3. Cambio editable en enemy.weapon.flatDamage (0 → −1) del JSON de combate. Ataque, Defensa, iniciativa, vida y demás rivales conservados.
+
+Verificado sin ventanas: motor 36/36 (incluye los tres resultados de daño y crítico del Uscita), kit 36/36, importación sin ERROR/WARNING, movimiento/cámara/agua y encargo Uscita completo con ocho combates/entrega, salida 0 y ENCARGO_V2_FINAL: true. El encargo conserva el aviso headless heredado de cuatro ObjectDB al cerrar (QA-03). Registros ../AjusteUscita. Sin tocar partida personal ni remoto.
