@@ -391,3 +391,17 @@ Verificación de roca y compatibilidad: Marismas 35/35, Bajíos 60/60; 95 compro
 
 
 Cierre sin ventanas: movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completados, salida 0. Importación final sin ERROR/WARNING; los 95 controles de hallazgos no registran errores ni advertencias. Advertencia heredada de cuatro ObjectDB al salir de la herramienta anterior de encargos, registrada en QA-03. Altura mínima medida del desvío: 1,103 m. Partida personal y remoto intactos.
+
+
+## Cofre, llave y primer premio de equipo · 01/12/2026
+
+El creador resolvió las decisiones: llave del jefe pesquero al entregar Levanta las defensas y Brazales sencillos (+1 Defensa, brazos) como premio. Cofre colocado al este del camino tras la pasarela larga de Marismas; cerradura visible, contenido oculto, tapa articulada y soporte nivelado al relieve existente. E abre con llave; otro E recoge; I → Equipo permite equipar sin sustitución automática.
+
+Llaves únicas en I → Objetos clave, otorgadas solo en COMPLETADO. Continuar recupera las pendientes de entregas históricas y las autoguarda, sin repetir EXP, misión o aviso. Llave conservada al utilizarla, convención inicial de prueba. Equipo registra recibos por origen para no duplicar por carga/descanso/reconstrucción; campos nuevos opcionales y guardados anteriores conservados. Interacción/revelación/guardado siguen compartidos con los otros hallazgos.
+
+Informe COFRE_MARISMAS.md. salbruma.tscn agrega cofre/soporte y claro; sin cambiar terreno, dimensiones, cámara, requisitos/objetivos de misiones o project.godot. Sin assets externos, Documento Maestro, partida personal o push. Todas las pruebas sin ventanas. Decisiones de apertura/premio del cofre quedan resueltas; continúan balance/arte de equipo, fuentes/economía y separación de etapas.
+
+
+Cierre funcional del cofre: 44/44 nuevas, Bajíos 60/60, roca 35/35, equipo/vida/natación 43/43 y desbloqueos 369/369; 551 comprobaciones sin fallos. Importación final limpia; prueba nueva sin errores/avisos, con entrega real del jefe, Defensa de equipo y autoguardado de llave histórica verificados. Las herramientas anteriores conservan el aviso headless heredado de cuatro ObjectDB (QA-03). Registros en ../CofreMarismas; sin ventanas, partida personal o remoto.
+
+Movimiento/cámara/agua y encargo Uscita verificados también sin ventanas: ambas ejecuciones terminaron con salida 0; entrega final ENCARGO_V2_FINAL: true.

@@ -39,7 +39,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| EQ-03 | Base lista | Conectar botín real con recibir pieza; definir qué enemigos/contenedores entregan cada objeto y con qué probabilidad. No usar objetos de misión como botín ordinario. | Pedido actual; M fauna/pendientes |
+| EQ-03 | Parcial | Primer premio real de equipo: cofre de Marismas entrega brazales sencillos tras obtener llave por Levanta las defensas, con recibo, propiedad, equipar y guardado. Otros enemigos/contenedores, objetos y probabilidades siguen por definir; no usar objetos de misión como botín ordinario. Ver COFRE_MARISMAS.md. | Pedido actual; M fauna/pendientes; decisión del creador |
 | EQ-04 | Definido como servicio | Tiendas con existencias, compra/venta, validación de pago y guardado; usar el mismo registro de propiedad del equipo. | M 9.1 |
 | EQ-05 | Definido como servicio | Forja/crafteo con recetas, materiales, consumo atómico y entrega de la pieza; evitar duplicados al repetir una acción o recargar. | M origen/ciudades; ME origen; pedido actual |
 | EQ-06 | Decisión | Moneda, precios, recursos ordinarios, recetas, calidades, valores finales de armadura/armas, recompensas comerciales y mejoras tras Albor. | M 12.1; ME pendientes |
@@ -81,7 +81,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-01 | Definido, pendiente Godot | Aislamiento visual y transiciones bidireccionales entre cada etapa; puntos de entrada/retorno, fundido y guardado coherentes. Rótulo físico solo entre SubZonas. | Decisión definitiva del creador; GA |
 | MAP-02 | Parcial | Secreto de arbusto implementado en el recorte Godot: desvío en Z, raíces/tierra hundida, hueco y consumible ocultos hasta examinar; recoger, usar y guardar sin duplicados. Faltan separación en 3 etapas y distribución completa de planos. Ver EXPLORACION_BAJIOS.md. | GA; fichas técnicas Bajíos |
 | MAP-03 | Parcial | Puerto Junco 3 etapas: asentamiento civil, servicios, defensas y desenlace; edificios y objetos finales pendientes. | M/ME/GA |
-| MAP-04 | Parcial | Roca con fisura/veta y consumible implementada en entrada del recorte actual, sin premio visible antes de examinar; recibo propio y guardado compartido con Bajíos. Faltan separación en 3 etapas, composición completa y cofre condicionado (medio de apertura/premio pendientes). Ver EXPLORACION_MARISMAS.md. | ME/GA |
+| MAP-04 | Parcial | Roca/consumible y cofre condicionado implementados en el recorte. Llave por entrega de Levanta las defensas; brazales +1 Defensa aprobados, ocultos hasta abrir. Recibos independientes, equipamiento, compatibilidad y guardado. Faltan separación en 3 etapas, composición y arte finales. Ver COFRE_MARISMAS.md. | ME/GA; decisión del creador |
 | MAP-05 | Parcial | Caleta de las Redes Rotas 3 etapas, amenazas y continuidad hacia Campamento. | GA |
 | MAP-06 | Definido | Campamento del Reflujo 1 etapa y enlace aprobado con el Bastión. | ME/GA |
 | MAP-07 | Definido con acceso abierto | Bastión Sumergido 5 etapas, rescate y desenlace; concretar acceso submarino y encuentros sin inventar arquitectura final. | ME/GA |

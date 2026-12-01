@@ -70,6 +70,7 @@
 [ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque_costero"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/arbusto_bajios.tscn" id="secreto_bajios"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/roca_marismas.tscn" id="secreto_marismas"]
+[ext_resource type="PackedScene" path="res://mundo/secretos/cofre_marismas.tscn" id="cofre_marismas"]
 
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
@@ -597,7 +598,7 @@ script = ExtResource("21_pasto")
 terreno = NodePath("../Terreno")
 despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor")])
 despejar_habitantes = Array[NodePath]([NodePath("../HerreroJunco"), NodePath("../MercaderAlbor")])
-despejar_recorridos = Array[NodePath]([NodePath("../SecretoBajios"), NodePath("../SecretoMarismas")])
+despejar_recorridos = Array[NodePath]([NodePath("../SecretoBajios"), NodePath("../SecretoMarismas"), NodePath("../CofreMarismas")])
 
 [node name="InterfazDelMapa" type="CanvasLayer" parent="."]
 layer = 7
@@ -666,4 +667,8 @@ terreno = NodePath("../Terreno")
 
 [node name="SecretoMarismas" parent="." node_paths=PackedStringArray("terreno") instance=ExtResource("secreto_marismas")]
 position = Vector3(-40, 0, -72)
+terreno = NodePath("../Terreno")
+
+[node name="CofreMarismas" parent="." node_paths=PackedStringArray("terreno") instance=ExtResource("cofre_marismas")]
+position = Vector3(-50, 0, -106)
 terreno = NodePath("../Terreno")

@@ -167,7 +167,7 @@ func _process(delta: float) -> void:
 		var hallazgo: Dictionary = _hallazgos_pendientes.pop_front()
 		_titulo_del_aviso.text = hallazgo.titulo
 		_titulo_del_aviso.theme_type_variation = &"Enfasis"
-		_estado_del_aviso.text = "Añadido al inventario · I → Consumibles"
+		_estado_del_aviso.text = "Añadido al inventario · I → "+str(hallazgo.get("destino","Consumibles")) if not hallazgo.has("detalle") else str(hallazgo.detalle)
 		_tiempo_del_aviso = duracion_del_aviso
 		ajustar_alto.call_deferred(_notificacion)
 	_notificacion.visible = _tiempo_del_aviso > 0.0
@@ -469,5 +469,8 @@ func reiniciar_avisos_de_encargos() -> void:
 	_tiempo_del_aviso = 0
 	_notificacion.hide()
 
-func mostrar_hallazgo(nombre: String, cantidad: int) -> void:
-	_hallazgos_pendientes.append({"titulo":"Encontraste %s ×%d"%[nombre,cantidad]})
+func mostrar_hallazgo(nombre: String, cantidad: int, destino := "Consumibles") -> void:
+	_hallazgos_pendientes.append({"titulo":"Encontraste %s ×%d"%[nombre,cantidad],"destino":destino})
+
+func mostrar_aviso_contextual(titulo: String, detalle: String) -> void:
+	_hallazgos_pendientes.append({"titulo":titulo,"detalle":detalle})

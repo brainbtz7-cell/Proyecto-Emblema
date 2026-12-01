@@ -15,6 +15,7 @@ var pv_actuales := -1
 var estilo_de_pelea := EstiloDelGuerrero.new()
 var equipo := EquipoJugador.new()
 var consumibles := BolsaConsumibles.new()
+var llaves := LlavesJugador.new()
 var _arma_visible: ArmaDelGuerrero
 
 @export_group("Movimiento")
@@ -96,8 +97,10 @@ func _ready() -> void:
 	Encargos.hito.connect(_al_hito_de_experiencia)
 	equipo.cambiado.connect(_al_cambiar_equipo)
 	consumibles.cambiado.connect(_al_cambiar_equipo)
+	llaves.cambiado.connect(_al_cambiar_equipo)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
+	_recuperar_llaves_de_encargos.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -211,7 +214,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario()}
+		"doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario(), "llaves":llaves.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -234,6 +237,9 @@ func desde_diccionario(datos: Dictionary) -> void:
 	equipo.restaurar(armaduras if armaduras is Dictionary else {}, nivel_de_prueba)
 	var bolsa: Variant = datos.get("consumibles",{})
 	consumibles.restaurar(bolsa if bolsa is Dictionary else {})
+	var llaves_guardadas: Variant = datos.get("llaves",[])
+	llaves.restaurar(llaves_guardadas if llaves_guardadas is Array else [])
+	_recuperar_llaves_de_encargos()
 	_actualizar_arma_visible()
 
 
@@ -297,6 +303,16 @@ func _al_cambiar_progreso() -> void:
 func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
 	if estado == Encargos.Estado.COMPLETADO:
 		progreso.por_encargo(encargo.nivel_objetivo_de_zona, encargo.titulo)
+		if encargo.recompensa_llave!=null and llaves.recibir(encargo.recompensa_llave.id):
+			Interfaz.mostrar_hallazgo(encargo.recompensa_llave.nombre,1,"Objetos clave")
+
+func _recuperar_llaves_de_encargos() -> void:
+	var nuevas := false
+	for encargo: Encargo in Encargos.historial():
+		if Encargos.estado_de(encargo)==Encargos.Estado.COMPLETADO and encargo.recompensa_llave!=null:
+			if llaves.recibir(encargo.recompensa_llave.id):nuevas = true
+	# Se espera al final de la restauración de todos los nodos, sin repetir EXP ni avisos.
+	if nuevas:Guardado.solicitar_guardado.call_deferred()
 
 
 func configurar_duelo(datos: Dictionary) -> void:

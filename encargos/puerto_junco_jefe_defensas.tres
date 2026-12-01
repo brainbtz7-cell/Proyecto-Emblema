@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Encargo" format=3]
 
 [ext_resource type="Script" path="res://nucleo/encargo.gd" id="1_encargo"]
+[ext_resource type="Resource" path="res://objetos/llaves/cofre_marismas.tres" id="llave"]
 
 [resource]
 script = ExtResource("1_encargo")
@@ -12,4 +13,6 @@ indicacion = "Buscá los acopios marcados en Junco."
 clave_de_conteo = &"defensa_de_junco"
 cantidad = 3
 entregar_a = "el jefe pesquero"
+cierre = "El jefe pesquero te entrega la llave de un cofre en las Marismas del Caparazón."
+recompensa_llave = ExtResource("llave")
 requisitos = Array[StringName]([&"puerto_junco_pescador_lomos", &"puerto_junco_guardia_asaltantes"])

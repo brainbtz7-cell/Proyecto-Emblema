@@ -88,7 +88,7 @@ func correr() -> void:
 	verificar(not secreto.revelado and not secreto._premio.visible,"estados locales malformados no revelan ni entregan")
 	verificar(jugador.consumibles.cantidad(ID)==0 and secreto.get_node("Interactuable").disponible,"secreto sin entrega anticipada")
 	verificar(secreto.find_children("*","StaticBody3D",true,false).is_empty(),"decoración no añade obstáculos invisibles")
-	verificar(interfaz.inventario.secciones.get_tab_count()==4 and interfaz.inventario.secciones.get_tab_title(2)=="Pasivas","consumibles conserva pestañas de equipo, armas y pasivas")
+	verificar(interfaz.inventario.secciones.get_tab_count()>=4 and interfaz.inventario.secciones.get_tab_title(2)=="Pasivas" and interfaz.inventario.secciones.get_tab_title(3)=="Consumibles","consumibles conserva pestañas de equipo, armas y pasivas")
 	var terreno: Node3D = current_scene.get_node("Terreno")
 	var altura_minima := INF
 	for punto: Vector2 in secreto.desvio:

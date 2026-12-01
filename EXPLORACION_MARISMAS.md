@@ -42,3 +42,8 @@ Para continuar con el cofre faltan el medio de apertura, qué misión costera lo
 
 
 Cierre sin ventanas: movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completados, salida 0. Importación final sin ERROR/WARNING; los 95 controles de hallazgos no registran errores ni advertencias. Advertencia heredada de cuatro ObjectDB al salir de la herramienta anterior de encargos, registrada en QA-03. Altura mínima medida del desvío: 1,103 m. Partida personal y remoto intactos.
+
+
+## Decisiones resueltas posteriormente · 01/12/2026
+
+El creador eligió llave al entregar Levanta las defensas, dada por el jefe pesquero, y Brazales sencillos (+1 Defensa) en el cofre. Ya se integra mediante el mismo sistema de hallazgos y datos opcionales de llaves/recibos de equipo, conservando esta roca. Estado y pruebas actuales en COFRE_MARISMAS.md; el pendiente de apertura/premio descrito arriba queda resuelto para el prototipo.

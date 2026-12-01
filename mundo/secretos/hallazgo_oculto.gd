@@ -49,27 +49,47 @@ func _regenerar() -> void:
 	if not Engine.is_editor_hint():_actualizar()
 
 func _interactuar(jugador: Node3D) -> void:
-	if not is_instance_valid(jugador) or not _zona.disponible or Interfaz.combate.visible:return
-	if global_position.distance_to(jugador.global_position)>2.8:return
+	if not _puede_interactuar(jugador):return
 	if not revelado:
 		revelado = true
 		_actualizar()
 		Guardado.solicitar_guardado()
 		return
-	if recompensa!=null and jugador.consumibles.reclamar(clave,recompensa.id,cantidad):
+	if _entregar(jugador):
 		_actualizar()
 		Guardado.solicitar_guardado()
-		Interfaz.mostrar_hallazgo(recompensa.nombre,cantidad)
+		Interfaz.mostrar_hallazgo(_nombre_recompensa(),cantidad,_destino_recompensa())
+
+func _puede_interactuar(jugador: Node3D) -> bool:
+	return is_instance_valid(jugador) and _zona.disponible and not Interfaz.combate.visible and global_position.distance_to(jugador.global_position)<=2.8
+
+func _recogido(jugador: Node3D) -> bool:
+	return is_instance_valid(jugador) and jugador.consumibles.recogido(clave)
+
+func _entregar(jugador: Node3D) -> bool:
+	return recompensa!=null and jugador.consumibles.reclamar(clave,recompensa.id,cantidad)
+
+func _tiene_recompensa() -> bool:
+	return recompensa!=null
+
+func _nombre_recompensa() -> String:
+	return recompensa.nombre if recompensa!=null else "objeto"
+
+func _destino_recompensa() -> String:
+	return "Consumibles"
 
 func _actualizar() -> void:
-	var recogido: bool = is_instance_valid(_jugador) and _jugador.consumibles.recogido(clave)
+	var recogido: bool = _recogido(_jugador)
 	if recogido:revelado = true
 	_hueco.visible = revelado
 	_premio.visible = revelado and not recogido
+	_posar_cubierta()
+	_zona.disponible = not recogido and _tiene_recompensa()
+	_zona.accion = "Recoger "+_nombre_recompensa() if revelado and _tiene_recompensa() else accion_examinar
+
+func _posar_cubierta() -> void:
 	_cubierta.position = desplazamiento_cubierta if revelado else Vector3.ZERO
 	_cubierta.rotation = giro_cubierta if revelado else Vector3.ZERO
-	_zona.disponible = not recogido and recompensa!=null
-	_zona.accion = "Recoger "+recompensa.nombre if revelado and recompensa!=null else accion_examinar
 
 func a_diccionario() -> Dictionary:
 	return {"revelado":revelado}

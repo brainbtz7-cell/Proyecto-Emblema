@@ -635,3 +635,12 @@ Después de cruzar la pasarela de Bajíos hacia Junco, buscá el desvío hacia e
 Antes de la pasarela larga de Marismas, buscá el ramal al este del sendero: una roca baja con fisura y veta clara. E examina y aparta una laja; otro E recoge un consumible. Se reutiliza por ahora el curativo de 6 PV, una unidad editable. I → Consumibles permite usarlo. La roca y el arbusto de Bajíos tienen premios independientes y persistentes; no se reponen por descansar.
 
 No hace falta nueva partida. Interacción/guardado compartidos en hallazgo_oculto.gd, con prefabs visuales separados. El cofre sigue pendiente de definir su apertura y contenido. Sin ventanas automáticas durante verificación. Detalles en EXPLORACION_MARISMAS.md.
+
+
+## Cofre de Marismas · 01/12/2026
+
+El jefe pesquero entrega una llave al **entregar Levanta las defensas**, no solo al construirlas. Se ve en I → Objetos clave. Si ya habías entregado ese encargo, Continuar recupera y guarda la llave sin repetirlo ni conceder EXP otra vez.
+
+Después de la pasarela larga de Marismas, buscá el ramal al este: cofre sobre soporte de madera. Sin llave permanece cerrado; con ella E abre y otro E recoge **Brazales sencillos**. Desde I → Equipo podés equiparlos en brazos: **+1 Defensa**. No se equipan automáticamente. Se conservan llave, pieza y cofre vacío al guardar/descansar. No hace falta nueva partida.
+
+Decisión aprobada para esta prueba: misión de origen y premio; sus campos siguen editables. Modelo original temporal, sin assets externos. La apariencia del vestuario al equipar piezas sigue pendiente; la ranura y las estadísticas sí funcionan. COFRE_MARISMAS.md contiene configuración y comprobaciones. Verificación sin ventanas.

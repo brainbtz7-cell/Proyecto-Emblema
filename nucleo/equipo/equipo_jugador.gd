@@ -6,6 +6,7 @@ const RANURAS := {"cabeza":"Cabeza", "torso":"Torso", "brazos":"Brazos", "cola":
 var catalogo: Dictionary[String, PiezaArmadura] = {}
 var propiedad: Dictionary = {"tutorial_piece":1}
 var equipados: Dictionary = {"torso":"tutorial_piece"}
+var origenes_recogidos: Dictionary[String, bool] = {}
 
 func _init() -> void:
 	for archivo in DirAccess.get_files_at("res://objetos/armaduras"):
@@ -14,12 +15,16 @@ func _init() -> void:
 			if pieza != null and not pieza.id.is_empty() and RANURAS.has(pieza.ranura):
 				catalogo[pieza.id] = pieza
 
-func recibir(id: String, cantidad := 1) -> bool:
-	if not catalogo.has(id) or cantidad <= 0:
+func recibir(id: String, cantidad := 1, origen := "") -> bool:
+	if not catalogo.has(id) or cantidad <= 0 or (not origen.is_empty() and recogido(origen)):
 		return false
 	propiedad[id] = int(propiedad.get(id, 0)) + cantidad
+	if not origen.is_empty():origenes_recogidos[origen] = true
 	cambiado.emit()
 	return true
+
+func recogido(origen: String) -> bool:
+	return origenes_recogidos.get(origen,false)
 
 func puede_equipar(id: String, nivel: int, clase := "Guerrero") -> bool:
 	if not catalogo.has(id) or int(propiedad.get(id, 0)) <= 0:
@@ -52,9 +57,14 @@ func para_combate() -> Array:
 	return piezas
 
 func a_diccionario() -> Dictionary:
-	return {"propiedad":propiedad.duplicate(), "equipados":equipados.duplicate()}
+	return {"propiedad":propiedad.duplicate(), "equipados":equipados.duplicate(), "origenes":origenes_recogidos.keys()}
 
 func restaurar(datos: Dictionary, nivel: int) -> void:
+	origenes_recogidos.clear()
+	var origenes: Variant = datos.get("origenes",[])
+	if origenes is Array:
+		for origen: Variant in origenes:
+			if origen is String and not origen.is_empty():origenes_recogidos[origen] = true
 	# Las partidas anteriores reciben solamente la protección que ya tenían en el JSON.
 	propiedad = {"tutorial_piece":1}
 	equipados = {"torso":"tutorial_piece"}

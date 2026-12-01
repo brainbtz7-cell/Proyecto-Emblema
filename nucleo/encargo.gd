@@ -30,6 +30,8 @@ extends Resource
 @export var entregar_a := ""
 ## Aviso opcional que aparece después de entregar el encargo.
 @export var cierre := ""
+## Objeto clave que se recibe al entregar, no al aceptar o cumplir el objetivo.
+@export var recompensa_llave: Llave
 ## Identificadores de los encargos que se tienen que haber entregado.
 @export var requisitos: Array[StringName] = []
 ## Cadena local que debe estar completamente entregada para ofrecer este encargo.

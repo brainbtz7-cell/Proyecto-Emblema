@@ -339,3 +339,17 @@ Verificación de roca y compatibilidad: Marismas 35/35, Bajíos 60/60; 95 compro
 
 
 Cierre sin ventanas: movimiento/cámara/agua y encargo Uscita con ocho combates/entrega completados, salida 0. Importación final sin ERROR/WARNING; los 95 controles de hallazgos no registran errores ni advertencias. Advertencia heredada de cuatro ObjectDB al salir de la herramienta anterior de encargos, registrada en QA-03. Altura mínima medida del desvío: 1,103 m. Partida personal y remoto intactos.
+
+
+## 01/12/2026 · Cofre de Marismas y recompensa de equipo
+
+Decisiones explícitas del creador: llave entregada por el jefe al entregar Levanta las defensas; cofre con Brazales sencillos de +1 Defensa. Modelo original con cierre y tapa articulada, sobre soporte ajustado al relieve. salbruma.tscn agrega prefab y despeje local, sin cambiar terreno/dimensiones.
+
+Encargo incorpora llave opcional; jugador conserva llaves únicas y recupera las históricas sin repetir EXP. Inventario agrega Objetos clave después de las pestañas existentes. Equipo recibe origen opcional y registra premio/recibo juntos. HallazgoOculto delega destino, recibo y pose a presentaciones, reutilizando revelación y guardado. Cofre permanece cerrado sin llave y no revela premio anticipadamente. Sin equipo automático, consumo de llave ni premios duplicados por carga/descanso/reconstrucción.
+
+COFRE_MARISMAS.md documenta configuración, compatibilidad y límites. Sin assets externos, cambios en project.godot/Documento Maestro/partida personal o publicación remota; verificación sin ventanas.
+
+
+Cierre funcional del cofre: 44/44 nuevas, Bajíos 60/60, roca 35/35, equipo/vida/natación 43/43 y desbloqueos 369/369; 551 comprobaciones sin fallos. Importación final limpia; prueba nueva sin errores/avisos, con entrega real del jefe, Defensa de equipo y autoguardado de llave histórica verificados. Las herramientas anteriores conservan el aviso headless heredado de cuatro ObjectDB (QA-03). Registros en ../CofreMarismas; sin ventanas, partida personal o remoto.
+
+Movimiento/cámara/agua y encargo Uscita verificados también sin ventanas: ambas ejecuciones terminaron con salida 0; entrega final ENCARGO_V2_FINAL: true.
