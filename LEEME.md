@@ -314,8 +314,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 - **La primera tanda de Albor usa detalles de prueba.** Los diálogos, los
   nombres “Barquero” y “Pescadora”, los tres montículos de arena, completar
   la gruta al alcanzar el fondo, la forma del cayo y sus muelles, y el modelo
-  del Krabchio son provisionales. Las cinco piezas de misión procedentes
-  de cinco Krabchio siguen el Documento Maestro. Su nombre sigue pendiente.
+  del Krabchio son provisionales. El pedido vigente del creador (02/12/2026) fija siete caparazones
+  y siete Krabchio en el Cayo, sustituyendo la cifra anterior de cinco.
 - **La investigación de Albor sigue el orden del documento, con detalles de
   prueba.** Son provisionales todos los diálogos, la nota, los testimonios,
   quiénes son los tres habitantes consultados y los tres de la entrada, el patio
@@ -419,7 +419,7 @@ El Documento Maestro v66 aporta los hábitats y referencias. El creador eligió 
 
 - **Uscita:** Bajíos y Sendero de los Faros, neutral, conserva su encuentro.
 - **Escarión:** Marismas del Caparazón (dos grupos de cinco) y Sendero de los Faros (tres). Reemplaza al lagarto provisional mediante una escena heredada, con placas ocres y cola sin maza. El grupo y el encargo conservan sus claves antiguas para no romper guardados.
-- **Krabchio:** seis en el Cayo de Salcristal. Pinza trituradora derecha más grande, pinza izquierda estrecha y cristales prismáticos rosa/celeste/blanco concentrados en el costado posterior derecho. La asimetría no se invierte al girar.
+- **Krabchio:** siete en el Cayo de Salcristal (corrección del creador, 02/12/2026). Pinza trituradora derecha más grande, pinza izquierda estrecha y cristales prismáticos rosa/celeste/blanco concentrados en el costado posterior derecho. La asimetría no se invierte al girar.
 
 Acercarse no inicia combate: **E → Cazar**. Ambos usan la misma arena, kit del Guerrero y retorno que Uscita. Sus intenciones aparecen en el HUD. Escarión alterna Guardia, golpe, carga y embestida con Ventaja; Krabchio alterna Guardia y dos golpes de pinza. Una interrupción existente o crítico puede cancelar la carga. Estos patrones son propuestas de prueba, no canon.
 
@@ -693,3 +693,8 @@ Guía, configuración y límites: RECONOCIMIENTO_Y_BASTION.md. El resto de posic
 Albor está al noroeste de Junco: salí hacia Marismas y seguí el camino de los Faros, que rodea la loma por el oeste y entra al pueblo. La Gruta sigue al noroeste del sendero. El Cayo queda al sur de Albor, dentro del río: su barca parte del extremo sur del muelle; se puede regresar y también llegar nadando. Casas, taberna, mercader, instructor e investigación se trasladan juntos.
 
 Podés usar el acceso habitual → Continuar. Las posiciones guardadas con el mapa anterior se adaptan una sola vez; no hace falta borrar la partida. Los requisitos de misiones y la admisión por siete entregas no cambian. M muestra los destinos nuevos. Detalles, configuración y pruebas en REUBICACION_REGIONAL_SALBRUMA.md. Es geografía del prototipo, sin añadir arte final ni buceo.
+
+
+## Siete Krabchio · 02/12/2026
+
+Caparazones de la isla pide siete caparazones, con siete Krabchio en la población del Cayo. Las bajas siguen guardadas hasta descansar en una taberna. Continuar conserva el avance: un encargo activo con cinco queda 5/7; uno ya cumplido o entregado conserva su estado, sin EXP o premios adicionales. No hace falta empezar una partida nueva.

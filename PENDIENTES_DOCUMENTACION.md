@@ -29,7 +29,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | MIS-02 | Cerrado en prototipo | Lomos → defensas/cuero → Mermar sus filas (siete exploradores exclusivos de misión en Junco) → emboscada → rescate → última marea. Dos visitas al Bastión, sin reiniciar misiones históricas. Matriz actualizada y 400 comprobaciones. | ME Zona1; decisión posterior del creador |
 | MIS-03 | Cerrado | Albor ofrece tres encargos tras entregar los siete de Junco; Dudas → Testigo → Echa luz → Rostro. Primera tanda e investigación completa probadas. | ME; M 9.7 |
 | MIS-04 | Parcial | Las dos doradas existentes exigen los siete encargos de su asentamiento; anuncio único y recuperación de cadenas históricas incompletas probados. La tercera dorada y el cierre regional dependen de Riscabruna, aún sin mapa. | M 9.1–9.3; ME |
-| MIS-05 | Cerrado en ruta actual | Gruta y bote exigen aceptar su encargo, no solo desbloquearlo; recogibles, arena, cinco caparazones, viaje y guardado parcial probados. El nado al Cayo sigue permitido. | ME; GA Sendero/Cayo |
+| MIS-05 | Cerrado en ruta actual | Gruta y bote exigen aceptar su encargo, no solo desbloquearlo; recogibles, arena, siete caparazones (corrección creador 02/12), viaje y guardado parcial probados. El nado al Cayo sigue permitido. | ME; GA Sendero/Cayo |
 | MIS-06 | Cerrado en prototipo | Continuidad de nota, víctima, testigos, guardias, líder, acompañamiento, desaparición y cierre probada. Se conserva la carga de avance y no se completan decisiones narrativas aún abiertas. | ME Albor |
 | MIS-07 | Definido, falta mapa | Incorporar los siete encargos de Riscabruna y su enlace con la misión de piedad, después de construir sus escenarios. | ME Riscabruna |
 | MIS-08 | Parcial | Corregir marcadores/entregas del mapa para que Albor no apunte a Junco y el Cayo no quede recortado. | Estado técnico; M/GA geografía |
@@ -87,7 +87,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-07 | Greybox funcional/acceso provisional | Bastión, cinco etapas; rescate en Cautiverio y segunda visita con dos soldados + capitán en Núcleo. Acceso por fundido sin buceo aprobado. Arquitectura final y acceso submarino definitivos pendientes. Ver RECONOCIMIENTO_Y_BASTION.md. | ME/GA; decisión creador |
 | MAP-08 | Parcial | Sendero de los Faros 3 etapas y Gruta opcional, sin convertirla en otra SubZona; diseño final de faros y objetivo/recompensa de gruta abiertos. | ME/GA |
 | MAP-09 | Parcial | Puerto Albor 4 etapas: sectores civiles, muelle, investigación y restauración del comercio. | ME/GA |
-| MAP-10 | Parcial | Cayo de Salcristal 3 etapas: acceso en bote o nado, arena y cinco objetos de misión; revisar bordes, rutas y geometría fuera del recorte. | ME/GA |
+| MAP-10 | Parcial | Cayo de Salcristal 3 etapas: acceso en bote o nado, arena y siete caparazones; revisar bordes, rutas y geometría fuera del recorte. | ME/GA |
 | MAP-11 | Definido | Praderas de Piedra 3 etapas, Escariones/Desgarracarnes y encuentro con el bardo. | ME/GA |
 | MAP-12 | Definido | Paso de los Vientos 1 etapa; no añadir mecánica de viento no definida. | ME/GA |
 | MAP-13 | Definido/parcial de diseño | Riscabruna 4 etapas, servicios y siete encargos de crisis minera. | ME/GA |
@@ -96,7 +96,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
-| MAP-19 | Reubicación cerrada en prototipo | Albor al noroeste de Junco y Cayo al sur de Albor; cauce, Faros/Gruta, terrenos, habitantes, servicios, botes, fauna y accesos adaptados. Migración local de posiciones guardadas. Arquitectura final y territorios futuros pendientes. Ver REUBICACION_REGIONAL_SALBRUMA.md. | M; mapa regional v66; autorización del creador |
+| MAP-19 | Composición en revisión; esquema acordado | El creador rechazó la composición de la primera reubicación. Acordado: inicio–Junco con Uscita y un cofre nuevo curativo sin llave; Junco–Marismas–Faros–Albor con Uscita/Escariones y cofre existente; desde Albor hacia Praderas/Bardo/montaña. Ramal de renegados separado, acceso propuesto por bote en Junco. Rediseño, bote y cofre nuevo pendientes de aplicar; la corrección inmediata de siete Krabchio sí está aplicada. | M; revisión visual y decisiones creador 02/12 |
 
 ## Fauna, Anómalos, acompañantes y jefe regional
 

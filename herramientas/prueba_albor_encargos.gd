@@ -30,6 +30,14 @@ func _correr() -> void:
 		root.size = Vector2i(1440, 900)
 	_interfaz = root.get_node("Interfaz")
 	_encargos = root.get_node("Encargos")
+	if not _verificar(CAPARAZONES.cantidad==7 and "siete" in CAPARAZONES.oferta,"Encargo y diálogo piden siete caparazones"):
+		return
+	# Los encargos históricos cumplidos/entregados conservan su estado, sin un premio nuevo.
+	for estado in [1,2,3]:
+		_encargos.desde_diccionario({"encargos":[{"id":String(CAPARAZONES.id),"estado":estado,"avance":5}]})
+		if not _verificar(_encargos.estado_de(CAPARAZONES)==estado and _encargos.avance_de(CAPARAZONES)==(5 if estado==1 else 7),"Compatibilidad con cinco caparazones históricos · estado "+str(estado)):
+			return
+	_encargos.desde_diccionario({})
 	change_scene_to_file(ESCENA)
 	await scene_changed
 	await _fisica(35)
@@ -74,7 +82,7 @@ func _correr() -> void:
 	if not await _viajar("BoteAlCayo", "LlegadaCayo"):
 		return
 	await _vista("cayo_muelle", Vector3(39, 13, -172), Vector3(33, 0, -121))
-	if not _verificar(current_scene.get_node("Krabchios").get_child_count() >= 5, "Hay cinco Krabchio cazables"):
+	if not _verificar(current_scene.get_node("Krabchios")._vivos()==7, "Hay siete Krabchio cazables sin necesitar descanso"):
 		return
 	# Se recarga con una arena reunida: el mismo montículo no puede duplicarse.
 	if not await _recoger("Arena1", 1):
@@ -94,10 +102,10 @@ func _correr() -> void:
 		return
 	if not await _recoger("Arena2", 2) or not await _recoger("Arena3", 3):
 		return
-	for i in 5:
+	for i in CAPARAZONES.cantidad:
 		if not await _cazar():
 			return
-		if not _verificar(_encargos.avance_de(CAPARAZONES) == i + 1, "Un caparazón por Krabchio · %d/5" % (i + 1)):
+		if not _verificar(_encargos.avance_de(CAPARAZONES) == i + 1, "Un caparazón por Krabchio · %d/%d" % [i+1,CAPARAZONES.cantidad]):
 			return
 	if not await _viajar("BoteAAlbor", "LlegadaAlbor"):
 		return
