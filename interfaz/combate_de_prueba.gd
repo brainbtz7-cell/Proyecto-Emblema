@@ -29,6 +29,7 @@ var _ocupado := false
 var _cerrando := false
 var _titulo: Label
 var _lugar: Label
+var _postura: Label
 var _resultado: Label
 var _estado_propio: Label
 var _estado_rival: Label
@@ -135,6 +136,9 @@ func _construir_hud() -> void:
 	var turno := _caja(_controles, Vector2(24, 20), Vector2(240, 60), Vector2.ZERO)
 	_titulo = _etiqueta(turno, "Turno")
 	_lugar = _etiqueta(turno, "", 13)
+	_postura = _etiqueta(turno, "", 13)
+	_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_postura.custom_minimum_size.x = 240
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
 	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
 	_pv_rival = _etiqueta(enemigo, "", 13)
@@ -240,7 +244,7 @@ func _construir_hud() -> void:
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
 		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null, premio: Dictionary = {}) -> void:
 	_usando_legado = estilo != ManiobrasDeCombate.Estilo.USCITA and ficha == null
-	_permite_retirada = ficha != null and ficha.permite_retirada
+	_permite_retirada = ficha != null and ficha.permite_retirada and not bool(premio.get("encadenado", false))
 	_premio = premio
 	_victoria_registrada = false
 	_retorno_pendiente = false
@@ -270,6 +274,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var datos := reglas.leer()
+	datos.rules["limiteTurnosPropios"] = limite
 	if ficha != null:
 		datos.enemy = ficha.crear()
 		datos.enemy.species = nombre
@@ -294,7 +299,12 @@ func _actualizar() -> void:
 		_programar_retorno()
 	var nombres := ["Tu turno", "Turno rival", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
+	var limite := int(motor.datos.rules.get("limiteTurnosPropios", 0))
+	if limite > 0: _titulo.text += " · %d/%d" % [motor.jugador.turno, limite]
 	_lugar.text = arena.entorno.nombre
+	_postura.visible = motor.jugador.postura
+	_postura.text = "Postura Escorpión · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
+	_postura.tooltip_text = motor.kit.descripcion("escorpion")
 	_identidad.text = "Portavoz · Guerrero\n" + str(motor.jugador.datos.variant)
 	_estado_propio.text = motor.estados(motor.jugador)
 	_estado_rival.text = motor.estados(motor.rival)

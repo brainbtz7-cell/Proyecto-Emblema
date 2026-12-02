@@ -14,6 +14,8 @@ const VARIANTES := {&"paso_pasto": 3, &"paso_arena": 3, &"paso_roca": 3, &"paso_
 
 ## Volumen general de los efectos, en decibeles.
 static var volumen_efectos := -4.0
+## Ajuste de los pasos propios, estable aunque se acerque la cámara al saltar.
+static var volumen_pasos := -6.0
 ## Ajuste general del ambiente, añadido a los volúmenes del recurso ambiente_salbruma.tres.
 static var volumen_ambiente := 0.0
 ## Apaga todo el sonido (por ejemplo, en las pruebas automáticas).
@@ -27,7 +29,7 @@ static var _ambiente: Node
 
 
 ## Efecto que se oye igual en todas partes (interfaz, el propio protagonista).
-static func efecto(nombre: StringName, variacion_de_tono := 0.08) -> void:
+static func efecto(nombre: StringName, variacion_de_tono := 0.08, ajuste_db := 0.0) -> void:
 	var corriente := _cargar(nombre)
 	if corriente == null or silencio:
 		return
@@ -39,7 +41,7 @@ static func efecto(nombre: StringName, variacion_de_tono := 0.08) -> void:
 	var voz := _voces_planas[_siguiente % _voces_planas.size()]
 	_siguiente += 1
 	voz.stream = corriente
-	voz.volume_db = volumen_efectos
+	voz.volume_db = volumen_efectos + ajuste_db - (10.0 if nombre == &"paso_agua" else 0.0)
 	voz.pitch_scale = 1.0 + randf_range(-variacion_de_tono, variacion_de_tono)
 	if voz.is_inside_tree():
 		voz.play()

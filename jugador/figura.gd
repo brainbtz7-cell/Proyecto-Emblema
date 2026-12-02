@@ -89,7 +89,7 @@ func animar(delta: float, velocidad: Vector3, velocidad_maxima: float, en_el_sue
 		if pisada != _ultimo_paso:
 			_ultimo_paso = pisada
 			if rapidez > 0.5:
-				Sonido.efecto_en(_superficie(), global_position)
+				Sonido.efecto(_superficie(), .1, Sonido.volumen_pasos)
 	if not _ambiente_iniciado and is_inside_tree():
 		_ambiente_iniciado = true
 		Sonido.iniciar_ambiente(get_tree())
@@ -163,7 +163,12 @@ func al_aterrizar() -> void:
 # Qué suena al pisar: roca sobre rocas y construcciones; sobre el terreno,
 # agua, arena o pasto según la altura.
 func _superficie() -> StringName:
-	if global_position.y < altura_de_agua:
+	var protagonista := get_parent()
+	var mundo := Suelo.region_en(protagonista, global_position)
+	if mundo == null: return &"paso_arena"
+	var agua := mundo.get_node_or_null("Agua") as MeshInstance3D
+	var terreno := mundo.get_node_or_null("Terreno") as Terreno
+	if agua and terreno and global_position.y < agua.global_position.y + .08 and terreno.altura_en(global_position.x, global_position.z) < agua.global_position.y - .025:
 		return &"paso_agua"
 	var espacio := get_world_3d().direct_space_state
 	var consulta := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.3, global_position + Vector3.DOWN * 0.6, Suelo.CAPA_DEL_MUNDO)

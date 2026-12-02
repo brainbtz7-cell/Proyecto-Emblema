@@ -36,6 +36,11 @@ var _pausa_inventario := false
 var _raton_inventario := Input.MOUSE_MODE_VISIBLE
 
 var con_mando := false
+## Mantiene bloqueada la exploración entre los duelos de una misma emboscada.
+var en_secuencia := false:
+	set(valor):
+		en_secuencia = valor
+		if is_node_ready(): _actualizar_hud()
 ## Bloquea las acciones durante el fundido del bote.
 var en_travesia := false:
 	set(valor):
@@ -169,6 +174,8 @@ func _process(delta: float) -> void:
 				_estado_del_aviso.text = "Objetivo cumplido"
 			Encargos.Estado.COMPLETADO:
 				_estado_del_aviso.text = "Encargo entregado"
+		if estado in [Encargos.Estado.DISPONIBLE, Encargos.Estado.ACTIVO] and encargo.clave_de_conteo == &"emboscada_de_junco":
+			_titulo_del_aviso.text += "\nDescansá antes de partir: tres enemigos seguidos, sin pausa."
 		_tiempo_del_aviso = duracion_del_aviso
 		ajustar_alto.call_deferred(_notificacion)
 	if _tiempo_del_aviso<=0 and not _hallazgos_pendientes.is_empty():
@@ -183,8 +190,9 @@ func _process(delta: float) -> void:
 
 
 ## Evita reutilizar la misma pulsación al volver a explorar.
-func ocupada() -> bool:
+func ocupada(ignorar_secuencia := false) -> bool:
 	var ultimo_cierre := maxi(_ultimo_cierre, maxi(dialogo.cerrado_en, combate.cerrado_en))
+	if en_secuencia and not ignorar_secuencia: return true
 	return (comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
 
 
@@ -282,6 +290,7 @@ func _anotar_ofertas(ofertas: Array[Encargo]) -> void:
 
 func _actualizar_hud() -> void:
 	_explorando = not ((comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
+	_explorando = _explorando and not en_secuencia
 	if brujula != null:
 		brujula.visible = _explorando
 	_atajos.visible = _explorando

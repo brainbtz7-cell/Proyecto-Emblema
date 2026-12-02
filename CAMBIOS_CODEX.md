@@ -392,3 +392,16 @@ Solo el profeta reemplaza su visual temporal de Albor. El creador eligió prepar
 Informe PROFETA_Y_BARDO.md; galería herramientas/galeria_profeta_bardo.tscn y renders CPU en ../ProfetaYBardo. Aprobación de imágenes no equivale a aprobación de estos modelos. Sin cambios a escena grande, project.godot, terreno, cámara, armas, Documento Maestro, partida personal o remoto. Ninguna ventana de juego/editor/depurador abierta; revisión mediante renders de Blender en segundo plano.
 
 Cierre verificado: 23/23 nuevas de modelos, gestos y encuentro preparado; 369/369 desbloqueos; investigación completa de Albor y movimiento/cámara/agua/encargo Uscita con ocho combates/entrega aprobados, salida 0. Importación final limpia y galería sin guardado comprobada. Cuatro renders CPU inspeccionados y PNG cotejadas por SHA-256. Prueba nueva sin errores; avisos ObjectDB heredados en herramientas anteriores (QA-03). Renders son de Blender, sin ventanas de juego/editor/depurador. Profeta integrado; bardo preparado, sin instancia en campaña o cambios de mapa. Modelo para revisión, no aprobación artística final.
+
+## 2026-12-02 · Posturas, emboscada y costa
+
+- Postura Escorpión equipada por defecto desde N2, activa toda la pelea y separada de las técnicas; HUD superior izquierdo y sección propia en I, con guardado/migración.
+- Advertencia de descanso y emboscada de tres duelos encadenados, sin pausa libre ni curación/cambio de equipo/retirada entre ellos; PV y conteos únicos conservados.
+- Asaltantes comunes trasladados a un recorte fuera de vista, reutilizando barca/fundido/guardado; acceso exterior al muelle de Albor con su misión, sin abrir la ciudad. Mapa local, brújula y fondo de pelea usan el terreno actual.
+- Capitán en motor/arena/HUD común, con ficha provisional editable y máximo 15 turnos; victoria automática y recompensa única de la misión.
+- Agua más baja/cercana, sin amplificación al saltar; pasos propios con ganancia estable. Arena costera y pasto interior comparten máscara.
+- Casa transitable de Herrería, NPC/yunque dentro, techo recortable, rampa y colisiones; tres empalizadas recolocadas en bordes.
+- Anexo regional v66 inspeccionado: registradas discrepancias Albor/Junco y Cayo/Albor para redistribuir conjuntamente el mapa.
+- Cambia la escena grande mundo/salbruma/salbruma.tscn. Sin cambios a project.godot, Documento Maestro, modelos aprobados o remoto. Informe CORRECCIONES_COSTA_Y_COMBATE.md.
+
+Verificación de cierre: importación 0 ERROR/0 WARNING; costa integrada 45/45, audio/salto/fondo 58/58, capitán 36/36, fichas 58/58, desbloqueos 369/369, pasivas/interfaz 25/25, kit 36/36, pasivas 40/40, reglas 36/36, probabilidades 11/11 y habilidades jugables sin fallos. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL true. Sin ventanas ni partida personal. Aviso de cuatro ObjectDB en la herramienta de audio anotado como QA-03 heredado.

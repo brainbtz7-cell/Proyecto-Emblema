@@ -67,8 +67,17 @@ func probar_agua() -> void:
 		if x==60:verificar(ambiente.olas.stream_paused and is_inf(distancia),"olas en silencio lejos de la orilla")
 		anterior = volumen
 		distancia_anterior = distancia
-	verificar(ambiente.olas.volume_db>-32.2 and not ambiente.olas.stream_paused,"agua audible y discreta en el muelle")
+	verificar(ambiente.olas.volume_db>ambiente.perfil.olas_db-.2 and not ambiente.olas.stream_paused,"agua audible y discreta en el muelle")
 	var antes: float = ambiente.distancia_al_agua
+	var volumen_antes: float = ambiente.olas.volume_db
+	var altura_antes: float = jugador.global_position.y
+	Input.action_press("saltar")
+	await fisica(2)
+	Input.action_release("saltar")
+	await create_timer(.25).timeout
+	verificar(jugador.global_position.y>altura_antes+.2,"prueba el volumen durante un salto real")
+	verificar(is_equal_approx(antes,ambiente.distancia_al_agua) and ambiente.olas.volume_db<=volumen_antes+.15,"saltar no acerca el ambiente del agua ni lo amplifica")
+	await fisica(65)
 	jugador.camara.rotation.y += PI*.75
 	jugador.camara.distancia = 13.0
 	await create_timer(.6).timeout
@@ -98,7 +107,7 @@ func probar_klaimyr() -> void:
 	verificar(grupo.get_child_count()==8,"ocho asaltantes presentes en Caleta")
 	for rival: CharacterBody3D in grupo.get_children():
 		verificar(rival.visible and rival.get_node_or_null("Interactuable")!=null,"Klaimyr visible e interactuable")
-		verificar(rival.global_position.y>.1 and rival.global_position.distance_to(grupo.global_position)<17,"aparición en tierra dentro de la Caleta")
+		verificar(rival.global_position.y>.1 and rival.global_position.distance_to(grupo.global_position)<17,"aparición en tierra dentro del recorte separado")
 	var encargos: Node = root.get_node("Encargos")
 	encargos.aceptar(MERMAR)
 	var rival: CharacterBody3D = grupo.get_child(0)
@@ -120,6 +129,10 @@ func probar_klaimyr() -> void:
 	await cuadros(12)
 	verificar(interfaz.combate.visible and not interfaz.combate._usando_legado,"E inicia combate v2 desde nivel 2")
 	if interfaz.combate.visible:
+		var entorno: Node3D = interfaz.combate.arena.entorno
+		verificar(entorno.terreno==current_scene.get_node("CaletaRenegados/Terreno") and entorno.nombre=="Refugio de los asaltantes","arena usa el suelo y fondo de la sección separada")
+		var copia: Node3D = interfaz.combate.arena.modelo_propio
+		verificar(absf(copia.position.y-entorno.altura(copia.position.x,copia.position.z,-99))<.02,"combatiente apoyado sobre el suelo local del refugio")
 		await foto("02_combate_klaimyr")
 		await terminar_victoria()
 	verificar(not is_instance_valid(referencia.get_ref()),"el derrotado desaparece")

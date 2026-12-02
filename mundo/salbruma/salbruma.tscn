@@ -68,6 +68,8 @@
 [ext_resource type="PackedScene" path="res://personajes/oficios/mercader_costero.tscn" id="oficio_mercader"]
 [ext_resource type="PackedScene" path="res://personajes/oficios/herrero_costero.tscn" id="oficio_herrero"]
 [ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque_costero"]
+[ext_resource type="Script" path="res://mundo/edificios/herreria_costera.gd" id="herreria"]
+[ext_resource type="PackedScene" path="res://mundo/salbruma/caleta_de_renegados.tscn" id="recorte_renegados"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/arbusto_bajios.tscn" id="secreto_bajios"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/roca_marismas.tscn" id="secreto_marismas"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/cofre_marismas.tscn" id="cofre_marismas"]
@@ -267,20 +269,20 @@ shape = SubResource("forma_poblado")
 [node name="Defensas" type="Node3D" parent="."]
 
 [node name="Entrada" parent="Defensas" instance=ExtResource("24_acopio")]
-position = Vector3(49.7, 2, 37.5)
-rotation_degrees = Vector3(0, 20, 0)
+position = Vector3(49.7, 2, 38.5)
+rotation_degrees = Vector3(0, 5, 0)
 clave = &"entrada"
 sitio = "Entrada"
 
 [node name="Ribera" parent="Defensas" instance=ExtResource("24_acopio")]
-position = Vector3(83.4, 2, 10.6)
-rotation_degrees = Vector3(0, 75, 0)
+position = Vector3(86, 2, 12.8)
+rotation_degrees = Vector3(0, -12, 0)
 clave = &"ribera"
 sitio = "Ribera"
 
 [node name="Muelle" parent="Defensas" instance=ExtResource("24_acopio")]
-position = Vector3(95.4, 1, 30.8)
-rotation_degrees = Vector3(0, 158, 0)
+position = Vector3(97, 1, 31.1)
+rotation_degrees = Vector3(0, 0, 0)
 clave = &"muelle"
 sitio = "Muelle"
 
@@ -386,7 +388,7 @@ altura_minima = 0.41
 altura_maxima = 9.0
 
 [node name="Asaltantes" type="Node3D" parent="."]
-position = Vector3(94, 0, -55)
+position = Vector3(700, 0, 0)
 script = ExtResource("15_manada")
 animal = ExtResource("17_asaltante")
 cantidad = 8
@@ -526,6 +528,37 @@ shape = SubResource("forma_bote")
 position = Vector3(110, 1.5, -179)
 rotation_degrees = Vector3(0, 180, 0)
 
+[node name="CaletaRenegados" parent="." instance=ExtResource("recorte_renegados")]
+position = Vector3(700, 0, 0)
+
+[node name="BoteAsaltantes" type="Node3D" parent="." node_paths=PackedStringArray("destino")]
+position = Vector3(110, 1.4, -155)
+script = ExtResource("40_bote")
+destino = NodePath("../CaletaRenegados/Entrada")
+accion = "Viajar al refugio de los asaltantes"
+habilitado_por = ExtResource("13_derrotas")
+
+[node name="Interactuable" type="Area3D" parent="BoteAsaltantes"]
+script = ExtResource("33_interactuar")
+
+[node name="Forma" type="CollisionShape3D" parent="BoteAsaltantes/Interactuable"]
+shape = SubResource("forma_bote")
+
+[node name="RegresoDeAsaltantes" type="Marker3D" parent="."]
+position = Vector3(110, 1.6, -155)
+
+[node name="BoteRegresoAsaltantes" type="Node3D" parent="." node_paths=PackedStringArray("destino")]
+position = Vector3(669, 0.82, 0)
+script = ExtResource("40_bote")
+destino = NodePath("../RegresoDeAsaltantes")
+accion = "Volver al muelle de Albor"
+
+[node name="Interactuable" type="Area3D" parent="BoteRegresoAsaltantes"]
+script = ExtResource("33_interactuar")
+
+[node name="Forma" type="CollisionShape3D" parent="BoteRegresoAsaltantes/Interactuable"]
+shape = SubResource("forma_bote")
+
 [node name="LlegadaAlbor" type="Marker3D" parent="."]
 position = Vector3(108, 1.5, -161)
 rotation_degrees = Vector3(0, 90, 0)
@@ -596,7 +629,7 @@ radio_libre = 12.5
 [node name="Pasto" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
 script = ExtResource("21_pasto")
 terreno = NodePath("../Terreno")
-despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor")])
+despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor"), NodePath("../HerreriaJunco")])
 despejar_habitantes = Array[NodePath]([NodePath("../HerreroJunco"), NodePath("../MercaderAlbor")])
 despejar_recorridos = Array[NodePath]([NodePath("../SecretoBajios"), NodePath("../SecretoMarismas"), NodePath("../CofreMarismas")])
 
@@ -654,12 +687,17 @@ rotation_degrees = Vector3(0, 0, 0)
 nombre = "Mercader de Albor"
 
 [node name="HerreroJunco" parent="." instance=ExtResource("oficio_herrero")]
-position = Vector3(63.5, 2, 43.7)
+position = Vector3(58, 2, 40.75)
 rotation_degrees = Vector3(0, 15, 0)
 nombre = "Herrero de Junco"
 
 [node name="Yunque" parent="HerreroJunco" instance=ExtResource("yunque_costero")]
 position = Vector3(-1.2, 0, 0)
+
+[node name="HerreriaJunco" type="Node3D" parent="."]
+position = Vector3(58, 1.66, 40)
+rotation_degrees = Vector3(0, -8, 0)
+script = ExtResource("herreria")
 
 [node name="SecretoBajios" parent="." node_paths=PackedStringArray("terreno") instance=ExtResource("secreto_bajios")]
 position = Vector3(-12, 0, 31)

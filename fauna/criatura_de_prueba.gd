@@ -159,8 +159,8 @@ func _buscar_rival() -> void:
 			return
 
 
-func entrar_en_combate(jugador: Jugador) -> void:
-	if _en_combate or Interfaz.ocupada():
+func entrar_en_combate(jugador: Jugador, encadenado := false) -> void:
+	if _en_combate or Interfaz.ocupada(encadenado):
 		return
 	_en_combate = true
 	velocity = Vector3.ZERO
@@ -172,6 +172,7 @@ func entrar_en_combate(jugador: Jugador) -> void:
 	Interfaz.combate.iniciar(
 		jugador.modelo, _modelo, nombre_de_combate, vida_de_combate, dano_de_combate,
 		estilo_de_combate, limite_de_turnos, ficha_de_combate, {
+			"encadenado": encadenado,
 			"nivel": ficha_de_combate.nivel if ficha_de_combate != null else maxi(1, nivel_hostil),
 			"repetible": nivel_hostil == 0 and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
 			"anomalo": anomala, "clave": clave_de_experiencia if not clave_de_experiencia.is_empty() else str(get_path()),

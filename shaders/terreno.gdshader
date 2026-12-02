@@ -15,6 +15,8 @@ uniform vec3 color_pasto_oscuro : source_color = vec3(0.27, 0.52, 0.33);
 uniform vec3 color_roca : source_color = vec3(0.56, 0.58, 0.62);
 uniform vec3 color_roca_oscura : source_color = vec3(0.42, 0.44, 0.5);
 uniform bool dibujar_caminos = false;
+uniform bool dibujar_costa = false;
+uniform sampler2D mascara_costa : filter_linear, repeat_disable;
 uniform sampler2D mascara_camino : filter_linear, repeat_disable;
 uniform vec3 color_camino : source_color = vec3(0.67, 0.55, 0.36);
 uniform vec3 color_camino_claro : source_color = vec3(0.76, 0.64, 0.45);
@@ -76,6 +78,11 @@ void fragment() {
 		if (grano > 0.985) {
 			tono = mix(tono, color_pasto_claro, 0.22);
 		}
+	}
+	if (dibujar_costa && h > altura_arena_mojada) {
+		vec2 uv_costa = ((centro - terreno_origen) / terreno_paso + 0.5) / terreno_puntos;
+		float costa = texture(mascara_costa, uv_costa).r;
+		tono = mix(tono, color_arena * (0.94 + grano * 0.08), smoothstep(0.12, 0.88, costa));
 	}
 	if (pendiente + (grano - 0.5) * 0.25 > pendiente_de_roca && h > altura_arena_mojada) {
 		tono = grano > 0.45 ? color_roca : color_roca_oscura;

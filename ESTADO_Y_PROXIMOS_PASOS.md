@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-11-30.
+Actualizado: 2026-12-02. Estado vigente de las correcciones en CORRECCIONES_COSTA_Y_COMBATE.md y al final de este archivo; los apartados anteriores registran el desarrollo histórico.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -8,7 +8,7 @@ Implementado: primera adaptación Especialista/Uscita con arena 3D separada, mot
 
 Provisional: encuadre del fondo contextual y primera adaptación 3D Klaimyr (el encapuchado queda como alternativa); magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
 
-Pendiente: trasladar capitán, sicario y profeta con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisar proporciones y acabado del Portavoz Klaimyr y arena costera con el creador; revisar el plano de entregas de Albor. El guardado remoto se evaluó en la rama de revisión.
+Pendiente: trasladar sicario y profeta con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; reubicar conjuntamente Albor, Cayo y cauce según el plano aprobado; revisión estética y de balance del capitán. El capitán ya usa el motor común con ficha provisional y límite de 15 turnos. El guardado remoto se evaluó en la rama de revisión.
 
 Los combates no migrados conservan la versión legacy. El Documento Maestro no está en este repositorio ni se modificó. No se infieren estadísticas de otras especies ni recompensas.
 
@@ -444,3 +444,15 @@ Solo el profeta reemplaza su visual temporal de Albor. El creador eligió prepar
 Informe PROFETA_Y_BARDO.md; galería herramientas/galeria_profeta_bardo.tscn y renders CPU en ../ProfetaYBardo. Aprobación de imágenes no equivale a aprobación de estos modelos. Sin cambios a escena grande, project.godot, terreno, cámara, armas, Documento Maestro, partida personal o remoto. Ninguna ventana de juego/editor/depurador abierta; revisión mediante renders de Blender en segundo plano.
 
 Cierre verificado: 23/23 nuevas de modelos, gestos y encuentro preparado; 369/369 desbloqueos; investigación completa de Albor y movimiento/cámara/agua/encargo Uscita con ocho combates/entrega aprobados, salida 0. Importación final limpia y galería sin guardado comprobada. Cuatro renders CPU inspeccionados y PNG cotejadas por SHA-256. Prueba nueva sin errores; avisos ObjectDB heredados en herramientas anteriores (QA-03). Renders son de Blender, sin ventanas de juego/editor/depurador. Profeta integrado; bardo preparado, sin instancia en campaña o cambios de mapa. Modelo para revisión, no aprobación artística final.
+
+## Correcciones de costa y combate · 02/12/2026
+
+Escorpión es postura equipada desde N2, persistente durante cada pelea, separada de las técnicas activas y visible bajo turno/lugar. Selector propio en I; migración de la antigua elección libera la técnica del instructor. El registro admite ampliar posturas al implementar sus efectos: las posteriores aún no están simuladas.
+
+Emboscada: advertencia de descanso, tres duelos consecutivos del motor compartido, conservación de PV, sin exploración/curación/equipo/retirada entre ellos y sin duplicar claves. El capitán ya usa ficha v2 y límite 15; se propone como prueba editable N2, F14, A8, armadura 2, daño 4–7 y 22 PV. Sicario/profeta permanecen en legacy.
+
+Asaltantes comunes en recorte separado fuera de la vista del mundo civil, con barca de Albor habilitada por Mermar sus filas y retorno. Se conserva el mismo jugador, guardado y ruta persistente de la manada. Se adopta el acceso exterior al muelle sin abrir la ciudad ni adelantar sus encargos. Mapa local y brújula siguen el recorte; el fondo del combate usa su terreno. Arena/pasto costero coordinados, olas −40 dB/alcance 7 m sin amplificación por salto, viento −38 dB y pasos propios estables. Herrería transitable con herrero/yunque dentro; empalizadas fuera de pasos y muelle.
+
+Revisión visual del anexo regional v66: Albor está ligeramente al este de Junco y debería quedar al noroeste; Cayo está al norte de Albor y debería quedar al sur. El plano actual representa las posiciones físicas; la redistribución conjunta de cauce/ciudades/accesos queda pendiente de trabajo específico con esta referencia. Informe CORRECCIONES_COSTA_Y_COMBATE.md. Modelos de profeta/bardo y resto de contenido preservados; sin ventanas, assets externos, partida personal o remoto. Se modificó la escena grande mundo/salbruma/salbruma.tscn.
+
+Verificación de cierre: importación 0 ERROR/0 WARNING; costa integrada 45/45, audio/salto/fondo 58/58, capitán 36/36, fichas 58/58, desbloqueos 369/369, pasivas/interfaz 25/25, kit 36/36, pasivas 40/40, reglas 36/36, probabilidades 11/11 y habilidades jugables sin fallos. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL true. Sin ventanas ni partida personal. Aviso de cuatro ObjectDB en la herramienta de audio anotado como QA-03 heredado.

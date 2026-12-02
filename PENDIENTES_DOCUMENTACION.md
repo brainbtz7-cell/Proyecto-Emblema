@@ -57,8 +57,8 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| COM-01 | Parcial | Asaltantes comunes y emboscada migrados a v2 con ficha provisional aprobada el 30/11; kit y pasivas compartidos, retirada, bajas, guardado y descanso. Capitán, sicario y profeta conservan el encuentro anterior; faltan sus fichas y el límite v2 de 15 turnos donde corresponda. Ver ASALTANTES_V2.md. | Estado actual; M/ME; decisión del creador |
-| COM-02 | Implementado en v2 | Guerrero N3: elección confirmada desde I, por estilo y guardada; cuatro efectos, HUD/ficha y valores abiertos confirmados. Aplicación a asaltantes comunes implementada; capitán/sicario/profeta dependen de COM-01, informado en el panel. Ver GUERRERO_NIVEL_3.md. | PC Guerrero N3 |
+| COM-01 | Parcial | Comunes, emboscada y capitán usan v2; el capitán tiene ficha provisional revisable y límite de 15 turnos. Emboscada con tres duelos consecutivos, sin pausa libre. Sicario y profeta siguen pendientes. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | Estado actual; M/ME; decisión del creador |
+| COM-02 | Implementado en v2 | Guerrero N3 por estilo y guardado; efectos, HUD/ficha y cifras confirmadas. Aplicado a comunes, emboscada y capitán; sicario/profeta dependen de COM-01. Escorpión es postura equipada desde N2, independiente de las activas. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | PC Guerrero N3; corrección creador |
 | COM-03 | Definido con cifras abiertas | Guerrero nivel 4: Buey, Martillo de la Manada, Cambio de Presa, Réplica Salvaje; Buey, Compás del Cazador, Fijar al Rival y Quebranto de Asta del Especialista. Llevar del ensayo a combate real. | PC Guerrero N4 |
 | COM-04 | Parcial | Mejoras de insignia de cada nivel par; selección/desbloqueo de activas y pasivas por nivel y hasta cinco espacios activos; incremento de estadística en niveles 4 y 7. | PC; M 9.10 |
 | COM-05 | Decisión | Completar activas/pasivas del Guerrero posteriores al nivel 4 y detalle intermedio de insignias aún no fijado. | M 12.1; PC |
@@ -96,7 +96,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
-| MAP-19 | Decisión | Arquitectura y distribución definitiva de ciudades, fronteras, futuros asentamientos y territorios de zonas 2–8. | M; ME reservado; LG |
+| MAP-19 | Decisión/revisión | Anexo regional v66 cotejado visualmente: falta mover Albor al noroeste de Junco y Cayo al sur de Albor, ajustando cauce/accesos juntos. Refugio común separado y barca de Albor implementados; Herrería y defensas revisadas. Arquitectura/distribución definitivas y territorios futuros pendientes. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | M; ME reservado; LG; corrección creador |
 
 ## Fauna, Anómalos, acompañantes y jefe regional
 

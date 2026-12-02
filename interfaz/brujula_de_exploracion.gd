@@ -24,7 +24,8 @@ func _process(delta: float) -> void:
 	jugador = get_tree().get_first_node_in_group("protagonista") as Node3D
 	if not is_instance_valid(jugador) or not jugador.is_inside_tree():
 		return
-	terreno = jugador.get_parent().get_node_or_null("Terreno")
+	var region := Suelo.region_en(jugador, jugador.global_position)
+	terreno = region.get_node_or_null("Terreno") if region != null else null
 	_tiempo -= delta
 	if _tiempo <= 0:
 		_tiempo = intervalo
@@ -43,6 +44,9 @@ func _muestrear() -> void:
 				continue
 			var altura: float = terreno.altura_en(jugador.global_position.x + local.x, jugador.global_position.z + local.y)
 			var color := Color("345e72") if altura < 0 else Color("809167") if altura < 2.0 else Color("97917d")
+			if altura>=0:
+				var p := Vector2(jugador.global_position.x+local.x,jugador.global_position.z+local.y)
+				color = color.lerp(Color("c0aa7e"),TRAZADO.peso_costero(p,altura))
 			color.a = opacidad
 			_muestras.append({"posicion": local, "color":color})
 
@@ -60,7 +64,7 @@ func _draw() -> void:
 	if is_instance_valid(jugador) and jugador.is_inside_tree():
 		var origen := Vector2(jugador.global_position.x, jugador.global_position.z)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn":
-			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR]:
+			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR, TRAZADO.ACCESO_MUELLE_ALBOR]:
 				for i in range(1, camino.size()):
 					var a: Vector2 = camino[i - 1]
 					var b: Vector2 = camino[i]
@@ -89,10 +93,11 @@ func _draw() -> void:
 				draw_line(centro_descanso - Vector2(4,0), centro_descanso + Vector2(4,0), Color("9cdbbd"), 2)
 				draw_line(centro_descanso - Vector2(0,4), centro_descanso + Vector2(0,4), Color("9cdbbd"), 2)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn" and Encargos.estado_de(preload("res://encargos/puerto_junco_guardia_asaltantes.tres")) == Encargos.Estado.ACTIVO:
-			var hacia_caleta: Vector2 = TRAZADO.CALETA - origen
+			var hacia_caleta: Vector2 = TRAZADO.BARCA_ASALTANTES - origen
 			var punto_caleta := _punto(hacia_caleta.limit_length(radio_mundo - 4))
-			draw_circle(punto_caleta,5,Color("e2a25d"))
-			draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Caleta",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
+			if not TRAZADO.en_refugio(origen):
+				draw_circle(punto_caleta,5,Color("e2a25d"))
+				draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Barca",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
 		var modelo := jugador.get_node_or_null("Modelo") as Node3D
 		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
 		var punta := Vector2(-sin(giro), -cos(giro))

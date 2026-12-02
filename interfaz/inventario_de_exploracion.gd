@@ -16,6 +16,8 @@ var retrato: RetratoDeEquipo
 var resumen_equipo: Label
 var pista_ranura: Label
 var saldo: Label
+var posturas: OptionButton
+var descripcion_postura: Label
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
@@ -149,6 +151,16 @@ func _ready() -> void:
 	objetos_clave = PanelLlaves.new()
 	objetos_clave.name = "Objetos clave"
 	secciones.add_child(objetos_clave)
+	var panel_posturas := VBoxContainer.new()
+	panel_posturas.name = "Posturas"
+	secciones.add_child(panel_posturas)
+	posturas = OptionButton.new()
+	panel_posturas.add_child(posturas)
+	posturas.item_selected.connect(_equipar_postura)
+	descripcion_postura = Label.new()
+	descripcion_postura.custom_minimum_size = Vector2(800, 150)
+	descripcion_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel_posturas.add_child(descripcion_postura)
 	var cerrar_boton := Button.new()
 	cerrar_boton.text = "Cerrar · I / Esc"
 	cerrar_boton.pressed.connect(func() -> void: cerrar.emit())
@@ -177,6 +189,13 @@ func actualizar(jugador: Node3D) -> void:
 	resumen_equipo.text = "Ranuras ocupadas: %d / %d · Defensa +%d"%[equipo.equipados.size(),EquipoJugador.RANURAS.size(),equipo.defensa_total()]
 	retrato.actualizar(jugador)
 	var estilo: EstiloDelGuerrero = jugador.estilo_de_pelea
+	posturas.clear()
+	for id: String in estilo.posturas_disponibles(jugador.nivel_de_prueba):
+		posturas.add_item(EstiloDelGuerrero.POSTURAS[id].nombre)
+		posturas.set_item_metadata(posturas.item_count - 1, id)
+		if id == estilo.postura_equipada(jugador.nivel_de_prueba): posturas.select(posturas.item_count - 1)
+	posturas.disabled = posturas.item_count < 2
+	descripcion_postura.text = preload("res://nucleo/combate/kit_guerrero_prueba.tres").descripcion("escorpion") if posturas.item_count > 0 else "Las posturas se desbloquean a partir del nivel 2."
 	var contenido := "[b]Guerrero · Nivel %d · Defensa por armadura +%d[/b]\nEstilo: %s · Arma: %s\n" % [jugador.nivel_de_prueba, equipo.defensa_total(), EstiloDelGuerrero.ESTILOS[estilo.estilo], ArmaDelGuerrero.ARMAS[estilo.arma]]
 	contenido += "[b]Objetos de misión[/b]"
 	var hay_objetos := false
@@ -196,8 +215,14 @@ func actualizar(jugador: Node3D) -> void:
 	consumibles.actualizar(jugador)
 	objetos_clave.actualizar(jugador)
 
+func _equipar_postura(indice: int) -> void:
+	if _jugador.estilo_de_pelea.equipar_postura(str(posturas.get_item_metadata(indice)), _jugador.nivel_de_prueba):
+		get_node("/root/Guardado").solicitar_guardado()
+		actualizar(_jugador)
+
 func abrir(jugador: Node3D) -> void:
 	consumibles.limpiar_aviso()
+
 	actualizar(jugador)
 	secciones.current_tab = 2 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
 

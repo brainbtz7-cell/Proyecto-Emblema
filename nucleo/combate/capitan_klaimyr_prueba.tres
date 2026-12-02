@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FichaRival" format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "Capitán Klaimyr"
+disposicion = "hostile"
+nivel = 2
+salud = 22
+fuerza = 14
+agilidad = 8
+armadura = 2
+id_proteccion = "proteccion_capitan"
+nombre_proteccion = "Protección del capitán (prueba)"
+dado_dano = 4
+dano_fijo = 1
+id_arma = "trident"
+arma = "Tridente"
+patron = Array[String](["golpe", "guardia", "carga", "embestida"])

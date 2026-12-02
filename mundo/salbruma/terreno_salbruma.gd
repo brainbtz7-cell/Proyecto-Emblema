@@ -14,6 +14,14 @@ func generar() -> void:
 	var imagen := Image.create_from_data(celdas + 1, celdas + 1, false, Image.FORMAT_R8, _mascara)
 	if material is ShaderMaterial:
 		material.set_shader_parameter(&"mascara_camino", ImageTexture.create_from_image(imagen))
+		var costa := Image.create(celdas + 1, celdas + 1, false, Image.FORMAT_R8)
+		for j in celdas + 1:
+			for i in celdas + 1:
+				var p := Vector2(i, j) / float(celdas) * tamano - Vector2.ONE * tamano * .5
+				var altura := altura_en(p.x + global_position.x, p.y + global_position.z)
+				costa.set_pixel(i, j, Color(TRAZADO.peso_costero(p, altura), 0, 0))
+		material.set_shader_parameter(&"mascara_costa", ImageTexture.create_from_image(costa))
+		material.set_shader_parameter(&"dibujar_costa", true)
 
 
 func admite_vegetacion(lugar: Vector2) -> bool:

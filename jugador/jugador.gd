@@ -263,7 +263,7 @@ func entrenar_estilo(instructor: Node3D, estilo: String, tecnica := "") -> bool:
 
 
 func equipar_arma(id: String) -> bool:
-	if Interfaz.combate.visible or not estilo_de_pelea.equipar(id):
+	if Interfaz.combate.visible or Interfaz.en_secuencia or not estilo_de_pelea.equipar(id):
 		return false
 	_actualizar_arma_visible()
 	Guardado.solicitar_guardado()
@@ -340,7 +340,7 @@ func configurar_duelo(datos: Dictionary) -> void:
 	datos.player.hpInitial = clampi(pv_actuales, 0, salud_maxima())
 
 func recuperar_vida(cantidad := -1) -> int:
-	if Interfaz.combate.visible:
+	if Interfaz.combate.visible or Interfaz.en_secuencia:
 		return 0
 	var antes := pv_actuales
 	pv_actuales = salud_maxima() if cantidad < 0 else clampi(pv_actuales + cantidad, 0, salud_maxima())
@@ -349,7 +349,7 @@ func recuperar_vida(cantidad := -1) -> int:
 
 func motivo_bloqueo_consumible(id: String) -> String:
 	if not consumibles.catalogo.has(id) or consumibles.cantidad(id)<=0:return "No llevás ese consumible."
-	if Interfaz.combate.visible:return "Se usa durante la exploración."
+	if Interfaz.combate.visible or Interfaz.en_secuencia:return "Se usa durante la exploración."
 	if Interfaz.dialogo.abierto or pv_actuales<=0:return "No podés usarlo en este momento."
 	if pv_actuales>=salud_maxima():return "Ya tenés toda tu vida; no se consumirá el objeto."
 	return ""

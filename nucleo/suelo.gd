@@ -4,6 +4,16 @@ class_name Suelo
 ## Capa de física del terreno y las rocas (la número 1, "mundo").
 const CAPA_DEL_MUNDO := 1
 
+## Elige el recorte físico actual, sin cambiar el padre ni el guardado del protagonista.
+static func region_en(nodo: Node3D, punto: Vector3) -> Node3D:
+	for region: Node3D in nodo.get_tree().get_nodes_in_group("regiones_de_ambiente"):
+		if region.contiene(punto): return region
+	var actual: Node = nodo
+	while actual != null:
+		if actual is Node3D and actual.has_node("Terreno"): return actual as Node3D
+		actual = actual.get_parent()
+	return nodo.get_tree().current_scene as Node3D
+
 
 ## Altura del suelo bajo el punto (x, z), o NAN si ahí no hay suelo.
 ## Necesita un nodo del mundo 3D para poder consultar la física. En "excluir"

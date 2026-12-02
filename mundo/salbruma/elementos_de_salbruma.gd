@@ -66,7 +66,7 @@ func _puerto() -> void:
 	_casa(Vector2(56, 23), Vector2(5.8, 4.7), 2.7, deg_to_rad(166), _verde, _teja_oscura)
 	_casa(Vector2(67, 23), Vector2(7.0, 5.0), 3.4, PI, _marfil, _teja)
 	_casa(Vector2(84, 21), Vector2(5.8, 4.9), 2.8, deg_to_rad(168), _marfil, _teja)
-	_casa(Vector2(58, 40), Vector2(6.3, 5.1), 2.8, deg_to_rad(-8), _marfil, _teja_oscura)
+	# Esta casa se construye como HerreriaJunco transitable en la escena.
 	# La misma casa ahora es la taberna transitable DescansoJunco, en salbruma.tscn.
 	_casa(Vector2(80, 37), Vector2(6.4, 4.7), 2.6, deg_to_rad(14), _marfil, _teja_oscura)
 	_casa(Vector2(75, 47), Vector2(5.8, 4.2), 2.5, deg_to_rad(-19), _verde, _teja)
@@ -203,6 +203,16 @@ func _puerto_albor() -> void:
 	_pasarela(_suelo(rampa, 0.07), Vector3(101.0, 1.4, -161.0), 3.8, true)
 	_pasarela(Vector3(101.0, 1.4, -161.0), Vector3(111.0, 1.4, -161.0), 3.8, true)
 	_pasarela(Vector3(110.0, 1.4, -169.0), Vector3(110.0, 1.4, -153.0), 2.5, false)
+	# Ramal exterior: deja llegar al muelle sin cruzar el recinto cerrado de Albor.
+	var anterior := _suelo(Vector2(56,-139),.10)
+	for i in range(1,13):
+		var p := Vector2(56+float(i)*4.5,-139)
+		var siguiente := _suelo(p,.10)
+		siguiente.y = maxf(1.4,siguiente.y)
+		_pasarela(anterior,siguiente,2.5,false)
+		anterior = siguiente
+	_pasarela(anterior,Vector3(110,1.4,-153),2.5,false)
+	_cartel_en(Vector2(56,-140),"Muelle · barca de los asaltantes",0)
 	_bote(Vector3(113.0, 0.25, -156.0), 0.2)
 	_bote(Vector3(106.5, 0.25, -166.5), -0.1)
 	_cajas(Vector3(104.5, 1.45, -159.6))

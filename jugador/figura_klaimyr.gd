@@ -34,12 +34,12 @@ func animar(delta: float, velocidad: Vector3, velocidad_maxima: float, en_el_sue
 	_vertical = velocidad.y
 	if direccion.length_squared() > .001:
 		global_rotation.y = lerp_angle(global_rotation.y, atan2(-direccion.x, -direccion.z), _hacia(rapidez_de_giro, delta))
-	# Conserva los sonidos disponibles; los contactos acompañan la cola, no unos pies.
+	# Los pasos propios mantienen su volumen aunque se mueva la cámara.
 	if en_el_suelo and not nadando and rapidez > .5:
 		_sonido_acumulado += delta * rapidez
 		if _sonido_acumulado > 1.5:
 			_sonido_acumulado = 0
-			Sonido.efecto_en(_superficie(), global_position)
+			Sonido.efecto(_superficie(), .1, Sonido.volumen_pasos)
 	if not _ambiente_iniciado:
 		_ambiente_iniciado = true
 		Sonido.iniciar_ambiente(get_tree())

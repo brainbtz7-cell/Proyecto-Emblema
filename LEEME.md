@@ -35,8 +35,7 @@ Los controles se cambian en **Proyecto → Configuración del proyecto → Mapa 
 
 Desde la llegada al oeste, seguí el sendero por los Bajíos y cruzá la
 pasarela para llegar a Puerto Junco. El guardia que pide derrotar Klaimyr espera cerca del muelle.
-El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. La Caleta de las Redes
-Rotas queda río arriba, por el sendero que bordea el Gran Río. El sendero
+El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. Los asaltantes comunes se alcanzan en barca desde el muelle de Albor al aceptar Mermar sus filas: el ramal exterior permite llegar sin abrir la ciudad. Mapa y brújula indican la barca y el viaje permite retornar. La Caleta de las Redes Rotas conserva su hito fluvial. El sendero
 que sale al noroeste del pueblo lleva a las Marismas del Caparazón.
 
 Con **M** ves el plano del tramo y tu posición. Con **M** o **Esc** volvés
@@ -279,6 +278,9 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   atributos, experiencia ni objetos ordinarios.
 
 ## Qué es provisional
+
+- **Correcciones del 02/12:** ficha del capitán v2 de prueba (22 PV, N2, F14, A8, armadura 2, daño 4–7, máximo 15 turnos), recorte separado de asaltantes y ramal al muelle, Herrería y máscara de arena/pasto. Cifras y geometría revisables; mapa macro pendiente de redistribuir Albor/Cayo según el anexo. Ver CORRECCIONES_COSTA_Y_COMBATE.md.
+- **Posturas:** Escorpión se equipa por defecto desde N2, dura toda la pelea y tiene sección propia en I y rótulo bajo el turno. No ocupa técnica activa. Las posturas posteriores requieren implementar sus efectos; no se simulan por alcanzar su nivel.
 
 - **Profeta y bardo:** nuevas adaptaciones 3D revisables por las dos imágenes aprobadas del 01/12. Profeta integrado con su combate anterior; bardo solo preparado para Praderas, sin ampliar mapa. Diálogos/seguimiento de su prefab son prueba; canciones y cifras pendientes. Ver PROFETA_Y_BARDO.md.
 

@@ -63,11 +63,15 @@ func _actualizar_objetivos() -> void:
 			interior = perfil.interior_db
 			break
 	_objetivo_viento = db_to_linear(perfil.viento_db+Sonido.volumen_ambiente+interior)
-	var mundo := _jugador.get_parent()
+	var mundo := Suelo.region_en(_jugador, _jugador.global_position)
+	if mundo == null: return
 	var terreno := mundo.get_node_or_null("Terreno") as Node3D
 	var agua := mundo.get_node_or_null("Agua") as MeshInstance3D
 	if terreno==null or agua==null or not terreno.has_method("altura_en"):return
-	distancia_al_agua = medir_distancia(_jugador.global_position,terreno,agua)
+	# Mide desde la superficie bajo los pies: un salto no cambia el ambiente.
+	var suelo := _jugador.global_position
+	suelo.y = maxf(agua.global_position.y, float(terreno.altura_en(suelo.x, suelo.z)))
+	distancia_al_agua = medir_distancia(suelo,terreno,agua)
 	cercania = 1.0-smoothstep(perfil.distancia_plena,perfil.alcance_del_agua,distancia_al_agua)
 	_objetivo_olas = cercania*db_to_linear(perfil.olas_db+Sonido.volumen_ambiente+interior)
 

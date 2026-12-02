@@ -1,11 +1,12 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://personajes/asaltante_klaimyr.tscn" id="asaltante"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/klaimyr/jefe_ocre_jugable.tscn" id="modelo"]
+[ext_resource type="Resource" path="res://nucleo/combate/capitan_klaimyr_prueba.tres" id="ficha"]
 [node name="CapitanKlaimyr" instance=ExtResource("asaltante")]
 nombre_de_combate = "Capitán Klaimyr"
 alternar_disenos = false
 modelo_visual = ExtResource("modelo")
-ficha_de_combate = null
+ficha_de_combate = ExtResource("ficha")
 experiencia_incluida_en_hito = true
 estilo_de_combate = 3
 vida_de_combate = 22

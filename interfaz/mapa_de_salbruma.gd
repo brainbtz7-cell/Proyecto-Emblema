@@ -9,7 +9,7 @@ const MAREA := preload("res://encargos/puerto_junco_ultima_marea.tres")
 const IMPOSTOR := preload("res://encargos/la_voz_desenmascara_al_impostor.tres")
 ## Fuente pixel de toda la interfaz: nítida en múltiplos de 20 px.
 const PIXEL := preload("res://interfaz/fuentes/pixelify_sans.ttf")
-const REGION := Rect2(-196, -185, 392, 257)
+const REGION := Rect2(-196, -205, 392, 277)
 const PANEL := Vector2(1150, 676)
 const LAMINA := Rect2(24, 84, 796, 522)
 const CONTEXTO := Rect2(840, 84, 286, 522)
@@ -22,7 +22,7 @@ const SENDERO := Color("e9cca4")
 const POSICION := Color("adf4f0")
 const OTROS_DESTINOS := {
 	&"puerto_junco_pescador_lomos": TRAZADO.BAJIOS,
-	&"puerto_junco_guardia_asaltantes": TRAZADO.CALETA,
+	&"puerto_junco_guardia_asaltantes": TRAZADO.BARCA_ASALTANTES,
 	&"puerto_junco_pescador_cuero": TRAZADO.MARISMAS,
 }
 
@@ -107,6 +107,7 @@ func _actualizar_ubicacion() -> void:
 	var posicion := Vector2(jugador.global_position.x, jugador.global_position.z)
 	var lugar := TRAZADO.nombre_en(posicion, radio_de_puerto_albor, margen_del_sendero_de_los_faros)
 	var primer_paso := "Abrí el plano para orientarte."
+	if TRAZADO.en_refugio(posicion): primer_paso = "La barca de la entrada te devuelve al muelle de Albor."
 	if lugar == "Cayo de Salcristal":
 		primer_paso = "El bote del muelle vuelve a Puerto Albor."
 	elif lugar == "Puerto Albor":
@@ -159,6 +160,10 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.037, 0.058, 0.070, 0.72))
 	draw_set_transform(_origen_del_panel(), 0.0, Vector2.ONE * _escala())
 	draw_style_box(get_theme_stylebox(&"panel", &"PanelContainer"), Rect2(Vector2.ZERO, PANEL))
+	if TRAZADO.en_refugio(Vector2(jugador.global_position.x,jugador.global_position.z)):
+		preload("res://interfaz/plano_del_refugio.gd").dibujar(self,jugador,LAMINA,PIXEL)
+		_dibujar_contexto()
+		return
 
 	draw_string(PIXEL, Vector2(24, 58), "Tierras de Salbruma", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, MARFIL)
 	draw_string(PIXEL, Vector2(706, 56), "Puerto Junco y Puerto Albor", HORIZONTAL_ALIGNMENT_RIGHT, 420, 20, CLARO)
@@ -170,6 +175,7 @@ func _draw() -> void:
 	_pintar_camino(TRAZADO.HACIA_ALBOR, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.CAMINO, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.RIBERA, SENDERO, 3.2)
+	_pintar_camino(TRAZADO.ACCESO_MUELLE_ALBOR, SENDERO, 2.7)
 
 	_rotulo(TRAZADO.LLEGADA, Vector2(-21, 34), "Llegada", 20, &"llegada")
 	_rotulo(TRAZADO.BAJIOS, Vector2(-73, 42), "Bajíos de Salbruma", 20, &"bajios")
@@ -319,6 +325,8 @@ func _dibujar_encargos() -> void:
 			volver_a_junco = true
 		elif OTROS_DESTINOS.has(encargo.id):
 			_diamante(_en_plano(OTROS_DESTINOS[encargo.id]) + Vector2(14, -13))
+			if encargo.id == &"puerto_junco_guardia_asaltantes":
+				_rotulo(TRAZADO.BARCA_ASALTANTES,Vector2(-85,50),"Barca · asaltantes",20)
 	if volver_a_junco:
 		_diamante(_en_plano(TRAZADO.PUERTO) + Vector2(14, -13))
 	for defensa in get_tree().get_nodes_in_group(&"defensas_de_junco"):
@@ -373,6 +381,7 @@ func _tono(punto: Vector2, h: float) -> Color:
 	var h_sombra := terreno.altura_en(punto.x + 1.1, punto.y + 1.1)
 	var luz := clampf((h_sombra - h_luz) * 0.29, -0.23, 0.22)
 	var tono := Color("829369").lerp(Color("556f59"), smoothstep(1.0, 13.0, h))
+	tono = tono.lerp(Color("cbb589"),TRAZADO.peso_costero(punto,h))
 	tono = tono.lerp(Color("92938a"), smoothstep(13.0, 36.0, h))
 	if h < 0.56:
 		tono = Color("cbb589").lerp(tono, smoothstep(0.08, 0.56, h))

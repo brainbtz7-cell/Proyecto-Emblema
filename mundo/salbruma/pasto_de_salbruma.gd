@@ -87,6 +87,9 @@ func _plantar_lote(lote: Rect2, azar: RandomNumberGenerator, manchones: FastNois
 			if h < 0.16 or h > 17.0 or terreno.cobertura_de_camino(punto) > 0.16:
 				continue
 			var pendiente := absf(terreno.altura_en(punto.x + 0.8, punto.y) - h) + absf(terreno.altura_en(punto.x, punto.y + 0.8) - h)
+			var costa := TRAZADO.peso_costero(punto, h)
+			if azar.randf() < costa * .94:
+				continue
 			if pendiente > 0.72:
 				continue
 
@@ -94,7 +97,7 @@ func _plantar_lote(lote: Rect2, azar: RandomNumberGenerator, manchones: FastNois
 			var mancha := 0.5 + 0.5 * manchones.get_noise_2dv(punto)
 			if dentro_de_junco and azar.randf() > 0.14:
 				continue
-			var alto_en_la_orilla := h < 1.58
+			var alto_en_la_orilla := h < 1.58 and TRAZADO.peso_de_marisma(punto) > .5
 			var probabilidad_alta := lerpf(0.48, 0.89, mancha) if alto_en_la_orilla else smoothstep(0.40, 0.66, mancha) * 0.76
 			# Mantenemos la cobertura del suelo y dejamos ver a los lagartos bajos.
 			probabilidad_alta *= lerpf(1.0, 0.43, TRAZADO.peso_de_marisma(punto))

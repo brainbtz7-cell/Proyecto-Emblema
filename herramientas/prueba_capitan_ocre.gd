@@ -37,7 +37,7 @@ func error_agarre(sufijo: String) -> float:
 	return esperado.origin.distance_to(actual)
 func esperar_panel() -> void:
 	var limite := Time.get_ticks_msec()+10000
-	while interfaz.combate._legado._en_animacion and Time.get_ticks_msec()<limite:await process_frame
+	while interfaz.combate._ocupado and Time.get_ticks_msec()<limite:await process_frame
 func tecla(codigo: Key) -> void:
 	for presionado in [true,false]:
 		var evento := InputEventKey.new()
@@ -73,7 +73,7 @@ func correr() -> void:
 	modelo.global_rotation.y = PI
 	verificar(modelo is FiguraCapitanOcre,"jefe ocre instalado en el capitán")
 	verificar(rival.vida_de_combate==22 and rival.dano_de_combate==7 and rival.limite_de_turnos==15,"PV, daño y límite originales conservados")
-	verificar(rival.experiencia_incluida_en_hito and rival.ficha_de_combate==null,"premio incluido en misión y sistema anterior conservados")
+	verificar(rival.experiencia_incluida_en_hito and rival.ficha_de_combate!=null,"premio incluido en misión y ficha del sistema compartido")
 	verificar(modelo.esqueleto.get_bone_count()==25,"24 huesos corporales más el tridente")
 	verificar(modelo.find_children("*","CollisionObject3D",true,false).is_empty(),"sin colisiones visuales adicionales")
 	var armas := 0
@@ -168,10 +168,10 @@ func correr() -> void:
 	verificar(modelo is FiguraCapitanOcre and rival.clave_de_derrota_unica==&"Capitan","aparición de misión usa diseño y clave correctos")
 	var panel: Control = interfaz.combate
 	await esperar_panel()
-	verificar(panel._usando_legado and panel._legado._limite_de_turnos==15,"encuentro real conserva motor y tope de 15 turnos")
+	verificar(not panel._usando_legado and panel.motor.datos.rules.limiteTurnosPropios==15,"encuentro real usa motor común y tope de 15 turnos")
 	await foto("07_combate_capitan")
 	# Ejecuta un turno rival real para comprobar el protocolo del tridente dentro del encuentro.
-	panel._legado._al_defender()
+	panel._accion("guardia")
 	await cuadros(3)
 	await esperar_panel()
 	verificar(finitos(),"gestos de un turno real conservan poses válidas")
@@ -180,9 +180,9 @@ func correr() -> void:
 	var referencia: WeakRef = weakref(rival)
 	var emisiones := [0]
 	panel.terminado.connect(func(_victoria: bool) -> void:emisiones[0] += 1)
-	panel._legado._vida_rival_actual = 1
-	panel._legado._certero_listo = true
-	panel._legado._al_atacar()
+	panel.motor.rival.pv = 1
+	panel.motor.tirar = func(caras: int) -> int: return caras
+	panel._accion("atacar")
 	var limite := Time.get_ticks_msec()+10000
 	while interfaz.ocupada() and Time.get_ticks_msec()<limite:await process_frame
 	await cuadros()

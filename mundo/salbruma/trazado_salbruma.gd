@@ -19,6 +19,13 @@ const PUERTO_ALBOR := Vector2(84.0, -161.0)
 const CAYO := Vector2(112.0, -186.0)
 const MUELLE_ALBOR := Vector2(110.0, -169.0)
 const MUELLE_CAYO := Vector2(108.0, -180.5)
+const BARCA_ASALTANTES := Vector2(110, -155)
+const ACCESO_MUELLE_ALBOR: Array[Vector2] = [Vector2(56,-151),Vector2(56,-139),Vector2(110,-139),Vector2(110,-153),BARCA_ASALTANTES]
+## Coordenada técnica de un recorte independiente; no es su posición en la geografía canónica.
+const RECORTE_RENEGADOS := Vector2(700, 0)
+
+static func en_refugio(p: Vector2) -> bool:
+	return p.distance_to(RECORTE_RENEGADOS) < 65.0
 ## Entrada de la gruta olvidada, junto al Sendero de los Faros.
 const GRUTA := Vector2(24.0, -147.0)
 ## Sendero de los Faros: a tres cuartos del viaje de Junco a Albor.
@@ -79,6 +86,10 @@ static func peso_de_marisma(punto: Vector2) -> float:
 	var entrada := ((punto - Vector2(-48, -69)) / Vector2(21.0, 24.0)).length()
 	return maxf(1.0 - smoothstep(0.37, 1.0, valle), 0.87 * (1.0 - smoothstep(0.24, 1.0, entrada)))
 
+## Arena en las tierras bajas costeras; preserva los juncales del humedal interior.
+static func peso_costero(punto: Vector2, altura: float) -> float:
+	return (1.0 - smoothstep(1.3, 3.8, altura)) * (1.0 - peso_de_marisma(punto))
+
 
 static func distancia_a_camino(punto: Vector2) -> float:
 	var caminos_principales := minf(
@@ -98,6 +109,7 @@ static func distancia_a_tramo(punto: Vector2, tramo: Array[Vector2]) -> float:
 
 ## Comparte la ubicación mostrada por el mapa y las arenas.
 static func nombre_en(posicion: Vector2, radio_albor := 28.0, margen_faros := 24.0) -> String:
+	if en_refugio(posicion): return "Refugio de los asaltantes"
 	if ((posicion - CAYO) / Vector2(15.0, 11.0)).length_squared() < 1.0:
 		return "Cayo de Salcristal"
 	if posicion.distance_squared_to(PUERTO_ALBOR) < radio_albor * radio_albor:

@@ -43,6 +43,7 @@ class Combatiente extends RefCounted:
 		datos = definicion.duplicate(true)
 		reglas = convenciones
 		pv = int(datos.hpInitial)
+		postura = int(datos.level) >= 2 and datos.get("postura", "") == "escorpion"
 
 	func atributo(nombre: String) -> int:
 		var valor := int(datos.attributes.get(nombre, 0))
@@ -148,6 +149,12 @@ func terminado() -> bool:
 	return fase in [Fase.VICTORIA, Fase.DERROTA]
 
 func _iniciar_turno(propio: bool) -> void:
+	var limite := int(datos.rules.get("limiteTurnosPropios", 0))
+	if propio and limite > 0 and jugador.turno >= limite:
+		fase = Fase.DERROTA
+		ultimo_mensaje = "Se acabaron los %d turnos" % limite
+		derrota.emit()
+		return
 	fase = Fase.JUGADOR if propio else Fase.RIVAL
 	var actor := jugador if propio else rival
 	actor.iniciar_turno()
@@ -189,7 +196,7 @@ func puede_usar(casilla: int) -> bool:
 	if opcion.actionType == "preparation":
 		return puede_preparar(casilla)
 	if opcion.actionType == "posture":
-		return not jugador.cambio_postura and jugador.preparaciones_usadas == 0
+		return false # Las posturas se equipan fuera de la pelea, nunca son acciones.
 	if opcion.actionType == "heal":
 		return jugador.pv < int(jugador.datos.hpMax)
 	return true
@@ -203,13 +210,6 @@ func usar(casilla: int) -> bool:
 		if not preparar(casilla):
 			return false
 		return atacar() if opcion.get("ataque_inmediato", false) else true
-	if opcion.actionType == "posture":
-		jugador.postura = not jugador.postura
-		jugador.turnos_en_postura = 1 if jugador.postura else 0
-		jugador.cambio_postura = true
-		ultimo_mensaje = "Postura Escorpión" if jugador.postura else "Postura neutral"
-		cambiado.emit()
-		return true
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = false
 	jugador.disponibles[casilla] = jugador.turno + int(opcion.cooldownOwnTurns) + 1

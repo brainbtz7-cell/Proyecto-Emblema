@@ -27,8 +27,8 @@ const NOMBRES := {
 	"contencion": "Estocada de Contención",
 }
 const ALTERNATIVAS := {
-	"barbaro": ["escorpion", "rompeguardia", "furia_encadenada", "segundo_aliento"],
-	"especialista": ["escorpion", "punta_palanca", "guardia_asta", "contencion"],
+	"barbaro": ["rompeguardia", "furia_encadenada", "segundo_aliento"],
+	"especialista": ["punta_palanca", "guardia_asta", "contencion"],
 }
 
 func habilidad(id: String, slot: int) -> Dictionary:
@@ -84,5 +84,5 @@ func descripcion(id: String) -> String:
 		"contencion":
 			return "Estocada rápida. Si impacta, el próximo ataque enemigo tiene Desventaja."
 		"escorpion":
-			return "Cambio gratuito al inicio del turno. Bárbaro obtiene penetración y Cólera. Especialista abre Herida y obtiene Sangrado con Maestría. El estado avanzado empieza en el segundo turno consecutivo."
+			return "Equipada durante toda la pelea, sin ocupar una habilidad activa. Bárbaro obtiene penetración y Cólera. Especialista abre Herida y obtiene Sangrado con Maestría. El estado avanzado empieza en el segundo turno propio."
 	return ""

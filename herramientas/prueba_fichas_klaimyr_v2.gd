@@ -73,7 +73,7 @@ func correr() -> void:
 		var fauna := ficha.crear()
 		verificar(fauna.disposition=="neutral" and fauna.weapon.id=="natural" and fauna.armor[0].displayName=="Protección natural","fauna anterior conserva su contrato: "+ruta_fauna)
 	var capitan: CharacterBody3D = load("res://personajes/capitan_klaimyr.tscn").instantiate()
-	verificar(capitan.ficha_de_combate==null and capitan.vida_de_combate==22 and capitan.dano_de_combate==7 and capitan.limite_de_turnos==15,"capitán conserva reglas anteriores")
+	verificar(capitan.ficha_de_combate!=null and capitan.ficha_de_combate.salud==22 and capitan.limite_de_turnos==15,"capitán comparte motor y conserva PV y límite")
 	capitan.free()
 	ensayo.global_position = Vector3(100,Suelo.altura_en(jugador,100,-42)+.06,-42)
 	jugador.teletransportar(ensayo.global_position+Vector3(0,.1,1.8))

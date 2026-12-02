@@ -49,7 +49,7 @@ func _correr() -> void:
 	for i in 3:
 		await process_frame
 	await elegir(4)
-	await elegir(2)
+	await elegir(1)
 	await elegir(0)
 	var dialogo: Control = root.get_node("Interfaz").dialogo
 	dialogo._terminar_de_escribir()

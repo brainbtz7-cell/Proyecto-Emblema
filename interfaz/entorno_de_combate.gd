@@ -35,8 +35,10 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 		ancestro = ancestro.get_parent()
 	if escena_origen == null:
 		return
-	terreno = escena_origen.get_node("Terreno") as Node3D
-	nombre = str(escena_origen.get_meta("nombre_escenario", "Isla de pruebas"))
+	var region := Suelo.region_en(propio, origen)
+	if region == null: region = escena_origen
+	terreno = region.get_node("Terreno") as Node3D
+	nombre = str(region.get_meta("nombre_escenario", "Isla de pruebas"))
 	if terreno.get_script() != null and terreno.get_script().get_global_name() == "TerrenoSalbruma":
 		nombre = TrazadoSalbruma.nombre_en(Vector2(origen.x, origen.z))
 	var mundo := propio.get_world_3d()

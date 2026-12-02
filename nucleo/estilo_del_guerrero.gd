@@ -16,6 +16,24 @@ var _tecnicas := {"especialista": "punta_palanca", "barbaro": "rompeguardia"}
 var _aprendidos: Array[String] = ["especialista"]
 var _confirmados: Array[String] = []
 var _tecnica_heredada := ""
+var _postura := "escorpion"
+
+## Registro separado de las técnicas. Agregar aquí posturas al implementar sus efectos.
+const POSTURAS := {"escorpion": {"nombre": "Postura Escorpión", "nivel": 2}}
+
+func posturas_disponibles(nivel: int) -> Array[String]:
+	var disponibles: Array[String] = []
+	for id: String in POSTURAS:
+		if nivel >= int(POSTURAS[id].nivel): disponibles.append(id)
+	return disponibles
+
+func postura_equipada(nivel: int) -> String:
+	return _postura if _postura in posturas_disponibles(nivel) else ""
+
+func equipar_postura(id: String, nivel: int) -> bool:
+	if not id in posturas_disponibles(nivel): return false
+	_postura = id
+	return true
 var estilo: String:
 	get: return _estilo
 var arma: String:
@@ -59,7 +77,7 @@ func entrenar(estilo_nuevo: String) -> bool:
 	return true
 
 func a_diccionario() -> Dictionary:
-	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "tecnicas": _tecnicas.duplicate(), "pasivas": _pasivas.duplicate(),"aprendidos":_aprendidos.duplicate(),"confirmados":_confirmados.duplicate(),"tecnica_heredada":_tecnica_heredada}
+	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "postura": _postura, "tecnicas": _tecnicas.duplicate(), "pasivas": _pasivas.duplicate(),"aprendidos":_aprendidos.duplicate(),"confirmados":_confirmados.duplicate(),"tecnica_heredada":_tecnica_heredada}
 
 func restaurar(datos: Dictionary) -> void:
 	_estilo = "especialista"
@@ -69,6 +87,8 @@ func restaurar(datos: Dictionary) -> void:
 	_aprendidos = ["especialista"]
 	_confirmados = []
 	_tecnica_heredada = ""
+	_postura = str(datos.get("postura", "escorpion"))
+	if not POSTURAS.has(_postura): _postura = "escorpion"
 	if datos.get("clase", CLASE) != CLASE:
 		return
 	var guardado: Variant = datos.get("estilo", "especialista")
@@ -97,9 +117,16 @@ func restaurar(datos: Dictionary) -> void:
 	if confirmados is Array:
 		for id: Variant in confirmados:
 			if id is String and aprendido(id) and not _confirmados.has(id):_confirmados.append(id)
+	# La elección histórica de Escorpión ahora libera la técnica para elegir en el instructor.
+	if tecnicas is Dictionary:
+		for id: String in _tecnicas:
+			if tecnicas.get(id) == "escorpion":
+				_confirmados.erase(id)
 	var heredada: Variant = datos.get("tecnica_heredada","")
 	if heredada is String and aprendido(heredada) and not tecnica_confirmada(heredada):
 		_tecnica_heredada = heredada
+	if tecnicas is Dictionary and tecnicas.get(_tecnica_heredada) == "escorpion":
+		_tecnica_heredada = ""
 	var pasivas: Variant = datos.get("pasivas", {})
 	if pasivas is Dictionary:
 		for estilo_id: String in _pasivas:
@@ -141,5 +168,6 @@ func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 		var configuracion: PasivasGuerrero = preload("res://nucleo/combate/pasivas_guerrero_nivel_3.tres")
 		datos.player.passives = [configuracion.definicion(pasiva_elegida())]
 	datos.player.abilities = [kit.habilidad(insignia, 1)]
+	datos.player["postura"] = postura_equipada(nivel)
 	if nivel >= 2 and (tecnica_confirmada(_estilo) or _tecnica_heredada == _estilo):
 		datos.player.abilities.append(kit.habilidad(_tecnicas[_estilo], 2))
