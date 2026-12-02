@@ -280,6 +280,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Profeta y bardo:** nuevas adaptaciones 3D revisables por las dos imágenes aprobadas del 01/12. Profeta integrado con su combate anterior; bardo solo preparado para Praderas, sin ampliar mapa. Diálogos/seguimiento de su prefab son prueba; canciones y cifras pendientes. Ver PROFETA_Y_BARDO.md.
+
 - **Comercio inicial:** moneda genérica de prueba, pago 20 por La última marea, curativo a 5/venta 2, stock inicial 3 sin reposición automática; valores aprobados como prueba y editables. No fija economía ni recetas finales. Ver COMERCIO_ALBOR.md.
 
 - **Primer conjunto costero:** distribución aprobada como prueba: torso inicial, casco por Pesca bajo asedio, brazales en el cofre de Marismas y cola por Equipo para sobrevivir; +1 Defensa por pieza. Valores/nombres/iconos editables; el retrato conserva el vestuario aprobado y no sustituye mallas al equipar.
@@ -664,3 +666,10 @@ El retrato usa el modelo vigente: las ranuras/iconos representan lo equipado y l
 Entregar La última marea concede 20 monedas de prueba; el saldo aparece en I. Si ya la entregaste, Continuar recupera el pago una vez. El Mercader de Albor, junto al puesto de la plaza, abre su servicio después del cierre del conflicto del profeta (El rostro del engaño y sus diálogos de desenlace). Antes permite consultar con E y explica que está cerrado.
 
 E → Comprar 1 cuesta 5, Vender 1 paga 2. Solo el curativo existente está admitido, con tres unidades iniciales. Esc vuelve a explorar; I → Consumibles permite usarlo para recuperar hasta 6 PV. Se guardan saldo, objetos y existencias después de cada operación. Vender devuelve una unidad al puesto; descansar no repone. El equipo, llaves y objetos de misión conservan sus fuentes y no se venden aquí. Todo es provisional y editable; detalles en COMERCIO_ALBOR.md.
+
+
+## Profeta y bardo · 01/12/2026
+
+El falso profeta de Albor ahora usa su capucha carmesí, rostro oscuro y ojos rojos, por la referencia aprobada. Se conserva el encuentro y su progreso. El bardo del sombrero púrpura y laúd está preparado con rig y escena de encuentro para Praderas de Piedra; no se adelanta su aparición ni se amplía el mapa. Sus canciones todavía requieren valores definidos.
+
+Para revisar ambos sin alterar la aventura, abrir herramientas/galeria_profeta_bardo.tscn y ejecutar solo esa escena. Fuentes editables y referencias en arte_fuente/profeta_y_bardo; modelos de juego en personajes/modelos/profeta_y_bardo. Ver PROFETA_Y_BARDO.md y las vistas renderizadas de ../ProfetaYBardo.

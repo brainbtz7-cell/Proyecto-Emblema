@@ -19,6 +19,7 @@ const MONTANA := preload("res://encargos/la_voz_misterios_de_la_montana.tres")
 const ALDEANO := preload("res://personajes/aldeano.tscn")
 const TABLON := preload("res://personajes/tablon_de_junco.tscn")
 const PERSONAJE := preload("res://personajes/personaje_de_intriga.gd")
+const VISUAL_PROFETA := preload("res://personajes/modelos/profeta_y_bardo/profeta.tscn")
 const POLVO := preload("res://efectos/polvo.tscn")
 const TOON := preload("res://shaders/toon.gdshader")
 ## Referencias del creador. Los oficios civiles siguen siendo un reparto provisional.
@@ -261,7 +262,7 @@ func _actualizar_rivales() -> void:
 		zona_sicario.usado.disconnect(_sicario.entrar_en_combate)
 		zona_sicario.usado.connect(_enfrentar_sicario)
 	if _activo(ROSTRO) and not is_instance_valid(_profeta):
-		_profeta = _rival("Profeta", PATIO + Vector2(-3.0, -2.0), ROSTRO, &"profeta", 22, 5)
+		_profeta = _rival("Profeta", PATIO + Vector2(-3.0, -2.0), ROSTRO, &"profeta", 22, 5, VISUAL_PROFETA)
 		_profeta.limite_de_turnos = 15
 		_profeta.experiencia_incluida_en_hito = true
 		_profeta.estilo_de_combate = ManiobrasDeCombate.Estilo.CAPITAN
@@ -353,7 +354,7 @@ func _papel() -> MeshInstance3D:
 	return papel
 
 
-func _rival(nombre: String, sitio: Vector2, encargo: Encargo, clave: StringName, vida: int, dano: int) -> CriaturaDePrueba:
+func _rival(nombre: String, sitio: Vector2, encargo: Encargo, clave: StringName, vida: int, dano: int, visual: PackedScene = null) -> CriaturaDePrueba:
 	var rival := CriaturaDePrueba.new()
 	rival.name = nombre
 	rival.nombre_de_combate = nombre
@@ -366,10 +367,15 @@ func _rival(nombre: String, sitio: Vector2, encargo: Encargo, clave: StringName,
 	rival.collision_layer = 8
 	rival.collision_mask = 1
 	rival.efecto_al_ser_cazado = POLVO
-	var referencia := ALDEANO.instantiate()
-	var modelo := referencia.get_node("Modelo").duplicate() as Node3D
+	var modelo: Node3D
+	if visual!=null:
+		modelo = visual.instantiate() as Node3D
+		modelo.name = "Modelo"
+	else:
+		var referencia := ALDEANO.instantiate()
+		modelo = referencia.get_node("Modelo").duplicate() as Node3D
+		referencia.free()
 	rival.add_child(modelo)
-	referencia.free()
 	var colision := CollisionShape3D.new()
 	var capsula := CapsuleShape3D.new()
 	capsula.height = 1.5

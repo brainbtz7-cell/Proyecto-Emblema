@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://personajes/figura_profeta.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/profeta_y_bardo/profeta.glb" id="visual"]
+[node name="Profeta" type="Node3D"]
+script = ExtResource("figura")
+caminar_al_moverse = false
+amplitud_mirada = 0.012
+respiracion = 0.004
+[node name="Visual" parent="." instance=ExtResource("visual")]

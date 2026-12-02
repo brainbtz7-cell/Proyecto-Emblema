@@ -1,0 +1,24 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://personajes/encuentro_bardo.gd" id="actor"]
+[ext_resource type="Script" path="res://nucleo/interactuable.gd" id="zona"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/profeta_y_bardo/bardo.tscn" id="visual"]
+[ext_resource type="Resource" path="res://encargos/la_voz_misterios_de_la_montana.tres" id="mision"]
+[sub_resource type="CapsuleShape3D" id="cuerpo"]
+radius = 0.28
+height = 1.7
+[sub_resource type="SphereShape3D" id="alcance"]
+radius = 1.1
+[node name="Bardo" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("actor")
+encargo_requerido = ExtResource("mision")
+[node name="Colision" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.85,0)
+shape = SubResource("cuerpo")
+[node name="Modelo" parent="." instance=ExtResource("visual")]
+[node name="Interactuable" type="Area3D" parent="."]
+script = ExtResource("zona")
+[node name="Forma" type="CollisionShape3D" parent="Interactuable"]
+position = Vector3(0,0.8,0)
+shape = SubResource("alcance")

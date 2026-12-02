@@ -1,0 +1,23 @@
+{
+  "referencias": "Dos imágenes aprobadas explícitamente por el creador el 01/12/2026",
+  "modelos": [
+    {
+      "id": "profeta",
+      "vertices": 39908,
+      "piezas_editables": 131,
+      "huesos": 21,
+      "sha256_referencia": "7eab0863f99f75b05d542cc3931106b5f9ae9cf9202bc3c277237d86a304f15c",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia_original": "C:\\Users\\Emi\\Desktop\\Emblema\\Emblema_Imagenes\\04_Personajes_y_Habitantes\\Falso Profeta.png"
+    },
+    {
+      "id": "bardo",
+      "vertices": 52743,
+      "piezas_editables": 219,
+      "huesos": 21,
+      "sha256_referencia": "47f08cb687f12e98bd60b5b10e6bd26b86f68a69c836fb37f4bfc3735e92521f",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia_original": "C:\\Users\\Emi\\Desktop\\Emblema\\Emblema_Imagenes\\04_Personajes_y_Habitantes\\Bardo viajero con laúd y sombrero púrpura.png"
+    }
+  ]
+}

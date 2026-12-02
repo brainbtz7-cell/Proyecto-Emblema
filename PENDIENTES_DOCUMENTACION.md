@@ -108,7 +108,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | FAU-04 | Parcial | Conservar 0,25 % independiente por aparición; experiencia doble ya existe, faltan objetos ordinarios dobles y revisión de reposición persistente. | M 4.3 |
 | FAU-05 | Decisión | Recurso ordinario específico de cada especie, probabilidades y nombre/uso final del objeto de Caparazones de la isla. | M 12.1; ME |
 | FAU-06 | Decisión/base lista | Canje cada diez Fichas Anómalas por objeto que aumenta un atributo al azar; faltan objeto, presentación y reglas finales de intercambio. | M 4.3/12.1 |
-| ACO-01 | Definido con decisiones abiertas | Bardo: encuentro, sueño en primera persona, vínculo con la Marca, dos canciones y salida; faltan nombre, raza, personalidad, valores y progresión. | M bardo; PC |
+| ACO-01 | Parcial | Modelo por imagen aprobada y encuentro reutilizable con E, aceptar/posponer, seguimiento y estado restaurable por escena. Por decisión del creador no se coloca en campaña hasta construir Praderas. Pendientes canciones (Iniciativa/Ataque), valores, nombre/raza narrativa y progresión. Ver PROFETA_Y_BARDO.md. | M bardo; PC; imagen y alcance del creador |
 | ACO-02 | Definido como sistema | Acompañantes y acciones conjuntas sin añadir turnos/PV propios donde la ficha no los permita. | M/PC; SN |
 | JEF-01 | Definido | Serrabeak: ciclos de 3 turnos, hostigamiento, carga no interrumpible y ataque mitigable; máximo 15 turnos. | M 3.12 |
 | JEF-02 | Definido | Mecanismo del jefe caprino como evento, no unidad; inmovilizaciones 3/6/9/12/15; golpe certero sin multiplicador/crítico automático; máximo un obstáculo. | M 3.12 |
@@ -161,3 +161,6 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 Ningún elemento reservado se convierte automáticamente en una tarea inmediata. Las decisiones abiertas se revisan con el creador; los sistemas existentes no se rehacen para añadir contenido.
 
 Seguimiento ART-01/04, 30/11: verificadas las variantes con 189 comprobaciones y galería con 18; fuentes/mallas previas preservadas. Caleta y misiones conservan su ciclo. La medición del adorno al aparecer ya no depende del render; los diseños Anómalos canónicos de FAU-03 siguen pendientes. Ver VARIANTES_KLAIMYR_ANIMADAS.md.
+
+
+Seguimiento visual 01/12: profeta integrado por la nueva imagen aprobada y bardo preparado para Praderas, sin ampliar mapa. Dos modelos/rigs originales para revisión, fuentes Blender y galería conservadas. No se migran cifras del profeta ni se inventan canciones. Detalles y límites en PROFETA_Y_BARDO.md.
