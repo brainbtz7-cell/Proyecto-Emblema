@@ -56,7 +56,7 @@ func _correr() -> void:
 	await _cerrar_dialogo()
 	if not _verificar(_encargos.estado_de(IMPOSTOR) == 1, "Misión dorada recibida"):
 		return
-	_colocar(Vector3(64, 0, -160))
+	_colocar(Vector3(-20, 0, -160))
 	await _fisica(20)
 	await _cerrar_dialogo()
 	for nombre in ["HabitanteDeAlbor", "Barquero", "Pescadora"]:
@@ -73,7 +73,7 @@ func _correr() -> void:
 		return
 	if not await _viajar("BoteAlCayo", "LlegadaCayo"):
 		return
-	await _vista("cayo_muelle", Vector3(123, 13, -172), Vector3(111, 0, -185))
+	await _vista("cayo_muelle", Vector3(39, 13, -172), Vector3(33, 0, -121))
 	if not _verificar(current_scene.get_node("Krabchios").get_child_count() >= 5, "Hay cinco Krabchio cazables"):
 		return
 	# Se recarga con una arena reunida: el mismo montículo no puede duplicarse.
@@ -105,7 +105,7 @@ func _correr() -> void:
 		return
 	# Cruza físicamente la entrada y llega al fondo, sin simular su contador.
 	var boca: Node3D = current_scene.get_node("BloqueoGruta")
-	_jugador.teletransportar(boca.global_position + Vector3(0, 0.15, 3.0))
+	_jugador.teletransportar(boca.global_position + Vector3(0, 0.15, 3))
 	_jugador.camara.rotation.y = 0.0
 	await _fisica(12)
 	await _vista("gruta_entrada", boca.global_position + Vector3(4.5, 4.2, 8), boca.global_position + Vector3(0, 1.2, -3))
@@ -185,7 +185,7 @@ func _cazar() -> bool:
 	if manada.get_child_count() == 0:
 		return _verificar(false, "Quedan Krabchio")
 	var rival: CharacterBody3D = manada.get_child(0)
-	_colocar(rival.global_position + Vector3(1.0, 0, 0))
+	_colocar(rival.global_position + Vector3(1, 0, 0))
 	await _fisica(8)
 	await _pulsar("interactuar")
 	var panel: Control = _interfaz.combate

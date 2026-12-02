@@ -1,5 +1,7 @@
 # Reconocimiento de Junco y recorrido del Bastión
 
+**Actualización posterior · 02/12/2026:** la reubicación de Albor/Cayo y la adaptación conjunta del río, terreno y accesos ya se implementan en REUBICACION_REGIONAL_SALBRUMA.md. Las menciones de geografía pendiente de este informe registran el estado anterior.
+
 02/12/2026. Sustituye la propuesta anterior de asaltantes permanentes con barca desde Albor. Decisiones expresas del creador: reconocimiento dentro de Junco; Caleta → Campamento → Bastión; **dos visitas**, conservando rescate antes de La última marea; acceso provisional sin añadir buceo.
 
 ## Cómo probarlo

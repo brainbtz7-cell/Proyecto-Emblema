@@ -241,7 +241,7 @@ func _correr() -> void:
 	encargos.aceptar(catalogo[a[1]])
 	await fisica(3)
 	verificar(not current_scene.get_node("BloqueoGruta").visible and current_scene.get_node("BoteAlCayo/Interactuable").disponible, "aceptación abre gruta y viaje; desbloquear solo no basta")
-	colocar(Vector3(82,0,-161))
+	colocar(Vector3(-2,0,-161))
 	await fisica()
 	await foto("04_albor_primera_tanda")
 	# Una partida antigua con el último encargo entregado todavía exige cerrar la cadena.

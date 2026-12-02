@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://mundo/nivel_de_prueba.gd" id="1_nivel"]
+[ext_resource type="Script" path="res://mundo/salbruma/salbruma.gd" id="1_nivel"]
 [ext_resource type="Script" path="res://mundo/salbruma/terreno_salbruma.gd" id="2_terreno"]
 [ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="3_cielo"]
 [ext_resource type="Shader" path="res://shaders/terreno.gdshader" id="4_suelo"]
@@ -446,7 +446,7 @@ altura_minima = 0.31
 altura_maxima = 6.4
 
 [node name="PuertoAlbor" type="Area3D" parent="."]
-position = Vector3(80, 2, -161)
+position = Vector3(-4, 2, -161)
 script = ExtResource("35_voz")
 mision = ExtResource("36_impostor")
 desencadenante = ExtResource("29_marea")
@@ -455,14 +455,14 @@ desencadenante = ExtResource("29_marea")
 shape = SubResource("forma_albor")
 
 [node name="PobladoAlbor" type="Area3D" parent="."]
-position = Vector3(80, 2, -161)
+position = Vector3(-4, 2, -161)
 script = ExtResource("14_poblado")
 
 [node name="Forma" type="CollisionShape3D" parent="PobladoAlbor"]
 shape = SubResource("forma_albor")
 
 [node name="UscitasFaros" type="Node3D" parent="."]
-position = Vector3(46, 0, -146)
+position = Vector3(-27, 0, -141)
 script = ExtResource("15_manada")
 animal = ExtResource("16_uscita")
 cantidad = 4
@@ -472,7 +472,7 @@ altura_minima = 0.41
 altura_maxima = 12.0
 
 [node name="LagartosFaros" type="Node3D" parent="."]
-position = Vector3(14, 0, -136)
+position = Vector3(-60, 0, -137)
 script = ExtResource("15_manada")
 animal = ExtResource("25_lagarto")
 cantidad = 3
@@ -483,7 +483,7 @@ altura_maxima = 18.0
 
 [node name="HabitanteDeAlbor" parent="." instance=ExtResource("10_aldeano")]
 modelo_visual = ExtResource("costero_anciano")
-position = Vector3(74, 2, -157)
+position = Vector3(-10, 2, -157)
 rotation_degrees = Vector3(0, 90, 0)
 nombre = "Habitante de Albor"
 encargos = Array[ExtResource("11_encargo")]([ExtResource("37_gruta")])
@@ -499,7 +499,7 @@ visibility_range_end = 15.0
 
 [node name="Barquero" parent="." instance=ExtResource("10_aldeano")]
 modelo_visual = ExtResource("costero_mostaza")
-position = Vector3(91, 1, -157)
+position = Vector3(7, 1, -157)
 rotation_degrees = Vector3(0, 120, 0)
 nombre = "Barquero"
 encargos = Array[ExtResource("11_encargo")]([ExtResource("38_arena")])
@@ -515,7 +515,7 @@ visibility_range_end = 15.0
 
 [node name="Pescadora" parent="." instance=ExtResource("10_aldeano")]
 modelo_visual = ExtResource("costero_salvia")
-position = Vector3(87, 2, -157.2)
+position = Vector3(3, 2, -157.2)
 rotation_degrees = Vector3(0, 160, 0)
 nombre = "Pescadora"
 encargos = Array[ExtResource("11_encargo")]([ExtResource("39_caparazones")])
@@ -530,7 +530,7 @@ text = "Pescadora"
 visibility_range_end = 15.0
 
 [node name="BoteAlCayo" type="Node3D" parent="." node_paths=PackedStringArray("destino")]
-position = Vector3(110, 1.4, -168)
+position = Vector3(26, 1.4, -154)
 script = ExtResource("40_bote")
 destino = NodePath("../LlegadaCayo")
 habilitado_por = ExtResource("38_arena")
@@ -542,7 +542,7 @@ script = ExtResource("33_interactuar")
 shape = SubResource("forma_bote")
 
 [node name="BoteAAlbor" type="Node3D" parent="." node_paths=PackedStringArray("destino")]
-position = Vector3(110, 1.4, -177)
+position = Vector3(32, 1.4, -129)
 script = ExtResource("40_bote")
 destino = NodePath("../LlegadaAlbor")
 
@@ -553,18 +553,18 @@ script = ExtResource("33_interactuar")
 shape = SubResource("forma_bote")
 
 [node name="LlegadaCayo" type="Marker3D" parent="."]
-position = Vector3(110, 1.5, -179)
-rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(32, 1.5, -127)
+rotation_degrees = Vector3(0, 0, 0)
 
 [node name="CaletaRenegados" parent="." instance=ExtResource("recorte_renegados")]
 position = Vector3(700, 0, 0)
 
 [node name="LlegadaAlbor" type="Marker3D" parent="."]
-position = Vector3(108, 1.5, -161)
+position = Vector3(24, 1.5, -161)
 rotation_degrees = Vector3(0, 90, 0)
 
 [node name="Krabchios" type="Node3D" parent="."]
-position = Vector3(112, 0, -187)
+position = Vector3(34, 0, -119)
 script = ExtResource("15_manada")
 animal = ExtResource("42_krabchio")
 cantidad = 6
@@ -574,16 +574,16 @@ altura_minima = 0.3
 altura_maxima = 4.0
 
 [node name="Arena1" parent="." instance=ExtResource("41_arena_especial")]
-position = Vector3(104.5, 0.6, -184)
+position = Vector3(26.5, 0.6, -122)
 
 [node name="Arena2" parent="." instance=ExtResource("41_arena_especial")]
-position = Vector3(119, 0.55, -185.5)
+position = Vector3(41, 0.55, -120.5)
 
 [node name="Arena3" parent="." instance=ExtResource("41_arena_especial")]
-position = Vector3(112, 0.5, -192)
+position = Vector3(34, 0.5, -114)
 
 [node name="BloqueoGruta" type="StaticBody3D" parent="."]
-position = Vector3(24, 10.72, -146.6)
+position = Vector3(-54, 2, -162.6)
 script = ExtResource("43_bloqueo")
 encargo = ExtResource("37_gruta")
 
@@ -604,7 +604,7 @@ transform = Transform3D(0.8, 0.1, -0.2, -0.1, 0.8, 0.1, 0.2, -0.1, 0.8, 0, 1.55,
 mesh = SubResource("malla_escombro")
 
 [node name="FondoGruta" type="Area3D" parent="."]
-position = Vector3(24, 12.2, -156.5)
+position = Vector3(-54, 3.48, -172.5)
 script = ExtResource("44_fondo")
 
 [node name="Forma" type="CollisionShape3D" parent="FondoGruta"]
@@ -659,7 +659,7 @@ position = Vector3(59, 1.6, 35)
 nombre = "Instructor de Junco"
 
 [node name="InstructorAlbor" parent="." instance=ExtResource("instructor_estilos")]
-position = Vector3(77, 2, -160)
+position = Vector3(-7, 2, -160)
 nombre = "Instructor de Albor"
 
 [node name="DescansoJunco" parent="." instance=ExtResource("descanso")]
@@ -668,7 +668,7 @@ rotation = Vector3(0, -0.08726646, 0)
 nombre = "Tabernera de Puerto Junco"
 modelo_visual = ExtResource("modelo_tabernera")
 [node name="DescansoAlbor" parent="." instance=ExtResource("descanso")]
-position = Vector3(80, 0, -150)
+position = Vector3(-4, 0, -150)
 rotation = Vector3(0, 0.06981317, 0)
 nombre = "Tabernera de Puerto Albor"
 modelo_visual = ExtResource("modelo_tabernera")
@@ -681,8 +681,10 @@ color_de_teja = Color(0.454902, 0.290196, 0.254902, 1)
 script = ExtResource("acceso_ciudad")
 cadena = ExtResource("cadena_junco")
 
+recinto = Rect2(-38, -180, 72, 38)
+entrada = Vector2(-42, -151)
 [node name="MercaderAlbor" parent="." instance=ExtResource("oficio_mercader")]
-position = Vector3(81.8, 2, -156.5)
+position = Vector3(-2.2, 2, -156.5)
 rotation_degrees = Vector3(0, 0, 0)
 nombre = "Mercader de Albor"
 

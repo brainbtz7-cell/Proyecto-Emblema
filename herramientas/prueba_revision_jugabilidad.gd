@@ -61,15 +61,13 @@ func _correr() -> void:
 	jugador = mundo.get_node("Jugador")
 	var gestor := root.get_node("Encargos")
 	var cadena: CadenaDeEncargos = preload("res://encargos/cadenas/puerto_junco.tres")
-	verificar(gestor.ofertas_de(cadena).size()==2,"primera tanda tiene dos ofertas, no siete abiertas")
+	verificar(gestor.ofertas_de(cadena).size()==1,"solo lomos se ofrece al llegar")
 	verificar(mundo.get_node("Guardia").position.x>85 and mundo.get_node("Pescador").position.x<65,"encargo Klaimyr al puerto y Uscita a su lugar anterior")
-	verificar(mundo.get_node("Asaltantes").get_child_count()==8,"ocho Klaimyr presentes en Caleta")
-	for criatura: Node3D in mundo.get_node("Asaltantes").get_children():
-		verificar(criatura.visible and criatura.global_position.distance_to(mundo.get_node("Asaltantes").global_position)<17,"asaltante visible en su hábitat")
+	verificar(mundo.get_node("Asaltantes")._vivos()==0,"sin exploradores antes de la misión de reconocimiento")
 	var acceso: Node3D = mundo.get_node("AccesoAlbor")
 	verificar(not acceso.abierto,"Albor cerrado en partida inicial")
 	# La colisión cubre la ciudad y no permite entrar por el agua; una carga antigua se recupera fuera.
-	jugador.teletransportar(posicion(Vector2(80,-161)))
+	jugador.teletransportar(posicion(TrazadoSalbruma.PUERTO_ALBOR))
 	await physics_frame
 	await physics_frame
 	verificar(not acceso.recinto.has_point(Vector2(jugador.position.x,jugador.position.z)),"no permite entrar ni reaparecer dentro antes de entregar Junco")
@@ -78,18 +76,18 @@ func _correr() -> void:
 	await cuadros(12)
 	await foto("01_acceso_bloqueado")
 	jugador.set_physics_process(false)
-	jugador.teletransportar(posicion(Vector2(58.8,-154)))
+	jugador.teletransportar(posicion(Vector2(acceso.recinto.position.x-1.2,-154)))
 	for i in 40:
 		jugador.velocity = Vector3(5,0,0)
 		jugador.move_and_slide()
 		await physics_frame
-	verificar(jugador.position.x<59.8,"colisión física cierra el camino de entrada")
-	jugador.teletransportar(Vector3(103,-.65,-161))
+	verificar(jugador.position.x<acceso.recinto.position.x,"colisión física cierra el camino de entrada")
+	jugador.teletransportar(Vector3(acceso.recinto.end.x+1,-.65,-161))
 	for i in 40:
 		jugador.velocity = Vector3(-5,0,0)
 		jugador.move_and_slide()
 		await physics_frame
-	verificar(jugador.position.x>102,"no se evade la admisión por el borde inundado")
+	verificar(jugador.position.x>acceso.recinto.end.x,"no se evade la admisión por el borde inundado")
 	jugador.set_physics_process(true)
 	var instructor: Node3D = mundo.get_node("InstructorJunco")
 	jugador.teletransportar(instructor.global_position+Vector3(0,.1,1.5))
@@ -106,12 +104,12 @@ func _correr() -> void:
 	interfaz.dialogo._terminar_de_escribir()
 	await cuadros()
 	var opciones: HBoxContainer = interfaz.dialogo.get_node("Caja/Columna/Opciones")
-	verificar(not opciones.get_child(0).tooltip_text.is_empty() and opciones.get_child(3).tooltip_text.contains("PV"),"descripción de cada técnica en opciones de instructor")
+	verificar(not opciones.get_child(0).tooltip_text.is_empty() and opciones.get_child(2).tooltip_text.contains("PV"),"descripción de cada técnica en opciones de instructor")
 	if DisplayServer.get_name()!="headless":
-		mover_mouse(opciones.get_child(3).get_global_rect().get_center())
+		mover_mouse(opciones.get_child(2).get_global_rect().get_center())
 		await create_timer(.9).timeout
-	await foto_ayuda(opciones.get_child(3),"02_eleccion_habilidades",Vector2(620,530))
-	await opcion(3)
+	await foto_ayuda(opciones.get_child(2),"02_eleccion_habilidades",Vector2(620,530))
+	await opcion(2)
 	await opcion(1)
 	verificar(not jugador.estilo_de_pelea.aprendido("barbaro"),"cancelar la confirmación no aprende el rol")
 	await opcion(3)
@@ -170,21 +168,28 @@ func _correr() -> void:
 	verificar(not combate.visible,"la prueba vuelve a explorar después del duelo")
 	rival.queue_free()
 	await create_timer(.3).timeout
+	var previos: Array[Dictionary] = []
+	for id in [cadena.encargos[0],cadena.encargos[2],cadena.encargos[3]]:
+		var e := load("res://encargos/%s.tres"%id) as Encargo
+		previos.append({"id":id,"estado":3,"avance":e.cantidad})
+	gestor.desde_diccionario({"encargos":previos})
 	gestor.aceptar(preload("res://encargos/puerto_junco_guardia_asaltantes.tres"))
-	jugador.teletransportar(posicion(Vector2(94,-44)))
+	jugador.teletransportar(posicion(TrazadoSalbruma.RECONOCIMIENTO_JUNCO))
 	jugador.get_node("Camara").rotation.y = 0
 	jugador.get_node("Camara").distancia = 9
 	await cuadros(20)
-	await foto("06_caleta_klaimyr")
+	verificar(mundo.get_node("Asaltantes")._vivos()==7,"aparecen los siete exploradores exclusivos de misión en Junco")
+	await foto("06_reconocimiento_junco")
 	gestor.desde_diccionario({})
-	for indice in cadena.encargos.size():
-		var encargo := load("res://encargos/%s.tres" % cadena.encargos[indice]) as Encargo
+	var orden := [cadena.encargos[0],cadena.encargos[2],cadena.encargos[3],cadena.encargos[1],cadena.encargos[4],cadena.encargos[5],cadena.encargos[6]]
+	for indice in orden.size():
+		var encargo := load("res://encargos/%s.tres" % orden[indice]) as Encargo
 		verificar(gestor.puede_aceptar(encargo),"cadena ofrece encargo en su orden: "+encargo.titulo)
 		entregar(encargo)
 		await cuadros(2)
 		verificar(gestor.entregados_de(cadena)==indice+1,"entrega incrementa avance regional")
-		if indice==1:
-			verificar(gestor.ofertas_de(cadena).size()==2,"segunda tanda aparece al entregar ambos primeros")
+		if indice==0:
+			verificar(gestor.ofertas_de(cadena).size()==2,"defensas y cuero aparecen al entregar lomos")
 			interfaz._pausa.show()
 			interfaz._pausa.mostrar_pagina(0)
 			await cuadros()
@@ -193,7 +198,7 @@ func _correr() -> void:
 		if indice<6:verificar(not acceso.abierto,"ciudad sigue cerrada hasta completar las siete entregas")
 	verificar(acceso.abierto and not acceso._barrera.visible,"las siete entregas abren ciudad y retiran barricada")
 	interfaz.dialogo.cerrar()
-	jugador.teletransportar(posicion(Vector2(80,-161)))
+	jugador.teletransportar(posicion(TrazadoSalbruma.PUERTO_ALBOR))
 	await cuadros(8)
 	verificar(acceso.recinto.has_point(Vector2(jugador.position.x,jugador.position.z)),"Albor accesible después de cumplir Junco")
 	var progreso: Dictionary = gestor.a_diccionario()

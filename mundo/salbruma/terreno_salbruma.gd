@@ -68,22 +68,31 @@ func _calcular_altura(ruido: FastNoiseLite, x: float, z: float) -> float:
 	altura = _humedal(punto, altura, detalle)
 	altura = _salida_del_humedal(punto, altura, detalle)
 	altura = _paso_hacia_albor(punto, altura, detalle)
-	var albor := _zona(punto, TRAZADO.PUERTO_ALBOR, Vector2(24, 18))
+	var fuera_de_albor := ((punto-TRAZADO.PUERTO_ALBOR-Vector2(-6,0)).abs()-Vector2(32,19)).max(Vector2.ZERO).length()
+	var albor := 1.0-smoothstep(0,9,fuera_de_albor)
 	altura = lerpf(altura, 2.0 + detalle * 0.17, albor)
+	# Piso continuo hasta el umbral: el personaje no necesita saltar un escalón.
+	var fuera_de_gruta := ((punto-TRAZADO.GRUTA-Vector2(0,-4)).abs()-Vector2(3.5,8)).max(Vector2.ZERO).length()
+	altura = lerpf(altura,2.0,1.0-smoothstep(0,4,fuera_de_gruta))
 
 	var eje_rio := TRAZADO.x_del_rio(z)
 	var ancho_rio := 17.0 + 2.0 * sin(z * 0.06)
 	if x < eje_rio:
 		# Una entrada de agua corta en la orilla de Salbruma forma la caleta.
 		ancho_rio += 5.7 * exp(-pow((z + 55.0) / 8.5, 2.0))
-	var distancia_rio := absf(x - eje_rio) - ancho_rio
+	var distancia_rio := TRAZADO.distancia_al_rio(punto) - ancho_rio
+	# Ensanche alrededor del Cayo: playa rodeada de agua, separada de ambas riberas.
+	var ensanche := (((punto-TRAZADO.CAYO)/Vector2(32,24)).length()-1.0)*20.0
+	distancia_rio = minf(distancia_rio,ensanche)
 	distancia_rio += detalle * 1.3
 	var cayo := _cayo(punto, detalle)
 	if cayo > -10.0:
 		return cayo
 	if distancia_rio < 0.0:
 		return lerpf(-5.6, 0.0, smoothstep(-13.0, 0.0, distancia_rio))
-	altura *= smoothstep(0.0, lerpf(18.0, 8.5, maxf(llano, caleta)), distancia_rio)
+	var ancho_playa := lerpf(18.0,8.5,maxf(llano,caleta))
+	ancho_playa = lerpf(ancho_playa,4.0,albor)
+	altura *= smoothstep(0.0,ancho_playa,distancia_rio)
 
 	var distancia_arroyo := TRAZADO.distancia_a_tramo(punto, TRAZADO.ARROYO)
 	var charca := _zona(punto, Vector2(-41, 16), Vector2(14, 11))
@@ -128,8 +137,8 @@ func _paso_hacia_albor(punto: Vector2, altura: float, detalle: float) -> float:
 	for indice in range(1, TRAZADO.HACIA_ALBOR.size()):
 		largo += TRAZADO.HACIA_ALBOR[indice - 1].distance_to(TRAZADO.HACIA_ALBOR[indice])
 	var subida := 7.2 + medida.y * 0.22
-	# Los últimos 32 m quedan al nivel del llano de Albor.
-	var bajada := 2.0 + maxf(0.0, largo - 32.0 - medida.y) * 0.22
+	# Los últimos 60 m incluyen la aproximación al recinto y quedan al nivel de Albor.
+	var bajada := 2.0 + maxf(0.0, largo - 60.0 - medida.y) * 0.22
 	var tope := minf(subida, bajada) + detalle * 0.2
 	return lerpf(altura, tope, banda)
 

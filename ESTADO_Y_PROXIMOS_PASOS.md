@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-02. Estado vigente del reconocimiento y Bastión en RECONOCIMIENTO_Y_BASTION.md y al final de este archivo; los apartados anteriores registran el desarrollo histórico.
+Actualizado: 2026-12-02. Estado vigente de geografía en REUBICACION_REGIONAL_SALBRUMA.md y del reconocimiento/Bastión en RECONOCIMIENTO_Y_BASTION.md y al final de este archivo; los apartados anteriores registran el desarrollo histórico.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -8,7 +8,7 @@ Implementado: primera adaptación Especialista/Uscita con arena 3D separada, mot
 
 Provisional: encuadre del fondo contextual y primera adaptación 3D Klaimyr (el encapuchado queda como alternativa); magnitudes de arma/fauna y convenciones de prueba de los datos v2. El arte final y la anatomía no se cierran con esta entrega.
 
-Pendiente: trasladar sicario y profeta con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; reubicar conjuntamente Albor, Cayo y cauce según el plano aprobado; revisión estética y de balance del capitán. El capitán ya usa el motor común con ficha provisional y límite de 15 turnos. El guardado remoto se evaluó en la rama de revisión.
+Pendiente: trasladar sicario y profeta con fichas de combate apropiadas; dividir el mapa continuo en etapas aisladas según el diseño; revisión estética y de balance del capitán. El capitán ya usa el motor común con ficha provisional y límite de 15 turnos. El guardado remoto se evaluó en la rama de revisión.
 
 Los combates no migrados conservan la versión legacy. El Documento Maestro no está en este repositorio ni se modificó. No se infieren estadísticas de otras especies ni recompensas.
 
@@ -468,3 +468,13 @@ Acceso provisional aprobado sin buceo: cámaras interiores transitables. Separac
 Pendiente real: reubicar Albor al noroeste y Cayo al sur ajustando río/accesos; completar aislamiento del resto del mapa, composición/arte finales del ramal, buceo y balance de los soldados. La aprobación de acceso temporal no cierra el diseño submarino.
 
 Verificación final: importación de Godot con 0 ERROR/0 WARNING; 745 comprobaciones sin fallos: reconocimiento 57, rama completa 69, asaltantes/retirada 47, audio/caleta 57, capitán 36, ciclo de descanso 40, costa 39 y desbloqueos 400. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL: true. Sin ventanas ni uso de la partida personal. La herramienta histórica de desbloqueos conserva únicamente el aviso de cuatro ObjectDB al salir (QA-03); las demás ejecuciones finales indicadas y la importación no registran errores/avisos. No se realizó una nueva revisión gráfica manual.
+
+## Albor, Cayo y río reubicados · 02/12/2026
+
+Trabajo autorizado tras cerrar reconocimiento/Bastión. Albor al noroeste de Junco (0,−161), Cayo al sur de Albor (34,−120); río con curva occidental y ensanche insular, Faros/Gruta y sendero adaptados. Se trasladan casas, habitantes, taberna, instructor, mercader, patio, investigación, fauna, arena, botes y llegadas conservando sus dimensiones internas/IDs. Mapa y brújula reflejan geometría real. El acceso a Albor sigue exigiendo siete entregas de Junco.
+
+Continuar adapta una vez las posiciones históricas de Albor/Cayo/Faros/Gruta, con revisión geográfica local y sin borrar progreso. Nueva llamada opcional de Guardado a la escena; contenido de otros escenarios conservado. PV, EXP, equipo y dinero se prueban tras la migración. Las recompensas históricas preexistentes conservan sus recibos. Se mantiene el ramal de nueve etapas y las dos visitas al Bastión.
+
+Informe REUBICACION_REGIONAL_SALBRUMA.md. Se modifica salbruma.tscn y el terreno regional; sin project.godot, modelos, combate, paquetes externos, Documento Maestro, partida personal o remoto. La reubicación regional de Albor/Cayo queda resuelta en el prototipo. Próximos pendientes: composición visual final y aislamiento de los otros escenarios; contenido de montaña y buceo siguen sin implementar. Verificaciones sin ventanas.
+
+Cierre verificado sin ventanas: importación 0 ERROR/0 WARNING; 719 comprobaciones sin fallos (reubicación/migración 44, admisión/inventario 70, vida/equipo/natación 43, desbloqueos 400, comercio 36, ramal Bastión 69 y reconocimiento 57). Primera tanda de Albor completa —botes, arena, cinco Krabchio y gruta— e investigación completa del profeta aprobadas. Movimiento/cámara/agua y encargo Uscita terminaron con salida 0; ENCARGO_V2_FINAL: true. Relieve calculado inspeccionado, sin afirmar una captura nueva de cámara. Solo las tres herramientas históricas de Albor/investigación/natación conservan el aviso de cuatro ObjectDB al cerrar (QA-03); sin errores de scripts/recursos en los registros finales. Partida personal y remoto intactos.

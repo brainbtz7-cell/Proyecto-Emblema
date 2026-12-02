@@ -1,6 +1,6 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Recorrido vigente (02/12/2026):** reconocimiento de siete Klaimyr en Junco y dos visitas por Caleta → Campamento → Bastión. Ver RECONOCIMIENTO_Y_BASTION.md y el último apartado de esta guía; reemplazan los accesos históricos de asaltantes.
+**Recorrido vigente (02/12/2026):** reconocimiento de siete Klaimyr en Junco y dos visitas por Caleta → Campamento → Bastión. Albor/Cayo y cauce ya están reubicados según el mapa original. Ver RECONOCIMIENTO_Y_BASTION.md, REUBICACION_REGIONAL_SALBRUMA.md y los últimos apartados de esta guía.
 
 Base jugable con estilo "pixel 3D": un mundo 3D dibujado en baja resolución y
 ampliado sin suavizado. Hecho en Godot 4.7.
@@ -687,3 +687,9 @@ Aceptar Rescata al jefe pesquero abre el acceso de la ribera norte a Caleta (tre
 En la segunda visita se abre Núcleo de mando: dos soldados y luego el capitán en el combate habitual, sin curarse ni cambiar equipo entre ellos. La victoria final regresa automáticamente a exploración. Continuar conserva soldados vencidos y PV; descansar no los repone. Los rótulos sobre el suelo aparecen solo entre SubZonas, nunca entre sus etapas internas. Acceso temporal aprobado sin buceo; arquitectura greybox, no arte final.
 
 Guía, configuración y límites: RECONOCIMIENTO_Y_BASTION.md. El resto de posiciones regionales todavía requiere reubicar Albor/Cayo junto al cauce.
+
+## Geografía actual de Albor y Cayo · 02/12/2026
+
+Albor está al noroeste de Junco: salí hacia Marismas y seguí el camino de los Faros, que rodea la loma por el oeste y entra al pueblo. La Gruta sigue al noroeste del sendero. El Cayo queda al sur de Albor, dentro del río: su barca parte del extremo sur del muelle; se puede regresar y también llegar nadando. Casas, taberna, mercader, instructor e investigación se trasladan juntos.
+
+Podés usar el acceso habitual → Continuar. Las posiciones guardadas con el mapa anterior se adaptan una sola vez; no hace falta borrar la partida. Los requisitos de misiones y la admisión por siete entregas no cambian. M muestra los destinos nuevos. Detalles, configuración y pruebas en REUBICACION_REGIONAL_SALBRUMA.md. Es geografía del prototipo, sin añadir arte final ni buceo.

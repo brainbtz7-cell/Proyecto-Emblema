@@ -58,7 +58,7 @@ func _correr() -> void:
 				return
 			if not _verificar(_encargos.avance_de(CADENA_DUDAS) == 1, "Repetir un testimonio no duplica el avance"):
 				return
-	await _vista("albor_dudas_cumplidas", Vector3(98, 7, -166), Vector3(80, 2, -162))
+	await _vista("albor_dudas_cumplidas", Vector3(14, 7, -166), Vector3(-4, 2, -162))
 	if not await _hablar("IntrigaAlbor/HabitanteDesconfiado", CADENA_DUDAS, true):
 		return
 	if not _verificar(not _intriga.get_node("HabitanteDesconfiado").visible, "El habitante deja Albor tras la investigación"):
@@ -88,7 +88,7 @@ func _correr() -> void:
 	if not _verificar(_encargos.contado(CADENA_TESTIGO, &"nota") and _encargos.avance_de(CADENA_TESTIGO) == 3, "La nota se incorpora a las pruebas"):
 		return
 	await _foto("albor_seguimiento_nota")
-	await _vista("albor_testigo_y_nota", Vector3(124, 7, -180), Vector3(115, 1, -190))
+	await _vista("albor_testigo_y_nota", Vector3(46, 7, -126), Vector3(37, 1, -116))
 	# Reconstruir la escena debe conservar víctima, prueba y derrota del sicario.
 	if not _verificar(_guardado.guardar() and _guardado.cargar(), "Guardar y continuar con la nota"):
 		return
@@ -101,7 +101,7 @@ func _correr() -> void:
 		return
 	if not await _viajar("BoteAAlbor", "LlegadaAlbor"):
 		return
-	_colocar(Vector3(82, 0, -161))
+	_colocar(Vector3(-2, 0, -161))
 	await _fisica(10)
 	if not await _esperar(func() -> bool: return _interfaz.dialogo.abierto, "La acusación se presenta al regresar a Albor"):
 		return
@@ -134,9 +134,9 @@ func _correr() -> void:
 	if not _verificar(acompanante.global_position.distance_to(anterior) > 3.0 and distancia < 4.0, "El jefe acompaña al protagonista (a %.1f m)" % distancia):
 		return
 	await _vista("albor_jefe_acompana", _jugador.global_position + Vector3(3, 2.6, 5), _jugador.global_position + Vector3(-1, 0.9, 0))
-	_colocar(Vector3(70, 0, -161))
+	_colocar(Vector3(-14, 0, -161))
 	await _fisica(14)
-	await _vista("albor_patio_cerrado", Vector3(74, 9, -155), Vector3(57, 3, -164))
+	await _vista("albor_patio_cerrado", Vector3(-10, 9, -155), Vector3(-27, 3, -164))
 	for i in 3:
 		if not await _charlar("IntrigaAlbor/Entrada%d/Interactuable" % i):
 			return
@@ -147,7 +147,7 @@ func _correr() -> void:
 		return
 	if not _verificar(not _intriga.get_node("Entrada0").visible and not _intriga.get_node("Entrada2").visible, "Los habitantes de la entrada dejan libre el portón"):
 		return
-	await _vista("albor_patio_abierto", Vector3(74, 9, -155), Vector3(57, 3, -164))
+	await _vista("albor_patio_abierto", Vector3(-10, 9, -155), Vector3(-27, 3, -164))
 	await _foto("albor_acceso_al_lider")
 	if not await _hablar("IntrigaAlbor/LiderAlbor", CADENA_ROSTRO, false):
 		return

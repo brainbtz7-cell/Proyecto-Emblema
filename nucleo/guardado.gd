@@ -167,6 +167,8 @@ func _aplicar_escena() -> void:
 		return
 	var escenarios: Dictionary = _datos.get("escenarios", {})
 	var nodos: Dictionary = escenarios.get(escena.scene_file_path, {})
+	if escena.has_method("adaptar_guardado"):
+		nodos = escena.adaptar_guardado(nodos)
 	for nodo in get_tree().get_nodes_in_group(&"persistentes"):
 		var clave := String(escena.get_path_to(nodo))
 		if escena.is_ancestor_of(nodo) and nodos.has(clave):

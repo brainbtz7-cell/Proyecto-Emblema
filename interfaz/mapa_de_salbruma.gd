@@ -9,7 +9,7 @@ const MAREA := preload("res://encargos/puerto_junco_ultima_marea.tres")
 const IMPOSTOR := preload("res://encargos/la_voz_desenmascara_al_impostor.tres")
 ## Fuente pixel de toda la interfaz: nítida en múltiplos de 20 px.
 const PIXEL := preload("res://interfaz/fuentes/pixelify_sans.ttf")
-const REGION := Rect2(-196, -205, 392, 277)
+const REGION := Rect2(-196, -196, 392, 268)
 const PANEL := Vector2(1150, 676)
 const LAMINA := Rect2(24, 84, 796, 522)
 const CONTEXTO := Rect2(840, 84, 286, 522)
@@ -176,6 +176,7 @@ func _draw() -> void:
 
 	_pintar_camino(TRAZADO.HACIA_MARISMAS, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.HACIA_ALBOR, SENDERO, 3.2)
+	_pintar_camino(TRAZADO.DESVIO_GRUTA, SENDERO, 2.0)
 	_pintar_camino(TRAZADO.CAMINO, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.RIBERA, SENDERO, 3.2)
 
@@ -188,6 +189,8 @@ func _draw() -> void:
 	_rotulo(TRAZADO.MARISMAS, Vector2(-112, -25), "Marismas del Caparazón", 20, &"bajios")
 	_rotulo(TRAZADO.FAROS, Vector2(-91, 38), "Sendero de los Faros", 20)
 	_rotulo(TRAZADO.PUERTO_ALBOR, Vector2(17, -13), "PUERTO ALBOR", 20, &"pueblo")
+	_rotulo(TRAZADO.CAYO,Vector2(20,15),"Cayo de Salcristal",20,&"bajios")
+	_rotulo(TRAZADO.GRUTA,Vector2(-170,-20),"Gruta olvidada",20)
 	_escribir(_en_plano(Vector2(116, -6)), "Gran Río", 20, Color("b9eaec"))
 	_norte()
 	_dibujar_tercera_tanda()

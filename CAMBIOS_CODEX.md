@@ -416,3 +416,12 @@ Verificación de cierre: importación 0 ERROR/0 WARNING; costa integrada 45/45, 
 - Informe y pruebas: RECONOCIMIENTO_Y_BASTION.md. Verificación en segundo plano sin ventanas, registros ../ReconocimientoYBastion.
 
 Verificación final: importación de Godot con 0 ERROR/0 WARNING; 745 comprobaciones sin fallos: reconocimiento 57, rama completa 69, asaltantes/retirada 47, audio/caleta 57, capitán 36, ciclo de descanso 40, costa 39 y desbloqueos 400. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL: true. Sin ventanas ni uso de la partida personal. La herramienta histórica de desbloqueos conserva únicamente el aviso de cuatro ObjectDB al salir (QA-03); las demás ejecuciones finales indicadas y la importación no registran errores/avisos. No se realizó una nueva revisión gráfica manual.
+
+## 2026-12-02 · Albor al noroeste y Cayo aguas abajo
+
+- Se aplica el mapa regional aprobado: Albor (0,−161), Cayo (34,−120), Faros/Gruta al oeste y cauce curvo adaptado con ensanche insular. Escala interna de pueblo/isla, movimiento, cámara y combates conservados.
+- Reubicados servicios, residentes, patio, testigo/nota/sicario, fauna, arena, botes y llegadas. Llano urbano, orilla, pendientes y umbral de la gruta adaptados; mapa/brújula y nombre contextual del patio coinciden con el mundo físico.
+- Continuar migra una vez las posiciones del trazado antiguo mediante una revisión local. No borra progreso, no cura ni cambia equipo; bloqueo por siete entregas y comercio siguen vigentes.
+- Se modifica la escena grande mundo/salbruma/salbruma.tscn. Sin project.godot, modelos/assets, reglas de combate, Documento Maestro, partida personal o remoto. Informe REUBICACION_REGIONAL_SALBRUMA.md; pruebas sin ventanas y relieve de consulta en ../ReubicacionRegional.
+
+Cierre verificado sin ventanas: importación 0 ERROR/0 WARNING; 719 comprobaciones sin fallos (reubicación/migración 44, admisión/inventario 70, vida/equipo/natación 43, desbloqueos 400, comercio 36, ramal Bastión 69 y reconocimiento 57). Primera tanda de Albor completa —botes, arena, cinco Krabchio y gruta— e investigación completa del profeta aprobadas. Movimiento/cámara/agua y encargo Uscita terminaron con salida 0; ENCARGO_V2_FINAL: true. Relieve calculado inspeccionado, sin afirmar una captura nueva de cámara. Solo las tres herramientas históricas de Albor/investigación/natación conservan el aviso de cuatro ObjectDB al cerrar (QA-03); sin errores de scripts/recursos en los registros finales. Partida personal y remoto intactos.

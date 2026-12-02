@@ -28,7 +28,7 @@ const TOON := preload("res://shaders/toon.gdshader")
 @export var figura_del_jefe: PackedScene = preload("res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn")
 @export var figuras_de_la_entrada: Array[PackedScene] = [preload("res://personajes/modelos/habitantes/animados/civil_gris.tscn"),preload("res://personajes/modelos/habitantes/animados/salvia.tscn"),preload("res://personajes/modelos/habitantes/animados/mostaza.tscn")]
 ## Centro y medio tamaño del patio del líder, al oeste del pueblo (provisional).
-const PATIO := Vector2(55, -164)
+const PATIO := TrazadoSalbruma.PUERTO_ALBOR+Vector2(-29,-3)
 const MEDIO_PATIO := Vector2(6.5, 6.0)
 ## Ancho del portón que da al pueblo.
 const ANCHO_DEL_PORTON := 4.0
@@ -66,14 +66,14 @@ var _ultima_huella := Vector3.ZERO
 
 
 func _ready() -> void:
-	_vecino = _persona("HabitanteDesconfiado", "Habitante desconfiado", Vector2(80, -164))
+	_vecino = _persona("HabitanteDesconfiado", "Habitante desconfiado", TrazadoSalbruma.PUERTO_ALBOR+Vector2(-4,-3))
 	_lider = _persona("LiderAlbor", "Líder de Puerto Albor", PATIO + Vector2(-1.5, 2.0))
 	# La víctima es el mismo habitante desconfiado, tendido junto a la orilla.
-	_cuerpo = _persona("Testigo", "Habitante desconfiado", Vector2(115, -190), "Examinar el cuerpo", false)
+	_cuerpo = _persona("Testigo", "Habitante desconfiado", TrazadoSalbruma.CAYO+Vector2(3,4), "Examinar el cuerpo", false)
 	_sin_cuerpo(_cuerpo)
 	_cuerpo.get_node("Modelo").rotation.z = PI * 0.5
 	_cuerpo.get_node("Modelo").position.y = 0.32
-	_nota = _persona("Nota", "Nota", Vector2(113, -191), "Leer la nota", false)
+	_nota = _persona("Nota", "Nota", TrazadoSalbruma.CAYO+Vector2(1,5), "Leer la nota", false)
 	_sin_cuerpo(_nota)
 	_nota.get_node("Modelo").hide()
 	_nota.add_child(_papel())
@@ -84,7 +84,7 @@ func _ready() -> void:
 	tablero.name = "TablonAlbor"
 	tablero.encargos.assign([TESTIGO, LUZ])
 	add_child(tablero)
-	tablero.position = _suelo(Vector2(87, -164))
+	tablero.position = _suelo(TrazadoSalbruma.PUERTO_ALBOR+Vector2(3,-3))
 	# Echa luz aparece también en el tablón de Puerto Junco.
 	var tablon_junco := _mundo.get_node("Tablon") as DadorDeEncargos
 	if not tablon_junco.encargos.has(LUZ):
@@ -257,7 +257,7 @@ func _confrontar(quien: Jugador) -> void:
 
 func _actualizar_rivales() -> void:
 	if _activo(TESTIGO) and _contado(TESTIGO, &"cuerpo") and not _contado(TESTIGO, &"sicario") and not is_instance_valid(_sicario):
-		_sicario = _rival("Sicario", Vector2(115.5, -187), TESTIGO, &"sicario", 16, 4)
+		_sicario = _rival("Sicario", TrazadoSalbruma.CAYO+Vector2(3.5,1), TESTIGO, &"sicario", 16, 4)
 		var zona_sicario := _sicario.get_node("Interactuable") as Interactuable
 		zona_sicario.usado.disconnect(_sicario.entrar_en_combate)
 		zona_sicario.usado.connect(_enfrentar_sicario)

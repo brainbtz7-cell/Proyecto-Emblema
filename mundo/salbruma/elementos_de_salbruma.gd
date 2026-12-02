@@ -152,12 +152,12 @@ func _campamento_de_prueba() -> void:
 # PROVISIONAL: el documento nombra el Sendero de los Faros pero no describe
 # los faros; son torres de piedra genéricas.
 func _sendero_de_los_faros() -> void:
-	_cartel_en(Vector2(-30.0, -118.5), "Hacia Puerto Albor", deg_to_rad(-20))
-	_cartel_en(Vector2(27.5, -131.0), "Sendero de los Faros", deg_to_rad(-28))
-	_faro(Vector2(31.0, -147.5), 6.2)
-	_faro(Vector2(45.5, -133.5), 5.0)
-	_roca_en(Vector2(40.0, -150.0), Vector3(3.4, 1.6, 2.6), 0.7)
-	_roca_en(Vector2(20.5, -126.0), Vector3(2.6, 1.3, 2.0), -0.4)
+	_cartel_en(Vector2(-31,-121), "Hacia Puerto Albor", deg_to_rad(-20))
+	_cartel_en(Vector2(-38,-146), "Sendero de los Faros", deg_to_rad(-28))
+	_faro(Vector2(-48,-147),6.2)
+	_faro(Vector2(-24,-144),5.0)
+	_roca_en(Vector2(-46,-159),Vector3(3.4,1.6,2.6),.7)
+	_roca_en(Vector2(-67,-133),Vector3(2.6,1.3,2.0),-.4)
 
 
 func _faro(punto: Vector2, alto: float) -> void:
@@ -184,35 +184,35 @@ func _faro(punto: Vector2, alto: float) -> void:
 # Segundo pueblo costero, río arriba. Las casas son genéricas: el documento
 # dice que sus tiendas en el mapa no fijan la arquitectura definitiva.
 func _puerto_albor() -> void:
-	_casa(Vector2(70, -151), Vector2(6.0, 4.8), 2.8, deg_to_rad(176), _marfil, _teja)
+	_casa(Vector2(-14, -151), Vector2(6.0, 4.8), 2.8, deg_to_rad(176), _marfil, _teja)
 	# DescansoAlbor conserva esta huella, con la puerta orientada hacia la calle.
-	_casa(Vector2(90, -151.5), Vector2(5.4, 4.4), 2.6, deg_to_rad(172), _marfil, _teja_oscura)
-	_casa(Vector2(68, -170), Vector2(6.2, 4.9), 2.9, deg_to_rad(-4), _verde, _teja)
-	_casa(Vector2(78.5, -171), Vector2(7.4, 5.2), 3.4, deg_to_rad(3), _marfil, _teja)
-	_casa(Vector2(89, -170), Vector2(5.6, 4.5), 2.7, deg_to_rad(-9), _verde, _teja_oscura)
+	_casa(Vector2(6, -151.5), Vector2(5.4, 4.4), 2.6, deg_to_rad(172), _marfil, _teja_oscura)
+	_casa(Vector2(-16, -170), Vector2(6.2, 4.9), 2.9, deg_to_rad(-4), _verde, _teja)
+	_casa(Vector2(-5.5, -171), Vector2(7.4, 5.2), 3.4, deg_to_rad(3), _marfil, _teja)
+	_casa(Vector2(5, -170), Vector2(5.6, 4.5), 2.7, deg_to_rad(-9), _verde, _teja_oscura)
 
-	var rampa := Vector2(93.0, -161.0)
-	_pasarela(_suelo(rampa, 0.07), Vector3(101.0, 1.4, -161.0), 3.8, true)
-	_pasarela(Vector3(101.0, 1.4, -161.0), Vector3(111.0, 1.4, -161.0), 3.8, true)
-	_pasarela(Vector3(110.0, 1.4, -169.0), Vector3(110.0, 1.4, -153.0), 2.5, false)
-	_bote(Vector3(113.0, 0.25, -156.0), 0.2)
-	_bote(Vector3(106.5, 0.25, -166.5), -0.1)
-	_cajas(Vector3(104.5, 1.45, -159.6))
-	_red(_suelo(Vector2(91.0, -156.5)), 0.4, false)
+	var rampa := Vector2(9, -161)
+	_pasarela(_suelo(rampa, 0.07), Vector3(17, 1.4, -161), 3.8, true)
+	_pasarela(Vector3(17, 1.4, -161), Vector3(27, 1.4, -161), 3.8, true)
+	_pasarela(Vector3(26, 1.4, -169), Vector3(26, 1.4, -153), 2.5, false)
+	_bote(Vector3(29, 0.25, -156), 0.2)
+	_bote(Vector3(22.5, 0.25, -166.5), -0.1)
+	_cajas(Vector3(20.5, 1.45, -159.6))
+	_red(_suelo(Vector2(7, -156.5)), 0.4, false)
 
-	_cartel_en(Vector2(62.5, -156.0), "Puerto Albor", deg_to_rad(-30))
-	_puesto(Vector2(84.0, -156.0), deg_to_rad(180), true)
-	_poste_con_luz(Vector2(66.0, -163.5))
-	_poste_con_luz(Vector2(92.0, -164.5))
+	_cartel_en(Vector2(-21.5, -156), "Puerto Albor", deg_to_rad(-30))
+	_puesto(Vector2(0, -156), deg_to_rad(180), true)
+	_poste_con_luz(Vector2(-18, -163.5))
+	_poste_con_luz(Vector2(8, -164.5))
 
 
 func _cayo_de_salcristal() -> void:
-	var orilla := _suelo(Vector2(110.0, -181.5), 0.05)
-	_pasarela(orilla, Vector3(110.0, 1.4, -176.0), 2.4, true)
-	_bote(Vector3(112.6, 0.25, -175.5), 0.1)
-	_cartel_en(Vector2(106.5, -183.0), "Cayo de Salcristal", deg_to_rad(20))
-	_roca_en(Vector2(117.0, -190.0), Vector3(2.4, 1.3, 1.8), 0.6)
-	_roca_en(Vector2(104.5, -188.5), Vector3(1.8, 1.0, 1.5), -0.5)
+	var orilla := _suelo(Vector2(32, -124.5), 0.05)
+	_pasarela(orilla, Vector3(32, 1.4, -130), 2.4, true)
+	_bote(Vector3(34.6, 0.25, -130.5), 0.1)
+	_cartel_en(Vector2(28.5, -123), "Cayo de Salcristal", deg_to_rad(20))
+	_roca_en(Vector2(39, -116), Vector3(2.4, 1.3, 1.8), 0.6)
+	_roca_en(Vector2(26.5, -117.5), Vector3(1.8, 1.0, 1.5), -0.5)
 
 
 # PROVISIONAL: el documento no describe la gruta; es una cámara de roca con

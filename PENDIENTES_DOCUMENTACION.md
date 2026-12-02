@@ -96,7 +96,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
-| MAP-19 | Pendiente regional | Falta mover Albor al noroeste de Junco y Cayo al sur de Albor, ajustando cauce/accesos juntos. Rama Caleta → Campamento → Bastión implementada con separación técnica, no coordenadas del mapa. Herrería/defensas revisadas. No hay barca de reconocimiento en Albor. | M; ME; LG; corrección creador |
+| MAP-19 | Reubicación cerrada en prototipo | Albor al noroeste de Junco y Cayo al sur de Albor; cauce, Faros/Gruta, terrenos, habitantes, servicios, botes, fauna y accesos adaptados. Migración local de posiciones guardadas. Arquitectura final y territorios futuros pendientes. Ver REUBICACION_REGIONAL_SALBRUMA.md. | M; mapa regional v66; autorización del creador |
 
 ## Fauna, Anómalos, acompañantes y jefe regional
 

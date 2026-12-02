@@ -12,15 +12,16 @@ const PUENTE_MARISMAS_SUR := Vector2(-55.0, -77.0)
 const PUENTE_MARISMAS_NORTE := Vector2(-61.0, -99.0)
 const EMBOSCADA := Vector2(0.0, -48.0)
 const CAMPAMENTO := Vector2(100,-82)
-const BASTION := Vector2(100,-106)
+const BASTION := Vector2(65,-98)
 const RESCATE := BASTION
 const ULTIMA_MAREA := BASTION
 ## Segundo pueblo costero, río arriba, pegado a la orilla del lado de Salbruma.
-const PUERTO_ALBOR := Vector2(84.0, -161.0)
+const PUERTO_ALBOR := Vector2(0.0, -161.0)
+const RECINTO_ALBOR := Rect2(-38,-180,72,38)
 ## Cayo de Salcristal: isla en el río, separada de las orillas, del lado de Salbruma.
-const CAYO := Vector2(112.0, -186.0)
-const MUELLE_ALBOR := Vector2(110.0, -169.0)
-const MUELLE_CAYO := Vector2(108.0, -180.5)
+const CAYO := Vector2(34.0, -120.0)
+const MUELLE_ALBOR := Vector2(26.0, -153.0)
+const MUELLE_CAYO := Vector2(30.0, -125.5)
 const RECONOCIMIENTO_JUNCO := Vector2(74, 14)
 ## Coordenada técnica de un recorte independiente; no es su posición en la geografía canónica.
 const RECORTE_RENEGADOS := Vector2(700, 0)
@@ -34,9 +35,9 @@ static func etapa_en(p: Vector2) -> int:
 		if p.distance_to(RECORTE_RENEGADOS+Vector2(360*i,0))<65: return i
 	return -1
 ## Entrada de la gruta olvidada, junto al Sendero de los Faros.
-const GRUTA := Vector2(24.0, -147.0)
+const GRUTA := Vector2(-54.0, -163.0)
 ## Sendero de los Faros: a tres cuartos del viaje de Junco a Albor.
-const FAROS := Vector2(36.0, -140.0)
+const FAROS := Vector2(-32.0, -150.0)
 
 const CAMINO: Array[Vector2] = [
 	Vector2(-147, 27), LLEGADA, Vector2(-123, 24), Vector2(-108, 26),
@@ -59,12 +60,13 @@ const HACIA_MARISMAS: Array[Vector2] = [
 	Vector2(-55, -107), Vector2(-45, -114), Vector2(-33, -123),
 ]
 
-## Sigue desde la salida norte de las marismas y gira al noreste hasta Albor.
+## Rodea la loma por el oeste y entra por el sur de Albor, en la ribera occidental.
 const HACIA_ALBOR: Array[Vector2] = [
-	Vector2(-33, -123), Vector2(-20, -127), Vector2(-4, -126), Vector2(11, -129),
-	Vector2(24, -135), FAROS, Vector2(49, -147), Vector2(62, -155),
-	Vector2(74, -160), PUERTO_ALBOR, Vector2(95, -161),
+	Vector2(-33, -123), Vector2(-48, -126), Vector2(-62, -137),
+	Vector2(-63, -149), Vector2(-54, -154), Vector2(-44, -153),
+	FAROS, Vector2(-20, -154), Vector2(-10, -160), PUERTO_ALBOR, Vector2(9,-161),
 ]
+const DESVIO_GRUTA: Array[Vector2] = [Vector2(-54,-154),GRUTA,GRUTA+Vector2(0,-11)]
 
 const ARROYO: Array[Vector2] = [
 	Vector2(-77, -31), Vector2(-62, -19), Vector2(-51, -4), Vector2(-43, 11),
@@ -82,7 +84,8 @@ const INVESTIGACION: Array[Vector2] = [
 static func x_del_rio(z: float) -> float:
 	# El cauce se acerca al centro de Salbruma al norte, se abre junto a
 	# la caleta y vuelve hacia la ribera occidental al llegar al puerto.
-	return 119.0 + 11.0 * sin((z + 66.0) * 0.038) - 9.0 * sin((z + 18.0) * 0.076)
+	var anterior := 119.0 + 11.0 * sin((z + 66.0) * 0.038) - 9.0 * sin((z + 18.0) * 0.076)
+	return anterior - 84.0 * smoothstep(70,120,-z)
 
 
 static func peso_de_marisma(punto: Vector2) -> float:
@@ -101,6 +104,7 @@ static func distancia_a_camino(punto: Vector2) -> float:
 		minf(distancia_a_tramo(punto, RIBERA), distancia_a_tramo(punto, HACIA_MARISMAS))
 	)
 	caminos_principales = minf(caminos_principales, distancia_a_tramo(punto, HACIA_ALBOR))
+	caminos_principales = minf(caminos_principales, distancia_a_tramo(punto, DESVIO_GRUTA))
 	return minf(caminos_principales, distancia_a_tramo(punto, INVESTIGACION))
 
 
@@ -116,7 +120,7 @@ static func nombre_en(posicion: Vector2, radio_albor := 28.0, margen_faros := 24
 	if en_refugio(posicion): return NOMBRES_ETAPAS[etapa_en(posicion)]
 	if ((posicion - CAYO) / Vector2(15.0, 11.0)).length_squared() < 1.0:
 		return "Cayo de Salcristal"
-	if posicion.distance_squared_to(PUERTO_ALBOR) < radio_albor * radio_albor:
+	if RECINTO_ALBOR.has_point(posicion) or posicion.distance_squared_to(PUERTO_ALBOR) < radio_albor * radio_albor:
 		return "Puerto Albor"
 	if posicion.distance_squared_to(PUERTO) < 32.0 * 32.0:
 		return "Puerto Junco"
@@ -147,3 +151,24 @@ static func distancia_y_avance(punto: Vector2, tramo: Array[Vector2]) -> Vector2
 			avance = recorrido + a.distance_to(cerca)
 		recorrido += a.distance_to(b)
 	return Vector2(sqrt(mejor), avance)
+
+## Distancia real a la curva: mantiene ancho navegable incluso en el codo del río.
+static func distancia_al_rio(p: Vector2) -> float:
+	var horizontal := absf(p.x-x_del_rio(p.y))
+	if p.y >= -65: return horizontal
+	var distancia := INF
+	var anterior := Vector2(x_del_rio(-240),-240)
+	for z in range(-235,-44,5):
+		var siguiente := Vector2(x_del_rio(z),z)
+		var cerca := Geometry2D.get_closest_point_to_segment(p,anterior,siguiente)
+		distancia = minf(distancia,p.distance_squared_to(cerca))
+		anterior = siguiente
+	return lerpf(horizontal,sqrt(distancia),smoothstep(65,85,-p.y))
+
+## Conserva los desplazamientos internos de los diseños ya colocados.
+static func albor_desde_anterior(p: Vector2) -> Vector2:
+	return p + PUERTO_ALBOR-Vector2(84,-161)
+
+static func cayo_desde_anterior(p: Vector2) -> Vector2:
+	var relativo := p-Vector2(112,-186)
+	return CAYO+Vector2(relativo.x,-relativo.y)
