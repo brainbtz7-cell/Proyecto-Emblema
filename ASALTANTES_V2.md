@@ -1,5 +1,7 @@
 # Asaltantes Klaimyr en combate compartido
 
+**Decisión posterior vigente · 02/12/2026:** se sustituye la barca de Albor y la población permanente: siete exploradores aparecen solo para Mermar sus filas dentro de Junco, sin reposición por descanso. Caleta → Campamento → Bastión forman el recorrido del rescate y una segunda visita de dos soldados + capitán. Acceso provisional sin buceo. Ver RECONOCIMIENTO_Y_BASTION.md; lo siguiente conserva el antecedente histórico y las demás correcciones.
+
 **Actualización 02/12:** los comunes están ahora en un recorte separado al que lleva la barca de Albor con Mermar sus filas; la emboscada encadena sus tres duelos sin retirada. El capitán también usa v2 con ficha de prueba y límite 15. Ver CORRECCIONES_COSTA_Y_COMBATE.md. Lo que sigue registra la entrega del 30/11.
 
 30/11/2026. El creador confirmó la ficha provisional con «Sí dale». Reemplaza el pendiente de ASALTANTES_V2_PREPARACION.md; no convierte sus cifras en balance definitivo.

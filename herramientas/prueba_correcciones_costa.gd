@@ -88,35 +88,29 @@ func probar_edificio_y_defensas() -> void:
 	verificar(TrazadoSalbruma.peso_costero(TrazadoSalbruma.MARISMAS,1)<.05,"el ajuste costero preserva las marismas")
 
 func probar_bote() -> void:
-	var bote: Node3D = current_scene.get_node("BoteAsaltantes")
-	verificar(not bote._zona.disponible,"barca bloqueada antes de la misión")
-	gestor.aceptar(MERMAR)
-	verificar(bote._zona.disponible and not current_scene.get_node("AccesoAlbor").abierto,"misión habilita solo la barca, no la ciudad")
-	jugador.teletransportar(Vector3(56,Suelo.altura_en(jugador,56,-151)+.15,-151))
-	await fisica(15)
-	verificar(await caminar(Vector3(56,0,-139)),"ramal al muelle accesible desde fuera de Albor")
-	var recorrido := true
-	for x in [65,74,83,92,101,110]: recorrido = await caminar(Vector3(x,0,-139)) and recorrido
-	recorrido = await caminar(Vector3(110,0,-155)) and recorrido
-	verificar(recorrido and not current_scene.get_node("AccesoAlbor").abierto,"pasarela exterior llega a la barca sin abrir ni atravesar la ciudad")
+	verificar(not current_scene.has_node("BoteAsaltantes"),"misión de Junco sin viaje a Albor")
+	var caleta: Node3D = current_scene.get_node("CaletaRenegados")
+	verificar(str(caleta.get_meta("nombre_escenario")).begins_with("Caleta"),"recorte identificado como Caleta, sin nuevo refugio canónico")
+	# Compatibilidad: una partida guardada en el recorte anterior puede regresar a Junco.
+	jugador.teletransportar(caleta.get_node("Entrada").global_position)
 	jugador.pv_actuales = 17
-	var antes: Dictionary = jugador.a_diccionario()
-	await bote._al_usar(jugador)
 	await fisica(15)
-	verificar(TrazadoSalbruma.en_refugio(Vector2(jugador.global_position.x,jugador.global_position.z)),"fundido lleva al punto de entrada de la sección separada")
-	verificar(jugador.pv_actuales==17 and jugador.progreso.a_diccionario()==antes.progreso,"viaje conserva vida y experiencia")
-	verificar(current_scene.get_node("Asaltantes").get_child_count()==8 and jugador.global_position.distance_to(Vector3(95,0,-57))>500,"ocho asaltantes fuera de la vista de la ruta civil")
-	verificar(Suelo.region_en(jugador,jugador.global_position)==current_scene.get_node("CaletaRenegados"),"ambiente y brújula consultan el terreno de la sección actual")
-	verificar(guardado.guardar() and guardado.cargar(),"guardar y continuar desde la sección separada")
+	verificar(guardado.guardar() and guardado.cargar(),"continuar una partida guardada en el recorte anterior")
 	await scene_changed
 	await fisica(30)
 	jugador = current_scene.get_node("Jugador")
-	verificar(TrazadoSalbruma.en_refugio(Vector2(jugador.global_position.x,jugador.global_position.z)) and jugador.pv_actuales==17,"continuar restaura entrada y salud sin perder equipo")
-	var regreso: Node3D = current_scene.get_node("BoteRegresoAsaltantes")
-	jugador.teletransportar(regreso.global_position+Vector3.UP*.1)
-	await fisica(15)
-	await regreso._al_usar(jugador)
-	verificar(jugador.global_position.distance_to(Vector3(110,1.6,-155))<1,"retorno bidireccional al muelle de Albor")
+	verificar(TrazadoSalbruma.en_refugio(Vector2(jugador.global_position.x,jugador.global_position.z)) and jugador.pv_actuales==17,"continuación conserva entrada y salud")
+	var paso: Node3D = current_scene.get_node("RamaKlaimyr").etapas[0].get_node("SalidaOeste")
+	jugador.camara.rotation.y = 0
+	jugador.teletransportar(paso.global_position+paso.global_basis.z*3+Vector3.UP*.15)
+	await fisica(12)
+	Input.action_press("mover_izquierda")
+	var limite := Time.get_ticks_msec()+6000
+	while not interfaz.en_travesia and Time.get_ticks_msec()<limite: await physics_frame
+	Input.action_release("mover_izquierda")
+	while interfaz.ocupada() and Time.get_ticks_msec()<limite: await process_frame
+	verificar(Vector2(jugador.global_position.x,jugador.global_position.z).distance_to(Vector2(95,-51))<1,"partida anterior puede salir de Caleta por el límite automático")
+
 
 func probar_emboscada() -> void:
 	var registros: Array[Dictionary] = []

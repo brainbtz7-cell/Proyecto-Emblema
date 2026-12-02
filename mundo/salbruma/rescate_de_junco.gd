@@ -7,6 +7,7 @@ const RESCATE := preload("res://encargos/puerto_junco_tablon_rescate.tres")
 @export var jugador: Jugador
 @export var jefe_de_junco: DadorDeEncargos
 @export var poblado: Area3D
+@export var posicion_del_cautivo := Vector3(0,0,-.88)
 
 var _huellas: Array[Vector3] = []
 var _ultima := Vector3.ZERO
@@ -29,6 +30,7 @@ func _actualizar() -> void:
 	var secuestrado := Encargos.avance_de(EMBOSCADA) > 0 and Encargos.estado_de(RESCATE) != Encargos.Estado.COMPLETADO
 	var activo := Encargos.estado_de(RESCATE) == Encargos.Estado.ACTIVO
 	var libre := Encargos.contado(RESCATE, &"liberar")
+	if not libre: _jefe.position = posicion_del_cautivo
 	jefe_de_junco.establecer_presencia(not secuestrado)
 	_jefe.visible = secuestrado
 	_zona.disponible = activo and not libre

@@ -58,7 +58,7 @@ func _actualizar_objetivos() -> void:
 	distancia_al_agua = INF
 	if not is_instance_valid(_jugador) or not _jugador.is_inside_tree():return
 	var interior := 0.0
-	for edificio in get_tree().get_nodes_in_group("tabernas"):
+	for edificio in get_tree().get_nodes_in_group("tabernas")+get_tree().get_nodes_in_group("interiores"):
 		if edificio.contiene(_jugador.global_position):
 			interior = perfil.interior_db
 			break

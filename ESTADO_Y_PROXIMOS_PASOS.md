@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-02. Estado vigente de las correcciones en CORRECCIONES_COSTA_Y_COMBATE.md y al final de este archivo; los apartados anteriores registran el desarrollo histórico.
+Actualizado: 2026-12-02. Estado vigente del reconocimiento y Bastión en RECONOCIMIENTO_Y_BASTION.md y al final de este archivo; los apartados anteriores registran el desarrollo histórico.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -456,3 +456,15 @@ Asaltantes comunes en recorte separado fuera de la vista del mundo civil, con ba
 Revisión visual del anexo regional v66: Albor está ligeramente al este de Junco y debería quedar al noroeste; Cayo está al norte de Albor y debería quedar al sur. El plano actual representa las posiciones físicas; la redistribución conjunta de cauce/ciudades/accesos queda pendiente de trabajo específico con esta referencia. Informe CORRECCIONES_COSTA_Y_COMBATE.md. Modelos de profeta/bardo y resto de contenido preservados; sin ventanas, assets externos, partida personal o remoto. Se modificó la escena grande mundo/salbruma/salbruma.tscn.
 
 Verificación de cierre: importación 0 ERROR/0 WARNING; costa integrada 45/45, audio/salto/fondo 58/58, capitán 36/36, fichas 58/58, desbloqueos 369/369, pasivas/interfaz 25/25, kit 36/36, pasivas 40/40, reglas 36/36, probabilidades 11/11 y habilidades jugables sin fallos. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL true. Sin ventanas ni partida personal. Aviso de cuatro ObjectDB en la herramienta de audio anotado como QA-03 heredado.
+
+## Reconocimiento de Junco y dos visitas al Bastión · 02/12/2026
+
+Decisiones finales del creador: Mermar sus filas se realiza en Junco con exactamente siete exploradores de misión; se elimina la barca de Albor. Ruta vigente: Pesca bajo asedio → defensas y cuero → Mermar sus filas → Sospechas en la calma → rescate → última marea. Se conservan misiones históricas iniciadas, bajas/EXP únicas y premios; descansar no repone reconocimiento, emboscada o desenlace.
+
+Caleta de las Redes Rotas (3 etapas) → Campamento del Reflujo (1) → Bastión Sumergido (5) implementados como greybox aislado con cruces automáticos bidireccionales, fundido compartido, entradas seguras y rótulo físico solo entre SubZonas. Primer acceso al aceptar rescate desde la ribera de Junco. El creador eligió DOS visitas: rescatar en Cautiverio, volver/entregar en Junco, aceptar La última marea y regresar. Campamento advierte del peligro antes de entrar al Bastión en la segunda visita. Núcleo habilitado por esa misión: dos soldados y capitán consecutivos, sin acciones libres ni curación entre duelos. Guardar/continuar mantiene los vencidos y reanuda la secuencia restante sin EXP repetida.
+
+Acceso provisional aprobado sin buceo: cámaras interiores transitables. Separación técnica de 360 m, no distancias geográficas; cámara/movimiento/nado y motor de combate se reutilizan. Los soldados usan ficha común provisional existente, el capitán conserva ficha editable y límite 15. Fuente/modelos de profeta y bardo intactos. Informe RECONOCIMIENTO_Y_BASTION.md. Se modifica salbruma.tscn; sin project.godot, assets externos, Documento Maestro, partida personal o remoto.
+
+Pendiente real: reubicar Albor al noroeste y Cayo al sur ajustando río/accesos; completar aislamiento del resto del mapa, composición/arte finales del ramal, buceo y balance de los soldados. La aprobación de acceso temporal no cierra el diseño submarino.
+
+Verificación final: importación de Godot con 0 ERROR/0 WARNING; 745 comprobaciones sin fallos: reconocimiento 57, rama completa 69, asaltantes/retirada 47, audio/caleta 57, capitán 36, ciclo de descanso 40, costa 39 y desbloqueos 400. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL: true. Sin ventanas ni uso de la partida personal. La herramienta histórica de desbloqueos conserva únicamente el aviso de cuatro ObjectDB al salir (QA-03); las demás ejecuciones finales indicadas y la importación no registran errores/avisos. No se realizó una nueva revisión gráfica manual.

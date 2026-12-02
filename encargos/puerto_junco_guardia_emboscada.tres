@@ -12,4 +12,4 @@ indicacion = "Descansá en la taberna antes de investigar el punto marcado. Son 
 clave_de_conteo = &"emboscada_de_junco"
 cantidad = 3
 entregar_a = "el guardia"
-requisitos = Array[StringName]([&"puerto_junco_jefe_defensas", &"puerto_junco_pescador_cuero"])
+requisitos = Array[StringName]([&"puerto_junco_jefe_defensas", &"puerto_junco_pescador_cuero", &"puerto_junco_guardia_asaltantes"])

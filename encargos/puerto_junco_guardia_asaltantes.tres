@@ -6,9 +6,10 @@
 script = ExtResource("1_encargo")
 id = &"puerto_junco_guardia_asaltantes"
 titulo = "Mermar sus filas"
-oferta = "Estos Klaimyr no nos dan descanso. ¿Podrías echarnos una mano derrotando algunos? Quizás si mermamos sus filas podamos organizar nuestras defensas"
+oferta = "Un equipo de reconocimiento Klaimyr merodea los bordes de Junco. Detenelos antes de que informen sobre nuestras defensas. Son siete y están aquí mismo: no hace falta viajar a otro pueblo."
 objetivo = "Asaltantes Klaimyr derrotados"
-indicacion = "Llegá a la entrada de Albor por el Sendero de los Faros. Sin entrar en la ciudad, seguí el ramal exterior al muelle: allí la barca te lleva a una ribera separada con los asaltantes. Este viaje se habilita al aceptar el encargo. La brújula marca la barca. Acercate y pulsá E para combatir. Descansar en una taberna repone a los derrotados."
+indicacion = "Buscá los siete exploradores Klaimyr en los bordes de Puerto Junco. Acercate y pulsá E para enfrentarlos. Este equipo aparece solo durante el encargo y sus bajas no vuelven al descansar."
 clave_de_conteo = &"asaltante_klaimyr"
 cantidad = 7
 entregar_a = "el guardia"
+requisitos = Array[StringName]([&"puerto_junco_jefe_defensas", &"puerto_junco_pescador_cuero"])

@@ -1,6 +1,6 @@
 # Proyecto Emblema — pendientes contrastados con el juego
 
-Actualizado: 2026-11-30 (frente de arte; otras filas conservan sus auditorías indicadas). Implementación revisada: Godot 4.7.2, rama codex/revision-github-2026-11-22, carpeta EmblemaGodot-Revision.
+Actualizado: 2026-12-02 (reconocimiento y ramal del Bastión; otras filas conservan sus auditorías indicadas). Implementación revisada: Godot 4.7.2, rama codex/revision-github-2026-11-22, carpeta EmblemaGodot-Revision.
 
 Este es el tablero de continuidad. “Definido” significa que hay diseño suficiente para implementar; “parcial” significa que existe una versión incompleta o provisional; “decisión” requiere definición del creador. Un pendiente documentado no autoriza a inventar sus cifras, recompensas, identidades o arte. No significa que todo este tablero se vaya a implementar en una sola entrega.
 
@@ -26,7 +26,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
 | MIS-01 | Cerrado | 369 comprobaciones de matriz nueva/cargada, aceptación, entrega, diario, globos y NPC. Exclamación para oferta, marca verde para entrega y puntos suspensivos para conversación. | ME; M 9.1 |
-| MIS-02 | Cerrado | Junco conserva sus tandas simultáneas: lomos/asaltantes; defensas/cuero tras entregar ambos; investigación; rescate; última marea. Nombres ajustados al Maestro, IDs guardados conservados. | ME Zona1; M 9.5 |
+| MIS-02 | Cerrado en prototipo | Lomos → defensas/cuero → Mermar sus filas (siete exploradores exclusivos de misión en Junco) → emboscada → rescate → última marea. Dos visitas al Bastión, sin reiniciar misiones históricas. Matriz actualizada y 400 comprobaciones. | ME Zona1; decisión posterior del creador |
 | MIS-03 | Cerrado | Albor ofrece tres encargos tras entregar los siete de Junco; Dudas → Testigo → Echa luz → Rostro. Primera tanda e investigación completa probadas. | ME; M 9.7 |
 | MIS-04 | Parcial | Las dos doradas existentes exigen los siete encargos de su asentamiento; anuncio único y recuperación de cadenas históricas incompletas probados. La tercera dorada y el cierre regional dependen de Riscabruna, aún sin mapa. | M 9.1–9.3; ME |
 | MIS-05 | Cerrado en ruta actual | Gruta y bote exigen aceptar su encargo, no solo desbloquearlo; recogibles, arena, cinco caparazones, viaje y guardado parcial probados. El nado al Cayo sigue permitido. | ME; GA Sendero/Cayo |
@@ -50,14 +50,14 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | VIDA-03 | Decisión | Precio definitivo del descanso y otros servicios de posada. Por ahora el descanso gratuito está aprobado; no crear una economía implícita. | Pedido actual; M ciudades |
 | VIDA-04 | Definido/parcial | Respec completo en posada de ciudad mayor a cambio de pago; conservar el aprendizaje de estilos y distinguir clase/estilo/carga de habilidades. | PC; M 9.10 |
 | VIDA-05 | Parcial/decisión | Victoria ya retorna automáticamente; derrota mantiene sus opciones. Resolver derrota global, recuperación y retorno fuera del origen. El traslado a posada del origen sí está definido; no inferir castigos, pérdida de objetos o muerte permanente. | M 9.2; N |
-| AGUA-02 | Decisión/escenario | Exploración sumergida y acceso al Bastión: buceo, movimiento vertical, visibilidad y condiciones. La natación actual solo cubre superficie. | GA Bastión; M/ME |
+| AGUA-02 | Decisión/escenario | Buceo, movimiento vertical y visibilidad submarina siguen abiertos. Aprobado acceso temporal al Bastión por fundido a cámaras transitables, sin añadir buceo. | GA Bastión; M/ME; decisión creador |
 | AGUA-03 | Parcial | Pulir entrada/salida en todos los muelles, bordes y animaciones; validar límites acuáticos y cámara con los escenarios futuros. | Pedido actual; GA |
 
 ## Combate y progresión
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| COM-01 | Parcial | Comunes, emboscada y capitán usan v2; el capitán tiene ficha provisional revisable y límite de 15 turnos. Emboscada con tres duelos consecutivos, sin pausa libre. Sicario y profeta siguen pendientes. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | Estado actual; M/ME; decisión del creador |
+| COM-01 | Parcial | Reconocimiento, emboscada, dos soldados y capitán usan v2. Ambas cadenas son consecutivas y persistentes, sin acciones libres entre duelos. Solo capitán cuenta el desenlace y conserva límite 15/ficha provisional. Sicario/profeta pendientes. Ver RECONOCIMIENTO_Y_BASTION.md. | Estado actual; M/ME; decisión del creador |
 | COM-02 | Implementado en v2 | Guerrero N3 por estilo y guardado; efectos, HUD/ficha y cifras confirmadas. Aplicado a comunes, emboscada y capitán; sicario/profeta dependen de COM-01. Escorpión es postura equipada desde N2, independiente de las activas. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | PC Guerrero N3; corrección creador |
 | COM-03 | Definido con cifras abiertas | Guerrero nivel 4: Buey, Martillo de la Manada, Cambio de Presa, Réplica Salvaje; Buey, Compás del Cazador, Fijar al Rival y Quebranto de Asta del Especialista. Llevar del ensayo a combate real. | PC Guerrero N4 |
 | COM-04 | Parcial | Mejoras de insignia de cada nivel par; selección/desbloqueo de activas y pasivas por nivel y hasta cinco espacios activos; incremento de estadística en niveles 4 y 7. | PC; M 9.10 |
@@ -78,13 +78,13 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| MAP-01 | Definido, pendiente Godot | Aislamiento visual y transiciones bidireccionales entre cada etapa; puntos de entrada/retorno, fundido y guardado coherentes. Rótulo físico solo entre SubZonas. | Decisión definitiva del creador; GA |
+| MAP-01 | Parcial en Godot | Ramal Caleta (3), Campamento (1), Bastión (5) aislado con pasos bidireccionales, fundido, entradas/retornos y guardado. Rótulos físicos solo entre SubZonas. Resto del mundo continuo pendiente. | Decisión definitiva del creador; GA |
 | MAP-02 | Parcial | Secreto de arbusto implementado en el recorte Godot: desvío en Z, raíces/tierra hundida, hueco y consumible ocultos hasta examinar; recoger, usar y guardar sin duplicados. Faltan separación en 3 etapas y distribución completa de planos. Ver EXPLORACION_BAJIOS.md. | GA; fichas técnicas Bajíos |
 | MAP-03 | Parcial | Puerto Junco 3 etapas: asentamiento civil, servicios, defensas y desenlace; edificios y objetos finales pendientes. | M/ME/GA |
 | MAP-04 | Parcial | Roca/consumible y cofre condicionado implementados en el recorte. Llave por entrega de Levanta las defensas; brazales +1 Defensa aprobados, ocultos hasta abrir. Recibos independientes, equipamiento, compatibilidad y guardado. Faltan separación en 3 etapas, composición y arte finales. Ver COFRE_MARISMAS.md. | ME/GA; decisión del creador |
-| MAP-05 | Parcial | Caleta de las Redes Rotas 3 etapas, amenazas y continuidad hacia Campamento. | GA |
-| MAP-06 | Definido | Campamento del Reflujo 1 etapa y enlace aprobado con el Bastión. | ME/GA |
-| MAP-07 | Definido con acceso abierto | Bastión Sumergido 5 etapas, rescate y desenlace; concretar acceso submarino y encuentros sin inventar arquitectura final. | ME/GA |
+| MAP-05 | Greybox funcional | Caleta de las Redes Rotas, tres etapas aisladas y continuidad hacia Campamento. Entrada desde ribera de Junco al aceptar rescate; sin población de reconocimiento permanente. Composición/arte final pendientes. | GA; corrección creador |
+| MAP-06 | Greybox funcional | Campamento del Reflujo, una etapa; acceso al Bastión con advertencia previa durante La última marea y opción de volver a prepararse. | ME/GA; decisión creador |
+| MAP-07 | Greybox funcional/acceso provisional | Bastión, cinco etapas; rescate en Cautiverio y segunda visita con dos soldados + capitán en Núcleo. Acceso por fundido sin buceo aprobado. Arquitectura final y acceso submarino definitivos pendientes. Ver RECONOCIMIENTO_Y_BASTION.md. | ME/GA; decisión creador |
 | MAP-08 | Parcial | Sendero de los Faros 3 etapas y Gruta opcional, sin convertirla en otra SubZona; diseño final de faros y objetivo/recompensa de gruta abiertos. | ME/GA |
 | MAP-09 | Parcial | Puerto Albor 4 etapas: sectores civiles, muelle, investigación y restauración del comercio. | ME/GA |
 | MAP-10 | Parcial | Cayo de Salcristal 3 etapas: acceso en bote o nado, arena y cinco objetos de misión; revisar bordes, rutas y geometría fuera del recorte. | ME/GA |
@@ -96,7 +96,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
-| MAP-19 | Decisión/revisión | Anexo regional v66 cotejado visualmente: falta mover Albor al noroeste de Junco y Cayo al sur de Albor, ajustando cauce/accesos juntos. Refugio común separado y barca de Albor implementados; Herrería y defensas revisadas. Arquitectura/distribución definitivas y territorios futuros pendientes. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | M; ME reservado; LG; corrección creador |
+| MAP-19 | Pendiente regional | Falta mover Albor al noroeste de Junco y Cayo al sur de Albor, ajustando cauce/accesos juntos. Rama Caleta → Campamento → Bastión implementada con separación técnica, no coordenadas del mapa. Herrería/defensas revisadas. No hay barca de reconocimiento en Albor. | M; ME; LG; corrección creador |
 
 ## Fauna, Anómalos, acompañantes y jefe regional
 

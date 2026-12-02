@@ -65,8 +65,6 @@ func _calcular_altura(ruido: FastNoiseLite, x: float, z: float) -> float:
 	altura = lerpf(altura, 1.66 + detalle * 0.17, llano)
 	var caleta := _zona(punto, TRAZADO.CALETA, Vector2(22, 20))
 	altura = lerpf(altura, 1.13 + detalle * 0.37, caleta)
-	var campamento := _zona(punto, TRAZADO.RESCATE, Vector2(11.0, 10.0))
-	altura = lerpf(altura, 1.46 + detalle * 0.21, campamento)
 	altura = _humedal(punto, altura, detalle)
 	altura = _salida_del_humedal(punto, altura, detalle)
 	altura = _paso_hacia_albor(punto, altura, detalle)

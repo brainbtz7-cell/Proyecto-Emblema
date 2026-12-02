@@ -70,6 +70,8 @@
 [ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque_costero"]
 [ext_resource type="Script" path="res://mundo/edificios/herreria_costera.gd" id="herreria"]
 [ext_resource type="PackedScene" path="res://mundo/salbruma/caleta_de_renegados.tscn" id="recorte_renegados"]
+[ext_resource type="Script" path="res://mundo/salbruma/reconocimiento_de_junco.gd" id="reconocimiento"]
+[ext_resource type="Script" path="res://mundo/salbruma/rama_klaimyr.gd" id="rama_klaimyr"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/arbusto_bajios.tscn" id="secreto_bajios"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/roca_marismas.tscn" id="secreto_marismas"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/cofre_marismas.tscn" id="cofre_marismas"]
@@ -135,6 +137,9 @@ size = Vector3(40, 12, 34)
 
 [sub_resource type="SphereShape3D" id="forma_bote"]
 radius = 1.6
+
+[sub_resource type="BoxShape3D" id="forma_nucleo"]
+size = Vector3(64, 4, 12)
 
 [sub_resource type="BoxShape3D" id="forma_boca_gruta"]
 size = Vector3(3.6, 3.2, 1.2)
@@ -314,7 +319,7 @@ position = Vector3(-2.25, 0, -4.2)
 rotation_degrees = Vector3(0, 138, 0)
 
 [node name="Rescate" type="Node3D" parent="." node_paths=PackedStringArray("jugador", "jefe_de_junco", "poblado")]
-position = Vector3(76, 0.6, -88)
+position = Vector3(3220, 1.25, 0)
 script = ExtResource("32_escorta")
 jugador = NodePath("../Jugador")
 jefe_de_junco = NodePath("../JefePesquero")
@@ -349,7 +354,7 @@ disponible = false
 shape = SubResource("forma_rescate")
 
 [node name="UltimaMarea" type="Area3D" parent="." node_paths=PackedStringArray("terreno")]
-position = Vector3(89, 1.6, 12.5)
+position = Vector3(3580, 1.25, 0)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -357,14 +362,23 @@ script = ExtResource("31_encuentro")
 encargo = ExtResource("29_marea")
 escena_del_rival = ExtResource("34_capitan")
 terreno = NodePath("../Terreno")
+rivales_por_punto = Array[PackedScene]([ExtResource("17_asaltante"), ExtResource("17_asaltante"), ExtResource("34_capitan")])
+nombres_por_punto = PackedStringArray("Soldado Klaimyr", "Soldado Klaimyr", "Capitán Klaimyr")
+solo_ultimo_cuenta = true
 
 [node name="Forma" type="CollisionShape3D" parent="UltimaMarea"]
-shape = SubResource("forma_ataque")
+shape = SubResource("forma_nucleo")
 
 [node name="Rivales" type="Node3D" parent="UltimaMarea"]
 
+[node name="Soldado01" type="Marker3D" parent="UltimaMarea/Rivales"]
+position = Vector3(-8, 0, -1.5)
+
+[node name="Soldado02" type="Marker3D" parent="UltimaMarea/Rivales"]
+position = Vector3(0, 0, 2)
+
 [node name="Capitan" type="Marker3D" parent="UltimaMarea/Rivales"]
-position = Vector3(0, 0, -1.35)
+position = Vector3(8, 0, -1.35)
 rotation_degrees = Vector3(0, 155, 0)
 
 [node name="ManadaOeste" type="Node3D" parent="."]
@@ -387,15 +401,29 @@ separacion = 3.3
 altura_minima = 0.41
 altura_maxima = 9.0
 
-[node name="Asaltantes" type="Node3D" parent="."]
-position = Vector3(700, 0, 0)
-script = ExtResource("15_manada")
-animal = ExtResource("17_asaltante")
-cantidad = 8
-radio = 12.0
-separacion = 4.6
-altura_minima = 0.35
-altura_maxima = 3.0
+[node name="Asaltantes" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
+position = Vector3(74, 0, 29)
+script = ExtResource("reconocimiento")
+encargo = ExtResource("13_derrotas")
+escena_del_rival = ExtResource("17_asaltante")
+terreno = NodePath("../Terreno")
+
+[node name="Puntos" type="Node3D" parent="Asaltantes"]
+
+[node name="Recon01" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(-20, 0, -13)
+[node name="Recon02" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(-12, 0, -16)
+[node name="Recon03" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(-2, 0, -18)
+[node name="Recon04" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(7, 0, -22)
+[node name="Recon05" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(17, 0, -18)
+[node name="Recon06" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(17, 0, -12)
+[node name="Recon07" type="Marker3D" parent="Asaltantes/Puntos"]
+position = Vector3(-25, 0, -2)
 
 [node name="LagartosPoniente" type="Node3D" parent="."]
 position = Vector3(-76, 0, -75)
@@ -530,34 +558,6 @@ rotation_degrees = Vector3(0, 180, 0)
 
 [node name="CaletaRenegados" parent="." instance=ExtResource("recorte_renegados")]
 position = Vector3(700, 0, 0)
-
-[node name="BoteAsaltantes" type="Node3D" parent="." node_paths=PackedStringArray("destino")]
-position = Vector3(110, 1.4, -155)
-script = ExtResource("40_bote")
-destino = NodePath("../CaletaRenegados/Entrada")
-accion = "Viajar al refugio de los asaltantes"
-habilitado_por = ExtResource("13_derrotas")
-
-[node name="Interactuable" type="Area3D" parent="BoteAsaltantes"]
-script = ExtResource("33_interactuar")
-
-[node name="Forma" type="CollisionShape3D" parent="BoteAsaltantes/Interactuable"]
-shape = SubResource("forma_bote")
-
-[node name="RegresoDeAsaltantes" type="Marker3D" parent="."]
-position = Vector3(110, 1.6, -155)
-
-[node name="BoteRegresoAsaltantes" type="Node3D" parent="." node_paths=PackedStringArray("destino")]
-position = Vector3(669, 0.82, 0)
-script = ExtResource("40_bote")
-destino = NodePath("../RegresoDeAsaltantes")
-accion = "Volver al muelle de Albor"
-
-[node name="Interactuable" type="Area3D" parent="BoteRegresoAsaltantes"]
-script = ExtResource("33_interactuar")
-
-[node name="Forma" type="CollisionShape3D" parent="BoteRegresoAsaltantes/Interactuable"]
-shape = SubResource("forma_bote")
 
 [node name="LlegadaAlbor" type="Marker3D" parent="."]
 position = Vector3(108, 1.5, -161)
@@ -710,3 +710,6 @@ terreno = NodePath("../Terreno")
 [node name="CofreMarismas" parent="." node_paths=PackedStringArray("terreno") instance=ExtResource("cofre_marismas")]
 position = Vector3(-50, 0, -106)
 terreno = NodePath("../Terreno")
+
+[node name="RamaKlaimyr" type="Node3D" parent="."]
+script = ExtResource("rama_klaimyr")

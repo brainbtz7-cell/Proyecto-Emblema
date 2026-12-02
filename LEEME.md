@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Recorrido vigente (02/12/2026):** reconocimiento de siete Klaimyr en Junco y dos visitas por Caleta → Campamento → Bastión. Ver RECONOCIMIENTO_Y_BASTION.md y el último apartado de esta guía; reemplazan los accesos históricos de asaltantes.
+
 Base jugable con estilo "pixel 3D": un mundo 3D dibujado en baja resolución y
 ampliado sin suavizado. Hecho en Godot 4.7.
 
@@ -35,7 +37,7 @@ Los controles se cambian en **Proyecto → Configuración del proyecto → Mapa 
 
 Desde la llegada al oeste, seguí el sendero por los Bajíos y cruzá la
 pasarela para llegar a Puerto Junco. El guardia que pide derrotar Klaimyr espera cerca del muelle.
-El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. Los asaltantes comunes se alcanzan en barca desde el muelle de Albor al aceptar Mermar sus filas: el ramal exterior permite llegar sin abrir la ciudad. Mapa y brújula indican la barca y el viaje permite retornar. La Caleta de las Redes Rotas conserva su hito fluvial. El sendero
+El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. Después de entregar lomos, defensas y cuero se habilita Mermar sus filas: siete exploradores aparecen en Junco solo durante esa misión. Mapa y brújula los indican; no vuelven al descansar. Tras la emboscada, aceptar el rescate abre el paso de la ribera a Caleta → Campamento → Bastión. No hay barca de asaltantes en Albor. El sendero
 que sale al noroeste del pueblo lleva a las Marismas del Caparazón.
 
 Con **M** ves el plano del tramo y tu posición. Con **M** o **Esc** volvés
@@ -675,3 +677,13 @@ E → Comprar 1 cuesta 5, Vender 1 paga 2. Solo el curativo existente está admi
 El falso profeta de Albor ahora usa su capucha carmesí, rostro oscuro y ojos rojos, por la referencia aprobada. Se conserva el encuentro y su progreso. El bardo del sombrero púrpura y laúd está preparado con rig y escena de encuentro para Praderas de Piedra; no se adelanta su aparición ni se amplía el mapa. Sus canciones todavía requieren valores definidos.
 
 Para revisar ambos sin alterar la aventura, abrir herramientas/galeria_profeta_bardo.tscn y ejecutar solo esa escena. Fuentes editables y referencias en arte_fuente/profeta_y_bardo; modelos de juego en personajes/modelos/profeta_y_bardo. Ver PROFETA_Y_BARDO.md y las vistas renderizadas de ../ProfetaYBardo.
+
+## Reconocimiento y Bastión · 02/12/2026 · instrucciones vigentes
+
+Esta actualización reemplaza los apartados históricos que mencionan ocho asaltantes permanentes en Caleta o barca desde Albor. Mermar sus filas se acepta después de entregar defensas y cuero; aparecen siete exploradores en Junco y su perímetro, únicamente durante la misión. Entregarla habilita la emboscada de tres duelos consecutivos. Descansar no repone rivales de misión.
+
+Aceptar Rescata al jefe pesquero abre el acceso de la ribera norte a Caleta (tres etapas), Campamento (una) y Bastión (cinco). Cruzá los límites para viajar con fundido: no hace falta E. El jefe espera en Recinto de cautiverio; E lo libera y te acompaña de vuelta a Junco. Entregá el rescate y aceptá La última marea para la segunda visita. Antes de entrar al Bastión desde Campamento se advierte que conviene prepararse; podés cancelar y volver a descansar/equiparte.
+
+En la segunda visita se abre Núcleo de mando: dos soldados y luego el capitán en el combate habitual, sin curarse ni cambiar equipo entre ellos. La victoria final regresa automáticamente a exploración. Continuar conserva soldados vencidos y PV; descansar no los repone. Los rótulos sobre el suelo aparecen solo entre SubZonas, nunca entre sus etapas internas. Acceso temporal aprobado sin buceo; arquitectura greybox, no arte final.
+
+Guía, configuración y límites: RECONOCIMIENTO_Y_BASTION.md. El resto de posiciones regionales todavía requiere reubicar Albor/Cayo junto al cauce.

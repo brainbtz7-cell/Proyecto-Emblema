@@ -17,4 +17,4 @@ cantidad = 7
 entregar_a = "el pescador"
 cierre = "El pescador te entrega un protector de cola. Podés equiparlo desde I → Equipo."
 recompensas_equipo = Array[ExtResource("3_pieza")]([ExtResource("2_cola")])
-requisitos = Array[StringName]([&"puerto_junco_pescador_lomos", &"puerto_junco_guardia_asaltantes"])
+requisitos = Array[StringName]([&"puerto_junco_pescador_lomos"])

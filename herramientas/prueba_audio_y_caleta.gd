@@ -104,15 +104,22 @@ func probar_agua() -> void:
 
 func probar_klaimyr() -> void:
 	var grupo: Node3D = current_scene.get_node("Asaltantes")
-	verificar(grupo.get_child_count()==8,"ocho asaltantes presentes en Caleta")
-	for rival: CharacterBody3D in grupo.get_children():
-		verificar(rival.visible and rival.get_node_or_null("Interactuable")!=null,"Klaimyr visible e interactuable")
-		verificar(rival.global_position.y>.1 and rival.global_position.distance_to(grupo.global_position)<17,"aparición en tierra dentro del recorte separado")
+	verificar(grupo._vivos()==0,"sin reconocimiento antes de su misión")
 	var encargos: Node = root.get_node("Encargos")
+	var antecedentes: Array[Dictionary] = []
+	for id in ["puerto_junco_pescador_lomos","puerto_junco_jefe_defensas","puerto_junco_pescador_cuero"]:
+		var encargo := load("res://encargos/%s.tres"%id) as Encargo
+		antecedentes.append({"id":id,"estado":3,"avance":encargo.cantidad,"elementos":[]})
+	encargos.desde_diccionario({"encargos":antecedentes})
 	encargos.aceptar(MERMAR)
-	var rival: CharacterBody3D = grupo.get_child(0)
+	await fisica(20)
+	verificar(grupo._vivos()==7,"siete exploradores exclusivos de misión en Junco")
+	for rival: CharacterBody3D in grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D):
+		verificar(rival.visible and rival.get_node_or_null("Interactuable")!=null,"Klaimyr visible e interactuable")
+		verificar(rival.global_position.y>.1 and rival.global_position.distance_to(grupo.global_position)<32,"aparición en tierra dentro de Junco")
+	var rival: CharacterBody3D = grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D)[0]
 	rival.set_physics_process(false)
-	var clave: String = rival.clave_de_experiencia
+	var clave: StringName = rival.clave_de_derrota_unica
 	var referencia: WeakRef = weakref(rival)
 	jugador.nivel_de_prueba = 2
 	jugador.teletransportar(punto(Vector2(rival.global_position.x,rival.global_position.z+1.8)))
@@ -130,21 +137,21 @@ func probar_klaimyr() -> void:
 	verificar(interfaz.combate.visible and not interfaz.combate._usando_legado,"E inicia combate v2 desde nivel 2")
 	if interfaz.combate.visible:
 		var entorno: Node3D = interfaz.combate.arena.entorno
-		verificar(entorno.terreno==current_scene.get_node("CaletaRenegados/Terreno") and entorno.nombre=="Refugio de los asaltantes","arena usa el suelo y fondo de la sección separada")
+		verificar(entorno.terreno==current_scene.get_node("Terreno") and entorno.nombre=="Puerto Junco","arena usa el suelo y fondo de Junco")
 		var copia: Node3D = interfaz.combate.arena.modelo_propio
-		verificar(absf(copia.position.y-entorno.altura(copia.position.x,copia.position.z,-99))<.02,"combatiente apoyado sobre el suelo local del refugio")
+		verificar(absf(copia.position.y-entorno.altura(copia.position.x,copia.position.z,-99))<.02,"combatiente apoyado sobre el suelo local de Junco")
 		await foto("02_combate_klaimyr")
 		await terminar_victoria()
 	verificar(not is_instance_valid(referencia.get_ref()),"el derrotado desaparece")
 	verificar(encargos.avance_de(MERMAR)==1,"la victoria cuenta una vez para Mermar sus filas")
-	verificar(grupo._bajas.size()==1 and grupo._bajas.has(int(clave.get_slice(":",1))),"la baja persiste en su punto original")
+	verificar(encargos.contado(MERMAR,clave),"la baja persiste en su punto original")
 	guardado.automatico = true
 	verificar(guardado.guardar() and guardado.cargar(),"guardar y continuar con la baja en archivo temporal")
 	await scene_changed
 	await fisica(35)
 	jugador = current_scene.get_node("Jugador")
 	grupo = current_scene.get_node("Asaltantes")
-	verificar(grupo.get_child_count()==7 and encargos.avance_de(MERMAR)==1,"continuar conserva baja y avance")
+	verificar(grupo._vivos()==6 and encargos.avance_de(MERMAR)==1,"continuar conserva baja y avance")
 	verificar(get_nodes_in_group("ambiente_de_exploracion").size()==1,"continuar conserva un solo ambiente")
 	jugador.teletransportar(current_scene.get_node("DescansoJunco").punto_de_atencion())
 	await fisica(20)
@@ -158,7 +165,7 @@ func probar_klaimyr() -> void:
 		interfaz.dialogo._terminar_de_escribir()
 		interfaz.dialogo._seguir_dialogo()
 		await create_timer(.3).timeout
-	verificar(grupo.get_child_count()==8 and grupo._bajas.is_empty(),"descansar repone los ocho sin duplicados")
+	verificar(grupo._vivos()==6,"descansar no repone a los exploradores de misión")
 	# Los encuentros únicos reutilizan la zona heredada, sin sumar otra conexión o premio.
 	for nombre: String in ["Emboscada","UltimaMarea"]:
 		var encuentro: Node3D = current_scene.get_node(nombre)
@@ -167,7 +174,7 @@ func probar_klaimyr() -> void:
 		verificar(unico.find_children("*","Area3D",false,false).filter(func(n: Node) -> bool:return n.name=="Interactuable").size()==1,"encuentro único reutiliza una sola zona: "+nombre)
 		unico.free()
 	# La agresión original a nivel 1 sigue funcionando sin pulsar E.
-	rival = grupo.get_child(0)
+	rival = grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D)[0]
 	jugador.nivel_de_prueba = 1
 	jugador.teletransportar(punto(Vector2(rival.global_position.x,rival.global_position.z+1.6)))
 	await fisica(25)

@@ -144,15 +144,7 @@ func _marismas() -> void:
 
 
 func _campamento_de_prueba() -> void:
-	_puesto(Vector2(76, -88.35), 0)
-	_cajas(_suelo(Vector2(80.3, -86.4)))
-	_red(_suelo(Vector2(80.8, -90.1)), deg_to_rad(12), true)
-	var cerco := _soporte(_suelo(Vector2(73.2, -89.1)), deg_to_rad(76))
-	for i in 7:
-		var x := float(i - 3) * 0.46
-		var alto := 1.04 + float(i % 3) * 0.075
-		_bloque(cerco, Vector3(x, alto * 0.43, 0), Vector3(0.19, alto, 0.16), _madera_oscura)
-	_bloque(cerco, Vector3(0, 0.67, 0.13), Vector3(3.07, 0.14, 0.11), _madera)
+	# El campamento jugable está en la rama aislada; aquí quedan solo los bordes de la investigación.
 	_roca_en(Vector2(1.1, -48.4), Vector3(3.26, 1.42, 1.62), -0.37)
 	_roca_en(Vector2(6.7, -48.2), Vector3(2.7, 1.55, 2.32), 0.24)
 
@@ -203,16 +195,6 @@ func _puerto_albor() -> void:
 	_pasarela(_suelo(rampa, 0.07), Vector3(101.0, 1.4, -161.0), 3.8, true)
 	_pasarela(Vector3(101.0, 1.4, -161.0), Vector3(111.0, 1.4, -161.0), 3.8, true)
 	_pasarela(Vector3(110.0, 1.4, -169.0), Vector3(110.0, 1.4, -153.0), 2.5, false)
-	# Ramal exterior: deja llegar al muelle sin cruzar el recinto cerrado de Albor.
-	var anterior := _suelo(Vector2(56,-139),.10)
-	for i in range(1,13):
-		var p := Vector2(56+float(i)*4.5,-139)
-		var siguiente := _suelo(p,.10)
-		siguiente.y = maxf(1.4,siguiente.y)
-		_pasarela(anterior,siguiente,2.5,false)
-		anterior = siguiente
-	_pasarela(anterior,Vector3(110,1.4,-153),2.5,false)
-	_cartel_en(Vector2(56,-140),"Muelle · barca de los asaltantes",0)
 	_bote(Vector3(113.0, 0.25, -156.0), 0.2)
 	_bote(Vector3(106.5, 0.25, -166.5), -0.1)
 	_cajas(Vector3(104.5, 1.45, -159.6))

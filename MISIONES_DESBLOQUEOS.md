@@ -1,14 +1,17 @@
 # Misiones: desbloqueos, presentación y partidas anteriores
 
+**Actualización vigente 02/12/2026:** nueva secuencia de Junco por decisión del creador; dos visitas al Bastión, acceso temporal sin buceo, rescate antes del desenlace. Matriz siguiente actualizada. Los apartados fechados anteriores son históricos. Ver RECONOCIMIENTO_Y_BASTION.md.
+
 Revisado el 2026-11-23 contra Documento Maestro v66, apartados 9.1, 9.4, 9.5 y 9.7, y Misiones y Escenarios. Mantiene el recorrido y las mecánicas existentes. Los nombres de los encargos de Junco corresponden a la ficha; los identificadores del guardado se conservan.
 
 ## Puerto Junco
 
 | Momento | Ofertas locales nuevas | Condición |
 | --- | --- | --- |
-| Llegada | Pesca bajo asedio y Mermar sus filas | Primera tanda; se pueden aceptar las dos |
-| Segunda tanda | Levanta las defensas y Equipo para sobrevivir | Entregar los dos encargos anteriores |
-| Investigación | Sospechas en la calma | Entregar defensas y cuero |
+| Llegada | Pesca bajo asedio | Oferta inicial |
+| Preparación | Levanta las defensas y Equipo para sobrevivir | Entregar Pesca bajo asedio |
+| Reconocimiento | Mermar sus filas | Entregar defensas y cuero; siete enemigos solo de misión en Junco |
+| Investigación | Sospechas en la calma | Entregar Mermar sus filas; recomienda curarse antes de la emboscada |
 | Rescate | Rescata al jefe pesquero | Entregar la investigación de la emboscada |
 | Desenlace | La última marea | Entregar el rescate |
 | Continuación | Desenmascara al impostor y primera tanda de Albor | Los siete encargos de Junco entregados |

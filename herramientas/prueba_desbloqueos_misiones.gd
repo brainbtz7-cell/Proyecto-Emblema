@@ -115,8 +115,9 @@ func _correr() -> void:
 	var a := ids("puerto_albor",ALBOR)
 	var impostor: Resource = catalogo.la_voz_desenmascara_al_impostor
 	var montana: Resource = catalogo.la_voz_misterios_de_la_montana
-	matriz("Nueva", [], [j[0],j[1]])
-	matriz("Solo alimento", [j[0]], [j[1]])
+	matriz("Nueva", [], [j[0]])
+	matriz("Solo alimento", [j[0]], [j[2],j[3]])
+	matriz("Reconocimiento", [j[0],j[2],j[3]], [j[1]])
 	matriz("Segunda tanda", j.slice(0,2), [j[2],j[3]])
 	matriz("Solo defensas", j.slice(0,3), [j[3]])
 	matriz("Investigación", j.slice(0,4), [j[4]])
@@ -130,14 +131,14 @@ func _correr() -> void:
 	matriz("Rostro", j + a.slice(0,6), [a[6]])
 	matriz("Albor completo", j + a, [])
 	verificar(encargos.puede_aceptar(montana), "dorada de Albor exige siete entregas")
-	matriz("Última marea aislada", [j[6]], [j[0],j[1]])
+	matriz("Última marea aislada", [j[6]], [j[0]])
 	verificar(not encargos.puede_aceptar(impostor), "último encargo aislado no saltea seis anteriores")
-	matriz("Rostro aislado", [a[6]], [j[0],j[1]])
+	matriz("Rostro aislado", [a[6]], [j[0]])
 	verificar(not encargos.puede_aceptar(montana), "rostro aislado no desbloquea montaña")
-	var pendientes := registros([j[0]])
+	var pendientes := registros([j[0],j[2],j[3]])
 	pendientes.encargos.append({"id":j[1],"estado":2,"avance":7})
 	encargos.desde_diccionario(pendientes)
-	verificar(encargos.estado_de(catalogo[j[2]]) == -1, "objetivo cumplido no reemplaza la entrega")
+	verificar(encargos.estado_de(catalogo[j[4]]) == -1, "objetivo cumplido no reemplaza la entrega")
 	var legado := {"encargos":[{"id":a[5],"estado":1,"avance":1,"elementos":["jefe"]}]}
 	encargos.desde_diccionario(legado)
 	verificar(encargos.estado_de(catalogo[a[5]]) == 1 and encargos.avance_de(catalogo[a[5]]) == 1, "aceptada histórica conserva avance aunque falten antecedentes")
@@ -166,8 +167,9 @@ func _correr() -> void:
 	for nombre in ["JefePesquero","Tablon","HabitanteDeAlbor","Barquero","Pescadora"]:
 		var npc: Node = current_scene.get_node(nombre)
 		verificar(not npc.get_node("Interactuable").disponible and not npc.get_node("Globo").visible, "sin oferta ni globo prematuro: " + nombre)
-	for nombre in ["Pescador","Guardia"]:
+	for nombre in ["Pescador"]:
 		verificar(current_scene.get_node(nombre + "/Globo").visible, "primera tanda: " + nombre)
+	verificar(not current_scene.get_node("Guardia/Globo").visible,"reconocimiento espera las defensas y el equipo")
 	verificar(current_scene.get_node("BloqueoGruta").visible and not current_scene.get_node("BoteAlCayo/Interactuable").disponible, "gruta y bote bloqueados antes de aceptar")
 	current_scene.get_node("JefePesquero")._al_hablar(jugador)
 	verificar(not interfaz.dialogo.abierto, "NPC bloqueado no abre oferta por llamada directa")
@@ -191,13 +193,19 @@ func _correr() -> void:
 	interfaz._cerrar_pausa()
 	await create_timer(.28).timeout
 	await entregar_npc("Pescador")
+	await aceptar_npc("JefePesquero")
+	for i in 3: encargos.contar(catalogo[j[2]].clave_de_conteo)
+	await entregar_npc("JefePesquero")
+	await aceptar_npc("Pescador")
+	for i in 7: encargos.contar(catalogo[j[3]].clave_de_conteo)
+	await entregar_npc("Pescador")
 	await aceptar_npc("Guardia")
 	for i in 7:
 		encargos.contar(catalogo[j[1]].clave_de_conteo)
 	await entregar_npc("Guardia")
-	verificar(current_scene.get_node("JefePesquero/Globo").visible and current_scene.get_node("Pescador/Globo").visible and not current_scene.get_node("Tablon/Globo").visible, "segunda tanda real, sin rescate prematuro")
+	verificar(current_scene.get_node("Guardia/Globo").visible and not current_scene.get_node("Tablon/Globo").visible, "reconocimiento entregado abre investigación, sin rescate prematuro")
 	var xp: float = jugador.progreso.porcentaje
-	verificar(is_equal_approx(xp,12), "entregas siguen otorgando experiencia una sola vez")
+	verificar(is_equal_approx(xp,24), "cuatro entregas siguen otorgando experiencia una sola vez")
 	if DisplayServer.get_name() != "headless":
 		await create_timer(3.6).timeout
 	await foto("03_segunda_tanda")
@@ -216,7 +224,7 @@ func _correr() -> void:
 	await fisica(30)
 	guardado.automatico = false
 	enlazar()
-	verificar(encargos.estado_de(catalogo[j[2]]) == 0 and encargos.estado_de(catalogo[a[0]]) == -1 and is_equal_approx(jugador.progreso.porcentaje,xp), "Continuar restaura tandas y EXP sin adelantos")
+	verificar(encargos.estado_de(catalogo[j[4]]) == 0 and encargos.estado_de(catalogo[a[0]]) == -1 and is_equal_approx(jugador.progreso.porcentaje,xp), "Continuar restaura tandas y EXP sin adelantos")
 	# Una oferta de otra cadena no queda oculta por una anterior bloqueada del mismo tablón.
 	encargos.desde_diccionario(legado)
 	await cuadros()

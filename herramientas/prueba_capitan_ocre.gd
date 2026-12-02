@@ -158,12 +158,21 @@ func correr() -> void:
 	jugador.teletransportar(encuentro.global_position+Vector3(-1,.1,1))
 	jugador.camara.centrar()
 	await fisica(35)
-	verificar(encuentro._rivales.size()==1 and interfaz.combate.visible,"entrada en ribera activa un único capitán y combate")
+	verificar(encuentro._rivales.size()==3 and interfaz.combate.visible,"entrada al núcleo del Bastión activa la secuencia de dos soldados y capitán")
 	if not interfaz.combate.visible:
 		print("CAPITAN_ABORTADO: no comenzó el combate")
 		quit(1)
 		return
-	rival = encuentro._rivales[0]
+	for i in 2:
+		await esperar_panel()
+		var duelo: Control = interfaz.combate
+		duelo.motor.rival.pv = 1
+		duelo.motor.tirar = func(caras: int) -> int: return caras
+		duelo._accion("atacar")
+		var plazo := Time.get_ticks_msec()+10000
+		while encuentro._vencidos.size()<i+1 and Time.get_ticks_msec()<plazo: await process_frame
+		while (not interfaz.combate.visible or interfaz.combate._ocupado) and Time.get_ticks_msec()<plazo: await process_frame
+	rival = encuentro._rivales[2]
 	modelo = rival.get_node("Modelo")
 	verificar(modelo is FiguraCapitanOcre and rival.clave_de_derrota_unica==&"Capitan","aparición de misión usa diseño y clave correctos")
 	var panel: Control = interfaz.combate

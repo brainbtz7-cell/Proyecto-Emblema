@@ -161,9 +161,9 @@ func _correr() -> void:
 	verificar(contar_clave(grupo,clave) == 1, "descanso repone el punto derrotado una vez")
 	await descansar("DescansoJunco")
 	verificar(contar_clave(grupo,clave) == 1, "descanso con vida completa no duplica población")
-	var hostiles: Node3D = current_scene.get_node("Asaltantes")
+	var hostiles: Node3D = current_scene.get_node("ManadaEste")
 	var clave_hostil := await cazar(hostiles)
-	verificar(contar_clave(hostiles,clave_hostil) == 0, "asaltante común retirado tras victoria anterior")
+	verificar(contar_clave(hostiles,clave_hostil) == 0, "fauna común retirada tras victoria anterior")
 	# El acceso a Albor ahora exige las siete entregas; el ciclo de descanso prepara ese estado.
 	var gestor: Node = root.get_node("Encargos")
 	var entregas: Dictionary = gestor.a_diccionario()
@@ -175,7 +175,7 @@ func _correr() -> void:
 	gestor.aceptar(preload("res://encargos/la_voz_desenmascara_al_impostor.tres"))
 	verificar(current_scene.get_node("AccesoAlbor").abierto,"Albor habilitado antes de probar su posada")
 	await descansar("DescansoAlbor")
-	verificar(contar_clave(hostiles,clave_hostil) == 1, "Albor repone enemigos comunes incluso con vida completa")
+	verificar(contar_clave(hostiles,clave_hostil) == 1, "Albor repone fauna común incluso con vida completa")
 	# Cambio de estilo solo en la partida temporal para verificar ambos botones reales.
 	jugador.estilo_de_pelea.entrenar("barbaro")
 	jugador._actualizar_arma_visible()

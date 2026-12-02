@@ -7,7 +7,7 @@ const INTERIOR := preload("res://mundo/edificios/interior_de_taberna.gd")
 
 func _ready() -> void:
 	add_to_group("regiones_de_ambiente")
-	set_meta("nombre_escenario", "Refugio de los asaltantes")
+	set_meta("nombre_escenario", "Caleta de las Redes Rotas")
 	var m := INTERIOR.materiales(Color("bfa77c"), Color("90694b"))
 	var taller := TALLER.new()
 	# Muelle y camino despejado hacia el claro central, con puntos de carga en los bordes.
@@ -25,7 +25,7 @@ func _ready() -> void:
 	for i in 36:
 		var angulo := float(i)/36.0*TAU
 		var p := Vector2(cos(angulo)*30,sin(angulo)*25)
-		if p.x < -20 and absf(p.y)<5: continue
+		if absf(p.x)>20 and absf(p.y)<5: continue
 		var h: float = $Terreno.altura_en(global_position.x+p.x,global_position.z+p.y)
 		for j in 3: taller.bloque(Vector3(p.x+j*.13,h+.5,p.y),Vector3(.06,1,.06),juncos,Vector3(.12*j,0,.1))
 	for p: Vector3 in [Vector3(-12,0,-11),Vector3(6,0,14),Vector3(18,0,-8)]:
@@ -38,7 +38,7 @@ func _ready() -> void:
 	for i in 23:
 		var angulo := float(i)/23.0*TAU
 		var p := Vector2(cos(angulo)*29,sin(angulo)*24)
-		if p.x < -20 and absf(p.y)<5: continue
+		if absf(p.x)>20 and absf(p.y)<5: continue
 		var alto: float = $Terreno.altura_en(global_position.x+p.x,global_position.z+p.y)
 		var tamano := Vector3(azar.randf_range(2,4),azar.randf_range(2,3.4),azar.randf_range(2,4))
 		taller.bloque(Vector3(p.x,alto+tamano.y*.4,p.y),tamano,m.piedra,Vector3(.1,angulo,.1))

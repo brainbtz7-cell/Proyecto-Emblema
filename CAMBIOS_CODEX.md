@@ -405,3 +405,14 @@ Cierre verificado: 23/23 nuevas de modelos, gestos y encuentro preparado; 369/36
 - Cambia la escena grande mundo/salbruma/salbruma.tscn. Sin cambios a project.godot, Documento Maestro, modelos aprobados o remoto. Informe CORRECCIONES_COSTA_Y_COMBATE.md.
 
 Verificación de cierre: importación 0 ERROR/0 WARNING; costa integrada 45/45, audio/salto/fondo 58/58, capitán 36/36, fichas 58/58, desbloqueos 369/369, pasivas/interfaz 25/25, kit 36/36, pasivas 40/40, reglas 36/36, probabilidades 11/11 y habilidades jugables sin fallos. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL true. Sin ventanas ni partida personal. Aviso de cuatro ObjectDB en la herramienta de audio anotado como QA-03 heredado.
+
+## 2026-12-02 · Reconocimiento en Junco y dos incursiones al Bastión
+
+- Decisiones expresas: reconocimiento solo en Junco, dos visitas conservando rescate antes de La última marea y acceso provisional sin buceo. Sustituye la barca de Albor del bloque anterior.
+- Nueva secuencia: lomos → defensas/cuero → siete exploradores de misión → emboscada → rescate → desenlace. Población exacta por avance, sin reposición al descansar; compatible con bajas antiguas sin claves individuales.
+- Ramal greybox Caleta 3 → Campamento 1 → Bastión 5, aislamiento visual, límites bidireccionales automáticos con fundido heredado, entradas seguras y rótulos solo entre SubZonas. Mapa y brújula actualizados; materiales regionales no pisan el suelo civil.
+- Rescate en Cautiverio con regreso acompañado a Junco. Advertencia antes de la segunda entrada al Bastión; Núcleo condicionado a La última marea. Dos soldados → capitán en combate común y sin acciones libres entre ellos; bajas y bloqueo persistentes, sin repetir EXP al continuar. Se cancelan corutinas del mundo anterior al cargar.
+- Se modifica la escena grande mundo/salbruma/salbruma.tscn. Sin project.godot, modelos, paquetes externos, Documento Maestro, partida personal ni remoto. Albor/Cayo y resto del aislamiento regional permanecen pendientes.
+- Informe y pruebas: RECONOCIMIENTO_Y_BASTION.md. Verificación en segundo plano sin ventanas, registros ../ReconocimientoYBastion.
+
+Verificación final: importación de Godot con 0 ERROR/0 WARNING; 745 comprobaciones sin fallos: reconocimiento 57, rama completa 69, asaltantes/retirada 47, audio/caleta 57, capitán 36, ciclo de descanso 40, costa 39 y desbloqueos 400. Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL: true. Sin ventanas ni uso de la partida personal. La herramienta histórica de desbloqueos conserva únicamente el aviso de cuatro ObjectDB al salir (QA-03); las demás ejecuciones finales indicadas y la importación no registran errores/avisos. No se realizó una nueva revisión gráfica manual.

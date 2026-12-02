@@ -1,5 +1,5 @@
 extends SceneTree
-## Caleta y emboscada reales: entrada, retirada, derrota, bajas, continuidad y descanso.
+## Reconocimiento y emboscada: retirada, derrota, bajas únicas y descanso sin reposición de misión.
 const MERMAR := preload("res://encargos/puerto_junco_guardia_asaltantes.tres")
 var jugador: CharacterBody3D
 var interfaz: Node
@@ -49,10 +49,10 @@ func ganar() -> void:
 	panel._atacar.pressed.emit()
 	var limite := Time.get_ticks_msec()+12000
 	while panel.visible and Time.get_ticks_msec()<limite:await process_frame
-	await cuadros()
+	await create_timer(.3).timeout
 	verificar(not panel.visible and not interfaz.ocupada(),"victoria retorna automáticamente")
 func detener_grupo() -> void:
-	for criatura: CharacterBody3D in current_scene.get_node("Asaltantes").get_children():
+	for criatura: CharacterBody3D in current_scene.get_node("Asaltantes").get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D):
 		criatura.set_physics_process(false)
 
 func correr() -> void:
@@ -73,15 +73,20 @@ func correr() -> void:
 	panel = interfaz.combate
 	guardado.automatico = true
 	var encargos: Node = root.get_node("Encargos")
+	var antecedentes: Array[Dictionary] = []
+	for id in ["puerto_junco_pescador_lomos","puerto_junco_jefe_defensas","puerto_junco_pescador_cuero"]:
+		var encargo := load("res://encargos/%s.tres"%id) as Encargo
+		antecedentes.append({"id":id,"estado":3,"avance":encargo.cantidad,"elementos":[]})
+	encargos.desde_diccionario({"encargos":antecedentes})
 	encargos.aceptar(MERMAR)
+	await fisica(20)
 	var grupo: Node3D = current_scene.get_node("Asaltantes")
-	verificar(grupo.get_child_count()==8,"ocho asaltantes en sus puntos existentes")
+	verificar(grupo._vivos()==7,"siete exploradores exclusivos de misión")
 	detener_grupo()
-	for rival: CharacterBody3D in grupo.get_children():
+	for rival: CharacterBody3D in grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D):
 		verificar(rival.ficha_de_combate!=null and rival.ficha_de_combate.nivel==1 and rival.ficha_de_combate.salud==16 and rival.ficha_de_combate.armadura==1,"ficha aprobada presente en campaña")
-	var rival: CharacterBody3D = grupo.get_child(0)
+	var rival: CharacterBody3D = grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D)[0]
 	var clave: String = rival.clave_de_experiencia
-	var diseno: PackedScene = rival.modelo_visual
 	var referencia: WeakRef = weakref(rival)
 	var xp: float = jugador.progreso.porcentaje
 	await abrir(rival)
@@ -95,11 +100,11 @@ func correr() -> void:
 	await foto("retirada_disponible")
 	panel._retirada.pressed.emit()
 	await cuadros(10)
-	verificar(not panel.visible and is_instance_valid(referencia.get_ref()) and grupo.get_child_count()==8,"retirada conserva al enemigo")
+	verificar(not panel.visible and is_instance_valid(referencia.get_ref()) and grupo._vivos()==7,"retirada conserva al enemigo")
 	verificar(jugador.pv_actuales==herida and herida<jugador.salud_maxima(),"retirada conserva heridas reales")
 	var retirado: Dictionary = guardado._leer(ruta)
 	verificar(not retirado.is_empty() and retirado.escenarios[current_scene.scene_file_path].Jugador.pv==herida,"retirada guarda automáticamente los PV restantes")
-	verificar(jugador.progreso.porcentaje==xp and encargos.avance_de(MERMAR)==0 and grupo._bajas.is_empty(),"retirada sin EXP, avance ni baja")
+	verificar(jugador.progreso.porcentaje==xp and encargos.avance_de(MERMAR)==0,"retirada sin EXP, avance ni baja")
 	jugador.pv_actuales = 2 # Solo para comprobar la derrota sin una batalla prolongada.
 	await abrir(rival)
 	panel.motor.tirar = func(caras: int) -> int:return caras
@@ -112,7 +117,7 @@ func correr() -> void:
 	await turno()
 	verificar(panel.motor.jugador.pv==2 and panel.motor.historial.is_empty(),"reintento conserva PV de entrada y reinicia estados")
 	await ganar()
-	verificar(not is_instance_valid(referencia.get_ref()) and encargos.avance_de(MERMAR)==1 and grupo._bajas.size()==1,"victoria registra una baja y un avance")
+	verificar(not is_instance_valid(referencia.get_ref()) and encargos.avance_de(MERMAR)==1 and grupo._vivos()==6,"victoria registra una baja y un avance")
 	verificar(jugador.progreso.porcentaje>xp,"victoria concede EXP")
 	xp = jugador.progreso.porcentaje
 	verificar(guardado.guardar() and guardado.cargar(),"guardar y continuar con baja y EXP")
@@ -121,8 +126,8 @@ func correr() -> void:
 	jugador = current_scene.get_node("Jugador")
 	grupo = current_scene.get_node("Asaltantes")
 	detener_grupo()
-	verificar(grupo.get_child_count()==7 and encargos.avance_de(MERMAR)==1 and is_equal_approx(jugador.progreso.porcentaje,xp),"continuar conserva población, misión y experiencia")
-	verificar(grupo.get_children().all(func(n: Node) -> bool:return n.clave_de_experiencia!=clave),"punto derrotado sigue vacío")
+	verificar(grupo._vivos()==6 and encargos.avance_de(MERMAR)==1 and is_equal_approx(jugador.progreso.porcentaje,xp),"continuar conserva población, misión y experiencia")
+	verificar(grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D).all(func(n: Node) -> bool:return n.clave_de_experiencia!=clave),"punto derrotado sigue vacío")
 	jugador.teletransportar(current_scene.get_node("DescansoJunco").punto_de_atencion())
 	await fisica(22)
 	await tecla(KEY_E)
@@ -135,11 +140,11 @@ func correr() -> void:
 	interfaz.dialogo._seguir_dialogo()
 	await cuadros(12)
 	detener_grupo()
-	verificar(grupo.get_child_count()==8 and grupo._bajas.is_empty() and jugador.pv_actuales==jugador.salud_maxima(),"descanso cura y repone ocho asaltantes sin duplicarlos")
+	verificar(grupo._vivos()==6 and jugador.pv_actuales==jugador.salud_maxima(),"descanso cura y no repone al reconocimiento")
 	var reaparecido: CharacterBody3D
-	for criatura: CharacterBody3D in grupo.get_children():
-		if criatura.clave_de_experiencia==clave:reaparecido = criatura
-	verificar(reaparecido!=null and reaparecido.modelo_visual==diseno and reaparecido.ficha_de_combate.salud==16,"reaparición conserva diseño y ficha")
+	for criatura: CharacterBody3D in grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D):
+		if reaparecido==null:reaparecido = criatura
+	verificar(reaparecido!=null and reaparecido.clave_de_experiencia!=clave and reaparecido.ficha_de_combate.salud==16,"solo quedan otros exploradores con su ficha original")
 	verificar(encargos.avance_de(MERMAR)==1 and is_equal_approx(jugador.progreso.porcentaje,xp),"descansar no duplica avance ni experiencia")
 	# Agresión por nivel: los demás rivales permanecen quietos para aislar este punto.
 	jugador.nivel_de_prueba = 1
@@ -162,17 +167,24 @@ func correr() -> void:
 	var emboscada: Node3D = current_scene.get_node("Emboscada")
 	verificar(encargos.puede_aceptar(emboscada.encargo),"emboscada respeta desbloqueos")
 	encargos.aceptar(emboscada.encargo)
-	emboscada._revelado = true
-	emboscada._desplegar()
-	verificar(emboscada._rivales.size()==3,"emboscada conserva tres rivales")
+	emboscada.revelacion = "" # La advertencia se comprueba en prueba_correcciones_costa.
+	jugador.recuperar_vida()
+	jugador.teletransportar(emboscada.global_position+Vector3(0,.3,1))
 	for i in 3:
+		var limite := Time.get_ticks_msec()+12000
+		while (not panel.visible or panel._ocupado) and Time.get_ticks_msec()<limite:await process_frame
+		verificar(panel.visible and not panel._usando_legado and interfaz.en_secuencia,"emboscada inicia duelo consecutivo en v2")
+		if not panel.visible:break
 		var unico: CharacterBody3D = emboscada._rivales[i]
-		unico.set_physics_process(false)
 		verificar(unico.ficha_de_combate!=null and not unico.clave_de_derrota_unica.is_empty(),"emboscada hereda ficha y conserva clave única")
-		jugador.recuperar_vida()
-		await abrir(unico)
-		await ganar()
+		panel.motor.rival.pv = 1
+		panel.motor.tirar = func(caras: int) -> int:return caras
+		panel._atacar.pressed.emit()
+		limite = Time.get_ticks_msec()+12000
+		while encargos.avance_de(emboscada.encargo)<i+1 and Time.get_ticks_msec()<limite:await process_frame
 		verificar(encargos.avance_de(emboscada.encargo)==i+1,"victoria única suma una vez en emboscada")
+	await create_timer(.4).timeout
+	verificar(not panel.visible and not interfaz.ocupada(),"regresa a explorar únicamente al terminar los tres duelos")
 	await foto("caleta_tras_descanso")
 	guardado.automatico = false
 	for sufijo in ["",".bak",".tmp"]:

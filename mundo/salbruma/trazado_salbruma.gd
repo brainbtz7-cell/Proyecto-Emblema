@@ -11,21 +11,28 @@ const MARISMAS := Vector2(-58.0, -88.0)
 const PUENTE_MARISMAS_SUR := Vector2(-55.0, -77.0)
 const PUENTE_MARISMAS_NORTE := Vector2(-61.0, -99.0)
 const EMBOSCADA := Vector2(0.0, -48.0)
-const RESCATE := Vector2(76.0, -88.0)
-const ULTIMA_MAREA := Vector2(89.0, 12.5)
+const CAMPAMENTO := Vector2(100,-82)
+const BASTION := Vector2(100,-106)
+const RESCATE := BASTION
+const ULTIMA_MAREA := BASTION
 ## Segundo pueblo costero, río arriba, pegado a la orilla del lado de Salbruma.
 const PUERTO_ALBOR := Vector2(84.0, -161.0)
 ## Cayo de Salcristal: isla en el río, separada de las orillas, del lado de Salbruma.
 const CAYO := Vector2(112.0, -186.0)
 const MUELLE_ALBOR := Vector2(110.0, -169.0)
 const MUELLE_CAYO := Vector2(108.0, -180.5)
-const BARCA_ASALTANTES := Vector2(110, -155)
-const ACCESO_MUELLE_ALBOR: Array[Vector2] = [Vector2(56,-151),Vector2(56,-139),Vector2(110,-139),Vector2(110,-153),BARCA_ASALTANTES]
+const RECONOCIMIENTO_JUNCO := Vector2(74, 14)
 ## Coordenada técnica de un recorte independiente; no es su posición en la geografía canónica.
 const RECORTE_RENEGADOS := Vector2(700, 0)
+const NOMBRES_ETAPAS := ["Caleta · Redes abandonadas","Caleta · Estacas de control","Caleta · Mirador de la caleta","Campamento del Reflujo","Bastión · Umbral inundado","Bastión · Corredor de compuertas","Bastión · Patio de acopio","Bastión · Recinto de cautiverio","Bastión · Núcleo de mando"]
 
 static func en_refugio(p: Vector2) -> bool:
-	return p.distance_to(RECORTE_RENEGADOS) < 65.0
+	return etapa_en(p)>=0
+
+static func etapa_en(p: Vector2) -> int:
+	for i in NOMBRES_ETAPAS.size():
+		if p.distance_to(RECORTE_RENEGADOS+Vector2(360*i,0))<65: return i
+	return -1
 ## Entrada de la gruta olvidada, junto al Sendero de los Faros.
 const GRUTA := Vector2(24.0, -147.0)
 ## Sendero de los Faros: a tres cuartos del viaje de Junco a Albor.
@@ -70,9 +77,6 @@ const INVESTIGACION: Array[Vector2] = [
 	Vector2(3, -27), Vector2(5, -36), Vector2(3, -44), EMBOSCADA,
 ]
 
-const HACIA_RESCATE: Array[Vector2] = [
-	CALETA, Vector2(89, -64), Vector2(81, -72), Vector2(76, -79), Vector2(76, -86.5),
-]
 
 
 static func x_del_rio(z: float) -> float:
@@ -97,7 +101,7 @@ static func distancia_a_camino(punto: Vector2) -> float:
 		minf(distancia_a_tramo(punto, RIBERA), distancia_a_tramo(punto, HACIA_MARISMAS))
 	)
 	caminos_principales = minf(caminos_principales, distancia_a_tramo(punto, HACIA_ALBOR))
-	return minf(caminos_principales, minf(distancia_a_tramo(punto, INVESTIGACION), distancia_a_tramo(punto, HACIA_RESCATE)))
+	return minf(caminos_principales, distancia_a_tramo(punto, INVESTIGACION))
 
 
 static func distancia_a_tramo(punto: Vector2, tramo: Array[Vector2]) -> float:
@@ -109,7 +113,7 @@ static func distancia_a_tramo(punto: Vector2, tramo: Array[Vector2]) -> float:
 
 ## Comparte la ubicación mostrada por el mapa y las arenas.
 static func nombre_en(posicion: Vector2, radio_albor := 28.0, margen_faros := 24.0) -> String:
-	if en_refugio(posicion): return "Refugio de los asaltantes"
+	if en_refugio(posicion): return NOMBRES_ETAPAS[etapa_en(posicion)]
 	if ((posicion - CAYO) / Vector2(15.0, 11.0)).length_squared() < 1.0:
 		return "Cayo de Salcristal"
 	if posicion.distance_squared_to(PUERTO_ALBOR) < radio_albor * radio_albor:

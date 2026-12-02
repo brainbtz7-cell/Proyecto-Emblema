@@ -1,5 +1,7 @@
 # Agua por proximidad y encuentros Klaimyr
 
+**Decisión posterior vigente · 02/12/2026:** se sustituye la barca de Albor y la población permanente: siete exploradores aparecen solo para Mermar sus filas dentro de Junco, sin reposición por descanso. Caleta → Campamento → Bastión forman el recorrido del rescate y una segunda visita de dos soldados + capitán. Acceso provisional sin buceo. Ver RECONOCIMIENTO_Y_BASTION.md; lo siguiente conserva el antecedente histórico y las demás correcciones.
+
 **Actualización 02/12:** olas −40 dB, alcance 7 m, viento −38 dB, distancia anclada al suelo durante saltos y pasos propios con ganancia estable. Asaltantes en sección separada por barca de Albor. Ver CORRECCIONES_COSTA_Y_COMBATE.md; los valores y ubicaciones de este informe del 28/11 son históricos.
 
 28/11/2026. Retomada del pedido pendiente: bajar el ruido del agua, hacerlo depender de la cercanía y comprobar por qué no se encontraban los Klaimyr. No se modificó el Documento Maestro ni se incorporaron assets externos.

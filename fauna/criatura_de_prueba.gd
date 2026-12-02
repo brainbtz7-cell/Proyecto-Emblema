@@ -17,6 +17,8 @@ extends CharacterBody3D
 @export var derrota_que_cuenta: StringName
 ## Para oponentes de un encargo que se cuentan una sola vez.
 @export var clave_de_derrota_unica: StringName
+## Un encuentro de misión no se considera fauna repetible para la experiencia.
+@export var encuentro_unico := false
 
 @export_group("Fauna Anómala")
 ## Lo decide la manada al hacerlo aparecer (ver nucleo/fauna_anomala.gd).
@@ -159,9 +161,10 @@ func _buscar_rival() -> void:
 			return
 
 
-func entrar_en_combate(jugador: Jugador, encadenado := false) -> void:
+func entrar_en_combate(jugador: Jugador, encadenado := false) -> bool:
+	if not is_inside_tree() or not is_instance_valid(jugador) or not jugador.is_inside_tree(): return false
 	if _en_combate or Interfaz.ocupada(encadenado):
-		return
+		return false
 	_en_combate = true
 	velocity = Vector3.ZERO
 	var rival := jugador.global_position - global_position
@@ -174,17 +177,18 @@ func entrar_en_combate(jugador: Jugador, encadenado := false) -> void:
 		estilo_de_combate, limite_de_turnos, ficha_de_combate, {
 			"encadenado": encadenado,
 			"nivel": ficha_de_combate.nivel if ficha_de_combate != null else maxi(1, nivel_hostil),
-			"repetible": nivel_hostil == 0 and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
+			"repetible": not encuentro_unico and nivel_hostil == 0 and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
 			"anomalo": anomala, "clave": clave_de_experiencia if not clave_de_experiencia.is_empty() else str(get_path()),
 			"incluido_en_hito": experiencia_incluida_en_hito,
 		}
 	)
 	var victoria: bool = await Interfaz.combate.terminado
+	if not is_inside_tree(): return false
 	if is_instance_valid(jugador):
 		jugador.camara.restaurar_exploracion()
 	_en_combate = false
 	if not victoria:
-		return
+		return false
 	hide()
 	if get_parent() is Manada:
 		(get_parent() as Manada).registrar_derrota(clave_de_experiencia)
@@ -203,3 +207,4 @@ func entrar_en_combate(jugador: Jugador, encadenado := false) -> void:
 		efecto.global_position = global_position + Vector3.UP * 0.6
 	Guardado.solicitar_guardado()
 	queue_free()
+	return true

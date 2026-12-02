@@ -22,7 +22,7 @@ const SENDERO := Color("e9cca4")
 const POSICION := Color("adf4f0")
 const OTROS_DESTINOS := {
 	&"puerto_junco_pescador_lomos": TRAZADO.BAJIOS,
-	&"puerto_junco_guardia_asaltantes": TRAZADO.BARCA_ASALTANTES,
+	&"puerto_junco_guardia_asaltantes": TRAZADO.RECONOCIMIENTO_JUNCO,
 	&"puerto_junco_pescador_cuero": TRAZADO.MARISMAS,
 }
 
@@ -105,9 +105,11 @@ func _process(_delta: float) -> void:
 
 func _actualizar_ubicacion() -> void:
 	var posicion := Vector2(jugador.global_position.x, jugador.global_position.z)
-	var lugar := TRAZADO.nombre_en(posicion, radio_de_puerto_albor, margen_del_sendero_de_los_faros)
+	var region := Suelo.region_en(jugador,jugador.global_position)
+	var aislada := region!=null and region.is_in_group("regiones_de_ambiente")
+	var lugar := str(region.get_meta("nombre_escenario","Etapa")) if aislada else TRAZADO.nombre_en(posicion, radio_de_puerto_albor, margen_del_sendero_de_los_faros)
 	var primer_paso := "Abrí el plano para orientarte."
-	if TRAZADO.en_refugio(posicion): primer_paso = "La barca de la entrada te devuelve al muelle de Albor."
+	if aislada: primer_paso = "El paso del oeste vuelve; el del este continúa. El mapa regional está al salir de la Caleta."
 	if lugar == "Cayo de Salcristal":
 		primer_paso = "El bote del muelle vuelve a Puerto Albor."
 	elif lugar == "Puerto Albor":
@@ -160,7 +162,8 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.037, 0.058, 0.070, 0.72))
 	draw_set_transform(_origen_del_panel(), 0.0, Vector2.ONE * _escala())
 	draw_style_box(get_theme_stylebox(&"panel", &"PanelContainer"), Rect2(Vector2.ZERO, PANEL))
-	if TRAZADO.en_refugio(Vector2(jugador.global_position.x,jugador.global_position.z)):
+	var region := Suelo.region_en(jugador,jugador.global_position)
+	if region!=null and region.is_in_group("regiones_de_ambiente"):
 		preload("res://interfaz/plano_del_refugio.gd").dibujar(self,jugador,LAMINA,PIXEL)
 		_dibujar_contexto()
 		return
@@ -175,12 +178,13 @@ func _draw() -> void:
 	_pintar_camino(TRAZADO.HACIA_ALBOR, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.CAMINO, SENDERO, 3.2)
 	_pintar_camino(TRAZADO.RIBERA, SENDERO, 3.2)
-	_pintar_camino(TRAZADO.ACCESO_MUELLE_ALBOR, SENDERO, 2.7)
 
 	_rotulo(TRAZADO.LLEGADA, Vector2(-21, 34), "Llegada", 20, &"llegada")
 	_rotulo(TRAZADO.BAJIOS, Vector2(-73, 42), "Bajíos de Salbruma", 20, &"bajios")
 	_rotulo(TRAZADO.PUERTO, Vector2(-54, 42), "PUERTO JUNCO", 20, &"pueblo")
 	_rotulo(TRAZADO.CALETA, Vector2(-185, -20), "Caleta de las Redes Rotas", 20, &"caleta")
+	_rotulo(TRAZADO.CAMPAMENTO,Vector2(-190,-8),"Campamento del Reflujo",20,&"caleta")
+	_rotulo(TRAZADO.BASTION,Vector2(-170,-8),"Bastión Sumergido",20,&"caleta")
 	_rotulo(TRAZADO.MARISMAS, Vector2(-112, -25), "Marismas del Caparazón", 20, &"bajios")
 	_rotulo(TRAZADO.FAROS, Vector2(-91, 38), "Sendero de los Faros", 20)
 	_rotulo(TRAZADO.PUERTO_ALBOR, Vector2(17, -13), "PUERTO ALBOR", 20, &"pueblo")
@@ -326,7 +330,7 @@ func _dibujar_encargos() -> void:
 		elif OTROS_DESTINOS.has(encargo.id):
 			_diamante(_en_plano(OTROS_DESTINOS[encargo.id]) + Vector2(14, -13))
 			if encargo.id == &"puerto_junco_guardia_asaltantes":
-				_rotulo(TRAZADO.BARCA_ASALTANTES,Vector2(-85,50),"Barca · asaltantes",20)
+				_rotulo(TRAZADO.RECONOCIMIENTO_JUNCO,Vector2(-150,-35),"Reconocimiento en Junco",20)
 	if volver_a_junco:
 		_diamante(_en_plano(TRAZADO.PUERTO) + Vector2(14, -13))
 	for defensa in get_tree().get_nodes_in_group(&"defensas_de_junco"):
@@ -340,13 +344,12 @@ func _dibujar_tercera_tanda() -> void:
 		_pintar_camino(TRAZADO.INVESTIGACION, SENDERO, 2.7)
 		_rotulo(TRAZADO.EMBOSCADA, Vector2(-185, -22), "Punto de investigación", 20, &"encargo")
 	if Encargos.estado_de(RESCATE) == Encargos.Estado.ACTIVO:
-		_pintar_camino(TRAZADO.HACIA_RESCATE, SENDERO, 2.7)
 		if not Encargos.contado(RESCATE, &"liberar"):
-			_rotulo(TRAZADO.RESCATE, Vector2(-93, -20), "Zona de rescate", 20, &"encargo")
+			_rotulo(TRAZADO.CALETA, Vector2(-220,35), "Acceso al rescate · Bastión", 20, &"encargo")
 		else:
 			_diamante(_en_plano(TRAZADO.PUERTO) + Vector2(14, -13))
 	if Encargos.estado_de(MAREA) == Encargos.Estado.ACTIVO:
-		_rotulo(TRAZADO.ULTIMA_MAREA, Vector2(-157, -18), "Capitán Klaimyr", 20, &"encargo")
+		_rotulo(TRAZADO.CALETA, Vector2(-220,35), "Acceso al capitán · Bastión", 20, &"encargo")
 
 
 func _diamante(punto: Vector2) -> void:

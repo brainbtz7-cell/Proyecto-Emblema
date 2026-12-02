@@ -64,7 +64,7 @@ func _draw() -> void:
 	if is_instance_valid(jugador) and jugador.is_inside_tree():
 		var origen := Vector2(jugador.global_position.x, jugador.global_position.z)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn":
-			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR, TRAZADO.ACCESO_MUELLE_ALBOR]:
+			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR]:
 				for i in range(1, camino.size()):
 					var a: Vector2 = camino[i - 1]
 					var b: Vector2 = camino[i]
@@ -73,7 +73,7 @@ func _draw() -> void:
 						var local := a.lerp(b, float(n) / pasos) - origen
 						if local.length() < radio_mundo - 2.0:
 							draw_circle(_punto(local), 1.6, Color(.91, .78, .52, .82))
-		for grupo in get_tree().get_nodes_in_group("manadas"):
+		for grupo in get_tree().get_nodes_in_group("manadas") + get_tree().get_nodes_in_group("reconocimiento_de_junco"):
 			for animal: Node3D in grupo.get_children():
 				if not animal is CharacterBody3D or not animal.is_inside_tree() or animal.is_queued_for_deletion():
 					continue
@@ -81,6 +81,7 @@ func _draw() -> void:
 				if local.length() < radio_mundo - 2.0:
 					draw_circle(_punto(local), 2.3, Color("d88569") if int(animal.get("nivel_hostil")) > 0 else Color("d8d4b0"))
 		for persona: Node3D in get_tree().get_nodes_in_group("personajes_con_nombre"):
+			if not persona.is_visible_in_tree(): continue
 			if persona.is_in_group("puntos_descanso"):
 				continue
 			var local := Vector2(persona.global_position.x, persona.global_position.z) - origen
@@ -93,11 +94,11 @@ func _draw() -> void:
 				draw_line(centro_descanso - Vector2(4,0), centro_descanso + Vector2(4,0), Color("9cdbbd"), 2)
 				draw_line(centro_descanso - Vector2(0,4), centro_descanso + Vector2(0,4), Color("9cdbbd"), 2)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn" and Encargos.estado_de(preload("res://encargos/puerto_junco_guardia_asaltantes.tres")) == Encargos.Estado.ACTIVO:
-			var hacia_caleta: Vector2 = TRAZADO.BARCA_ASALTANTES - origen
+			var hacia_caleta: Vector2 = TRAZADO.RECONOCIMIENTO_JUNCO - origen
 			var punto_caleta := _punto(hacia_caleta.limit_length(radio_mundo - 4))
 			if not TRAZADO.en_refugio(origen):
 				draw_circle(punto_caleta,5,Color("e2a25d"))
-				draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Barca",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
+				draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Junco",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
 		var modelo := jugador.get_node_or_null("Modelo") as Node3D
 		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
 		var punta := Vector2(-sin(giro), -cos(giro))
