@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://mundo/secretos/cofre_marismas.tscn" id="base"]
+[ext_resource type="Resource" path="res://objetos/consumibles/curacion_prueba.tres" id="curativo"]
+[node name="CofreBajios" instance=ExtResource("base")]
+clave = "bajios_cofre_01"
+requiere_llave = false
+llave_requerida = null
+pieza = null
+recompensa = ExtResource("curativo")
+desvio = Array[Vector2]([Vector2(-7,-10),Vector2(-4,-5),Vector2(0,1)])

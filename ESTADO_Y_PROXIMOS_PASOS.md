@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-02. La composición regional sigue en revisión: el esquema aprobado y su estado de implementación están al final de este archivo. Estado técnico de geografía en REUBICACION_REGIONAL_SALBRUMA.md y del reconocimiento/Bastión en RECONOCIMIENTO_Y_BASTION.md y al final de este archivo; los apartados anteriores registran el desarrollo histórico.
+Actualizado: 2026-12-03. Estado vigente: REDISENO_DE_RECORRIDOS_SALBRUMA.md y el cierre de este archivo. Los bloques anteriores conservan el historial; la nueva composición queda para revisión visual del creador.
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 
@@ -488,3 +488,13 @@ Esquema acordado: Inicio/Bajíos → Junco con Uscita durante el recorrido; Junc
 Corrección inmediata solicitada: la misión del Cayo pedía cinco y había seis Krabchio configurados; ahora pide SIETE y su población es de SIETE. Ofertas/contador coinciden. No se reinician misiones cumplidas/entregadas ni se repiten premios; una activa con cinco conserva 5/7. Se conservan bajas y reposición por descanso. Escena grande salbruma.tscn solo cambia cantidad 6→7 en Krabchios; sin reubicaciones, modelos, reglas de combate, Documento Maestro, partida personal o remoto. Pruebas sin ventanas.
 
 Verificado sin ventanas: misión y diálogo piden siete, siete apariciones reales, siete combates hasta 7/7 y entrega correcta, guardado parcial y estados históricos 5/7–cumplido–entregado conservados. Primera tanda de Albor y gruta completas, salida 0. Importación 0 ERROR/0 WARNING; movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL true. Registros ../KrabchioSiete. Aviso ObjectDB heredado al cerrar las herramientas históricas de Albor y movimiento (QA-03), sin errores de scripts/recursos.
+
+## Rediseño de recorridos aplicado · 02/12/2026
+
+El creador autorizó aplicar el esquema completo acordado. Inicio/Bajíos más compacto hasta Junco con Uscita y cofre curativo sin llave; Marismas más al oeste de Junco, Faros/Gruta interiores antes de Albor con Uscita y Escariones; cofre de Marismas/llave/brazales y siete Krabchio conservados. Bote del muelle de Junco a Caleta y retorno por E; ramal separado y dos visitas al Bastión, advertencias y cadena soldados/capitán conservadas.
+
+Se conecta Albor con un primer tramo de Praderas, encuentro del Bardo y aproximación al Paso de los Vientos; admisión por las siete entregas de Albor. Bardo acepta/pospone y acompaña con persistencia. Riscabruna, su contenido y las canciones siguen pendientes. No se declara construida la región montañosa completa ni las tres etapas finales de Praderas; esta entrega incorpora su conexión y encuentro.
+
+Informe REDISENO_DE_RECORRIDOS_SALBRUMA.md. Terreno, senderos, pasarelas, muelles, mapa y brújula coordinados; movimiento/cámara/combatientes se conservan. Revisión geográfica 2 para continuar partidas de ambos trazados anteriores sin duplicar premios. Pruebas sin ventanas; fuente/modelos aprobados, project.godot, Documento Maestro, partida personal y remoto intactos. Se modifica la escena grande salbruma.tscn.
+
+Cierre verificado el 03/12/2026: importación final 0 ERROR/0 WARNING; 689 comprobaciones sin fallos: rediseño/recorridos/cofre/Bardo/guardado 76, cofre de Marismas 44, reconocimiento 57, dos visitas al Bastión 69, desbloqueos 400 y vida/equipo/natación al Cayo 43. Primera tanda de Albor con siete Krabchio y gruta, investigación completa hasta el profeta, movimiento/cámara/agua y encargo Uscita aprobados con salida 0; ENCARGO_V2_FINAL true. Recorridos costeros, desvío de gruta, acceso al muelle y camino del Bardo probados físicamente sin salto o nado obligatorio. Plano calculado con el terreno actual inspeccionado en ../RedisenoSalbruma/Mapa_Salbruma_Redisenado.png; no se presenta como captura de cámara. Todas las pruebas sin ventanas y con partidas temporales. Avisos ObjectDB heredados en algunas herramientas históricas (QA-03), sin errores de scripts/recursos en registros finales. Sin cambios a la partida personal o publicación remota.

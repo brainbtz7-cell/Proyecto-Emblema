@@ -31,6 +31,18 @@ func mover(d: Vector3) -> void:
 	Input.action_press("mover_atras",maxf(0,d.z))
 	Input.action_press("mover_adelante",maxf(0,-d.z))
 func iniciar_paso(paso: Node3D) -> void:
+	if not paso.has_node("Limite"):
+		jugador.teletransportar(paso.global_position+Vector3(0,.15,1.1))
+		await fisica(15)
+		await create_timer(.25).timeout
+		for presionado in [true,false]:
+			var e := InputEventKey.new()
+			e.physical_keycode = KEY_E
+			e.keycode = KEY_E
+			e.pressed = presionado
+			Input.parse_input_event(e)
+			await cuadros(3)
+		return
 	jugador.camara.rotation.y = 0
 	jugador.teletransportar(paso.global_position+paso.global_basis.z*3+Vector3.UP*.12)
 	await fisica(12)

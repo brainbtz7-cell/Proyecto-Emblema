@@ -1,5 +1,7 @@
 # Reubicación regional de Salbruma
 
+**Actualización vigente 02/12:** el rediseño acordado ya está aplicado en REDISENO_DE_RECORRIDOS_SALBRUMA.md. Reemplaza las posiciones anteriores y el acceso a pie de Junco a Caleta: ahora se embarca en el muelle. Se conservan claves, premios y las dos visitas al Bastión.
+
 02/12/2026. Implementación autorizada por el creador a partir del mapa original del Acto 1, anexo del Maestro v66, ya cotejado en CorreccionesCostaCombate. Se modifica la geografía de trabajo del recorrido existente, sin ampliar hacia Riscabruna ni cambiar el Documento Maestro.
 
 ## Disposición vigente

@@ -2,6 +2,8 @@
 extends "res://mundo/secretos/hallazgo_oculto.gd"
 ## Llave poseída por el jugador; sin configuración el cofre permanece cerrado.
 @export var llave_requerida: Llave
+## Un cofre de camino puede abrirse sin llave y usar la recompensa consumible heredada.
+@export var requiere_llave := true
 ## Pieza que se entrega sin equiparla automáticamente.
 @export var pieza: PiezaArmadura
 ## Escala de referencia del modelo original.
@@ -22,7 +24,7 @@ func _ready() -> void:
 		_jugador.equipo.cambiado.connect(_actualizar)
 
 func _tiene_llave(jugador: Node3D) -> bool:
-	return is_instance_valid(jugador) and llave_requerida!=null and jugador.llaves.tiene(llave_requerida.id)
+	return is_instance_valid(jugador) and (not requiere_llave or (llave_requerida!=null and jugador.llaves.tiene(llave_requerida.id)))
 
 func _interactuar(jugador: Node3D) -> void:
 	if not _puede_interactuar(jugador):return
@@ -43,19 +45,20 @@ func _posar_cubierta() -> void:
 	_figura.mostrar_abierto(revelado)
 
 func _recogido(jugador: Node3D) -> bool:
-	return is_instance_valid(jugador) and jugador.equipo.recogido(clave)
+	return is_instance_valid(jugador) and jugador.equipo.recogido(clave) if pieza else super._recogido(jugador)
 
 func _entregar(jugador: Node3D) -> bool:
-	return pieza!=null and _tiene_llave(jugador) and jugador.equipo.recibir(pieza.id,cantidad,clave)
+	if not _tiene_llave(jugador): return false
+	return jugador.equipo.recibir(pieza.id,cantidad,clave) if pieza else super._entregar(jugador)
 
 func _tiene_recompensa() -> bool:
-	return pieza!=null
+	return pieza!=null or super._tiene_recompensa()
 
 func _nombre_recompensa() -> String:
-	return pieza.nombre if pieza!=null else "objeto"
+	return pieza.nombre if pieza else super._nombre_recompensa()
 
 func _destino_recompensa() -> String:
-	return "Equipo"
+	return "Equipo" if pieza else super._destino_recompensa()
 
 func _generar_visual() -> void:
 	var visual: Node3D = $Visual
@@ -88,10 +91,10 @@ func _generar_visual() -> void:
 	_hueco = _malla(visual,"InteriorAbierto",interior,_material("3a3930"),Vector3(0,alto+tamano_cofre.y*.10,0))
 	_hueco.visible = false
 	_premio = Node3D.new()
-	_premio.name = "BrazalesOcultos"
+	_premio.name = "BrazalesOcultos" if pieza else "CurativoOculto"
 	_premio.position.y = alto+tamano_cofre.y*.32
 	visual.add_child(_premio)
-	for x in [-.2,.2]:
+	for x in ([-.2,.2] if pieza else []):
 		var brazal := TorusMesh.new()
 		brazal.inner_radius = .08
 		brazal.outer_radius = .13
@@ -100,6 +103,11 @@ func _generar_visual() -> void:
 		var vista := _malla(_premio,"Brazal",brazal,metal,Vector3(x,0,0))
 		vista.scale.y = 2.2
 		vista.rotation.x = PI*.5
+	if not pieza:
+		var frasco := SphereMesh.new()
+		frasco.radius = .13
+		frasco.height = .3
+		_malla(_premio,"Curativo",frasco,_material("ba8860"),Vector3.ZERO)
 	_premio.visible = false
 	var forma_cuerpo: CollisionShape3D = $CuerpoDelCofre/Forma
 	var cuerpo := BoxShape3D.new()

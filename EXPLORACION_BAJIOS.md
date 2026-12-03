@@ -1,5 +1,7 @@
 # Primer hallazgo útil de Bajíos
 
+**Actualización vigente 02/12:** el rediseño acordado ya está aplicado en REDISENO_DE_RECORRIDOS_SALBRUMA.md. Reemplaza las posiciones anteriores y el acceso a pie de Junco a Caleta: ahora se embarca en el muelle. Se conservan claves, premios y las dos visitas al Bastión.
+
 30/11/2026. El creador aprobó empezar por el arbusto documentado, un consumible de curación y el ciclo explorar → descubrir → recoger → usar. Se adapta al mapa Godot existente. No se amplía hacia Marismas ni se cierra la separación pendiente de etapas.
 
 ## Probar

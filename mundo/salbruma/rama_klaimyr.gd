@@ -7,6 +7,9 @@ const MAREA := preload("res://encargos/puerto_junco_ultima_marea.tres")
 ## Separación técnica superior al alcance de la niebla; no son distancias del mapa regional.
 @export var separacion := 360.0
 @export var origen := Vector3(700,0,0)
+## Embarque y retorno dentro del muelle existente de Junco.
+@export var embarque := Vector3(111,1.4,33.5)
+@export var retorno := Vector3(108,1.55,27)
 var etapas: Array[Node3D] = []
 var entradas_oeste: Array[Marker3D] = []
 var entradas_este: Array[Marker3D] = []
@@ -34,17 +37,16 @@ func _ready() -> void:
 		etapa.set_meta("etapa_final",i==nombres.size()-1)
 		entradas_oeste.append(_entrada(etapa,"EntradaOeste",Vector3(-25,1.5,0),-PI*.5))
 		entradas_este.append(_entrada(etapa,"EntradaEste",Vector3(25,1.5,0),PI*.5))
-	var regreso := _entrada(self,"RegresoCaleta",Vector3(95,0,-51),0)
-	regreso.position.y = mundo.get_node("Terreno").altura_en(95,-51)+.15
-	acceso_caleta = _paso(self,"AccesoCaleta",Vector3(95,0,-57),0,entradas_oeste[0],"Caleta de las Redes Rotas",true)
-	acceso_caleta.position.y = mundo.get_node("Terreno").altura_en(95,-57)
-	acceso_caleta.set("habilitado_por",RESCATE)
-	acceso_caleta.call("_actualizar")
+	var regreso := _entrada(self,"RegresoCaleta",retorno,0)
+	acceso_caleta = _bote(self,"AccesoCaleta",embarque,entradas_oeste[0],"Caleta de las Redes Rotas",RESCATE)
 	for i in etapas.size():
 		var oeste: Node3D = regreso if i==0 else entradas_este[i-1]
 		var cambia_oeste := i in [0,3,4]
 		var titulo_oeste := "Puerto Junco" if i==0 else "Caleta de las Redes Rotas" if i==3 else "Campamento del Reflujo"
-		_paso(etapas[i],"SalidaOeste",Vector3(-32,1.25,0),PI*.5,oeste,titulo_oeste,cambia_oeste)
+		if i==0:
+			_bote(etapas[i],"SalidaOeste",Vector3(-27,1.4,0),regreso,"Puerto Junco")
+		else:
+			_paso(etapas[i],"SalidaOeste",Vector3(-32,1.25,0),PI*.5,oeste,titulo_oeste,cambia_oeste)
 		if i==etapas.size()-1: continue
 		var cambia_este := i in [2,3]
 		var titulo_este := "Campamento del Reflujo" if i==2 else "Bastión Sumergido"
@@ -72,6 +74,32 @@ func _entrada(padre: Node3D, nombre: String, punto: Vector3, giro: float) -> Mar
 	entrada.rotation.y = giro
 	padre.add_child(entrada)
 	return entrada
+
+func _bote(padre: Node3D,nombre: String,punto: Vector3,destino: Node3D,titulo: String,encargo: Encargo = null) -> BoteDeViaje:
+	var bote := BoteDeViaje.new()
+	bote.name = nombre
+	bote.destino = destino
+	bote.accion = "Embarcar · "+titulo
+	bote.habilitado_por = encargo
+	bote.position = punto
+	var zona := Interactuable.new()
+	zona.name = "Interactuable"
+	var forma := CollisionShape3D.new()
+	var esfera := SphereShape3D.new()
+	esfera.radius = 1.6
+	forma.shape = esfera
+	zona.add_child(forma)
+	bote.add_child(zona)
+	var rotulo := Label3D.new()
+	rotulo.name = "DestinoEnSuelo"
+	rotulo.text = titulo.to_upper()
+	rotulo.rotation_degrees.x = -90
+	rotulo.pixel_size = .0045
+	rotulo.font_size = 40
+	rotulo.position = Vector3(0,.08,-2.4)
+	bote.add_child(rotulo)
+	padre.add_child(bote)
+	return bote
 
 func _paso(padre: Node3D,nombre: String,punto: Vector3,giro: float,destino: Node3D,titulo: String,rotulo: bool) -> Node3D:
 	var paso := PASO.new() as BoteDeViaje

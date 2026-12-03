@@ -73,8 +73,8 @@ func _puerto() -> void:
 	_casa(Vector2(91, 34), Vector2(5.2, 4.4), 2.6, deg_to_rad(-13), _verde, _teja_oscura)
 
 	var rampa := Vector2(91.0, 27.0)
-	_pasarela(_suelo(rampa, 0.07), Vector3(100.0, 1.4, 27.0), 4.1, true)
-	_pasarela(Vector3(100.0, 1.4, 27.0), Vector3(112.5, 1.4, 27.0), 4.1, true)
+	_pasarela(_suelo(rampa, -0.03), Vector3(100.0, 1.4, 27.0), 4.1, true)
+	_pasarela(Vector3(100.0, 1.4, 27.0), Vector3(112.5, 1.4, 27.0), 4.1, false)
 	_pasarela(Vector3(111.0, 1.4, 18.0), Vector3(111.0, 1.4, 37.0), 2.65, false)
 	_bote(Vector3(114.0, 0.25, 21.8), 0.12)
 	_bote(Vector3(106.5, 0.25, 35.4), -0.16)
@@ -91,73 +91,65 @@ func _puerto() -> void:
 
 
 func _bajios() -> void:
-	var laja := Vector2(-38.5, 28.5)
-	var otra_orilla := Vector2(-17.5, 20)
-	_pasarela(_suelo(laja, 0.10), _suelo(otra_orilla, 0.10), 2.7, true)
-	_cartel_en(Vector2(-55.6, 29.4), "Bajíos de Salbruma", deg_to_rad(-54))
-	_plantar_juncos(Vector2(-46, 12), 10.0, 7)
-	_plantar_juncos(Vector2(-28, 23), 11.0, 28)
+	var laja := Vector2(4,25)
+	var otra_orilla := Vector2(28,25)
+	_pasarela(_suelo(laja, -0.03), _suelo(otra_orilla, -0.03), 2.7, true)
+	_cartel_en(Vector2(2.92984, 29.4), "Bajíos de Salbruma", deg_to_rad(-54))
+	_plantar_juncos(Vector2(7.40314, 12), 10.0, 7)
+	_plantar_juncos(Vector2(15.7906, 23), 11.0, 28)
 	_plantar_juncos(Vector2(4, 8), 15.0, 64)
 	_plantar_juncos(Vector2(38, -5), 13.0, 82)
 
-	_roca_en(Vector2(-133.4, 19.8), Vector3(3.7, 2.9, 3.1), 0.46)
-	_roca_en(Vector2(-135.1, 30.1), Vector3(3.1, 1.9, 3.0), -0.77)
-	_roca_en(Vector2(-87.0, 28.3), Vector3(4.4, 1.7, 3.0), -0.48)
-	_roca_en(Vector2(-42.3, 26.2), Vector3(2.0, 1.0, 1.4), 0.89)
-	_roca_en(Vector2(-26.5, 14.9), Vector3(2.4, 1.1, 1.9), 0.25)
-	_roca_en(Vector2(-18.2, 30.5), Vector3(3.6, 2.2, 2.5), 0.54)
-	_roca_en(Vector2(4.5, 16.2), Vector3(2.4, 0.95, 2.0), 0.2)
+	_roca_en(Vector2(-33.3225, 19.8), Vector3(3.7, 2.9, 3.1), 0.46)
+	_roca_en(Vector2(-34.1147, 30.1), Vector3(3.1, 1.9, 3), -0.77)
+	_roca_en(Vector2(-11.7016, 28.3), Vector3(4.4, 1.7, 3), -0.48)
+	_roca_en(Vector2(9.12723, 26.2), Vector3(2, 1, 1.4), 0.89)
+	_roca_en(Vector2(16.4895, 14.9), Vector3(2.4, 1.1, 1.9), 0.25)
+	_roca_en(Vector2(20.3571, 30.5), Vector3(3.6, 2.2, 2.5), 0.54)
+	_roca_en(Vector2(30.9346, 16.2), Vector3(2.4, 0.95, 2), 0.2)
 
 
 func _caleta() -> void:
-	_pasarela(_suelo(Vector2(87.6, -17.2), 0.10), _suelo(Vector2(92.1, -28.0), 0.10), 2.2, true)
-	_cartel_en(Vector2(89.9, -40.7), "Caleta de las Redes Rotas", deg_to_rad(16))
-	_roca_en(Vector2(85.6, -56.8), Vector3(4.7, 2.7, 3.5), 0.5)
-	_roca_en(Vector2(82.4, -59.4), Vector3(3.9, 1.8, 3.2), 1.4)
-	_roca_en(Vector2(94.2, -65.8), Vector3(3.5, 1.2, 2.2), -0.3)
-	_roca_en(Vector2(109.2, -52.6), Vector3(3.2, 1.2, 2.4), 0.65)
-	_roca_en(Vector2(111.4, -50), Vector3(1.9, 0.9, 1.4), 0.16)
-	_plantar_juncos(Vector2(106, -56), 10.0, 34)
-
-	var pie := Vector2(101.7, -55.0)
-	_pasarela(_suelo(pie, 0.06), Vector3(110.5, 0.68, -55.4), 1.9, false)
-	_red(_suelo(Vector2(100.2, -52.9)), 0.61, true)
+	# El ramal hostil está separado: el embarque se reconoce desde el muelle de Junco.
+	_cartel_en(Vector2(105,30),"Bote · Caleta y Bastión",0)
+	_bote(Vector3(114,.25,33.5),0)
 
 
 func _marismas() -> void:
-	_cartel_en(Vector2(-55.4, -72.5), "Marismas del Caparazón", deg_to_rad(-12))
-	var inicio := _suelo(TRAZADO.PUENTE_MARISMAS_SUR, 0.1)
-	var fin := _suelo(TRAZADO.PUENTE_MARISMAS_NORTE, 0.1)
+	_cartel_en(Vector2(-64.4, -22.5), "Marismas del Caparazón", deg_to_rad(-12))
+	var inicio := _suelo(TRAZADO.PUENTE_MARISMAS_SUR, -0.03)
+	var fin := _suelo(TRAZADO.PUENTE_MARISMAS_NORTE, -0.03)
 	_pasarela(inicio, fin, 2.9, true)
-	_plantar_juncos(Vector2(-72, -88), 14.5, 191)
-	_plantar_juncos(Vector2(-43, -88), 13.0, 235)
-	_plantar_juncos(Vector2(-66, -107), 15.0, 324)
-	_plantar_juncos(Vector2(-49, -80), 9.0, 512)
-	_hojas_flotantes(Vector2(-69, -88), 11.0, 152)
-	_hojas_flotantes(Vector2(-45, -90), 9.0, 717)
+	_plantar_juncos(Vector2(-81, -38), 14.5, 191)
+	_plantar_juncos(Vector2(-52, -38), 13.0, 235)
+	_plantar_juncos(Vector2(-75, -57), 15.0, 324)
+	_plantar_juncos(Vector2(-58, -30), 9.0, 512)
+	_hojas_flotantes(Vector2(-78, -38), 11.0, 152)
+	_hojas_flotantes(Vector2(-54, -40), 9.0, 717)
 
-	_roca_en(Vector2(-63.5, -74), Vector3(5.5, 2.6, 3.4), -0.9)
-	_roca_en(Vector2(-62.8, -77.2), Vector3(2.5, 1.4, 2.3), 0.4)
-	_roca_en(Vector2(-81, -79.8), Vector3(2.8, 1.5, 2.2), 0.55)
-	_roca_en(Vector2(-52.0, -101), Vector3(4.2, 2.0, 2.5), 0.34)
-	_roca_en(Vector2(-34.2, -102), Vector3(2.45, 1.75, 2.4), 1.3)
+	_roca_en(Vector2(-72.5, -24), Vector3(5.5, 2.6, 3.4), -0.9)
+	_roca_en(Vector2(-71.8, -27.2), Vector3(2.5, 1.4, 2.3), 0.4)
+	_roca_en(Vector2(-90, -29.8), Vector3(2.8, 1.5, 2.2), 0.55)
+	_roca_en(Vector2(-61, -51), Vector3(4.2, 2, 2.5), 0.34)
+	_roca_en(Vector2(-43.2, -52), Vector3(2.45, 1.75, 2.4), 1.3)
 
 
 func _campamento_de_prueba() -> void:
-	# El campamento jugable está en la rama aislada; aquí quedan solo los bordes de la investigación.
-	_roca_en(Vector2(1.1, -48.4), Vector3(3.26, 1.42, 1.62), -0.37)
-	_roca_en(Vector2(6.7, -48.2), Vector3(2.7, 1.55, 2.32), 0.24)
+	_roca_en(Vector2(13,-5),Vector3(2.8,1.6,2),.3)
+	_roca_en(Vector2(26,-5),Vector3(2.5,1.4,2),-.3)
 
-
-# PROVISIONAL: el documento nombra el Sendero de los Faros pero no describe
-# los faros; son torres de piedra genéricas.
 func _sendero_de_los_faros() -> void:
-	_cartel_en(Vector2(-31,-121), "Hacia Puerto Albor", deg_to_rad(-20))
-	_cartel_en(Vector2(-38,-146), "Sendero de los Faros", deg_to_rad(-28))
-	_faro(Vector2(-48,-147),6.2)
-	_faro(Vector2(-24,-144),5.0)
-	_roca_en(Vector2(-46,-159),Vector3(3.4,1.6,2.6),.7)
-	_roca_en(Vector2(-67,-133),Vector3(2.6,1.3,2.0),-.4)
+	_cartel_en(Vector2(-73,-53),"Sendero de los Faros · Albor",-.3)
+	_faro(Vector2(-117,-108),6.2)
+	_faro(Vector2(-84,-125),5.0)
+	_roca_en(Vector2(-126,-100),Vector3(2.5,1.5,2),.5)
+	_cartel_en(Vector2(-9,-158),"Praderas · Camino a la montaña",0)
+	for p in [Vector2(-55,-160),Vector2(-90,-174),Vector2(-125,-164)]:
+		_roca_en(p,Vector3(2.8,1.4,2),.3)
+	_cartel_en(Vector2(-155,-174),"Paso de los Vientos · Riscabruna",0)
+	# El pueblo minero todavía no está construido: fin visible de este tramo de prueba.
+	for x in [-174,-170,-166]:
+		_roca_en(Vector2(x,-174),Vector3(3.5,5,5),.2)
 
 
 func _faro(punto: Vector2, alto: float) -> void:
@@ -184,35 +176,35 @@ func _faro(punto: Vector2, alto: float) -> void:
 # Segundo pueblo costero, río arriba. Las casas son genéricas: el documento
 # dice que sus tiendas en el mapa no fijan la arquitectura definitiva.
 func _puerto_albor() -> void:
-	_casa(Vector2(-14, -151), Vector2(6.0, 4.8), 2.8, deg_to_rad(176), _marfil, _teja)
+	_casa(Vector2(-14, -132), Vector2(6, 4.8), 2.8, deg_to_rad(176), _marfil, _teja)
 	# DescansoAlbor conserva esta huella, con la puerta orientada hacia la calle.
-	_casa(Vector2(6, -151.5), Vector2(5.4, 4.4), 2.6, deg_to_rad(172), _marfil, _teja_oscura)
-	_casa(Vector2(-16, -170), Vector2(6.2, 4.9), 2.9, deg_to_rad(-4), _verde, _teja)
-	_casa(Vector2(-5.5, -171), Vector2(7.4, 5.2), 3.4, deg_to_rad(3), _marfil, _teja)
-	_casa(Vector2(5, -170), Vector2(5.6, 4.5), 2.7, deg_to_rad(-9), _verde, _teja_oscura)
+	_casa(Vector2(6, -132.5), Vector2(5.4, 4.4), 2.6, deg_to_rad(172), _marfil, _teja_oscura)
+	_casa(Vector2(-16, -151), Vector2(6.2, 4.9), 2.9, deg_to_rad(-4), _verde, _teja)
+	_casa(Vector2(-5.5, -152), Vector2(7.4, 5.2), 3.4, deg_to_rad(3), _marfil, _teja)
+	_casa(Vector2(5, -151), Vector2(5.6, 4.5), 2.7, deg_to_rad(-9), _verde, _teja_oscura)
 
-	var rampa := Vector2(9, -161)
-	_pasarela(_suelo(rampa, 0.07), Vector3(17, 1.4, -161), 3.8, true)
-	_pasarela(Vector3(17, 1.4, -161), Vector3(27, 1.4, -161), 3.8, true)
-	_pasarela(Vector3(26, 1.4, -169), Vector3(26, 1.4, -153), 2.5, false)
-	_bote(Vector3(29, 0.25, -156), 0.2)
-	_bote(Vector3(22.5, 0.25, -166.5), -0.1)
-	_cajas(Vector3(20.5, 1.45, -159.6))
-	_red(_suelo(Vector2(7, -156.5)), 0.4, false)
+	var rampa := Vector2(9, -142)
+	_pasarela(_suelo(rampa, -0.03), Vector3(17, 1.4, -142), 3.8, true)
+	_pasarela(Vector3(17, 1.4, -142), Vector3(27, 1.4, -142), 3.8, false)
+	_pasarela(Vector3(26, 1.4, -150), Vector3(26, 1.4, -134), 2.5, false)
+	_bote(Vector3(29, 0.25, -137), 0.2)
+	_bote(Vector3(22.5, 0.25, -147.5), -0.1)
+	_cajas(Vector3(20.5, 1.45, -140.6))
+	_red(_suelo(Vector2(7, -137.5)), 0.4, false)
 
-	_cartel_en(Vector2(-21.5, -156), "Puerto Albor", deg_to_rad(-30))
-	_puesto(Vector2(0, -156), deg_to_rad(180), true)
-	_poste_con_luz(Vector2(-18, -163.5))
-	_poste_con_luz(Vector2(8, -164.5))
+	_cartel_en(Vector2(-21.5, -137), "Puerto Albor", deg_to_rad(-30))
+	_puesto(Vector2(0, -137), deg_to_rad(180), true)
+	_poste_con_luz(Vector2(-18, -144.5))
+	_poste_con_luz(Vector2(8, -145.5))
 
 
 func _cayo_de_salcristal() -> void:
-	var orilla := _suelo(Vector2(32, -124.5), 0.05)
-	_pasarela(orilla, Vector3(32, 1.4, -130), 2.4, true)
-	_bote(Vector3(34.6, 0.25, -130.5), 0.1)
-	_cartel_en(Vector2(28.5, -123), "Cayo de Salcristal", deg_to_rad(20))
-	_roca_en(Vector2(39, -116), Vector3(2.4, 1.3, 1.8), 0.6)
-	_roca_en(Vector2(26.5, -117.5), Vector3(1.8, 1.0, 1.5), -0.5)
+	var orilla := _suelo(Vector2(18, -107.5), -0.03)
+	_pasarela(orilla, Vector3(18, 1.4, -113), 2.4, true)
+	_bote(Vector3(20.6, 0.25, -113.5), 0.1)
+	_cartel_en(Vector2(14.5, -106), "Cayo de Salcristal", deg_to_rad(20))
+	_roca_en(Vector2(25, -99), Vector3(2.4, 1.3, 1.8), 0.6)
+	_roca_en(Vector2(12.5, -100.5), Vector3(1.8, 1, 1.5), -0.5)
 
 
 # PROVISIONAL: el documento no describe la gruta; es una cámara de roca con

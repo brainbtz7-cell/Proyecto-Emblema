@@ -1,54 +1,88 @@
 extends "res://mundo/nivel_de_prueba.gd"
-## Adaptación local del guardado al reubicar Albor, Cayo y Faros.
-const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const REVISION := 1
-const FAROS_ANTERIOR: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(74,-160),Vector2(84,-161),Vector2(95,-161)]
+## La revisión local adapta las posiciones históricas sin alterar inventario o encargos.
+const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
+const REVISION := 2
+const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
+const FAROS_REVISION_1: Array[Vector2] = [Vector2(-33,-123),Vector2(-48,-126),Vector2(-62,-137),Vector2(-63,-149),Vector2(-54,-154),Vector2(-44,-153),Vector2(-32,-150),Vector2(-20,-154),Vector2(-10,-160),Vector2(0,-161),Vector2(9,-161)]
 
 class RevisionGeografica extends Node:
+	var actual := 2
 	func _ready() -> void: add_to_group("persistentes")
-	func a_diccionario() -> Dictionary: return {"revision":1}
+	func a_diccionario() -> Dictionary: return {"revision":actual}
 	func desde_diccionario(_datos: Dictionary) -> void: pass
 
 func _ready() -> void:
 	var revision := RevisionGeografica.new()
 	revision.name = "Geografia"
+	revision.actual = REVISION
 	add_child(revision)
-	var altura := terreno.altura_en(TRAZADO.GRUTA.x,TRAZADO.GRUTA.y)
-	$BloqueoGruta.position.y = altura
-	$FondoGruta.position.y = altura+1.48
+	var h := terreno.altura_en(T.GRUTA.x,T.GRUTA.y)
+	$BloqueoGruta.position.y = h
+	$FondoGruta.position.y = h+1.48
+	$Bardo.position.y = terreno.altura_en(T.BARDO.x,T.BARDO.y)+.1
 	super._ready()
 
-## Recibe una copia: la lectura nunca modifica el archivo personal ni sus respaldos.
 func adaptar_guardado(nodos: Dictionary) -> Dictionary:
-	if nodos.is_empty() or int(nodos.get("Geografia",{}).get("revision",0))>=REVISION: return nodos
+	var version := int(nodos.get("Geografia",{}).get("revision",0))
+	if nodos.is_empty() or version>=REVISION: return nodos
 	var nuevos := nodos.duplicate(true)
 	var datos: Dictionary = nuevos.get("Jugador",{})
 	var valores: Variant = datos.get("posicion",[])
-	if valores is Array and valores.size()==3 and valores.all(func(v: Variant) -> bool:return v is int or v is float):
-		var p := Vector2(valores[0],valores[2])
-		var destino := p
-		var en_gruta := Rect2(20,-162,9,20).has_point(p)
-		if Rect2(96,-201,35,28).has_point(p): destino = TRAZADO.cayo_desde_anterior(p)
-		elif Rect2(45,-183,88,43).has_point(p): destino = TRAZADO.albor_desde_anterior(p)
-		elif en_gruta: destino = p+TRAZADO.GRUTA-Vector2(24,-147)
-		elif p.y < -120 and TRAZADO.distancia_a_tramo(p,FAROS_ANTERIOR)<18:
-			var medida := TRAZADO.distancia_y_avance(p,FAROS_ANTERIOR)
-			var longitud := _longitud(FAROS_ANTERIOR)
-			destino = _punto_en(TRAZADO.HACIA_ALBOR,medida.y/longitud*_longitud(TRAZADO.HACIA_ALBOR))
-		if destino!=p:
-			var h := terreno.altura_en(destino.x,destino.y)
-			datos["posicion"] = [destino.x,h+.15 if en_gruta else maxf(float(valores[1]),h+.15),destino.y]
+	if valores is Array and valores.size()==3 and valores.all(func(v: Variant) -> bool:return (v is int or v is float) and is_finite(float(v))):
+		var original := Vector2(valores[0],valores[2])
+		var p := original
+		if version==0: p = _a_revision_1(p)
+		p = _a_revision_2(p)
+		if p!=original:
+			datos["posicion"] = [p.x,terreno.altura_en(p.x,p.y)+.2,p.y]
+			_apoyar_guardado.call_deferred(p)
 	nuevos["Geografia"] = {"revision":REVISION}
 	return nuevos
+
+## Espera a los colliders: un guardado sobre una pasarela debe apoyarse en la madera.
+func _apoyar_guardado(p: Vector2) -> void:
+	if not is_inside_tree(): return
+	var arbol := get_tree()
+	for i in 2:
+		await arbol.physics_frame
+		if not is_inside_tree(): return
+	var actor := $Jugador as CharacterBody3D
+	if Vector2(actor.position.x,actor.position.z).distance_to(p)>1: return
+	var h := terreno.altura_en(p.x,p.y)
+	var consulta := PhysicsRayQueryParameters3D.create(Vector3(p.x,h+3,p.y),Vector3(p.x,h-2,p.y),1)
+	var excluidos: Array[RID] = [actor.get_rid()]
+	for cuerpo: Node in get_tree().get_nodes_in_group("sin_superficie_de_apoyo"):
+		if cuerpo is CollisionObject3D: excluidos.append(cuerpo.get_rid())
+	consulta.exclude = excluidos
+	var golpe := actor.get_world_3d().direct_space_state.intersect_ray(consulta)
+	if not golpe.is_empty(): actor.teletransportar(golpe.position+Vector3.UP*.12)
+
+func _a_revision_1(p: Vector2) -> Vector2:
+	if Rect2(96,-201,35,28).has_point(p): return Vector2(p.x-78,-306-p.y)
+	if Rect2(45,-183,88,43).has_point(p): return p+Vector2(-84,0)
+	if Rect2(20,-162,9,20).has_point(p): return p+Vector2(-78,-16)
+	if p.y < -120 and T.distancia_a_tramo(p,FAROS_ORIGINAL)<18: return _proyectar(p,FAROS_ORIGINAL,FAROS_REVISION_1)
+	return p
+
+func _a_revision_2(p: Vector2) -> Vector2:
+	if Rect2(15,-136,38,32).has_point(p): return p+T.CAYO-Vector2(34,-120)
+	if Rect2(-43,-183,77,44).has_point(p): return p+T.PUERTO_ALBOR-Vector2(0,-161)
+	if Rect2(-59,-179,11,23).has_point(p): return p+T.GRUTA-Vector2(-54,-163)
+	if p.y < -115 and T.distancia_a_tramo(p,FAROS_REVISION_1)<22: return _proyectar(p,FAROS_REVISION_1,T.HACIA_ALBOR)
+	if Rect2(-105,-116,85,65).has_point(p): return p+T.MARISMAS-Vector2(-58,-88)
+	if p.x<48 and p.y>10 and p.y<55: return Vector2(lerpf(-35,54,clampf(inverse_lerp(-137,54,p.x),0,1)),p.y+8*(1-clampf(inverse_lerp(-137,54,p.x),0,1)))
+	if p.distance_to(Vector2(95,-57))<22: return Vector2(108,27)
+	return p
+
+func _proyectar(p: Vector2,antes: Array[Vector2],despues: Array[Vector2]) -> Vector2:
+	var avance := T.distancia_y_avance(p,antes).y/_longitud(antes)*_longitud(despues)
+	for i in range(1,despues.size()):
+		var largo := despues[i-1].distance_to(despues[i])
+		if avance<=largo: return despues[i-1].lerp(despues[i],avance/largo)
+		avance -= largo
+	return despues[-1]
 
 func _longitud(tramo: Array[Vector2]) -> float:
 	var largo := 0.0
 	for i in range(1,tramo.size()): largo += tramo[i-1].distance_to(tramo[i])
 	return largo
-
-func _punto_en(tramo: Array[Vector2], distancia: float) -> Vector2:
-	for i in range(1,tramo.size()):
-		var largo := tramo[i-1].distance_to(tramo[i])
-		if distancia<=largo: return tramo[i-1].lerp(tramo[i],distancia/largo)
-		distancia -= largo
-	return tramo[-1]

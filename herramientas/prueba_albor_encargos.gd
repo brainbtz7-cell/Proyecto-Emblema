@@ -64,7 +64,7 @@ func _correr() -> void:
 	await _cerrar_dialogo()
 	if not _verificar(_encargos.estado_de(IMPOSTOR) == 1, "Misión dorada recibida"):
 		return
-	_colocar(Vector3(-20, 0, -160))
+	_colocar(Vector3(-20, 0, -141))
 	await _fisica(20)
 	await _cerrar_dialogo()
 	for nombre in ["HabitanteDeAlbor", "Barquero", "Pescadora"]:

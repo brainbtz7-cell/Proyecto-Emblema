@@ -64,7 +64,7 @@ func _draw() -> void:
 	if is_instance_valid(jugador) and jugador.is_inside_tree():
 		var origen := Vector2(jugador.global_position.x, jugador.global_position.z)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn":
-			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR]:
+			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR, TRAZADO.HACIA_MONTANA]:
 				for i in range(1, camino.size()):
 					var a: Vector2 = camino[i - 1]
 					var b: Vector2 = camino[i]

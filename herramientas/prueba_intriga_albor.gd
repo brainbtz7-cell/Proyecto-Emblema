@@ -101,7 +101,7 @@ func _correr() -> void:
 		return
 	if not await _viajar("BoteAAlbor", "LlegadaAlbor"):
 		return
-	_colocar(Vector3(-2, 0, -161))
+	_colocar(Vector3(-2, 0, -142))
 	await _fisica(10)
 	if not await _esperar(func() -> bool: return _interfaz.dialogo.abierto, "La acusación se presenta al regresar a Albor"):
 		return
@@ -134,7 +134,7 @@ func _correr() -> void:
 	if not _verificar(acompanante.global_position.distance_to(anterior) > 3.0 and distancia < 4.0, "El jefe acompaña al protagonista (a %.1f m)" % distancia):
 		return
 	await _vista("albor_jefe_acompana", _jugador.global_position + Vector3(3, 2.6, 5), _jugador.global_position + Vector3(-1, 0.9, 0))
-	_colocar(Vector3(-14, 0, -161))
+	_colocar(Vector3(-14, 0, -142))
 	await _fisica(14)
 	await _vista("albor_patio_cerrado", Vector3(-10, 9, -155), Vector3(-27, 3, -164))
 	for i in 3:

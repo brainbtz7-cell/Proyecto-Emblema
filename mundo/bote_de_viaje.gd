@@ -56,6 +56,7 @@ func _al_usar(jugador: Jugador) -> void:
 	_limpiar_travesia()
 	_actualizar()
 	Interfaz.registrar_cierre()
+	Guardado.solicitar_guardado()
 
 
 func _limpiar_travesia() -> void:

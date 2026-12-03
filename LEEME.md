@@ -1,6 +1,6 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Recorrido vigente (02/12/2026):** reconocimiento de siete Klaimyr en Junco y dos visitas por Caleta → Campamento → Bastión. Albor/Cayo y cauce ya están reubicados según el mapa original. Ver RECONOCIMIENTO_Y_BASTION.md, REUBICACION_REGIONAL_SALBRUMA.md y los últimos apartados de esta guía.
+**Recorrido vigente (02/12/2026):** rediseño aplicado en REDISENO_DE_RECORRIDOS_SALBRUMA.md, con bote desde Junco, dos cofres y conexión al Bardo. Antecedentes: reconocimiento de siete Klaimyr en Junco y dos visitas por Caleta → Campamento → Bastión. Albor/Cayo y cauce ya están reubicados según el mapa original. Ver RECONOCIMIENTO_Y_BASTION.md, REUBICACION_REGIONAL_SALBRUMA.md y los últimos apartados de esta guía.
 
 Base jugable con estilo "pixel 3D": un mundo 3D dibujado en baja resolución y
 ampliado sin suavizado. Hecho en Godot 4.7.
@@ -698,3 +698,12 @@ Podés usar el acceso habitual → Continuar. Las posiciones guardadas con el ma
 ## Siete Krabchio · 02/12/2026
 
 Caparazones de la isla pide siete caparazones, con siete Krabchio en la población del Cayo. Las bajas siguen guardadas hasta descansar en una taberna. Continuar conserva el avance: un encargo activo con cinco queda 5/7; uno ya cumplido o entregado conserva su estado, sin EXP o premios adicionales. No hace falta empezar una partida nueva.
+
+
+## Recorrido rediseñado · 02/12/2026 · instrucciones vigentes
+
+Continuar conserva la partida y adapta su posición al nuevo trazado. Inicio → Bajíos → Junco tiene Uscita y un cofre con curativo, sin llave; el arbusto sigue siendo otro secreto. Junco → Marismas → Faros → Albor tiene Uscita/Escariones, la roca y el cofre con llave/brazales ya conocidos. M muestra la nueva distribución.
+
+Para el rescate, buscá E · Embarcar en el muelle de Junco. El bote lleva a Caleta; desde allí siguen Campamento y Bastión, con sus pasos entre etapas y regreso en bote. Se mantienen dos visitas y la advertencia antes de los duelos finales.
+
+Después de cerrar los siete encargos de Albor se abre su salida norte a Praderas: allí encontrás al Bardo, podés hablar con E y aceptar su compañía o posponerla. Hay un primer recorrido hasta la aproximación al Paso de los Vientos; Riscabruna todavía está pendiente. Las canciones del Bardo siguen por definir. Ver REDISENO_DE_RECORRIDOS_SALBRUMA.md para configuración, pruebas y límites.

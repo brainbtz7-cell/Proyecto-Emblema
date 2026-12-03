@@ -88,15 +88,15 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-08 | Parcial | Sendero de los Faros 3 etapas y Gruta opcional, sin convertirla en otra SubZona; diseño final de faros y objetivo/recompensa de gruta abiertos. | ME/GA |
 | MAP-09 | Parcial | Puerto Albor 4 etapas: sectores civiles, muelle, investigación y restauración del comercio. | ME/GA |
 | MAP-10 | Parcial | Cayo de Salcristal 3 etapas: acceso en bote o nado, arena y siete caparazones; revisar bordes, rutas y geometría fuera del recorte. | ME/GA |
-| MAP-11 | Definido | Praderas de Piedra 3 etapas, Escariones/Desgarracarnes y encuentro con el bardo. | ME/GA |
-| MAP-12 | Definido | Paso de los Vientos 1 etapa; no añadir mecánica de viento no definida. | ME/GA |
+| MAP-11 | Conexión y Bardo implementados | Primer recorrido desde Albor, encuentro aprobado y acompañamiento persistente. Faltan las tres etapas completas, composición final y fauna de Praderas. | ME/GA; autorización creador |
+| MAP-12 | Aproximación parcial | Primer tramo accesible después de Albor hasta el cierre visible hacia Riscabruna. Escenario final del Paso y conexión con el pueblo minero pendientes; sin mecánica nueva de viento. | ME/GA |
 | MAP-13 | Definido/parcial de diseño | Riscabruna 4 etapas, servicios y siete encargos de crisis minera. | ME/GA |
 | MAP-14 | Definido | Canteras Escalonadas 3 etapas: derrumbes, maquinaria, recursos y ataques. | ME/GA |
 | MAP-15 | Definido/parcial de diseño | Galerías Sin Luz 4 etapas, rescate, remanente caprino y pruebas. | ME/GA |
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
-| MAP-19 | Composición en revisión; esquema acordado | El creador rechazó la composición de la primera reubicación. Acordado: inicio–Junco con Uscita y un cofre nuevo curativo sin llave; Junco–Marismas–Faros–Albor con Uscita/Escariones y cofre existente; desde Albor hacia Praderas/Bardo/montaña. Ramal de renegados separado, acceso propuesto por bote en Junco. Rediseño, bote y cofre nuevo pendientes de aplicar; la corrección inmediata de siete Krabchio sí está aplicada. | M; revisión visual y decisiones creador 02/12 |
+| MAP-19 | Rediseño aplicado, revisión visual pendiente | Esquema confirmado implementado: primer camino compacto con Uscita/cofre curativo; segundo con Marismas/Faros/Gruta, Uscita/Escariones y cofre conservado; bote Junco–ramal hostil; conexión posterior a Praderas/Bardo y aproximación al Paso. Relieve/mapa y revisión geográfica 2 coordinados. Ver REDISENO_DE_RECORRIDOS_SALBRUMA.md. | Revisión visual y autorización creador 02/12 |
 
 ## Fauna, Anómalos, acompañantes y jefe regional
 
@@ -108,7 +108,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | FAU-04 | Parcial | Conservar 0,25 % independiente por aparición; experiencia doble ya existe, faltan objetos ordinarios dobles y revisión de reposición persistente. | M 4.3 |
 | FAU-05 | Decisión | Recurso ordinario específico de cada especie, probabilidades y nombre/uso final del objeto de Caparazones de la isla. | M 12.1; ME |
 | FAU-06 | Decisión/base lista | Canje cada diez Fichas Anómalas por objeto que aumenta un atributo al azar; faltan objeto, presentación y reglas finales de intercambio. | M 4.3/12.1 |
-| ACO-01 | Parcial | Modelo por imagen aprobada y encuentro reutilizable con E, aceptar/posponer, seguimiento y estado restaurable por escena. Por decisión del creador no se coloca en campaña hasta construir Praderas. Pendientes canciones (Iniciativa/Ataque), valores, nombre/raza narrativa y progresión. Ver PROFETA_Y_BARDO.md. | M bardo; PC; imagen y alcance del creador |
+| ACO-01 | Encuentro incorporado, canciones pendientes | Modelo por diseño aprobado, E, sueño/Marca, aceptar/posponer y seguimiento persistente en el primer recorrido de Praderas, después de Albor. Canciones (Iniciativa/Ataque), valores, nombre/raza narrativa y progresión pendientes. Ver REDISENO_DE_RECORRIDOS_SALBRUMA.md y PROFETA_Y_BARDO.md. | M bardo; PC; autorización creador |
 | ACO-02 | Definido como sistema | Acompañantes y acciones conjuntas sin añadir turnos/PV propios donde la ficha no los permita. | M/PC; SN |
 | JEF-01 | Definido | Serrabeak: ciclos de 3 turnos, hostigamiento, carga no interrumpible y ataque mitigable; máximo 15 turnos. | M 3.12 |
 | JEF-02 | Definido | Mecanismo del jefe caprino como evento, no unidad; inmovilizaciones 3/6/9/12/15; golpe certero sin multiplicador/crítico automático; máximo un obstáculo. | M 3.12 |

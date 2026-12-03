@@ -1,6 +1,7 @@
 extends CharacterBody3D
 ## Encuentro preparado para Praderas de Piedra. No se instancia en otro lugar de la campaña.
 @export var nombre := "Bardo viajero"
+@export var mostrar_nombre := true
 ## El encuentro corresponde al viaje posterior al desenlace de Albor.
 @export var encargo_requerido: Encargo
 ## Texto de prueba basado en el sueño y reconocimiento de la Marca definidos.
@@ -19,6 +20,7 @@ var _ultima_huella := Vector3.INF
 
 func _ready() -> void:
 	add_to_group(&"persistentes")
+	add_to_group(&"personajes_con_nombre")
 	_zona.usado.connect(_conversar)
 	Encargos.cambiado.connect(_actualizar)
 	_jugador = get_tree().get_first_node_in_group(&"protagonista") as Node3D
@@ -46,6 +48,15 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_jugador):_jugador = get_tree().get_first_node_in_group(&"protagonista") as Node3D
 	if not unido or not visible or not is_instance_valid(_jugador) or Interfaz.ocupada():return
 	var destino := _jugador.global_position
+	# Los viajes con fundido reconstruyen el rastro en el nuevo punto de llegada.
+	if global_position.distance_to(destino)>18:
+		var reunion := destino+Vector3(1,0,1)
+		var piso := Suelo.altura_en(self,reunion.x,reunion.z,[get_rid()])
+		if not is_nan(piso):
+			reunion.y = piso+.1
+			global_position = reunion
+			_huellas.clear()
+			_ultima_huella = destino
 	if _ultima_huella.distance_to(destino)>=separacion_huellas:
 		_huellas.append(destino)
 		_ultima_huella = destino

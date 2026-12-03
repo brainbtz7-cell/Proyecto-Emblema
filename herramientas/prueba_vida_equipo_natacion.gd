@@ -198,11 +198,12 @@ func _correr() -> void:
 	verificar(jugador.equipo.defensa_total() == 1 and jugador.equipo.equipados == {"torso":"tutorial_piece"} and jugador.equipo.propiedad.size() == 3 and jugador.equipo.propiedad.get("casco_sencillo") == 1 and jugador.equipo.propiedad.get("protector_cola") == 1 and not jugador.equipo.propiedad.has("brazales_sencillos"), "partida anterior conserva protección equipada y recupera solo premios de misiones entregadas")
 	# Cruce real de la franja de agua entre Albor y Cayo.
 	var terreno: Node3D = current_scene.get_node("Terreno")
-	for z in [-130,-127,-124,-120]:
-		print("NADO_SUELO: ",z," = ", terreno.altura_en(38,z))
+	var cayo := TrazadoSalbruma.CAYO
+	for z in [cayo.y-10,cayo.y-7,cayo.y-4,cayo.y]:
+		print("NADO_SUELO: ",z," = ", terreno.altura_en(cayo.x+4,z))
 	jugador.camara.rotation.y = PI
 	var tierra := jugador.global_position
-	jugador.teletransportar(Vector3(38,-.65,-130))
+	jugador.teletransportar(Vector3(cayo.x+4,-.65,cayo.y-10))
 	await fisica(45)
 	verificar(jugador.nadando and jugador.modelo.nadando and absf(jugador.global_position.y + .65) < .18, "flota sin caer ni reaparecer")
 	var guardada: Array = jugador.a_diccionario().posicion
@@ -228,7 +229,7 @@ func _correr() -> void:
 	for i in jugador.get_slide_collision_count():
 		print("NADO_COLISION: ",jugador.get_slide_collision(i).get_collider(), " normal ",jugador.get_slide_collision(i).get_normal())
 	print("NADO_FINAL: ",jugador.global_position," nadando=",jugador.nadando," suelo=",jugador.is_on_floor())
-	verificar(not jugador.nadando and jugador.is_on_floor() and jugador.global_position.z > -124, "sale del agua y alcanza el Cayo")
+	verificar(not jugador.nadando and jugador.is_on_floor() and jugador.global_position.z > cayo.y-4, "sale del agua y alcanza el Cayo")
 	await foto("04_llegada_a_nado")
 	verificar(jugador.equipo.propiedad.size() == 3 and jugador.equipo.origenes_recogidos.size() == 2, "solo protección inicial y dos premios únicos de misiones entregadas, sin compras ni botín ficticio")
 	guardado.automatico = false
