@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://mundo/salbruma/salbruma.gd" id="1_nivel"]
+[ext_resource type="PackedScene" path="res://mundo/riscabruna/riscabruna.tscn" id="riscabruna"]
 [ext_resource type="Script" path="res://mundo/salbruma/terreno_salbruma.gd" id="2_terreno"]
 [ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="3_cielo"]
 [ext_resource type="Shader" path="res://shaders/terreno.gdshader" id="4_suelo"]
@@ -734,3 +735,5 @@ cadena = ExtResource("cadena_albor")
 recinto = Rect2(-192,-196,154,45)
 entrada = Vector2(-32,-166)
 destino = "Praderas de Piedra"
+
+[node name="Riscabruna" parent="." instance=ExtResource("riscabruna")]

@@ -281,6 +281,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Riscabruna y Bardo · 03/12:** cuatro sectores transitables por la guía y siete adaptaciones caprinas por sus diseños aprobados, pendientes de revisión visual. Taberna con descanso gratuito de prueba; mercader/herrero conversan sin economía/recetas nuevas. Canciones con nombres descriptivos y +1 Iniciativa o +1 Ataque aprobados como valores editables; una a la vez fuera del combate. Gruta conserva su encargo y abre su fondo hacia Riscabruna tras las siete entregas de Albor. El bloque minero y los siete encargos locales siguen pendientes. Ver RISCABRUNA_Y_BARDO.md; sustituye las menciones históricas a ciudad inexistente y canciones sin efecto.
+
 - **Correcciones del 02/12:** ficha del capitán v2 de prueba (22 PV, N2, F14, A8, armadura 2, daño 4–7, máximo 15 turnos), recorte separado de asaltantes y ramal al muelle, Herrería y máscara de arena/pasto. Cifras y geometría revisables; mapa macro pendiente de redistribuir Albor/Cayo según el anexo. Ver CORRECCIONES_COSTA_Y_COMBATE.md.
 - **Posturas:** Escorpión se equipa por defecto desde N2, dura toda la pelea y tiene sección propia en I y rótulo bajo el turno. No ocupa técnica activa. Las posturas posteriores requieren implementar sus efectos; no se simulan por alcanzar su nivel.
 
@@ -707,3 +709,11 @@ Continuar conserva la partida y adapta su posición al nuevo trazado. Inicio →
 Para el rescate, buscá E · Embarcar en el muelle de Junco. El bote lleva a Caleta; desde allí siguen Campamento y Bastión, con sus pasos entre etapas y regreso en bote. Se mantienen dos visitas y la advertencia antes de los duelos finales.
 
 Después de cerrar los siete encargos de Albor se abre su salida norte a Praderas: allí encontrás al Bardo, podés hablar con E y aceptar su compañía o posponerla. Hay un primer recorrido hasta la aproximación al Paso de los Vientos; Riscabruna todavía está pendiente. Las canciones del Bardo siguen por definir. Ver REDISENO_DE_RECORRIDOS_SALBRUMA.md para configuración, pruebas y límites.
+
+## Riscabruna y canciones · 03/12/2026 · instrucciones vigentes
+
+Continuar conserva la partida. Tras entregar los siete encargos de Albor, seguí por Praderas y el Paso hasta RISCABRUNA; cruzar lleva con fundido a la puerta de carga. La calzada une cuatro sectores aislados: puerta, plaza de talleres, barrio de canteros y camino minero. La taberna de la plaza tiene su tabernera caprina y permite descansar dentro. El mercader/herrero conversan; sus servicios comerciales y los encargos de las minas siguen pendientes.
+
+La Gruta conserva su visita para Albor, y su fondo ahora abre un paso a Riscabruna después de las siete entregas. Desde la puerta de carga podés regresar al Paso o a la Gruta. M y la brújula muestran el sector y sus habitantes. Los pasos internos no llevan rótulos de destino.
+
+E sobre el Bardo permite aceptar compañía y elegir Canción de Iniciativa o Canción de Ataque: +1 provisional, una a la vez, modificable fuera de combate. La canción se guarda, aparece en la pelea y afecta su cálculo real y porcentaje de acierto; no ocupa habilidad activa ni aumenta daño. Se puede cambiar volviendo a hablar con él. Modelos/cifras editables, fuentes y pendientes en RISCABRUNA_Y_BARDO.md. Esta sección reemplaza la mención anterior a Riscabruna y canciones todavía inexistentes.

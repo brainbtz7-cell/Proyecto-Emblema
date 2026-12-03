@@ -44,6 +44,8 @@ const BOTE_BASTION := Vector2(111,33.5)
 const PRADERAS := Vector2(-80,-166)
 const BARDO := Vector2(-78,-163)
 const PASO_MONTANA := Vector2(-155,-174)
+## Símbolo geográfico; los cuatro sectores utilizan recintos técnicos aislados.
+const RISCABRUNA := Vector2(-165,-190)
 const COFRE_BAJIOS := Vector2(-14,41)
 const COFRE_MARISMAS := Vector2(-59,-56)
 const CAMINO: Array[Vector2] = [LLEGADA,Vector2(-24,31),Vector2(-9,29),Vector2(3,27),Vector2(4,25),BAJIOS,Vector2(24,25),Vector2(28,25),Vector2(40,28),Vector2(54,34),PUERTO,Vector2(89,27)]

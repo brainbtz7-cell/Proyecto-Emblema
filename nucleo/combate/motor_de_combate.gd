@@ -69,7 +69,10 @@ class Combatiente extends RefCounted:
 		datos.armor.append(pieza.duplicate())
 
 	func ataque() -> int:
-		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento()
+		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento() + int(datos.get("bonos_companero",{}).get("ataque",0))
+
+	func iniciativa() -> int:
+		return atributo("agilidad") + int(datos.get("bonos_companero",{}).get("iniciativa",0))
 
 	func defensa() -> int:
 		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia + defensa_pasiva()
@@ -138,8 +141,8 @@ func reiniciar() -> void:
 	jugador = Combatiente.new(datos.player, reglas)
 	rival = Combatiente.new(datos.enemy, reglas)
 	historial.clear()
-	var primero := jugador.atributo("agilidad") > rival.atributo("agilidad")
-	if jugador.atributo("agilidad") == rival.atributo("agilidad"):
+	var primero := jugador.iniciativa() > rival.iniciativa()
+	if jugador.iniciativa() == rival.iniciativa():
 		primero = reglas.empate_iniciativa_para_jugador
 	_iniciar_turno(primero)
 	ultimo_mensaje = "Tu turno" if primero else "Turno de %s" % rival.datos.get("species", "rival")

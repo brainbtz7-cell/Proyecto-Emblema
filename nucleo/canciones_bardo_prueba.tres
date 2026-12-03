@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CancionesDelBardo" format=3]
+[ext_resource type="Script" path="res://nucleo/canciones_del_bardo.gd" id="canciones"]
+[resource]
+script = ExtResource("canciones")
+nombre_iniciativa = "Canción de Iniciativa"
+nombre_ataque = "Canción de Ataque"
+bono_iniciativa = 1
+bono_ataque = 1

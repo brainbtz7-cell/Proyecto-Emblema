@@ -1,0 +1,68 @@
+{
+  "origen": "Láminas locales aprobadas por el creador; geometría original editable",
+  "modelos": [
+    {
+      "id": "jefe",
+      "vertices": 40622,
+      "piezas_editables": 136,
+      "huesos": 21,
+      "sha256_referencia": "6a1bcb218b106bec68d7cc4e18353f74ae9998779972743631f31692c29e3d8f",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Jefe cabra montés de Riscabruna.png"
+    },
+    {
+      "id": "tabernera",
+      "vertices": 40480,
+      "piezas_editables": 131,
+      "huesos": 21,
+      "sha256_referencia": "ac4db2caee30ce4738217f52cf2b962914dcdea584e71cc4515b50bf5ba97535",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Tabernera cabra de Riscabruna.png"
+    },
+    {
+      "id": "herrero",
+      "vertices": 35732,
+      "piezas_editables": 132,
+      "huesos": 21,
+      "sha256_referencia": "c387111e52de609b9d532f08ef8f1f0d3036fcd659253a0f9f8ea48891c32e86",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Herrero cabra de Riscabruna.png"
+    },
+    {
+      "id": "minero",
+      "vertices": 36448,
+      "piezas_editables": 135,
+      "huesos": 21,
+      "sha256_referencia": "656c4581510cd8c76b6ca51b4b55c45957453d128ef9676322458c3aef1540c0",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Minero cabra montés estilizado.png"
+    },
+    {
+      "id": "mercader",
+      "vertices": 36524,
+      "piezas_editables": 133,
+      "huesos": 21,
+      "sha256_referencia": "5f2c43cee18e042052fdbca34cd6a1f54fb0a8c7f00551ee618c1e53b4e9effc",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Mercader cabra de Riscabruna.png"
+    },
+    {
+      "id": "artesano",
+      "vertices": 35732,
+      "piezas_editables": 132,
+      "huesos": 21,
+      "sha256_referencia": "82eb146313d3bd2c3d9d7836a9c4d010f0cfd7133dcf6791583e535c4d3b6806",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Artesano cabra de Riscabruna.png"
+    },
+    {
+      "id": "aldeana",
+      "vertices": 35596,
+      "piezas_editables": 125,
+      "huesos": 21,
+      "sha256_referencia": "2fa746de4013734f3593526e284528adeebf00a357ff816bc07a65c6b3d037bb",
+      "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
+      "referencia": "Aldeana cabra de capa azul.png"
+    }
+  ]
+}

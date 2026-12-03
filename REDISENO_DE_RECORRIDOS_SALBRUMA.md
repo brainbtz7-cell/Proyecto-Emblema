@@ -2,6 +2,8 @@
 
 02/12/2026. Implementa el esquema confirmado por el creador después de revisar la primera reubicación. Referencia visual: mapa original del Acto 1 del Maestro v66. No se modifica ese documento ni se considera aprobación artística definitiva de este resultado.
 
+Actualización 03/12/2026: el creador aceptó esta disposición costera. Su corrección de Gruta y la continuación a ciudad/canciones se implementan en RISCABRUNA_Y_BARDO.md; reemplaza aquí las menciones a Gruta sin salida, Riscabruna inexistente y canciones aún sin efecto.
+
 ## Recorrido aplicado
 
 | Tramo | Distribución |

@@ -30,6 +30,7 @@ var _cerrando := false
 var _titulo: Label
 var _lugar: Label
 var _postura: Label
+var _cancion: Label
 var _resultado: Label
 var _estado_propio: Label
 var _estado_rival: Label
@@ -139,6 +140,9 @@ func _construir_hud() -> void:
 	_postura = _etiqueta(turno, "", 13)
 	_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_postura.custom_minimum_size.x = 240
+	_cancion = _etiqueta(turno,"",13)
+	_cancion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_cancion.custom_minimum_size.x = 240
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
 	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
 	_pv_rival = _etiqueta(enemigo, "", 13)
@@ -281,6 +285,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	if _jugador_explorando != null:
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
 		_jugador_explorando.configurar_duelo(datos)
+	datos.player["bonos_companero"] = CancionesDelBardo.bonos_en(get_tree())
 	motor = MotorDeCombate.new(reglas, datos)
 	arena.presentar(protagonista, rival, str(motor.jugador.datos.weapon.id))
 	_actualizar()
@@ -305,6 +310,9 @@ func _actualizar() -> void:
 	_postura.visible = motor.jugador.postura
 	_postura.text = "Postura Escorpión · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion("escorpion")
+	var bonos: Dictionary = motor.jugador.datos.get("bonos_companero",{})
+	_cancion.visible = not bonos.is_empty()
+	_cancion.text = CancionesDelBardo.resumen(bonos)
 	_identidad.text = "Portavoz · Guerrero\n" + str(motor.jugador.datos.variant)
 	_estado_propio.text = motor.estados(motor.jugador)
 	_estado_rival.text = motor.estados(motor.rival)
@@ -578,6 +586,9 @@ func _refrescar_ficha() -> void:
 					texto += "  %s: %+d\n" % [bono.source, bono.amount]
 		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
 		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
+		texto += "Iniciativa: %d\n"%actor.iniciativa()
+		var cancion: Dictionary = actor.datos.get("bonos_companero",{})
+		if not cancion.is_empty(): texto += "Acompañante: "+CancionesDelBardo.resumen(cancion)+"\n"
 		var estados := motor.estados(actor)
 		texto += "\nEstados: %s\n" % ("Ninguno" if estados.is_empty() else estados)
 		for casilla: int in actor.preparados:

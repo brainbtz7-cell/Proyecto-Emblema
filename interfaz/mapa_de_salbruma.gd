@@ -110,6 +110,8 @@ func _actualizar_ubicacion() -> void:
 	var lugar := str(region.get_meta("nombre_escenario","Etapa")) if aislada else TRAZADO.nombre_en(posicion, radio_de_puerto_albor, margen_del_sendero_de_los_faros)
 	var primer_paso := "Abrí el plano para orientarte."
 	if aislada: primer_paso = "Seguí los pasos entre etapas. El bote de la entrada de Caleta vuelve a Puerto Junco."
+	if aislada and lugar.begins_with("Riscabruna"):
+		primer_paso = "La calzada une los cuatro sectores. La puerta de carga vuelve al Paso o a la Gruta. La taberna está en la plaza de talleres."
 	if lugar == "Cayo de Salcristal":
 		primer_paso = "El bote del muelle vuelve a Puerto Albor."
 	elif lugar == "Puerto Albor":
@@ -193,7 +195,8 @@ func _draw() -> void:
 	_rotulo(TRAZADO.CAYO,Vector2(22,5),"Cayo de Salcristal",20,&"bajios")
 	_rotulo(TRAZADO.GRUTA,Vector2(-58,-20),"Gruta olvidada",20)
 	_rotulo(TRAZADO.PRADERAS,Vector2(-30,30),"Praderas · Bardo",20)
-	_rotulo(TRAZADO.PASO_MONTANA,Vector2(-20,-18),"Paso de los Vientos",20)
+	_rotulo(TRAZADO.PASO_MONTANA,Vector2(-20,-8),"Paso de los Vientos",20)
+	_rotulo(TRAZADO.RISCABRUNA,Vector2(10,1),"RISCABRUNA",18,&"pueblo")
 	_rotulo(TRAZADO.BOTE_BASTION,Vector2(17,4),"Bote",20,&"caleta")
 	_escribir(_en_plano(Vector2(135,16)),"Gran Río",20,Color("b9eaec"))
 	_norte()

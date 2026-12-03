@@ -1,6 +1,18 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-03. Estado vigente: REDISENO_DE_RECORRIDOS_SALBRUMA.md y el cierre de este archivo. Los bloques anteriores conservan el historial; la nueva composición queda para revisión visual del creador.
+Actualizado: 2026-12-03. Estado vigente: RISCABRUNA_Y_BARDO.md y el resumen inicial de este archivo. El creador aprobó la composición costera y confirmó conectar el fondo de la Gruta con Riscabruna tras Albor. Los bloques anteriores conservan el historial.
+
+## Continuación vigente · Riscabruna y Bardo · 03/12/2026
+
+Implementados: cuatro sectores aislados y transitables de ciudad, siete caprinos por sus referencias aprobadas (jefe/tabernera/herrero/minero/mercader/artesano/aldeana), taberna con descanso, herrería transitable, mapa/brújula y conexión por el Paso. Fondo de Gruta bidireccional a la ciudad tras las siete entregas de Albor, conservando la visita previa necesaria para su encargo. La costa aceptada no se reubica.
+
+Bardo: dos canciones excluyentes con +1 provisional aprobado, editable; E permite elegir fuera del combate, persisten y se aplican en v2/legado y al porcentaje de acierto. Muestra del beneficio y ficha, sin aumentar daño o Agilidad. Se reúne durante el negro de los viajes. Guardados existentes compatibles, sin borrar la partida ni regenerar premios.
+
+Alcance parcial explícito: ciudad/modelos iniciales para revisión, oficios sin nueva economía/forja y siete encargos mineros pendientes de sus escenarios. Llegar constata el objetivo existente de la dorada, sin entregarla ni resolver la cumbre. Próximo bloque: Canteras y primera tanda de Riscabruna, completando antes hábitats/fichas de Desgarracarnes; después Galerías, remanente, Nidal y Cumbre. Praderas/Paso aún requieren su composición definitiva; nombres propios/progresión de canciones siguen abiertos. Informe y fuentes: RISCABRUNA_Y_BARDO.md.
+
+Verificación: 100 comprobaciones nuevas + 824 de regresión, sin fallos; movimiento/cámara/agua y Uscita completos. Importación limpia, pruebas sin ventanas y con archivos temporales. Solo el aviso ObjectDB heredado de captura de movimiento (QA-03); sin errores de scripts/recursos. Modelos reales renderizados en CPU en ../RiscabrunaYBardo/Caprinos_Revision.png; no son capturas de cámara de juego. Se modifica salbruma.tscn únicamente para instanciar la ciudad; sin project.godot, Documento Maestro, partida personal o remoto.
+
+## Historial de frentes anteriores
 
 Dirección aprobada: continuar en este repositorio Godot, conservar exploración 3D pixelada y adaptar los combates a las reglas previamente acordadas. Portavoz al suroeste y rival al noreste en la vista de combate.
 

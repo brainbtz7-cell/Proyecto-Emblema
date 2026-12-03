@@ -1,5 +1,7 @@
 # Profeta y bardo por sus imágenes aprobadas · 01/12/2026
 
+Continuación vigente 03/12/2026: encuentro del Bardo integrado en Praderas y dos canciones jugables con +1 provisional aprobado. Ciudad caprina y retorno por la Gruta incorporados. Ver RISCABRUNA_Y_BARDO.md; las restricciones históricas de galería y encuentro sin campaña que siguen abajo pertenecen a la primera entrega.
+
 ## Dirección y alcance
 
 El creador entregó y aprobó expresamente Falso Profeta.png y Bardo viajero con laúd y sombrero púrpura.png. Son las referencias rectoras de estas dos adaptaciones originales. La aprobación corresponde a las imágenes: los modelos 3D son una primera adaptación para revisión, no arte final aprobado. No se reutiliza una lámina equivocada ni se convierte un aldeano aviario en el bardo humanoide de la imagen.

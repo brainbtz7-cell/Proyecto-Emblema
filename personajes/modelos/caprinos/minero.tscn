@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://personajes/figura_habitante.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/minero.glb" id="visual"]
+[node name="Figura" type="Node3D"]
+script = ExtResource("figura")
+[node name="Visual" parent="." instance=ExtResource("visual")]

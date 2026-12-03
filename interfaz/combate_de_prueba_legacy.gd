@@ -33,6 +33,8 @@ var _en_animacion := false
 var _resuelto := false
 var _salud_maxima := 27
 var _defensa_equipo := 1
+var _bonos_companero: Dictionary = {}
+var _cancion: Label
 var _victoria := false
 var _modelo_protagonista: Node3D
 var _modelo_rival: Node3D
@@ -64,6 +66,10 @@ var _animacion_de_vida: Tween
 
 
 func _ready() -> void:
+	_cancion = Label.new()
+	_cancion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	$Columna.add_child(_cancion)
+	$Columna.move_child(_cancion,1)
 	_vida_propia.max_value = REGLAS.VIDA_PROTAGONISTA
 	_estilo_de_senal = _senal.get_theme_stylebox("panel").duplicate() as StyleBox
 	_senal.add_theme_stylebox_override(&"panel", _estilo_de_senal)
@@ -103,6 +109,9 @@ func iniciar(
 	var jugador := protagonista.get_parent() as Node3D
 	_salud_maxima = jugador.salud_maxima()
 	_defensa_equipo = jugador.equipo.defensa_total()
+	_bonos_companero = CancionesDelBardo.bonos_en(get_tree())
+	_cancion.visible = not _bonos_companero.is_empty()
+	_cancion.text = CancionesDelBardo.resumen(_bonos_companero)
 	_vida_propia.max_value = _salud_maxima
 	_vida_protagonista = jugador.pv_actuales
 	_vida_rival_actual = vida
@@ -127,7 +136,7 @@ func iniciar(
 	show()
 	Interfaz.animar_entrada(self)
 
-	var iniciativa_propia := randi_range(1, 20)
+	var iniciativa_propia := randi_range(1, 20)+int(_bonos_companero.get("iniciativa",0))
 	var iniciativa_rival := randi_range(1, 20)
 	var actuas_primero := iniciativa_propia >= iniciativa_rival
 	var primero := "Vos primero." if actuas_primero else "%s se adelanta." % nombre
@@ -150,7 +159,7 @@ func _al_atacar() -> void:
 	_estado.text = "Golpe certero" if certero else "Tu ataque"
 	_relato.text = ""
 	var tirada := randi_range(1, 20)
-	var dano := REGLAS.ataque_propio(tirada, certero, _intencion)
+	var dano := REGLAS.ataque_propio(tirada+int(_bonos_companero.get("ataque",0)), certero, _intencion) if tirada!=1 or certero else 0
 	var protegido := not certero and _intencion == INTENCION.CORAZA
 	var fuerza := 1.33 if certero else 1.0
 	await _gestos.golpear(_modelo_protagonista, _modelo_rival, dano, protegido, _danar_rival.bind(dano), fuerza)
@@ -286,7 +295,7 @@ func _mostrar_senal(texto: String, color: Color) -> void:
 func probabilidad_acierto() -> float:
 	var aciertos := 0
 	for cara in range(1,21):
-		aciertos += int(REGLAS.ataque_propio(cara,_certero_listo,_intencion)>0)
+		aciertos += int((cara!=1 or _certero_listo) and REGLAS.ataque_propio(cara+int(_bonos_companero.get("ataque",0)),_certero_listo,_intencion)>0)
 	return aciertos * 5.0
 
 func _actualizar_certero() -> void:

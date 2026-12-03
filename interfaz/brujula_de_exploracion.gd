@@ -37,6 +37,7 @@ func _muestrear() -> void:
 	if not is_instance_valid(terreno) or not terreno.is_inside_tree() or not terreno.has_method("altura_en"):
 		return
 	var paso := radio_mundo / 14.0
+	var region := terreno.get_parent() as Node3D
 	for x in range(-13, 14):
 		for z in range(-13, 14):
 			var local := Vector2(x, z) * paso
@@ -44,7 +45,9 @@ func _muestrear() -> void:
 				continue
 			var altura: float = terreno.altura_en(jugador.global_position.x + local.x, jugador.global_position.z + local.y)
 			var color := Color("345e72") if altura < 0 else Color("809167") if altura < 2.0 else Color("97917d")
-			if altura>=0:
+			if altura>=0 and region.has_meta("color_plano"):
+				color = region.get_meta("color_plano")
+			elif altura>=0:
 				var p := Vector2(jugador.global_position.x+local.x,jugador.global_position.z+local.y)
 				color = color.lerp(Color("c0aa7e"),TRAZADO.peso_costero(p,altura))
 			color.a = opacidad
@@ -63,6 +66,12 @@ func _draw() -> void:
 		draw_rect(Rect2(punto - Vector2.ONE * lado * .5, Vector2.ONE * lado), muestra.color)
 	if is_instance_valid(jugador) and jugador.is_inside_tree():
 		var origen := Vector2(jugador.global_position.x, jugador.global_position.z)
+		var region := Suelo.region_en(jugador,jugador.global_position)
+		if region!=null and region.has_meta("sentido_del_recorrido"):
+			for i in 47:
+				var p := region.to_global(Vector3(-34+i*1.5,0,0))
+				var cerca := Vector2(p.x,p.z)-origen
+				if cerca.length()<radio_mundo-2: draw_circle(_punto(cerca),1.6,Color(.91,.78,.52,.82))
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn":
 			for camino: Array in [TRAZADO.CAMINO, TRAZADO.RIBERA, TRAZADO.HACIA_MARISMAS, TRAZADO.HACIA_ALBOR, TRAZADO.HACIA_MONTANA]:
 				for i in range(1, camino.size()):

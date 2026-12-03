@@ -9,6 +9,10 @@ extends Node3D
 ## Si tiene un encargo, el bote solo se puede usar con ese encargo aceptado
 ## (o ya entregado).
 @export var habilitado_por: Encargo
+## Grupo de entregas requerido; permite pasos regionales sin crear otro sistema de viajes.
+@export var cadena_requerida: CadenaDeEncargos
+## Sonido al llegar; vacío permite travesías silenciosas.
+@export var efecto_de_travesia: StringName = &"paso_agua"
 
 var _viajando := false
 var _capa: CanvasLayer
@@ -25,7 +29,7 @@ func _ready() -> void:
 
 
 func _actualizar() -> void:
-	_zona.disponible = not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por))
+	_zona.disponible = not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por)) and (cadena_requerida==null or Encargos.cadena_completa(cadena_requerida))
 
 
 func _al_usar(jugador: Jugador) -> void:
@@ -46,9 +50,10 @@ func _al_usar(jugador: Jugador) -> void:
 	var tiempo := create_tween()
 	tiempo.tween_property(velo, "color:a", 1.0, 0.45)
 	await tiempo.finished
-	Sonido.efecto(&"paso_agua", 0.0)
+	if not efecto_de_travesia.is_empty(): Sonido.efecto(efecto_de_travesia, 0.0)
 	jugador.teletransportar(destino.global_position)
 	jugador.modelo.global_rotation.y = destino.global_rotation.y
+	get_tree().call_group("acompanantes","reunir_tras_viaje",jugador)
 	await get_tree().create_timer(0.35).timeout
 	tiempo = create_tween()
 	tiempo.tween_property(velo, "color:a", 0.0, 0.45)

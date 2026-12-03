@@ -72,7 +72,7 @@ func correr() -> void:
 	verificar(figura._guardia==0 and figura._retroceso>0,"bajar guardia y reacción visual compartidos")
 	await create_timer(.4).timeout
 	verificar(absf(figura._retroceso)<.001,"impacto regresa sin pose retenida")
-	verificar(not current_scene.has_node("Bardo"),"campaña no adelanta el encuentro de Praderas ni amplía el mapa")
+	verificar(current_scene.has_node("Bardo") and not current_scene.get_node("Bardo").visible,"encuentro de campaña espera el viaje posterior a Albor")
 	var bardo: CharacterBody3D = load(ENCUENTRO).instantiate()
 	bardo.name = "BardoDePrueba"
 	current_scene.add_child(bardo)
@@ -100,6 +100,7 @@ func correr() -> void:
 	verificar(not bardo.unido,"rechazar de momento no recluta")
 	await tecla(KEY_E)
 	await elegir(0)
+	await elegir(2)
 	verificar(bardo.unido and not interfaz.dialogo.abierto,"aceptar incorpora al acompañante del encuentro preparado")
 	var antes := bardo.global_position
 	bardo._jugador = null

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://mundo/riscabruna/sector_de_riscabruna.gd" id="sector"]
+[ext_resource type="PackedScene" path="res://personajes/aldeano.tscn" id="habitante"]
+[ext_resource type="Script" path="res://personajes/habitante_de_riscabruna.gd" id="dialogo"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/artesano.tscn" id="artesano"]
+[node name="CaminoMinero" type="Node3D"]
+script = ExtResource("sector")
+nombre_sector = "Riscabruna · Camino minero"
+composicion = 3
+[node name="Artesano" parent="." instance=ExtResource("habitante")]
+position = Vector3(-9,1.25,-4.5)
+script = ExtResource("dialogo")
+nombre = "Artesano de Riscabruna"
+modelo_visual = ExtResource("artesano")
+conversacion = "Estos anclajes sostienen el trabajo de las canteras. El camino está clausurado por los derrumbes."

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://mundo/riscabruna/sector_de_riscabruna.gd" id="sector"]
+[ext_resource type="PackedScene" path="res://personajes/aldeano.tscn" id="habitante"]
+[ext_resource type="Script" path="res://personajes/habitante_de_riscabruna.gd" id="dialogo"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/herrero.tscn" id="herrero"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/mercader.tscn" id="mercader"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/tabernera.tscn" id="tabernera"]
+[ext_resource type="PackedScene" path="res://mundo/edificios/taberna_costera.tscn" id="taberna"]
+[ext_resource type="Script" path="res://mundo/edificios/herreria_costera.gd" id="herreria"]
+[ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque"]
+[node name="PlazaDeTalleres" type="Node3D"]
+script = ExtResource("sector")
+nombre_sector = "Riscabruna · Plaza de talleres"
+composicion = 1
+[node name="Taberna" parent="." instance=ExtResource("taberna")]
+position = Vector3(10,1.25,7.5)
+nombre = "Tabernera de Riscabruna"
+nombre_del_edificio = "Taberna de Riscabruna"
+modelo_visual = ExtResource("tabernera")
+apoyar_en_suelo = false
+color_de_pared = Color(0.63,0.62,0.56,1)
+color_de_teja = Color(0.39,0.43,0.46,1)
+[node name="Herreria" type="Node3D" parent="."]
+position = Vector3(-9,1.25,7.5)
+script = ExtResource("herreria")
+[node name="Herrero" parent="." instance=ExtResource("habitante")]
+position = Vector3(-9,1.48,8.25)
+script = ExtResource("dialogo")
+nombre = "Herrero de Riscabruna"
+modelo_visual = ExtResource("herrero")
+conversacion = "En este taller trabajamos el hierro de las herramientas y los anclajes de las minas. Los derrumbes han interrumpido la actividad."
+[node name="Yunque" parent="Herrero" instance=ExtResource("yunque")]
+position = Vector3(-1.15,0,0)
+[node name="Mercader" parent="." instance=ExtResource("habitante")]
+position = Vector3(18,1.25,-5.0)
+script = ExtResource("dialogo")
+nombre = "Mercader de Riscabruna"
+modelo_visual = ExtResource("mercader")
+conversacion = "Lana, lino, cuero y piedra: el comercio une esta ciudad con los pueblos de la costa."

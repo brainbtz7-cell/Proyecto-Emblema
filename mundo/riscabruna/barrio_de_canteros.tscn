@@ -1,0 +1,22 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://mundo/riscabruna/sector_de_riscabruna.gd" id="sector"]
+[ext_resource type="PackedScene" path="res://personajes/aldeano.tscn" id="habitante"]
+[ext_resource type="Script" path="res://personajes/habitante_de_riscabruna.gd" id="dialogo"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/jefe.tscn" id="jefe"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/aldeana.tscn" id="aldeana"]
+[node name="BarrioDeCanteros" type="Node3D"]
+script = ExtResource("sector")
+nombre_sector = "Riscabruna · Barrio de canteros"
+composicion = 2
+[node name="Jefe" parent="." instance=ExtResource("habitante")]
+position = Vector3(8,1.25,-4.8)
+script = ExtResource("dialogo")
+nombre = "Jefe de Riscabruna"
+modelo_visual = ExtResource("jefe")
+conversacion = "Llegan noticias de lo que hiciste en la costa. Aquí sufrimos derrumbes y hay obreros atrapados. La ciudad necesita ayuda."
+[node name="Aldeana" parent="." instance=ExtResource("habitante")]
+position = Vector3(-12,1.25,4.5)
+script = ExtResource("dialogo")
+nombre = "Vecina de Riscabruna"
+modelo_visual = ExtResource("aldeana")
+conversacion = "La ciudad vive de la piedra y del comercio. Desde los derrumbes, la gente espera noticias de las minas."
