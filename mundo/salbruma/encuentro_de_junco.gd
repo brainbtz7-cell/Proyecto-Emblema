@@ -12,6 +12,8 @@ extends Area3D
 @export var nombres_por_punto: PackedStringArray = []
 ## Para una escolta de soldados: solo el último rival cumple el objetivo del encargo.
 @export var solo_ultimo_cuenta := false
+## Conserva sus claves históricas, pero permite retirar puntos que dejaron de ser combates obligatorios.
+@export var puntos_desactivados: Array[StringName] = []
 
 var _revelado := false
 var _rivales: Array[CriaturaDePrueba] = []
@@ -84,6 +86,7 @@ func _desplegar() -> void:
 	var puntos := $Rivales.get_children()
 	for i in puntos.size():
 		var punto := puntos[i] as Marker3D
+		if punto.name in puntos_desactivados: continue
 		if punto.name in _vencidos or Encargos.contado(encargo, punto.name):
 			continue
 		var escena := rivales_por_punto[i] if i < rivales_por_punto.size() and rivales_por_punto[i] else escena_del_rival
@@ -108,6 +111,7 @@ func pendientes() -> int:
 	if encargo and Encargos.estado_de(encargo) in [Encargos.Estado.CUMPLIDO,Encargos.Estado.COMPLETADO]: return 0
 	var cantidad := 0
 	for punto: Marker3D in $Rivales.get_children():
+		if punto.name in puntos_desactivados: continue
 		if not punto.name in _vencidos and not Encargos.contado(encargo,punto.name): cantidad += 1
 	return cantidad
 

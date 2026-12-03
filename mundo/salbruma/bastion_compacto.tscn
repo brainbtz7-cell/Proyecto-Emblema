@@ -1,0 +1,31 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://mundo/salbruma/bastion_compacto.gd" id="recinto"]
+[ext_resource type="Script" path="res://personajes/puesto_de_sigilo.gd" id="puesto"]
+[ext_resource type="PackedScene" path="res://mundo/sigilo/cobertura_de_sigilo.tscn" id="cobertura"]
+[node name="BastionCompacto" type="Node3D"]
+script = ExtResource("recinto")
+[node name="Coberturas" type="Node3D" parent="."]
+[node name="Desembarco" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(-16,2.2,5.8)
+tamano = Vector3(4.2,1.9,2.2)
+[node name="PasoSur" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(-6,2.2,6.8)
+[node name="Centro" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(-1,2.2,-1.3)
+tamano = Vector3(3.2,1.9,3.2)
+[node name="Patio" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(7,2.2,3.4)
+tamano = Vector3(4.2,1.9,2.0)
+[node name="Fondo" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(14,2.2,-10.5)
+tamano = Vector3(5,1.9,2.4)
+[node name="Puestos" type="Node3D" parent="."]
+[node name="Soldado01" type="Marker3D" parent="Puestos"]
+position = Vector3(-11,1.3,3)
+script = ExtResource("puesto")
+ruta = Array[Vector3]([Vector3(-11,1.3,3),Vector3(-11,1.3,-6)])
+[node name="Soldado02" type="Marker3D" parent="Puestos"]
+position = Vector3(3,1.3,-5)
+rotation_degrees = Vector3(0,-90,0)
+script = ExtResource("puesto")
+ruta = Array[Vector3]([Vector3(3,1.3,-5),Vector3(11,1.3,-5)])

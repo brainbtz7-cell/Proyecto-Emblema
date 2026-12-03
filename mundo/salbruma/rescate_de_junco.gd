@@ -8,6 +8,8 @@ const RESCATE := preload("res://encargos/puerto_junco_tablon_rescate.tres")
 @export var jefe_de_junco: DadorDeEncargos
 @export var poblado: Area3D
 @export var posicion_del_cautivo := Vector3(0,0,-.88)
+## Control de una incursión compacta; vacío conserva el rescate independiente de otras escenas.
+@export var desenlace: Node3D
 
 var _huellas: Array[Vector3] = []
 var _ultima := Vector3.ZERO
@@ -30,22 +32,26 @@ func _actualizar() -> void:
 	var secuestrado := Encargos.avance_de(EMBOSCADA) > 0 and Encargos.estado_de(RESCATE) != Encargos.Estado.COMPLETADO
 	var activo := Encargos.estado_de(RESCATE) == Encargos.Estado.ACTIVO
 	var libre := Encargos.contado(RESCATE, &"liberar")
-	if not libre: _jefe.position = posicion_del_cautivo
+	var salida_segura := desenlace==null or bool(desenlace.puede_regresar())
+	if not libre or not salida_segura: _jefe.position = posicion_del_cautivo
 	jefe_de_junco.establecer_presencia(not secuestrado)
 	_jefe.visible = secuestrado
-	_zona.disponible = activo and not libre
+	_zona.disponible = activo and (not libre or not salida_segura)
 	_aviso.visible = _zona.disponible
-	if activo and libre and not _siguiendo:
+	if activo and libre and salida_segura and not _siguiendo:
 		_ultima = jugador.global_position
 		_huellas.clear()
 		_huellas.append(_ultima)
 		_siguiendo = true
-	elif not activo:
+	elif not activo or not salida_segura:
 		_siguiendo = false
 
 
 func _liberar(_quien: Jugador) -> void:
 	if not _zona.disponible:
+		return
+	if desenlace!=null:
+		await desenlace.resolver_rescate()
 		return
 	Encargos.contar(RESCATE.clave_de_conteo, &"liberar")
 	await Interfaz.dialogo.decir("Jefe pesquero", "Volvamos a Puerto Junco. Te sigo.")

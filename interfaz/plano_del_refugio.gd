@@ -13,8 +13,9 @@ static func dibujar(lienzo: Control, jugador: Node3D, marco: Rect2, fuente: Font
 			lienzo.draw_rect(Rect2(marco.position+Vector2(i,j)*marco.size/Vector2(64,48),marco.size/Vector2(64,48)+Vector2.ONE),tono)
 	var sentido := int(region.get_meta("sentido_del_recorrido",1))
 	var bote := marco.position+(Vector2(-31*sentido,0)+Vector2(45,35))/Vector2(90,70)*marco.size
-	lienzo.draw_circle(bote,6,Color("f3cd7c"))
-	lienzo.draw_string(fuente,bote+Vector2(-45,28),"Paso anterior",HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("fff0d0"))
+	if not bool(region.get_meta("sin_pasos_lineales",false)):
+		lienzo.draw_circle(bote,6,Color("f3cd7c"))
+		lienzo.draw_string(fuente,bote+Vector2(-45,28),"Paso anterior",HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("fff0d0"))
 	var p := Vector2(jugador.global_position.x,jugador.global_position.z)-origen
 	lienzo.draw_circle(marco.position+(p+Vector2(45,35))/Vector2(90,70)*marco.size,6,Color("adf4f0"))
 	lienzo.draw_string(fuente,marco.position+Vector2(20,32),str(region.get_meta("nombre_escenario", "Etapa")),HORIZONTAL_ALIGNMENT_LEFT,-1,24,Color("fff0d0"))

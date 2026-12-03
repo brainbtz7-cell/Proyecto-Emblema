@@ -88,6 +88,9 @@ func cadena_de(encargo: Encargo) -> CadenaDeEncargos:
 
 
 func requisitos_cumplidos(encargo: Encargo) -> bool:
+	if encargo.encargo_del_hito!=&"" and _estados.get(encargo.encargo_del_hito,Estado.DISPONIBLE)!=Estado.COMPLETADO:
+		var elementos: Dictionary = _elementos_contados.get(encargo.encargo_del_hito,{})
+		if encargo.elemento_del_hito==&"" or not elementos.has(encargo.elemento_del_hito): return false
 	for requisito in encargo.requisitos:
 		if _estados.get(requisito, Estado.DISPONIBLE) != Estado.COMPLETADO:
 			return false

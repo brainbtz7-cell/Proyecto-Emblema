@@ -38,6 +38,10 @@ extends Resource
 @export_range(0,100000,1) var recompensa_monedas := 0
 ## Identificadores de los encargos que se tienen que haber entregado.
 @export var requisitos: Array[StringName] = []
+## Encargo que debe contener un hito concreto; entregarlo también satisface el requisito histórico.
+@export var encargo_del_hito: StringName
+## Clave de un elemento ya contado, por ejemplo liberar a un cautivo.
+@export var elemento_del_hito: StringName
 ## Cadena local que debe estar completamente entregada para ofrecer este encargo.
 @export var cadena_previa: CadenaDeEncargos
 ## Indicaciones opcionales para cada paso, en orden de avance (la primera vale

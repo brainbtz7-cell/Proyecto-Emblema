@@ -1,5 +1,7 @@
 # Correcciones de costa y combate
 
+Actualización vigente del Bastión · 03/12/2026: una incursión compacta de sigilo sustituye las dos visitas y dos soldados obligatorios. Ver BASTION_SIGILO.md. Posturas, emboscada de Junco, herrería y ajustes de costa de este informe se mantienen.
+
 **Actualización posterior · 02/12/2026:** la reubicación de Albor/Cayo y la adaptación conjunta del río, terreno y accesos ya se implementan en REUBICACION_REGIONAL_SALBRUMA.md. Las menciones de geografía pendiente de este informe registran el estado anterior.
 
 **Decisión posterior vigente · 02/12/2026:** se sustituye la barca de Albor y la población permanente: siete exploradores aparecen solo para Mermar sus filas dentro de Junco, sin reposición por descanso. Caleta → Campamento → Bastión forman el recorrido del rescate y una segunda visita de dos soldados + capitán. Acceso provisional sin buceo. Ver RECONOCIMIENTO_Y_BASTION.md; lo siguiente conserva el antecedente histórico y las demás correcciones.

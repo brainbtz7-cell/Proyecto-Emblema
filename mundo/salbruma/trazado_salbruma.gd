@@ -25,7 +25,8 @@ const MUELLE_CAYO := Vector2(18,-110)
 const RECONOCIMIENTO_JUNCO := Vector2(74, 14)
 ## Coordenada técnica de un recorte independiente; no es su posición en la geografía canónica.
 const RECORTE_RENEGADOS := Vector2(700, 0)
-const NOMBRES_ETAPAS := ["Caleta · Redes abandonadas","Caleta · Estacas de control","Caleta · Mirador de la caleta","Campamento del Reflujo","Bastión · Umbral inundado","Bastión · Corredor de compuertas","Bastión · Patio de acopio","Bastión · Recinto de cautiverio","Bastión · Núcleo de mando"]
+const NOMBRES_ETAPAS_ANTERIORES := ["Caleta · Redes abandonadas","Caleta · Estacas de control","Caleta · Mirador de la caleta","Campamento del Reflujo","Bastión · Umbral inundado","Bastión · Corredor de compuertas","Bastión · Patio de acopio","Bastión · Recinto de cautiverio","Bastión · Núcleo de mando"]
+const NOMBRES_ETAPAS := ["Bastión Sumergido"]
 
 static func en_refugio(p: Vector2) -> bool:
 	return etapa_en(p)>=0

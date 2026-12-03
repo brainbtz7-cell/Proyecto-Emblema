@@ -6,12 +6,14 @@
 script = ExtResource("1_encargo")
 id = &"puerto_junco_ultima_marea"
 titulo = "La última marea"
-oferta = "El jefe está a salvo, pero el capitán Klaimyr sigue amenazando Junco desde el Bastión. Regresá por la Caleta y el Campamento. Preparáte bien: te esperan dos soldados y luego el Capitán."
+oferta = "Encontraste al jefe pesquero. El Capitán Klaimyr impide la salida: enfrentálo aquí y regresen juntos a Puerto Junco."
 objetivo = "Capitán Klaimyr derrotado"
-indicacion = "Usá el bote del muelle de Junco para volver a la Caleta y atravesá el Campamento hacia el Bastión. Antes de entrar podrás volver a prepararte. En el núcleo de mando enfrentarás dos soldados Klaimyr y luego al Capitán, sin curación ni cambio de equipo entre peleas."
+indicacion = "Derrotá al Capitán en el recinto del jefe pesquero. Después regresarán a Junco; entregá La última marea en el tablón. Si ya habías rescatado al jefe en una partida anterior, el bote te lleva directamente al Bastión."
 clave_de_conteo = &"capitan_de_junco"
 cantidad = 1
 entregar_a = "el tablón"
 cierre = "Puerto Junco quedó a salvo.\nRecibiste una recompensa para el viaje. Consultá el saldo en el inventario.\nLa Voz · Desenmascara al impostor · Próximo destino: Puerto Albor."
 recompensa_monedas = 20
-requisitos = Array[StringName]([&"puerto_junco_tablon_rescate"])
+requisitos = Array[StringName]([])
+encargo_del_hito = &"puerto_junco_tablon_rescate"
+elemento_del_hito = &"liberar"

@@ -1,8 +1,16 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-03. Estado vigente: RISCABRUNA_Y_BARDO.md y el resumen inicial de este archivo. El creador aprobó la composición costera y confirmó conectar el fondo de la Gruta con Riscabruna tras Albor. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-03. Frente más reciente: BASTION_SIGILO.md. Riscabruna/Gruta/Bardo se conservan en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial y no sustituyen la incursión única confirmada posteriormente por el creador.
 
-## Continuación vigente · Riscabruna y Bardo · 03/12/2026
+## Bastión compacto con sigilo · 03/12/2026
+
+Confirmado e implementado: una incursión, bote directo Junco–Bastión, dos patrullas evitables y coberturas con línea de visión real. Un recinto 52 × 32 m sustituye nueve salas; Caleta/Campamento reservados. Sospecha gradual, cono recortado contra obstáculos y combate v2 al ser descubierto. Bajas/EXP únicas, sin reposición al descansar. Encontrar al jefe activa La última marea, Capitán en el mismo recinto y regreso juntos conservando PV. Siete encargos y premios anteriores; rescate al regresar, última marea en tablón. Ficha/límite del Capitán, habilidades, posturas y emboscada de Junco conservados.
+
+Geografía revisión 3 migra las nueve salas anteriores al desembarco sin mover otra vez costa/Riscabruna. Soldados ya vencidos cuentan como vigías vencidos; rescate entregado no se repite. Guardado tras encontrar al jefe retoma allí el desenlace pendiente. Probar_Bastion_Sigilo.cmd ofrece ensayo jugable con partida separada, sin tocar la habitual. Prefabs de cobertura y puestos/rutas recolocables; informe BASTION_SIGILO.md. Siguiente revisión de este frente: dificultad, visibilidad y composición jugando; el bloque minero permanece pendiente.
+
+Verificación vigente: 791 comprobaciones sin fallos (52 nuevas + 739 de regresión), movimiento/cámara/agua y Uscita completos; arranque del ensayo verificado sin ventanas. Importación 0 ERROR/0 WARNING. Aviso ObjectDB heredado únicamente al cerrar la herramienta de desbloqueos (QA-03), sin errores nuevos. Plano de colisiones/rutas inspeccionado en ../BastionSigilo/Bastion_Compacto_Plano.png; no captura de juego. Sin cambios a partida personal, modelos, fichas, project.godot, Documento Maestro o remoto. Escena grande salbruma.tscn: retirar Caleta anterior y desactivar dos marcadores obligatorios, sin reubicar la costa.
+
+## Riscabruna y Bardo · bloque conservado · 03/12/2026
 
 Implementados: cuatro sectores aislados y transitables de ciudad, siete caprinos por sus referencias aprobadas (jefe/tabernera/herrero/minero/mercader/artesano/aldeana), taberna con descanso, herrería transitable, mapa/brújula y conexión por el Paso. Fondo de Gruta bidireccional a la ciudad tras las siete entregas de Albor, conservando la visita previa necesaria para su encargo. La costa aceptada no se reubica.
 

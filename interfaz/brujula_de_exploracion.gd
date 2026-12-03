@@ -96,6 +96,10 @@ func _draw() -> void:
 			var local := Vector2(persona.global_position.x, persona.global_position.z) - origen
 			if local.length() < radio_mundo - 2.0:
 				draw_circle(_punto(local), 2.6, DORADO)
+		for vigia: Node3D in get_tree().get_nodes_in_group("centinelas_de_sigilo"):
+			if not vigia.is_visible_in_tree() or vigia.is_queued_for_deletion(): continue
+			var cerca := Vector2(vigia.global_position.x,vigia.global_position.z)-origen
+			if cerca.length()<radio_mundo-2: draw_circle(_punto(cerca),3,Color("ef765d") if float(vigia.get("sospecha"))>.1 else Color("dbb86f"))
 		for descanso: Node3D in get_tree().get_nodes_in_group("puntos_descanso"):
 			var local := Vector2(descanso.global_position.x, descanso.global_position.z) - origen
 			if local.length() < radio_mundo - 2:

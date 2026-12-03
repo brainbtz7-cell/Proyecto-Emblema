@@ -89,10 +89,10 @@ func probar_edificio_y_defensas() -> void:
 
 func probar_bote() -> void:
 	verificar(not current_scene.has_node("BoteAsaltantes"),"misión de Junco sin viaje a Albor")
-	var caleta: Node3D = current_scene.get_node("CaletaRenegados")
-	verificar(str(caleta.get_meta("nombre_escenario")).begins_with("Caleta"),"recorte identificado como Caleta, sin nuevo refugio canónico")
-	# Compatibilidad: una partida guardada en el recorte anterior puede regresar a Junco.
-	jugador.teletransportar(caleta.get_node("Entrada").global_position)
+	var rama: Node3D = current_scene.get_node("RamaKlaimyr")
+	var bastion: Node3D = rama.recinto
+	verificar(str(bastion.get_meta("nombre_escenario"))=="Bastión Sumergido","recinto compacto identificado como Bastión")
+	jugador.teletransportar(rama.entradas_oeste[0].global_position)
 	jugador.pv_actuales = 17
 	await fisica(15)
 	verificar(guardado.guardar() and guardado.cargar(),"continuar una partida guardada en el recorte anterior")
@@ -100,16 +100,22 @@ func probar_bote() -> void:
 	await fisica(30)
 	jugador = current_scene.get_node("Jugador")
 	verificar(TrazadoSalbruma.en_refugio(Vector2(jugador.global_position.x,jugador.global_position.z)) and jugador.pv_actuales==17,"continuación conserva entrada y salud")
-	var paso: Node3D = current_scene.get_node("RamaKlaimyr").etapas[0].get_node("SalidaOeste")
+	rama = current_scene.get_node("RamaKlaimyr")
+	var paso: Node3D = rama.recinto.get_node("BoteDeRetirada")
 	jugador.camara.rotation.y = 0
-	jugador.teletransportar(paso.global_position+paso.global_basis.z*3+Vector3.UP*.15)
+	jugador.teletransportar(paso.global_position+Vector3(0,.15,-.8))
 	await fisica(12)
-	Input.action_press("mover_izquierda")
 	var limite := Time.get_ticks_msec()+6000
-	while not interfaz.en_travesia and Time.get_ticks_msec()<limite: await physics_frame
-	Input.action_release("mover_izquierda")
+	await create_timer(.25).timeout
+	for presionado in [true,false]:
+		var e := InputEventKey.new()
+		e.keycode = KEY_E
+		e.physical_keycode = KEY_E
+		e.pressed = presionado
+		Input.parse_input_event(e)
+		await cuadros()
 	while interfaz.ocupada() and Time.get_ticks_msec()<limite: await process_frame
-	verificar(Vector2(jugador.global_position.x,jugador.global_position.z).distance_to(Vector2(95,-51))<1,"partida anterior puede salir de Caleta por el límite automático")
+	verificar(jugador.global_position.distance_to(rama.retorno)<1,"retirada por E vuelve al muelle de Junco")
 
 
 func probar_emboscada() -> void:

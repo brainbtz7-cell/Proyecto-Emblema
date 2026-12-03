@@ -70,7 +70,6 @@
 [ext_resource type="PackedScene" path="res://personajes/oficios/herrero_costero.tscn" id="oficio_herrero"]
 [ext_resource type="PackedScene" path="res://mundo/edificios/yunque_costero.tscn" id="yunque_costero"]
 [ext_resource type="Script" path="res://mundo/edificios/herreria_costera.gd" id="herreria"]
-[ext_resource type="PackedScene" path="res://mundo/salbruma/caleta_de_renegados.tscn" id="recorte_renegados"]
 [ext_resource type="Script" path="res://mundo/salbruma/reconocimiento_de_junco.gd" id="reconocimiento"]
 [ext_resource type="Script" path="res://mundo/salbruma/rama_klaimyr.gd" id="rama_klaimyr"]
 [ext_resource type="PackedScene" path="res://mundo/secretos/arbusto_bajios.tscn" id="secreto_bajios"]
@@ -369,6 +368,7 @@ terreno = NodePath("../Terreno")
 rivales_por_punto = Array[PackedScene]([ExtResource("17_asaltante"), ExtResource("17_asaltante"), ExtResource("34_capitan")])
 nombres_por_punto = PackedStringArray("Soldado Klaimyr", "Soldado Klaimyr", "Capitán Klaimyr")
 solo_ultimo_cuenta = true
+puntos_desactivados = Array[StringName]([&"Soldado01",&"Soldado02"])
 
 [node name="Forma" type="CollisionShape3D" parent="UltimaMarea"]
 shape = SubResource("forma_nucleo")
@@ -559,9 +559,6 @@ shape = SubResource("forma_bote")
 [node name="LlegadaCayo" type="Marker3D" parent="."]
 position = Vector3(18, 1.5, -110)
 rotation_degrees = Vector3(0, 0, 0)
-
-[node name="CaletaRenegados" parent="." instance=ExtResource("recorte_renegados")]
-position = Vector3(700, 0, 0)
 
 [node name="LlegadaAlbor" type="Marker3D" parent="."]
 position = Vector3(24, 1.5, -142)

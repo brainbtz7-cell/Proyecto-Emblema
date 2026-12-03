@@ -1,5 +1,7 @@
 # Rediseño acordado del recorrido de Salbruma
 
+Actualización vigente del ramal hostil · 03/12: bote directo al Bastión compacto con sigilo, jefe/Capitán y retorno en una incursión; Caleta/Campamento reservados. Ver BASTION_SIGILO.md. La costa y sus dos caminos aceptados permanecen; las dos visitas citadas en este informe son el antecedente reemplazado.
+
 02/12/2026. Implementa el esquema confirmado por el creador después de revisar la primera reubicación. Referencia visual: mapa original del Acto 1 del Maestro v66. No se modifica ese documento ni se considera aprobación artística definitiva de este resultado.
 
 Actualización 03/12/2026: el creador aceptó esta disposición costera. Su corrección de Gruta y la continuación a ciudad/canciones se implementan en RISCABRUNA_Y_BARDO.md; reemplaza aquí las menciones a Gruta sin salida, Riscabruna inexistente y canciones aún sin efecto.

@@ -281,6 +281,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Bastión con sigilo · 03/12:** una incursión compacta sustituye nueve salas y dos visitas por decisión posterior del creador. Dos patrullas evitables, coberturas y percepción con cifras editables (vista 10 m/70°, exposición .85 s). Encontrar al jefe activa La última marea; Capitán allí y regreso. No hay agacharse, ruido o alarma global nuevos. Arte, composición y dificultad para revisar. Ver BASTION_SIGILO.md y Probar_Bastion_Sigilo.cmd, ensayo aparte de la partida habitual.
+
 - **Riscabruna y Bardo · 03/12:** cuatro sectores transitables por la guía y siete adaptaciones caprinas por sus diseños aprobados, pendientes de revisión visual. Taberna con descanso gratuito de prueba; mercader/herrero conversan sin economía/recetas nuevas. Canciones con nombres descriptivos y +1 Iniciativa o +1 Ataque aprobados como valores editables; una a la vez fuera del combate. Gruta conserva su encargo y abre su fondo hacia Riscabruna tras las siete entregas de Albor. El bloque minero y los siete encargos locales siguen pendientes. Ver RISCABRUNA_Y_BARDO.md; sustituye las menciones históricas a ciudad inexistente y canciones sin efecto.
 
 - **Correcciones del 02/12:** ficha del capitán v2 de prueba (22 PV, N2, F14, A8, armadura 2, daño 4–7, máximo 15 turnos), recorte separado de asaltantes y ramal al muelle, Herrería y máscara de arena/pasto. Cifras y geometría revisables; mapa macro pendiente de redistribuir Albor/Cayo según el anexo. Ver CORRECCIONES_COSTA_Y_COMBATE.md.
@@ -712,8 +714,20 @@ Después de cerrar los siete encargos de Albor se abre su salida norte a Pradera
 
 ## Riscabruna y canciones · 03/12/2026 · instrucciones vigentes
 
+El ramal del rescate descrito en secciones históricas fue sustituido posteriormente por Bastión con sigilo; ver la guía vigente al final y BASTION_SIGILO.md. Riscabruna, Gruta y canciones siguen igual.
+
 Continuar conserva la partida. Tras entregar los siete encargos de Albor, seguí por Praderas y el Paso hasta RISCABRUNA; cruzar lleva con fundido a la puerta de carga. La calzada une cuatro sectores aislados: puerta, plaza de talleres, barrio de canteros y camino minero. La taberna de la plaza tiene su tabernera caprina y permite descansar dentro. El mercader/herrero conversan; sus servicios comerciales y los encargos de las minas siguen pendientes.
 
 La Gruta conserva su visita para Albor, y su fondo ahora abre un paso a Riscabruna después de las siete entregas. Desde la puerta de carga podés regresar al Paso o a la Gruta. M y la brújula muestran el sector y sus habitantes. Los pasos internos no llevan rótulos de destino.
 
 E sobre el Bardo permite aceptar compañía y elegir Canción de Iniciativa o Canción de Ataque: +1 provisional, una a la vez, modificable fuera de combate. La canción se guarda, aparece en la pelea y afecta su cálculo real y porcentaje de acierto; no ocupa habilidad activa ni aumenta daño. Se puede cambiar volviendo a hablar con él. Modelos/cifras editables, fuentes y pendientes en RISCABRUNA_Y_BARDO.md. Esta sección reemplaza la mención anterior a Riscabruna y canciones todavía inexistentes.
+
+## Bastión con sigilo · 03/12/2026 · instrucciones vigentes
+
+Después de la emboscada, aceptá Rescata al jefe pesquero y usá E en la barca del muelle de Junco. La advertencia permite cancelar para prepararte. El bote ahora lleva directamente a un Bastión compacto; Caleta y Campamento quedan para contenido futuro.
+
+Observá los conos amarillos y el recorrido de las dos patrullas. Podés pasar por detrás o usar las cajas como cobertura; la barra de sospecha y el signo ? avisan al exponerte. Si completan la detección, comienza el combate habitual. Al ganar, el vigía desaparece y podés seguir. Las bajas se guardan y descansar no las repone. Se puede llegar al jefe sin luchar con ninguna patrulla.
+
+E junto al jefe activa La última marea y el Capitán aparece en ese mismo recinto. Al vencerlo regresan juntos a Junco sin otra caminata, conservando la vida restante. El rescate se entrega al llegar; entregá La última marea en el tablón para su premio. Se mantienen los siete encargos y la salida a Albor. No hace falta repetir un rescate ya entregado en una partida anterior.
+
+Si ya completaste ambas misiones y querés probar el diseño nuevo desde cero, abrí Probar_Bastion_Sigilo.cmd: inicia junto a la barca con una partida de ensayo separada y sin abrir el depurador. La partida habitual no se lee ni se reemplaza. Guía, configuración, migración y límites en BASTION_SIGILO.md.

@@ -1,5 +1,7 @@
 # Reconocimiento de Junco y recorrido del Bastión
 
+**Sustitución vigente · 03/12/2026:** el creador reemplazó las dos visitas y nueve recintos por una incursión compacta de sigilo, bote directo, jefe/Capitán en el mismo lugar y regreso a Junco. Los dos encargos y sus premios se conservan. Ver BASTION_SIGILO.md; el reconocimiento de Junco y su emboscada siguen vigentes. Lo que describe dos visitas abajo es historial.
+
 **Actualización vigente 02/12:** el rediseño acordado ya está aplicado en REDISENO_DE_RECORRIDOS_SALBRUMA.md. Reemplaza las posiciones anteriores y el acceso a pie de Junco a Caleta: ahora se embarca en el muelle. Se conservan claves, premios y las dos visitas al Bastión.
 
 **Actualización posterior · 02/12/2026:** la reubicación de Albor/Cayo y la adaptación conjunta del río, terreno y accesos ya se implementan en REUBICACION_REGIONAL_SALBRUMA.md. Las menciones de geografía pendiente de este informe registran el estado anterior.

@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://mundo/sigilo/cobertura_de_sigilo.gd" id="cobertura"]
+[node name="Cobertura" type="StaticBody3D"]
+script = ExtResource("cobertura")

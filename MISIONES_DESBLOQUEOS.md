@@ -1,6 +1,6 @@
 # Misiones: desbloqueos, presentación y partidas anteriores
 
-**Actualización vigente 02/12/2026:** nueva secuencia de Junco por decisión del creador; dos visitas al Bastión, acceso temporal sin buceo, rescate antes del desenlace. Matriz siguiente actualizada. Los apartados fechados anteriores son históricos. Ver RECONOCIMIENTO_Y_BASTION.md.
+**Actualización vigente 03/12/2026:** una incursión compacta de sigilo en el Bastión por decisión del creador. Encontrar al jefe enlaza rescate y La última marea; Capitán allí mismo y regreso. Sustituye las dos visitas y soldados obligatorios. Matriz siguiente actualizada; detalles en BASTION_SIGILO.md. No añade buceo.
 
 Revisado el 2026-11-23 contra Documento Maestro v66, apartados 9.1, 9.4, 9.5 y 9.7, y Misiones y Escenarios. Mantiene el recorrido y las mecánicas existentes. Los nombres de los encargos de Junco corresponden a la ficha; los identificadores del guardado se conservan.
 
@@ -13,10 +13,12 @@ Revisado el 2026-11-23 contra Documento Maestro v66, apartados 9.1, 9.4, 9.5 y 9
 | Reconocimiento | Mermar sus filas | Entregar defensas y cuero; siete enemigos solo de misión en Junco |
 | Investigación | Sospechas en la calma | Entregar Mermar sus filas; recomienda curarse antes de la emboscada |
 | Rescate | Rescata al jefe pesquero | Entregar la investigación de la emboscada |
-| Desenlace | La última marea | Entregar el rescate |
+| Desenlace | La última marea | Encontrar/liberar al jefe durante el rescate; se acepta automáticamente allí. Rescate histórico ya entregado también lo habilita. |
 | Continuación | Desenmascara al impostor y primera tanda de Albor | Los siete encargos de Junco entregados |
 
 Cumplir un objetivo no sustituye entregarlo. Un NPC puede recordar un encargo en curso sin estar ofreciendo uno nuevo.
+
+El rescate se entrega al regresar con el jefe después de vencer al Capitán. La última marea conserva su entrega en el tablón y sus premios únicos. El campo opcional encargo_del_hito/elemento_del_hito permite este enlace sin exigir la entrega previa del rescate ni alterar otras cadenas.
 
 ## Puerto Albor
 

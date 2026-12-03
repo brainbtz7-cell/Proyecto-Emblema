@@ -13,6 +13,8 @@ extends Node3D
 @export var cadena_requerida: CadenaDeEncargos
 ## Sonido al llegar; vacío permite travesías silenciosas.
 @export var efecto_de_travesia: StringName = &"paso_agua"
+## Advertencia opcional antes de embarcar; no cambia los viajes que no la utilizan.
+@export_multiline var aviso_antes_de_viajar := ""
 
 var _viajando := false
 var _capa: CanvasLayer
@@ -35,6 +37,10 @@ func _actualizar() -> void:
 func _al_usar(jugador: Jugador) -> void:
 	if destino == null or not _zona.disponible or Interfaz.ocupada():
 		return
+	if not aviso_antes_de_viajar.is_empty():
+		var eleccion: int = await Interfaz.dialogo.preguntar("Antes de embarcar",aviso_antes_de_viajar,["Embarcar","Volver a prepararme"],1)
+		Interfaz.dialogo.cerrar()
+		if eleccion!=0 or not is_inside_tree() or not is_instance_valid(jugador): return
 	_viajando = true
 	Interfaz.en_travesia = true
 	jugador.velocity = Vector3.ZERO

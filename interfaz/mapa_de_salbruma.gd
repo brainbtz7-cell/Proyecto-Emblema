@@ -110,6 +110,7 @@ func _actualizar_ubicacion() -> void:
 	var lugar := str(region.get_meta("nombre_escenario","Etapa")) if aislada else TRAZADO.nombre_en(posicion, radio_de_puerto_albor, margen_del_sendero_de_los_faros)
 	var primer_paso := "Abrí el plano para orientarte."
 	if aislada: primer_paso = "Seguí los pasos entre etapas. El bote de la entrada de Caleta vuelve a Puerto Junco."
+	if lugar=="Bastión Sumergido": primer_paso = "Evitá los conos de visión y usá las coberturas. Buscá al jefe en el cautiverio; el bote permite retirarte antes del desenlace."
 	if aislada and lugar.begins_with("Riscabruna"):
 		primer_paso = "La calzada une los cuatro sectores. La puerta de carga vuelve al Paso o a la Gruta. La taberna está en la plaza de talleres."
 	if lugar == "Cayo de Salcristal":
@@ -209,7 +210,7 @@ func _draw() -> void:
 		_marcador(_en_plano(posicion), flecha)
 	_dibujar_contexto()
 	_escala_en_metros()
-	_escribir(Vector2(250,649),"Caleta y Bastión · bote desde Junco",18,CLARO)
+	_escribir(Vector2(250,649),"Bastión · bote directo desde Junco",18,CLARO)
 
 
 func _cuadricula() -> void:

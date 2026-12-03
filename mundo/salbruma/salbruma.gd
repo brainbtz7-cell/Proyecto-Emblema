@@ -1,12 +1,12 @@
 extends "res://mundo/nivel_de_prueba.gd"
 ## La revisión local adapta las posiciones históricas sin alterar inventario o encargos.
 const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const REVISION := 2
+const REVISION := 3
 const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
 const FAROS_REVISION_1: Array[Vector2] = [Vector2(-33,-123),Vector2(-48,-126),Vector2(-62,-137),Vector2(-63,-149),Vector2(-54,-154),Vector2(-44,-153),Vector2(-32,-150),Vector2(-20,-154),Vector2(-10,-160),Vector2(0,-161),Vector2(9,-161)]
 
 class RevisionGeografica extends Node:
-	var actual := 2
+	var actual := 3
 	func _ready() -> void: add_to_group("persistentes")
 	func a_diccionario() -> Dictionary: return {"revision":actual}
 	func desde_diccionario(_datos: Dictionary) -> void: pass
@@ -32,9 +32,16 @@ func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 		var original := Vector2(valores[0],valores[2])
 		var p := original
 		if version==0: p = _a_revision_1(p)
-		p = _a_revision_2(p)
+		if version<2: p = _a_revision_2(p)
+		if version<3:
+			for i in T.NOMBRES_ETAPAS_ANTERIORES.size():
+				if p.distance_to(T.RECORTE_RENEGADOS+Vector2(360*i,0))<65:
+					p = T.RECORTE_RENEGADOS+Vector2(-22,8)
+					break
 		if p!=original:
-			datos["posicion"] = [p.x,terreno.altura_en(p.x,p.y)+.2,p.y]
+			var region := Suelo.region_en($Jugador,Vector3(p.x,1.25,p.y))
+			var piso := region.get_node_or_null("Terreno") as Terreno if region else terreno
+			datos["posicion"] = [p.x,piso.altura_en(p.x,p.y)+.2,p.y]
 			_apoyar_guardado.call_deferred(p)
 	nuevos["Geografia"] = {"revision":REVISION}
 	return nuevos
@@ -48,7 +55,9 @@ func _apoyar_guardado(p: Vector2) -> void:
 		if not is_inside_tree(): return
 	var actor := $Jugador as CharacterBody3D
 	if Vector2(actor.position.x,actor.position.z).distance_to(p)>1: return
-	var h := terreno.altura_en(p.x,p.y)
+	var region := Suelo.region_en(actor,Vector3(p.x,actor.global_position.y,p.y))
+	var piso := region.get_node_or_null("Terreno") as Terreno if region else terreno
+	var h := piso.altura_en(p.x,p.y)
 	var consulta := PhysicsRayQueryParameters3D.create(Vector3(p.x,h+3,p.y),Vector3(p.x,h-2,p.y),1)
 	var excluidos: Array[RID] = [actor.get_rid()]
 	for cuerpo: Node in get_tree().get_nodes_in_group("sin_superficie_de_apoyo"):

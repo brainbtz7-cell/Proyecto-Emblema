@@ -1,0 +1,10 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://personajes/asaltante_klaimyr.tscn" id="base"]
+[ext_resource type="Script" path="res://personajes/centinela_de_sigilo.gd" id="sigilo"]
+[node name="Centinela" instance=ExtResource("base")]
+script = ExtResource("sigilo")
+nombre_de_combate = "Vigía Klaimyr"
+nivel_hostil = 2
+radio_de_paseo = 0.0
+encuentro_unico = true
+derrota_que_cuenta = &""
