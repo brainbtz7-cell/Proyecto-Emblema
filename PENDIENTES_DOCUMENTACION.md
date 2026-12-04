@@ -164,3 +164,9 @@ Seguimiento ART-01/04, 30/11: verificadas las variantes con 189 comprobaciones y
 
 
 Seguimiento visual 01/12: profeta integrado por la nueva imagen aprobada y bardo preparado para Praderas, sin ampliar mapa. Dos modelos/rigs originales para revisión, fuentes Blender y galería conservadas. No se migran cifras del profeta ni se inventan canciones. Detalles y límites en PROFETA_Y_BARDO.md.
+
+## Revisión visual de Junco · muestra del 03/12/2026
+
+- Implementada y pendiente de revisión del creador: muestra jugable independiente de Etapa 1, arquitectura original de junco/madera/paja y perfil 3D más definido. Ver JUNCO_ETAPA1_MUESTRA.md y Probar_Junco_Etapa1.cmd.
+- Pendientes después de esa revisión: ajustar parecido/proporciones/paleta/densidad según devolución; extender plaza/taberna y muelle de Etapas 2/3; asignar edificios/oficios y trasladar NPC, siete encargos, defensas y barca conservando su progresión; comprobar transiciones entre etapas y luego evaluar Albor/perfil gráfico general. La aventura todavía conserva sus pueblos anteriores.
+- No se declara arte final, nuevo servicio comercial o redistribución definitiva por construir esta muestra. Vegetación sin un pase nuevo de viento; agua local básica y viviendas secundarias cerradas. Sin nuevos paquetes externos.

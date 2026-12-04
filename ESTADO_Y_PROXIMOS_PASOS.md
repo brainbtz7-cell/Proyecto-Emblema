@@ -1,6 +1,14 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-03. Frente más reciente: BASTION_SIGILO.md. Riscabruna/Gruta/Bardo se conservan en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial y no sustituyen la incursión única confirmada posteriormente por el creador.
+Actualizado: 2026-12-03. Frente más reciente: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Junco · muestra gráfica de Etapa 1 · 03/12/2026
+
+El creador aprobó probar primero 3D estilizado más definido, sin pixelado grueso, en una muestra separada. Implementada Junco_Etapa1_Muestra.tscn y Probar_Junco_Etapa1.cmd: arquitectura original de entramado/junco y paja, casa principal con galería y anexo, dos viviendas secundarias, calle arenosa, macizos, árboles, rocas y bordes húmedos. Fuentes Blender y generadores incluidos. Perfil PBR/luz natural/MSAA local y reversible; mantiene movimiento, cámara orbital y Portavoz actuales. Escalera transitable y retirada local de cubiertas reutilizando el encuadre de interior existente.
+
+La muestra desvía el guardado y no carga la aventura habitual. No reemplaza Junco, Albor, sus misiones o transiciones; no modifica project.godot, scripts compartidos, salbruma.tscn o Documento Maestro. Próximo paso: revisar jugando parecido, proporciones, color y densidad. Solo después extender a Etapas 2/3, redistribuir oficios/encargos y evaluar gráficos generales/Albor. La aprobación de esta muestra no equivale a aprobación final de arquitectura, economía o nuevo canon.
+
+Verificación: importación 0 ERROR/0 WARNING; 42 comprobaciones nuevas sin fallos. Regresión: 52 del Bastión sin fallos, movimiento/cámara/agua y misión Uscita completa (ENCARGO_V2_FINAL true), salida 0. Capturas reales de Godot en arte_fuente/junco_muestra/revision; vistas de inspección identificadas aparte de la cámara jugable. Pruebas sin ventanas visibles ni depurador. Render GPU RX 580: medianas 3.41–4.02 ms en cuatro vistas quietas a escala 3D 1, sin prometer FPS. SSAO desactivado solo en la muestra por bloques negros reproducidos en esta configuración; sombras activas. Informe, alcance y archivos: JUNCO_ETAPA1_MUESTRA.md.
 
 ## Bastión compacto con sigilo · 03/12/2026
 

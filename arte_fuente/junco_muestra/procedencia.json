@@ -1,0 +1,23 @@
+{
+  "autor": "Geometría y texturas originales de Proyecto Emblema, generadores incluidos. Sin modelos externos.",
+  "referencias": [
+    {
+      "archivo": "Puerto Junco · Etapa 1.png",
+      "sha256": "74ebaf5994b6932c69f19ad2114dce766c6b2bd5caee2ac993e2eb384f52e682",
+      "uso": "Referencia de composición aportada por el creador; no empaquetada en el juego."
+    },
+    {
+      "archivo": "Puerto Junco · Etapa 2.png",
+      "sha256": "dc1553cbcb96754a6487c890f4e0cc5d83688f7244a1df770d2f8b8c8a927bec",
+      "uso": "Referencia de composición aportada por el creador; no empaquetada en el juego."
+    },
+    {
+      "archivo": "PUERTO JUNCO · ETAPA 3.png",
+      "sha256": "4f6e56232fd924c6882347371b73a417c074fce0a60cc1389bbd5a0ea1f2c789",
+      "uso": "Referencia de composición aportada por el creador; no empaquetada en el juego."
+    }
+  ],
+  "unidades": "metros",
+  "semilla": 3122026,
+  "alcance": "Muestra independiente de Etapa 1; no arte final ni distribución de misiones."
+}

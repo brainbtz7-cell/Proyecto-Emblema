@@ -281,6 +281,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Junco · muestra gráfica · 03/12:** abrir Probar_Junco_Etapa1.cmd para un ensayo aparte, sin cargar ni sobrescribir la aventura habitual. Arquitectura original de paja/junco y 3D más definido, con galería transitable; F8 alterna vista de conjunto y F7 vuelve a la entrada. Conserva el Portavoz, movimiento y cámara actuales. Casas, materiales, composición y densidad son revisables, sin nuevas misiones o servicios. Ver JUNCO_ETAPA1_MUESTRA.md. Etapas 2/3, traslado de encargos y upgrade general/Albor esperan revisión de esta muestra.
+
 - **Bastión con sigilo · 03/12:** una incursión compacta sustituye nueve salas y dos visitas por decisión posterior del creador. Dos patrullas evitables, coberturas y percepción con cifras editables (vista 10 m/70°, exposición .85 s). Encontrar al jefe activa La última marea; Capitán allí y regreso. No hay agacharse, ruido o alarma global nuevos. Arte, composición y dificultad para revisar. Ver BASTION_SIGILO.md y Probar_Bastion_Sigilo.cmd, ensayo aparte de la partida habitual.
 
 - **Riscabruna y Bardo · 03/12:** cuatro sectores transitables por la guía y siete adaptaciones caprinas por sus diseños aprobados, pendientes de revisión visual. Taberna con descanso gratuito de prueba; mercader/herrero conversan sin economía/recetas nuevas. Canciones con nombres descriptivos y +1 Iniciativa o +1 Ataque aprobados como valores editables; una a la vez fuera del combate. Gruta conserva su encargo y abre su fondo hacia Riscabruna tras las siete entregas de Albor. El bloque minero y los siete encargos locales siguen pendientes. Ver RISCABRUNA_Y_BARDO.md; sustituye las menciones históricas a ciudad inexistente y canciones sin efecto.
