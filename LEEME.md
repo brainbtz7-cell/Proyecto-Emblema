@@ -1,6 +1,6 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Recorrido vigente (02/12/2026):** rediseño aplicado en REDISENO_DE_RECORRIDOS_SALBRUMA.md, con bote desde Junco, dos cofres y conexión al Bardo. Antecedentes: reconocimiento de siete Klaimyr en Junco y dos visitas por Caleta → Campamento → Bastión. Albor/Cayo y cauce ya están reubicados según el mapa original. Ver RECONOCIMIENTO_Y_BASTION.md, REUBICACION_REGIONAL_SALBRUMA.md y los últimos apartados de esta guía.
+**Recorrido vigente (03/12/2026):** Junco tiene tres etapas con el estilo aprobado, conectadas por fundidos, y bote directo al Bastión compacto de sigilo. Ver JUNCO_TRES_ETAPAS.md y BASTION_SIGILO.md. El trazado de Bajíos, los dos cofres, Albor/Cayo, Bardo y Riscabruna conserva las conexiones previas. Las menciones anteriores a dos visitas por Caleta/Campamento son antecedentes reemplazados.
 
 Base jugable con estilo "pixel 3D": un mundo 3D dibujado en baja resolución y
 ampliado sin suavizado. Hecho en Godot 4.7.
@@ -281,7 +281,9 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
-- **Junco · muestra gráfica · 03/12:** abrir Probar_Junco_Etapa1.cmd para un ensayo aparte, sin cargar ni sobrescribir la aventura habitual. Arquitectura original de paja/junco y 3D más definido, con galería transitable; F8 alterna vista de conjunto y F7 vuelve a la entrada. Conserva el Portavoz, movimiento y cámara actuales. Casas, materiales, composición y densidad son revisables, sin nuevas misiones o servicios. Ver JUNCO_ETAPA1_MUESTRA.md. Etapas 2/3, traslado de encargos y upgrade general/Albor esperan revisión de esta muestra.
+- **Junco · tres etapas · 03/12:** estilo de la muestra aprobado y extendido a llegada, plaza y muelle, con vallas fuera de casas/galerías/escaleras. Misiones y servicios trasladados conservando sus nodos y progreso; arquitectura nueva original y gráficos definidos solo en Junco. Abrir Probar_Puerto_Junco.cmd para el ensayo independiente o llegar desde Bajíos en la aventura. Composición, escala y densidad siguen ajustables para revisión jugando. Ver JUNCO_TRES_ETAPAS.md. La aprobación no fija arte final ni una economía nueva; Albor y el perfil general siguen pendientes.
+
+- **Junco · muestra gráfica · 03/12:** abrir Probar_Junco_Etapa1.cmd para conservar el ensayo original aparte de la aventura. F8 alterna vista de conjunto y F7 vuelve a la entrada. La muestra fue aprobada y sus vallas corregidas; Etapas 2/3 y traslado de encargos ya están implementados en el apartado anterior. Ver JUNCO_ETAPA1_MUESTRA.md como antecedente. Albor y el perfil general siguen pendientes.
 
 - **Bastión con sigilo · 03/12:** una incursión compacta sustituye nueve salas y dos visitas por decisión posterior del creador. Dos patrullas evitables, coberturas y percepción con cifras editables (vista 10 m/70°, exposición .85 s). Encontrar al jefe activa La última marea; Capitán allí y regreso. No hay agacharse, ruido o alarma global nuevos. Arte, composición y dificultad para revisar. Ver BASTION_SIGILO.md y Probar_Bastion_Sigilo.cmd, ensayo aparte de la partida habitual.
 

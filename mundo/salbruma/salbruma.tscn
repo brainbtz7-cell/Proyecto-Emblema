@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://mundo/salbruma/salbruma.gd" id="1_nivel"]
+[ext_resource type="PackedScene" path="res://mundo/junco/junco.tscn" id="junco"]
 [ext_resource type="PackedScene" path="res://mundo/riscabruna/riscabruna.tscn" id="riscabruna"]
 [ext_resource type="Script" path="res://mundo/salbruma/terreno_salbruma.gd" id="2_terreno"]
 [ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="3_cielo"]
@@ -665,6 +666,7 @@ position = Vector3(-8, 2, -145)
 nombre = "Instructor de Albor"
 
 [node name="DescansoJunco" parent="." instance=ExtResource("descanso")]
+planta = Vector2(12,8)
 position = Vector3(69, 0, 39)
 rotation = Vector3(0, -0.08726646, 0)
 nombre = "Tabernera de Puerto Junco"
@@ -734,3 +736,5 @@ entrada = Vector2(-32,-166)
 destino = "Praderas de Piedra"
 
 [node name="Riscabruna" parent="." instance=ExtResource("riscabruna")]
+
+[node name="Junco" parent="." instance=ExtResource("junco")]

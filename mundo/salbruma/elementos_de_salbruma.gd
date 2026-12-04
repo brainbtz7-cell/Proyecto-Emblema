@@ -7,6 +7,8 @@ extends Node3D
 @export var refinar_construcciones := true
 ## Relieve geométrico de tejas; se puede apagar conservando fachadas y estructura.
 @export var detalle_tejas := true
+## Compatibilidad con la composición histórica; la aventura usa Junco en tres recintos.
+@export var junco_anterior := false
 @export_tool_button("Reconstruir visuales", "Reload") var _boton_reconstruir := _construir
 
 const CASA_COSTERA := preload("res://mundo/casa_costera.gd")
@@ -51,9 +53,9 @@ func _construir() -> void:
 	_vidrio.set_shader_parameter("luz_propia",.16)
 	_cartel = _color(Color("4d4839"))
 
-	_puerto()
+	if junco_anterior:_puerto()
 	_bajios()
-	_caleta()
+	if junco_anterior:_caleta()
 	_marismas()
 	_campamento_de_prueba()
 	_sendero_de_los_faros()

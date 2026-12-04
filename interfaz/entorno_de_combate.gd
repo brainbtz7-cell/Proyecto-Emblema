@@ -44,7 +44,8 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 	var mundo := propio.get_world_3d()
 	if mundo.environment != null:
 		var ambiente := WorldEnvironment.new()
-		ambiente.environment = mundo.environment.duplicate() as Environment
+		var perfil: Environment = region.get_meta("ambiente",mundo.environment)
+		ambiente.environment = perfil.duplicate() as Environment
 		add_child(ambiente)
 	# Mantener coordenadas mundiales permite reutilizar las máscaras de suelo y agua.
 	var pendientes: Array[Node] = [escena_origen]

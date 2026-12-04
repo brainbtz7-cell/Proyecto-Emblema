@@ -126,7 +126,7 @@ func correr() -> void:
 	await tecla()
 	verificar(interfaz.dialogo.abierto and interfaz.dialogo.get_node("Caja/Columna/Texto").text.contains("Preparáte bien"),"E advierte peligro antes de embarcar")
 	await elegir(1)
-	verificar(not interfaz.en_travesia and jugador.global_position.x<200,"cancelar permite prepararse en Junco")
+	verificar(not interfaz.en_travesia and current_scene.get_node("Junco/Muelle").contiene(jugador.global_position),"cancelar permite prepararse en Junco")
 	await create_timer(.3).timeout
 	await tecla()
 	await elegir(0)
@@ -193,7 +193,7 @@ func correr() -> void:
 	fin = Time.get_ticks_msec()+8000
 	while (rama.recinto.contiene(jugador.global_position) or interfaz.en_travesia) and Time.get_ticks_msec()<fin: await process_frame
 	await fisica(15)
-	verificar(jugador.global_position.x<150 and gestor.estado_de(RESCATE)==3,"victoria regresa con el jefe y entrega el rescate en Junco")
+	verificar(current_scene.get_node("Junco/Muelle").contiene(jugador.global_position) and gestor.estado_de(RESCATE)==3,"victoria regresa con el jefe y entrega el rescate en Junco")
 	verificar(jugador.pv_actuales==vida_al_vencer,"el regreso conserva la vida restante sin curación automática")
 	verificar(gestor.estado_de(MAREA)==2 and incursion.centinelas.is_empty(),"desenlace cumplido, sin patrullas restantes ni otra incursión necesaria")
 	verificar(current_scene.get_node("JefePesquero").visible and not current_scene.get_node("Rescate/Jefe").visible,"jefe restaurado en el pueblo")
@@ -277,4 +277,4 @@ func probar_guardado_anterior() -> void:
 	await ganar()
 	fin = Time.get_ticks_msec()+7000
 	while (rama.recinto.contiene(jugador.global_position) or interfaz.en_travesia) and Time.get_ticks_msec()<fin: await process_frame
-	verificar(gestor.estado_de(RESCATE)==3 and gestor.estado_de(MAREA)==2 and jugador.global_position.x<150,"retorno histórico conserva el rescate sin otro premio o viaje obligatorio")
+	verificar(gestor.estado_de(RESCATE)==3 and gestor.estado_de(MAREA)==2 and current_scene.get_node("Junco/Muelle").contiene(jugador.global_position),"retorno histórico conserva el rescate sin otro premio o viaje obligatorio")

@@ -19,6 +19,8 @@ const INTERIOR := preload("res://mundo/edificios/interior_de_taberna.gd")
 @export var color_de_teja := Color("9d5542")
 ## Nombre cerca de la cabeza, por debajo del rótulo general de la localidad.
 @export var altura_del_rotulo := 2.15
+## Opcional para pueblos en recintos aislados; vacío conserva el suelo del padre.
+@export var terreno_local: Terreno
 
 var en_interior := false
 var _jugador: Node3D
@@ -78,8 +80,9 @@ func punto_del_rotulo() -> Vector3:
 	return to_global(posicion_del_habitante+Vector3.UP*altura_del_rotulo)
 
 func punto_de_entrada() -> Vector3:
-	var p := to_global(Vector3(.05,0,-planta.y*.5-2.20))
-	var terreno := get_parent().get_node_or_null("Terreno")
+	var retiro := 4.2 if terreno_local else 2.2
+	var p := to_global(Vector3(.05,0,-planta.y*.5-retiro))
+	var terreno := terreno_local if terreno_local else get_parent().get_node_or_null("Terreno")
 	if terreno:p.y = terreno.altura_en(p.x,p.z)+.08
 	return p
 

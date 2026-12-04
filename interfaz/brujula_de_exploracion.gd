@@ -69,7 +69,7 @@ func _draw() -> void:
 		var region := Suelo.region_en(jugador,jugador.global_position)
 		if region!=null and region.has_meta("sentido_del_recorrido"):
 			for i in 47:
-				var p := region.to_global(Vector3(-34+i*1.5,0,0))
+				var p := region.to_global(Vector3(-34+i*1.5,0,float(region.get_meta("centro_camino",0.0))))
 				var cerca := Vector2(p.x,p.z)-origen
 				if cerca.length()<radio_mundo-2: draw_circle(_punto(cerca),1.6,Color(.91,.78,.52,.82))
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn":
@@ -107,7 +107,13 @@ func _draw() -> void:
 				draw_line(centro_descanso - Vector2(4,0), centro_descanso + Vector2(4,0), Color("9cdbbd"), 2)
 				draw_line(centro_descanso - Vector2(0,4), centro_descanso + Vector2(0,4), Color("9cdbbd"), 2)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn" and Encargos.estado_de(preload("res://encargos/puerto_junco_guardia_asaltantes.tres")) == Encargos.Estado.ACTIVO:
-			var hacia_caleta: Vector2 = TRAZADO.RECONOCIMIENTO_JUNCO - origen
+			var destino := TRAZADO.RECONOCIMIENTO_JUNCO
+			if region and region.has_meta("junco"):
+				var indice: int = region.get_meta("junco")
+				var punto: Vector3 = region.to_global(Vector3(28,1.3,8 if indice==0 else 0))
+				if indice==2:punto = region.to_global(Vector3(-5,1.3,4))
+				destino = Vector2(punto.x,punto.z)
+			var hacia_caleta: Vector2 = destino - origen
 			var punto_caleta := _punto(hacia_caleta.limit_length(radio_mundo - 4))
 			if not TRAZADO.en_refugio(origen):
 				draw_circle(punto_caleta,5,Color("e2a25d"))

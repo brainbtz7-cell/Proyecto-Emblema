@@ -47,6 +47,7 @@ func vencer(rival: CharacterBody3D) -> void:
 	while (not interfaz.combate.visible or interfaz.combate._ocupado) and Time.get_ticks_msec()<limite: await process_frame
 	var panel: Control = interfaz.combate
 	verificar(panel.visible and not panel._usando_legado,"explorador usa el combate compartido")
+	verificar(panel.arena.stretch_shrink==1 and panel.arena.entorno.nombre.begins_with("Puerto Junco"),"combate conserva acabado definido y entorno de Junco")
 	if not panel.visible: return
 	panel.motor.rival.pv = 1
 	panel.motor.tirar = func(caras: int) -> int: return caras
@@ -98,7 +99,7 @@ func correr() -> void:
 	for rival: CharacterBody3D in vivos():
 		claves.append(rival.clave_de_derrota_unica)
 		unicas[rival.clave_de_derrota_unica] = true
-		verificar(Vector2(rival.global_position.x,rival.global_position.z).distance_to(TrazadoSalbruma.PUERTO)<32,"explorador ubicado dentro del sector de Junco")
+		verificar(current_scene.get_node("Junco/Muelle").contiene(rival.global_position),"explorador ubicado dentro del sector de Junco")
 		verificar(rival.global_position.y>.15,"explorador sobre tierra firme fuera de agua y charcos")
 		verificar(ubicacion_libre(rival),"explorador fuera de paredes, rocas y empalizadas")
 	verificar(claves.size()==7 and unicas.size()==7,"siete puntos distintos para guardar sus bajas")

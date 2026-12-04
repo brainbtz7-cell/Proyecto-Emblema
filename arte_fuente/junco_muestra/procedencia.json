@@ -19,5 +19,21 @@
   ],
   "unidades": "metros",
   "semilla": 3122026,
-  "alcance": "Muestra independiente de Etapa 1; no arte final ni distribución de misiones."
+  "alcance": "Estilo aprobado para Junco: muestra de Etapa 1 y tres sectores integrados a la aventura. Sin modelos externos ni arte final.",
+  "modelos": [
+    "CasaPrincipal",
+    "CasaPequena",
+    "ArbolCostero",
+    "Matorral",
+    "Juncal",
+    "Roca",
+    "Valla",
+    "Cargas",
+    "CasaTaberna",
+    "CasaHerreria",
+    "Muelle",
+    "SecaderoDeRed",
+    "BarcaCostera",
+    "MesaDeTaberna"
+  ]
 }

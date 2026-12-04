@@ -170,3 +170,9 @@ Seguimiento visual 01/12: profeta integrado por la nueva imagen aprobada y bardo
 - Implementada y pendiente de revisión del creador: muestra jugable independiente de Etapa 1, arquitectura original de junco/madera/paja y perfil 3D más definido. Ver JUNCO_ETAPA1_MUESTRA.md y Probar_Junco_Etapa1.cmd.
 - Pendientes después de esa revisión: ajustar parecido/proporciones/paleta/densidad según devolución; extender plaza/taberna y muelle de Etapas 2/3; asignar edificios/oficios y trasladar NPC, siete encargos, defensas y barca conservando su progresión; comprobar transiciones entre etapas y luego evaluar Albor/perfil gráfico general. La aventura todavía conserva sus pueblos anteriores.
 - No se declara arte final, nuevo servicio comercial o redistribución definitiva por construir esta muestra. Vegetación sin un pase nuevo de viento; agua local básica y viviendas secundarias cerradas. Sin nuevos paquetes externos.
+
+## Junco · avance aprobado del 03/12/2026
+
+La revisión de la muestra anterior ya fue aprobada. Implementadas las tres etapas con el estilo nuevo y el traslado de sus servicios/encargos, manteniendo progreso y transiciones. Vallas corregidas con exclusión de solares, galerías y escaleras. Ver JUNCO_TRES_ETAPAS.md.
+
+Pendiente ahora: devolución jugando sobre disposición/densidad, servicios y viajes en una partida con encargos en curso. Después, si se prioriza, adaptar Albor y evaluar el perfil visual general. El nuevo edificio de herrería no implica recetas o economía nuevas; siguen pendientes de diseño. La vegetación y el agua conservan el alcance ambiental de prueba, sin arte final ni paquetes externos.

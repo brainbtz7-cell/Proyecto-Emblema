@@ -150,6 +150,11 @@ func _modelo(nombre: String) -> Node3D:
 	return (_instancias[nombre] as PackedScene).instantiate() as Node3D
 
 func _prop(nombre: String,grupo: String,p: Vector2,escala := 1.0,giro := 0.0) -> Node3D:
+	if nombre=="Valla":
+		var eje := Vector3.RIGHT.rotated(Vector3.UP,giro)*1.13*escala
+		var centro := Vector3(p.x,0,p.y)
+		for casa: Node3D in $Arquitectura.get_children():
+			if not preload("res://mundo/junco_muestra/separacion_de_vallas.gd").libre(casa,centro-eje,centro+eje):return null
 	var nodo := _modelo(nombre)
 	nodo.name = "%s_%d"%[nombre,get_node(grupo).get_child_count()]
 	nodo.position = Vector3(p.x,terreno.altura_en(p.x,p.y),p.y)

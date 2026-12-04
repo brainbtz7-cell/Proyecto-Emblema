@@ -1,6 +1,14 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-03. Frente más reciente: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-03. Frente más reciente: JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Junco · estilo aprobado integrado en tres etapas · 03/12/2026
+
+El creador aprobó la muestra y dio luz verde, pidiendo separar las vallas de las casas. Corregida la muestra con comprobación de cuerpo/galería/escalera/anexo y aplicada la exclusión a los solares nuevos. Junco ahora tiene llegada, plaza y muelle físicamente aislados, con fundidos bidireccionales reutilizados y sin rótulos de destino internos. Entrada desde Bajíos rotulada PUERTO JUNCO, retorno separado. Misma cámara/movimiento y acabado definido local; se restaura el perfil anterior al salir. Biblioteca original ampliada con taberna/herrería, embarcaderos/barcas, redes y mesas. Albor no se rehace.
+
+Pescador/instructor en llegada; jefe/tablón/taberna/herrero en plaza; guardia, dos defensas, siete Klaimyr de misión, emboscada y barca en muelle. Nodos, claves, siete encargos y premios únicos conservados. Descanso, fauna, posturas y combate compartido siguen funcionando; los duelos de Junco reciben el acabado/ambiente local. El regreso del rescate llega al muelle nuevo y se entrega. Geografía revisión 4 adapta posiciones antiguas de Junco sin reiniciar PV/inventario/progreso ni mover otras zonas. Plano/brújula adaptados; defensas pendientes e investigación marcadas. Probar_Puerto_Junco.cmd ofrece ensayo independiente de la partida habitual.
+
+Verificación: 690 comprobaciones contadas sin fallos (Junco 78, Bastión 52, tabernas 53, desbloqueos 400, reconocimiento 65, muestra 42), más recorrido/movimiento/cámara/agua y Uscita completo. Capturas reales de cada etapa y plano en arte_fuente/junco_tres_etapas/revision; inspección y cámara jugable diferenciadas. Pruebas sin ventanas visibles ni depurador, con archivos temporales. QA-03 continúa en el cierre de herramientas históricas de movimiento/desbloqueos; sin errores en los registros nuevos. Informe, archivos, fuentes y alcance en JUNCO_TRES_ETAPAS.md. Siguiente paso: revisión del pueblo jugando antes de abordar Albor o un perfil gráfico general.
 
 ## Junco · muestra gráfica de Etapa 1 · 03/12/2026
 

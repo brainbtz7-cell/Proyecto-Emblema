@@ -72,7 +72,8 @@ func probar_taberno(nombre: String,prefijo: String) -> void:
 	# Retrocede por la calle para encuadrar el cartel y la puerta sin cambiar de cámara.
 	await mover("mover_atras",15)
 	await foto(prefijo+"_exterior")
-	await mover("mover_adelante",70)
+	var distancia := absf(taberna.to_local(jugador.global_position).z)-.3
+	await mover("mover_adelante",ceili(distancia/jugador.velocidad*60)+3)
 	var p: Vector3 = taberna.to_local(jugador.global_position)
 	print("TABERNA_POSICION: ",nombre," entrada=",p)
 	verificar(taberna.en_interior,nombre+": entrada caminando por la rampa, sin salto")
@@ -132,7 +133,9 @@ func correr() -> void:
 	var albor: Node3D = current_scene.get_node("DescansoAlbor")
 	verificar(junco.identidad==albor.identidad,"ambos edificios comparten identidad de servicio configurable")
 	verificar(junco.modelo_visual==albor.modelo_visual,"ambos usan provisionalmente la albatros aprobada")
-	verificar(get_nodes_in_group("tabernas").size()==2 and get_nodes_in_group("puntos_descanso").size()==2,"dos tabernas sustituyen a los dos bancos")
+	var costeras := get_nodes_in_group("tabernas").filter(func(n: Node) -> bool:return n.get_parent()==current_scene)
+	var descansos := get_nodes_in_group("puntos_descanso").filter(func(n: Node) -> bool:return n.get_parent()==current_scene)
+	verificar(costeras.size()==2 and descansos.size()==2,"dos tabernas costeras sustituyen a los dos bancos; Riscabruna conserva la suya")
 	var matas_interiores := 0
 	for lote: MultiMeshInstance3D in current_scene.get_node("Pasto").get_children():
 		for i in lote.multimesh.instance_count:

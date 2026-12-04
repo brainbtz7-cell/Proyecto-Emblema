@@ -158,7 +158,7 @@ def barril(m,p,r=.35,h=.8):
             m.palo((x+rr*math.cos(a),y+rr*math.sin(a),z+altura*h),(x+rr*math.cos(b),y+rr*math.sin(b),z+altura*h),.025,8,lados=5)
     m.palo((x,y,z+h-.04),(x,y,z+h),r*.82,0,lados=16)
 
-def casa(nombre,w,d,principal=False):
+def casa(nombre,w,d,principal=False,uso='vivienda'):
     root=raiz(nombre);m=Malla();piso=.82;alero=piso+2.85
     # Entablado y pilotes visibles, no un bloque macizo.
     for i in range(int((w+.8)/.22)):
@@ -207,14 +207,14 @@ def casa(nombre,w,d,principal=False):
     gal.objeto('CubiertaGaleria',root)
     # Mostrador, estantes, postigos y objetos de oficio sin recompensas nuevas.
     m=Malla()
-    if principal:
+    if principal and uso!='servicio':
         m.caja((0,-d/2+.55,piso+.82),(2.5,.75,.10),0)
         for x in [-1.1,1.1]:m.caja((x,-d/2+.55,piso+.4),(.12,.7,.8),0)
         for i in range(7):vasija(m,(-1.05+i*.34,-d/2+.5,piso+.88),.12,.28+random.random()*.12)
         for i in range(5):
             cesto(m,(-w/2+.65+i*.65,-d/2-1.0,piso),.24,.45)
             vasija(m,(w/2-.7-i*.48,-d/2-1.05,piso),.2,.5)
-    else:
+    elif uso!='servicio':
         # Puerta cerrada decorativa: colisión coincide con ella.
         for x in range(10):m.caja((-1.15+x*.25,-d/2-.07,piso+1.25),(.235,.09,2.5),0)
         m.palo((-1.22,-d/2-.15,piso+.5),(1.22,-d/2-.15,piso+2.1),.055,1)
@@ -230,7 +230,7 @@ def casa(nombre,w,d,principal=False):
         m.palo((x,0,z-.56),(x,0,z+.55),.035,1)
         m.caja((x+s*.10,.90,z),(.08,.40,1.10),0)
     m.objeto('Postigos',root)
-    if principal:
+    if principal and uso!='servicio':
         # Anexo de trabajo: rompe la simetría y da a la casa una silueta propia.
         m=Malla()
         for x in [w/2+.35,w/2+3.1]:
@@ -313,7 +313,54 @@ def utileria():
     barril(m,(-.8,.75,0),.32,.75)
     m.objeto('CestosYVasija',root);return root
 
-objetos=[casa('CasaPrincipal',12,6,True),casa('CasaPequena',6.3,4.5),arbol(),mata(),juncos(),roca(),cerca(),utileria()]
+def muelle():
+    root=raiz('Muelle');m=Malla()
+    for i in range(42):m.caja((i*.24-5,0,.25),(.225,2.8,.18),0)
+    for x in [-5,-2.5,0,2.5,5]:
+        for y in [-1.55,1.55]:
+            m.palo((x,y,-1.6),(x,y,1.05),.14,0);soga(m,(x,y,.67),.17)
+    for y in [-1.1,1.1]:m.palo((-5,y,.05),(5,y,.05),.11,0)
+    m.objeto('TablonesYPilotes',root);return root
+
+def red():
+    root=raiz('SecaderoDeRed');m=Malla()
+    for x in [-2.5,2.5]:m.palo((x,0,-.12),(x,0,2.5),.08,0);soga(m,(x,0,2.1),.11)
+    m.palo((-2.6,0,2.3),(2.6,0,2.3),.055,0)
+    def p(u,v):return (u*5-2.5,.10*math.sin(u*math.pi)*math.sin(v*4),.45+v*1.72-.35*math.sin(u*math.pi))
+    for i in range(25):
+        for j in range(10):m.palo(p(i/24,j/10),p(i/24,(j+1)/10),.009,5,lados=4)
+    for j in range(11):
+        for i in range(24):m.palo(p(i/24,j/10),p((i+1)/24,j/10),.009,5,lados=4)
+    cesto(m,(1.5,-.4,0),.3,.5);m.objeto('RedReparada',root);return root
+
+def bote():
+    root=raiz('BarcaCostera');m=Malla()
+    for s in [-1,1]:
+        for i in range(18):
+            for j in range(5):
+                pts=[]
+                for k,t in [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]:
+                    u=k/18;v=t/5;x=(u-.5)*6;r=math.sin(u*math.pi)**.6
+                    pts.append((x,s*r*(.20+.8*v),.06+v*.72+.3*(1-r)))
+                if s<0:pts.reverse()
+                m.cara(pts,0 if j%2 else 1)
+    for x in [-1.6,-.7,.3,1.25]:m.caja((x,0,.57),(.28,1.55,.09),0)
+    m.palo((0,0,.1),(0,0,3.1),.045,0)
+    for x in [-2.7,2.7]:m.palo((x,0,.9),(0,0,3.1),.012,5,lados=5)
+    m.objeto('CascoYRemos',root);return root
+
+def mesa():
+    root=raiz('MesaDeTaberna');m=Malla()
+    m.palo((0,0,.68),(0,0,.78),.66,0,lados=24)
+    for x in [-.36,.36]:
+        for y in [-.36,.36]:m.palo((x,y,0),(x,y,.7),.035,0)
+    for x,y in [(-1,0),(1,0),(0,1)]:
+        m.palo((x,y,.42),(x,y,.50),.22,1,lados=14)
+        for dx,dy in [(-.11,-.11),(.11,-.11),(0,.13)]:m.palo((x+dx,y+dy,0),(x+dx,y+dy,.42),.028,0)
+    vasija(m,(.1,.1,.78),.1,.22)
+    m.objeto('MesaYTaburetes',root);return root
+
+objetos=[casa('CasaPrincipal',12,6,True),casa('CasaPequena',6.3,4.5),arbol(),mata(),juncos(),roca(),cerca(),utileria(),casa('CasaTaberna',12,8,True,'servicio'),casa('CasaHerreria',6.3,5.1,False,'servicio'),muelle(),red(),bote(),mesa()]
 for root in objetos:
     bpy.ops.object.select_all(action='DESELECT');root.select_set(True)
     for o in root.children_recursive:o.select_set(True)
@@ -324,7 +371,8 @@ bpy.ops.file.pack_all()
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'Biblioteca_Junco.blend'))
 procedencia={'autor':'Geometría y texturas originales de Proyecto Emblema, generadores incluidos. Sin modelos externos.',
- 'referencias':[],'unidades':'metros','semilla':3122026,'alcance':'Muestra independiente de Etapa 1; no arte final ni distribución de misiones.'}
+ 'referencias':[],'unidades':'metros','semilla':3122026,'alcance':'Estilo aprobado para Junco: muestra de Etapa 1 y tres sectores integrados a la aventura. Sin modelos externos ni arte final.',
+ 'modelos':[o.name for o in objetos]}
 for nombre in ['Puerto Junco · Etapa 1.png','Puerto Junco · Etapa 2.png','PUERTO JUNCO · ETAPA 3.png']:
     p=pathlib.Path('C:/Users/Emi/Downloads')/nombre
     if p.exists():procedencia['referencias'].append({'archivo':nombre,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'uso':'Referencia de composición aportada por el creador; no empaquetada en el juego.'})

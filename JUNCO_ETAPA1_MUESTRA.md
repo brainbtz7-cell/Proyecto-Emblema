@@ -1,5 +1,7 @@
 # Puerto Junco · muestra jugable de Etapa 1
 
+**Actualización posterior del 03/12:** el creador aprobó el estilo y autorizó continuar. Las vallas de esta muestra ahora excluyen cuerpo, galería, escalera y anexo. El desarrollo vigente de las tres etapas está en JUNCO_TRES_ETAPAS.md; esta guía conserva el antecedente de la primera muestra y sus mediciones originales.
+
 03/12/2026. Primera muestra independiente autorizada por el creador: **3D estilizado más definido, sin pixelado grueso**. No sustituye las tres etapas ni traslada misiones. La aventura, Albor, los modelos aprobados del protagonista y las reglas de combate permanecen en su implementación actual.
 
 ## Probar
