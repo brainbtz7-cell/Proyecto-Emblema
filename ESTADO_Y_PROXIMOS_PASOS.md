@@ -1,6 +1,14 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: pueblos completos, vistas de acceso y exploración costera en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: continuidad de riberas, vistas de regreso y acabado del Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Riberas, regreso a Bajíos y Bastión · 04/12/2026
+
+Corregida la contradicción entre vista de acceso continental y pueblo rodeado de agua. Junco tiene tierra continua hasta los muelles y río al este, con la otra ribera visible. Al mirar hacia Bajíos se ve su relieve/sendero y vegetación; Albor prolonga el continente de su ubicación. Arcos retirados con sus colisiones; rótulos de suelo y fundidos conservados. El agua local toma alturas físicas y comparte el acabado lejano.
+
+Bastión actualizado con piedra, losas, torres de esquina, herrajes y embarcadero/barca originales. Se conservan el recinto compacto, cinco coberturas, dos patrullas, detección, jefe/Capitán y retorno. Muelles con rampa y colisión probadas. Es una adaptación gráfica revisable, sin nuevo canon, misiones, premios o assets externos. Geografía 5 y partida personal conservadas.
+
+155 comprobaciones sin fallos (continuidad 29, pueblos 41, aventura/guardados 33, Bastión 52), además de movimiento/cámara/agua y Uscita completos. Importación 0 ERROR/0 WARNING; QA-03 heredado en el cierre de la herramienta de encargo. Ocho capturas reales sin ventanas visibles ni depurador en arte_fuente/continuidad_pueblos/revision. Informe y archivos: CONTINUIDAD_RIBERAS_Y_BASTION.md. Abrir Jugar_Proyecto_Emblema.cmd y Continuar; siguiente paso, revisión jugando de estas correcciones.
 
 ## Pueblos completos y costa coherente · 04/12/2026
 

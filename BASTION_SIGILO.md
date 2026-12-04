@@ -2,6 +2,10 @@
 
 03/12/2026. Pedido y confirmaciones del creador: **una sola incursión**, bote directo desde Junco, sigilo hasta el Jefe Pesquero, Capitán en ese mismo lugar y regreso juntos al pueblo. Se conservan los siete encargos. Sustituye las dos visitas y los nueve recintos del ramal anterior. Caleta y Campamento quedan reservados para contenido propio; sus fuentes no se destruyen ni se modifica el Documento Maestro.
 
+## Acabado posterior · 04/12/2026
+
+Actualizado el acabado al estilo definido de la costa: piedra con juntas, losas, cornisas y torres de esquina; cajas con madera/herrajes, agua coherente y embarcadero con barca original, apoyo físico y rampa. Se conserva el recinto de 52 × 32, las cinco coberturas, dos patrullas y toda la secuencia de sigilo/Capitán/rescate. La interacción de retirada queda junto al embarcadero. Son detalles originales provisionales de presentación, no una nueva ficha canónica. Informe, capturas y comprobaciones: CONTINUIDAD_RIBERAS_Y_BASTION.md.
+
 ## Recorrido vigente
 
 1. Después de la emboscada, aceptar **Rescata al jefe pesquero**. En el muelle de Junco, E en la barca muestra una advertencia de peligro y permite cancelar para prepararse.

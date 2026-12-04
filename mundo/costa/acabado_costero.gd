@@ -42,10 +42,8 @@ func preparar() -> void:
 	plano.size = Vector2(6000,6000)
 	agua.mesh = plano
 	agua.position.y = -.09
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(.12,.30,.41)
-	mat.roughness = .42
-	agua.material_override = mat
+	# Mismo shader también a distancia: evita una costura de color en el borde del plano cercano.
+	agua.material_override = mundo.get_node("Agua").material_override.duplicate()
 	add_child(agua)
 	PERFIL.registrar(self,contiene,ambiente,420)
 	preparada = true

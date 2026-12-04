@@ -65,7 +65,7 @@ func preparar() -> void:
 	_suelo()
 	_ambientar()
 	_trasladar_recinto()
-	PERFIL.registrar(self,contiene,ambiente,230)
+	PERFIL.registrar(self,contiene,ambiente,320)
 	var casas: Array[Dictionary] = []
 	for solar: Node3D in get_parent().get_node("Elementos").get_children():
 		if solar.get_meta("poblado_visual","")!="Albor":continue
@@ -74,6 +74,7 @@ func preparar() -> void:
 	casas.append({"posicion":Vector2(posada.global_position.x,posada.global_position.z-desplazamiento.z+142),"planta":posada.get("planta"),"giro":posada.global_rotation.y})
 	set_meta("casas_del_plano",casas)
 	_bordes_del_recinto()
+	preload("res://mundo/pueblos/paisaje_del_pueblo.gd").ambientar_albor(self,terreno)
 	preparada = true
 
 func _acabados(nodo: Node) -> void:
@@ -171,27 +172,11 @@ func _trasladar_recinto() -> void:
 	# La vista exterior ya está en coordenadas continentales: se guarda bajo el mundo.
 	get_node("VistaExteriorSinInteracciones").reparent(mundo,true)
 	mundo.get_node("DescansoAlbor").terreno_local = terreno
-	var agua := MeshInstance3D.new()
-	agua.name = "Agua"
-	agua.position.z = -142
-	var plano := PlaneMesh.new()
-	plano.size = Vector2(300,300)
-	agua.mesh = plano
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://mundo/costa/agua_definida.gdshader")
-	preload("res://mundo/costa/paleta_de_agua.gd").aplicar(mat)
-	mat.set_shader_parameter("desfase",Vector2(desplazamiento.x,desplazamiento.z))
-	mat.set_shader_parameter("limites_regionales",Vector4(-50,-173,91,62))
-	agua.material_override = mat
-	agua.set_script(preload("res://mundo/agua_con_pisadas.gd"))
-	agua.set("jugador",mundo.get_node("Jugador"))
-	agua.set("terreno",terreno)
-	add_child(agua)
+	preload("res://mundo/costa/agua_de_recinto.gd").crear(self,terreno,mundo.get_node("Jugador"),Rect2(-196,1304,392,392))
 	var montaje := preload("res://mundo/pueblos/presentacion_de_pueblo.gd")
 	var llegada := montaje.entrada(self,"EntradaDesdeSendero",Vector3(-26,_terreno.altura_en(-26,-136)+.15,-136))
 	var retorno := montaje.entrada(mundo,"RetornoDeAlbor",Vector3(-44,_terreno.altura_en(-44,-132)+.15,-132))
 	acceso = montaje.paso(mundo,"EntradaAPuertoAlbor",Vector3(-38,_terreno.altura_en(-38,-132),-132),-PI/2,llegada,"Puerto Albor")
-	montaje.marco(acceso)
 	acceso.cadena_requerida = preload("res://encargos/cadenas/puerto_junco.tres")
 	acceso._actualizar()
 	montaje.paso(self,"SalidaAlSendero",Vector3(-34,_terreno.altura_en(-34,-135),-135),PI/2,retorno,"Sendero de los Faros")
@@ -203,7 +188,6 @@ func _trasladar_recinto() -> void:
 	var entrada_norte := montaje.paso(mundo,"EntradaAAlborDesdePraderas",Vector3(-43,_terreno.altura_en(-43,-160),-160),-PI/2,llegada_norte,"Puerto Albor")
 	entrada_norte.cadena_requerida = salida_norte.cadena_requerida
 	entrada_norte._actualizar()
-	montaje.marco(entrada_norte)
 
 func _physics_process(_delta: float) -> void:
 	if not preparada:return

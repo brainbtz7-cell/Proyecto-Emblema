@@ -2,20 +2,22 @@
 
 04/12/2026 · Godot 4.7.2 / Forward+.
 
+Corrección posterior vigente: CONTINUIDAD_RIBERAS_Y_BASTION.md. Tierra continua hasta los muelles, río con ribera opuesta, vista de regreso a Bajíos y accesos sin arcos. Sustituye la presentación insular y los marcos de la primera entrega.
+
 ## Regla vigente
 
 El creador pidió que los pueblos pequeños se recorran dentro de una misma etapa, con acceso a escenario completo y una vista anticipada desde la exploración. Este pase abarca **Junco, Albor y la exploración costera**. Riscabruna queda para una revisión propia, según la elección explícita del creador. Esta decisión sustituye la división anterior de Junco; no cambia las etapas de Bajíos ni las reglas de otros escenarios.
 
 - Junco es un único recinto. Llegada, plaza y muelle siguen como grupos de composición y edición, conectados por un mismo suelo y camino. No hay disparadores, fundidos, teletransportes ni rótulos entre esos barrios.
 - Albor conserva sus cinco viviendas, taberna, mercado, patio del líder y muelle, dentro de un recinto completo. Su distribución no se copia de Junco.
-- Los accesos exteriores tienen marco de madera, nombre de destino sobre el suelo antes del límite, fundido y aparición separada del retorno. Junco vuelve a Bajíos; Albor vuelve al Sendero de los Faros o, tras sus siete encargos, comunica con Praderas de Piedra rumbo al Bardo y la montaña. La barca de Albor mantiene la conexión bidireccional con el Cayo, y la de Junco con el Bastión.
+- Los accesos exteriores tienen nombre de destino sobre el suelo antes del límite, fundido y aparición separada del retorno. Junco vuelve a Bajíos; Albor vuelve al Sendero de los Faros o, tras sus siete encargos, comunica con Praderas de Piedra rumbo al Bardo y la montaña. La barca de Albor mantiene la conexión bidireccional con el Cayo, y la de Junco con el Bastión.
 - Desde el camino se ve arquitectura del pueblo, derivada de sus modelos reales. Es una vista decorativa: no duplica habitantes, interactuables, colisiones, botín ni lógica de misión. Al entrar se recorre el escenario completo.
 
 ## Exploración
 
 El continente usa resolución definida y el mismo ambiente de los pueblos. Suelo con textura original, arena costera y senderos legibles sobre las máscaras existentes; roca en pendientes e iluminación suave. Agua con transiciones de profundidad y oleaje fino, manteniendo ondas y salpicaduras. Árboles, juncos y rocas reutilizan la biblioteca original aprobada. Puentes y construcciones costeras reciben materiales básicos coherentes.
 
-Se conservan la malla y la colisión del continente, sus senderos, manadas, siete Krabchio, secretos, cofres, movimiento, natación, cámara y combate. El terreno de Albor reproduce la misma geometría local en el recinto; Junco utiliza un suelo continuo entre sus barrios. Los nuevos límites de Albor son rocas y cercos visibles, con el acceso libre junto al sur del patio y una salida al norte entre viviendas, habilitada por la cadena de Albor. No se incorporan paquetes, descargas o arte de terceros. Es un pase revisable de coherencia visual, no arte final.
+Se conservan la malla y la colisión del continente, sus senderos, manadas, siete Krabchio, secretos, cofres, movimiento, natación, cámara y combate. El terreno de Albor reproduce la misma geometría local en el recinto; Junco utiliza un suelo continuo entre sus barrios. El relieve de Albor continúa fuera del recinto; sus límites jugables son rocas y cercos visibles, con el acceso libre junto al sur del patio y una salida al norte entre viviendas, habilitada por la cadena de Albor. No se incorporan paquetes, descargas o arte de terceros. Es un pase revisable de coherencia visual, no arte final.
 
 ## Misiones y guardados
 

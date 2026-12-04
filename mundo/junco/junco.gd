@@ -36,22 +36,9 @@ func _ready() -> void:
 	mat.shader = preload("res://mundo/junco/suelo_del_pueblo.gdshader")
 	mat.set_shader_parameter("color_suelo",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
 	mat.set_shader_parameter("normal_suelo",preload("res://mundo/junco_muestra/texturas/suelo_normal.png"))
+	mat.set_shader_parameter("camino_bajios",get_parent().get_node("Terreno").material.get_shader_parameter("mascara_camino"))
 	terreno.material = mat
-	var agua := MeshInstance3D.new()
-	agua.name = "Agua"
-	var plano := PlaneMesh.new()
-	plano.size = Vector2(300,300)
-	agua.mesh = plano
-	agua.position = Vector3(42,-.03,900)
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://mundo/costa/agua_definida.gdshader")
-	preload("res://mundo/costa/paleta_de_agua.gd").aplicar(material)
-	material.set_shader_parameter("junco",true)
-	agua.material_override = material
-	agua.set_script(preload("res://mundo/agua_con_pisadas.gd"))
-	agua.set("jugador",_jugador)
-	agua.set("terreno",terreno)
-	add_child(agua)
+	preload("res://mundo/costa/agua_de_recinto.gd").crear(self,terreno,_jugador,Rect2(-218,640,520,520))
 	preparar.call_deferred()
 func preparar() -> void:
 	var mundo := get_parent()
@@ -73,7 +60,6 @@ func preparar() -> void:
 	var continental := mundo.get_node("Terreno") as Terreno
 	var regreso := _entrada(self,"RegresoABajios",Vector3(retorno_exterior.x,continental.altura_en(retorno_exterior.x,retorno_exterior.y)+.15,retorno_exterior.y))
 	acceso = _paso(self,"EntradaDesdeBajios",Vector3(acceso_exterior.x,continental.altura_en(acceso_exterior.x,acceso_exterior.y),acceso_exterior.y),-PI/2,apoyo,"Puerto Junco",true)
-	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").marco(acceso)
 	_paso(etapas[0],"RegresoABajios",Vector3(-32,1.25,8),PI/2,regreso,"Bajíos de Salbruma",true)
 	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,[etapas[0].arquitectura],Vector3(77,.7,-862))
 	# El embarque y ambos retornos del Bastión ahora apuntan al muelle físico nuevo.
@@ -99,13 +85,14 @@ func preparar() -> void:
 	var emboscada := mundo.get_node("Emboscada") as Area3D
 	emboscada.global_position = etapas[2].to_global(Vector3(-8,1.25,-4))
 	emboscada.terreno = etapas[2].terreno
-	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,PERFIL,240)
+	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,PERFIL,320)
 	var casas: Array[Dictionary] = []
 	for barrio in etapas:
 		for solar: Node3D in barrio.solares:
 			var planta: Vector2 = solar.get_meta("planta") if solar.has_meta("planta") else solar.get("planta")
 			casas.append({"posicion":Vector2(solar.global_position.x,solar.global_position.z-900),"planta":planta,"giro":solar.global_rotation.y})
 	set_meta("casas_del_plano",casas)
+	preload("res://mundo/pueblos/paisaje_del_pueblo.gd").ambientar_junco(self,terreno)
 	preparada = true
 func _entrada(padre: Node3D,nombre: String,p: Vector3) -> Marker3D:
 	var marcador := Marker3D.new()

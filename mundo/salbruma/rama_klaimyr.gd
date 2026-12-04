@@ -37,7 +37,7 @@ func _ready() -> void:
 	acceso_bastion = _bote(self,"AccesoBastion",embarque,llegada,"Bastión Sumergido",RESCATE)
 	acceso_bastion.aviso_antes_de_viajar = "Preparáte bien: vas a infiltrarte en el Bastión. Usá las coberturas y evitá los conos de visión. Si una patrulla te descubre, tendrás que combatir. Al encontrar al jefe te espera el Capitán antes de regresar."
 	acceso_caleta = acceso_bastion
-	_bote(recinto,"BoteDeRetirada",Vector3(-22,1.3,10),muelle,"Puerto Junco")
+	_bote(recinto,"BoteDeRetirada",Vector3(-24,1.3,6.5),muelle,"Puerto Junco")
 	var regreso := _bote(self,"RegresoTrasElCapitan",Vector3.ZERO,pueblo,"Puerto Junco")
 	regreso.get_node("Interactuable").collision_layer = 0
 	regreso.get_node("DestinoEnSuelo").hide()

@@ -2,7 +2,7 @@ extends Terreno
 ## Copia el relieve original de Albor sin alterar el continente ni sus alturas.
 var nativo: Terreno
 var desplazamiento := Vector3.ZERO
-var recinto := Rect2(-50,-173,91,62)
+var recinto := Rect2(-196,-196,392,392)
 func altura_en(x: float,z: float) -> float:
 	return nativo.altura_en(x-desplazamiento.x,z-desplazamiento.z)
 func _ready() -> void:

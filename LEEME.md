@@ -286,6 +286,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Riberas y Bastión · 04/12:** corregida la costa de los pueblos, con vista a Bajíos, ribera opuesta y accesos sin arcos. Bastión conserva el sigilo y recibe materiales, torres y embarcadero originales; dimensiones visuales de río, fondo y detalles arquitectónicos siguen revisables. No fija canon o arte final. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md.
+
 - **Albor · estilo costero · 04/12:** continuidad visual de Junco aplicada al pueblo actual, conservando ubicación, plantas y misiones. Taberna transitable a 35°; arena compactada y ambientación de borde originales, sin nuevas descargas. Las viviendas sin ocupantes siguen decorativas; no se asignan vecinos, servicios o historias nuevos. Patio del líder y progresión se conservan. Ver ALBOR_ESTILO_COSTERO.md; la extensión del acabado al resto de la costa todavía no se aborda.
 
 - **Junco · cámara e interiores · 04/12:** Probar_Puerto_Junco.cmd usa ahora la cámara habitual de aventura, no el encuadre superior de revisión. Se puede entrar caminando en taberna, herrería y casa del jefe, con E para hablar, cubiertas retiradas y cámara interior menos vertical. Jefe y herrero tienen saludos ambientales provisionales; no habilitan forja, premios o encargos antes de tiempo. La casa del jefe conserva su función y su estado de rescate. Detalles en JUNCO_TRES_ETAPAS.md; las viviendas decorativas restantes no incorporan vecinos nuevos.

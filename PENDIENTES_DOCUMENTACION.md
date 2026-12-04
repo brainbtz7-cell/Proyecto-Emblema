@@ -196,3 +196,7 @@ Confirmados ambos pueblos actualizados en la aventura que abre el menú habitual
 Implementada la regla nueva de un escenario por pueblo para Junco y Albor, con entrada/retorno, vista arquitectónica exterior y recorrido interior continuo. Pase de coherencia gráfica en exploración costera con la biblioteca original, conservando terreno, fauna, secretos y lógica. Plano/brújula y migración de guardados adaptados; sin paquetes externos. PUEBLOS_Y_COSTA.md reemplaza la división anterior de Junco.
 
 Pendiente de devolución: distribución/densidad jugando, legibilidad de accesos y parecido entre vista exterior e interior. Riscabruna se revisará por separado, según la elección del creador; no se autoriza dividir o rehacer más ciudades por inferencia. No se agregan contenido de misión, recompensas o arte final por este pase.
+
+## Corrección de riberas y Bastión · 04/12/2026
+
+Resuelta la inconsistencia de pueblos insulares: tierra hasta el muelle, cauce y otra ribera, regreso visual a Bajíos y arcos retirados. Bastión conserva su dinámica y recibe un acabado original definido con embarcadero transitable. Dimensiones del fondo y detalles artísticos siguen revisables; no se agregan misiones o contenido canónico. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md. Sustituye las referencias gráficas anteriores a accesos con marco/islas, sin borrar sus antecedentes.

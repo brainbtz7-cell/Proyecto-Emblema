@@ -519,3 +519,11 @@ Validación de integración: 33 comprobaciones de aventura por el menú, 399 de 
 - Informe y procedencia: PUEBLOS_Y_COSTA.md. Capturas reales en arte_fuente/pueblos_costa/revision; pruebas con archivos temporales, sin depurador ni ventanas visibles.
 
 Verificación de cierre: 834 comprobaciones sin fallos; movimiento/cámara/agua y Uscita completos, importación 0 ERROR/0 WARNING y lanzador habitual correcto. Nueve capturas reales, con inspección y cámara jugable diferenciadas. QA-03 heredado en el cierre de herramientas históricas. Informe PUEBLOS_Y_COSTA.md.
+
+## 2026-12-04 · Continuidad continental y acabado del Bastión
+
+Corregido Junco para continuar la tierra al oeste/norte/sur, con río desde los muelles y ribera opuesta visible. Vista de regreso a Bajíos basada en su relieve y sendero reales. Albor prolonga su relieve continental. Retirados tres arcos y sus colisiones, conservando rótulos, requisitos y fundidos. Agua con profundidad de la geometría física y acabado lejano compartido, sin costuras de color.
+
+Bastión con materiales originales definidos, mampostería, losas, torres de esquina, herrajes, acopios y muelle/barca originales. Rampa y apoyo alineados al visual, retirada junto al embarcadero. Se mantienen el patio compacto, cinco coberturas, dos patrullas, sigilo, Capitán único, rescate y regreso; sin cambios en fichas/recompensas. 155 comprobaciones sin fallos y movimiento/Uscita adicionales. Ocho capturas GPU fuera del escritorio, sin depurador o partida personal. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md. Sin assets externos ni cambios en project.godot, salbruma.tscn o Documento Maestro; sin operaciones remotas.
+
+Cierre de esta corrección: importación 0 ERROR/0 WARNING, movimiento/agua salida 0 y ENCARGO_V2_FINAL true. QA-03 heredado de cuatro ObjectDB de audio al cerrar la herramienta histórica del encargo; sin avisos en las pruebas nuevas.

@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-04",
+  "autor": "Geometría y adaptación originales dentro de Proyecto Emblema",
+  "biblioteca_reutilizada": "arte_fuente/junco_muestra/Biblioteca_Junco.blend y modelos/texturas derivados existentes",
+  "fuentes_nuevas": ["mundo/salbruma/acabado_del_bastion.gd", "mundo/pueblos/paisaje_del_pueblo.gd"],
+  "referencia": "Correcciones explícitas del creador sobre continuidad continental, río y regreso a Bajíos; estilo aprobado de Junco",
+  "capturas": "Ocho imágenes reales de Godot 4.7.2 / Vulkan Forward+ / Radeon RX 580; 04 y 07 son vistas de inspección",
+  "estado": "Adaptación de presentación revisable, sin nuevo canon ni arte final",
+  "terceros": "Sin assets externos incorporados"
+}

@@ -1,11 +1,11 @@
-// Agua: se pinta por téxeles según la profundidad, con espuma que avanza y
-// retrocede en la orilla y destellos sobre la superficie.
+// Profundidad del relieve, espuma suave y ondas; el agua lejana comparte el mismo acabado.
 shader_type spatial;
 
 
 uniform vec2 desfase = vec2(0.0);
-uniform bool junco = false;
-uniform vec4 limites_regionales = vec4(0.0);
+uniform bool usar_relieve_local = false;
+uniform sampler2D relieve_local : filter_linear, repeat_disable;
+uniform vec4 limites_locales = vec4(0.0);
 #include "res://shaders/datos_terreno.gdshaderinc"
 
 uniform vec3 color_espuma : source_color = vec3(0.82,0.88,0.83);
@@ -41,19 +41,13 @@ void fragment() {
 	// Fuera de la malla finita hay mar abierto, no una prolongación de la altura del borde.
 	vec2 mapa = ((centro-terreno_origen)/terreno_paso+vec2(0.5))/terreno_puntos;
 	bool mar_abierto = mapa.x < 0.0 || mapa.y < 0.0 || mapa.x > 1.0 || mapa.y > 1.0;
-	float profundidad = mar_abierto ? profundidad_media+2.0 : posicion_mundo.y-altura_terreno(centro)+(grano-0.5)*0.08;
+	float profundidad = mar_abierto ? profundidad_media+3.0 : posicion_mundo.y-altura_terreno(centro)+(grano-0.5)*0.08;
 
-	if(junco){
-	 vec2 p=posicion_mundo.xz-vec2(0.0,900.0);
-	 float borde=max((-33.0-p.x)/9.0,(p.x-101.0)/10.0);
-	 float h=1.25-smoothstep(0.0,1.0,borde)*2.0-smoothstep(20.8,27.0,abs(p.y))*2.0;
-	 float lejania=max(smoothstep(30.0,65.0,abs(p.y)),smoothstep(0.0,30.0,max(-42.0-p.x,p.x-112.0)));
-	 profundidad=max(posicion_mundo.y-h,lejania*8.0);
-	}
-
-	if(limites_regionales.z>0.0){
-	 vec2 fuera=max(limites_regionales.xy-centro,centro-limites_regionales.xy-limites_regionales.zw);
-	 profundidad=max(profundidad,smoothstep(0.0,18.0,max(fuera.x,fuera.y))*8.0);
+	if(usar_relieve_local){
+	 vec2 uv=(posicion_mundo.xz-limites_locales.xy)/limites_locales.zw;
+	 vec2 cantidad=vec2(textureSize(relieve_local,0));
+	 uv=(uv*(cantidad-1.0)+.5)/cantidad;
+	 profundidad=posicion_mundo.y-texture(relieve_local,uv).r;
 	}
 	// La espuma avanza y retrocede con un vaivén lento.
 	float vaiven = 0.5 + 0.5 * sin(TIME * 1.1 + centro.x*0.35 + centro.y*0.20);

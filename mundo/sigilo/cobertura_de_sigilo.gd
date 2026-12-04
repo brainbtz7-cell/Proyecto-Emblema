@@ -26,15 +26,13 @@ func _reconstruir() -> void:
 	caja.size = tamano
 	forma.shape = caja
 	add_child(forma)
-	var madera := ShaderMaterial.new()
-	madera.shader = ACABADO
-	madera.set_shader_parameter("color",color)
-	madera.set_shader_parameter("acabado",0)
+	var madera := preload("res://mundo/salbruma/acabado_del_bastion.gd").material(color,"madera")
 	var taller := TALLER.new()
 	taller.bloque(Vector3.ZERO,tamano,madera)
 	var fleje := StandardMaterial3D.new()
-	fleje.albedo_color = Color("ad845d")
-	fleje.roughness = 1
+	fleje.albedo_color = Color("424b49")
+	fleje.metallic = .65
+	fleje.roughness = .6
 	for lado in [-1,1]:
 		taller.bloque(Vector3(0,tamano.y*.31,lado*(tamano.z*.5+.015)),Vector3(tamano.x*.92,.09,.04),fleje)
 		taller.bloque(Vector3(0,-tamano.y*.31,lado*(tamano.z*.5+.015)),Vector3(tamano.x*.92,.09,.04),fleje)
