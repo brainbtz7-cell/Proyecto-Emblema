@@ -22,6 +22,8 @@ const ALCANCE_DE_LAS_MATAS := 91.0
 @export var despejar_recorridos: Array[NodePath] = []
 ## Radio del claro alrededor de cada puesto, en metros.
 @export var radio_de_trabajo := 3.0
+## La ambientación propia de Albor reemplaza el pasto anterior solo dentro del pueblo.
+@export var despejar_albor := true
 
 var _malla_baja: ArrayMesh
 var _malla_alta: ArrayMesh
@@ -125,6 +127,8 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 	for mata: Transform3D in matas:
 		# Consume las mismas muestras incluso al despejar, conservando el reparto exterior.
 		var tono := azar.randf()
+		var lugar := mata.origin+Vector3(centro.x,0,centro.y)
+		if despejar_albor and Rect2(-42,-165,76,46).has_point(Vector2(lugar.x,lugar.z)):continue
 		if _dentro_de_edificio(mata.origin+Vector3(centro.x,0,centro.y)) or _en_puesto(mata.origin+Vector3(centro.x,0,centro.y)) or _en_recorrido(mata.origin+Vector3(centro.x,0,centro.y)):continue
 		conservadas.append(mata)
 		tonos.append(tono)

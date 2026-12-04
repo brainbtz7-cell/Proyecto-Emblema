@@ -76,7 +76,7 @@ func correr() -> void:
 	await tecla_e()
 	verificar(interfaz.dialogo.abierto and not root.get_node("Encargos").puede_aceptar(preload("res://encargos/puerto_junco_jefe_defensas.tres")),"jefe saluda sin desbloquear encargos antes de tiempo")
 	interfaz.dialogo.cerrar()
-	verificar(is_equal_approx(mundo.get_node("DescansoAlbor").identidad.inclinacion_camara,-55.0),"Albor conserva su configuración anterior")
+	verificar(is_equal_approx(mundo.get_node("DescansoAlbor").identidad.inclinacion_camara,-35.0),"Albor comparte el encuadre interior de 35 grados")
 	verificar(not FileAccess.file_exists(guardado.ruta),"sin escritura de partida personal")
 	verificar(total==28,"todas las comprobaciones de interiores ejecutadas")
 	print("INTERIORES_JUNCO_TOTAL: %d comprobaciones · %d fallos"%[total,fallos])

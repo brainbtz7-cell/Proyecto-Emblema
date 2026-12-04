@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://mundo/salbruma/salbruma.gd" id="1_nivel"]
 [ext_resource type="Script" path="res://personajes/habitante_de_riscabruna.gd" id="dialogo_habitante_junco"]
 [ext_resource type="PackedScene" path="res://mundo/junco/junco.tscn" id="junco"]
+[ext_resource type="PackedScene" path="res://mundo/albor/albor.tscn" id="albor"]
 [ext_resource type="PackedScene" path="res://mundo/riscabruna/riscabruna.tscn" id="riscabruna"]
 [ext_resource type="Script" path="res://mundo/salbruma/terreno_salbruma.gd" id="2_terreno"]
 [ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="3_cielo"]
@@ -743,3 +744,5 @@ destino = "Praderas de Piedra"
 [node name="Riscabruna" parent="." instance=ExtResource("riscabruna")]
 
 [node name="Junco" parent="." instance=ExtResource("junco")]
+
+[node name="Albor" parent="." instance=ExtResource("albor")]

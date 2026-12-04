@@ -56,10 +56,9 @@ func _ready() -> void:
 
 func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	limpiar()
-	var region := Suelo.region_en(propio,propio.global_position)
-	var junco := region!=null and region.has_meta("junco")
-	stretch_shrink = 1 if junco else tamano_pixel
-	vista.msaa_3d = Viewport.MSAA_4X if junco else Viewport.MSAA_DISABLED
+	var definido := not preload("res://mundo/perfil_visual_regional.gd").perfil_en(propio,propio.global_position).is_empty()
+	stretch_shrink = 1 if definido else tamano_pixel
+	vista.msaa_3d = Viewport.MSAA_4X if definido else Viewport.MSAA_DISABLED
 	var centro := (propio.global_position + rival.global_position) * .5
 	var puntos: Array[Vector3] = [centro + posicion_propia, centro + posicion_rival]
 	entorno.radio = radio_de_entorno

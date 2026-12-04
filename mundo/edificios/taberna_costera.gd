@@ -22,6 +22,9 @@ const INTERIOR := preload("res://mundo/edificios/interior_de_taberna.gd")
 ## Opcional para pueblos en recintos aislados; vacío conserva el suelo del padre.
 @export var terreno_local: Terreno
 
+## Distancia exterior opcional para galerías; cero conserva el acceso histórico.
+@export var retiro_de_acceso := 0.0
+
 var en_interior := false
 var _jugador: Node3D
 var _camara: Node3D
@@ -80,7 +83,7 @@ func punto_del_rotulo() -> Vector3:
 	return to_global(posicion_del_habitante+Vector3.UP*altura_del_rotulo)
 
 func punto_de_entrada() -> Vector3:
-	var retiro := 4.2 if terreno_local else 2.2
+	var retiro := retiro_de_acceso if retiro_de_acceso>0 else (4.2 if terreno_local else 2.2)
 	var p := to_global(Vector3(.05,0,-planta.y*.5-retiro))
 	var terreno := terreno_local if terreno_local else get_parent().get_node_or_null("Terreno")
 	if terreno:p.y = terreno.altura_en(p.x,p.z)+.08

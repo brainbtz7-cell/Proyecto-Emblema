@@ -45,6 +45,8 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 	if mundo.environment != null:
 		var ambiente := WorldEnvironment.new()
 		var perfil: Environment = region.get_meta("ambiente",mundo.environment)
+		var local := preload("res://mundo/perfil_visual_regional.gd").perfil_en(propio,propio.global_position)
+		if not local.is_empty():perfil = local.ambiente
 		ambiente.environment = perfil.duplicate() as Environment
 		add_child(ambiente)
 	# Mantener coordenadas mundiales permite reutilizar las máscaras de suelo y agua.

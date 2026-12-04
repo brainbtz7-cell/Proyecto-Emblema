@@ -487,3 +487,14 @@ Se cierra el ajuste solicitado tras la prueba: el acceso independiente conserva 
 Taberna, herrería y casa del jefe se recorren caminando, sin salto ni transporte de interior. En Junco se usan 35° configurables al entrar y se restituye el encuadre exterior al salir; Albor conserva su configuración. Se corrigen suelo de madera y recorte de letrero/chimenea de la herrería. Jefe/herrero reutilizan el diálogo ambiental para saludos provisionales sin premios, forja nueva ni desbloqueos anticipados. Se conservan los encargos del jefe y su ausencia/regreso en el rescate. Escena grande salbruma.tscn: solo recurso y diálogos de esos dos habitantes, sin reescritura.
 
 Verificación: 254 comprobaciones sin fallos (interiores 29, tabernas 53, Junco 78, muestra 42, Bastión 52), más movimiento/cámara/agua y Uscita completo, ENCARGO_V2_FINAL true. Importación 0 ERROR/0 WARNING y arranque de ensayo verificado a −18°/8 m. Cuatro capturas reales inspeccionadas en arte_fuente/junco_interiores/revision; sin ventanas visibles ni depurador. Las pruebas pendientes por fallo de revisión automática/límite de uso se retomaron el 04/12. Sin nuevos errores, assets externos, cambios a partida personal, project.godot, Maestro o remoto. Informe actualizado en JUNCO_TRES_ETAPAS.md.
+
+## 2026-12-04 · Puerto Albor, continuidad del estilo aprobado
+
+- Arquitectura original compartida con Junco aplicada a cinco viviendas y taberna, manteniendo sus huellas y la distribución actual. Sin assets externos.
+- Suelo arenoso texturizado sobre la geometría nativa, sin colisión nueva; pasto histórico retirado solo del recinto y decoración agrupada en bordes.
+- Galerías transitables, taberna a 35° con servicios conservados, barcos originales y acabados PBR locales. Patio narrativo del líder preservado.
+- Gestor regional de imagen compartido, restauración del exterior y acabado coherente en combate. Cubiertas de Albor retiradas ante la cámara; corte de galería reconoce sufijos de Blender.
+- Rivales de intriga reciben su posición antes de entrar al árbol para conservar su hogar real. Sin cambios de atributos, recompensas o secuencia.
+- Ensayo independiente Probar_Puerto_Albor.cmd, cuatro capturas reales y comprobaciones con archivos temporales. Actualizadas las coordenadas históricas usadas por la prueba de intriga.
+- Salbruma.tscn recibe únicamente recurso e instancia de Albor; project.godot no cambia. Informe: ALBOR_ESTILO_COSTERO.md.
+- Validación de esta entrega: 430 comprobaciones sin fallos, movimiento/cámara/agua y Uscita completos; importación 0 ERROR/0 WARNING, ensayo ALBOR_ARRANQUE true. QA-03 anterior continúa en el cierre de la herramienta histórica de movimiento.

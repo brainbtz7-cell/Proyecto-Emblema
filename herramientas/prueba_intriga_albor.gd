@@ -77,6 +77,9 @@ func _correr() -> void:
 		return
 	if not _verificar(_encargos.avance_de(CADENA_TESTIGO) == 1, "El hallazgo del cuerpo cuenta una vez"):
 		return
+	var sicario: Node3D = _intriga.get_node("Sicario")
+	if not _verificar(Vector2(sicario.get("_hogar").x,sicario.get("_hogar").z).is_equal_approx(TrazadoSalbruma.CAYO+Vector2(3.5,1)),"Sicario conserva su hogar real y no camina al origen del mapa"):
+		return
 	if not await _enfrentar_intriga("IntrigaAlbor/Sicario", true):
 		return
 	if not await _ganar_intriga("Sicario"):
@@ -127,8 +130,9 @@ func _correr() -> void:
 		return
 	# Camina de a pasos cortos, como al jugar: el jefe sigue el rastro.
 	var anterior := acompanante.global_position
-	# Sale de Junco por el camino principal, hacia el oeste.
-	await _caminar(Vector3(60, 0, 33))
+	# Comprueba el seguimiento dentro de la plaza actual, no hacia el Junco histórico.
+	var plaza: Node3D = current_scene.get_node("Junco").etapas[1]
+	await _caminar(plaza.to_global(Vector3(-10,1.3,0)))
 	await _fisica(30)
 	var distancia := Vector2(acompanante.global_position.x - _jugador.global_position.x, acompanante.global_position.z - _jugador.global_position.z).length()
 	if not _verificar(acompanante.global_position.distance_to(anterior) > 3.0 and distancia < 4.0, "El jefe acompaña al protagonista (a %.1f m)" % distancia):
@@ -242,6 +246,7 @@ func _usar_zona(ruta: String) -> bool:
 		if _jugador.get_node("Alcance").get("_a_mano") == zona:
 			await _pulsar("interactuar")
 			return true
+	print("INTRIGA_ALCANCE: ",ruta," zona=",zona.global_position," jugador=",_jugador.global_position," seleccion=",_jugador.get_node("Alcance").get("_a_mano")," ocupada=",_interfaz.ocupada())
 	return _verificar(false, "Alcance físico de " + ruta)
 
 

@@ -224,7 +224,9 @@ func _cerrar_dialogo() -> void:
 
 
 func _colocar(punto: Vector3) -> void:
-	punto.y = _terreno.altura_en(punto.x, punto.z) + 0.15
+	var region := Suelo.region_en(_jugador,punto)
+	var piso := region.get_node("Terreno") as Node3D
+	punto.y = piso.altura_en(punto.x, punto.z) + 0.15
 	_jugador.teletransportar(punto)
 
 

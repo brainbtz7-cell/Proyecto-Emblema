@@ -9,6 +9,8 @@ extends Node3D
 @export var detalle_tejas := true
 ## Compatibilidad con la composición histórica; la aventura usa Junco en tres recintos.
 @export var junco_anterior := false
+## Arquitectura original de paja y entramado; no cambia la huella histórica de Albor.
+@export var albor_definido := true
 @export_tool_button("Reconstruir visuales", "Reload") var _boton_reconstruir := _construir
 
 const CASA_COSTERA := preload("res://mundo/casa_costera.gd")
@@ -267,6 +269,15 @@ func _casa(punto: Vector2, planta: Vector2, alto: float, giro: float, pared: Mat
 	var fondo := planta.y
 	_colision(casa, Vector3(0, -0.12, 0), Vector3(ancho + 0.22, 0.70, fondo + 0.22))
 	_colision(casa, Vector3(0, 0.20 + alto * 0.5, 0), Vector3(ancho, alto, fondo))
+	if albor_definido and Rect2(-38,-161,72,38).has_point(punto):
+		casa.set_meta("casa_costera",true)
+		casa.set_meta("poblado_visual","Albor")
+		var fachada := preload("res://mundo/edificios/fachada_de_junco.gd")
+		var visual := fachada.modelo("CasaPequena",planta,alto,Vector2(6.3,4.5))
+		visual.name = "FachadaAlbor"
+		casa.add_child(visual)
+		fachada.galeria(casa,planta,1)
+		return
 	if refinar_construcciones:
 		CASA_COSTERA.construir(casa,planta,alto,{"pared":pared,"tejado":tejado,"madera":_madera,"clara":_madera_clara,"oscura":_madera_oscura,"piedra":_piedra,"vidrio":_vidrio},punto.y < -100,detalle_tejas)
 		return
@@ -328,6 +339,13 @@ func _pasarela(inicio: Vector3, fin: Vector3, ancho: float, baranda: bool) -> vo
 
 
 func _bote(posicion: Vector3, giro: float) -> void:
+	if albor_definido and Rect2(-38,-161,72,38).has_point(Vector2(posicion.x,posicion.z)):
+		var visual := (preload("res://mundo/junco_muestra/modelos/BarcaCostera.glb") as PackedScene).instantiate() as Node3D
+		visual.position = posicion
+		visual.rotation.y = giro+PI/2
+		visual.scale = Vector3.ONE*.65
+		add_child(visual)
+		return
 	var bote := _soporte(posicion, giro)
 	_bloque(bote, Vector3(0, -0.10, 0), Vector3(1.52, 0.22, 3.0), _madera)
 	for lado in [-1.0, 1.0]:

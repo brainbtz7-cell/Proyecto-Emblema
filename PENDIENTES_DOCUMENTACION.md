@@ -180,3 +180,9 @@ Pendiente ahora: devolución jugando sobre disposición/densidad, servicios y vi
 ## Junco · cámara e interiores cerrados el 04/12/2026
 
 Corregido el encuadre del acceso de prueba y habilitadas las tres casas ocupadas (taberna, herrería, casa del jefe) con conversación y circulación interior. Se conserva progreso y se verifica que los saludos no abran encargos antes de tiempo. Revisar jugando la cámara habitual y los interiores con Probar_Puerto_Junco.cmd; ver JUNCO_TRES_ETAPAS.md y las capturas actuales. Los saludos y el mobiliario son provisionales, sin nueva forja o economía. No se agregan habitantes o funciones a las viviendas decorativas restantes; Albor sigue siendo un frente posterior.
+
+## Albor · continuidad visual del 04/12/2026
+
+El creador eligió Albor y sus interiores como siguiente frente. Implementado el estilo costero aprobado sobre sus cinco viviendas y su taberna, sin redistribuir habitantes/misiones/servicios. Perfil definido local reversible, suelo arenoso sin cambiar colisiones, vegetación de borde, barcas y materiales originales. Taberna con entrada caminando y cámara interior a 35°. Cubiertas que despejan la cámara; sin nuevos assets ni canon. Revisar jugando Probar_Puerto_Albor.cmd, que usa progreso aparte. Detalle en ALBOR_ESTILO_COSTERO.md.
+
+Pendiente después de esta entrega: devolución de escala/paleta/densidad en Albor; decidir si extender el acabado al sendero/Cayo/montaña. Interiores adicionales requieren habitantes o funciones definidos: las viviendas decorativas no reciben contenido inventado. El frente de Albor reemplaza las menciones históricas que lo dejaban para más adelante; no implica un cambio gráfico global ni nuevas misiones.

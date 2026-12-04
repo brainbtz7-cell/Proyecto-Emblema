@@ -384,8 +384,9 @@ func _rival(nombre: String, sitio: Vector2, encargo: Encargo, clave: StringName,
 	colision.position.y = 0.75
 	rival.add_child(colision)
 	_interaccion(rival, "Interactuable", "Enfrentar al " + nombre.to_lower(), Callable())
-	add_child(rival)
+	# CriaturaDePrueba toma su hogar en _ready: debe conocer antes su posición real.
 	rival.position = _suelo(sitio)
+	add_child(rival)
 	return rival
 
 

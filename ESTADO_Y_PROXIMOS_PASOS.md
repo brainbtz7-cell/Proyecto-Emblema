@@ -1,6 +1,16 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: cámara e interiores en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: Albor e interior de taberna en ALBOR_ESTILO_COSTERO.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Albor · estilo costero e interior · 04/12/2026
+
+El creador eligió Puerto Albor y sus interiores como continuidad del estilo aprobado. Adaptadas cinco viviendas y la taberna con la biblioteca original de paja/entramado; mismo trazado, huellas y posiciones de servicios. Arena compactada con textura original sobre los triángulos físicos existentes; vegetación en bordes, pasto anterior despejado solo dentro del recinto, barcas originales y materiales locales más definidos. Taberna transitable con la albatros, descanso/reposición/guardado conservados, interior a 35° y exterior habitual restituido. El patio del líder mantiene muros, puerta y desbloqueos narrativos. Viviendas decorativas sin ocupantes siguen cerradas.
+
+Perfil visual común a Junco/Albor, resolución definida y ambiente local también en combate; restaura el exterior al salir. Cubiertas de Albor ceden ante la visual de cámara; corte de galerías compartido corregido para nombres con sufijos de Blender. Corregida la creación de rivales de intriga: posición asignada antes de _ready, para que el hogar no sea el origen del mapa. Atributos y secuencia de misiones intactos.
+
+Verificación: 430 comprobaciones sin fallos (Albor 43 + 87 + intriga 104, tienda 36, tabernas 53, Junco 78 e interiores 29), movimiento/cámara/agua y Uscita completos, importación 0 ERROR/0 WARNING y ALBOR_ARRANQUE true. QA-03 heredado solo en cierre de la herramienta histórica de movimiento.
+
+Probar_Puerto_Albor.cmd inicia un ensayo separado, con Junco entregado y Albor por recorrer; no toca la partida habitual. Cuatro capturas reales en arte_fuente/albor_costero/revision, distinguiendo inspección y cámara jugable. Sin paquetes externos, ventanas visibles ni depurador. Próximo paso: devolución jugando antes de extender este acabado al sendero/Cayo/montaña. Informe, edición y archivos en ALBOR_ESTILO_COSTERO.md.
 
 ## Junco · cámara habitual e interiores ocupados · 04/12/2026
 

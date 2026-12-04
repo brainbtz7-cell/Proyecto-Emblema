@@ -1,6 +1,6 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Recorrido vigente (03/12/2026):** Junco tiene tres etapas con el estilo aprobado, conectadas por fundidos, y bote directo al Bastión compacto de sigilo. Ver JUNCO_TRES_ETAPAS.md y BASTION_SIGILO.md. El trazado de Bajíos, los dos cofres, Albor/Cayo, Bardo y Riscabruna conserva las conexiones previas. Las menciones anteriores a dos visitas por Caleta/Campamento son antecedentes reemplazados.
+**Recorrido vigente (04/12/2026):** Junco tiene tres etapas con el estilo aprobado, conectadas por fundidos, y bote directo al Bastión compacto de sigilo. Ver JUNCO_TRES_ETAPAS.md y BASTION_SIGILO.md. Albor comparte ahora el acabado costero aprobado, con su distribución anterior e interior de taberna conservados: ALBOR_ESTILO_COSTERO.md y Probar_Puerto_Albor.cmd (partida aparte). El trazado de Bajíos, los dos cofres, Albor/Cayo, Bardo y Riscabruna conserva las conexiones previas. Las menciones anteriores a dos visitas por Caleta/Campamento son antecedentes reemplazados.
 
 Base jugable con estilo "pixel 3D": un mundo 3D dibujado en baja resolución y
 ampliado sin suavizado. Hecho en Godot 4.7.
@@ -280,6 +280,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   atributos, experiencia ni objetos ordinarios.
 
 ## Qué es provisional
+
+- **Albor · estilo costero · 04/12:** continuidad visual de Junco aplicada al pueblo actual, conservando ubicación, plantas y misiones. Taberna transitable a 35°; arena compactada y ambientación de borde originales, sin nuevas descargas. Las viviendas sin ocupantes siguen decorativas; no se asignan vecinos, servicios o historias nuevos. Patio del líder y progresión se conservan. Ver ALBOR_ESTILO_COSTERO.md; la extensión del acabado al resto de la costa todavía no se aborda.
 
 - **Junco · cámara e interiores · 04/12:** Probar_Puerto_Junco.cmd usa ahora la cámara habitual de aventura, no el encuadre superior de revisión. Se puede entrar caminando en taberna, herrería y casa del jefe, con E para hablar, cubiertas retiradas y cámara interior menos vertical. Jefe y herrero tienen saludos ambientales provisionales; no habilitan forja, premios o encargos antes de tiempo. La casa del jefe conserva su función y su estado de rescate. Detalles en JUNCO_TRES_ETAPAS.md; las viviendas decorativas restantes no incorporan vecinos nuevos.
 

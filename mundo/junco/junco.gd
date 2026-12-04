@@ -19,13 +19,6 @@ var pasos: Array[BoteDeViaje] = []
 var acceso: BoteDeViaje
 var preparada := false
 var _jugador: CharacterBody3D
-var _perfil_activo := false
-var _alto_anterior := 360
-var _msaa_anterior := Viewport.MSAA_DISABLED
-var _escala_anterior := Viewport.SCALING_3D_MODE_NEAREST
-var _atajos_anteriores := true
-var _ambiente_anterior: Environment
-var _lejos_anterior := 4000.0
 var _reloj := 0.0
 func _ready() -> void:
 	for nombre: String in ["Llegada","Plaza","Muelle"]:etapas.append(get_node(nombre))
@@ -83,6 +76,7 @@ func preparar() -> void:
 	var emboscada := mundo.get_node("Emboscada") as Area3D
 	emboscada.global_position = etapas[2].to_global(Vector3(-8,1.25,-4))
 	emboscada.terreno = etapas[2].terreno
+	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,PERFIL)
 	preparada = true
 func _entrada(padre: Node3D,nombre: String,p: Vector3) -> Marker3D:
 	var marcador := Marker3D.new()
@@ -106,71 +100,15 @@ func _paso(padre: Node3D,nombre: String,p: Vector3,giro: float,destino: Node3D,t
 	pasos.append(paso)
 	return paso
 func _adaptar_servicio(servicio: Node3D,modelo: String,planta_modelo: Vector2) -> void:
-	var exterior: Node3D = servicio.get("_exterior")
-	for hijo in exterior.get_children():hijo.queue_free()
-	var visual := (load("res://mundo/junco_muestra/modelos/%s.glb"%modelo) as PackedScene).instantiate() as Node3D
-	var planta: Vector2 = servicio.get("planta")
-	var alto: float = servicio.get("altura")
-	visual.scale = Vector3(planta.x/planta_modelo.x,alto/2.85,planta.y/planta_modelo.y)
-	visual.rotation.y = PI
-	visual.position.y = .23-.82*visual.scale.y
-	exterior.add_child(visual)
-	var corte := preload("res://mundo/junco/corte_de_galeria.gd").new()
-	corte.set("servicio",servicio)
-	corte.set("modelo",visual)
-	servicio.add_child(corte)
-	# Plataforma de galería y acceso alineados al suelo del interior conservado (.23 m).
-	var fisica := Node3D.new()
-	fisica.name = "GaleriaDeJunco"
-	servicio.add_child(fisica)
-	etapas[1]._caja(fisica,Vector3(0,.15,-planta.y/2-1),Vector3(planta.x+.8,.16,2.6))
-	var cuerpo := StaticBody3D.new()
-	var forma := CollisionShape3D.new()
-	var rampa := ConvexPolygonShape3D.new()
-	var puntos := PackedVector3Array()
-	for x in [-1.4,1.4]:
-		puntos.append(Vector3(x,0,-planta.y/2-3.8))
-		puntos.append(Vector3(x,.24,-planta.y/2-2.5))
-		puntos.append(Vector3(x,.24,-planta.y/2-.4))
-		puntos.append(Vector3(x,0,-planta.y/2-.4))
-	rampa.points = puntos
-	forma.shape = rampa
-	fisica.add_child(cuerpo)
-	cuerpo.add_child(forma)
+	preload("res://mundo/edificios/fachada_de_junco.gd").adaptar_servicio(servicio,modelo,planta_modelo)
+func contiene(p: Vector3) -> bool:
+	for etapa in etapas:
+		if etapa.contiene(p):return true
+	return false
 func _physics_process(delta: float) -> void:
 	if not preparada:return
 	_reloj -= delta
 	if _reloj>0:return
 	_reloj = .10
-	var actual := -1
 	for i in etapas.size():
-		if etapas[i].contiene(_jugador.global_position):actual = i
 		etapas[i].visible = etapas[i].contiene(_jugador.global_position)
-	var activo := actual>=0
-	if activo!=_perfil_activo:_cambiar_perfil(activo)
-func _cambiar_perfil(activo: bool) -> void:
-	var camara := _jugador.get_node("Camara/Brazo/Lente") as Camera3D
-	var ventana := get_window()
-	_perfil_activo = activo
-	if activo:
-		_alto_anterior = Pixelado.alto_interno
-		_msaa_anterior = ventana.msaa_3d
-		_escala_anterior = ventana.scaling_3d_mode
-		_atajos_anteriores = Pixelado.is_processing_unhandled_key_input()
-		_ambiente_anterior = camara.environment
-		_lejos_anterior = camara.far
-		Pixelado.alto_interno = 8640
-		Pixelado.set_process_unhandled_key_input(false)
-		ventana.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-		ventana.msaa_3d = Viewport.MSAA_4X
-		camara.environment = PERFIL
-		camara.far = 170
-	else:
-		Pixelado.alto_interno = _alto_anterior
-		Pixelado.set_process_unhandled_key_input(_atajos_anteriores)
-		ventana.msaa_3d = _msaa_anterior
-		ventana.scaling_3d_mode = _escala_anterior
-		camara.environment = _ambiente_anterior
-		camara.far = _lejos_anterior
-func _exit_tree() -> void:
-	if _perfil_activo and is_instance_valid(_jugador):_cambiar_perfil(false)
