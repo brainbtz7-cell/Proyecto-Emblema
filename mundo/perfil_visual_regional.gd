@@ -14,7 +14,7 @@ static func registrar(propietario: Node3D,contiene: Callable,ambiente: Environme
 		gestor = load("res://mundo/perfil_visual_regional.gd").new()
 		gestor.name = "PerfilVisualRegional"
 		escena.add_child(gestor)
-	gestor.regiones.append({"propietario":propietario,"contiene":contiene,"ambiente":ambiente,"alcance":alcance})
+	gestor.regiones.push_front({"propietario":propietario,"contiene":contiene,"ambiente":ambiente,"alcance":alcance})
 
 static func perfil_en(nodo: Node,punto: Vector3) -> Dictionary:
 	for gestor in nodo.get_tree().get_nodes_in_group(GRUPO):

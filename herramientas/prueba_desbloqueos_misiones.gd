@@ -74,6 +74,8 @@ func matriz(etapa: String, completados: Array[String], ofertas: Array[String]) -
 	verificar(encargos.a_diccionario().encargos.size() == completados.size(), "bloqueadas no se guardan como iniciadas")
 
 func colocar(punto: Vector3) -> void:
+	if Rect2(-38,-161,72,38).has_point(Vector2(punto.x,punto.z)):punto = current_scene.get_node("Albor").convertir(punto)
+	elif Rect2(53,9,60,46).has_point(Vector2(punto.x,punto.z)):punto = current_scene.get_node("Junco").etapas[0].to_global(Vector3(-22,1.4,8))
 	var region := Suelo.region_en(jugador,punto)
 	var terreno: Node3D = region.get_node("Terreno")
 	punto.y = terreno.altura_en(punto.x,punto.z) + .12

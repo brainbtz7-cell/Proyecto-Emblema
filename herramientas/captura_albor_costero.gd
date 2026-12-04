@@ -19,15 +19,15 @@ func correr() -> void:
 	root.get_node("Encargos").desde_diccionario({"encargos":entregas})
 	var jugador := current_scene.get_node("Jugador") as CharacterBody3D
 	var lente := jugador.get_node("Camara/Brazo/Lente") as Camera3D
-	jugador.teletransportar(Vector3(-18,2.15,-140.5))
+	jugador.teletransportar(current_scene.get_node("Albor").convertir(Vector3(-18,2.15,-140.5)))
 	for i in 20:await physics_frame
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
 	var inspeccion := Camera3D.new()
 	inspeccion.environment = current_scene.get_node("Albor").ambiente
 	inspeccion.fov = 45
 	current_scene.add_child(inspeccion)
-	inspeccion.global_position = Vector3(32,35,-99)
-	inspeccion.look_at(Vector3(-4,2,-141))
+	inspeccion.global_position = current_scene.get_node("Albor").convertir(Vector3(32,35,-99))
+	inspeccion.look_at(current_scene.get_node("Albor").convertir(Vector3(-4,2,-141)))
 	inspeccion.make_current()
 	# La vista arquitectónica muestra cubiertas completas; las tres siguientes usan el corte jugable.
 	var cortes: Array[Node] = []
@@ -42,7 +42,7 @@ func correr() -> void:
 	lente.make_current()
 	jugador.camara.rotation.y = 0
 	await foto("02_Albor_calle_camara_jugable")
-	jugador.teletransportar(Vector3(13,2.1,-142))
+	jugador.teletransportar(current_scene.get_node("Albor").convertir(Vector3(13,2.1,-142)))
 	jugador.camara.rotation.y = .4
 	await foto("03_Albor_embarcadero_camara_jugable")
 	var taberna := current_scene.get_node("DescansoAlbor") as Node3D

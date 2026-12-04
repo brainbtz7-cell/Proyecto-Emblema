@@ -14,7 +14,9 @@ const PERFIL := preload("res://mundo/junco/ambiente_junco.tres")
 	"HerreroJunco":[1,Vector3(16,1.53,12.75)],"Guardia":[2,Vector3(16,1.3,4)],
 	"Defensas/Entrada":[0,Vector3(-26,1.25,15)],"Defensas/Ribera":[2,Vector3(10,1.25,-13)],
 	"Defensas/Muelle":[2,Vector3(16,1.25,13)]}
+## Grupos de composición, conectados físicamente: ya no son etapas de juego.
 var etapas: Array[Node3D] = []
+@onready var terreno: Terreno = $Terreno
 var pasos: Array[BoteDeViaje] = []
 var acceso: BoteDeViaje
 var preparada := false
@@ -23,6 +25,33 @@ var _reloj := 0.0
 func _ready() -> void:
 	for nombre: String in ["Llegada","Plaza","Muelle"]:etapas.append(get_node(nombre))
 	_jugador = get_parent().get_node("Jugador") as CharacterBody3D
+	add_to_group("regiones_de_ambiente")
+	set_meta("nombre_escenario","Puerto Junco")
+	set_meta("pueblo_unificado",true)
+	set_meta("plano_rect",Rect2(-42,-30,163,60))
+	set_meta("origen_plano",Vector3(0,0,900))
+	set_meta("ambiente",PERFIL)
+	set_meta("puntos_del_plano",[{"posicion":Vector2(-32,8),"nombre":"Salida a Bajíos"},{"posicion":Vector2(110,6),"nombre":"Barca al Bastión"}])
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://mundo/junco/suelo_del_pueblo.gdshader")
+	mat.set_shader_parameter("color_suelo",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
+	mat.set_shader_parameter("normal_suelo",preload("res://mundo/junco_muestra/texturas/suelo_normal.png"))
+	terreno.material = mat
+	var agua := MeshInstance3D.new()
+	agua.name = "Agua"
+	var plano := PlaneMesh.new()
+	plano.size = Vector2(300,300)
+	agua.mesh = plano
+	agua.position = Vector3(42,-.03,900)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://mundo/costa/agua_definida.gdshader")
+	preload("res://mundo/costa/paleta_de_agua.gd").aplicar(material)
+	material.set_shader_parameter("junco",true)
+	agua.material_override = material
+	agua.set_script(preload("res://mundo/agua_con_pisadas.gd"))
+	agua.set("jugador",_jugador)
+	agua.set("terreno",terreno)
+	add_child(agua)
 	preparar.call_deferred()
 func preparar() -> void:
 	var mundo := get_parent()
@@ -40,19 +69,13 @@ func preparar() -> void:
 	mundo.get_node("HerreriaJunco").set("inclinacion_camara",-35.0)
 	_adaptar_servicio(descanso,"CasaTaberna",Vector2(12,8))
 	_adaptar_servicio(mundo.get_node("HerreriaJunco"),"CasaHerreria",Vector2(6.3,5.1))
-	var llegada_o: Array[Marker3D] = []
-	var llegada_e: Array[Marker3D] = []
-	for i in 3:
-		var z := 8.0 if i==0 else 0.0
-		llegada_o.append(_entrada(etapas[i],"EntradaOeste",Vector3(-26,1.5,z)))
-		llegada_e.append(_entrada(etapas[i],"EntradaEste",Vector3(26,1.5,z)))
-	var terreno := mundo.get_node("Terreno") as Terreno
-	var regreso := _entrada(self,"RegresoABajios",Vector3(retorno_exterior.x,terreno.altura_en(retorno_exterior.x,retorno_exterior.y)+.15,retorno_exterior.y))
-	acceso = _paso(self,"EntradaDesdeBajios",Vector3(acceso_exterior.x,terreno.altura_en(acceso_exterior.x,acceso_exterior.y),acceso_exterior.y),PI/2,llegada_o[0],"Puerto Junco",true)
+	var apoyo := _entrada(etapas[0],"EntradaOeste",Vector3(-26,1.5,8))
+	var continental := mundo.get_node("Terreno") as Terreno
+	var regreso := _entrada(self,"RegresoABajios",Vector3(retorno_exterior.x,continental.altura_en(retorno_exterior.x,retorno_exterior.y)+.15,retorno_exterior.y))
+	acceso = _paso(self,"EntradaDesdeBajios",Vector3(acceso_exterior.x,continental.altura_en(acceso_exterior.x,acceso_exterior.y),acceso_exterior.y),-PI/2,apoyo,"Puerto Junco",true)
+	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").marco(acceso)
 	_paso(etapas[0],"RegresoABajios",Vector3(-32,1.25,8),PI/2,regreso,"Bajíos de Salbruma",true)
-	for i in 2:
-		_paso(etapas[i],"SalidaEste",Vector3(32,1.25,8 if i==0 else 0),-PI/2,llegada_o[i+1])
-		_paso(etapas[i+1],"SalidaOeste",Vector3(-32,1.25,0),PI/2,llegada_e[i])
+	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,[etapas[0].arquitectura],Vector3(77,.7,-862))
 	# El embarque y ambos retornos del Bastión ahora apuntan al muelle físico nuevo.
 	var rama := mundo.get_node("RamaKlaimyr")
 	rama.acceso_bastion.global_position = etapas[2].to_global(Vector3(26,1.4,6))
@@ -62,9 +85,9 @@ func preparar() -> void:
 	rama.retorno = rama.get_node("RegresoAlMuelle").global_position
 	rama.retorno_del_rescate = rama.get_node("RegresoConElJefe").global_position
 	var poblado := mundo.get_node("Poblado") as Area3D
-	poblado.global_position = etapas[2].to_global(Vector3(0,2,0))
+	poblado.global_position = Vector3(42,2,900)
 	var volumen := BoxShape3D.new()
-	volumen.size = Vector3(70,8,50)
+	volumen.size = Vector3(160,8,50)
 	poblado.get_node("Forma").shape = volumen
 	var reconocimiento := mundo.get_node("Asaltantes")
 	reconocimiento.terreno = etapas[2].terreno
@@ -76,7 +99,13 @@ func preparar() -> void:
 	var emboscada := mundo.get_node("Emboscada") as Area3D
 	emboscada.global_position = etapas[2].to_global(Vector3(-8,1.25,-4))
 	emboscada.terreno = etapas[2].terreno
-	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,PERFIL)
+	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,PERFIL,240)
+	var casas: Array[Dictionary] = []
+	for barrio in etapas:
+		for solar: Node3D in barrio.solares:
+			var planta: Vector2 = solar.get_meta("planta") if solar.has_meta("planta") else solar.get("planta")
+			casas.append({"posicion":Vector2(solar.global_position.x,solar.global_position.z-900),"planta":planta,"giro":solar.global_rotation.y})
+	set_meta("casas_del_plano",casas)
 	preparada = true
 func _entrada(padre: Node3D,nombre: String,p: Vector3) -> Marker3D:
 	var marcador := Marker3D.new()
@@ -102,13 +131,11 @@ func _paso(padre: Node3D,nombre: String,p: Vector3,giro: float,destino: Node3D,t
 func _adaptar_servicio(servicio: Node3D,modelo: String,planta_modelo: Vector2) -> void:
 	preload("res://mundo/edificios/fachada_de_junco.gd").adaptar_servicio(servicio,modelo,planta_modelo)
 func contiene(p: Vector3) -> bool:
-	for etapa in etapas:
-		if etapa.contiene(p):return true
-	return false
+	return Rect2(-48,855,180,90).has_point(Vector2(p.x,p.z))
 func _physics_process(delta: float) -> void:
 	if not preparada:return
 	_reloj -= delta
 	if _reloj>0:return
-	_reloj = .10
-	for i in etapas.size():
-		etapas[i].visible = etapas[i].contiene(_jugador.global_position)
+	_reloj = .1
+	var p := Vector2(_jugador.global_position.x,_jugador.global_position.z)
+	if Rect2(53,9,60,46).has_point(p) and not Interfaz.ocupada():acceso._al_usar(_jugador)

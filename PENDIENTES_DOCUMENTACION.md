@@ -190,3 +190,9 @@ Pendiente después de esta entrega: devolución de escala/paleta/densidad en Alb
 ## Junco y Albor · acceso en aventura completa · 04/12/2026
 
 Confirmados ambos pueblos actualizados en la aventura que abre el menú habitual, con siete encargos por pueblo y los requisitos originales. El lanzador es Jugar_Proyecto_Emblema.cmd en Emblema; Probar son ensayos aparte. Continuar conserva el progreso y adapta posiciones históricas de Junco. La revisión no incorpora misiones nuevas ni modifica cifras, recompensas o distribución. La prueba de integración y la matriz de desbloqueos cubren el flujo habitual; detalle en JUNCO_TRES_ETAPAS.md y ALBOR_ESTILO_COSTERO.md.
+
+## Pueblos completos y costa · 04/12/2026
+
+Implementada la regla nueva de un escenario por pueblo para Junco y Albor, con entrada/retorno, vista arquitectónica exterior y recorrido interior continuo. Pase de coherencia gráfica en exploración costera con la biblioteca original, conservando terreno, fauna, secretos y lógica. Plano/brújula y migración de guardados adaptados; sin paquetes externos. PUEBLOS_Y_COSTA.md reemplaza la división anterior de Junco.
+
+Pendiente de devolución: distribución/densidad jugando, legibilidad de accesos y parecido entre vista exterior e interior. Riscabruna se revisará por separado, según la elección del creador; no se autoriza dividir o rehacer más ciudades por inferencia. No se agregan contenido de misión, recompensas o arte final por este pase.

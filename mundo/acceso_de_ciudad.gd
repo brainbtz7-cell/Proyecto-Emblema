@@ -75,6 +75,9 @@ func _actualizar() -> void:
 func _physics_process(_delta: float) -> void:
 	if abierto:return
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Jugador
-	if jugador != null and recinto.has_point(Vector2(jugador.global_position.x,jugador.global_position.z)):
+	var albor := get_parent().get_node_or_null("Albor")
+	var p := Vector2(jugador.global_position.x,jugador.global_position.z) if jugador else Vector2.INF
+	if jugador and albor and albor.contiene(jugador.global_position):p -= Vector2(albor.desplazamiento.x,albor.desplazamiento.z)
+	if jugador != null and recinto.has_point(p):
 		# Resuelve también una carga antigua dentro del recinto o un salto/nado por fuera del camino.
 		jugador.teletransportar(Vector3(entrada.x,_altura(entrada)+.15,entrada.y))

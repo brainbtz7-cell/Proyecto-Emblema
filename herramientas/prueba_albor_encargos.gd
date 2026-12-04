@@ -224,6 +224,10 @@ func _cerrar_dialogo() -> void:
 
 
 func _colocar(punto: Vector3) -> void:
+	if Rect2(-38,-161,72,38).has_point(Vector2(punto.x,punto.z)):
+		punto = current_scene.get_node("Albor").convertir(punto)
+	elif Rect2(53,9,60,46).has_point(Vector2(punto.x,punto.z)):
+		punto = current_scene.get_node("Junco").etapas[0].to_global(Vector3(-22,1.4,8))
 	var region := Suelo.region_en(_jugador,punto)
 	var piso := region.get_node("Terreno") as Node3D
 	punto.y = piso.altura_en(punto.x, punto.z) + 0.15

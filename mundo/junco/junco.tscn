@@ -1,20 +1,26 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://mundo/junco/junco.gd" id="ciudad"]
 [ext_resource type="Script" path="res://mundo/junco/etapa_de_junco.gd" id="sector"]
+[ext_resource type="Script" path="res://mundo/junco/terreno_del_pueblo.gd" id="suelo"]
 [node name="Junco" type="Node3D"]
 script = ExtResource("ciudad")
+[node name="Terreno" type="StaticBody3D" parent="."]
+position = Vector3(42,0,900)
+script = ExtResource("suelo")
+tamano = 220.0
+celdas = 256
 [node name="Llegada" type="Node3D" parent="."]
 position = Vector3(0,0,900)
 script = ExtResource("sector")
 indice = 0
 nombre_sector = "Puerto Junco · Llegada"
 [node name="Plaza" type="Node3D" parent="."]
-position = Vector3(500,0,900)
+position = Vector3(42,0,900)
 script = ExtResource("sector")
 indice = 1
 nombre_sector = "Puerto Junco · Plaza del pueblo"
 [node name="Muelle" type="Node3D" parent="."]
-position = Vector3(1000,0,900)
+position = Vector3(84,0,900)
 script = ExtResource("sector")
 indice = 2
 nombre_sector = "Puerto Junco · Ribera y muelle"

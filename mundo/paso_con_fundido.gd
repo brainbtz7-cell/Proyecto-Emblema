@@ -10,11 +10,14 @@ extends BoteDeViaje
 var _intentando := false
 var _cerco: MeshInstance3D
 var _forma_cerco: CollisionShape3D
+var _limite: Area3D
+var _esperando: Node3D
 
 func _ready() -> void:
 	super._ready()
 	_zona.collision_layer = 0
 	var limite := Area3D.new()
+	_limite = limite
 	limite.name = "Limite"
 	limite.collision_layer = 0
 	limite.collision_mask = 2
@@ -26,7 +29,7 @@ func _ready() -> void:
 	limite.add_child(forma)
 	add_child(limite)
 	limite.body_entered.connect(func(cuerpo: Node3D) -> void:
-		if cuerpo is Jugador: _al_usar.call_deferred(cuerpo))
+		if cuerpo is Jugador:_esperando = cuerpo)
 	var cuerpo := StaticBody3D.new()
 	cuerpo.name = "PasoCerrado"
 	add_child(cuerpo)
@@ -55,6 +58,17 @@ func _ready() -> void:
 		rotulo.position = Vector3(0,.055,3)
 		add_child(rotulo)
 	_actualizar()
+
+func _physics_process(_delta: float) -> void:
+	if not is_instance_valid(_esperando):return
+	if not _limite.overlaps_body(_esperando):
+		_esperando = null
+		return
+	# No pierde una entrada que coincida con el margen breve de cierre de un diálogo.
+	if _intentando or not _zona.disponible or Interfaz.ocupada():return
+	var jugador := _esperando
+	_esperando = null
+	_al_usar.call_deferred(jugador)
 
 func _actualizar() -> void:
 	super._actualizar()

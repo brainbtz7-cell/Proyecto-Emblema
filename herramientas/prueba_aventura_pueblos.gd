@@ -99,6 +99,14 @@ func correr() -> void:
 	var sitio: Vector3 = jugador.global_position
 	var equipo: Dictionary = jugador.equipo.a_diccionario().duplicate(true)
 	verificar(guardado.guardar(),"guardar dentro de Albor")
+	guardado.automatico = false
+	var anterior_albor: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(guardado.ruta))
+	anterior_albor.escenarios[SALBRUMA].Geografia.revision = 4
+	anterior_albor.escenarios[SALBRUMA].Jugador.posicion[2] -= current_scene.get_node("Albor").desplazamiento.z
+	var archivo_albor := FileAccess.open(guardado.ruta,FileAccess.WRITE)
+	archivo_albor.store_string(JSON.stringify(anterior_albor))
+	archivo_albor.close()
+	guardado.automatico = true
 	await abrir_menu()
 	current_scene.get_node("Inicio/Columna/Acciones/Nueva").pressed.emit()
 	await process_frame
@@ -106,7 +114,7 @@ func correr() -> void:
 	current_scene.get_node("Inicio/Columna/Confirmacion/Cancelar").pressed.emit()
 	current_scene.get_node("Inicio/Columna/Acciones/Continuar").pressed.emit()
 	await esperar_mundo()
-	verificar(jugador.global_position.distance_to(sitio)<.5 and current_scene.get_node("DescansoAlbor").en_interior,"Continuar recupera el interior de Albor")
+	verificar(jugador.global_position.distance_to(sitio)<.5 and current_scene.get_node("DescansoAlbor").en_interior,"Continuar migra un interior antiguo de Albor al recinto nuevo")
 	verificar(jugador.pv_actuales==vida and jugador.equipo.a_diccionario()==equipo,"equipo y vida conservados entre ambos pueblos")
 	verificar(encargos.cadena_completa(JUNCO) and encargos.en_curso().size()==1,"entregas conservadas sin aceptar todos los encargos de Albor")
 	guardado.automatico = false

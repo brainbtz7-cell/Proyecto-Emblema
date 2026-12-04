@@ -18,7 +18,8 @@ var _siguiendo := false
 @onready var _jefe: Node3D = $Jefe
 @onready var _aviso: Label3D = $Aviso
 @onready var _zona: Interactuable = $Interactuable
-@onready var _volumen: BoxShape3D = poblado.get_node("Forma").shape
+var _volumen: BoxShape3D:
+	get:return poblado.get_node("Forma").shape as BoxShape3D
 
 
 func _ready() -> void:

@@ -1,9 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Recorrido vigente (04/12/2026):** Junco tiene tres etapas con el estilo aprobado, conectadas por fundidos, y bote directo al Bastión compacto de sigilo. Ver JUNCO_TRES_ETAPAS.md y BASTION_SIGILO.md. Albor comparte ahora el acabado costero aprobado, con su distribución anterior e interior de taberna conservados: ALBOR_ESTILO_COSTERO.md y Probar_Puerto_Albor.cmd (partida aparte). El trazado de Bajíos, los dos cofres, Albor/Cayo, Bardo y Riscabruna conserva las conexiones previas. Las menciones anteriores a dos visitas por Caleta/Campamento son antecedentes reemplazados.
+**Recorrido vigente (04/12/2026):** Junco y Albor son pueblos completos, con un único escenario por pueblo. Llegada, plaza y muelle de Junco se recorren a pie, sin fundidos internos. Accesos exteriores con nombre sobre el suelo, vista del pueblo y fundido; exploración costera con el mismo acabado definido. Misiones y guardados conservados. Guía actual: PUEBLOS_Y_COSTA.md. Riscabruna queda para una revisión propia; las menciones anteriores a tres etapas de Junco son antecedentes reemplazados.
 
-Base jugable con estilo "pixel 3D": un mundo 3D dibujado en baja resolución y
-ampliado sin suavizado. Hecho en Godot 4.7.
+Base jugable en Godot 4.7. La costa y los pueblos costeros usan 3D estilizado definido; las muestras históricas y regiones todavía no renovadas conservan su perfil anterior.
 
 ## Cómo abrirlo
 

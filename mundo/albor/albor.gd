@@ -11,14 +11,36 @@ const PERFIL := preload("res://mundo/perfil_visual_regional.gd")
 @export var ambiente: Environment = preload("res://mundo/junco/ambiente_junco.tres")
 ## Separación entre el perfil definido y el exterior del pueblo.
 @export var margen_visual := 12.0
+## Coordenadas técnicas del recinto, sin cambiar su ubicación en el mapa del acto.
+@export var desplazamiento := Vector3(0,0,1500)
+var terreno: Terreno
+var acceso: BoteDeViaje
 var preparada := false
+
 var _terreno: Node3D
 var _materiales: Dictionary = {}
 var _modelos: Dictionary = {}
 
-func _ready() -> void:preparar.call_deferred()
+func _ready() -> void:
+	_terreno = get_parent().get_node("Terreno")
+	position = desplazamiento
+	terreno = preload("res://mundo/albor/terreno_del_recinto.gd").new() as Terreno
+	terreno.name = "Terreno"
+	terreno.set("nativo",_terreno)
+	terreno.set("desplazamiento",desplazamiento)
+	terreno.position = Vector3(0,0,-142)
+	terreno.tamano = 140
+	add_child(terreno)
+	add_to_group("regiones_de_ambiente")
+	set_meta("nombre_escenario","Puerto Albor")
+	set_meta("pueblo_unificado",true)
+	set_meta("ambiente",ambiente)
+	set_meta("origen_plano",desplazamiento+Vector3(0,0,-142))
+	set_meta("plano_rect",Rect2(-47,-30,86,58))
+	set_meta("puntos_del_plano",[{"posicion":Vector2(-34,7),"nombre":"Salida al sendero"},{"posicion":Vector2(26,7),"nombre":"Barca al Cayo"},{"posicion":Vector2(-11,-19),"nombre":"Praderas · montaña"}])
+	preparar.call_deferred()
 func contiene(p: Vector3) -> bool:
-	return recinto.grow(margen_visual).has_point(Vector2(p.x,p.z)) and p.y<30
+	return recinto.grow(margen_visual).has_point(Vector2(p.x-desplazamiento.x,p.z-desplazamiento.z)) and p.y<30
 func preparar() -> void:
 	for i in 4:await get_tree().physics_frame
 	_terreno = get_parent().get_node("Terreno")
@@ -42,7 +64,16 @@ func preparar() -> void:
 	_acabados(taberna.get_node("MurosRecortados"))
 	_suelo()
 	_ambientar()
+	_trasladar_recinto()
 	PERFIL.registrar(self,contiene,ambiente,230)
+	var casas: Array[Dictionary] = []
+	for solar: Node3D in get_parent().get_node("Elementos").get_children():
+		if solar.get_meta("poblado_visual","")!="Albor":continue
+		casas.append({"posicion":Vector2(solar.global_position.x,solar.global_position.z-desplazamiento.z+142),"planta":solar.get_meta("planta"),"giro":solar.global_rotation.y})
+	var posada := get_parent().get_node("DescansoAlbor") as Node3D
+	casas.append({"posicion":Vector2(posada.global_position.x,posada.global_position.z-desplazamiento.z+142),"planta":posada.get("planta"),"giro":posada.global_rotation.y})
+	set_meta("casas_del_plano",casas)
+	_bordes_del_recinto()
 	preparada = true
 
 func _acabados(nodo: Node) -> void:
@@ -85,6 +116,7 @@ func _suelo() -> void:
 	material.shader = preload("res://mundo/albor/suelo_de_albor.gdshader")
 	material.set_shader_parameter("textura",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
 	material.set_shader_parameter("relieve",preload("res://mundo/junco_muestra/texturas/suelo_normal.png"))
+	material.set_shader_parameter("desfase",Vector2(desplazamiento.x,desplazamiento.z))
 	material.set_shader_parameter("recinto",Vector4(recinto.position.x,recinto.position.y,recinto.size.x,recinto.size.y))
 	visual.material_override = material
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -120,3 +152,92 @@ func _ambientar() -> void:
 	_prop("SecaderoDeRed",Vector2(9,-129),.65,.2,oficios)
 	_prop("Cargas",Vector2(-17,-128),.8,.15,oficios)
 	_prop("Cargas",Vector2(6,-155),.8,-.35,oficios)
+
+func convertir(p: Vector3) -> Vector3:
+	return p+desplazamiento
+func _trasladar_recinto() -> void:
+	var mundo := get_parent()
+	var fuentes: Array[Node3D] = []
+	for construccion: Node3D in mundo.get_node("Elementos").get_children():
+		if recinto.has_point(Vector2(construccion.position.x,construccion.position.z)):
+			construccion.position += desplazamiento
+			fuentes.append(construccion)
+	for nombre in ["HabitanteDeAlbor","Barquero","Pescadora","InstructorAlbor","MercaderAlbor","DescansoAlbor","BoteAlCayo","LlegadaAlbor","PuertoAlbor","PobladoAlbor"]:
+		mundo.get_node(nombre).position += desplazamiento
+	fuentes.append(mundo.get_node("DescansoAlbor/Exterior"))
+	for hijo in mundo.get_node("IntrigaAlbor").get_children():
+		if hijo is StaticBody3D:fuentes.append(hijo)
+	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,fuentes,-desplazamiento)
+	# La vista exterior ya está en coordenadas continentales: se guarda bajo el mundo.
+	get_node("VistaExteriorSinInteracciones").reparent(mundo,true)
+	mundo.get_node("DescansoAlbor").terreno_local = terreno
+	var agua := MeshInstance3D.new()
+	agua.name = "Agua"
+	agua.position.z = -142
+	var plano := PlaneMesh.new()
+	plano.size = Vector2(300,300)
+	agua.mesh = plano
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://mundo/costa/agua_definida.gdshader")
+	preload("res://mundo/costa/paleta_de_agua.gd").aplicar(mat)
+	mat.set_shader_parameter("desfase",Vector2(desplazamiento.x,desplazamiento.z))
+	mat.set_shader_parameter("limites_regionales",Vector4(-50,-173,91,62))
+	agua.material_override = mat
+	agua.set_script(preload("res://mundo/agua_con_pisadas.gd"))
+	agua.set("jugador",mundo.get_node("Jugador"))
+	agua.set("terreno",terreno)
+	add_child(agua)
+	var montaje := preload("res://mundo/pueblos/presentacion_de_pueblo.gd")
+	var llegada := montaje.entrada(self,"EntradaDesdeSendero",Vector3(-26,_terreno.altura_en(-26,-136)+.15,-136))
+	var retorno := montaje.entrada(mundo,"RetornoDeAlbor",Vector3(-44,_terreno.altura_en(-44,-132)+.15,-132))
+	acceso = montaje.paso(mundo,"EntradaAPuertoAlbor",Vector3(-38,_terreno.altura_en(-38,-132),-132),-PI/2,llegada,"Puerto Albor")
+	montaje.marco(acceso)
+	acceso.cadena_requerida = preload("res://encargos/cadenas/puerto_junco.tres")
+	acceso._actualizar()
+	montaje.paso(self,"SalidaAlSendero",Vector3(-34,_terreno.altura_en(-34,-135),-135),PI/2,retorno,"Sendero de los Faros")
+	var llegada_norte := montaje.entrada(self,"EntradaDesdePraderas",Vector3(-11,_terreno.altura_en(-11,-158)+.15,-158))
+	var retorno_norte := montaje.entrada(mundo,"RetornoDeAlborAPraderas",Vector3(-48,_terreno.altura_en(-48,-160)+.15,-160))
+	var salida_norte := montaje.paso(self,"SalidaAPraderas",Vector3(-11,_terreno.altura_en(-11,-161),-161),0,retorno_norte,"Praderas de Piedra")
+	salida_norte.cadena_requerida = preload("res://encargos/cadenas/puerto_albor.tres")
+	salida_norte._actualizar()
+	var entrada_norte := montaje.paso(mundo,"EntradaAAlborDesdePraderas",Vector3(-43,_terreno.altura_en(-43,-160),-160),-PI/2,llegada_norte,"Puerto Albor")
+	entrada_norte.cadena_requerida = salida_norte.cadena_requerida
+	entrada_norte._actualizar()
+	montaje.marco(entrada_norte)
+
+func _physics_process(_delta: float) -> void:
+	if not preparada:return
+	var jugador := get_parent().get_node("Jugador") as CharacterBody3D
+	if recinto.has_point(Vector2(jugador.global_position.x,jugador.global_position.z)) and not Interfaz.ocupada():acceso._al_usar(jugador)
+
+func _bordes_del_recinto() -> void:
+	var borde := _grupo("BordesNaturales")
+	for lado in [-1,1]:
+		for i in 24:
+			var p := Vector2(-40+i*2.8,-142+lado*22)
+			if lado==-1 and absf(p.x+11)<3:continue
+			var nodo := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
+			nodo.position = Vector3(p.x,_terreno.altura_en(p.x,p.y)-.1,p.y)
+			nodo.scale = Vector3(1.6,2.5,1.3)
+			nodo.rotation.y = i*.73
+			borde.add_child(nodo)
+			var cuerpo := StaticBody3D.new()
+			cuerpo.position = nodo.position+Vector3.UP*.6
+			var forma := CollisionShape3D.new()
+			var caja := BoxShape3D.new()
+			caja.size = Vector3(3.2,2.2,1.6)
+			forma.shape = caja
+			cuerpo.add_child(forma)
+			borde.add_child(cuerpo)
+	for z in range(-159,-122,3):
+		if absf(z+135)<4:continue
+		var p := Vector2(-40,z)
+		_prop("Valla",p,1,PI/2,borde)
+		var cuerpo := StaticBody3D.new()
+		cuerpo.position = Vector3(p.x,_terreno.altura_en(p.x,p.y)+.65,p.y)
+		var forma := CollisionShape3D.new()
+		var caja := BoxShape3D.new()
+		caja.size = Vector3(.18,1.3,3.0)
+		forma.shape = caja
+		cuerpo.add_child(forma)
+		borde.add_child(cuerpo)

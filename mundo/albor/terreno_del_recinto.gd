@@ -1,0 +1,33 @@
+extends Terreno
+## Copia el relieve original de Albor sin alterar el continente ni sus alturas.
+var nativo: Terreno
+var desplazamiento := Vector3.ZERO
+var recinto := Rect2(-50,-173,91,62)
+func altura_en(x: float,z: float) -> float:
+	return nativo.altura_en(x-desplazamiento.x,z-desplazamiento.z)
+func _ready() -> void:
+	var datos := nativo.get("_malla").mesh.surface_get_arrays(0) as Array
+	var vertices: PackedVector3Array = datos[Mesh.ARRAY_VERTEX]
+	var caras := PackedVector3Array()
+	for i in range(0,vertices.size(),3):
+		var centro := (vertices[i]+vertices[i+1]+vertices[i+2])/3
+		if not recinto.has_point(Vector2(centro.x,centro.z)):continue
+		for k in range(i,i+3):caras.append(vertices[k]-position)
+	_colision = CollisionShape3D.new()
+	var forma := ConcavePolygonShape3D.new()
+	forma.set_faces(caras)
+	_colision.shape = forma
+	add_child(_colision)
+	_malla = MeshInstance3D.new()
+	var superficie := SurfaceTool.new()
+	superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for punto in caras:superficie.add_vertex(punto)
+	superficie.generate_normals()
+	_malla.mesh = superficie.commit()
+	var acabado := nativo.material.duplicate() as ShaderMaterial
+	acabado.set_shader_parameter("desfase",Vector2(desplazamiento.x,desplazamiento.z))
+	acabado.set_shader_parameter("textura_suelo",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
+	acabado.set_shader_parameter("normal_suelo",preload("res://mundo/junco_muestra/texturas/suelo_normal.png"))
+	acabado.set_shader_parameter("textura_roca",preload("res://mundo/junco_muestra/texturas/piedra_color.png"))
+	_malla.material_override = acabado
+	add_child(_malla)

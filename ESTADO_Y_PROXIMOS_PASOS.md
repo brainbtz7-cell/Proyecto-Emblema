@@ -1,6 +1,17 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: integración verificada de Junco y Albor en la aventura habitual (JUNCO_TRES_ETAPAS.md y ALBOR_ESTILO_COSTERO.md). Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: pueblos completos, vistas de acceso y exploración costera en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Pueblos completos y costa coherente · 04/12/2026
+
+Nueva regla explícita: pueblos pequeños sin etapas interiores. Alcance elegido: Junco, Albor y exploración costera; Riscabruna queda aparte. Junco une sus tres grupos de composición en un mismo suelo, sin pasos ni rótulos entre llegada/plaza/muelle. Albor conserva su distribución en un recinto completo. Marcos, rótulos de suelo y fundidos solo en accesos exteriores; vistas decorativas desde el camino con la arquitectura real, sin duplicar NPC o interacciones. Retornos separados y barcas de Bastión/Cayo conservados.
+
+Costa con perfil definido, suelo arenoso texturizado, agua suave, árboles/juncos/rocas y acabados originales compartidos con los pueblos. Movimiento, natación, cámara, fauna, secretos y terreno del continente conservados. Planos completos y brújula adaptados. Misiones mantienen sus IDs y premios; la intriga usa los nuevos recintos y el rescate reconoce el volumen actualizado de Junco. Geografía revisión 5 migra posiciones antiguas de ambos pueblos sin reiniciar progreso.
+
+Accesos reutilizan paso_con_fundido y BoteDeViaje; un cruce ocupado por el breve cierre de diálogo queda pendiente hasta poder ejecutarse, sin repetir cancelaciones. Entrada de Albor situada al sur del patio para dejar libre el paso. Pruebas y capturas sin ventanas visibles ni depurador; datos temporales. Abrir Jugar_Proyecto_Emblema.cmd y Continuar. Informe actual: PUEBLOS_Y_COSTA.md; los bloques anteriores de Junco en tres etapas quedan como historia.
+
+
+Verificación de cierre: 834 comprobaciones sin fallos; movimiento/cámara/agua y Uscita completos, importación 0 ERROR/0 WARNING y lanzador habitual correcto. Nueve capturas reales, con inspección y cámara jugable diferenciadas. QA-03 heredado en el cierre de herramientas históricas. Informe PUEBLOS_Y_COSTA.md.
 
 ## Junco y Albor · aventura completa · 04/12/2026
 

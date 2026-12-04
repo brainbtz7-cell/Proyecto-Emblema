@@ -507,3 +507,15 @@ Verificación: 254 comprobaciones sin fallos (interiores 29, tabernas 53, Junco 
 - Clarificadas las instrucciones del lanzador habitual frente a los ensayos Probar; corregida la descripción antigua de acceso al Bastión en LEEME.md. Informe en JUNCO_TRES_ETAPAS.md y ALBOR_ESTILO_COSTERO.md. Sin cambios de escenas, project.godot, partida personal o remotos.
 
 Validación de integración: 33 comprobaciones de aventura por el menú, 399 de desbloqueos y 52 del Bastión sin fallos; primera tanda e investigación completa de Albor terminadas; movimiento/cámara/agua y encargo Uscita completos (ENCARGO_V2_FINAL true), salida 0. Lanzador habitual /comprobar correcto: importación y menú sin errores ni advertencias. QA-03 heredado aparece al cerrar herramientas históricas (objetos de audio), sin errores nuevos de compilación. Todas las partidas usadas son temporales.
+
+## 2026-12-04 · Pueblos completos, vistas de acceso y costa
+
+- Junco unifica llegada/plaza/muelle en un escenario y suelo continuo, con los servicios y misiones existentes. Sin pasos ni rótulos entre barrios.
+- Albor conserva su trazado en un recinto completo. Accesos con marco, rótulo previo al límite, fundido y retorno separado; barcas Cayo/Bastión conservadas.
+- Vistas exteriores derivadas de la arquitectura real, sin lógica, NPC o interactuables duplicados. Perfil definido y biblioteca original compartidos con la exploración costera: suelo, agua, vegetación, árboles, rocas y construcciones.
+- Revisión geográfica 5 para guardados anteriores. Intriga con posiciones/contextos actuales; rescate consulta el volumen vigente del pueblo. Paso compartido espera al cierre de diálogo antes de consumir una entrada.
+- Planos de pueblos completos con calles, casas y servicios; brújula adaptada. Herramientas vigentes y aliases históricos actualizados.
+- Se editan junco.tscn y referencias/controlador de acabado en salbruma.tscn; no se reescribe la escena grande. Sin project.godot, Documento Maestro, paquetes externos o remoto. Alcance elegido: Junco, Albor y costa; Riscabruna aparte.
+- Informe y procedencia: PUEBLOS_Y_COSTA.md. Capturas reales en arte_fuente/pueblos_costa/revision; pruebas con archivos temporales, sin depurador ni ventanas visibles.
+
+Verificación de cierre: 834 comprobaciones sin fallos; movimiento/cámara/agua y Uscita completos, importación 0 ERROR/0 WARNING y lanzador habitual correcto. Nueve capturas reales, con inspección y cámara jugable diferenciadas. QA-03 heredado en el cierre de herramientas históricas. Informe PUEBLOS_Y_COSTA.md.

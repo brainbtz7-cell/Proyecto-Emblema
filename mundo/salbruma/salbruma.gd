@@ -1,12 +1,12 @@
 extends "res://mundo/nivel_de_prueba.gd"
 ## La revisión local adapta las posiciones históricas sin alterar inventario o encargos.
 const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const REVISION := 4
+const REVISION := 5
 const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
 const FAROS_REVISION_1: Array[Vector2] = [Vector2(-33,-123),Vector2(-48,-126),Vector2(-62,-137),Vector2(-63,-149),Vector2(-54,-154),Vector2(-44,-153),Vector2(-32,-150),Vector2(-20,-154),Vector2(-10,-160),Vector2(0,-161),Vector2(9,-161)]
 
 class RevisionGeografica extends Node:
-	var actual := 4
+	var actual := 5
 	func _ready() -> void: add_to_group("persistentes")
 	func a_diccionario() -> Dictionary: return {"revision":actual}
 	func desde_diccionario(_datos: Dictionary) -> void: pass
@@ -41,6 +41,12 @@ func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 		if version<4 and Rect2(48,10,70,45).has_point(p):
 			var etapa := 2 if p.x>94 else 0 if p.x<64 else 1
 			p = Vector2(500*etapa-20,908 if etapa==0 else 904)
+		if version<5:
+			for i in 3:
+				if absf(p.y-900)<80 and absf(p.x-500*i)<80:
+					p.x = p.x-500*i+42*i
+					break
+			if Rect2(-38,-161,72,38).has_point(p):p += Vector2(0,1500)
 		if p!=original:
 			var region := Suelo.region_en($Jugador,Vector3(p.x,1.25,p.y))
 			var piso := region.get_node_or_null("Terreno") as Terreno if region else terreno

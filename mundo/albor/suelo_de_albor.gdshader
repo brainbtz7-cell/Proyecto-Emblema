@@ -2,10 +2,11 @@ shader_type spatial;
 uniform sampler2D textura : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D relieve : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform vec4 recinto = vec4(-42.0,-165.0,76.0,46.0);
+uniform vec2 desfase = vec2(0.0);
 varying vec3 lugar;
 void vertex(){lugar=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
 void fragment(){
- vec2 p=lugar.xz;
+ vec2 p=lugar.xz-desfase;
  vec2 borde=min(p-recinto.xy,recinto.xy+recinto.zw-p);
  float distancia=min(borde.x,borde.y);
  float ruido=sin(p.x*1.2+sin(p.y*.7))*sin(p.y*1.7)*.6;

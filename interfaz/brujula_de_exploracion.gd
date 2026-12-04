@@ -67,6 +67,14 @@ func _draw() -> void:
 	if is_instance_valid(jugador) and jugador.is_inside_tree():
 		var origen := Vector2(jugador.global_position.x, jugador.global_position.z)
 		var region := Suelo.region_en(jugador,jugador.global_position)
+		if region!=null and region.has_meta("pueblo_unificado"):
+			var centro_pueblo: Vector3 = region.get_meta("origen_plano")
+			var junco: bool = str(region.get_meta("nombre_escenario"))=="Puerto Junco"
+			for i in 96:
+				var x := -32+i*1.5 if junco else -35+i*.65
+				var z := 8*(1-smoothstep(22,43,x)) if junco else 0.0
+				var cerca := Vector2(centro_pueblo.x+x,centro_pueblo.z+z)-origen
+				if cerca.length()<radio_mundo-2:draw_circle(_punto(cerca),1.6,Color(.91,.78,.52,.82))
 		if region!=null and region.has_meta("sentido_del_recorrido"):
 			for i in 47:
 				var p := region.to_global(Vector3(-34+i*1.5,0,float(region.get_meta("centro_camino",0.0))))
@@ -108,16 +116,22 @@ func _draw() -> void:
 				draw_line(centro_descanso - Vector2(0,4), centro_descanso + Vector2(0,4), Color("9cdbbd"), 2)
 		if jugador.get_parent().scene_file_path == "res://mundo/salbruma/salbruma.tscn" and Encargos.estado_de(preload("res://encargos/puerto_junco_guardia_asaltantes.tres")) == Encargos.Estado.ACTIVO:
 			var destino := TRAZADO.RECONOCIMIENTO_JUNCO
-			if region and region.has_meta("junco"):
-				var indice: int = region.get_meta("junco")
-				var punto: Vector3 = region.to_global(Vector3(28,1.3,8 if indice==0 else 0))
-				if indice==2:punto = region.to_global(Vector3(-5,1.3,4))
-				destino = Vector2(punto.x,punto.z)
+			var en_junco: bool = region!=null and str(region.get_meta("nombre_escenario",""))=="Puerto Junco"
+			if en_junco:
+				destino = Vector2(84,900)
+				var menor := INF
+				for animal in jugador.get_parent().get_node("Asaltantes").get_children():
+					if not animal is CharacterBody3D or animal.is_queued_for_deletion():continue
+					var posicion_recon := Vector2(animal.global_position.x,animal.global_position.z)
+					var distancia_recon := posicion_recon.distance_squared_to(origen)
+					if distancia_recon<menor:
+						menor = distancia_recon
+						destino = posicion_recon
 			var hacia_caleta: Vector2 = destino - origen
 			var punto_caleta := _punto(hacia_caleta.limit_length(radio_mundo - 4))
 			if not TRAZADO.en_refugio(origen):
 				draw_circle(punto_caleta,5,Color("e2a25d"))
-				draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Junco",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
+				draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Klaimyr" if en_junco else "Junco",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
 		var modelo := jugador.get_node_or_null("Modelo") as Node3D
 		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
 		var punta := Vector2(-sin(giro), -cos(giro))

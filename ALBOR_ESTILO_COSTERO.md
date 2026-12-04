@@ -1,5 +1,7 @@
 # Puerto Albor · continuidad del estilo aprobado
 
+> Regla vigente del 04/12/2026: Junco y Albor son escenarios completos, sin divisiones interiores. Exploración costera y vistas de acceso actualizadas. Ver PUEBLOS_Y_COSTA.md. Las secciones anteriores que describen tres etapas de Junco son antecedentes reemplazados.
+
 Fecha: 04/12/2026. Godot 4.7.2 / Forward+, rama local codex/revision-github-2026-11-22.
 
 ## Alcance

@@ -156,6 +156,9 @@ func _physics_process(delta: float) -> void:
 	if Interfaz.ocupada() or _tramitando or not _activo(TESTIGO) or not _contado(TESTIGO, &"nota"):
 		return
 	var posicion := Vector2(_jugador.global_position.x, _jugador.global_position.z)
+	var ciudad := _mundo.get_node("Albor")
+	if ciudad.contiene(_jugador.global_position):posicion -= Vector2(ciudad.desplazamiento.x,ciudad.desplazamiento.z)
+	if _mundo.get_node("Junco").contiene(_jugador.global_position):posicion = TrazadoSalbruma.PUERTO
 	if not _contado(TESTIGO, &"acusacion") and posicion.distance_to(TrazadoSalbruma.PUERTO_ALBOR) < 16.0:
 		_acusar.call_deferred()
 	elif _contado(TESTIGO, &"acusacion") and posicion.distance_to(TrazadoSalbruma.PUERTO) < 18.0:
@@ -461,7 +464,7 @@ func _pared(nombre: String, desde: Vector2, hasta: Vector2, color: Color, grosor
 		cuerpo.add_child(remate)
 	add_child(cuerpo)
 	var centro := (desde + hasta) * 0.5
-	cuerpo.position = Vector3(centro.x, (base + cima) * 0.5, centro.y)
+	cuerpo.position = _posicion_de_albor(Vector3(centro.x, (base + cima) * 0.5, centro.y))
 	cuerpo.rotation.y = atan2(hasta.x - desde.x, hasta.y - desde.y)
 	return cuerpo
 
@@ -474,7 +477,7 @@ func _material(color: Color) -> ShaderMaterial:
 
 
 func _suelo(sitio: Vector2) -> Vector3:
-	return Vector3(sitio.x, _terreno.altura_en(sitio.x, sitio.y) + 0.05, sitio.y)
+	return _posicion_de_albor(Vector3(sitio.x, _terreno.altura_en(sitio.x, sitio.y) + 0.05, sitio.y))
 
 
 func _activo(encargo: Encargo) -> bool:
@@ -487,3 +490,8 @@ func _contado(encargo: Encargo, clave: StringName) -> bool:
 
 func _clave_habitante(indice: int) -> StringName:
 	return StringName("habitante_%d" % indice)
+
+func _posicion_de_albor(p: Vector3) -> Vector3:
+	if Rect2(-42,-165,76,46).has_point(Vector2(p.x,p.z)):
+		return _mundo.get_node("Albor").convertir(p)
+	return p

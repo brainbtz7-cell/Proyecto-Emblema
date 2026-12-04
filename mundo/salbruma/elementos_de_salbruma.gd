@@ -272,6 +272,7 @@ func _casa(punto: Vector2, planta: Vector2, alto: float, giro: float, pared: Mat
 	if albor_definido and Rect2(-38,-161,72,38).has_point(punto):
 		casa.set_meta("casa_costera",true)
 		casa.set_meta("poblado_visual","Albor")
+		casa.set_meta("planta",planta)
 		var fachada := preload("res://mundo/edificios/fachada_de_junco.gd")
 		var visual := fachada.modelo("CasaPequena",planta,alto,Vector2(6.3,4.5))
 		visual.name = "FachadaAlbor"
@@ -430,9 +431,11 @@ func _roca_en(punto: Vector2, tamano: Vector3, giro: float) -> void:
 	forma.height = 1.0
 	forma.radial_segments = 6
 	forma.rings = 2
-	var malla := _mostrar(roca, forma, Vector3.ZERO, _piedra)
-	malla.scale = tamano
-	malla.rotation.z = 0.18
+	var malla := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
+	roca.add_child(malla)
+	malla.scale = tamano/Vector3(2.2,.9,2.2)
+	malla.position.y = -tamano.y*.15
+	malla.rotation.z = .18
 	if tamano.y > 1.2:
 		var medidas := tamano * Vector3(0.67, 0.66, 0.67)
 		_colision(roca, Vector3.ZERO, medidas)
@@ -457,6 +460,10 @@ func _plantar_juncos(centro: Vector2, radio: float, semilla: int) -> void:
 			brote.rotation.z = x * 1.4
 			if tallo == 1:
 				_bloque(mata, Vector3(x, alto, 0), Vector3(0.095, 0.20, 0.092), flor)
+		for hijo in mata.get_children():hijo.queue_free()
+		var visual := (preload("res://mundo/junco_muestra/modelos/Juncal.glb") as PackedScene).instantiate() as Node3D
+		visual.scale = Vector3.ONE*.68
+		mata.add_child(visual)
 
 
 func _suelo(punto: Vector2, desnivel := 0.0) -> Vector3:

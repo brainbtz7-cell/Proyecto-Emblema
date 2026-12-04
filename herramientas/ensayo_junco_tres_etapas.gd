@@ -17,7 +17,7 @@ func iniciar() -> void:
 	jugador.teletransportar(junco.etapas[0].to_global(Vector3(-24,1.5,8)))
 	jugador.camara.rotation.y = 0
 	# Conserva distancia e inclinación de jugador.tscn, igual que la aventura habitual.
-	DisplayServer.window_set_title("Proyecto Emblema · Puerto Junco · Tres etapas · Partida aparte")
+	DisplayServer.window_set_title("Proyecto Emblema · Puerto Junco · Pueblo completo · Partida aparte")
 	if "--verificar" in OS.get_cmdline_user_args():
 		for i in 20:await physics_frame
 		print("JUNCO_CAMARA_INICIAL: ",rad_to_deg(jugador.camara.get_node("Brazo").rotation.x)," distancia=",jugador.camara.distancia)

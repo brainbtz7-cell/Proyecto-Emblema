@@ -4,11 +4,12 @@
 [ext_resource type="Script" path="res://personajes/habitante_de_riscabruna.gd" id="dialogo_habitante_junco"]
 [ext_resource type="PackedScene" path="res://mundo/junco/junco.tscn" id="junco"]
 [ext_resource type="PackedScene" path="res://mundo/albor/albor.tscn" id="albor"]
+[ext_resource type="Script" path="res://mundo/costa/acabado_costero.gd" id="acabado_costero"]
 [ext_resource type="PackedScene" path="res://mundo/riscabruna/riscabruna.tscn" id="riscabruna"]
 [ext_resource type="Script" path="res://mundo/salbruma/terreno_salbruma.gd" id="2_terreno"]
 [ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="3_cielo"]
-[ext_resource type="Shader" path="res://shaders/terreno.gdshader" id="4_suelo"]
-[ext_resource type="Shader" path="res://shaders/agua.gdshader" id="5_agua"]
+[ext_resource type="Shader" path="res://mundo/costa/suelo_definido.gdshader" id="4_suelo"]
+[ext_resource type="Shader" path="res://mundo/costa/agua_definida.gdshader" id="5_agua"]
 [ext_resource type="Shader" path="res://shaders/toon.gdshader" id="6_toon"]
 [ext_resource type="Script" path="res://mundo/nubes.gd" id="7_nubes"]
 [ext_resource type="Script" path="res://mundo/salbruma/elementos_de_salbruma.gd" id="8_elementos"]
@@ -744,5 +745,8 @@ destino = "Praderas de Piedra"
 [node name="Riscabruna" parent="." instance=ExtResource("riscabruna")]
 
 [node name="Junco" parent="." instance=ExtResource("junco")]
+
+[node name="AcabadoCostero" type="Node3D" parent="."]
+script = ExtResource("acabado_costero")
 
 [node name="Albor" parent="." instance=ExtResource("albor")]

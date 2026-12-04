@@ -15,7 +15,7 @@ func iniciar() -> void:
 	entregas.append({"id":"la_voz_desenmascara_al_impostor","estado":1,"avance":0})
 	root.get_node("Encargos").desde_diccionario({"encargos":entregas})
 	var jugador := current_scene.get_node("Jugador") as CharacterBody3D
-	jugador.teletransportar(Vector3(-18,2.15,-140.5))
+	jugador.teletransportar(current_scene.get_node("Albor").convertir(Vector3(-18,2.15,-140.5)))
 	jugador.camara.rotation.y = 0
 	DisplayServer.window_set_title("Proyecto Emblema · Puerto Albor · Partida aparte")
 	if "--verificar" in OS.get_cmdline_user_args():

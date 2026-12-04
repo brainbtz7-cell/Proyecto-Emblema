@@ -3,7 +3,7 @@ extends Node3D
 ## Reparte matas cortas y altas en grupos para dibujarlas por lotes.
 
 const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const SHADER := preload("res://shaders/pasto.gdshader")
+const SHADER := preload("res://mundo/costa/pasto_definido.gdshader")
 
 const LADO_DEL_LOTE := 18.0
 const ALCANCE_DEL_RELLENO := 43.0

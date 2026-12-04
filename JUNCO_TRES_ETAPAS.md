@@ -1,5 +1,7 @@
 # Puerto Junco · tres etapas con el estilo aprobado
 
+> Regla vigente del 04/12/2026: Junco y Albor son escenarios completos, sin divisiones interiores. Exploración costera y vistas de acceso actualizadas. Ver PUEBLOS_Y_COSTA.md. Las secciones anteriores que describen tres etapas de Junco son antecedentes reemplazados.
+
 03/12/2026. El creador aprobó la muestra de Etapa 1 y autorizó continuar, corrigiendo el cruce de vallas con las casas. La aventura ahora utiliza tres sectores de Junco, por las referencias de llegada, plaza y muelle. No se trasladan sus contenidos a Albor ni se declara arte final.
 
 ## Cámara y casas ocupadas · 04/12/2026
