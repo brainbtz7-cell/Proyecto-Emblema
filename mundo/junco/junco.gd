@@ -59,12 +59,16 @@ func preparar() -> void:
 	var apoyo := _entrada(etapas[0],"EntradaOeste",Vector3(-26,1.5,8))
 	var continental := mundo.get_node("Terreno") as Terreno
 	var regreso := _entrada(self,"RegresoABajios",Vector3(retorno_exterior.x,continental.altura_en(retorno_exterior.x,retorno_exterior.y)+.15,retorno_exterior.y))
-	acceso = _paso(self,"EntradaDesdeBajios",Vector3(acceso_exterior.x,continental.altura_en(acceso_exterior.x,acceso_exterior.y),acceso_exterior.y),-PI/2,apoyo,"Puerto Junco",true)
+	acceso = _paso(self,"EntradaDesdeBajios",Vector3(acceso_exterior.x,continental.altura_en(acceso_exterior.x,acceso_exterior.y),acceso_exterior.y),-PI/2,apoyo,"Puerto Junco",false)
+	var limite := preload("res://mundo/pueblos/limite_punteado.gd").new()
+	limite.name = "LineaPunteada"
+	limite.terreno = continental
+	acceso.add_child(limite)
 	_paso(etapas[0],"RegresoABajios",Vector3(-32,1.25,8),PI/2,regreso,"Bajíos de Salbruma",true)
 	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,[etapas[0].arquitectura],Vector3(77,.7,-862))
 	# El embarque y ambos retornos del Bastión ahora apuntan al muelle físico nuevo.
 	var rama := mundo.get_node("RamaKlaimyr")
-	rama.acceso_bastion.global_position = etapas[2].to_global(Vector3(26,1.4,6))
+	rama.configurar_barcas(etapas[2].barcas)
 	rama.get_node("RegresoAlMuelle").global_position = etapas[2].to_global(Vector3(23,1.5,6))
 	rama.get_node("RegresoConElJefe").global_position = etapas[2].to_global(Vector3(16,1.5,0))
 	rama.embarque = rama.acceso_bastion.global_position

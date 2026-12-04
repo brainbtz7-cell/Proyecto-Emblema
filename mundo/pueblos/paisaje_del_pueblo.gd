@@ -18,15 +18,9 @@ static func ambientar_junco(pueblo: Node3D,terreno: Terreno) -> void:
 	var ribera := _grupo(pueblo,"RiberaOpuesta")
 	var azar := RandomNumberGenerator.new()
 	azar.seed = 412207
-	var trazado := preload("res://mundo/salbruma/trazado_salbruma.gd")
-	for i in 220:
-		var p := Vector2(azar.randf_range(-165,-44),azar.randf_range(863,951))
-		var nativo := p+Vector2(82,-874)
-		if trazado.distancia_a_camino(nativo)<4.4:continue
-		var altura := terreno.altura_en(p.x,p.y)
-		if altura < -.45:continue
-		var nombre := "Juncal" if i%4!=0 else "Roca"
-		_prop(bajios,nombre,p,terreno,azar.randf_range(.65,1.25),azar.randf()*TAU)
+	# Espera el acabado de los modelos del continente antes de copiar su decoración real.
+	for i in 8:await pueblo.get_tree().physics_frame
+	preload("res://mundo/pueblos/vista_de_bajios.gd").crear(bajios,terreno,pueblo.get_parent())
 	for i in 18:
 		var p := Vector2(azar.randf_range(223,252),azar.randf_range(728,1072))
 		_prop(ribera,"ArbolCostero",p,terreno,azar.randf_range(1.4,2.0),azar.randf()*TAU)

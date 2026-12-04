@@ -24,6 +24,10 @@ const ALCANCE_DE_LAS_MATAS := 91.0
 @export var radio_de_trabajo := 3.0
 ## La ambientación propia de Albor reemplaza el pasto anterior solo dentro del pueblo.
 @export var despejar_albor := true
+## Césped bajo y disperso al este de Bajíos; crece gradualmente hacia el oeste.
+@export_range(0,1) var densidad_en_arena := .12
+@export var comienzo_de_pradera_x := -32.0
+@export var final_de_pradera_x := 38.0
 
 var _malla_baja: ArrayMesh
 var _malla_alta: ArrayMesh
@@ -128,6 +132,11 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 		# Consume las mismas muestras incluso al despejar, conservando el reparto exterior.
 		var tono := azar.randf()
 		var lugar := mata.origin+Vector3(centro.x,0,centro.y)
+		var p := Vector2(lugar.x,lugar.z)
+		if p.x> -80 and p.x<112 and absf(p.y-30)<30:
+			var oeste := 1.0-smoothstep(comienzo_de_pradera_x,final_de_pradera_x,p.x)
+			var muestra := fposmod(sin(p.dot(Vector2(12.9898,78.233)))*43758.5453,1.0)
+			if muestra>lerpf(densidad_en_arena,1.0,oeste):continue
 		if despejar_albor and Rect2(-42,-165,76,46).has_point(Vector2(lugar.x,lugar.z)):continue
 		if _dentro_de_edificio(mata.origin+Vector3(centro.x,0,centro.y)) or _en_puesto(mata.origin+Vector3(centro.x,0,centro.y)) or _en_recorrido(mata.origin+Vector3(centro.x,0,centro.y)):continue
 		conservadas.append(mata)
@@ -144,6 +153,9 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 	var lote := MultiMeshInstance3D.new()
 	lote.multimesh = grupo
 	lote.position = Vector3(centro.x, 0, centro.y)
+	# Conserva la siembra para las vistas contiguas, sin leer de vuelta los datos de la GPU.
+	lote.set_meta("posiciones_originales",conservadas)
+	lote.set_meta("tonos_originales",tonos)
 	lote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	lote.extra_cull_margin = 1.0
 	lote.visibility_range_end = alcance + LADO_DEL_LOTE

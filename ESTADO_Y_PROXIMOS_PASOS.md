@@ -1,6 +1,14 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: continuidad de riberas, vistas de regreso y acabado del Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: arena compartida, fachadas completas desde fuera y barcas abordables en ARENA_FACHADAS_Y_BARCAS.md. Riberas/Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Arena, límite, fachadas y barcas · 04/12/2026
+
+Arena clara compartida entre Bajíos y Junco, césped disperso cerca del pueblo y creciente hacia el oeste. La vista de regreso usa la decoración real del camino. Rótulo enterrado del ingreso reemplazado por una línea punteada adaptada al suelo. Fachadas/cubiertas completas desde fuera; el corte se reserva al interior ocupado, sin retirar techos de viviendas decorativas por pasar la cámara.
+
+Ambas barcas del muelle de Junco tienen casco abierto, fondo, bancos/bordas/mástil sólidos. Se salta dentro y allí aparece E para Bastión, solo con los pies apoyados y el encargo habilitado. Se reutilizan viaje, advertencia, misión y retornos; no se cambia sigilo, combate o progreso. El ensayo de Bastión inicia a bordo. Sin assets externos, editor/depurador visible o partida personal modificada.
+
+176 comprobaciones sin fallos (barcas/acceso 25, interiores 29, pueblos 41, Bastión 52, continuidad 29); importación 0 ERROR/0 WARNING, movimiento/agua y Uscita completos. QA-03 heredado solo al cerrar las herramientas históricas. Siete capturas reales y guía en ARENA_FACHADAS_Y_BARCAS.md. Abrir Jugar_Proyecto_Emblema.cmd y Continuar; probar saltar desde el muelle a cualquiera de las dos barcas. El siguiente paso es la revisión jugando de estos ajustes.
 
 ## Riberas, regreso a Bajíos y Bastión · 04/12/2026
 

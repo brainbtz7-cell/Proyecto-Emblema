@@ -286,6 +286,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Arena y barcas · 04/12:** Bajíos y Junco comparten arena clara con más césped al oeste; densidad y marcas del límite ajustables. Fachadas completas desde fuera. Ambas barcas de Junco son físicas: saltar dentro, apoyar los pies y E para Bastión cuando esté habilitado el encargo. La paleta/colisiones originales son una adaptación revisable, sin nuevos premios o canon. Ver ARENA_FACHADAS_Y_BARCAS.md.
+
 - **Riberas y Bastión · 04/12:** corregida la costa de los pueblos, con vista a Bajíos, ribera opuesta y accesos sin arcos. Bastión conserva el sigilo y recibe materiales, torres y embarcadero originales; dimensiones visuales de río, fondo y detalles arquitectónicos siguen revisables. No fija canon o arte final. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md.
 
 - **Albor · estilo costero · 04/12:** continuidad visual de Junco aplicada al pueblo actual, conservando ubicación, plantas y misiones. Taberna transitable a 35°; arena compactada y ambientación de borde originales, sin nuevas descargas. Las viviendas sin ocupantes siguen decorativas; no se asignan vecinos, servicios o historias nuevos. Patio del líder y progresión se conservan. Ver ALBOR_ESTILO_COSTERO.md; la extensión del acabado al resto de la costa todavía no se aborda.

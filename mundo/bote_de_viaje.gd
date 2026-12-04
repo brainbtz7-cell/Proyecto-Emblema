@@ -15,6 +15,8 @@ extends Node3D
 @export var efecto_de_travesia: StringName = &"paso_agua"
 ## Advertencia opcional antes de embarcar; no cambia los viajes que no la utilizan.
 @export_multiline var aviso_antes_de_viajar := ""
+## Opcional: exige estar apoyado dentro de esta barca física; el resto de viajes conserva su uso.
+@export var embarcacion: Node3D
 
 var _viajando := false
 var _capa: CanvasLayer
@@ -31,10 +33,18 @@ func _ready() -> void:
 
 
 func _actualizar() -> void:
-	_zona.disponible = not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por)) and (cadena_requerida==null or Encargos.cadena_completa(cadena_requerida))
+	var a_bordo := true
+	if embarcacion:
+		var jugador := get_tree().get_first_node_in_group("protagonista") as CharacterBody3D
+		a_bordo = jugador!=null and embarcacion.permite_embarcar(jugador)
+	_zona.disponible = a_bordo and not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por)) and (cadena_requerida==null or Encargos.cadena_completa(cadena_requerida))
+
+func _physics_process(_delta: float) -> void:
+	if embarcacion:_actualizar()
 
 
 func _al_usar(jugador: Jugador) -> void:
+	if embarcacion and not embarcacion.permite_embarcar(jugador):return
 	if destino == null or not _zona.disponible or Interfaz.ocupada():
 		return
 	if not aviso_antes_de_viajar.is_empty():

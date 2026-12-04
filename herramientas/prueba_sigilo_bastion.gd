@@ -119,8 +119,8 @@ func correr() -> void:
 	gestor.desde_diccionario({"encargos":anteriores()})
 	gestor.aceptar(RESCATE)
 	await fisica()
-	verificar(rama.acceso_bastion._zona.disponible and not gestor.puede_aceptar(MAREA),"aceptar rescate abre bote, sin adelantar al Capitán")
-	jugador.teletransportar(rama.acceso_bastion.global_position+Vector3(0,.1,1))
+	verificar(not rama.acceso_bastion._zona.disponible and not gestor.puede_aceptar(MAREA),"aceptar rescate conserva la exigencia de subir a la barca, sin adelantar al Capitán")
+	jugador.teletransportar(rama.acceso_bastion.embarcacion.punto_de_embarque())
 	await fisica(15)
 	await create_timer(.25).timeout
 	await tecla()

@@ -6,6 +6,10 @@
 
 Actualizado el acabado al estilo definido de la costa: piedra con juntas, losas, cornisas y torres de esquina; cajas con madera/herrajes, agua coherente y embarcadero con barca original, apoyo físico y rampa. Se conserva el recinto de 52 × 32, las cinco coberturas, dos patrullas y toda la secuencia de sigilo/Capitán/rescate. La interacción de retirada queda junto al embarcadero. Son detalles originales provisionales de presentación, no una nueva ficha canónica. Informe, capturas y comprobaciones: CONTINUIDAD_RIBERAS_Y_BASTION.md.
 
+## Embarque físico · 04/12/2026
+
+Las dos barcas de los muelles de Junco tienen fondo y casco abiertos con colisión. Saltar dentro, apoyar los pies y usar E para el Bastión; desde el muelle o en el aire no se inicia el viaje. Conserva el requisito del rescate y la advertencia anterior, con el mismo BoteDeViaje. El ensayo independiente comienza dentro de una barca. Detalle: ARENA_FACHADAS_Y_BARCAS.md.
+
 ## Recorrido vigente
 
 1. Después de la emboscada, aceptar **Rescata al jefe pesquero**. En el muelle de Junco, E en la barca muestra una advertencia de peligro y permite cancelar para prepararse.

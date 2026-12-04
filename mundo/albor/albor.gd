@@ -53,10 +53,6 @@ func preparar() -> void:
 	for construccion in get_parent().get_node("Elementos").get_children():
 		if recinto.has_point(Vector2(construccion.position.x,construccion.position.z)):
 			_acabados(construccion)
-			if construccion.get_meta("poblado_visual","")=="Albor":
-				var corte := preload("res://mundo/albor/corte_por_camara.gd").new()
-				corte.modelo = construccion.get_node("FachadaAlbor")
-				construccion.add_child(corte)
 	var intriga := get_parent().get_node("IntrigaAlbor")
 	for muro in intriga.get_children():
 		if muro is StaticBody3D and (str(muro.name).begins_with("Muro") or muro.name=="PasoAlLider"):_acabados(muro)

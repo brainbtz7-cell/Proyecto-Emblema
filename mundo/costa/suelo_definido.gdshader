@@ -1,5 +1,6 @@
 shader_type spatial;
 #include "res://shaders/datos_terreno.gdshaderinc"
+#include "res://mundo/costa/paleta_bajios_junco.gdshaderinc"
 uniform sampler2D mascara_costa : filter_linear, repeat_disable;
 uniform sampler2D mascara_camino : filter_linear, repeat_disable;
 uniform bool dibujar_costa = true;
@@ -27,6 +28,7 @@ void fragment(){
  vec3 hierba=mix(tono_hierba_baja,tono_hierba_alta,smoothstep(1.0,10.0,h))*(.93+detalle.r*.22);
  vec3 base=mix(hierba,arena,max(smoothstep(.1,.88,costa),1.0-smoothstep(.3,1.0,h)));
  base=mix(base,arena*1.04,camino);
+ base=mix(base,suelo_bajios_junco(p,detalle,camino),zona_bajios(p));
  float roca=smoothstep(.52,.85,length(d)/terreno_paso)*(1.0-camino);
  ALBEDO=mix(base,texture(textura_roca,p*.18).rgb*vec3(.78,.78,.73),roca);
  float humedad=(1.0-smoothstep(.0,.45,h))*.32;

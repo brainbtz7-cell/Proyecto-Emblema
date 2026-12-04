@@ -59,12 +59,11 @@ func _caja(nombre: String,p: Vector3,t: Vector3) -> void:
 	cuerpo.add_child(forma)
 
 func _physics_process(_delta: float) -> void:
-	if Engine.is_editor_hint() or not abierta:return
+	if Engine.is_editor_hint() or not interior_transitable:return
 	if not is_instance_valid(_jugador):_jugador = get_tree().get_first_node_in_group("protagonista")
 	if not is_instance_valid(_jugador):return
-	var p := to_local(_jugador.global_position)
-	# Solo se retiran las cubiertas de este edificio al acceder a su galería.
-	var dentro := absf(p.x)<planta.x/2+.2 and p.z> -planta.y/2 and p.z<planta.y/2+2.5 and p.y>.45
+	# El exterior y la galería conservan la fachada: el corte comienza al cruzar la puerta.
+	var dentro := contiene(_jugador.global_position)
 	if _techo:_techo.visible = not dentro
 	if _cubierta:_cubierta.visible = not dentro
 	if _muros:_muros.visible = not dentro

@@ -20,7 +20,7 @@ func iniciar() -> void:
 	for i in 25: await physics_frame
 	var jugador := current_scene.get_node("Jugador") as CharacterBody3D
 	var rama: Node3D = current_scene.get_node("RamaKlaimyr")
-	jugador.teletransportar(rama.acceso_bastion.global_position+Vector3(0,.2,1))
+	jugador.teletransportar(rama.acceso_bastion.embarcacion.punto_de_embarque())
 	for i in 15: await physics_frame
 	if "--verificar" in OS.get_cmdline_user_args():
 		var bien: bool = not guardado.automatico and guardado.ruta!=guardado.RUTA and encargos.estado_de(preload("res://encargos/puerto_junco_tablon_rescate.tres"))==1 and rama.incursion.centinelas.size()==2 and jugador.global_position.x>100

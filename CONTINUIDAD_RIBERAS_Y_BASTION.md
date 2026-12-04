@@ -2,7 +2,9 @@
 
 04/12/2026 · Godot 4.7.2 / Forward+. Corrección solicitada tras la revisión de pueblos completos.
 
-## Resultado vigente
+Corrección posterior: ARENA_FACHADAS_Y_BARCAS.md sustituye la paleta, la vista de regreso independiente y el rótulo del ingreso de Junco; el acceso al Bastión se realiza dentro de las barcas físicas. La ribera y el resto del recorrido se conservan.
+
+## Resultado de esta entrega
 
 - Junco está sobre tierra continental, no sobre una isla rectangular. Se mantienen las casas, servicios, calle, profundidad jugable y puntos de misión. El terreno continúa al oeste, norte y sur del pueblo; el río comienza después del arranque de los muelles. Al este hay una ribera opuesta visible con juncos, rocas y árboles costeros.
 - Desde la salida occidental se reconoce el camino hacia Bajíos: reproduce el relieve real del continente con el desplazamiento técnico del acceso y utiliza su máscara de sendero. La vista tiene vegetación original, sin duplicar fauna, cofres, premios o interactuables. El retorno con fundido sigue separado de la aparición.

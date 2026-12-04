@@ -30,8 +30,8 @@ func correr() -> void:
 		verificar(agua.material_override.get_shader_parameter("usar_relieve_local"),str(pueblo.name)+": profundidad desde el suelo físico")
 		verificar(agua.material_override.get_shader_parameter("relieve_local") is Texture2D,str(pueblo.name)+": mapa de altura propio")
 	verificar(current_scene.find_children("MarcoDeEntrada*","",true,false).is_empty(),"sin arcos ni sus colisiones")
-	verificar(junco.get_node("EntradaDesdeBajios").get_node_or_null("Limite")!=null and junco.get_node("EntradaDesdeBajios").get_node_or_null("DestinoEnSuelo")!=null,"acceso conserva solo zona, límite y rótulo")
-	verificar(junco.get_node("VistaDeBajios").get_child_count()>100,"Bajíos tiene juncos y rocas visibles desde Junco")
+	verificar(junco.get_node("EntradaDesdeBajios").get_node_or_null("Limite")!=null and junco.get_node("EntradaDesdeBajios").get_node_or_null("LineaPunteada")!=null,"acceso conserva el límite físico y el trazo punteado")
+	verificar(not junco.get_node("VistaDeBajios").find_children("*","MultiMeshInstance3D",true,false).is_empty(),"Bajíos tiene el césped real visible desde Junco")
 	verificar(junco.get_node("RiberaOpuesta").get_child_count()>50,"ribera lejana poblada con vegetación costera")
 	verificar(junco.get_node("VistaDeBajios").find_children("*","CollisionObject3D",true,false).is_empty(),"la vista no duplica fauna, botín o interacciones")
 	for p in [Vector2(-90,-132),Vector2(65,-142),Vector2(-50,-178)]:

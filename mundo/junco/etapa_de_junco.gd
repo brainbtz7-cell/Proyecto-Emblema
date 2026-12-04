@@ -15,6 +15,7 @@ var terreno: Terreno
 var arquitectura: Node3D
 var vallas: Array[Node3D] = []
 var solares: Array[Node3D] = []
+var barcas: Array[Node3D] = []
 var _azar := RandomNumberGenerator.new()
 var _recursos: Dictionary = {}
 func _ready() -> void:
@@ -45,7 +46,12 @@ func _ready() -> void:
 			for z in [-8.0,6.0]:
 				prop("Muelle",Vector3(25,1,z),"CercosYOficios")
 				_caja(self,Vector3(25,1.25,z),Vector3(10.2,.18,2.8))
-				prop("BarcaCostera",Vector3(31,.2,z),"CercosYOficios",1,PI/2)
+				var barca := preload("res://mundo/barca_abordable.gd").new() as StaticBody3D
+				barca.name = "BarcaNorte" if z<0 else "BarcaSur"
+				barca.position = Vector3(31,.2,z)
+				barca.rotation.y = PI/2
+				get_node("CercosYOficios").add_child(barca)
+				barcas.append(barca)
 			for p in [Vector3(8,1.25,-7),Vector3(6,1.25,10)]:prop("SecaderoDeRed",p,"CercosYOficios",1,.15)
 	for i in mini(desplazamientos_de_casas.size(),solares.size()):solares[i].position += desplazamientos_de_casas[i]
 	_ambientar.call_deferred()

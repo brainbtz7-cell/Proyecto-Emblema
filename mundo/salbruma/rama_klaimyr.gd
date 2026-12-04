@@ -63,6 +63,16 @@ func _ready() -> void:
 	recinto.add_child(incursion)
 	rescate.call("_actualizar")
 
+func configurar_barcas(barcas: Array[Node3D]) -> void:
+	for i in barcas.size():
+		var barca := barcas[i]
+		var acceso := acceso_bastion if i==barcas.size()-1 else _bote(self,"AccesoBastionNorte",Vector3.ZERO,acceso_bastion.destino,"Bastión Sumergido",RESCATE)
+		acceso.embarcacion = barca
+		acceso.global_position = barca.punto_de_embarque()
+		acceso.aviso_antes_de_viajar = acceso_bastion.aviso_antes_de_viajar
+		acceso.get_node("DestinoEnSuelo").hide()
+		acceso._actualizar()
+
 func _entrada(padre: Node3D,nombre: String,punto: Vector3,giro: float) -> Marker3D:
 	var entrada := Marker3D.new()
 	entrada.name = nombre

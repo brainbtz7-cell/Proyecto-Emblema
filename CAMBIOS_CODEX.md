@@ -527,3 +527,11 @@ Corregido Junco para continuar la tierra al oeste/norte/sur, con río desde los 
 Bastión con materiales originales definidos, mampostería, losas, torres de esquina, herrajes, acopios y muelle/barca originales. Rampa y apoyo alineados al visual, retirada junto al embarcadero. Se mantienen el patio compacto, cinco coberturas, dos patrullas, sigilo, Capitán único, rescate y regreso; sin cambios en fichas/recompensas. 155 comprobaciones sin fallos y movimiento/Uscita adicionales. Ocho capturas GPU fuera del escritorio, sin depurador o partida personal. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md. Sin assets externos ni cambios en project.godot, salbruma.tscn o Documento Maestro; sin operaciones remotas.
 
 Cierre de esta corrección: importación 0 ERROR/0 WARNING, movimiento/agua salida 0 y ENCARGO_V2_FINAL true. QA-03 heredado de cuatro ObjectDB de audio al cerrar la herramienta histórica del encargo; sin avisos en las pruebas nuevas.
+
+## 2026-12-04 · Arena compartida, límite punteado y barcas físicas
+
+Bajíos adopta la arena clara de Junco con transición gradual a césped al oeste. Paleta/UV compartidos y vista de regreso basada en siembra y props reales, sin duplicar fauna o premios. Ingreso de Junco marcado con una línea punteada sobre el relieve, reemplazando el texto enterrado. Fachadas y galerías conservan sus techos; corte solo al entrar realmente en el interior atendido, sin retirar cubiertas de casas decorativas de Albor. Vistas sin desaparición por piezas y sin copiar geometría pendiente de retirar.
+
+Ambas barcas visibles del muelle de Junco tienen fondo, bordas, bancos y mástil físicos. E requiere apoyo dentro del casco y el encargo habilitado; no se viaja desde el muelle ni en el aire. Reutiliza BoteDeViaje, advertencia y retornos. Ensayo y prueba del Bastión adaptados; sigilo, Capitán, rescate y progreso conservados. 176 comprobaciones sin fallos y siete capturas GPU de cámara jugable sin ventanas visibles. Guía: ARENA_FACHADAS_Y_BARCAS.md. Sin assets externos, cambios en project.godot/salbruma.tscn/Documento Maestro o remoto.
+
+Cierre de arena/barcas: importación 0 ERROR/0 WARNING, movimiento/cámara/agua salida 0 y ENCARGO_V2_FINAL true. QA-03 heredado al cerrar las herramientas históricas; sin errores/avisos nuevos en las cinco pruebas y capturas.

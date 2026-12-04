@@ -200,3 +200,7 @@ Pendiente de devolución: distribución/densidad jugando, legibilidad de accesos
 ## Corrección de riberas y Bastión · 04/12/2026
 
 Resuelta la inconsistencia de pueblos insulares: tierra hasta el muelle, cauce y otra ribera, regreso visual a Bajíos y arcos retirados. Bastión conserva su dinámica y recibe un acabado original definido con embarcadero transitable. Dimensiones del fondo y detalles artísticos siguen revisables; no se agregan misiones o contenido canónico. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md. Sustituye las referencias gráficas anteriores a accesos con marco/islas, sin borrar sus antecedentes.
+
+## Arena/fachadas y embarque físico · 04/12/2026
+
+Corregida la continuidad de color Bajíos–Junco; vista de regreso con decoración real y límite punteado sin rótulo enterrado. Fachadas completas desde fuera e interiores conservados. Los dos botes de Junco se abordan físicamente y exigen estar apoyado dentro para E hacia el Bastión, con el mismo requisito y advertencia. Paleta, densidad y colisiones de adaptación revisables. Detalle en ARENA_FACHADAS_Y_BARCAS.md. No abre contenido nuevo de la lista.

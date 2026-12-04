@@ -26,6 +26,12 @@ static func vista(padre: Node3D,fuentes: Array[Node3D],desplazamiento: Vector3) 
 	padre.add_child(grupo)
 	for fuente in fuentes:
 		for original: MeshInstance3D in fuente.find_children("*","MeshInstance3D",true,false):
+			var ancestro: Node = original
+			var retirado := false
+			while ancestro!=fuente.get_parent():
+				retirado = retirado or ancestro.is_queued_for_deletion()
+				ancestro = ancestro.get_parent()
+			if retirado or original.mesh==null:continue
 			var copia := MeshInstance3D.new()
 			copia.mesh = original.mesh
 			copia.material_override = original.material_override
@@ -33,5 +39,6 @@ static func vista(padre: Node3D,fuentes: Array[Node3D],desplazamiento: Vector3) 
 			grupo.add_child(copia)
 			copia.global_transform = original.global_transform
 			copia.global_position += desplazamiento
-			copia.visibility_range_end = 120
+			# La vista conserva toda la fachada; no desaparece por piezas al acercarse.
+			copia.visibility_range_end = 0
 	return grupo

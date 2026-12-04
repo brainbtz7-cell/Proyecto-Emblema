@@ -1,0 +1,8 @@
+{
+  "fecha": "2026-12-04",
+  "fuentes": "Biblioteca y texturas originales de Junco existentes; barca y composición real de Bajíos",
+  "cambios_originales": ["mundo/barca_abordable.gd", "mundo/pueblos/limite_punteado.gd", "mundo/pueblos/vista_de_bajios.gd", "mundo/costa/paleta_bajios_junco.gdshaderinc"],
+  "capturas": "Siete imágenes reales desde la cámara jugable de Godot 4.7.2 / Vulkan / Radeon RX 580, sin montajes",
+  "terceros": "Sin nuevos assets externos",
+  "estado": "Adaptación visual y física revisable; sin nuevos premios o definición de canon"
+}
