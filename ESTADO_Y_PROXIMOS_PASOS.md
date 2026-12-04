@@ -1,6 +1,14 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-03. Frente más reciente: JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: cámara e interiores en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Junco · cámara habitual e interiores ocupados · 04/12/2026
+
+Retomado el ajuste solicitado tras la prueba: Probar_Puerto_Junco.cmd conserva el encuadre de aventura (−18°/8 m), sin imponer los 55°/13 m de revisión. Taberna, herrería y casa del jefe transitables a pie; jefe dentro con acceso abierto, muros/techo recortables y su progresión anterior. Interior de Junco a 35° configurable, exterior restituido al salir. Suelo de madera en herrería, letrero/chimenea ocultos desde dentro. Saludos ambientales provisionales de jefe/herrero con E, sin nuevos servicios o requisitos de misión. Modelo/fuente original CasaHabitable y herramientas reproducibles, sin assets externos.
+
+El cierre de este frente retoma las comprobaciones y capturas que habían quedado frenadas por un fallo de revisión automática debido al límite de uso, no por un rechazo de seguridad. No se cambian movimiento/cámara compartidos, combate, recompensas o partida personal. Capturas actuales en arte_fuente/junco_interiores/revision; la guía JUNCO_TRES_ETAPAS.md distingue el encuadre nuevo del historial. Siguiente paso: revisión jugando de estos interiores antes de otros pueblos.
+
+Verificación cerrada: 254 comprobaciones sin fallos (interiores 29, tabernas 53, recorrido de Junco 78, muestra 42, Bastión 52), más movimiento/cámara/agua y Uscita completos. Importación final 0 ERROR/0 WARNING; acceso de prueba verifica −18°/8 m. Cuatro capturas reales de cámara jugable inspeccionadas, sin ventanas visibles ni depurador. El saludo del jefe no adelanta Levanta las defensas; su ausencia y regreso tras el rescate siguen funcionando. Albor mantiene su encuadre. Todos los datos de comprobación usan archivos temporales.
 
 ## Junco · estilo aprobado integrado en tres etapas · 03/12/2026
 

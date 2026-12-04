@@ -281,6 +281,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Junco · cámara e interiores · 04/12:** Probar_Puerto_Junco.cmd usa ahora la cámara habitual de aventura, no el encuadre superior de revisión. Se puede entrar caminando en taberna, herrería y casa del jefe, con E para hablar, cubiertas retiradas y cámara interior menos vertical. Jefe y herrero tienen saludos ambientales provisionales; no habilitan forja, premios o encargos antes de tiempo. La casa del jefe conserva su función y su estado de rescate. Detalles en JUNCO_TRES_ETAPAS.md; las viviendas decorativas restantes no incorporan vecinos nuevos.
+
 - **Junco · tres etapas · 03/12:** estilo de la muestra aprobado y extendido a llegada, plaza y muelle, con vallas fuera de casas/galerías/escaleras. Misiones y servicios trasladados conservando sus nodos y progreso; arquitectura nueva original y gráficos definidos solo en Junco. Abrir Probar_Puerto_Junco.cmd para el ensayo independiente o llegar desde Bajíos en la aventura. Composición, escala y densidad siguen ajustables para revisión jugando. Ver JUNCO_TRES_ETAPAS.md. La aprobación no fija arte final ni una economía nueva; Albor y el perfil general siguen pendientes.
 
 - **Junco · muestra gráfica · 03/12:** abrir Probar_Junco_Etapa1.cmd para conservar el ensayo original aparte de la aventura. F8 alterna vista de conjunto y F7 vuelve a la entrada. La muestra fue aprobada y sus vallas corregidas; Etapas 2/3 y traslado de encargos ya están implementados en el apartado anterior. Ver JUNCO_ETAPA1_MUESTRA.md como antecedente. Albor y el perfil general siguen pendientes.

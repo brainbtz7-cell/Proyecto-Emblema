@@ -131,7 +131,7 @@ func correr() -> void:
 	verificar(not current_scene.get_node("AccesoAlbor").abierto,"el acceso de Albor conserva su requisito de encargos")
 	var junco: Node3D = current_scene.get_node("DescansoJunco")
 	var albor: Node3D = current_scene.get_node("DescansoAlbor")
-	verificar(junco.identidad==albor.identidad,"ambos edificios comparten identidad de servicio configurable")
+	verificar(junco.identidad.servicio==albor.identidad.servicio and junco.identidad.color_senal==albor.identidad.color_senal,"ambos edificios comparten identidad de servicio con encuadre local configurable")
 	verificar(junco.modelo_visual==albor.modelo_visual,"ambos usan provisionalmente la albatros aprobada")
 	var costeras := get_nodes_in_group("tabernas").filter(func(n: Node) -> bool:return n.get_parent()==current_scene)
 	var descansos := get_nodes_in_group("puntos_descanso").filter(func(n: Node) -> bool:return n.get_parent()==current_scene)

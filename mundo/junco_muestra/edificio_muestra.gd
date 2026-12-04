@@ -5,14 +5,22 @@ extends Node3D
 @export var planta := Vector2(12,6)
 ## Frente abierto con mostrador o puerta cerrada decorativa.
 @export var abierta := true
+## Permite acceder al cuarto: no coloca el mostrador que cierra la galería de la muestra.
+@export var interior_transitable := false
+## Encuadre de interior/galería, independiente de la cámara exterior que se restituye al salir.
+@export var distancia_camara := 11.0
+@export var inclinacion_camara := -55.0
 var _jugador: CharacterBody3D
 var _techo: Node3D
 var _cubierta: Node3D
+var _muros: Node3D
 var _dentro_anterior := false
 
 func _ready() -> void:
+	if interior_transitable and not Engine.is_editor_hint():add_to_group("interiores")
 	_techo = find_child("Techo",true,false)
 	_cubierta = find_child("CubiertaGaleria",true,false)
+	_muros = find_child("MurosRecortables",true,false)
 	var w := planta.x
 	var d := planta.y
 	_caja("Galeria",Vector3(0,.72,1.05),Vector3(w+.8,.16,d+2.7))
@@ -21,7 +29,8 @@ func _ready() -> void:
 		_caja("Lateral",Vector3(s*w/2,2.2,0),Vector3(.16,2.8,d))
 		_caja("Frente",Vector3(s*(w/4+.65),2.2,d/2),Vector3(w/2-1.3,2.8,.16))
 	if not abierta:_caja("PuertaCerrada",Vector3(0,2.1,d/2),Vector3(2.6,2.6,.16))
-	else:_caja("Mostrador",Vector3(0,1.20,d/2-.55),Vector3(2.5,.8,.75))
+	elif not interior_transitable:_caja("Mostrador",Vector3(0,1.20,d/2-.55),Vector3(2.5,.8,.75))
+	if interior_transitable:_caja("MesaLateral",Vector3(3,1.21,-.1),Vector3(2,.78,1))
 	# La rampa coincide con los peldaños: se suben caminando, sin cambiar el controlador.
 	var cuerpo := StaticBody3D.new()
 	cuerpo.name = "RampaDeEscalera"
@@ -58,7 +67,12 @@ func _physics_process(_delta: float) -> void:
 	var dentro := absf(p.x)<planta.x/2+.2 and p.z> -planta.y/2 and p.z<planta.y/2+2.5 and p.y>.45
 	if _techo:_techo.visible = not dentro
 	if _cubierta:_cubierta.visible = not dentro
+	if _muros:_muros.visible = not dentro
 	if dentro != _dentro_anterior:
-		if dentro:_jugador.camara.entrar_en_edificio(self,11,-55)
+		if dentro:_jugador.camara.entrar_en_edificio(self,distancia_camara,inclinacion_camara)
 		else:_jugador.camara.salir_de_edificio(self)
 		_dentro_anterior = dentro
+
+func contiene(punto: Vector3) -> bool:
+	var p := to_local(punto)
+	return interior_transitable and absf(p.x)<planta.x/2 and absf(p.z)<planta.y/2 and p.y>.45 and p.y<3.8

@@ -2,13 +2,27 @@
 
 03/12/2026. El creador aprobó la muestra de Etapa 1 y autorizó continuar, corrigiendo el cruce de vallas con las casas. La aventura ahora utiliza tres sectores de Junco, por las referencias de llegada, plaza y muelle. No se trasladan sus contenidos a Albor ni se declara arte final.
 
+## Cámara y casas ocupadas · 04/12/2026
+
+El acceso de prueba ya no fuerza 55° ni 13 m: conserva los valores de la aventura de `jugador.tscn`, verificados en −18° y 8 m. La órbita, rueda y movimiento siguen siendo los originales. La muestra artística independiente de Etapa 1 conserva su encuadre de revisión; para jugar las tres etapas se usa `Probar_Puerto_Junco.cmd`.
+
+La taberna, la herrería y la casa del jefe se recorren entrando a pie, sin carga ni teletransporte de interior. El jefe atiende ahora dentro de su casa; conserva sus encargos y su ausencia/regreso durante el rescate. Su acceso tiene el vano libre, sin el mostrador de la galería anterior. Techo y paredes superiores se retiran al entrar y vuelven al salir. Junco usa un encuadre interior configurable de 35° y restituye el exterior al salir; la taberna de Albor conserva su configuración anterior.
+
+La herrería dispone de suelo de madera visible. Su letrero y tramo alto de chimenea se ocultan desde dentro para no tapar al personaje, y reaparecen al salir. El jefe y el herrero pueden saludar con E mediante el diálogo ambiental existente; son frases provisionales sin premios, forja nueva ni desbloqueos anticipados. Los requisitos de los encargos se mantienen.
+
+Se añade el modelo original `CasaHabitable.glb` y su fuente `arte_fuente/junco_muestra/CasaHabitable.blend`, con muros recortables y mobiliario lateral. `herramientas/blender/construir_casa_habitable_junco.py` reutiliza las primitivas/materiales de la biblioteca aprobada. La exportación completa anterior queda dentro de una función para permitir esa reutilización sin regenerar los otros modelos.
+
+Archivos de adaptación: `edificio_muestra.gd`, `etapa_de_junco.gd`, `junco.gd`, `herreria_costera.gd`, el arranque de ensayo y la escena grande `salbruma.tscn` (solo diálogos de jefe/herrero). El encuadre local de taberna usa una copia de su identidad: conserva cartel/servicio comunes sin cambiar Albor. No se modifican el controlador ni la cámara compartida, estadísticas, premios o formato de guardado.
+
+Pruebas reproducibles en `herramientas/prueba_interiores_junco.gd`; capturas reales desde la cámara jugable en `arte_fuente/junco_interiores/revision/` (exterior habitual y tres interiores). Verificación de este ajuste: 254 comprobaciones sin fallos (29 interiores, 53 tabernas, 78 recorrido, 42 muestra y 52 Bastión), además de movimiento/cámara/agua y entrega Uscita; importación final 0 ERROR/0 WARNING. Se comprueban entrada/salida a pie, E, inclinación y restitución exterior, recorte/restauración de muros/cartel/chimenea y saludo del jefe sin desbloquear misiones. Pruebas sin ventanas visibles ni partida personal. Las capturas/mediciones de la sección histórica inferior corresponden a la entrega previa con 55°.
+
 ## Cómo probar
 
 La aventura habitual entra desde el sendero de Bajíos: cruzar el límite antes de Junco produce el fundido y sitúa al personaje en la llegada. Las salidas este/oeste conectan llegada ↔ plaza ↔ muelle con el mismo sistema de transición existente. No hay texto físico de destino entre esas etapas. El rótulo PUERTO JUNCO se reserva al acceso desde Bajíos; el retorno muestra Bajíos de Salbruma. La barca al Bastión conserva su condición de misión, advertencia de peligro, retirada y regreso tras el Capitán.
 
 `Probar_Puerto_Junco.cmd` abre directamente la llegada en una partida de ensayo independiente. No carga ni sobrescribe la partida habitual. Para continuar la aventura guardada, usar su arranque habitual. La muestra original sigue en `Probar_Junco_Etapa1.cmd`.
 
-WASD/flechas, Shift, ratón/rueda, E, I, M y Tab conservan sus funciones. No se agrega otro movimiento ni otra cámara. El ensayo empieza con el encuadre semivertical de revisión; la aventura conserva la órbita y controles que ya tenía.
+WASD/flechas, Shift, ratón/rueda, E, I, M y Tab conservan sus funciones. No se agrega otro movimiento ni otra cámara. El ensayo ahora usa el encuadre habitual de aventura descrito arriba.
 
 ## Distribución y funciones
 

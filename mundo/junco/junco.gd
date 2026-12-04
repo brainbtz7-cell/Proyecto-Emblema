@@ -9,7 +9,7 @@ const PERFIL := preload("res://mundo/junco/ambiente_junco.tres")
 ## Cada fila contiene etapa y coordenada local. No cambia la identidad de los NPC/encargos.
 @export var ubicaciones: Dictionary = {
 	"Pescador":[0,Vector3(-21,1.3,5)],"InstructorJunco":[0,Vector3(-10,1.3,12)],
-	"JefePesquero":[1,Vector3(13,1.3,-3)],"Tablon":[1,Vector3(-4,1.3,8)],
+	"JefePesquero":[1,Vector3(13,2.07,-13)],"Tablon":[1,Vector3(-4,1.3,8)],
 	"DescansoJunco":[1,Vector3(-14,1.25,-12)],"HerreriaJunco":[1,Vector3(16,1.25,12)],
 	"HerreroJunco":[1,Vector3(16,1.53,12.75)],"Guardia":[2,Vector3(16,1.3,4)],
 	"Defensas/Entrada":[0,Vector3(-26,1.25,15)],"Defensas/Ribera":[2,Vector3(10,1.25,-13)],
@@ -42,6 +42,9 @@ func preparar() -> void:
 	var descanso := mundo.get_node("DescansoJunco") as TabernaCostera
 	descanso.global_rotation.y = PI
 	descanso.terreno_local = etapas[1].terreno
+	descanso.identidad = descanso.identidad.duplicate()
+	descanso.identidad.inclinacion_camara = -35.0
+	mundo.get_node("HerreriaJunco").set("inclinacion_camara",-35.0)
 	_adaptar_servicio(descanso,"CasaTaberna",Vector2(12,8))
 	_adaptar_servicio(mundo.get_node("HerreriaJunco"),"CasaHerreria",Vector2(6.3,5.1))
 	var llegada_o: Array[Marker3D] = []

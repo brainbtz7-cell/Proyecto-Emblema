@@ -176,3 +176,7 @@ Seguimiento visual 01/12: profeta integrado por la nueva imagen aprobada y bardo
 La revisión de la muestra anterior ya fue aprobada. Implementadas las tres etapas con el estilo nuevo y el traslado de sus servicios/encargos, manteniendo progreso y transiciones. Vallas corregidas con exclusión de solares, galerías y escaleras. Ver JUNCO_TRES_ETAPAS.md.
 
 Pendiente ahora: devolución jugando sobre disposición/densidad, servicios y viajes en una partida con encargos en curso. Después, si se prioriza, adaptar Albor y evaluar el perfil visual general. El nuevo edificio de herrería no implica recetas o economía nuevas; siguen pendientes de diseño. La vegetación y el agua conservan el alcance ambiental de prueba, sin arte final ni paquetes externos.
+
+## Junco · cámara e interiores cerrados el 04/12/2026
+
+Corregido el encuadre del acceso de prueba y habilitadas las tres casas ocupadas (taberna, herrería, casa del jefe) con conversación y circulación interior. Se conserva progreso y se verifica que los saludos no abran encargos antes de tiempo. Revisar jugando la cámara habitual y los interiores con Probar_Puerto_Junco.cmd; ver JUNCO_TRES_ETAPAS.md y las capturas actuales. Los saludos y el mobiliario son provisionales, sin nueva forja o economía. No se agregan habitantes o funciones a las viviendas decorativas restantes; Albor sigue siendo un frente posterior.

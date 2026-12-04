@@ -360,20 +360,24 @@ def mesa():
     vasija(m,(.1,.1,.78),.1,.22)
     m.objeto('MesaYTaburetes',root);return root
 
-objetos=[casa('CasaPrincipal',12,6,True),casa('CasaPequena',6.3,4.5),arbol(),mata(),juncos(),roca(),cerca(),utileria(),casa('CasaTaberna',12,8,True,'servicio'),casa('CasaHerreria',6.3,5.1,False,'servicio'),muelle(),red(),bote(),mesa()]
-for root in objetos:
-    bpy.ops.object.select_all(action='DESELECT');root.select_set(True)
-    for o in root.children_recursive:o.select_set(True)
-    bpy.context.view_layer.objects.active=root
-    bpy.ops.export_scene.gltf(filepath=str(SALIDA/f'{root.name}.glb'),use_selection=True,export_format='GLB',export_yup=True,export_apply=True,export_cameras=False,export_lights=False)
-    print('EXPORTADO_JUNCO',root.name,flush=True)
-bpy.ops.file.pack_all()
-bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'Biblioteca_Junco.blend'))
-procedencia={'autor':'Geometría y texturas originales de Proyecto Emblema, generadores incluidos. Sin modelos externos.',
- 'referencias':[],'unidades':'metros','semilla':3122026,'alcance':'Estilo aprobado para Junco: muestra de Etapa 1 y tres sectores integrados a la aventura. Sin modelos externos ni arte final.',
- 'modelos':[o.name for o in objetos]}
-for nombre in ['Puerto Junco · Etapa 1.png','Puerto Junco · Etapa 2.png','PUERTO JUNCO · ETAPA 3.png']:
-    p=pathlib.Path('C:/Users/Emi/Downloads')/nombre
-    if p.exists():procedencia['referencias'].append({'archivo':nombre,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'uso':'Referencia de composición aportada por el creador; no empaquetada en el juego.'})
-(FUENTE/'procedencia.json').write_text(json.dumps(procedencia,ensure_ascii=False,indent=2),encoding='utf8')
+def exportar_biblioteca():
+    objetos=[casa('CasaPrincipal',12,6,True),casa('CasaPequena',6.3,4.5),arbol(),mata(),juncos(),roca(),cerca(),utileria(),casa('CasaTaberna',12,8,True,'servicio'),casa('CasaHerreria',6.3,5.1,False,'servicio'),muelle(),red(),bote(),mesa()]
+    for root in objetos:
+        bpy.ops.object.select_all(action='DESELECT');root.select_set(True)
+        for o in root.children_recursive:o.select_set(True)
+        bpy.context.view_layer.objects.active=root
+        bpy.ops.export_scene.gltf(filepath=str(SALIDA/f'{root.name}.glb'),use_selection=True,export_format='GLB',export_yup=True,export_apply=True,export_cameras=False,export_lights=False)
+        print('EXPORTADO_JUNCO',root.name,flush=True)
+    bpy.ops.file.pack_all()
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'Biblioteca_Junco.blend'))
+    procedencia={'autor':'Geometría y texturas originales de Proyecto Emblema, generadores incluidos. Sin modelos externos.',
+     'referencias':[],'unidades':'metros','semilla':3122026,'alcance':'Estilo aprobado para Junco: muestra de Etapa 1 y tres sectores integrados a la aventura. Sin modelos externos ni arte final.',
+     'modelos':[o.name for o in objetos]}
+    for nombre in ['Puerto Junco · Etapa 1.png','Puerto Junco · Etapa 2.png','PUERTO JUNCO · ETAPA 3.png']:
+        p=pathlib.Path('C:/Users/Emi/Downloads')/nombre
+        if p.exists():procedencia['referencias'].append({'archivo':nombre,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'uso':'Referencia de composición aportada por el creador; no empaquetada en el juego.'})
+    (FUENTE/'procedencia.json').write_text(json.dumps(procedencia,ensure_ascii=False,indent=2),encoding='utf8')
+
+if __name__ == "__main__":
+    exportar_biblioteca()

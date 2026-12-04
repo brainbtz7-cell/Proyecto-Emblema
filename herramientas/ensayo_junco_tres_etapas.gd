@@ -16,10 +16,10 @@ func iniciar() -> void:
 	var jugador := current_scene.get_node("Jugador") as CharacterBody3D
 	jugador.teletransportar(junco.etapas[0].to_global(Vector3(-24,1.5,8)))
 	jugador.camara.rotation.y = 0
-	jugador.camara.distancia = 13
-	jugador.camara.get_node("Brazo").rotation.x = deg_to_rad(-55)
+	# Conserva distancia e inclinación de jugador.tscn, igual que la aventura habitual.
 	DisplayServer.window_set_title("Proyecto Emblema · Puerto Junco · Tres etapas · Partida aparte")
 	if "--verificar" in OS.get_cmdline_user_args():
 		for i in 20:await physics_frame
+		print("JUNCO_CAMARA_INICIAL: ",rad_to_deg(jugador.camara.get_node("Brazo").rotation.x)," distancia=",jugador.camara.distancia)
 		print("JUNCO_TRES_ARRANQUE: ",jugador.is_on_floor() and junco.preparada and root.scaling_3d_scale==1.0)
 		quit()
