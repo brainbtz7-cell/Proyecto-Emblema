@@ -498,3 +498,12 @@ Verificación: 254 comprobaciones sin fallos (interiores 29, tabernas 53, Junco 
 - Ensayo independiente Probar_Puerto_Albor.cmd, cuatro capturas reales y comprobaciones con archivos temporales. Actualizadas las coordenadas históricas usadas por la prueba de intriga.
 - Salbruma.tscn recibe únicamente recurso e instancia de Albor; project.godot no cambia. Informe: ALBOR_ESTILO_COSTERO.md.
 - Validación de esta entrega: 430 comprobaciones sin fallos, movimiento/cámara/agua y Uscita completos; importación 0 ERROR/0 WARNING, ensayo ALBOR_ARRANQUE true. QA-03 anterior continúa en el cierre de la herramienta histórica de movimiento.
+
+## 2026-12-04 · Junco y Albor en la aventura completa
+
+- Confirmada la carga de ambos pueblos nuevos desde el menú normal de Salbruma, con los siete encargos originales de cada uno y sus requisitos; sin duplicar lógica, lugares ni recompensas.
+- Nueva comprobación de Nueva/Continuar, entrada desde Bajíos, misión del pescador, migración desde Junco anterior y guardado/continuación dentro de Albor con vida, experiencia y equipo.
+- Actualizada la prueba de desbloqueos para el saludo del jefe aprobado y el terreno local de Junco. No se cambian las reglas de misiones.
+- Clarificadas las instrucciones del lanzador habitual frente a los ensayos Probar; corregida la descripción antigua de acceso al Bastión en LEEME.md. Informe en JUNCO_TRES_ETAPAS.md y ALBOR_ESTILO_COSTERO.md. Sin cambios de escenas, project.godot, partida personal o remotos.
+
+Validación de integración: 33 comprobaciones de aventura por el menú, 399 de desbloqueos y 52 del Bastión sin fallos; primera tanda e investigación completa de Albor terminadas; movimiento/cámara/agua y encargo Uscita completos (ENCARGO_V2_FINAL true), salida 0. Lanzador habitual /comprobar correcto: importación y menú sin errores ni advertencias. QA-03 heredado aparece al cerrar herramientas históricas (objetos de audio), sin errores nuevos de compilación. Todas las partidas usadas son temporales.

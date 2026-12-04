@@ -74,7 +74,8 @@ func matriz(etapa: String, completados: Array[String], ofertas: Array[String]) -
 	verificar(encargos.a_diccionario().encargos.size() == completados.size(), "bloqueadas no se guardan como iniciadas")
 
 func colocar(punto: Vector3) -> void:
-	var terreno: Node3D = current_scene.get_node("Terreno")
+	var region := Suelo.region_en(jugador,punto)
+	var terreno: Node3D = region.get_node("Terreno")
 	punto.y = terreno.altura_en(punto.x,punto.z) + .12
 	jugador.teletransportar(punto)
 
@@ -164,7 +165,7 @@ func _correr() -> void:
 	guardado.automatico = false
 	enlazar()
 	verificar(encargos.historial().is_empty() and jugador.nivel_de_prueba == 2 and guardado._datos.is_empty(), "Nueva sin archivo limpia memoria y no hereda escena anterior")
-	for nombre in ["JefePesquero","Tablon","HabitanteDeAlbor","Barquero","Pescadora"]:
+	for nombre in ["Tablon","HabitanteDeAlbor","Barquero","Pescadora"]:
 		var npc: Node = current_scene.get_node(nombre)
 		verificar(not npc.get_node("Interactuable").disponible and not npc.get_node("Globo").visible, "sin oferta ni globo prematuro: " + nombre)
 	for nombre in ["Pescador"]:
@@ -172,7 +173,8 @@ func _correr() -> void:
 	verificar(not current_scene.get_node("Guardia/Globo").visible,"reconocimiento espera las defensas y el equipo")
 	verificar(current_scene.get_node("BloqueoGruta").visible and not current_scene.get_node("BoteAlCayo/Interactuable").disponible, "gruta y bote bloqueados antes de aceptar")
 	current_scene.get_node("JefePesquero")._al_hablar(jugador)
-	verificar(not interfaz.dialogo.abierto, "NPC bloqueado no abre oferta por llamada directa")
+	verificar(interfaz.dialogo.abierto and current_scene.get_node("JefePesquero")._encargo_actual()==null and not encargos.puede_aceptar(catalogo[j[2]]), "jefe saluda sin ofrecer defensas antes de tiempo")
+	interfaz.dialogo.cerrar()
 	colocar(Vector3(64,0,30))
 	await fisica()
 	await foto("01_primera_tanda")

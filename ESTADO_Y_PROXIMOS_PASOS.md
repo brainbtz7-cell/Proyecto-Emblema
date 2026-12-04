@@ -1,6 +1,14 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: Albor e interior de taberna en ALBOR_ESTILO_COSTERO.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: integración verificada de Junco y Albor en la aventura habitual (JUNCO_TRES_ETAPAS.md y ALBOR_ESTILO_COSTERO.md). Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Junco y Albor · aventura completa · 04/12/2026
+
+El creador pidió incorporarlos con sus misiones al juego completo. Confirmada la integración existente en Salbruma, abierta por el menú normal; no se crea una segunda cadena ni se copia progreso desde los ensayos. Lanzador habitual: Jugar_Proyecto_Emblema.cmd en la carpeta Emblema, con Nueva/Continuar. Junco conserva siete encargos, etapas, Bastión y retorno; Albor conserva sus siete encargos, Cayo/investigación y requisitos. Las partidas anteriores se adaptan sin reiniciar.
+
+Verificado el lanzador habitual con /comprobar (importación y menú sin errores). Prueba de aventura 33 comprobaciones, matriz de desbloqueos 399 y Bastión 52, todas sin fallos. Primera tanda e investigación completa de Albor terminadas, movimiento/cámara/agua y Uscita completos, salida 0. QA-03 heredado en el cierre de herramientas históricas; sin errores nuevos de compilación.
+
+Nueva prueba de integración por el menú: Nueva sin entregas prefabricadas, primera misión del pescador, guardado parcial, Continuar desde el Junco histórico, acceso a Albor tras siete entregas, interior y recompensas/equipo conservados. La prueba de desbloqueos se actualiza al saludo ambiental aprobado del jefe y al terreno de sus ubicaciones actuales. Instrucciones rectificadas en LEEME.md y LEEME_Accesos_Emblema.txt; los accesos Probar siguen separados del juego habitual. No se modifica la partida personal ni se abren ventanas/depurador.
 
 ## Albor · estilo costero e interior · 04/12/2026
 

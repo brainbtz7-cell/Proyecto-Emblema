@@ -51,3 +51,11 @@ Las cuatro capturas distinguen conjunto de inspección de cámara jugable. Las p
 Cuatro capturas de Godot reales revisadas, RX 580 / Vulkan Forward+, resolución 3D completa. Las tres vistas de juego conservan la cámara exterior habitual o su interior transitable; la vista general es solo inspección de arquitectura con cubiertas completas. No se deducen FPS de imágenes quietas. La costa, el agua y las zonas ajenas al pueblo conservan su alcance anterior: la mejora no se presenta como un pase gráfico global.
 
 Movimiento/cámara/agua y encargo Uscita completos, salida 0 y ENCARGO_V2_FINAL true. La herramienta histórica de movimiento conserva QA-03: cuatro objetos de audio informados al cerrar (ya documentado antes de esta tarea); no es un error de importación ni un fallo nuevo de Albor. Las herramientas nuevas, las capturas y el ensayo no registran errores.
+
+## Aventura completa · 04/12/2026
+
+La adaptación forma parte de la misma Salbruma que abre el menú habitual. Para jugar desde el inicio o continuar el progreso real, usar `Jugar_Proyecto_Emblema.cmd` en la carpeta Emblema, no el ensayo de Albor. Sus siete encargos mantienen la secuencia: gruta/arena/siete caparazones, investigación, testigo, regreso con el jefe y profeta. La cadena previa de Junco y las aceptaciones requeridas para gruta/Cayo siguen activas. El interior de taberna y las misiones se reconstruyen al Continuar, conservando vida, experiencia y equipo.
+
+La revisión no duplica pueblos, misiones ni recompensas. Se comprueba el acceso desde el menú real y se actualizan las instrucciones para distinguir aventura completa de ensayos. Los datos de prueba se guardan únicamente en archivos temporales.
+
+Validación de integración: 33 comprobaciones de aventura por el menú, 399 de desbloqueos y 52 del Bastión sin fallos; primera tanda e investigación completa de Albor terminadas; movimiento/cámara/agua y encargo Uscita completos (ENCARGO_V2_FINAL true), salida 0. Lanzador habitual /comprobar correcto: importación y menú sin errores ni advertencias. QA-03 heredado aparece al cerrar herramientas históricas (objetos de audio), sin errores nuevos de compilación. Todas las partidas usadas son temporales.

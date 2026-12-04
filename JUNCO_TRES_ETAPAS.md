@@ -84,3 +84,11 @@ Pruebas y capturas sin ventanas visibles ni depurador, con rutas temporales. El 
 ## Próximo paso
 
 Revisar el pueblo jugando con este acceso completo: separación de solares, legibilidad de servicios y viajes con encargos en curso. Luego ajustar por devolución del creador. Albor y un perfil gráfico para todo el acto siguen siendo un frente posterior; este cambio no los rehace por anticipado.
+
+## Aventura completa · 04/12/2026
+
+Junco está integrado en `mundo/salbruma/salbruma.tscn`, la escena que abre el menú normal, junto con Albor actualizado. El lanzador habitual es `Jugar_Proyecto_Emblema.cmd` en la carpeta Emblema. Los accesos Probar son únicamente ensayos independientes: no hace falta usarlos para acceder al pueblo nuevo ni trasladar su progreso a la partida real.
+
+La aventura mantiene las siete misiones de Junco, desbloqueos por entregas, reconocimiento y emboscada del muelle, barca al Bastión compacto y rescate/Capitán. Albor sigue cerrado hasta entregar la cadena completa. Continuar adapta la ubicación del Junco anterior conservando datos del personaje y encargos; no exige reiniciar. La comprobación de integración entra mediante Nueva/Continuar del menú y verifica también una partida antigua y el interior de Albor.
+
+Validación de integración: 33 comprobaciones de aventura por el menú, 399 de desbloqueos y 52 del Bastión sin fallos; primera tanda e investigación completa de Albor terminadas; movimiento/cámara/agua y encargo Uscita completos (ENCARGO_V2_FINAL true), salida 0. Lanzador habitual /comprobar correcto: importación y menú sin errores ni advertencias. QA-03 heredado aparece al cerrar herramientas históricas (objetos de audio), sin errores nuevos de compilación. Todas las partidas usadas son temporales.

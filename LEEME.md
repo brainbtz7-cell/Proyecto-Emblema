@@ -7,6 +7,12 @@ ampliado sin suavizado. Hecho en Godot 4.7.
 
 ## Cómo abrirlo
 
+Para jugar la aventura completa en esta instalación de Windows, abrir `Jugar_Proyecto_Emblema.cmd` en la carpeta Emblema (dos niveles por encima de este proyecto). Inicia el menú habitual: **Continuar** conserva tu partida y **Nueva partida** comienza en Bajíos. Junco y Albor nuevos ya forman parte de esa aventura, con sus siete encargos por pueblo y los requisitos existentes. No hace falta reiniciar una partida anterior para verlos.
+
+Los accesos `Probar_Puerto_Junco.cmd` y `Probar_Puerto_Albor.cmd` son ensayos separados: el de Albor prepara entregas de Junco para facilitar la revisión. No sustituyen el lanzador de la aventura ni alteran su progreso.
+
+Para abrir el editor:
+
 1. Abrir Godot.
 2. En el gestor de proyectos, elegir **Importar** y seleccionar el archivo
    `project.godot` de esta carpeta.
@@ -37,7 +43,7 @@ Los controles se cambian en **Proyecto → Configuración del proyecto → Mapa 
 
 Desde la llegada al oeste, seguí el sendero por los Bajíos y cruzá la
 pasarela para llegar a Puerto Junco. El guardia que pide derrotar Klaimyr espera cerca del muelle.
-El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. Después de entregar lomos, defensas y cuero se habilita Mermar sus filas: siete exploradores aparecen en Junco solo durante esa misión. Mapa y brújula los indican; no vuelven al descansar. Tras la emboscada, aceptar el rescate abre el paso de la ribera a Caleta → Campamento → Bastión. No hay barca de asaltantes en Albor. El sendero
+El pescador que pide lomos de Uscita está en el camino al entrar al pueblo. Después de entregar lomos, defensas y cuero se habilita Mermar sus filas: siete exploradores aparecen en Junco solo durante esa misión. Mapa y brújula los indican; no vuelven al descansar. Tras la emboscada, aceptar el rescate habilita la barca del muelle de Junco al Bastión compacto: sigilo, rescate y combate contra el Capitán en una sola incursión, con retorno al pueblo. No hay barca de asaltantes en Albor. El sendero
 que sale al noroeste del pueblo lleva a las Marismas del Caparazón.
 
 Con **M** ves el plano del tramo y tu posición. Con **M** o **Esc** volvés
