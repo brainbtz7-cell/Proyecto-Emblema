@@ -21,7 +21,6 @@ var pasos: Array[BoteDeViaje] = []
 var acceso: BoteDeViaje
 var preparada := false
 var _jugador: CharacterBody3D
-var _reloj := 0.0
 func _ready() -> void:
 	for nombre: String in ["Llegada","Plaza","Muelle"]:etapas.append(get_node(nombre))
 	_jugador = get_parent().get_node("Jugador") as CharacterBody3D
@@ -64,6 +63,13 @@ func preparar() -> void:
 	limite.name = "LineaPunteada"
 	limite.terreno = continental
 	acceso.add_child(limite)
+	var cierre := preload("res://mundo/junco/cierre_rocoso_del_acceso.gd").new()
+	cierre.name = "CierreRocosoExterior"
+	cierre.terreno = continental
+	add_child(cierre)
+	# Una partida anterior puede haber quedado sobre el terreno que ahora ocupa el cierre.
+	# Se comprueba solo al cargar, sin restaurar la antigua entrada automática por los lados.
+	if cierre.necesita_recolocar(_jugador.global_position):_jugador.teletransportar(regreso.global_position)
 	_paso(etapas[0],"RegresoABajios",Vector3(-32,1.25,8),PI/2,regreso,"Bajíos de Salbruma",true)
 	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,[etapas[0].arquitectura],Vector3(77,.7,-862))
 	# El embarque y ambos retornos del Bastión ahora apuntan al muelle físico nuevo.
@@ -123,10 +129,3 @@ func _adaptar_servicio(servicio: Node3D,modelo: String,planta_modelo: Vector2) -
 	preload("res://mundo/edificios/fachada_de_junco.gd").adaptar_servicio(servicio,modelo,planta_modelo)
 func contiene(p: Vector3) -> bool:
 	return Rect2(-48,855,180,90).has_point(Vector2(p.x,p.z))
-func _physics_process(delta: float) -> void:
-	if not preparada:return
-	_reloj -= delta
-	if _reloj>0:return
-	_reloj = .1
-	var p := Vector2(_jugador.global_position.x,_jugador.global_position.z)
-	if Rect2(53,9,60,46).has_point(p) and not Interfaz.ocupada():acceso._al_usar(_jugador)

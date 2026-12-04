@@ -51,7 +51,8 @@ const COFRE_BAJIOS := Vector2(-14,41)
 const COFRE_MARISMAS := Vector2(-59,-56)
 const CAMINO: Array[Vector2] = [LLEGADA,Vector2(-24,31),Vector2(-9,29),Vector2(3,27),Vector2(4,25),BAJIOS,Vector2(24,25),Vector2(28,25),Vector2(40,28),Vector2(54,34),PUERTO,Vector2(89,27)]
 const RIBERA: Array[Vector2] = [PUERTO,Vector2(89,27),Vector2(100,27),Vector2(111,27),BOTE_BASTION]
-const HACIA_MARISMAS: Array[Vector2] = [Vector2(54,34),Vector2(40,20),Vector2(20,12),Vector2(0,1),Vector2(-20,-9),Vector2(-40,-19),PUENTE_MARISMAS_SUR,MARISMAS,PUENTE_MARISMAS_NORTE]
+## El desvío nace antes del acceso único de Junco, para no atravesar su cierre rocoso.
+const HACIA_MARISMAS: Array[Vector2] = [Vector2(44,34),Vector2(40,20),Vector2(20,12),Vector2(0,1),Vector2(-20,-9),Vector2(-40,-19),PUENTE_MARISMAS_SUR,MARISMAS,PUENTE_MARISMAS_NORTE]
 const HACIA_ALBOR: Array[Vector2] = [PUENTE_MARISMAS_NORTE,Vector2(-90,-62),Vector2(-110,-80),Vector2(-119,-99),FAROS,Vector2(-88,-120),Vector2(-60,-130),Vector2(-30,-135),Vector2(-14,-140),PUERTO_ALBOR,Vector2(9,-142)]
 const DESVIO_GRUTA: Array[Vector2] = [Vector2(-119,-99),Vector2(-133,-103),Vector2(-145,-106),GRUTA,GRUTA+Vector2(0,-11)]
 const HACIA_MONTANA: Array[Vector2] = [Vector2(0,-158),Vector2(-20,-168),Vector2(-43,-166),Vector2(-60,-166),PRADERAS,Vector2(-102,-166),Vector2(-130,-172),PASO_MONTANA]

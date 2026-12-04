@@ -1,6 +1,12 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: arena compartida, fachadas completas desde fuera y barcas abordables en ARENA_FACHADAS_Y_BARCAS.md. Riberas/Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: acceso único con rocas bajas, separación de árboles y bloqueo de salto en CIERRE_ACCESO_JUNCO.md. Arena/fachadas/barcas en ARENA_FACHADAS_Y_BARCAS.md. Riberas/Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Acceso único y rocas bajas · 04/12/2026
+
+Cerrada la vista exterior de Junco con piedras bajas y un único hueco frente a la línea punteada. El creador autorizó un muro invisible de salto: sigue el contorno y la ribera, no es un piso y la cámara lo ignora. Rocas separadas al menos dos metros de los centros de los troncos; árboles intactos. Se retira la entrada automática por cualquier lado y se conserva el paso con fundido. Guardado en una posición ahora bloqueada se recoloca junto al acceso sin reiniciar progreso. Bifurcación a Marismas situada antes del límite.
+
+96 comprobaciones sin fallos (cierre 30, pueblos 41, barcas 25), con intentos de saltar/nadar por laterales y esquinas. Importación 0 ERROR/0 WARNING; movimiento/agua y Uscita completos. QA-03 heredado solo al cerrar la herramienta histórica del encargo. Tres capturas sin ventanas visibles ni depurador. Sin assets externos, cambios en el pueblo jugable o partida personal modificada. Detalle en CIERRE_ACCESO_JUNCO.md. Abrir Jugar_Proyecto_Emblema.cmd y Continuar; siguiente paso, revisión jugando del tamaño y distribución del borde.
 
 ## Arena, límite, fachadas y barcas · 04/12/2026
 

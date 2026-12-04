@@ -6,6 +6,8 @@ Corrección posterior vigente: CONTINUIDAD_RIBERAS_Y_BASTION.md. Tierra continua
 
 Actualización posterior: ARENA_FACHADAS_Y_BARCAS.md. Junco usa límite punteado sin nombre en el piso al ingresar; fachadas completas desde fuera y barcas físicas para el viaje al Bastión. La paleta de arena y la decoración de regreso se comparten con Bajíos.
 
+Última corrección de acceso: CIERRE_ACCESO_JUNCO.md. La vista exterior de Junco queda cerrada por rocas bajas y bloqueo técnico autorizado, con un único paso frente al punteado y separación de los árboles.
+
 ## Regla vigente
 
 El creador pidió que los pueblos pequeños se recorran dentro de una misma etapa, con acceso a escenario completo y una vista anticipada desde la exploración. Este pase abarca **Junco, Albor y la exploración costera**. Riscabruna queda para una revisión propia, según la elección explícita del creador. Esta decisión sustituye la división anterior de Junco; no cambia las etapas de Bajíos ni las reglas de otros escenarios.

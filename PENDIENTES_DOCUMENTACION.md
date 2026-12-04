@@ -204,3 +204,7 @@ Resuelta la inconsistencia de pueblos insulares: tierra hasta el muelle, cauce y
 ## Arena/fachadas y embarque físico · 04/12/2026
 
 Corregida la continuidad de color Bajíos–Junco; vista de regreso con decoración real y límite punteado sin rótulo enterrado. Fachadas completas desde fuera e interiores conservados. Los dos botes de Junco se abordan físicamente y exigen estar apoyado dentro para E hacia el Bastión, con el mismo requisito y advertencia. Paleta, densidad y colisiones de adaptación revisables. Detalle en ARENA_FACHADAS_Y_BARCAS.md. No abre contenido nuevo de la lista.
+
+## Cierre del acceso exterior de Junco · 04/12/2026
+
+Resuelto el rodeo de la línea de entrada con rocas bajas y bloqueo técnico contra saltos/nado, autorizado expresamente por el creador. Rocas separadas de los árboles; hueco único con fundido anterior y camino a Marismas libre antes del límite. Pueblo y progresión conservados. Composición visual ajustable, sin nuevo canon o assets externos. Ver CIERRE_ACCESO_JUNCO.md.

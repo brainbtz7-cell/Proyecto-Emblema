@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-04",
+  "fuente": "Roca.glb y materiales originales existentes de Junco; árboles y terreno del proyecto",
+  "autorizacion": "El creador pidió rocas pequeñas separadas de los árboles y autorizó un muro invisible contra el salto",
+  "geometria": "Instancias de la roca original con colisión del mismo modelo; bloqueo técnico independiente sin renderizado",
+  "capturas": "Tres imágenes reales de Godot 4.7.2 / Vulkan / RX 580. 01 y 02 usan la cámara jugable; 03 es inspección superior sin nubes",
+  "terceros": "Sin nuevos assets externos",
+  "estado": "Adaptación revisable, sin nueva definición de canon ni arte final"
+}

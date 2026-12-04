@@ -535,3 +535,11 @@ Bajíos adopta la arena clara de Junco con transición gradual a césped al oest
 Ambas barcas visibles del muelle de Junco tienen fondo, bordas, bancos y mástil físicos. E requiere apoyo dentro del casco y el encargo habilitado; no se viaja desde el muelle ni en el aire. Reutiliza BoteDeViaje, advertencia y retornos. Ensayo y prueba del Bastión adaptados; sigilo, Capitán, rescate y progreso conservados. 176 comprobaciones sin fallos y siete capturas GPU de cámara jugable sin ventanas visibles. Guía: ARENA_FACHADAS_Y_BARCAS.md. Sin assets externos, cambios en project.godot/salbruma.tscn/Documento Maestro o remoto.
 
 Cierre de arena/barcas: importación 0 ERROR/0 WARNING, movimiento/cámara/agua salida 0 y ENCARGO_V2_FINAL true. QA-03 heredado al cerrar las herramientas históricas; sin errores/avisos nuevos en las cinco pruebas y capturas.
+
+## 2026-12-04 · Cierre exterior de Junco con rocas bajas
+
+El creador pidió cerrar los accesos laterales, luego autorizó un bloqueo invisible contra el salto y pidió piedras pequeñas sin superposición con árboles. Contorno irregular con la roca original, margen de dos metros respecto de troncos y un único hueco en la línea punteada. Bloqueo continuo que detecta el jugador, ignora la cámara y no se usa de piso; conserva el cierre por agua. Retirada la admisión automática desde cualquier punto de la vista exterior. Carga antigua en zona ahora cerrada se recoloca junto al acceso conservando el personaje/encargos. Desvío a Marismas nace antes de las rocas.
+
+96 comprobaciones sin fallos (cierre 30, pueblos 41, barcas 25), más movimiento y Uscita. Tres capturas reales sin depurador o ventanas visibles. No se cambian el recinto jugable, misiones, interiores, barcas o combate. Sin assets externos, project.godot/salbruma.tscn/Documento Maestro o remoto. Guía: CIERRE_ACCESO_JUNCO.md.
+
+Cierre final de acceso: importación sin ERROR/WARNING; movimiento/agua salida 0 y ENCARGO_V2_FINAL true. QA-03 heredado en el cierre de la herramienta del encargo; sin errores/avisos nuevos en pruebas o capturas.

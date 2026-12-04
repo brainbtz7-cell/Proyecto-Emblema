@@ -2,6 +2,8 @@
 
 04/12/2026 · Godot 4.7.2 / Forward+. Correcciones posteriores a CONTINUIDAD_RIBERAS_Y_BASTION.md.
 
+Continuidad posterior: CIERRE_ACCESO_JUNCO.md cierra el resto del borde exterior mediante rocas bajas y bloqueo técnico de salto autorizado por el creador; conserva el paso punteado, las barcas y el resto de este pase.
+
 ## Cambios vigentes
 
 - **Bajíos–Junco:** arena clara compartida, con la misma textura y coordenadas de detalle a ambos lados del acceso. Bajíos tiene césped disperso cerca de Junco y una transición gradual a pradera hacia el oeste. El sendero, agua, relieve, fauna, secretos y cofres conservan su lugar.

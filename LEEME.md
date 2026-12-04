@@ -286,6 +286,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Cierre de Junco · 04/12:** rocas bajas, con margen alrededor de los árboles, y bloqueo invisible de salto expresamente autorizado por el creador. Solo queda abierto el paso punteado. Altura visible, margen y contorno ajustables; pueblo, misiones y barcas conservados. Ver CIERRE_ACCESO_JUNCO.md.
+
 - **Arena y barcas · 04/12:** Bajíos y Junco comparten arena clara con más césped al oeste; densidad y marcas del límite ajustables. Fachadas completas desde fuera. Ambas barcas de Junco son físicas: saltar dentro, apoyar los pies y E para Bastión cuando esté habilitado el encargo. La paleta/colisiones originales son una adaptación revisable, sin nuevos premios o canon. Ver ARENA_FACHADAS_Y_BARCAS.md.
 
 - **Riberas y Bastión · 04/12:** corregida la costa de los pueblos, con vista a Bajíos, ribera opuesta y accesos sin arcos. Bastión conserva el sigilo y recibe materiales, torres y embarcadero originales; dimensiones visuales de río, fondo y detalles arquitectónicos siguen revisables. No fija canon o arte final. Ver CONTINUIDAD_RIBERAS_Y_BASTION.md.
