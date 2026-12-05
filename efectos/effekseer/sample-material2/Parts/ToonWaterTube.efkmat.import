@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dfhl7bkgkbc28"
+path="res://.godot/imported/ToonWaterTube.efkmat-5336ff405c5a3ee2564799edf28e495a.res"
+
+[deps]
+
+source_file="res://efectos/effekseer/sample-material2/Parts/ToonWaterTube.efkmat"
+dest_files=["res://.godot/imported/ToonWaterTube.efkmat-5336ff405c5a3ee2564799edf28e495a.res"]
+
+[params]
+
+compress=true

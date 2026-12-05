@@ -1,6 +1,17 @@
 class_name GestosDeCombate
 extends Node
 ## Desplaza solo los modelos durante las acciones. Las colisiones se quedan en su lugar.
+##
+## Los golpes y la guardia suman efectos de Effekseer (addons/effekseer, ejemplos
+## MIT del proyecto Effekseer en efectos/effekseer/). PROVISIONAL: son efectos de
+## ejemplo; si el complemento no está, quedan solo las chispas de siempre.
+
+const EFECTOS := {
+	&"golpe": "res://efectos/effekseer/sample-material2/ToonHit.efkefc",
+	&"aura": "res://efectos/effekseer/sample-material2/Light.efkefc",
+}
+## Tamaño de los efectos de Effekseer respecto de su escala original.
+@export_range(0.1, 2.0, 0.05) var escala_de_efectos := 0.3
 
 
 func defender(modelo: Node3D) -> void:
@@ -13,6 +24,8 @@ func defender(modelo: Node3D) -> void:
 
 func alistar(modelo: Node3D, angulo: float, texto: String, color: Color) -> void:
 	_mostrar_impacto(modelo.global_position + Vector3.UP * 0.9, texto, color, false)
+	if modelo is Figura:
+		_efecto(&"aura", modelo.global_position, 0.8)
 	var gesto := create_tween()
 	gesto.tween_property(modelo, "rotation:x", angulo, 0.29).set_trans(Tween.TRANS_SINE)
 	await gesto.finished
@@ -62,6 +75,10 @@ func golpear(
 		color = Color(1.0, 0.78, 0.4)
 		retroceso = 0.27 * fuerza
 	_mostrar_impacto(blanco.global_position + Vector3.UP * 0.9, texto, color, dano > 0, fuerza)
+	if dano > 0 and defendido:
+		_efecto(&"aura", blanco.global_position, 0.7)
+	elif dano > 0:
+		_efecto(&"golpe", blanco.global_position + Vector3.UP * 0.8, fuerza)
 
 	var reaccion := create_tween().set_parallel(true)
 	reaccion.tween_property(blanco, "position", reposo_blanco + paso_blanco * retroceso, 0.09)
@@ -124,3 +141,20 @@ func _mostrar_impacto(punto: Vector3, texto: String, color: Color, acierto: bool
 	chispas.global_position = punto
 	chispas.finished.connect(chispas.queue_free)
 	chispas.emitting = true
+
+
+# Reproduce un efecto de Effekseer y lo borra al terminar. Devuelve false si no se pudo.
+func _efecto(clave: StringName, punto: Vector3, escala := 1.0) -> bool:
+	if not ClassDB.class_exists(&"EffekseerEmitter3D") or not is_inside_tree():
+		return false
+	var efecto: Resource = load(EFECTOS[clave])
+	if efecto == null:
+		return false
+	var emisor := ClassDB.instantiate(&"EffekseerEmitter3D") as Node3D
+	emisor.set(&"effect", efecto)
+	emisor.set(&"autofree", true)
+	add_child(emisor)
+	emisor.global_position = punto
+	emisor.scale = Vector3.ONE * escala_de_efectos * escala
+	emisor.call(&"play")
+	return true

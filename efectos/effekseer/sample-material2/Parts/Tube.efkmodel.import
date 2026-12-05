@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cfd5k0kusj72y"
+path="res://.godot/imported/Tube.efkmodel-144a8733ab82078c5c192df0979cdfce.res"
+
+[deps]
+
+source_file="res://efectos/effekseer/sample-material2/Parts/Tube.efkmodel"
+dest_files=["res://.godot/imported/Tube.efkmodel-144a8733ab82078c5c192df0979cdfce.res"]
+
+[params]
+
+compress=true
