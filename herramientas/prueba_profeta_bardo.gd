@@ -72,7 +72,9 @@ func correr() -> void:
 	verificar(figura._guardia==0 and figura._retroceso>0,"bajar guardia y reacción visual compartidos")
 	await create_timer(.4).timeout
 	verificar(absf(figura._retroceso)<.001,"impacto regresa sin pose retenida")
-	verificar(current_scene.has_node("Bardo") and not current_scene.get_node("Bardo").visible,"encuentro de campaña espera el viaje posterior a Albor")
+	var campana := current_scene.get_node("Bardo")
+	var sitio: Vector2 = campana.apariciones.punto_bosque
+	verificar(campana.visible and not campana.unido and campana.bonos_de_cancion().is_empty() and Vector2(campana.position.x,campana.position.z).distance_to(sitio)<.2,"partida avanzada en Albor conserva al Bardo en el bosque sin reclutar")
 	var bardo: CharacterBody3D = load(ENCUENTRO).instantiate()
 	bardo.name = "BardoDePrueba"
 	current_scene.add_child(bardo)

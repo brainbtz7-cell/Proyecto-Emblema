@@ -58,7 +58,7 @@ func registrar(fase: String) -> void:
 	if fase == "inicio":
 		var habitantes := 0
 		for fila: Dictionary in actores:
-			if fila.pueblo == "Ruta/Cayo" or "Tablon" in fila.ruta:continue
+			if fila.pueblo == "Ruta/Cayo" or "Tablon" in fila.ruta or fila.ruta == "Bardo":continue
 			habitantes += 1
 			verificar(fila.esqueletos > 0 and fila.primitivas_en_modelo == 0 and not fila.visuales.is_empty(),"habitante articulado: "+fila.ruta)
 		verificar(habitantes == 24,"inventario de los 24 habitantes de los tres pueblos")

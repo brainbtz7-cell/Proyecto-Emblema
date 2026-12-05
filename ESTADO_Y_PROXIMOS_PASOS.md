@@ -1,5 +1,17 @@
 # Estado del frente Godot
 
+## Rostro del Bardo · 05/12/2026
+
+Devolución posterior: nariz plana y aspecto de plastilina. Refinada la superficie de cara/nariz, pómulos y mandíbula; párpados, cejas, bigote y labios más finos. Aplicado a Bardo normal y musical, con cuerpo y 21 huesos de la fuente conservados por firma/matrices. Referencia aprobada intacta; imágenes de frente/tres cuartos/perfil y fuentes en ENCUENTROS_PREVIOS_BARDO.md. El creador confirmó el camino Junco–Albor para el segundo encuentro. No equivale a aprobación final del parecido.
+
+189 comprobaciones sin fallos, incluyendo 23 de modelos/encuentro preparado y 32 de apariciones tras el refinado; importación sin ERROR/WARNING. Mecánicas, progresión y guardados conservados. Revisiones Blender de fondo y Godot sin ventana, sin depurador ni partida personal modificada. Próximo paso: revisar jugando rostro, hombros y apariciones; música/textos/composición siguen ajustables. Los bloques siguientes conservan antecedentes.
+
+## Apariciones previas del Bardo y hombros · 05/12/2026
+
+Corregidas mangas/canesú del instructor en una copia propia del albatros mostaza, con los originales intactos. Bardo: primera visita a Junco junto al pescador, saludo por proximidad y salida caminando; después, sentado con laúd y tarareo original provisional en arboleda lateral del camino Junco–Albor (ubicación confirmada por el creador, composición de prueba ajustable). Al habilitarse Misterios de la montaña vuelve al encuentro original de Praderas. Una sola identidad, guardado compatible, sin beneficios/reclutamiento temprano ni cambios a misiones. Los encuentros ambientales no bloquean el progreso.
+
+Guía rectora: ENCUENTROS_PREVIOS_BARDO.md. 166 comprobaciones sin fallos (apariciones 32, instructor 34, Riscabruna 100), importación sin ERROR/WARNING y movimiento/encargo completos. QA-03 heredado de cierre en la herramienta histórica del encargo. Godot sin ventana, poses medidas por CPU revisadas en Blender de fondo, sin depurador ni partida personal modificada. Próximo paso: revisión jugando de los hombros y las apariciones; revisar composición del rincón, textos y música provisionales. Los bloques siguientes conservan antecedentes.
+
 ## Revisión visual de pueblos · 05/12/2026
 
 Revisados Junco, Albor y Riscabruna. Corregidos los dos instructores antiguos con el albatros animado de chaleco mostaza, reparto provisional autorizado por el creador. Soportes de práctica y ambos tablones con utilería original del estilo costero; tres empalizadas con madera/lona actualizadas. Sin cambios en posiciones, colisiones, misiones, entrenamiento, premios o guardados.

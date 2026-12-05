@@ -3,7 +3,7 @@ extends StaticBody3D
 @export var nombre := "Instructor del Guerrero"
 @export var mostrar_nombre := true
 ## Reparto provisional autorizado: albatros de chaleco mostaza ya aprobado.
-@export var modelo_visual: PackedScene = preload("res://personajes/modelos/habitantes/animados/mostaza.tscn")
+@export var modelo_visual: PackedScene = preload("res://personajes/modelos/habitantes/animados/instructor_albatros.tscn")
 
 func _ready() -> void:
 	if modelo_visual != null:$Modelo.add_child(modelo_visual.instantiate())

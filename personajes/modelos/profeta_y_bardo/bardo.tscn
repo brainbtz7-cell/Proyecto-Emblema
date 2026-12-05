@@ -1,5 +1,5 @@
 [gd_scene format=3]
-[ext_resource type="Script" path="res://personajes/figura_habitante.gd" id="figura"]
+[ext_resource type="Script" path="res://personajes/figura_bardo.gd" id="figura"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/profeta_y_bardo/bardo.glb" id="visual"]
 [node name="Bardo" type="Node3D"]
 script = ExtResource("figura")

@@ -80,6 +80,9 @@ func correr() -> void:
 	await caminar([T.GRUTA+Vector2(0,1.5),T.GRUTA+Vector2(0,-8.7)],"visita temprana de Gruta")
 	verificar(gestor.estado_de(GRUTA)==2,"el fondo cumple el encargo antes de habilitar Riscabruna")
 	verificar(not ciudad.acceso_gruta._zona.disponible and not interfaz.en_travesia,"visitar no permite saltarse Albor")
+	# No habilitar el paso con el personaje encima: iniciaría el viaje durante la preparación.
+	colocar(T.GRUTA+Vector2(0,4))
+	await fisica()
 	progresion_completa()
 	await fisica()
 	verificar(ciudad.acceso._zona.disponible and ciudad.acceso_gruta._zona.disponible,"siete entregas abren ambos accesos a la ciudad")

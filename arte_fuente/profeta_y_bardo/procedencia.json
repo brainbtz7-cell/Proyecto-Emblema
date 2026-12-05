@@ -12,12 +12,13 @@
     },
     {
       "id": "bardo",
-      "vertices": 52743,
-      "piezas_editables": 219,
+      "vertices": 62913,
+      "piezas_editables": 217,
       "huesos": 21,
       "sha256_referencia": "47f08cb687f12e98bd60b5b10e6bd26b86f68a69c836fb37f4bfc3735e92521f",
       "estado": "Adaptación 3D para revisión; imagen aprobada, modelo pendiente de revisión del creador",
-      "referencia_original": "C:\\Users\\Emi\\Desktop\\Emblema\\Emblema_Imagenes\\04_Personajes_y_Habitantes\\Bardo viajero con laúd y sombrero púrpura.png"
+      "referencia_original": "C:\\Users\\Emi\\Desktop\\Emblema\\Emblema_Imagenes\\04_Personajes_y_Habitantes\\Bardo viajero con laúd y sombrero púrpura.png",
+      "refinado_rostro": "refinado_rostro.json"
     }
   ]
 }

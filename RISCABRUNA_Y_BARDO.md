@@ -1,5 +1,7 @@
 # Riscabruna, Gruta y canciones del Bardo
 
+Actualización 05/12: se incorporan dos apariciones ambientales anteriores, junto al pescador en Junco y tocando sentado en una arboleda provisional del camino a Albor. Se conserva este encuentro de Praderas como reclutamiento, sin requisitos de haber visto las apariciones, con la misma compañía y canciones. Guardado compatible y una sola identidad; detalles, música y pruebas vigentes en ENCUENTROS_PREVIOS_BARDO.md. La prueba histórica prepara las entregas lejos del portal de la Gruta para no iniciar un viaje durante su preparación; 100/100 sin fallos tras ese ajuste.
+
 Actualización posterior del 03/12: la conservación de las dos visitas al Bastión citada abajo fue reemplazada por decisión del creador en BASTION_SIGILO.md. Riscabruna, Gruta y Bardo se conservan; el nuevo rescate usa una incursión compacta.
 
 03/12/2026. Continúa el mapa costero aceptado por el creador. Fuentes: Maestro v66, Misiones y Escenarios edición 3, Guía de Escenarios y siete láminas caprinas locales aprobadas. Las láminas están aprobadas; estas adaptaciones 3D y la arquitectura quedan para revisión visual.

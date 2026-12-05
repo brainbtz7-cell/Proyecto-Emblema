@@ -1,5 +1,11 @@
 # Habitantes animados · 29/11/2026
 
+Revisión facial posterior del Bardo, 05/12: nariz integrada en el rostro, pómulos/mandíbula y rasgos finos ajustados desde la lámina aprobada. Modelo normal y copia musical actualizados, cuerpo/restos de huesos conservados por comprobación. Detalles y límites en ENCUENTROS_PREVIOS_BARDO.md; no cambia el animador general de habitantes.
+
+## Ajuste posterior de hombros · 05/12/2026
+
+La devolución del creador pide mejorar la coincidencia de hombros del instructor. Ambos usan ahora `instructor_albatros.tscn`, copia de mostaza con mangas redondeadas y canesú cerrado del chaleco, 21 huesos y pesos de unión. Los mostaza originales y sus otros usos permanecen intactos. Bardo tiene gestos sociales y una copia musical con laúd separado; el animador común no cambia. Fuentes, imágenes y alcance en ENCUENTROS_PREVIOS_BARDO.md.
+
 ## Revisión de pueblos · 05/12/2026
 
 Ambos instructores usan ahora la copia articulada del albatros de chaleco mostaza, provisionalmente autorizada por el creador. No se altera esa fuente ni se crea un diseño propio del oficio. Los 24 habitantes de Junco/Albor/Riscabruna tienen figura articulada; el Profeta también está adaptado. El sicario del Cayo conserva su figura genérica y requiere una referencia específica. Utilería corregida, inventario, pruebas y límites en REVISION_VISUAL_PUEBLOS.md. El reparto civil por oficio y las dos taberneras compartidas siguen siendo provisionales.

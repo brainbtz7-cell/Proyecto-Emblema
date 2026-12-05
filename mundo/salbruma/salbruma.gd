@@ -20,6 +20,10 @@ func _ready() -> void:
 	$BloqueoGruta.position.y = h
 	$FondoGruta.position.y = h+1.48
 	$Bardo.position.y = terreno.altura_en(T.BARDO.x,T.BARDO.y)+.1
+	var apariciones := preload("res://personajes/apariciones_del_bardo.tscn").instantiate()
+	apariciones.name = "Apariciones"
+	$Bardo.apariciones = apariciones
+	$Bardo.add_child(apariciones)
 	super._ready()
 
 func adaptar_guardado(nodos: Dictionary) -> Dictionary:

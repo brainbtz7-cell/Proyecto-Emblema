@@ -158,26 +158,49 @@ def profeta():
         if pieza.type=='MESH' and pieza.get('hueso')==H:pieza.matrix_world=reducir@pieza.matrix_world
 
 def rostro_bardo(piel,clara,pelo):
-    rostro=loft('Rostro_esculpido',[(1.65,.035,.045,-.018),(1.68,.075,.07,-.008),(1.73,.10,.088,0),(1.80,.126,.106,.005),(1.87,.129,.109,.012),(1.95,.125,.10,.02),(2.005,.09,.08,.02),(2.025,.01,.02,.02)],piel,H)
-    mod=rostro.modifiers.new('Volumen de mejillas y mandibula','SUBSURF');mod.levels=1;t.activar(rostro);bpy.ops.object.modifier_apply(modifier=mod.name)
+    # Una superficie continua modela nariz, pómulos y mandíbula: evita bolitas superpuestas.
+    perfil=[(1.645,.025,.035,-.017),(1.67,.057,.065,-.012),(1.70,.087,.088,-.018),(1.74,.103,.095,-.013),(1.78,.118,.105,-.004),(1.82,.128,.109,.012),(1.86,.125,.108,.012),(1.90,.122,.108,.016),(1.95,.12,.10,.02),(2.00,.095,.08,.02),(2.025,.006,.014,.02)]
+    nariz=[(1.765,0,.017),(1.78,.018,.023),(1.795,.048,.034),(1.808,.062,.027),(1.825,.060,.022),(1.85,.046,.017),(1.88,.024,.014),(1.91,0,.014)]
+    def interpolar(filas,z):
+        for a,b in zip(filas,filas[1:]):
+            if a[0]<=z<=b[0]:
+                q=(z-a[0])/(b[0]-a[0]);return [a[i]*(1-q)+b[i]*q for i in range(1,len(a))]
+        return list((filas[0] if z<filas[0][0] else filas[-1])[1:])
+    def g(x,c,r):return math.exp(-((x-c)/r)**2)
+    def relieve(x,z):
+        salida,ancho=interpolar(nariz,z)
+        return (.003*g(abs(x),.055,.026)*g(z,1.867,.018)+.011*g(abs(x),.084,.029)*g(z,1.758,.023)-.017*g(abs(x),.078,.034)*g(z,1.814,.025)-.012*g(x,0,.047)*g(z,1.738,.023)-salida*math.exp(-(x/max(ancho,.001))**2))
+    def frontal(x,z):
+        rx,ry,cy=interpolar(perfil,z);f=math.sqrt(max(0,1-(x/rx)**2))
+        return cy-ry*f+f**6*relieve(x,z)
+    vertices=[];n=96;zs=sorted(set([p[0] for p in perfil]+[1.765+i*.0075 for i in range(21)]))
+    for z in zs:
+        rx,ry,cy=interpolar(perfil,z);salida,ancho=interpolar(nariz,z)
+        for j in range(n):
+            a=math.tau*j/n;x=rx*math.cos(a);y=cy+ry*math.sin(a)
+            frente=max(0,-math.sin(a))**6
+            y+=frente*relieve(x,z)
+            vertices.append((x,y,z))
+    caras=[tuple(reversed(range(n)))]+[(k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j) for k in range(len(zs)-1) for j in range(n)]+[tuple((len(zs)-1)*n+j for j in range(n))]
+    rostro=t.superficie('Rostro_esculpido',vertices,caras,piel,H)
+    mod=rostro.modifiers.new('Planos faciales continuos','SUBSURF');mod.levels=1;t.activar(rostro);bpy.ops.object.modifier_apply(modifier=mod.name)
     for lado in [-1,1]:
         suf='Derecho' if lado<0 else 'Izquierdo';x=lado*.058
         o('Oreja',(lado*.13,.005,1.825),(.049,.061,.091),piel,H)
         o('Concha_de_oreja',(lado*.148,-.015,1.825),(.014,.025,.053),clara,H)
         blanco=mat('Marfil del ojo '+suf,'e8d9b8');iris=mat('Iris avellana '+suf,'554026');negro=mat('Pupila '+suf,'1b1716')
-        o('Ojo_'+suf,(x,-.091,1.865),(.060,.025,.022),blanco,'Parpado'+suf)
-        o('Iris_'+suf,(x,-.106,1.866),(.018,.007,.021),iris,'Parpado'+suf)
-        o('Pupila_'+suf,(x,-.11,1.867),(.008,.004,.015),negro,'Parpado'+suf)
-        curva('Parpado_superior',[(x-.031,-.100,1.865),(x-.012,-.108,1.877),(x+.015,-.103,1.879),(x+.031,-.091,1.871)],.005,piel,H)
-        curva('Ceja_expresiva',[(x-.037,-.098,1.906),(x-.01,-.109,1.919),(x+.02,-.103,1.912),(x+.035,-.091,1.902)],[.007,.010,.009,.003],pelo,H)
-        curva('Bigote_retorcido',[(lado*.005,-.132,1.758),(lado*.035,-.136,1.747),(lado*.065,-.124,1.762),(lado*.071,-.119,1.78)],[.009,.012,.008,.002],pelo,H)
+        o('Ojo_'+suf,(x,-.091,1.865),(.054,.025,.019),blanco,'Parpado'+suf)
+        o('Iris_'+suf,(x,-.106,1.866),(.018,.007,.018),iris,'Parpado'+suf)
+        o('Pupila_'+suf,(x,-.11,1.867),(.008,.004,.013),negro,'Parpado'+suf)
+        curva('Parpado_superior',[(x-.029,-.096,1.865),(x-.012,-.107,1.875),(x+.015,-.103,1.877),(x+.029,-.091,1.871)],.0025,piel,H)
+        curva('Ceja_expresiva',[(x-.037,-.098,1.906),(x-.01,-.109,1.919),(x+.02,-.103,1.912),(x+.035,-.091,1.902)],[.002,.004,.004,.001],pelo,H)
+        curva('Bigote_retorcido',[(lado*.005,-.121,1.761),(lado*.035,-.119,1.750),(lado*.065,-.104,1.762),(lado*.071,-.09,1.78)],[.003,.004,.0025,.0006],pelo,H)
         curva('Patilla',[(lado*.114,-.009,1.93),(lado*.128,-.025,1.88),(lado*.118,-.025,1.81)],[.024,.018,.008],pelo,H)
-    curva('Puente_de_nariz',[(0,-.099,1.884),(0,-.126,1.847),(0,-.148,1.810)],[.011,.013,.017],piel,H)
-    o('Punta_de_nariz',(0,-.151,1.806),(.036,.035,.025),piel,H)
-    for lado in [-1,1]:o('Aleta_nasal',(lado*.018,-.133,1.797),(.020,.023,.015),piel,H)
+    sombra_nasal=mat('Sombra nasal calida','704530')
+    for lado in [-1,1]:o('Fosa_nasal',(lado*.019,frontal(lado*.019,1.794)-.001,1.794),(.011,.004,.005),sombra_nasal,H)
     labios=mat('Labios calidos','9e604f')
     curva('Sonrisa', [(-.044,-.108,1.739),(0,-.126,1.732),(.044,-.107,1.747)],.004,labios,H)
-    curva('Labio_inferior',[(-.026,-.118,1.723),(0,-.125,1.719),(.032,-.116,1.735)],.006,piel,H)
+    curva('Labio_inferior',[(-.026,-.114,1.724),(0,-.119,1.721),(.032,-.110,1.735)],.0028,piel,H)
     cara('Perilla_afilada',[(-.032,-.095,1.702),(-.018,-.111,1.71),(0,-.111,1.692),(.025,-.105,1.71),(.035,-.086,1.699),(0,-.08,1.652)],pelo,H)
     # Mechones distintos conservan el volumen de la melena sin tapar la expresión.
     for i in range(21):

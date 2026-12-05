@@ -1,8 +1,8 @@
 extends CharacterBody3D
-## Encuentro preparado para Praderas de Piedra. No se instancia en otro lugar de la campaña.
+## Encuentro de compañía; las apariciones ambientales opcionales usan la misma identidad.
 @export var nombre := "Bardo viajero"
 @export var mostrar_nombre := true
-## El encuentro corresponde al viaje posterior al desenlace de Albor.
+## La oferta de compañía corresponde al viaje posterior al desenlace de Albor.
 @export var encargo_requerido: Encargo
 ## Texto de prueba basado en el sueño y reconocimiento de la Marca definidos.
 @export_multiline var presentacion := "Soñé con una Tableta, vista desde este mismo lugar. Por eso vine hasta aquí. Al ver tu Marca, comprendí que quería acompañarte."
@@ -16,6 +16,7 @@ extends CharacterBody3D
 @export var canciones: CancionesDelBardo = preload("res://nucleo/canciones_bardo_prueba.tres")
 var unido := false
 var cancion: StringName = &"iniciativa"
+var apariciones: Node
 var _jugador: Node3D
 var _huellas: Array[Vector3] = []
 var _ultima_huella := Vector3.INF
@@ -34,9 +35,13 @@ func _actualizar() -> void:
 	visible = unido or encargo_requerido==null or Encargos.iniciada(encargo_requerido)
 	_zona.disponible = visible
 	_zona.accion = "Cambiar canción · "+canciones.nombre_de(cancion) if unido else "Hablar · "+nombre
+	if apariciones != null:apariciones._actualizar_momento()
 
 func _conversar(_quien: Node3D) -> void:
 	if Interfaz.ocupada():return
+	if apariciones != null and apariciones.preparada and apariciones.momento != apariciones.Momento.DEFINITIVO:
+		await apariciones.conversar()
+		return
 	if unido:
 		await _elegir_cancion()
 	else:
@@ -68,6 +73,7 @@ func _elegir_cancion() -> void:
 	if elegida in [0,1]: equipar_cancion(&"iniciativa" if elegida==0 else &"ataque")
 
 func _physics_process(delta: float) -> void:
+	if apariciones != null and apariciones.conducir(delta):return
 	if not is_instance_valid(_jugador):_jugador = get_tree().get_first_node_in_group(&"protagonista") as Node3D
 	if not unido or not visible or not is_instance_valid(_jugador) or Interfaz.ocupada():return
 	var destino := _jugador.global_position
@@ -119,7 +125,9 @@ func _piso_de_apoyo(p: Vector3) -> float:
 	return float(golpe.position.y) if not golpe.is_empty() else NAN
 
 func a_diccionario() -> Dictionary:
-	return {"unido":unido,"posicion":[position.x,position.y,position.z],"cancion":String(cancion)}
+	var datos := {"unido":unido,"posicion":[position.x,position.y,position.z],"cancion":String(cancion)}
+	if apariciones != null:datos["apariciones"] = apariciones.a_diccionario()
+	return datos
 
 func desde_diccionario(datos: Dictionary) -> void:
 	unido = datos.get("unido",false) is bool and datos.get("unido",false)
@@ -129,4 +137,9 @@ func desde_diccionario(datos: Dictionary) -> void:
 	if p is Array and p.size()==3 and p.all(func(v: Variant) -> bool:return (v is int or v is float) and is_finite(float(v))):position = Vector3(p[0],p[1],p[2])
 	_huellas.clear()
 	_ultima_huella = Vector3.INF
+	if apariciones != null:
+		var previas: Variant = datos.get("apariciones")
+		if not previas is Dictionary:
+			previas = {"saludo_junco":unido or Encargos.iniciada(preload("res://encargos/puerto_junco_pescador_lomos.tres"))}
+		apariciones.desde_diccionario(previas)
 	_actualizar()

@@ -286,6 +286,10 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Rostro del Bardo · 05/12:** nariz y cara continuas, puente/punta nasal definidos y rasgos más finos, aplicados a los modelos normal y sentado. Conserva cuerpo, ropa y huesos; es una revisión del parecido solicitada, pendiente de evaluación jugando. La arboleda entre Junco y Albor quedó confirmada por el creador. Vistas y pruebas en ENCUENTROS_PREVIOS_BARDO.md.
+
+- **Bardo e instructor · 05/12:** hombros del instructor refinados en copia independiente. Bardo saluda junto al pescador en la primera visita a Junco, luego toca sentado en una arboleda provisional del camino a Albor y conserva su encuentro de compañía rumbo a Riscabruna. Textos breves y frase original de laúd/tarareo sin letra son provisionales; ubicación entre Junco y Albor confirmada, composición ajustable. Audio bajo y cercano, sin aumento al saltar. Los saludos se guardan; partidas avanzadas conservan su etapa narrativa. Guía y pruebas: ENCUENTROS_PREVIOS_BARDO.md.
+
 - **Revisión de pueblos · 05/12:** los dos instructores usan el albatros aprobado de chaleco mostaza, asignación provisional autorizada. Soportes/tablones originales y materiales de empalizadas actualizados; mecánicas y fuentes de habitantes intactas. Riscabruna conserva arquitectura provisional; el sicario del Cayo sigue genérico sin referencia específica. Repartos por oficio, mobiliario y acabado final pendientes: REVISION_VISUAL_PUEBLOS.md.
 
 - **Cierre de Junco · 04/12:** rocas bajas, con margen alrededor de los árboles, y bloqueo invisible de salto expresamente autorizado por el creador. Solo queda abierto el paso punteado. Altura visible, margen y contorno ajustables; pueblo, misiones y barcas conservados. Ver CIERRE_ACCESO_JUNCO.md.
