@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mundo/pruebas/cueva_voxel.gd" id="1_cueva"]
+[ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="2_cielo"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="3_jugador"]
+
+[sub_resource type="ShaderMaterial" id="mat_cielo"]
+shader = ExtResource("2_cielo")
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("mat_cielo")
+
+[sub_resource type="Environment" id="entorno"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.77, 0.86, 1)
+ambient_light_energy = 0.66
+tonemap_mode = 0
+
+[node name="CuevaVoxel" type="Node3D"]
+script = ExtResource("1_cueva")
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("entorno")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -38, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.81
+shadow_enabled = true
+
+[node name="Jugador" parent="." instance=ExtResource("3_jugador")]
+position = Vector3(0, 30, 0)
