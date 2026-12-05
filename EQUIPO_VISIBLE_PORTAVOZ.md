@@ -13,7 +13,7 @@ Al continuar una partida anterior se reconstruye la apariencia desde sus ranuras
 | Protección sencilla | Peto y espalda de cuero, tirante/hebilla ajustados y dos hombreras articuladas. | Torso inicial. |
 | Brazales sencillos | Guardas delanteras de metal mate con cuero y remaches, libres de codos/manos/aletas. | Cofre de Marismas con la llave de Levanta las defensas. |
 | Protector de cola | Placas laterales separadas en tres tramos; deja libres la aleta, espinas y patas. | Entrega de Equipo para sobrevivir. |
-| Casco sencillo | Frente y guardas temporales abiertas; ojos, rostro y melena visibles. | Entrega de Pesca bajo asedio. |
+| Arnés protector sencillo | Cuero con guardas acolchadas en sienes, sujeción baja y protección en la base posterior de la cabeza. | Entrega de Pesca bajo asedio. |
 
 Cada pieza sigue aportando +1 Defensa por su ficha, +4 al completar el conjunto, sin bono añadido. Propiedad, clase, niveles, armas, economía, recetas y recompensas conservan sus reglas anteriores.
 
@@ -36,7 +36,17 @@ No se añaden cuerpos físicos, bloqueos, velocidades, reglas de daño ni accion
 - Paleta, separación de piel, remaches y tramos de cola: `arte_fuente/equipo_portavoz/primer_conjunto.json`. La procedencia registra el SHA-256 de la fuente base y cantidades.
 - Archivos de juego: cuatro GLB de `objetos/modelos/armaduras/portavoz/`, asignados desde las cuatro fichas existentes de `objetos/armaduras/`.
 
-El cuerpo del peto sigue Columna; cada hombrera combina Torax y su Brazo con un factor uniforme editable (35 % de brazo), evitando pliegues locales. Los brazales siguen su Antebrazo y terminan antes de codo/muñeca. La cola interpola pesos de la piel próxima y el casco sigue Cabeza. El rig de referencia tiene los mismos 24 huesos. Las cuatro piezas suman **10608 vértices de fuente**, agrupadas en una malla por objeto de equipo; el importador puede duplicar vértices para sus normales/materiales.
+El cuerpo del peto sigue Columna; cada hombrera combina Torax y su Brazo con un factor uniforme editable (35 % de brazo), evitando pliegues locales. Los brazales siguen su Antebrazo y terminan antes de codo/muñeca. La cola interpola pesos de la piel próxima. El arnés sigue Cabeza, salvo la protección baja de nuca que sigue Cuello. El rig de referencia tiene los mismos 24 huesos. Las cuatro piezas suman **11698 vértices de fuente**, agrupadas en una malla por objeto de equipo; el importador puede duplicar vértices para sus normales/materiales.
+
+## Arnés para cabeza no humanoide · revisión vigente
+
+El creador aprobó sustituir el casco por un arnés abierto de cuero con guardas en sienes y nuca. Es el criterio para futuras cabezas no humanoides; esta variante concreta está construida para el Portavoz, no se aplica automáticamente a otros modelos. No define el diseño final de cada raza.
+
+Se retiran la banda metálica/frontal y las placas del casco anterior. Las guardas acolchadas quedan detrás de los ojos y se sujetan mediante una correa curva continua bajo la mandíbula; el protector de nuca se adapta a la base posterior de la cabeza. Frente, ojos, hocico y melena conservan su lectura. Los paneles toman la envolvente exterior de su zona y la correa sigue el contorno de la piel. Color, grosor, distancias y zonas se editan en `arnes_cabeza` del JSON.
+
+Inventario y recompensa muestran **Arnés protector sencillo** y el icono de correas/guardas. Se conserva `casco_sencillo` como ID interno y como nombre de los archivos `.tres`/`.glb`: las partidas existentes mantienen propiedad, ranura y equipamiento sin migración ni premio duplicado. Sigue en Cabeza, +1 Defensa, entregado por Pesca bajo asedio. El resto del conjunto y el cuerpo aprobado no cambian.
+
+Para reconstruir sólo su archivo de juego: Blender en segundo plano con `construir_equipo_portavoz.py -- --pieza=casco_sencillo`. La fuente del conjunto se guarda completa; los GLB de las otras piezas no se reexportan.
 
 ## Pecho, hombros y manos · revisión posterior
 
@@ -56,11 +66,11 @@ Separación de piel/capas, espesor, ajustes de casco/tirante/hebilla y nombres d
 
 - **60 comprobaciones** de equipo visible: propiedad, equipar/quitar, restauración, datos inválidos, cuatro ranuras, enlaces, deformación y escala, retrato vivo, independencia de pieles/copias, arena real, movimiento de cabeza/brazo/cola, las cuatro poses de cada una de las cuatro armas, nado, retiro, restitución de prendas originales y ausencia de colisiones nuevas.
 - **53** del Portavoz: cuatro armas/agarres, ataques, marcha, nado, parpadeo y copias.
-- En este pase se repiten las **113** anteriores, sin fallos. Los ensayos de 58 del primer conjunto y 43 de vida/equipo/natación corresponden a la validación anterior de 214; no se modifican sus reglas en este pase.
-- `herramientas/blender/verificar_superficies_equipo.py`: **358 pares de superficies en reposo sin cruces** y **3 verificaciones anatómicas** (pecho estable, brazales sin manos y ambas hombreras articuladas). Los bordes compartidos legítimos se excluyen del conteo.
+- En el pase de arnés se repiten las **113** anteriores más **58** de obtención/interfaz/guardados del primer conjunto: **171 sin fallos**. Las 43 de vida/equipo/natación corresponden a la validación anterior; no se modifican sus reglas.
+- `herramientas/blender/verificar_superficies_equipo.py`: **356 pares de superficies en reposo sin cruces** y **4 verificaciones anatómicas** (pecho estable, brazales sin manos, hombreras articuladas y arnés vinculado sólo a Cabeza/Cuello). Los bordes compartidos legítimos se excluyen del conteo.
 - Las pruebas de poses Godot comprueban agarres, enlaces y deformaciones finitas, no ausencia de toda intersección animada. El horneado propio de Godot no está disponible con el servidor gráfico desactivado; el análisis temporal manual no se usa como certificación visual. No se abre el juego gráfico por la restricción vigente y no se afirma una revisión nueva bajo su cámara/luz.
 - Importación final sin ERROR/WARNING. Movimiento/cámara/agua y encargo Uscita completos sin ventana; persiste QA-03 heredado de cuatro ObjectDB de audio al cerrar esas herramientas históricas.
 
-Pruebas con APPDATA y guardados temporales separados; partida personal intacta. Registros originales en `../EquipoVisible20261205/`, primera corrección en `../EquipoSuperficies20261205/` y hombros/poses en `../EquipoPoses20261205/`. Imágenes actualizadas e inspeccionadas desde frente oblicuo y espalda; la presentación bajo la cámara/luz real queda para revisión jugando del creador. No se afirma un presupuesto final de rendimiento. El ajuste artístico fino y los contactos de poses extremas siguen sujetos a revisión.
+Pruebas con APPDATA y guardados temporales separados; partida personal intacta. Registros originales en `../EquipoVisible20261205/`, primera corrección en `../EquipoSuperficies20261205/`, hombros/poses en `../EquipoPoses20261205/` y arnés en `../Arnes20261205/`. Imágenes del arnés desde frente oblicuo, rostro y espalda; la presentación bajo la cámara/luz real queda para revisión jugando del creador. No se afirma un presupuesto final de rendimiento. El ajuste artístico fino y los contactos de poses extremas siguen sujetos a revisión.
 
 No se agregan assets externos ni se publica en GitHub. La herrería/primera receta queda para el siguiente frente, con materiales y coste por acordar; no se implementa una economía por inferencia.

@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1")
 id = "casco_sencillo"
-nombre = "Casco sencillo"
+nombre = "Arnés protector sencillo"
 ranura = "cabeza"
 defensa = 1
 icono = ExtResource("2_icono")
 visual_portavoz = ExtResource("3_visual")
-descripcion = "Casco ligero del primer equipo costero."
+descripcion = "Arnés de cuero con guardas acolchadas en sienes y nuca. Deja libres el rostro y la cresta."
 obtencion = "Lo entrega el pescador al entregar «Pesca bajo asedio»."

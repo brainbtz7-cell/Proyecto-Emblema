@@ -7,11 +7,13 @@ Distribución provisional aprobada en el chat: cabeza, torso, brazos y cola. Cad
 | Ranura | Pieza | Obtención |
 | --- | --- | --- |
 | Torso | Protección sencilla | Protección inicial existente; no se sustituye ni se vuelve a regalar. |
-| Cabeza | Casco sencillo | El pescador entrega al entregar **Pesca bajo asedio**. |
+| Cabeza | Arnés protector sencillo | El pescador entrega al entregar **Pesca bajo asedio**. |
 | Brazos | Brazales sencillos | Cofre de Marismas, con la llave de **Levanta las defensas**, como ya estaba aprobado. |
 | Cola | Protector de cola | El pescador entrega al entregar **Equipo para sobrevivir**. |
 
 El conjunto se puede completar en el recorrido actual de Puerto Junco y Marismas, antes de viajar a Puerto Albor. Aceptar o cumplir el objetivo no entrega las piezas: hay que volver y entregar al pescador. Los objetivos y requisitos de los encargos se conservan.
+
+Desde el 05/12, el antiguo casco se presenta como arnés de cuero adaptado a la cabeza del Portavoz. Conserva el ID histórico `casco_sencillo`, +1 Defensa y la entrega existente; continuar una partida no pierde ni duplica la pieza. El criterio aprobado para futuras cabezas no humanoides es protección abierta adaptada a su anatomía. Detalles y límites en EQUIPO_VISIBLE_PORTAVOZ.md.
 
 ## Probar en la partida
 

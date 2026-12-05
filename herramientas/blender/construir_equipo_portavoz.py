@@ -82,9 +82,10 @@ def malla(nombre,vs,fs,mat,id,hueso=None,espesor=None,ribete=None,indices_ribete
     if id=='protector_cola' or normal_espesor is not None:
         # Espesor por la normal de la piel: evita ingletes que se cruzan en los bordes de cola.
         vs=list(vs);cantidad=len(vs);originales=list(caras);aristas={};ribetes=set(indices_ribete or [])
+        grosor=c['espesor_prenda'] if espesor is None else espesor
         for p in list(vs):
             _,n,_,_=bvh.find_nearest(p)
-            vs.append(Vector(p)-(normal_espesor if normal_espesor is not None else n)*c['espesor_prenda'])
+            vs.append(Vector(p)-(normal_espesor if normal_espesor is not None else n)*grosor)
         for i,cara in enumerate(originales):
             if i in ribetes:ribetes.add(len(caras))
             caras.append(tuple(j+cantidad for j in reversed(cara)))
@@ -125,7 +126,7 @@ def proyectar(origen,direccion,distancia=4,piel=False,separacion=None):
     return None if p is None else p+n*(c['separacion_piel'] if separacion is None else separacion)
 
 
-def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribete='filas',normal_espesor=None):
+def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribete='filas',normal_espesor=None,espesor=None):
     vs=[];indices={};fs=[];ribetes=set()
     for i in range(filas):
         for j in range(columnas):
@@ -137,7 +138,7 @@ def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribe
             if all(p in indices for p in cuad):
                 if (eje_ribete=='filas' and i in [0,filas-2]) or (eje_ribete=='columnas' and j in [0,columnas-2]):ribetes.add(len(fs))
                 fs.append(tuple(indices[p] for p in cuad))
-    if fs:return malla(nombre,vs,fs,mat,id,hueso,ribete=ribete,indices_ribete=ribetes,normal_espesor=normal_espesor)
+    if fs:return malla(nombre,vs,fs,mat,id,hueso,espesor=espesor,ribete=ribete,indices_ribete=ribetes,normal_espesor=normal_espesor)
 
 
 def remache(nombre,p,id,hueso=None):
@@ -252,31 +253,57 @@ for sufijo in ['Derecho','Izquierdo']:
         return p+n*c['hombrera_separacion']
     rejilla('Hombrera '+sufijo,17,25,hombrera,cuero,'tutorial_piece',ribete=borde)
 
-# Casco abierto: banda frontal y dos guardas temporales, sin tapar mirada o melena.
-rejilla('Frente casco abierto',9,25,lambda t,u:proyectar(((u-.5)*.32,-3,d.alto(4.19+t*.075)),(0,1,0),4,piel=True,separacion=c['separacion_casco']),cuero,'casco_sencillo','Cabeza')
+# Arnés abierto: guardas detrás de los ojos, correas bajas y nuca bajo la cresta.
+# El ID histórico conserva propiedad, entregas y guardados del antiguo casco.
+arnes=c['arnes_cabeza'];acolchado=material('Acolchado del arnes',arnes['acolchado'])
+zona_sienes=[tri for tri in triangulos if
+    max(vertices_cuerpo[i].y for i in tri)>=arnes['sien_y_desde'] and min(vertices_cuerpo[i].y for i in tri)<=arnes['sien_y_hasta'] and
+    max(vertices_cuerpo[i].z for i in tri)>=d.alto(arnes['sien_altura_desde']) and min(vertices_cuerpo[i].z for i in tri)<=d.alto(arnes['sien_altura_hasta'])]
+apoyo_sien=max(abs(vertices_cuerpo[i].x) for tri in zona_sienes for i in tri)+arnes['separacion_sienes']
 for lado in [-1,1]:
-    def temporal(t,u):
-        p=proyectar((lado*2,-.46+u*.13,d.alto(4.16+t*.115)),(-lado,0,0),3,piel=True,separacion=c['separacion_casco'])
-        if p is None:return None
-        _,n,_,_=bvh.find_nearest(p)
-        return p+n*c['separacion_capas']
-    rejilla('Guarda temporal '+str(lado),13,13,temporal,hierro,'casco_sencillo','Cabeza')
-for x in [-.125,0,.125]:
-    p=proyectar((x,-3,d.alto(4.225)),(0,1,0),4,piel=True,separacion=c['separacion_casco'])
-    if p is not None:remache('Remache casco',p,'casco_sencillo','Cabeza')
+    normal=Vector((lado,0,0))
+    def sien(t,u):
+        altura=arnes['sien_altura_desde']+t*(arnes['sien_altura_hasta']-arnes['sien_altura_desde'])
+        ancho=(arnes['sien_y_hasta']-arnes['sien_y_desde'])*(.65+.35*math.sin(math.pi*t))
+        y=(arnes['sien_y_desde']+arnes['sien_y_hasta'])*.5+(u-.5)*ancho
+        return Vector((lado*(apoyo_sien+.012*math.sin(math.pi*t)*math.sin(math.pi*u)),y,d.alto(altura)))
+    rejilla('Guarda acolchada sien '+str(lado),15,17,sien,acolchado,'casco_sencillo','Cabeza',ribete=cuero,normal_espesor=normal,espesor=arnes['grosor_sienes'])
+
+# Una sola tira curva une ambos lados por debajo de la mandíbula.
+def correa_inferior(t,u):
+    lateral=u*2-1;angulo=lateral*math.radians(arnes['correa_arco_grados']*.5)
+    altura=arnes['correa_altura_desde']+(arnes['correa_altura_extremos']-arnes['correa_altura_desde'])*lateral*lateral+(t-.5)*arnes['correa_ancho']
+    n=Vector((math.sin(angulo),-math.cos(angulo),0));centro=Vector((0,-.10,d.alto(altura)))
+    p,_,_,_=bvh.ray_cast(centro+n*2,-n,3)
+    if p is None:return None
+    p+=n*arnes['separacion_sienes']
+    enlace=suave(.65,1,abs(lateral))
+    p.x=p.x*(1-enlace)+(1 if lateral>=0 else -1)*max(abs(p.x),apoyo_sien)*enlace
+    return p
+rejilla('Correa continua bajo mandibula',5,65,correa_inferior,cuero,'casco_sencillo','Cabeza')
+
+def nuca(t,u):
+    altura=arnes['nuca_altura_desde']+t*(arnes['nuca_altura_hasta']-arnes['nuca_altura_desde'])
+    x=(u-.5)*arnes['nuca_ancho']*(.8+.2*math.sin(math.pi*t))
+    p,_,_,_=bvh.ray_cast(Vector((x,3,d.alto(altura))),Vector((0,-1,0)),4)
+    return None if p is None else p+Vector((0,arnes['nuca_separacion'],0))
+rejilla('Guarda baja de nuca',9,17,nuca,acolchado,'casco_sencillo','Cuello',ribete=cuero,normal_espesor=Vector((0,1,0)))
 
 for nombres in c['reemplazos'].values():
     for nombre in nombres:bpy.data.objects[nombre].hide_render=True
 
 FUENTE.mkdir(parents=True,exist_ok=True);MODELOS.mkdir(parents=True,exist_ok=True)
 registros=[]
+solo=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--pieza=')),None)
+assert solo is None or solo in piezas,'ID de apariencia desconocido'
 for id,objetos in piezas.items():
     bpy.ops.object.select_all(action='DESELECT')
     for o in objetos:o.select_set(True)
     bpy.context.view_layer.objects.active=objetos[0];bpy.ops.object.join();o=bpy.context.object;o.name='Armadura_'+id
     # Join conserva grupos por nombre; solo queda un modificador de armadura.
     bpy.ops.object.select_all(action='DESELECT');raiz.select_set(True);rig.select_set(True);o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=str(MODELOS/(id+'.glb')),export_format='GLB',use_selection=True,export_animations=False,export_skins=True,export_apply=False,export_cameras=False,export_lights=False)
+    if solo is None or solo==id:
+        bpy.ops.export_scene.gltf(filepath=str(MODELOS/(id+'.glb')),export_format='GLB',use_selection=True,export_animations=False,export_skins=True,export_apply=False,export_cameras=False,export_lights=False)
     registros.append({'id':id,'vertices':len(o.data.vertices),'huesos':len(rig.data.bones)})
 bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'primer_conjunto.blend'))
 (FUENTE/'procedencia.json').write_text(json.dumps({'estado':'Piezas originales provisionales; sin arte final aprobado','base_sha256':hashlib.sha256(BASE.read_bytes()).hexdigest(),'modelos':registros},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

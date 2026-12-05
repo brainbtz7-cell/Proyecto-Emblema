@@ -60,7 +60,7 @@ func revisar(figura: FiguraPortavoz,id: String) -> void:
 		verificar(finitos,"deformación finita a escala del personaje: "+id)
 		var c := centro(ps)-figura.global_position
 		print("CENTRO ",id," ",c," transform=",m.transform)
-		if id=="casco_sencillo":verificar(c.y>1.5 and c.y<2.3,"casco apoyado en la cabeza")
+		if id=="casco_sencillo":verificar(c.y>1.5 and c.y<2.3,"arnés situado en cabeza y nuca")
 		elif id=="tutorial_piece":verificar(c.y>.75 and c.y<1.55,"peto a la altura del torso")
 
 func correr() -> void:

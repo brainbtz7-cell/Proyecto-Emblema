@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Arnés protector del Portavoz · 05/12/2026
+
+El creador aprueba sustituir cascos humanos por protección adaptada a cabezas no humanoides. Implementado en el Portavoz un arnés abierto de cuero con guardas acolchadas en sienes, sujeción baja y nuca bajo la cresta. Nombre e icono actualizados; misma ranura Cabeza, +1 Defensa y recompensa de Pesca bajo asedio. ID/archivos históricos `casco_sencillo` conservados para partidas anteriores. No se equipa ni regala otra pieza. Cuerpo, rostro, torso, brazos y cola intactos.
+
+Guía actual: EQUIPO_VISIBLE_PORTAVOZ.md. Configuración `arnes_cabeza` y exportación selectiva --pieza=casco_sencillo. 171 comprobaciones Godot sin fallos, 356 pares en reposo sin cruces y 4 controles anatómicos; importación sin ERROR/WARNING, recorrido/encargo completos sin ventana. QA-03 heredado de audio al cerrar herramientas históricas. Tres renders Blender para revisar frente, rostro y espalda; no captura gráfica nueva de Godot ni depurador. Próximo paso: revisión jugando del arnés con Continuar → I → Equipo. Futuras razas aún requieren adaptación propia; no se declara arte final aprobado. Los bloques siguientes son antecedentes.
+
 ## Hombros, pecho y brazos · 05/12/2026
 
 El creador aún ve cruces, localizados en brazos/manos y pecho, y pide hombreras en el torso. Peto con hombreras superiores de cuero, articulación separada, triangulación coherente del espesor, tirante/hebilla apoyados y brazales más cortos sin muñecas/codos. Codos delante del cuerpo y arma/manos desplazados juntos, con margen gradual al alzar. Parámetros editables; orientación y mecánicas conservadas.
