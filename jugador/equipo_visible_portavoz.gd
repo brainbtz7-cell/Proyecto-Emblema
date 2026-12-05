@@ -20,6 +20,15 @@ func aplicar(piezas: Array[PiezaArmadura]) -> void:
 		if grupo == null:continue
 		montadas[id] = grupo
 		_escenas[id] = deseadas[id].visual_portavoz
+	var ocultadas := PackedStringArray()
+	for id: String in montadas:
+		ocultadas.append_array(deseadas[id].partes_reemplazadas_portavoz)
+	for malla: MeshInstance3D in esqueleto.find_children("*","MeshInstance3D",true,false):
+		if is_ancestor_of(malla):continue
+		if not malla.name in ocultadas and not malla.has_meta("ropa_base_visible"):continue
+		# El metadato viaja con la copia del retrato/arena y conserva su visibilidad original.
+		if not malla.has_meta("ropa_base_visible"):malla.set_meta("ropa_base_visible",malla.visible)
+		malla.visible = bool(malla.get_meta("ropa_base_visible")) and not malla.name in ocultadas
 
 func _montar(pieza: PiezaArmadura) -> Node3D:
 	var instancia := pieza.visual_portavoz.instantiate()

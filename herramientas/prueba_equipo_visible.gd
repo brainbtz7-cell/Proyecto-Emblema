@@ -78,6 +78,10 @@ func correr() -> void:
 	await cuadros()
 	var figura := jugador.get_node("Modelo") as FiguraPortavoz
 	verificar(figura.equipo_visible.montadas.keys()==["tutorial_piece"],"inicio muestra sólo el torso realmente equipado")
+	var tirante: MeshInstance3D = figura.esqueleto.find_children("Equipo_Tahalí diagonal","MeshInstance3D",true,false)[0]
+	verificar(not tirante.visible,"peto sustituye el tirante base por su versión ajustada")
+	var hebilla: MeshInstance3D = figura.esqueleto.find_children("Equipo_Hebilla circular pecho","MeshInstance3D",true,false)[0]
+	verificar(not hebilla.visible,"peto sustituye la hebilla base superpuesta")
 	verificar(not jugador.equipo.equipar("no_existe",2) and figura.equipo_visible.montadas.size()==1,"objeto inválido no cambia la apariencia")
 	for id: String in ["brazales_sencillos","protector_cola","casco_sencillo"]:
 		jugador.equipo.recibir(id)
@@ -93,6 +97,16 @@ func correr() -> void:
 	await cuadros()
 	var retrato := inventario.retrato.modelo as FiguraPortavoz
 	verificar(retrato!=figura and retrato.equipo_visible.montadas.size()==4,"inventario muestra las cuatro piezas en su copia")
+	var tirante_retrato: MeshInstance3D = retrato.esqueleto.find_children("Equipo_Tahalí diagonal","MeshInstance3D",true,false)[0]
+	var sin_torso := EquipoJugador.new()
+	sin_torso.retirar("torso")
+	retrato.mostrar_equipo(sin_torso)
+	verificar(tirante_retrato.visible and not tirante.visible,"quitar peto en una copia restituye sólo su tirante")
+	var hebilla_retrato: MeshInstance3D = retrato.esqueleto.find_children("Equipo_Hebilla circular pecho","MeshInstance3D",true,false)[0]
+	verificar(hebilla_retrato.visible and not hebilla.visible,"quitar peto restituye sólo la hebilla de esa copia")
+	retrato.mostrar_equipo(jugador.equipo)
+	var vendas := figura.esqueleto.find_children("Equipo_Venda tejida muneca*","MeshInstance3D",true,false)
+	verificar(vendas.size()==2 and vendas.all(func(v: MeshInstance3D) -> bool: return not v.visible),"brazales sustituyen las dos vendas superpuestas")
 	for id: String in jugador.equipo.equipados.values():
 		var original := mallas(figura,id)[0]
 		var copia := mallas(retrato,id)[0]
@@ -101,6 +115,7 @@ func correr() -> void:
 	inventario._retirar()
 	await cuadros()
 	verificar(not figura.equipo_visible.montadas.has("brazales_sencillos") and not retrato.equipo_visible.montadas.has("brazales_sencillos"),"Quitar actualiza mundo y retrato sin reabrir")
+	verificar(vendas.all(func(v: MeshInstance3D) -> bool: return v.visible),"quitar brazales restituye las vendas originales")
 	verificar(jugador.equipo.propiedad.brazales_sencillos==1,"quitar conserva propiedad")
 	inventario._id_elegido = "brazales_sencillos"
 	inventario._equipar()
@@ -141,11 +156,14 @@ func correr() -> void:
 	verificar(brazo_antes.distance_to(centro(puntos_deformados(brazos,figura.esqueleto)))>.01,"brazales se deforman con el brazo")
 	figura.esqueleto.set_bone_pose_rotation(antebrazo,giro)
 	var cola := mallas(figura,"protector_cola")[0]
-	var cola_antes := centro(puntos_deformados(cola,figura.esqueleto))
+	var cola_antes := puntos_deformados(cola,figura.esqueleto)
 	var tramo := figura.esqueleto.find_bone("Cola2")
 	var giro_cola := figura.esqueleto.get_bone_pose_rotation(tramo)
 	figura.esqueleto.set_bone_pose_rotation(tramo,giro_cola*Quaternion(Vector3.UP,.4))
-	verificar(cola_antes.distance_to(centro(puntos_deformados(cola,figura.esqueleto)))>.005,"protector acompaña la articulación de cola")
+	var cola_despues := puntos_deformados(cola,figura.esqueleto)
+	var desplazamiento := 0.0
+	for i in cola_antes.size():desplazamiento = maxf(desplazamiento,cola_antes[i].distance_to(cola_despues[i]))
+	verificar(desplazamiento>.005,"protector acompaña la articulación de cola")
 	figura.esqueleto.set_bone_pose_rotation(tramo,giro_cola)
 	var arma: ArmaDelGuerrero
 	for hijo in figura.get_node("Inclinacion/Giro/Torso").get_children():
@@ -167,6 +185,8 @@ func correr() -> void:
 	verificar(figura.equipo_visible.montadas.size()==4,"nadar mantiene las cuatro piezas")
 	for ranura: String in EquipoJugador.RANURAS:jugador.equipo.retirar(ranura)
 	verificar(figura.equipo_visible.get_child_count()==0 and figura.equipo_visible.montadas.is_empty(),"retirar todo libera montajes y deja el modelo base")
+	verificar(tirante.visible and vendas.all(func(v: MeshInstance3D) -> bool: return v.visible),"retirar todo devuelve la ropa base completa")
+	verificar(hebilla.visible,"retirar todo devuelve la hebilla original")
 	verificar(figura.find_children("*","CollisionObject3D",true,false).is_empty(),"equipo no añade colisiones")
 	inventario.retrato.limpiar()
 	mundo.queue_free()

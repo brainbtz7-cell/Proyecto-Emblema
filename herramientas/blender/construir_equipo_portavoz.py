@@ -22,7 +22,17 @@ for o in list(raiz.children_recursive):
         global_previa=o.matrix_world.copy();o.parent=rig;o.matrix_world=global_previa
 matriz=raiz.matrix_world.inverted()@cuerpo.matrix_world
 vertices_cuerpo=[matriz@v.co for v in cuerpo.data.vertices]
-bvh=BVHTree.FromPolygons(vertices_cuerpo,[tuple(p.vertices) for p in cuerpo.data.polygons],all_triangles=False)
+cuerpo.data.calc_loop_triangles()
+triangulos=[tuple(t.vertices) for t in cuerpo.data.loop_triangles]
+bvh=BVHTree.FromPolygons(vertices_cuerpo,triangulos,all_triangles=True)
+# La cobertura se ajusta también a escamas y crestas, no sólo a la piel interior.
+vs_cobertura=[];fs_cobertura=[]
+for o in raiz.children_recursive:
+    if o.type!='MESH' or o.name.startswith('Equipo_') or o.name=='Acabado2_Lazo de lino':continue
+    m=raiz.matrix_world.inverted()@o.matrix_world;inicio=len(vs_cobertura)
+    vs_cobertura.extend(m@v.co for v in o.data.vertices)
+    fs_cobertura.extend(tuple(inicio+i for i in p.vertices) for p in o.data.polygons)
+cobertura=BVHTree.FromPolygons(vs_cobertura,fs_cobertura,all_triangles=False)
 coleccion=bpy.data.collections.new('Primer conjunto desmontable');bpy.context.scene.collection.children.link(coleccion)
 piezas={id:[] for id in ['tutorial_piece','casco_sencillo','brazales_sencillos','protector_cola']}
 
@@ -41,38 +51,68 @@ bronce=material('Remaches apagados',c['remaches'],.55)
 
 def pesos_cuerpo(p):
     q,n,indice,_=bvh.find_nearest(p)
-    indices=cuerpo.data.polygons[indice].vertices
-    vertice=min(indices,key=lambda i:(vertices_cuerpo[i]-q).length_squared)
-    return [(cuerpo.vertex_groups[g.group].name,g.weight) for g in cuerpo.data.vertices[vertice].groups]
+    indices=triangulos[indice];a,b,z=[vertices_cuerpo[i] for i in indices]
+    u,v,w=b-a,z-a,q-a;uu,uv,vv,wu,wv=u.dot(u),u.dot(v),v.dot(v),w.dot(u),w.dot(v)
+    denominador=uu*vv-uv*uv
+    bv=(vv*wu-uv*wv)/denominador if abs(denominador)>1e-12 else 0
+    bw=(uu*wv-uv*wu)/denominador if abs(denominador)>1e-12 else 0
+    factores=[max(0,1-bv-bw),max(0,bv),max(0,bw)];pesos={}
+    for i,f in zip(indices,factores):
+        for g in cuerpo.data.vertices[i].groups:
+            nombre=cuerpo.vertex_groups[g.group].name;pesos[nombre]=pesos.get(nombre,0)+g.weight*f
+    elegidos=sorted(pesos.items(),key=lambda p:-p[1])[:4];suma=sum(w for _,w in elegidos)
+    return [(n,w/suma) for n,w in elegidos if w>1e-8]
 
 
-def malla(nombre,vs,fs,mat,id,hueso=None,espesor=.015):
+def malla(nombre,vs,fs,mat,id,hueso=None,espesor=None,ribete=None,indices_ribete=None):
     # Orientar cada cara según la piel evita interiores oscuros en superficies abiertas.
     caras=[]
     for cara in fs:
         a,b,z=[Vector(vs[i]) for i in cara[:3]];normal=(b-a).cross(z-a)
         _,n,_,_=bvh.find_nearest((a+b+z)/3)
         caras.append(tuple(reversed(cara)) if normal.dot(n)<0 else cara)
+    if id=='protector_cola':
+        # Espesor por la normal de la piel: evita ingletes que se cruzan en los bordes de cola.
+        vs=list(vs);cantidad=len(vs);originales=list(caras);aristas={};ribetes=set(indices_ribete or [])
+        for p in list(vs):
+            _,n,_,_=bvh.find_nearest(p);vs.append(Vector(p)-n*c['espesor_prenda'])
+        for i,cara in enumerate(originales):
+            if i in ribetes:ribetes.add(len(caras))
+            caras.append(tuple(j+cantidad for j in reversed(cara)))
+            for a,b in zip(cara,cara[1:]+cara[:1]):
+                aristas.setdefault(tuple(sorted((a,b))),[]).append((a,b,i))
+        for lista in aristas.values():
+            if len(lista)!=1:continue
+            a,b,i=lista[0]
+            if i in ribetes:ribetes.add(len(caras))
+            caras.append((a,a+cantidad,b+cantidad,b))
+        indices_ribete=ribetes;espesor=0
     datos=bpy.data.meshes.new(nombre);datos.from_pydata(vs,[],caras);datos.update()
     o=bpy.data.objects.new(nombre,datos);coleccion.objects.link(o);o.parent=rig;o.data.materials.append(mat)
+    if ribete is not None:
+        datos.materials.append(ribete)
+        for p in datos.polygons:p.material_index=1 if p.index in indices_ribete else 0
     for n in rig.data.bones:o.vertex_groups.new(name=n.name)
     for v in o.data.vertices:
         pesos=[(hueso,1)] if hueso else pesos_cuerpo(v.co)
         for n,p in pesos:o.vertex_groups[n].add([v.index],p,'REPLACE')
+    if espesor is None:espesor=c['espesor_prenda']
     if espesor:
         mod=o.modifiers.new('Espesor de prenda','SOLIDIFY');mod.thickness=espesor;mod.offset=0
+        # Las esquinas agudas de las placas de cola no deben amplificar el grosor.
+        mod.use_even_offset=id!='protector_cola';mod.use_quality_normals=True;mod.thickness_clamp=.5
         bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.modifier_apply(modifier=mod.name);o.select_set(False)
     mod=o.modifiers.new('Seguir rig Portavoz','ARMATURE');mod.object=rig
     piezas[id].append(o);return o
 
 
-def proyectar(origen,direccion,distancia=4):
-    p,n,_,_=bvh.ray_cast(Vector(origen),Vector(direccion),distancia)
-    return None if p is None else p+n*c['separacion_piel']
+def proyectar(origen,direccion,distancia=4,piel=False,separacion=None):
+    p,n,_,_=(bvh if piel else cobertura).ray_cast(Vector(origen),Vector(direccion),distancia)
+    return None if p is None else p+n*(c['separacion_piel'] if separacion is None else separacion)
 
 
-def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None):
-    vs=[];indices={};fs=[]
+def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribete='filas'):
+    vs=[];indices={};fs=[];ribetes=set()
     for i in range(filas):
         for j in range(columnas):
             p=funcion(i/(filas-1),j/(columnas-1))
@@ -80,11 +120,15 @@ def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None):
     for i in range(filas-1):
         for j in range(columnas-1):
             cuad=[(i,j),(i,j+1),(i+1,j+1),(i+1,j)]
-            if all(p in indices for p in cuad):fs.append(tuple(indices[p] for p in cuad))
-    if fs:return malla(nombre,vs,fs,mat,id,hueso)
+            if all(p in indices for p in cuad):
+                if (eje_ribete=='filas' and i in [0,filas-2]) or (eje_ribete=='columnas' and j in [0,columnas-2]):ribetes.add(len(fs))
+                fs.append(tuple(indices[p] for p in cuad))
+    if fs:return malla(nombre,vs,fs,mat,id,hueso,ribete=ribete,indices_ribete=ribetes)
 
 
 def remache(nombre,p,id,hueso=None):
+    _,n,_,_=cobertura.find_nearest(p)
+    p=p+n*(c['radio_remache']+c['espesor_prenda']*.5+.003)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=10,ring_count=6,radius=c['radio_remache'],location=p)
     o=bpy.context.object;vs=[o.matrix_world@v.co for v in o.data.vertices];fs=[tuple(p.vertices) for p in o.data.polygons]
     bpy.data.objects.remove(o,do_unlink=True)
@@ -98,45 +142,89 @@ for lado,sufijo in [(-1,'Derecho'),(1,'Izquierdo')]:
     def superficie(t,u):
         centro=a.lerp(z,.24+t*.53);angulo=(u-.5)*math.radians(130);n=frente*math.cos(angulo)+lateral*math.sin(angulo)
         return proyectar(centro+n*.65,-n,1.2)
-    rejilla('Brazal '+sufijo,6,11,superficie,hierro,'brazales_sencillos',hueso)
-    for t0 in [0,.88]:
-        rejilla('Ribete brazal '+sufijo,2,11,lambda t,u:superficie(t0+t*.12,u),cuero,'brazales_sencillos',hueso)
+    rejilla('Brazal '+sufijo,13,21,superficie,hierro,'brazales_sencillos',ribete=cuero)
     for t in [.12,.86]:
         p=superficie(t,.5)
-        if p is not None:remache('Remache brazal',p+frente*.012,'brazales_sencillos',hueso)
+        if p is not None:remache('Remache brazal',p,'brazales_sencillos')
 
 # Cola: placas laterales articuladas; aleta, espinas y articulaciones quedan libres.
 for indice in c['tramos_cola']:
     hueso='Cola'+str(indice);b=rig.data.bones[hueso];a,z=b.head_local,b.tail_local;e=(z-a).normalized()
     arriba=Vector((0,0,1));arriba=(arriba-e*arriba.dot(e)).normalized();lateral=e.cross(arriba).normalized()
     for lado in [-1,1]:
-        def superficie(t,u):
-            centro=a.lerp(z,.18+t*.62);angulo=lado*math.pi*.5+(u-.5)*math.radians(65);n=arriba*math.cos(angulo)+lateral*math.sin(angulo)
-            p=proyectar(centro+n*.75,-n,1.5)
-            if p is None or (p-centro).length>.50:return None
-            if sum(w for n,w in pesos_cuerpo(p) if n.startswith('Cola'))<.45:return None
-            return p
-        rejilla('Lamina cola %d %d'%(indice,lado),5,7,superficie,hierro,'protector_cola',hueso)
-        for t0 in [0,.88]:rejilla('Cuero cola',2,7,lambda t,u:superficie(t0+t*.12,u),cuero,'protector_cola',hueso)
+        # Huellas disjuntas de la propia piel: no puentear dos tramos cercanos con rayos.
+        vs=[];fs=[];mapa={};ribetes=set()
+        for tri in triangulos:
+            q=sum((vertices_cuerpo[i] for i in tri),Vector())/3
+            t=(q-a).dot(e)/(z-a).length
+            if not .22<t<.78:continue
+            pesos=pesos_cuerpo(q)
+            if max(pesos,key=lambda p:p[1])[0]!=hueso:continue
+            n=q-(a+e*(q-a).dot(e));angulo=math.atan2(n.dot(lateral),n.dot(arriba))
+            if abs(angulo-lado*math.pi*.5)>math.radians(30):continue
+            cara=[]
+            for i in tri:
+                if i not in mapa:
+                    normal=matriz.to_3x3().inverted().transposed()@cuerpo.data.vertices[i].normal
+                    mapa[i]=len(vs);vs.append(vertices_cuerpo[i]+normal.normalized()*c['separacion_piel'])
+                cara.append(mapa[i])
+            if t<.29 or t>.71:ribetes.add(len(fs))
+            fs.append(tuple(cara))
+        if fs:
+            # El metal sigue el volumen general, sin amplificar pequeñas arrugas de la piel.
+            vecinos=[set() for _ in vs]
+            for cara in fs:
+                for i in cara:vecinos[i].update(j for j in cara if j!=i)
+            for _ in range(8):
+                vs=[p.lerp(sum((vs[j] for j in vecinos[i]),Vector())/len(vecinos[i]),.45) if vecinos[i] else p for i,p in enumerate(vs)]
+            for i,p in enumerate(vs):
+                q,n,_,_=bvh.find_nearest(p)
+                if (p-q).dot(n)<.026:vs[i]=q+n*.030
+            malla('Lamina cola %d %d'%(indice,lado),vs,fs,hierro,'protector_cola',ribete=cuero,indices_ribete=ribetes)
 
-# Torso ligero: paneles sobre la piel y por debajo del tirante que ya lleva el modelo.
+# Torso ligero: paneles sobre la piel; el tirante se ajusta después a su superficie.
 for atras in [False,True]:
     def superficie(t,u):
         altura=2.19+t*.88;ancho=.48+.10*suave(2.40,3.0,altura);x=(u-.5)*ancho*2
         return proyectar((x,3 if atras else -3,d.alto(altura)),(0,-1 if atras else 1,0),5)
-    rejilla('Espalda acolchada' if atras else 'Peto de cuero',12,13,superficie,cuero,'tutorial_piece')
-    for u0 in [0,.94]:rejilla('Costura torso',12,2,lambda t,u:superficie(t,u0+u*.06),borde,'tutorial_piece')
+    rejilla('Espalda acolchada' if atras else 'Peto de cuero',25,29,superficie,cuero,'tutorial_piece',ribete=borde,eje_ribete='columnas')
     for u in [.12,.88]:
         p=superficie(.90,u)
-        if p is not None:remache('Remache torso',p+Vector((0,.010 if atras else -.010,0)),'tutorial_piece')
+        if p is not None:remache('Remache torso',p,'tutorial_piece')
+
+# El tirante tiene una versión ajustada al peto; el original se restituye al quitarlo.
+vs_prenda=[];fs_prenda=[]
+for o in piezas['tutorial_piece']:
+    inicio=len(vs_prenda);vs_prenda.extend(v.co.copy() for v in o.data.vertices)
+    fs_prenda.extend(tuple(inicio+i for i in p.vertices) for p in o.data.polygons)
+prenda=BVHTree.FromPolygons(vs_prenda,fs_prenda,all_triangles=False)
+def tirante(t,u):
+    altura=2.20+t*1.10;x=(-.48+t*1.05)*d.p.get('lado_tirante',1)+(u-.5)*.18;z=d.alto(altura)
+    a,n,_,_=cobertura.ray_cast(Vector((x,-3,z)),Vector((0,1,0)),5)
+    b,nb,_,_=prenda.ray_cast(Vector((x,-3,z)),Vector((0,1,0)),5)
+    if a is None:return None
+    if b is not None and b.y<a.y:a,n=b,nb
+    return a+n*(c['separacion_tirante']+c['espesor_prenda']*.5)
+rejilla('Tirante ajustado al peto',51,7,tirante,cuero,'tutorial_piece')
+hebilla=bpy.data.objects['Equipo_Hebilla circular pecho'].copy()
+hebilla.data=hebilla.data.copy();coleccion.objects.link(hebilla);hebilla.name='Hebilla ajustada al peto'
+hebilla.location.y-=c['separacion_hebilla'];piezas['tutorial_piece'].append(hebilla)
 
 # Casco abierto: banda frontal y dos guardas temporales, sin tapar mirada o melena.
-rejilla('Frente casco abierto',3,13,lambda t,u:proyectar(((u-.5)*.49,-3,d.alto(4.145+t*.082)),(0,1,0),4),cuero,'casco_sencillo','Cabeza')
+rejilla('Frente casco abierto',9,25,lambda t,u:proyectar(((u-.5)*.32,-3,d.alto(4.19+t*.075)),(0,1,0),4,piel=True,separacion=c['separacion_casco']),cuero,'casco_sencillo','Cabeza')
 for lado in [-1,1]:
-    rejilla('Guarda temporal '+str(lado),6,6,lambda t,u:proyectar((lado*2,-.40+u*.27,d.alto(4.045+t*.22)),(-lado,0,0),3),hierro,'casco_sencillo','Cabeza')
-for x in [-.19,0,.19]:
-    p=proyectar((x,-3,d.alto(4.19)),(0,1,0),4)
-    if p is not None:remache('Remache casco',p+Vector((0,-.012,0)),'casco_sencillo','Cabeza')
+    def temporal(t,u):
+        p=proyectar((lado*2,-.46+u*.13,d.alto(4.16+t*.115)),(-lado,0,0),3,piel=True,separacion=c['separacion_casco'])
+        if p is None:return None
+        _,n,_,_=bvh.find_nearest(p)
+        return p+n*c['separacion_capas']
+    rejilla('Guarda temporal '+str(lado),13,13,temporal,hierro,'casco_sencillo','Cabeza')
+for x in [-.125,0,.125]:
+    p=proyectar((x,-3,d.alto(4.225)),(0,1,0),4,piel=True,separacion=c['separacion_casco'])
+    if p is not None:remache('Remache casco',p,'casco_sencillo','Cabeza')
+
+for nombres in c['reemplazos'].values():
+    for nombre in nombres:bpy.data.objects[nombre].hide_render=True
 
 FUENTE.mkdir(parents=True,exist_ok=True);MODELOS.mkdir(parents=True,exist_ok=True)
 registros=[]

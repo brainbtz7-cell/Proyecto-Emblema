@@ -4,22 +4,22 @@
   "modelos": [
     {
       "id": "tutorial_piece",
-      "vertices": 1024,
+      "vertices": 7030,
       "huesos": 24
     },
     {
       "id": "casco_sencillo",
-      "vertices": 342,
+      "vertices": 886,
       "huesos": 24
     },
     {
       "id": "brazales_sencillos",
-      "vertices": 648,
+      "vertices": 1300,
       "huesos": 24
     },
     {
       "id": "protector_cola",
-      "vertices": 756,
+      "vertices": 2838,
       "huesos": 24
     }
   ]

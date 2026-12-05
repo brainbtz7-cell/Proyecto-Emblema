@@ -8,6 +8,8 @@ extends Resource
 @export var icono: Texture2D
 ## Apariencia provisional para el rig del Portavoz; sin apariencia asignada la pieza conserva sus reglas.
 @export var visual_portavoz: PackedScene
+## Partes de ropa base sustituidas por esta apariencia; se restituyen al quitarla.
+@export var partes_reemplazadas_portavoz := PackedStringArray()
 ## Descripción breve de esta pieza.
 @export_multiline var descripcion := ""
 ## Dónde se obtiene; visible al consultar la pieza en el inventario.

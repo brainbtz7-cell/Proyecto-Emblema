@@ -10,5 +10,6 @@ ranura = "brazos"
 defensa = 1
 icono = ExtResource("2_icono")
 visual_portavoz = ExtResource("3_visual")
+partes_reemplazadas_portavoz = PackedStringArray("Equipo_Venda tejida muneca -1", "Equipo_Venda tejida muneca 1")
 descripcion = "Brazales del primer equipo costero."
 obtencion = "Cofre de Marismas. Su llave se obtiene al entregar «Levanta las defensas»."

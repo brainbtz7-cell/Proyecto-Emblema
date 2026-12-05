@@ -10,5 +10,6 @@ ranura = "torso"
 defensa = 1
 icono = ExtResource("2_icono")
 visual_portavoz = ExtResource("3_visual")
+partes_reemplazadas_portavoz = PackedStringArray("Equipo_Tahalí diagonal", "Equipo_Hebilla circular pecho")
 descripcion = "Protección de torso con la que comenzaste la aventura."
 obtencion = "Equipo inicial del personaje."

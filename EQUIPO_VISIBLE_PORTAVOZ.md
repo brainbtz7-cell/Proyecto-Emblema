@@ -10,7 +10,7 @@ Al continuar una partida anterior se reconstruye la apariencia desde sus ranuras
 
 | Pieza existente | Apariencia provisional | Obtención conservada |
 | --- | --- | --- |
-| Protección sencilla | Peto y espalda de cuero, bajo el tirante del modelo. | Torso inicial. |
+| Protección sencilla | Peto y espalda de cuero con tirante y hebilla ajustados por encima. | Torso inicial. |
 | Brazales sencillos | Guardas delanteras de metal mate con cuero y remaches, libres de codos/manos/aletas. | Cofre de Marismas con la llave de Levanta las defensas. |
 | Protector de cola | Placas laterales separadas en tres tramos; deja libres la aleta, espinas y patas. | Entrega de Equipo para sobrevivir. |
 | Casco sencillo | Frente y guardas temporales abiertas; ojos, rostro y melena visibles. | Entrega de Pesca bajo asedio. |
@@ -27,7 +27,7 @@ Cada pieza sigue aportando +1 Defensa por su ficha, +4 al completar el conjunto,
 
 FiguraPortavoz conserva un listado visual copiable de recursos equipados. Retrato y arena reconstruyen sus montajes sobre sus propios huesos; no se conectan a señales ni modifican el equipo del jugador original. El retrato actualiza su montaje al pulsar Equipar/Quitar y vuelve a encuadrar la copia. Los materiales/mallas importados se reutilizan sin mutarlos; las pieles de cada montaje son independientes.
 
-No se añaden cuerpos físicos, bloqueos, velocidades, reglas de daño ni acciones de combate. Las cuatro armas y sus empuñaduras conservan el sistema existente. La ropa base sigue formando parte del modelo aprobado; retirar todas las armaduras muestra esa misma apariencia.
+No se añaden cuerpos físicos, bloqueos, velocidades, reglas de daño ni acciones de combate. Las cuatro armas y sus empuñaduras conservan el sistema existente. `partes_reemplazadas_portavoz` permite declarar qué ropa original sustituye una pieza: el peto oculta el tirante/hebilla originales y los brazales ocultan las vendas de muñeca. Retirarlos restituye su visibilidad original en cada copia, sin modificar el modelo base.
 
 ## Fuentes y edición
 
@@ -36,16 +36,23 @@ No se añaden cuerpos físicos, bloqueos, velocidades, reglas de daño ni accion
 - Paleta, separación de piel, remaches y tramos de cola: `arte_fuente/equipo_portavoz/primer_conjunto.json`. La procedencia registra el SHA-256 de la fuente base y cantidades.
 - Archivos de juego: cuatro GLB de `objetos/modelos/armaduras/portavoz/`, asignados desde las cuatro fichas existentes de `objetos/armaduras/`.
 
-Los paneles de torso transfieren los pesos de la superficie próxima. Casco, brazales y segmentos de cola se articulan con Cabeza, Antebrazo y Cola respectivamente. El rig de referencia tiene los mismos 24 huesos. Las cuatro piezas suman **2770 vértices de fuente**, agrupadas en una malla por objeto de equipo; el importador puede duplicar vértices para sus normales/materiales.
+Torso, brazales y cola interpolan los pesos de la piel próxima; el casco sigue Cabeza. El rig de referencia tiene los mismos 24 huesos. Las cuatro piezas suman **12054 vértices de fuente**, agrupadas en una malla por objeto de equipo; el importador puede duplicar vértices para sus normales/materiales.
+
+## Corrección de superficies · 05/12/2026
+
+Se conserva la orientación. Los ribetes pasan a ser caras de la misma superficie que las placas, evitando mallas coplanares duplicadas. Peto, casco y brazales tienen ajuste a la anatomía exterior y remaches separados. El tirante/hebilla del peto sustituyen sus versiones originales para no atravesarse. Las placas de cola usan huellas separadas sobre la piel, suavizadas, con espesor interior controlado: se eliminan los picos del engrosado en esquinas agudas.
+
+Separación de piel/capas, espesor, ajustes de casco/tirante/hebilla y nombres de ropa sustituida están en el JSON de construcción. La lista de sustitución utilizada por el juego también está en las fichas `.tres`. Son cambios visuales; no cambian ranuras, Defensa, obtención ni formato de guardado.
 
 ## Verificación y límites
 
-- **52 comprobaciones nuevas** de equipo visible: propiedad, equipar/quitar, restauración, datos inválidos, cuatro ranuras, enlaces, deformación y escala, retrato vivo, independencia de pieles/copias, arena real, movimiento de cabeza/brazo/cola, las cuatro poses de cada una de las cuatro armas, nado, retiro y ausencia de colisiones nuevas.
+- **60 comprobaciones** de equipo visible: propiedad, equipar/quitar, restauración, datos inválidos, cuatro ranuras, enlaces, deformación y escala, retrato vivo, independencia de pieles/copias, arena real, movimiento de cabeza/brazo/cola, las cuatro poses de cada una de las cuatro armas, nado, retiro, restitución de prendas originales y ausencia de colisiones nuevas.
 - **53** del Portavoz: cuatro armas/agarres, ataques, marcha, nado, parpadeo y copias.
 - **58** del primer conjunto: obtención por entregas/cofre, interfaz, Defensa, guardar/continuar y premios históricos sin duplicados.
 - **43** de vida/equipo/natación: descanso, equipo, combate, guardado y cruce de agua.
-- Total: **206 comprobaciones sin fallos**. Importación final sin ERROR/WARNING. Movimiento/cámara/agua y encargo Uscita completos sin ventana; persiste QA-03 heredado de cuatro ObjectDB de audio al cerrar esas herramientas históricas.
+- Total: **214 comprobaciones sin fallos**. Además, `herramientas/blender/verificar_superficies_equipo.py` comprueba **361 pares de superficies en reposo, sin cruces** entre cada pieza y el modelo visible o entre sus materiales. Los bordes compartidos legítimos se excluyen del conteo. No es una garantía de separación en cada fotograma de todas las animaciones.
+- Importación final sin ERROR/WARNING. Movimiento/cámara/agua y encargo Uscita completos sin ventana; persiste QA-03 heredado de cuatro ObjectDB de audio al cerrar esas herramientas históricas.
 
-Pruebas con APPDATA y guardados temporales separados; partida personal intacta. Registros en `../EquipoVisible20261205/`. Imágenes inspeccionadas desde frente oblicuo y espalda; la presentación bajo la cámara/luz real queda para revisión jugando del creador. No se afirma una inspección gráfica nueva de Godot ni un presupuesto final de rendimiento. El ajuste artístico fino y posibles contactos en poses extremas siguen sujetos a revisión.
+Pruebas con APPDATA y guardados temporales separados; partida personal intacta. Registros originales en `../EquipoVisible20261205/` y de la corrección en `../EquipoSuperficies20261205/`. Imágenes actualizadas e inspeccionadas desde frente oblicuo y espalda; la presentación bajo la cámara/luz real queda para revisión jugando del creador. No se afirma una inspección gráfica nueva de Godot ni un presupuesto final de rendimiento. El ajuste artístico fino y posibles contactos en poses extremas siguen sujetos a revisión.
 
 No se agregan assets externos ni se publica en GitHub. La herrería/primera receta queda para el siguiente frente, con materiales y coste por acordar; no se implementa una economía por inferencia.

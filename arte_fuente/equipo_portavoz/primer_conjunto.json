@@ -4,7 +4,16 @@
   "metal": "697774",
   "borde": "392d23",
   "remaches": "a08b60",
-  "separacion_piel": 0.027,
+  "separacion_piel": 0.040,
+  "espesor_prenda": 0.008,
+  "separacion_capas": 0.024,
+  "separacion_tirante": 0.032,
+  "separacion_casco": 0.070,
+  "separacion_hebilla": 0.050,
   "radio_remache": 0.015,
-  "tramos_cola": [1,2,3]
+  "tramos_cola": [1,2,3],
+  "reemplazos": {
+    "tutorial_piece": ["Equipo_Tahalí diagonal", "Equipo_Hebilla circular pecho"],
+    "brazales_sencillos": ["Equipo_Venda tejida muneca -1", "Equipo_Venda tejida muneca 1"]
+  }
 }

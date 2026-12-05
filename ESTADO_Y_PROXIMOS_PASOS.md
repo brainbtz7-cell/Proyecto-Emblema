@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Corrección de superficies del equipo · 05/12/2026
+
+Última devolución: orientación correcta, superficies superpuestas. Corregidos ribetes coplanares, ajuste al cuerpo, espesor de cola y cruces con vendas/tirante/hebilla. Las prendas sustituidas se ocultan al equipar y se restituyen al quitar, independientemente en mundo, retrato y arena. Misma orientación, base/rostro, estadísticas, obtención y guardados. Fuente, cuatro GLB y galería actualizados; parámetros de separación editables.
+
+214 comprobaciones Godot y 361 pares de superficies en reposo sin fallos/cruces; deformación y poses verificadas sin ventana. Importación sin ERROR/WARNING y recorrido/encargo completos; QA-03 heredado en herramientas históricas. Renders Blender inspeccionados, sin abrir editor, juego gráfico o depurador. Detalles y límites en EQUIPO_VISIBLE_PORTAVOZ.md. Próximo paso: revisión jugando con Continuar → I → Equipo antes de extender las piezas. Los bloques siguientes conservan antecedentes.
+
 ## Primer conjunto visible · 05/12/2026
 
 El creador autorizó EQ-07. Implementadas apariencias originales provisionales de brazales/cola y torso/casco del conjunto ya obtenible, sin modificar el modelo base, el rostro, estadísticas o recompensas. Se montan sobre los 24 huesos existentes y se actualizan por el mismo EquipoJugador. Retrato vivo y arena con pieles/rig propios; quitar todo deja la ropa base y continuar reconstruye las piezas desde el equipo guardado. Piezas y paleta editables; sin assets externos.
