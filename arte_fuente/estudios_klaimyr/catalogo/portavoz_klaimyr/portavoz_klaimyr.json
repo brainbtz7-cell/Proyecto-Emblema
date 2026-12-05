@@ -1,5 +1,5 @@
 {
-  "revision_visual": 2,
+  "revision_visual": 3,
   "prioridad": "Adaptación del diseño por referencia",
   "referencia": "Portavoz reptiliano en pose T frontal.png",
   "numero_confirmado": 0,
@@ -28,6 +28,6 @@
     "inicio_orbita_z": 4.04,
     "fin_orbita_z": 4.18
   },
-  "acabado": "Rostro triangular por color y placas, escamas suaves, lino; proporciones y hocico corto conservados",
+  "acabado": "Frente y mandíbula por planos, mentón triangular; hocico corto y rig conservados",
   "contrato_rig_pesos": "1e356dc4d56f058a7d4fba2c681de82c43f3b2cfe727131f47c45f638989fb0f"
 }

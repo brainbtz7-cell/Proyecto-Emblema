@@ -51,3 +51,11 @@ Persiste QA-03 heredado: cuatro ObjectDB de audio al cerrar la herramienta hist�
 ## Pendiente de revisión
 
 El creador debe revisar el parecido y los materiales jugando. Estas son adaptaciones originales de sus láminas, no un reemplazo de las referencias aprobadas. Retopología/UV finales, mapas de detalle y pulido de deformaciones siguen pendientes. No se agregaron assets externos ni se publicó en GitHub.
+
+## Corrección del rostro redondo · 05/12/2026
+
+Devolución del creador: los tres modelos mejoraron, pero el Portavoz seguía demasiado redondo. La revisión 3 modifica la geometría facial: frente y hocico con planos y biseles, laterales de mandíbula en diagonal y mentón más estrecho y definido. No se estira el hocico. Se reapoyan las escamas sobre la nueva superficie para mantener su relieve y se conservan las narinas visibles. Ojos, melena, cuerpo, rig y lógica de juego se conservan.
+
+El ajuste está en `herramientas/blender/rostro_angular_portavoz.py`, llamado por el mismo acabado existente. Intensidad, contorno por altura, planos anteriores, bisel y punta del mentón son editables en `acabado_portavoz.json`, bloque `rostro_angular`. Sus coordenadas corresponden a la anatomía de fuente, antes de la escala de importación. Repetir el generador parte del respaldo de posiciones de Blender, sin acumular estrechamientos. Se exportan el nativo y ambos GLB habituales.
+
+La galería conserva una comparación antes/después con igual encuadre e iluminación de estudio. Las otras dos especies y sus imágenes no se modifican. Verificación sin ventanas: 50 comprobaciones del Portavoz, importación sin ERROR/WARNING y regresiones de movimiento/agua y encargo completadas; QA-03 heredado sólo al cerrar el encargo. Comparación de geometría: ojos idénticos y error 0 fuera de la región facial; matrices de los 24 huesos y pesos conservados. Registros y respaldo de esta corrección en `../RostroAngularPortavoz20261204/` (la carpeta conserva la fecha de inicio de la revisión).

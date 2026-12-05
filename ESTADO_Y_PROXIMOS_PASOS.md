@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Portavoz · rostro angular · 05/12/2026
+
+Última devolución: fauna mejorada, rostro del Portavoz todavía redondo. Revisión 3 de su geometría con frente/hocico por planos, mandíbula diagonal y mentón más estrecho, conservando hocico corto, ojos, melena y rig. Configuración `rostro_angular` dentro de acabado_portavoz.json, nativo y ambos GLB actualizados. Los otros modelos no cambian. Comparación antes/después en la galería de REFINADO_FAUNA_Y_PORTAVOZ.md. 50 comprobaciones sin fallos, importación sin ERROR/WARNING, movimiento/agua y encargo completos; QA-03 heredado al cerrar este último. Verificación sin ventanas y renders Blender en segundo plano. Próximo paso: revisión jugando del contorno facial, con Jugar_Proyecto_Emblema.cmd → Continuar.
+
 Actualizado: 2026-12-04. Frente más reciente: Uscita, Escarión y Portavoz por referencia en REFINADO_FAUNA_Y_PORTAVOZ.md. Acceso único con rocas bajas en CIERRE_ACCESO_JUNCO.md. Arena/fachadas/barcas en ARENA_FACHADAS_Y_BARCAS.md. Riberas/Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
 
 ## Uscita, Escarión y Portavoz · 04/12/2026

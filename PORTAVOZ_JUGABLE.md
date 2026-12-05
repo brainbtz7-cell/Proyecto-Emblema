@@ -56,3 +56,7 @@ Pedido nuevo del creador para todos los Klaimyr, incluido el protagonista. Se ac
 ## Acabado por referencia · 04/12/2026
 
 Revisados color facial, escamas, cejas/labio, hombros/rodillas, hebilla y lino desde la lámina frontal aprobada. Se mantienen silueta, altura, ancho, hocico corto, 24 huesos y pesos. Acabado localizado y repetible en `refinar_portavoz_actual.py`, parámetros en `arte_fuente/estudios_klaimyr/acabado_portavoz.json`, integrado también al generador de base. GLB jugable y estático actualizados. 50 comprobaciones funcionales y comparación exacta de matrices con el respaldo, sin ventana. Imágenes de estudio Blender, alcance y pendientes en **REFINADO_FAUNA_Y_PORTAVOZ.md**.
+
+## Rostro más angular · 05/12/2026
+
+La devolución posterior pide reducir la redondez. Se ajusta la geometría de frente/hocico/mandíbula y mentón mediante planos y contorno por altura, conservando hocico corto, ojos, melena y rig. Escamas reapoyadas y parámetros localizados editables; ambas exportaciones actualizadas. La galería muestra antes/después. 50 comprobaciones, matrices y pesos conservados, sin abrir editor ni depurador. Detalle en la corrección del 05/12 de **REFINADO_FAUNA_Y_PORTAVOZ.md**.

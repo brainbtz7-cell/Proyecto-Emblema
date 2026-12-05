@@ -6,6 +6,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from direccion_klaimyr import Direccion, rgb
 from hocicos_klaimyr import altura_original, suave
+from rostro_angular_portavoz import transformar as angularizar
 
 RAIZ=Path(__file__).resolve().parents[2]
 FUENTE=RAIZ/'arte_fuente/estudios_klaimyr/catalogo/portavoz_klaimyr/portavoz_klaimyr.blend'
@@ -45,7 +46,7 @@ def construir():
         if y<-.25 and 2.15<altura<3.10 and abs(x)<.48:
             peso=(1-suave(.30,.48,abs(x)))*suave(2.15,2.32,altura)*(1-suave(2.90,3.10,altura))
             p.y-=c['relieve_abdomen']*peso*(.55+.45*math.cos((altura-2.15)*math.tau*3))
-        return p
+        return angularizar(p,d,c)
     for o in [cuerpo,escamas]:
         original(o);m=matriz(o);inversa=m.inverted()
         for v in o.data.vertices:v.co=inversa@relieve(m@v.co)
@@ -90,6 +91,18 @@ def construir():
         bm.to_mesh(escamas.data);bm.free();escamas.data.update();escamas['casquetes_sin_reversos']=True
     vertices=[matriz(cuerpo)@v.co for v in cuerpo.data.vertices];caras=[tuple(p.vertices) for p in cuerpo.data.polygons]
     bvh=BVHTree.FromPolygons(vertices,caras,all_triangles=False)
+    # Las placas mantienen su separación de la piel después de aplanar el hocico.
+    cuerpo_original=cuerpo.data.attributes['Posicion_antes_acabado_2']
+    bvh_original=BVHTree.FromPolygons([matriz(cuerpo)@a.vector for a in cuerpo_original.data],caras,all_triangles=False)
+    me=matriz(escamas);inversa=me.inverted();fuente=escamas.data.attributes['Posicion_antes_acabado_2']
+    for v,a in zip(escamas.data.vertices,fuente.data):
+        p=me@a.vector;altura=altura_original(p.z,d)
+        if not (3.45<altura<4.30 and p.y<-.25):continue
+        previo,n,_,_=bvh_original.find_nearest(p)
+        separacion=max(.002,min(.012,(p-previo).dot(n)))
+        apoyo,n,_,distancia=bvh.find_nearest(me@v.co)
+        if distancia<.10:v.co=inversa@(apoyo+n*separacion)
+    escamas.data.update()
     me=matriz(escamas);normal_local=me.to_3x3().transposed();normales=[]
     for p in escamas.data.polygons:
         centro=sum((me@escamas.data.vertices[i].co for i in p.vertices),Vector())/len(p.vertices)
@@ -110,6 +123,10 @@ def construir():
         return None if p is None else p+n*.008
     # Placas pequeñas con punta: definen cejas y pómulos sin ensanchar el cráneo.
     naranja=material('Placa facial naranja',c['escama_luz']);oscuro=material('Borde facial tostado','8e4928')
+    for lado in [-1,1]:
+        contorno=[(lado*.080,3.883),(lado*.091,3.899),(lado*.109,3.892),(lado*.099,3.878)]
+        vs=[proyectar(x,z) for x,z in contorno]
+        if all(v is not None for v in vs):pieza('Narina definida '+str(lado),vs,[(0,1,2,3)],oscuro,'Cabeza')
     for lado in [-1,1]:
         for i in range(3):
             x=lado*(.11+i*.055);z=4.10+i*.025
@@ -146,7 +163,7 @@ def construir():
     bpy.ops.export_scene.gltf(filepath=str(RAIZ/'personajes/modelos/klaimyr/portavoz_jugable.glb'),**opciones)
     rig.select_set(False)
     bpy.ops.export_scene.gltf(filepath=str(RAIZ/'personajes/modelos/klaimyr/catalogo/portavoz_klaimyr.glb'),**{**opciones,'export_apply':True,'export_skins':False})
-    ruta=FUENTE.with_suffix('.json');datos=json.loads(ruta.read_text(encoding='utf-8'));datos.update(revision_visual=2,acabado='Rostro triangular por color y placas, escamas suaves, lino; proporciones y hocico corto conservados',contrato_rig_pesos=contrato)
+    ruta=FUENTE.with_suffix('.json');datos=json.loads(ruta.read_text(encoding='utf-8'));datos.update(revision_visual=c['revision'],acabado='Frente y mandíbula por planos, mentón triangular; hocico corto y rig conservados',contrato_rig_pesos=contrato)
     ruta.write_text(json.dumps(datos,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('ACABADO_PORTAVOZ_OK',len(rig.data.bones),contrato,flush=True)
 

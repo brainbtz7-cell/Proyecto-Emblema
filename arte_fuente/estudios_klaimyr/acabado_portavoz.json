@@ -1,6 +1,6 @@
 {
-  "descripcion": "Acabado visual del Portavoz; no altera proporciones aprobadas, hocico corto, rig ni reglas.",
-  "revision": 2,
+  "descripcion": "Acabado del Portavoz: rostro angular localizado, hocico corto y rig conservados.",
+  "revision": 3,
   "piel": "cf692c",
   "escama_luz": "d77332",
   "escama_sombra": "c2632b",
@@ -10,5 +10,14 @@
   "relieve_abdomen": 0.018,
   "suavizado_normales_escamas": 0.68,
   "rugosidad_piel": 0.72,
-  "rugosidad_ojo": 0.38
+  "rugosidad_ojo": 0.38,
+  "rostro_angular": {
+    "intensidad": 0.93,
+    "ancho_por_altura": [[3.44,0.085],[3.55,0.105],[3.67,0.155],[3.80,0.235],[3.96,0.300],[4.06,0.320],[4.15,0.270],[4.25,0.160],[4.34,0.08]],
+    "frente_por_altura": [[3.44,-0.77],[3.57,-0.85],[3.72,-0.925],[3.84,-0.940],[3.93,-0.885],[3.99,-0.740],[4.10,-0.590],[4.22,-0.465],[4.34,-0.31]],
+    "pendiente_frente": 0.28,
+    "pendiente_bisel": 0.90,
+    "origen_bisel": 0.13,
+    "punta_menton": 0.045
+  }
 }
