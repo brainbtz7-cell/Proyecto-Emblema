@@ -96,3 +96,24 @@ El usuario pidió que el HUD no fuera feo y eligió el estilo "minimalista pixel
 Pixelify Sans y marcos pixel art; ver `LEEME.md`, sección "Interfaz". Si tocás
 pantallas, usá tamaños de letra múltiplos de 20 y los estilos del tema en vez de
 fuentes o cajas propias.
+
+## Los 10 repos del reel — 5/12/2026 (Claude)
+
+La persona pidió usar los 10 repos de un reel. Quedaron 8 integrados y unidos a
+`main`; la tabla completa está en `LEEME.md`, sección "Los 10 repos del reel", y
+las trampas en `TRASPASO.md`.
+
+- Complementos nativos en `addons/`: Effekseer (golpe y guardia en
+  `efectos/gestos_de_combate.gd`), Terrain3D y Voxel Tools. Solo traen binarios
+  de escritorio. Si Godot no abre una escena, revisá primero que estén.
+- Zona nueva **Praderas de Piedra** (`mundo/praderas/`): se llega por el poste
+  `PasoAPraderas` al norte de Albor (`mundo/paso_entre_zonas.gd`), que se abre
+  con la misión dorada de la montaña. Relieve con FastNoise2
+  (`herramientas/fastnoise2/`), terreno con Terrain3D. Etapas y fauna: pendientes.
+- Vecinos que pasean por Albor con la navegación de Godot
+  (`mundo/salbruma/paseantes_de_albor.gd`).
+- Escena de prueba `mundo/pruebas/cueva_voxel.tscn`: no es canon.
+- Pruebas nuevas: `prueba_paseantes.gd`, `prueba_zonas.gd`,
+  `prueba_cueva_voxel.gd`.
+- Pendientes: ozz-animation y The-Forge (hace falta cmake y espacio en disco).
+- **El disco está casi lleno** (unos 6 GB libres): no descargues nada grande.
