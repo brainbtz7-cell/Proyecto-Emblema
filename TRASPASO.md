@@ -277,6 +277,12 @@ carpeta de salida).
 - **Nombres de los personajes:** cada `DadorDeEncargos` oculta sus `Label3D` y
   entra al grupo `personajes_con_nombre`; `RotulosDePersonajes` dibuja el nombre
   en 2D (`mostrar_nombre = false` para no mostrarlo).
+- **Complementos nativos (GDExtension):** Effekseer, Terrain3D y Voxel Tools
+  vienen solo con binarios de macOS, Windows y Linux. Voxel Tools es una
+  compilación de prueba de su integración continua (04/12/2026) y no trae
+  FastNoise2; por eso el relieve de las Praderas se genera aparte, en C.
+- **Disco:** el 05/12/2026 la Mac tenía el disco al 100 % (unos 7 GB libres);
+  ozz-animation y The-Forge quedaron pendientes por eso y porque falta cmake.
 - **Primera importación en una copia nueva:** el tema carga los marcos antes de
   que se importen y Godot avisa "Failed loading resource" una sola vez; la
   segunda importación da 0.

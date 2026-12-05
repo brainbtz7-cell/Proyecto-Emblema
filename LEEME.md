@@ -271,7 +271,38 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   experiencia y objetos ordinarios dobles: el juego todavía no tiene
   atributos, experiencia ni objetos ordinarios.
 
+## Los 10 repos del reel
+
+El usuario pidió usar los 10 repos de un reel sobre juegos "estilo AAA" con
+Claude Code. Estado de cada uno:
+
+| Repo | Cómo se usa | Dónde |
+|---|---|---|
+| Jolt Physics | Motor de física del proyecto desde el principio (viene en Godot 4.7). | `project.godot` |
+| Recast Navigation | Viene dentro de la navegación de Godot: malla generada al cargar Albor y tres vecinos que pasean. | `mundo/salbruma/paseantes_de_albor.gd` |
+| Effekseer | Complemento para Godot; golpe toon al acertar y aura al bloquear o prepararse. | `addons/effekseer`, `efectos/gestos_de_combate.gd` |
+| Terrain3D | Complemento para Godot; dibuja las Praderas de Piedra. | `addons/terrain_3d`, `mundo/praderas/` |
+| FastNoise2 | Generador en C con su biblioteca: crea el relieve de las Praderas. | `herramientas/fastnoise2/` |
+| Material Maker | Se exportaron sus materiales de pasto y roca y se pasaron a pixel art. | `herramientas/pixelar_texturas.py`, `mundo/praderas/texturas/` |
+| Voxel Tools | Complemento (GDExtension); cueva de prueba que se puede cavar. | `addons/zylann.voxel`, `mundo/pruebas/cueva_voxel.tscn` |
+| meshoptimizer | gltfpack para aligerar modelos; también lo usan Godot y Voxel Tools por dentro. | `herramientas/meshoptimizer/` |
+| ozz-animation | **Pendiente:** hay que compilarlo en C++ (falta cmake y espacio en disco). | — |
+| The-Forge | **Pendiente:** es un marco para hacer un motor propio, no un complemento de Godot; se evaluará cuando haya espacio. | — |
+
+Para llegar a las Praderas de Piedra hay un poste al norte de Puerto Albor que
+se abre con *Desentraña los misterios de la montaña*. La cueva de vóxeles se abre
+directamente en el editor (`mundo/pruebas/cueva_voxel.tscn`).
+
+Pruebas: `prueba_paseantes.gd`, `prueba_zonas.gd` y `prueba_cueva_voxel.gd`;
+capturas de los efectos con `captura_combate.gd`.
+
 ## Qué es provisional
+
+- **Lo hecho con los repos del reel es de prueba.** Los efectos de combate son
+  ejemplos de Effekseer; el relieve, las texturas y el poste de las Praderas de
+  Piedra son propuestas (el documento solo fija sus 3 etapas y su fauna, que
+  todavía no están); los vecinos que pasean y la cueva de vóxeles no están en el
+  documento.
 
 - **El tramo de Salbruma es de prueba.** Sigue las ubicaciones del anexo
   cartográfico. El relieve a escala jugable, el arroyo, las distancias,
