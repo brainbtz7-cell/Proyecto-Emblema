@@ -64,18 +64,27 @@ def pesos_cuerpo(p):
     return [(n,w/suma) for n,w in elegidos if w>1e-8]
 
 
-def malla(nombre,vs,fs,mat,id,hueso=None,espesor=None,ribete=None,indices_ribete=None):
+def malla(nombre,vs,fs,mat,id,hueso=None,espesor=None,ribete=None,indices_ribete=None,normal_espesor=None):
+    # Las dos caras del espesor necesitan exactamente las mismas diagonales.
+    # Un quad no plano triangulado al revés puede cortar su propia cara exterior.
+    trianguladas=[];ribetes=set()
+    for i,cara in enumerate(fs):
+        for j in range(1,len(cara)-1):
+            if i in (indices_ribete or []):ribetes.add(len(trianguladas))
+            trianguladas.append((cara[0],cara[j],cara[j+1]))
+    fs=trianguladas;indices_ribete=ribetes
     # Orientar cada cara según la piel evita interiores oscuros en superficies abiertas.
     caras=[]
     for cara in fs:
         a,b,z=[Vector(vs[i]) for i in cara[:3]];normal=(b-a).cross(z-a)
         _,n,_,_=bvh.find_nearest((a+b+z)/3)
         caras.append(tuple(reversed(cara)) if normal.dot(n)<0 else cara)
-    if id=='protector_cola':
+    if id=='protector_cola' or normal_espesor is not None:
         # Espesor por la normal de la piel: evita ingletes que se cruzan en los bordes de cola.
         vs=list(vs);cantidad=len(vs);originales=list(caras);aristas={};ribetes=set(indices_ribete or [])
         for p in list(vs):
-            _,n,_,_=bvh.find_nearest(p);vs.append(Vector(p)-n*c['espesor_prenda'])
+            _,n,_,_=bvh.find_nearest(p)
+            vs.append(Vector(p)-(normal_espesor if normal_espesor is not None else n)*c['espesor_prenda'])
         for i,cara in enumerate(originales):
             if i in ribetes:ribetes.add(len(caras))
             caras.append(tuple(j+cantidad for j in reversed(cara)))
@@ -95,6 +104,11 @@ def malla(nombre,vs,fs,mat,id,hueso=None,espesor=None,ribete=None,indices_ribete
     for n in rig.data.bones:o.vertex_groups.new(name=n.name)
     for v in o.data.vertices:
         pesos=[(hueso,1)] if hueso else pesos_cuerpo(v.co)
+        if id=='tutorial_piece':
+            if nombre.startswith('Hombrera '):
+                brazo='Brazo'+nombre.split(' ')[-1]
+                pesos=[('Torax',1-c['hombrera_seguimiento_brazo']),(brazo,c['hombrera_seguimiento_brazo'])]
+            else:pesos=[('Columna',1)]
         for n,p in pesos:o.vertex_groups[n].add([v.index],p,'REPLACE')
     if espesor is None:espesor=c['espesor_prenda']
     if espesor:
@@ -111,7 +125,7 @@ def proyectar(origen,direccion,distancia=4,piel=False,separacion=None):
     return None if p is None else p+n*(c['separacion_piel'] if separacion is None else separacion)
 
 
-def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribete='filas'):
+def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribete='filas',normal_espesor=None):
     vs=[];indices={};fs=[];ribetes=set()
     for i in range(filas):
         for j in range(columnas):
@@ -123,7 +137,7 @@ def rejilla(nombre,filas,columnas,funcion,mat,id,hueso=None,ribete=None,eje_ribe
             if all(p in indices for p in cuad):
                 if (eje_ribete=='filas' and i in [0,filas-2]) or (eje_ribete=='columnas' and j in [0,columnas-2]):ribetes.add(len(fs))
                 fs.append(tuple(indices[p] for p in cuad))
-    if fs:return malla(nombre,vs,fs,mat,id,hueso,ribete=ribete,indices_ribete=ribetes)
+    if fs:return malla(nombre,vs,fs,mat,id,hueso,ribete=ribete,indices_ribete=ribetes,normal_espesor=normal_espesor)
 
 
 def remache(nombre,p,id,hueso=None):
@@ -140,12 +154,12 @@ for lado,sufijo in [(-1,'Derecho'),(1,'Izquierdo')]:
     hueso='Antebrazo'+sufijo;b=rig.data.bones[hueso];a,z=b.head_local,b.tail_local;e=(z-a).normalized()
     frente=Vector((0,-1,0));frente=(frente-e*frente.dot(e)).normalized();lateral=e.cross(frente).normalized()
     def superficie(t,u):
-        centro=a.lerp(z,.24+t*.53);angulo=(u-.5)*math.radians(130);n=frente*math.cos(angulo)+lateral*math.sin(angulo)
+        centro=a.lerp(z,c['brazal_inicio']+t*c['brazal_largo']);angulo=(u-.5)*math.radians(c['brazal_apertura_grados']);n=frente*math.cos(angulo)+lateral*math.sin(angulo)
         return proyectar(centro+n*.65,-n,1.2)
-    rejilla('Brazal '+sufijo,13,21,superficie,hierro,'brazales_sencillos',ribete=cuero)
+    rejilla('Brazal '+sufijo,13,21,superficie,hierro,'brazales_sencillos',hueso,ribete=cuero)
     for t in [.12,.86]:
         p=superficie(t,.5)
-        if p is not None:remache('Remache brazal',p,'brazales_sencillos')
+        if p is not None:remache('Remache brazal',p,'brazales_sencillos',hueso)
 
 # Cola: placas laterales articuladas; aleta, espinas y articulaciones quedan libres.
 for indice in c['tramos_cola']:
@@ -184,10 +198,12 @@ for indice in c['tramos_cola']:
 
 # Torso ligero: paneles sobre la piel; el tirante se ajusta después a su superficie.
 for atras in [False,True]:
+    normal=Vector((0,1 if atras else -1,0))
     def superficie(t,u):
         altura=2.19+t*.88;ancho=.48+.10*suave(2.40,3.0,altura);x=(u-.5)*ancho*2
-        return proyectar((x,3 if atras else -3,d.alto(altura)),(0,-1 if atras else 1,0),5)
-    rejilla('Espalda acolchada' if atras else 'Peto de cuero',25,29,superficie,cuero,'tutorial_piece',ribete=borde,eje_ribete='columnas')
+        p,_,_,_=cobertura.ray_cast(Vector((x,3 if atras else -3,d.alto(altura))),-normal,5)
+        return None if p is None else p+normal*c['separacion_piel']
+    rejilla('Espalda acolchada' if atras else 'Peto de cuero',25,29,superficie,cuero,'tutorial_piece',ribete=borde,eje_ribete='columnas',normal_espesor=normal)
     for u in [.12,.88]:
         p=superficie(.90,u)
         if p is not None:remache('Remache torso',p,'tutorial_piece')
@@ -204,11 +220,37 @@ def tirante(t,u):
     b,nb,_,_=prenda.ray_cast(Vector((x,-3,z)),Vector((0,1,0)),5)
     if a is None:return None
     if b is not None and b.y<a.y:a,n=b,nb
-    return a+n*(c['separacion_tirante']+c['espesor_prenda']*.5)
-rejilla('Tirante ajustado al peto',51,7,tirante,cuero,'tutorial_piece')
-hebilla=bpy.data.objects['Equipo_Hebilla circular pecho'].copy()
-hebilla.data=hebilla.data.copy();coleccion.objects.link(hebilla);hebilla.name='Hebilla ajustada al peto'
-hebilla.location.y-=c['separacion_hebilla'];piezas['tutorial_piece'].append(hebilla)
+    return a+Vector((0,-1,0))*(c['separacion_tirante']+c['espesor_prenda']*.5)
+rejilla('Tirante ajustado al peto',51,7,tirante,cuero,'tutorial_piece',normal_espesor=Vector((0,-1,0)))
+vs_soporte=[];fs_soporte=[]
+for o in piezas['tutorial_piece']:
+    inicio=len(vs_soporte);vs_soporte.extend(v.co.copy() for v in o.data.vertices)
+    fs_soporte.extend(tuple(inicio+i for i in p.vertices) for p in o.data.polygons)
+soporte=BVHTree.FromPolygons(vs_soporte,fs_soporte,all_triangles=False)
+original=bpy.data.objects['Equipo_Hebilla circular pecho']
+centro=sum((raiz.matrix_world.inverted()@original.matrix_world@v.co for v in original.data.vertices),Vector())/len(original.data.vertices)
+p,_,_,_=prenda.ray_cast(Vector((centro.x,-3,centro.z)),Vector((0,1,0)),5)
+if p is not None:centro.y=p.y-c['separacion_tirante']-c['separacion_hebilla']
+bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=8,major_radius=.10,minor_radius=.016,location=centro,rotation=(math.pi/2,0,0))
+o=bpy.context.object;vs=[o.matrix_world@v.co for v in o.data.vertices];fs=[tuple(p.vertices) for p in o.data.polygons]
+apoyos=[soporte.ray_cast(Vector((v.x,-3,v.z)),Vector((0,1,0)),5)[0] for v in vs]
+frente=min(p.y for p in apoyos if p is not None)-c['separacion_hebilla']
+vs=[Vector((v.x,frente+(v.y-centro.y),v.z)) for v in vs]
+bpy.data.objects.remove(o,do_unlink=True)
+malla('Hebilla ajustada al peto',vs,fs,bronce,'tutorial_piece',espesor=0)
+
+# Hombreras independientes: siguen la articulación y dejan abierta la axila.
+for sufijo in ['Derecho','Izquierdo']:
+    hueso='Brazo'+sufijo;b=rig.data.bones[hueso];a,z=b.head_local,b.tail_local
+    centro=a.lerp(z,c['hombrera_inicio']);lado=-1 if a.x<0 else 1
+    def hombrera(t,u):
+        elevacion=math.radians(c['hombrera_elevacion_desde']+t*(c['hombrera_elevacion_hasta']-c['hombrera_elevacion_desde']))
+        angulo=(u-.5)*math.radians(c['hombrera_apertura_grados'])
+        n=Vector((lado*math.cos(angulo)*math.cos(elevacion),math.sin(angulo)*math.cos(elevacion),math.sin(elevacion)))
+        p,_,_,_=bvh.ray_cast(centro+n*.65,-n,1.2)
+        if p is None or (p-centro).length>.48:return None
+        return p+n*c['hombrera_separacion']
+    rejilla('Hombrera '+sufijo,17,25,hombrera,cuero,'tutorial_piece',ribete=borde)
 
 # Casco abierto: banda frontal y dos guardas temporales, sin tapar mirada o melena.
 rejilla('Frente casco abierto',9,25,lambda t,u:proyectar(((u-.5)*.32,-3,d.alto(4.19+t*.075)),(0,1,0),4,piel=True,separacion=c['separacion_casco']),cuero,'casco_sencillo','Cabeza')

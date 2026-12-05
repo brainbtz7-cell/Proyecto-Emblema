@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Hombros, pecho y brazos · 05/12/2026
+
+El creador aún ve cruces, localizados en brazos/manos y pecho, y pide hombreras en el torso. Peto con hombreras superiores de cuero, articulación separada, triangulación coherente del espesor, tirante/hebilla apoyados y brazales más cortos sin muñecas/codos. Codos delante del cuerpo y arma/manos desplazados juntos, con margen gradual al alzar. Parámetros editables; orientación y mecánicas conservadas.
+
+El ajuste se limita a pesos y geometría de las prendas y poses visuales de brazos/arma. Fuente nativa y GLB del cuerpo aprobado intactos; copia editable en el conjunto. Reconstrucción: construir_equipo_portavoz.py. Guía y galería: EQUIPO_VISIBLE_PORTAVOZ.md.
+
+113 comprobaciones Godot sin fallos, 358 pares en reposo sin cruces y 3 controles anatómicos. Importación sin ERROR/WARNING y recorrido/encargo completos sin ventanas; QA-03 heredado en herramientas históricas. No se certifica ausencia de toda intersección animada: las poses headless verifican agarres/deformación y el horneado gráfico no está disponible sin servidor gráfico. Próximo paso: revisión jugando del pecho, hombros y muñecas antes de extender el conjunto. Sin depurador ni partida personal modificada. Los bloques siguientes son antecedentes.
+
 ## Corrección de superficies del equipo · 05/12/2026
 
 Última devolución: orientación correcta, superficies superpuestas. Corregidos ribetes coplanares, ajuste al cuerpo, espesor de cola y cruces con vendas/tirante/hebilla. Las prendas sustituidas se ocultan al equipar y se restituyen al quitar, independientemente en mundo, retrato y arena. Misma orientación, base/rostro, estadísticas, obtención y guardados. Fuente, cuatro GLB y galería actualizados; parámetros de separación editables.

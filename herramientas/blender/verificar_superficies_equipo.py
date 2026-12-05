@@ -48,6 +48,13 @@ for objeto in bpy.context.scene.objects:
             if contactos:
                 fallos.append((objeto.name, material_a, material_b, contactos))
 print('SUPERFICIES_EQUIPO:', comprobaciones, 'pares comprobados,', len(fallos), 'cruces', flush=True)
+peto=bpy.data.objects['Armadura_tutorial_piece']
+centro=[v for v in peto.data.vertices if abs(v.co.x)<.5]
+assert centro and all(peto.vertex_groups[g.group].name=='Columna' or g.weight<1e-6 for v in centro for g in v.groups),'El pecho se deforma con brazos o manos'
+brazales=bpy.data.objects['Armadura_brazales_sencillos']
+assert all(brazales.vertex_groups[g.group].name.startswith('Antebrazo') or g.weight<1e-6 for v in brazales.data.vertices for g in v.groups),'Los brazales deben dejar libres las manos'
+assert all(any(peto.vertex_groups[g.group].name=='Brazo'+sufijo and g.weight>0 for v in peto.data.vertices for g in v.groups) for sufijo in ['Derecho','Izquierdo']),'Faltan las hombreras articuladas'
+print('PESOS_EQUIPO: 3 comprobaciones anatómicas correctas',flush=True)
 for fallo in fallos:
     print('CRUCE:', fallo, flush=True)
 if fallos:

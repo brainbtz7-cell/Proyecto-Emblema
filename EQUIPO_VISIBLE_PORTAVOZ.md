@@ -10,7 +10,7 @@ Al continuar una partida anterior se reconstruye la apariencia desde sus ranuras
 
 | Pieza existente | Apariencia provisional | Obtención conservada |
 | --- | --- | --- |
-| Protección sencilla | Peto y espalda de cuero con tirante y hebilla ajustados por encima. | Torso inicial. |
+| Protección sencilla | Peto y espalda de cuero, tirante/hebilla ajustados y dos hombreras articuladas. | Torso inicial. |
 | Brazales sencillos | Guardas delanteras de metal mate con cuero y remaches, libres de codos/manos/aletas. | Cofre de Marismas con la llave de Levanta las defensas. |
 | Protector de cola | Placas laterales separadas en tres tramos; deja libres la aleta, espinas y patas. | Entrega de Equipo para sobrevivir. |
 | Casco sencillo | Frente y guardas temporales abiertas; ojos, rostro y melena visibles. | Entrega de Pesca bajo asedio. |
@@ -31,12 +31,20 @@ No se añaden cuerpos físicos, bloqueos, velocidades, reglas de daño ni accion
 
 ## Fuentes y edición
 
-- Fuentes: `arte_fuente/equipo_portavoz/primer_conjunto.blend`, con el personaje vigente como guía y las cuatro piezas separadas por ID. La copia de trabajo no modifica el nativo o GLB del personaje base.
-- Construcción: `herramientas/blender/construir_equipo_portavoz.py`, ejecutado con Blender en segundo plano. Abre el Portavoz actual, proyecta las piezas y exporta exclusivamente cada armadura y su rig de referencia.
+- Fuentes: `arte_fuente/equipo_portavoz/primer_conjunto.blend`, con el personaje vigente como guía y las cuatro piezas separadas por ID. Nativo y GLB del personaje aprobado permanecen intactos, incluyendo piel, colores, rostro y reposo de los 24 huesos.
+- Construcción: `herramientas/blender/construir_equipo_portavoz.py`, ejecutado con Blender en segundo plano. Abre el Portavoz actual, ajusta las piezas y exporta exclusivamente las armaduras con su rig de referencia.
 - Paleta, separación de piel, remaches y tramos de cola: `arte_fuente/equipo_portavoz/primer_conjunto.json`. La procedencia registra el SHA-256 de la fuente base y cantidades.
 - Archivos de juego: cuatro GLB de `objetos/modelos/armaduras/portavoz/`, asignados desde las cuatro fichas existentes de `objetos/armaduras/`.
 
-Torso, brazales y cola interpolan los pesos de la piel próxima; el casco sigue Cabeza. El rig de referencia tiene los mismos 24 huesos. Las cuatro piezas suman **12054 vértices de fuente**, agrupadas en una malla por objeto de equipo; el importador puede duplicar vértices para sus normales/materiales.
+El cuerpo del peto sigue Columna; cada hombrera combina Torax y su Brazo con un factor uniforme editable (35 % de brazo), evitando pliegues locales. Los brazales siguen su Antebrazo y terminan antes de codo/muñeca. La cola interpola pesos de la piel próxima y el casco sigue Cabeza. El rig de referencia tiene los mismos 24 huesos. Las cuatro piezas suman **10608 vértices de fuente**, agrupadas en una malla por objeto de equipo; el importador puede duplicar vértices para sus normales/materiales.
+
+## Pecho, hombros y manos · revisión posterior
+
+El creador localizó nuevos cruces en brazos/manos y pidió cubrir también los hombros con el torso. Se añaden dos hombreras abiertas en la axila, sin una nueva ranura ni premio. El peto se separa de los pesos de brazos/manos. Los paneles reciben diagonales de triangulación coherentes en ambas caras de su espesor: evita que un quad no plano se corte a sí mismo. Tirante y hebilla se apoyan sobre el volumen del peto; brazales más cortos y articulaciones libres.
+
+Los paneles del pecho y el tirante ya no reciben influencia de brazos/manos al transferir pesos por proximidad. Cada hombrera usa la misma mezcla uniforme de Torax/Brazo en todos sus vértices para conservar su forma. Los brazales se vinculan al antebrazo y se recortan para dejar libres codo y muñeca. La corrección incorporada se limita al equipo y a las poses visuales: la piel del cuerpo aprobado conserva sus pesos originales.
+
+En Godot, el polo del codo pasa por delante del torso. Ambas empuñaduras y el arma reciben juntas una separación visual; al alzar los brazos se añade un margen gradual. Son parámetros editables (`apertura_codo`, `avance_codo`, `separacion_arma_del_torso`, `desplazamiento_visual`, `margen_en_alto`). Otros modelos conservan el ajuste cero; alcance/daño/tiradas y gestos de cada arma se conservan.
 
 ## Corrección de superficies · 05/12/2026
 
@@ -48,11 +56,11 @@ Separación de piel/capas, espesor, ajustes de casco/tirante/hebilla y nombres d
 
 - **60 comprobaciones** de equipo visible: propiedad, equipar/quitar, restauración, datos inválidos, cuatro ranuras, enlaces, deformación y escala, retrato vivo, independencia de pieles/copias, arena real, movimiento de cabeza/brazo/cola, las cuatro poses de cada una de las cuatro armas, nado, retiro, restitución de prendas originales y ausencia de colisiones nuevas.
 - **53** del Portavoz: cuatro armas/agarres, ataques, marcha, nado, parpadeo y copias.
-- **58** del primer conjunto: obtención por entregas/cofre, interfaz, Defensa, guardar/continuar y premios históricos sin duplicados.
-- **43** de vida/equipo/natación: descanso, equipo, combate, guardado y cruce de agua.
-- Total: **214 comprobaciones sin fallos**. Además, `herramientas/blender/verificar_superficies_equipo.py` comprueba **361 pares de superficies en reposo, sin cruces** entre cada pieza y el modelo visible o entre sus materiales. Los bordes compartidos legítimos se excluyen del conteo. No es una garantía de separación en cada fotograma de todas las animaciones.
+- En este pase se repiten las **113** anteriores, sin fallos. Los ensayos de 58 del primer conjunto y 43 de vida/equipo/natación corresponden a la validación anterior de 214; no se modifican sus reglas en este pase.
+- `herramientas/blender/verificar_superficies_equipo.py`: **358 pares de superficies en reposo sin cruces** y **3 verificaciones anatómicas** (pecho estable, brazales sin manos y ambas hombreras articuladas). Los bordes compartidos legítimos se excluyen del conteo.
+- Las pruebas de poses Godot comprueban agarres, enlaces y deformaciones finitas, no ausencia de toda intersección animada. El horneado propio de Godot no está disponible con el servidor gráfico desactivado; el análisis temporal manual no se usa como certificación visual. No se abre el juego gráfico por la restricción vigente y no se afirma una revisión nueva bajo su cámara/luz.
 - Importación final sin ERROR/WARNING. Movimiento/cámara/agua y encargo Uscita completos sin ventana; persiste QA-03 heredado de cuatro ObjectDB de audio al cerrar esas herramientas históricas.
 
-Pruebas con APPDATA y guardados temporales separados; partida personal intacta. Registros originales en `../EquipoVisible20261205/` y de la corrección en `../EquipoSuperficies20261205/`. Imágenes actualizadas e inspeccionadas desde frente oblicuo y espalda; la presentación bajo la cámara/luz real queda para revisión jugando del creador. No se afirma una inspección gráfica nueva de Godot ni un presupuesto final de rendimiento. El ajuste artístico fino y posibles contactos en poses extremas siguen sujetos a revisión.
+Pruebas con APPDATA y guardados temporales separados; partida personal intacta. Registros originales en `../EquipoVisible20261205/`, primera corrección en `../EquipoSuperficies20261205/` y hombros/poses en `../EquipoPoses20261205/`. Imágenes actualizadas e inspeccionadas desde frente oblicuo y espalda; la presentación bajo la cámara/luz real queda para revisión jugando del creador. No se afirma un presupuesto final de rendimiento. El ajuste artístico fino y los contactos de poses extremas siguen sujetos a revisión.
 
 No se agregan assets externos ni se publica en GitHub. La herrería/primera receta queda para el siguiente frente, con materiales y coste por acordar; no se implementa una economía por inferencia.

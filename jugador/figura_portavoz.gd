@@ -5,7 +5,11 @@ extends FiguraKlaimyr
 ## Movimiento lateral de cada tramo de cola.
 @export var balanceo_cola := .085
 ## Apertura lateral del codo al seguir una empuñadura.
-@export var apertura_codo := .45
+@export var apertura_codo := .60
+## El codo se resuelve delante del torso para que el antebrazo no lo atraviese.
+@export var avance_codo := -.40
+## Espacio visual delante del peto para manos y arma; no cambia alcance ni daño.
+@export var separacion_arma_del_torso := .13
 ## Margen visual para alcanzar las empuñaduras existentes, sin cambiar alcance de combate.
 @export var estiramiento_maximo := 1.6
 ## Recorrido del pie durante apoyo/recuperación, sin cambiar velocidad del jugador.
@@ -54,6 +58,9 @@ func mostrar_equipo(equipo: EquipoJugador) -> void:
 		if equipo.catalogo.has(id):nuevas.append(equipo.catalogo[id])
 	armaduras_visibles = nuevas
 	if is_instance_valid(equipo_visible):equipo_visible.aplicar(armaduras_visibles)
+
+func ajuste_de_agarres() -> Vector3:
+	return Vector3(0,0,-separacion_arma_del_torso)
 
 func animar(delta: float,velocidad: Vector3,velocidad_maxima: float,en_el_suelo: bool,direccion: Vector3,carrera := 0.0) -> void:
 	_rapidez_visual = Vector2(velocidad.x,velocidad.z).length()
@@ -129,7 +136,7 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	var inferior := _huesos["Antebrazo"+sufijo]
 	var mano := _huesos["Mano"+sufijo]
 	var lado := 1.0 if sufijo == "Derecho" else -1.0
-	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,.60)
+	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,avance_codo)
 	_resolver_cadena(superior,inferior,mano,objetivo,polo,estiramiento_maximo)
 
 func _resolver_pierna(sufijo: String) -> void:

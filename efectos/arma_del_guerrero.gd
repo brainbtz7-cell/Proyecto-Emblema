@@ -35,6 +35,10 @@ const ALCANCE_VISUAL := 2.02
 
 ## Identificador del arma para reconstruir el agarre de una copia.
 @export var id := "war_spear"
+## Ajuste de ambas empuñaduras al volumen del modelo, sin modificar las poses base.
+@export var desplazamiento_visual := Vector3.ZERO
+## Separación adicional al alzar las manos; se usa sólo en modelos con ajuste visual.
+@export var margen_en_alto := .12
 var derecha: Node3D
 var izquierda: Node3D
 var punto_derecho: Vector3
@@ -55,6 +59,7 @@ func _ready() -> void:
 
 func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 	id = arma
+	if figura.has_method("ajuste_de_agarres"):desplazamiento_visual = figura.call("ajuste_de_agarres")
 	var torso: Node3D = figura.get_node("Inclinacion/Giro/Torso")
 	derecha = torso.get_node("BrazoDerecho")
 	izquierda = torso.get_node("BrazoIzquierdo")
@@ -108,9 +113,11 @@ func _colocar_agarres(posterior: Vector3, delantero: Vector3, filo: Vector3, seg
 	_postura.tween_property(self, "_filo", filo, segundos)
 
 func _aplicar() -> void:
-	_apuntar_brazo(derecha, _mano_derecha, punto_derecho)
-	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo)
-	position = punto_derecho
+	var ajuste := desplazamiento_visual
+	if not ajuste.is_zero_approx():ajuste.z -= margen_en_alto*smoothstep(.45,.70,maxf(punto_derecho.y,punto_izquierdo.y))
+	_apuntar_brazo(derecha, _mano_derecha, punto_derecho+ajuste)
+	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo+ajuste)
+	position = punto_derecho+ajuste
 	var eje := (punto_izquierdo - punto_derecho).normalized()
 	var perpendicular := _filo.slide(eje)
 	var giro_neutro := Quaternion(Vector3.UP, eje)
