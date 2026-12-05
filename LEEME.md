@@ -286,6 +286,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- **Revisión de pueblos · 05/12:** los dos instructores usan el albatros aprobado de chaleco mostaza, asignación provisional autorizada. Soportes/tablones originales y materiales de empalizadas actualizados; mecánicas y fuentes de habitantes intactas. Riscabruna conserva arquitectura provisional; el sicario del Cayo sigue genérico sin referencia específica. Repartos por oficio, mobiliario y acabado final pendientes: REVISION_VISUAL_PUEBLOS.md.
+
 - **Cierre de Junco · 04/12:** rocas bajas, con margen alrededor de los árboles, y bloqueo invisible de salto expresamente autorizado por el creador. Solo queda abierto el paso punteado. Altura visible, margen y contorno ajustables; pueblo, misiones y barcas conservados. Ver CIERRE_ACCESO_JUNCO.md.
 
 - **Arena y barcas · 04/12:** Bajíos y Junco comparten arena clara con más césped al oeste; densidad y marcas del límite ajustables. Fachadas completas desde fuera. Ambas barcas de Junco son físicas: saltar dentro, apoyar los pies y E para Bastión cuando esté habilitado el encargo. La paleta/colisiones originales son una adaptación revisable, sin nuevos premios o canon. Ver ARENA_FACHADAS_Y_BARCAS.md.

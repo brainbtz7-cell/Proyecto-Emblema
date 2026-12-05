@@ -37,6 +37,9 @@ func captura(nombre: String) -> void:
 	root.get_texture().get_image().save_png(salida.path_join(nombre + ".png"))
 
 func _correr() -> void:
+	Sonido.silencio = true
+	root.get_node("Guardado").automatico = false
+	root.get_node("Guardado").ruta = "res://.godot/instructores_%d.json"%OS.get_process_id()
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		salida = args[0]
@@ -67,7 +70,7 @@ func _correr() -> void:
 	verificar(jugador.estilo_de_pelea.estilo == "especialista", "cancelar entrenamiento conserva estilo")
 	await elegir(1)
 	await elegir(0)
-	await elegir(3)
+	await elegir(2)
 	await elegir(0)
 	verificar(jugador.estilo_de_pelea.estilo == "barbaro" and jugador.estilo_de_pelea.arma == "greatsword", "instructor cambia estilo y presta mandoble")
 	await seguir()

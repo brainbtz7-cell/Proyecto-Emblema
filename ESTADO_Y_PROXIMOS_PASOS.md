@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Revisión visual de pueblos · 05/12/2026
+
+Revisados Junco, Albor y Riscabruna. Corregidos los dos instructores antiguos con el albatros animado de chaleco mostaza, reparto provisional autorizado por el creador. Soportes de práctica y ambos tablones con utilería original del estilo costero; tres empalizadas con madera/lona actualizadas. Sin cambios en posiciones, colisiones, misiones, entrenamiento, premios o guardados.
+
+Inventario inicial: 24 habitantes articulados; Profeta y apariciones por misión revisados aparte. Pendientes reales: arquitectura provisional de Riscabruna, sicario genérico del Cayo sin referencia específica y diseños únicos/gestos por oficio/mobiliario final. Informe rector: REVISION_VISUAL_PUEBLOS.md. 107 comprobaciones sin fallos (32 inventario, 34 instructor, 41 pueblos), importación sin ERROR/WARNING y movimiento/encargo completos. Godot solo sin ventana; revisión de fuentes en Blender de fondo, partida personal intacta. Próximo paso propuesto: elegir el diseño del sicario o preparar una muestra arquitectónica de Riscabruna; ninguna de esas tareas queda autorizada automáticamente. Los bloques siguientes conservan antecedentes.
+
 ## Arnés protector del Portavoz · 05/12/2026
 
 El creador aprueba sustituir cascos humanos por protección adaptada a cabezas no humanoides. Implementado en el Portavoz un arnés abierto de cuero con guardas acolchadas en sienes, sujeción baja y nuca bajo la cresta. Nombre e icono actualizados; misma ranura Cabeza, +1 Defensa y recompensa de Pesca bajo asedio. ID/archivos históricos `casco_sencillo` conservados para partidas anteriores. No se equipa ni regala otra pieza. Cuerpo, rostro, torso, brazos y cola intactos.

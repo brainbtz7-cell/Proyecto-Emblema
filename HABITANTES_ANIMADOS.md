@@ -1,5 +1,9 @@
 # Habitantes animados · 29/11/2026
 
+## Revisión de pueblos · 05/12/2026
+
+Ambos instructores usan ahora la copia articulada del albatros de chaleco mostaza, provisionalmente autorizada por el creador. No se altera esa fuente ni se crea un diseño propio del oficio. Los 24 habitantes de Junco/Albor/Riscabruna tienen figura articulada; el Profeta también está adaptado. El sicario del Cayo conserva su figura genérica y requiere una referencia específica. Utilería corregida, inventario, pruebas y límites en REVISION_VISUAL_PUEBLOS.md. El reparto civil por oficio y las dos taberneras compartidas siguen siendo provisionales.
+
 ## Resultado
 
 Se prepararon copias articuladas de las ocho figuras costeras existentes: pescador con sombrero y caña, jefe pesquero, tabernera, líder de Albor, anciano, vestido salvia, civil gris y chaleco mostaza. Se conserva el reparto provisional autorizado por el creador. No son reconstrucciones de los personajes: los originales estáticos permanecen intactos.

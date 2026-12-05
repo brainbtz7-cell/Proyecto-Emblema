@@ -1,37 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://personajes/instructor_de_estilos.gd" id="1"]
 [ext_resource type="Script" path="res://nucleo/interactuable.gd" id="2"]
-[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="3"]
-[sub_resource type="ShaderMaterial" id="tela"]
-shader = ExtResource("3")
-shader_parameter/color = Color(0.22, 0.39, 0.38, 1)
-[sub_resource type="ShaderMaterial" id="piel"]
-shader = ExtResource("3")
-shader_parameter/color = Color(0.72, 0.42, 0.23, 1)
-[sub_resource type="ShaderMaterial" id="madera"]
-shader = ExtResource("3")
-shader_parameter/color = Color(0.40, 0.26, 0.15, 1)
-[sub_resource type="CylinderMesh" id="cuerpo"]
-material = SubResource("tela")
-top_radius = 0.24
-bottom_radius = 0.34
-height = 1.0
-radial_segments = 8
-[sub_resource type="SphereMesh" id="cabeza"]
-material = SubResource("piel")
-radius = 0.20
-height = 0.40
-radial_segments = 8
-rings = 4
-[sub_resource type="BoxMesh" id="travesano"]
-material = SubResource("madera")
-size = Vector3(1.1, 0.10, 0.10)
-[sub_resource type="CylinderMesh" id="poste"]
-material = SubResource("madera")
-top_radius = 0.035
-bottom_radius = 0.045
-height = 1.8
-radial_segments = 6
+[ext_resource type="PackedScene" path="res://mundo/pueblos/modelos/soporte_practica.glb" id="soporte"]
 [sub_resource type="CapsuleShape3D" id="colision"]
 radius = 0.32
 height = 1.5
@@ -44,20 +14,9 @@ script = ExtResource("1")
 position = Vector3(0, 0.75, 0)
 shape = SubResource("colision")
 [node name="Modelo" type="Node3D" parent="."]
-[node name="Cuerpo" type="MeshInstance3D" parent="Modelo"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("cuerpo")
-[node name="Cabeza" type="MeshInstance3D" parent="Modelo"]
-position = Vector3(0, 1.30, 0)
-mesh = SubResource("cabeza")
 [node name="Soporte" type="Node3D" parent="."]
 position = Vector3(1.05, 0, 0.5)
-[node name="Poste" type="MeshInstance3D" parent="Soporte"]
-position = Vector3(0, 0.9, 0)
-mesh = SubResource("poste")
-[node name="Travesano" type="MeshInstance3D" parent="Soporte"]
-position = Vector3(0, 1.3, 0)
-mesh = SubResource("travesano")
+[node name="Visual" parent="Soporte" instance=ExtResource("soporte")]
 [node name="Interactuable" type="Area3D" parent="."]
 script = ExtResource("2")
 accion = "Practicar estilos · Guerrero"

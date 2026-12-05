@@ -597,3 +597,11 @@ Aprobado el enfoque de protección adaptada a cabezas no humanoides. El Portavoz
 Nombre visible Arnés protector sencillo e icono de correas/guardas. Se conservan el ID y archivos históricos casco_sencillo, ranura Cabeza, +1 Defensa y entrega de Pesca bajo asedio: sin migración, duplicación de premios o necesidad de reiniciar. Modelo base, rostro, rig y mecánicas intactos. El criterio para futuras razas queda documentado; otras anatomías todavía requieren adaptación propia.
 
 171 comprobaciones Godot sin fallos (60 equipo visible, 53 Portavoz y 58 obtención/UI/partidas), 356 pares geométricos en reposo sin cruces y 4 controles anatómicos. Importación sin ERROR/WARNING, recorrido y encargo completos sin ventana; QA-03 de audio heredado al cerrar las herramientas históricas. Tres renders Blender inspeccionados, sin editor ni depurador, captura gráfica nueva de Godot, assets externos o modificación de la partida personal. Guía, galería y límites actualizados en EQUIPO_VISIBLE_PORTAVOZ.md. Guardado local, sin publicación remota.
+
+## 05/12/2026 · Revisión visual de pueblos e instructores
+
+- Auditados los habitantes reales de Junco, Albor y Riscabruna, incluyendo investigación y Profeta. Inventario inicial: 24 figuras articuladas tras el cambio.
+- Ambos instructores dejan los cilindros/esferas y reutilizan el albatros de chaleco mostaza aprobado, con autorización provisional del creador y PackedScene editable.
+- Soportes y dos tablones con utilería original sobre la biblioteca local costera; tres empalizadas con materiales de madera/lona actuales. Mismas posiciones, colisiones, interacciones, encargos y reglas.
+- Registrados pendientes de arquitectura caprina, sicario del Cayo genérico sin referencia propia y reparto civil por oficios/mobiliario final. Informe: REVISION_VISUAL_PUEBLOS.md.
+- 107 comprobaciones sin fallos (inventario 32, instructor 34, pueblos 41); importación sin ERROR/WARNING, movimiento/agua y encargo del pescador completos. Se corrige en la prueba del instructor un índice de técnica obsoleto. Godot solo headless, Blender background, sin depurador, cambios remotos, assets externos o partida personal alterada.

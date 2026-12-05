@@ -1,0 +1,1127 @@
+{
+	"inicio": {
+		"actores": [
+			{
+				"esqueletos": 1,
+				"nombre": "Pescador",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Pescador",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/pescador.tscn",
+					"res://personajes/modelos/habitantes/animados/pescador.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Guardia",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Guardia",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/civil_gris.tscn",
+					"res://personajes/modelos/habitantes/animados/civil_gris.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "JefePesquero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Tablón de encargos",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Tablon",
+				"visible": true,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "Rescate/Jefe",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "HabitanteDeAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Barquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "Barquero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Pescadora",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "Pescadora",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/salvia.tscn",
+					"res://personajes/modelos/habitantes/animados/salvia.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante desconfiado",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/HabitanteDesconfiado",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Líder de Puerto Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/LiderAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/lider_albor.tscn",
+					"res://personajes/modelos/habitantes/animados/lider_albor.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante desconfiado",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Testigo",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Nota",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Nota",
+				"visible": false,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/JefeAcompanante",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Tablón de encargos",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/TablonAlbor",
+				"visible": true,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada0",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/civil_gris.tscn",
+					"res://personajes/modelos/habitantes/animados/civil_gris.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada1",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/salvia.tscn",
+					"res://personajes/modelos/habitantes/animados/salvia.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada2",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Instructor de Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "InstructorJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Instructor de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "InstructorAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Puerto Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "DescansoJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/tabernera.tscn",
+					"res://personajes/modelos/habitantes/animados/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Puerto Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "DescansoAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/tabernera.tscn",
+					"res://personajes/modelos/habitantes/animados/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Mercader de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "MercaderAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mercader.tscn",
+					"res://personajes/modelos/habitantes/animados/mercader.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Herrero de Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "HerreroJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/herrero.tscn",
+					"res://personajes/modelos/habitantes/animados/herrero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Bardo viajero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "Bardo",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/profeta_y_bardo/bardo.tscn",
+					"res://personajes/modelos/profeta_y_bardo/bardo.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Minero de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PuertaDeCarga/Minero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/minero.tscn",
+					"res://personajes/modelos/caprinos/minero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Taberna",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/tabernera.tscn",
+					"res://personajes/modelos/caprinos/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Herrero de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Herrero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/herrero.tscn",
+					"res://personajes/modelos/caprinos/herrero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Mercader de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Mercader",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/mercader.tscn",
+					"res://personajes/modelos/caprinos/mercader.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/BarrioDeCanteros/Jefe",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/jefe.tscn",
+					"res://personajes/modelos/caprinos/jefe.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Vecina de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/BarrioDeCanteros/Aldeana",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/aldeana.tscn",
+					"res://personajes/modelos/caprinos/aldeana.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Artesano de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/CaminoMinero/Artesano",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/artesano.tscn",
+					"res://personajes/modelos/caprinos/artesano.glb"
+				]
+			}
+		],
+		"mallas_con_toon_historico": []
+	},
+	"puerto_albor_rostro_del_engano": {
+		"actores": [
+			{
+				"esqueletos": 1,
+				"nombre": "Pescador",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Pescador",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/pescador.tscn",
+					"res://personajes/modelos/habitantes/animados/pescador.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Guardia",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Guardia",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/civil_gris.tscn",
+					"res://personajes/modelos/habitantes/animados/civil_gris.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "JefePesquero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Tablón de encargos",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Tablon",
+				"visible": true,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "Rescate/Jefe",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "HabitanteDeAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Barquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "Barquero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Pescadora",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "Pescadora",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/salvia.tscn",
+					"res://personajes/modelos/habitantes/animados/salvia.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante desconfiado",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/HabitanteDesconfiado",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Líder de Puerto Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/LiderAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/lider_albor.tscn",
+					"res://personajes/modelos/habitantes/animados/lider_albor.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante desconfiado",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Testigo",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Nota",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Nota",
+				"visible": false,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/JefeAcompanante",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Tablón de encargos",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/TablonAlbor",
+				"visible": true,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada0",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/civil_gris.tscn",
+					"res://personajes/modelos/habitantes/animados/civil_gris.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada1",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/salvia.tscn",
+					"res://personajes/modelos/habitantes/animados/salvia.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada2",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Instructor de Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "InstructorJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Instructor de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "InstructorAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Puerto Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "DescansoJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/tabernera.tscn",
+					"res://personajes/modelos/habitantes/animados/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Puerto Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "DescansoAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/tabernera.tscn",
+					"res://personajes/modelos/habitantes/animados/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Mercader de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "MercaderAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mercader.tscn",
+					"res://personajes/modelos/habitantes/animados/mercader.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Herrero de Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "HerreroJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/herrero.tscn",
+					"res://personajes/modelos/habitantes/animados/herrero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Bardo viajero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "Bardo",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/profeta_y_bardo/bardo.tscn",
+					"res://personajes/modelos/profeta_y_bardo/bardo.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Minero de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PuertaDeCarga/Minero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/minero.tscn",
+					"res://personajes/modelos/caprinos/minero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Taberna",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/tabernera.tscn",
+					"res://personajes/modelos/caprinos/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Herrero de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Herrero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/herrero.tscn",
+					"res://personajes/modelos/caprinos/herrero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Mercader de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Mercader",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/mercader.tscn",
+					"res://personajes/modelos/caprinos/mercader.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/BarrioDeCanteros/Jefe",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/jefe.tscn",
+					"res://personajes/modelos/caprinos/jefe.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Vecina de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/BarrioDeCanteros/Aldeana",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/aldeana.tscn",
+					"res://personajes/modelos/caprinos/aldeana.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Artesano de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/CaminoMinero/Artesano",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/artesano.tscn",
+					"res://personajes/modelos/caprinos/artesano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Profeta",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Profeta",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/profeta_y_bardo/profeta.tscn",
+					"res://personajes/modelos/profeta_y_bardo/profeta.glb"
+				]
+			}
+		],
+		"mallas_con_toon_historico": []
+	},
+	"puerto_albor_testigo_silenciado": {
+		"actores": [
+			{
+				"esqueletos": 1,
+				"nombre": "Pescador",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Pescador",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/pescador.tscn",
+					"res://personajes/modelos/habitantes/animados/pescador.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Guardia",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Guardia",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/civil_gris.tscn",
+					"res://personajes/modelos/habitantes/animados/civil_gris.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "JefePesquero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Tablón de encargos",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "Tablon",
+				"visible": true,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "Rescate/Jefe",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "HabitanteDeAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Barquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "Barquero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Pescadora",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "Pescadora",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/salvia.tscn",
+					"res://personajes/modelos/habitantes/animados/salvia.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante desconfiado",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/HabitanteDesconfiado",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Líder de Puerto Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/LiderAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/lider_albor.tscn",
+					"res://personajes/modelos/habitantes/animados/lider_albor.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante desconfiado",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Testigo",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/anciano.tscn",
+					"res://personajes/modelos/habitantes/animados/anciano.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Nota",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Nota",
+				"visible": false,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe pesquero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/JefeAcompanante",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn",
+					"res://personajes/modelos/habitantes/animados/jefe_pesquero.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Tablón de encargos",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/TablonAlbor",
+				"visible": true,
+				"visuales": []
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada0",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/civil_gris.tscn",
+					"res://personajes/modelos/habitantes/animados/civil_gris.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada1",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/salvia.tscn",
+					"res://personajes/modelos/habitantes/animados/salvia.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Habitante de la entrada",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "IntrigaAlbor/Entrada2",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Instructor de Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "InstructorJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Instructor de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "InstructorAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mostaza.tscn",
+					"res://personajes/modelos/habitantes/animados/mostaza.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Puerto Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "DescansoJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/tabernera.tscn",
+					"res://personajes/modelos/habitantes/animados/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Puerto Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "DescansoAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/tabernera.tscn",
+					"res://personajes/modelos/habitantes/animados/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Mercader de Albor",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Albor",
+				"ruta": "MercaderAlbor",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/mercader.tscn",
+					"res://personajes/modelos/habitantes/animados/mercader.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Herrero de Junco",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Puerto Junco",
+				"ruta": "HerreroJunco",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/habitantes/animados/herrero.tscn",
+					"res://personajes/modelos/habitantes/animados/herrero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Bardo viajero",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "Bardo",
+				"visible": false,
+				"visuales": [
+					"res://personajes/modelos/profeta_y_bardo/bardo.tscn",
+					"res://personajes/modelos/profeta_y_bardo/bardo.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Minero de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PuertaDeCarga/Minero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/minero.tscn",
+					"res://personajes/modelos/caprinos/minero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Tabernera de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Taberna",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/tabernera.tscn",
+					"res://personajes/modelos/caprinos/tabernera.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Herrero de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Herrero",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/herrero.tscn",
+					"res://personajes/modelos/caprinos/herrero.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Mercader de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/PlazaDeTalleres/Mercader",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/mercader.tscn",
+					"res://personajes/modelos/caprinos/mercader.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Jefe de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/BarrioDeCanteros/Jefe",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/jefe.tscn",
+					"res://personajes/modelos/caprinos/jefe.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Vecina de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/BarrioDeCanteros/Aldeana",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/aldeana.tscn",
+					"res://personajes/modelos/caprinos/aldeana.glb"
+				]
+			},
+			{
+				"esqueletos": 1,
+				"nombre": "Artesano de Riscabruna",
+				"primitivas_en_modelo": 0,
+				"pueblo": "Riscabruna",
+				"ruta": "Riscabruna/CaminoMinero/Artesano",
+				"visible": true,
+				"visuales": [
+					"res://personajes/modelos/caprinos/artesano.tscn",
+					"res://personajes/modelos/caprinos/artesano.glb"
+				]
+			},
+			{
+				"esqueletos": 0,
+				"nombre": "Sicario",
+				"primitivas_en_modelo": 4,
+				"pueblo": "Ruta/Cayo",
+				"ruta": "IntrigaAlbor/Sicario",
+				"visible": true,
+				"visuales": []
+			}
+		],
+		"mallas_con_toon_historico": []
+	}
+}

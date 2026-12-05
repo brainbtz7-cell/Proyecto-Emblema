@@ -2,23 +2,32 @@
 
 [ext_resource type="Script" path="res://mundo/salbruma/defensa_de_junco.gd" id="defensa"]
 [ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interactuable"]
-[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="toon"]
+[ext_resource type="Texture2D" path="res://mundo/junco_muestra/texturas/madera_color.png" id="madera_color"]
 
-[sub_resource type="ShaderMaterial" id="mat_madera"]
-shader = ExtResource("toon")
-shader_parameter/color = Color(0.46, 0.31, 0.19, 1)
+[sub_resource type="StandardMaterial3D" id="mat_madera"]
+roughness = 0.9
+albedo_texture = ExtResource("madera_color")
+uv1_triplanar = true
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+albedo_color = Color(0.46, 0.31, 0.19, 1)
 
-[sub_resource type="ShaderMaterial" id="mat_clara"]
-shader = ExtResource("toon")
-shader_parameter/color = Color(0.68, 0.47, 0.27, 1)
+[sub_resource type="StandardMaterial3D" id="mat_clara"]
+roughness = 0.9
+albedo_texture = ExtResource("madera_color")
+uv1_triplanar = true
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+albedo_color = Color(0.68, 0.47, 0.27, 1)
 
-[sub_resource type="ShaderMaterial" id="mat_oscura"]
-shader = ExtResource("toon")
-shader_parameter/color = Color(0.31, 0.23, 0.17, 1)
+[sub_resource type="StandardMaterial3D" id="mat_oscura"]
+roughness = 0.9
+albedo_texture = ExtResource("madera_color")
+uv1_triplanar = true
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+albedo_color = Color(0.31, 0.23, 0.17, 1)
 
-[sub_resource type="ShaderMaterial" id="mat_lona"]
-shader = ExtResource("toon")
-shader_parameter/color = Color(0.70, 0.62, 0.44, 1)
+[sub_resource type="StandardMaterial3D" id="mat_lona"]
+roughness = 1.0
+albedo_color = Color(0.70, 0.62, 0.44, 1)
 
 [sub_resource type="CylinderMesh" id="malla_poste"]
 material = SubResource("mat_madera")

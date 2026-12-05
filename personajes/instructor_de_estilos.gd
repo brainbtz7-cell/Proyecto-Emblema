@@ -1,9 +1,12 @@
 extends StaticBody3D
-## Instructor provisional con cambio de estilo y préstamo de armas para probarlo.
+## Conserva entrenamiento y préstamo; su representación visual es intercambiable.
 @export var nombre := "Instructor del Guerrero"
 @export var mostrar_nombre := true
+## Reparto provisional autorizado: albatros de chaleco mostaza ya aprobado.
+@export var modelo_visual: PackedScene = preload("res://personajes/modelos/habitantes/animados/mostaza.tscn")
 
 func _ready() -> void:
+	if modelo_visual != null:$Modelo.add_child(modelo_visual.instantiate())
 	add_to_group(&"instructores_de_estilos")
 	add_to_group(&"personajes_con_nombre")
 	$Interactuable.usado.connect(_hablar)

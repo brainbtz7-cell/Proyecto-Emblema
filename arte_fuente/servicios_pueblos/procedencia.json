@@ -1,0 +1,10 @@
+{
+  "autor": "Geometría original de Proyecto Emblema",
+  "biblioteca": "herramientas/blender/construir_junco_muestra.py",
+  "texturas": "mundo/junco_muestra/texturas",
+  "modelos": [
+    "tablon_costero",
+    "soporte_practica"
+  ],
+  "estado": "Utilería provisional coherente con el estilo costero aprobado; sin assets externos ni objetos de botín"
+}

@@ -208,3 +208,5 @@ Corregida la continuidad de color Bajíos–Junco; vista de regreso con decoraci
 ## Cierre del acceso exterior de Junco · 04/12/2026
 
 Resuelto el rodeo de la línea de entrada con rocas bajas y bloqueo técnico contra saltos/nado, autorizado expresamente por el creador. Rocas separadas de los árboles; hueco único con fundido anterior y camino a Marismas libre antes del límite. Pueblo y progresión conservados. Composición visual ajustable, sin nuevo canon o assets externos. Ver CIERRE_ACCESO_JUNCO.md.
+
+Seguimiento visual de pueblos, 05/12: revisión de 24 habitantes e incorporaciones de misión en REVISION_VISUAL_PUEBLOS.md. Instructores actualizados con albatros mostaza provisional autorizado; soportes/tablones y materiales de empalizadas coherentes con la costa. Continúan la arquitectura provisional de Riscabruna, el sicario del Cayo sin lámina específica y los diseños únicos por oficio/mobiliario final. No se declaran cerrados ART-01/02/05 por tener todos los NPC de los pueblos articulados. 107 comprobaciones sin fallos, importación y recorridos/encargo sin errores; sin depurador ni partida personal modificada.
