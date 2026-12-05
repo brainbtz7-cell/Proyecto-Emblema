@@ -48,6 +48,7 @@
 [ext_resource type="Script" path="res://mundo/salbruma/fondo_de_la_gruta.gd" id="44_fondo"]
 
 [ext_resource type="Script" path="res://mundo/salbruma/intriga_de_albor.gd" id="45_intriga"]
+[ext_resource type="Script" path="res://mundo/salbruma/paseantes_de_albor.gd" id="46_paseantes"]
 
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
@@ -580,3 +581,6 @@ jugador = NodePath("../../Jugador")
 
 [node name="IntrigaAlbor" type="Node3D" parent="."]
 script = ExtResource("45_intriga")
+
+[node name="PaseantesAlbor" type="Node3D" parent="."]
+script = ExtResource("46_paseantes")
