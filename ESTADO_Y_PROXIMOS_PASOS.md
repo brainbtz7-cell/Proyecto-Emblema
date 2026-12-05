@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Primer conjunto visible · 05/12/2026
+
+El creador autorizó EQ-07. Implementadas apariencias originales provisionales de brazales/cola y torso/casco del conjunto ya obtenible, sin modificar el modelo base, el rostro, estadísticas o recompensas. Se montan sobre los 24 huesos existentes y se actualizan por el mismo EquipoJugador. Retrato vivo y arena con pieles/rig propios; quitar todo deja la ropa base y continuar reconstruye las piezas desde el equipo guardado. Piezas y paleta editables; sin assets externos.
+
+206 comprobaciones sin fallos (equipo visible 52, Portavoz 53, primer conjunto 58, vida/equipo/natación 43), importación sin ERROR/WARNING y movimiento/encargo completos. QA-03 heredado al cerrar herramientas históricas; pruebas nuevas sin avisos. Godot exclusivamente sin ventana; dos renders Blender inspeccionados, sin depurador ni partida personal modificada. Guía actual: EQUIPO_VISIBLE_PORTAVOZ.md. Probar con Jugar_Proyecto_Emblema.cmd → Continuar → I → Equipo. Siguiente paso: revisión jugando de estas piezas; forja/primera receta sigue pendiente de acordar materiales y coste.
+
 ## Punto de continuidad · 05/12/2026
 
 El creador considera que el Portavoz mejoró y se acerca bastante, aunque todavía no reproduce lo que busca. Se deja el rostro actual como adaptación provisional y se detiene este pulido para elegir el próximo frente. No equivale a aprobación final del parecido. Recomendación tras revisar los pendientes: vestuario/equipo 3D intercambiable (EQ-07), comenzando por brazales y protector de cola del conjunto ya obtenible. La recomendación aún no autoriza su implementación ni define arte final de armaduras o recetas de forja.

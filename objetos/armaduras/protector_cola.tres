@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="PiezaArmadura" format=3]
 [ext_resource type="Script" path="res://nucleo/equipo/pieza_armadura.gd" id="1"]
 [ext_resource type="Texture2D" path="res://interfaz/iconos/equipo/cola.svg" id="2_icono"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armaduras/portavoz/protector_cola.glb" id="3_visual"]
 [resource]
 script = ExtResource("1")
 id = "protector_cola"
@@ -8,5 +9,6 @@ nombre = "Protector de cola"
 ranura = "cola"
 defensa = 1
 icono = ExtResource("2_icono")
+visual_portavoz = ExtResource("3_visual")
 descripcion = "Protección de cola del primer equipo costero."
 obtencion = "Lo entrega el pescador al entregar «Equipo para sobrevivir»."

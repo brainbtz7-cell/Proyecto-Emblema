@@ -750,3 +750,9 @@ Observá los conos amarillos y el recorrido de las dos patrullas. Podés pasar p
 E junto al jefe activa La última marea y el Capitán aparece en ese mismo recinto. Al vencerlo regresan juntos a Junco sin otra caminata, conservando la vida restante. El rescate se entrega al llegar; entregá La última marea en el tablón para su premio. Se mantienen los siete encargos y la salida a Albor. No hace falta repetir un rescate ya entregado en una partida anterior.
 
 Si ya completaste ambas misiones y querés probar el diseño nuevo desde cero, abrí Probar_Bastion_Sigilo.cmd: inicia junto a la barca con una partida de ensayo separada y sin abrir el depurador. La partida habitual no se lee ni se reemplaza. Guía, configuración, migración y límites en BASTION_SIGILO.md.
+
+## Primer conjunto visible · 05/12/2026
+
+**I → Equipo → Equipar / Quitar** actualiza las piezas que lleva el Portavoz en exploración y en su retrato; la próxima pelea usa ese mismo conjunto. Continuar conserva la selección guardada, sin conceder o equipar automáticamente lo que sólo está en la bolsa. Torso inicial, casco de Pesca bajo asedio, brazales del cofre de Marismas y cola de Equipo para sobrevivir conservan sus fuentes y +1 Defensa por pieza.
+
+**Qué es provisional:** las cuatro apariencias originales de cuero/metal mate, ajustadas a la silueta del Portavoz. No son diseños finales de armaduras ni cambian el rostro o la ropa base. Son desmontables y mantienen manos, aletas y melena visibles. Fuentes editables, imágenes de revisión y pruebas en EQUIPO_VISIBLE_PORTAVOZ.md. La forja todavía requiere acordar recetas y costes.

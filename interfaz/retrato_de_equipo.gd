@@ -42,7 +42,10 @@ func _ready() -> void:
 
 func actualizar(jugador: Node3D) -> void:
 	_jugador = jugador
-	if is_instance_valid(modelo) and _origen == jugador.modelo and _arma == jugador.estilo_de_pelea.arma:return
+	if is_instance_valid(modelo) and _origen == jugador.modelo and _arma == jugador.estilo_de_pelea.arma:
+		if modelo.has_method("mostrar_equipo"):modelo.mostrar_equipo(jugador.equipo)
+		_encuadrar.call_deferred()
+		return
 	limpiar()
 	_origen = jugador.modelo
 	_arma = jugador.estilo_de_pelea.arma

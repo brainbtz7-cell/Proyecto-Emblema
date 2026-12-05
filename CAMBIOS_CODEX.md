@@ -565,3 +565,11 @@ Las seis piezas nuevas mantienen nombres de parpadeo y peso Cabeza 1; resto de p
 ## 2026-12-05 · Devolución del rostro y próximo frente
 
 El creador acepta continuar con la aproximación actual, aunque el rostro todavía no coincide con lo buscado. Se conserva como provisional y se detiene su pulido. Revisados los pendientes: recomendación de equipo visible intercambiable (EQ-07), comenzando por las piezas ya obtenibles; aún no autorizada como implementación. Solo se actualiza la continuidad documental, sin cambios al juego ni apertura de ventanas.
+
+## 2026-12-05 · Primer conjunto visible del Portavoz
+
+Autorizada la recomendación de EQ-07. Cuatro piezas originales provisionales y desmontables: brazales delanteros, placas laterales de cola, peto/espalda de cuero y casco abierto. Fichas existentes reciben una escena visual opcional. Montaje sobre el Skeleton3D actual por nombre de hueso, sin duplicar reglas de equipo ni añadir un rig animado por prenda. Fuente/GLB del personaje base intactos, incluyendo el rostro provisional. Materiales/tramos editables, fuentes Blender propias y cuatro exportaciones pequeñas.
+
+Jugador sincroniza la apariencia desde EquipoJugador. Inventario actualiza el retrato sin reabrir; copias de retrato/arena reciben montajes y pieles independientes. Restaurar una partida reconstruye la apariencia desde las ranuras guardadas, sin nuevos campos obligatorios, cambios de Defensa, premios, clase, armas, economía o colisiones. Retirar todo libera las piezas y conserva la ropa base.
+
+206 comprobaciones sin fallos (52 nuevas de equipo visible, 53 Portavoz, 58 primer conjunto y 43 vida/equipo/natación). Pruebas de cabezal/brazos/cola deformados, cuatro poses de las cuatro armas, nado, UI, copias, obtención y partidas históricas. Importación sin ERROR/WARNING, movimiento/cámara/agua y encargo completos; QA-03 heredado al cerrar herramientas históricas. Godot sin ventana y renders Blender en segundo plano, sin depurador, assets externos o partida personal modificada. Guía y galería en EQUIPO_VISIBLE_PORTAVOZ.md. Arte final y forja quedan para sus revisiones/decisiones propias; no se publica en remoto.

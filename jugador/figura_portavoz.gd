@@ -22,6 +22,9 @@ var esqueleto: Skeleton3D
 var _huesos: Dictionary[String,int] = {}
 var _reposos: Dictionary[int,Transform3D] = {}
 var _ojos_visuales: Array[MeshInstance3D] = []
+## Estado visual copiable por inventario y arena; las reglas permanecen en EquipoJugador.
+@export_storage var armaduras_visibles: Array[PiezaArmadura] = []
+var equipo_visible: EquipoVisiblePortavoz
 
 func _ready() -> void:
 	process_priority = 20 # Después de las empuñaduras, antes de dibujar el esqueleto.
@@ -36,6 +39,21 @@ func _ready() -> void:
 	for pieza: MeshInstance3D in $Inclinacion/Giro/Visual.find_children("*", "MeshInstance3D", true, false):
 		if pieza.name.begins_with("Ojo_") or pieza.name.begins_with("Iris_") or pieza.name.begins_with("Pupila_"):
 			_ojos_visuales.append(pieza)
+	# Una copia reconstruye sus montajes sobre su propio rig, sin señales al jugador original.
+	var anterior := esqueleto.get_node_or_null("EquipoVisible")
+	if anterior != null:anterior.free()
+	equipo_visible = EquipoVisiblePortavoz.new()
+	equipo_visible.name = "EquipoVisible"
+	equipo_visible.esqueleto = esqueleto
+	esqueleto.add_child(equipo_visible)
+	equipo_visible.aplicar(armaduras_visibles)
+
+func mostrar_equipo(equipo: EquipoJugador) -> void:
+	var nuevas: Array[PiezaArmadura] = []
+	for id: String in equipo.equipados.values():
+		if equipo.catalogo.has(id):nuevas.append(equipo.catalogo[id])
+	armaduras_visibles = nuevas
+	if is_instance_valid(equipo_visible):equipo_visible.aplicar(armaduras_visibles)
 
 func animar(delta: float,velocidad: Vector3,velocidad_maxima: float,en_el_suelo: bool,direccion: Vector3,carrera := 0.0) -> void:
 	_rapidez_visual = Vector2(velocidad.x,velocidad.z).length()

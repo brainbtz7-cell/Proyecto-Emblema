@@ -6,6 +6,8 @@ extends Resource
 @export var nombre := ""
 ## Icono de inventario; no cambia la malla del personaje.
 @export var icono: Texture2D
+## Apariencia provisional para el rig del Portavoz; sin apariencia asignada la pieza conserva sus reglas.
+@export var visual_portavoz: PackedScene
 ## Descripción breve de esta pieza.
 @export_multiline var descripcion := ""
 ## Dónde se obtiene; visible al consultar la pieza en el inventario.

@@ -102,6 +102,7 @@ func _ready() -> void:
 	monedero.cambiado.connect(_al_cambiar_equipo)
 	_ultimo_lugar_seguro = global_position
 	_actualizar_arma_visible()
+	if modelo.has_method("mostrar_equipo"):modelo.mostrar_equipo(equipo)
 	_recuperar_recompensas_de_encargos.call_deferred()
 
 
@@ -362,6 +363,7 @@ func usar_consumible(id: String) -> int:
 	return recuperar_vida(ficha.curacion)
 
 func _al_cambiar_equipo() -> void:
+	if is_instance_valid(modelo) and modelo.has_method("mostrar_equipo"):modelo.mostrar_equipo(equipo)
 	Guardado.solicitar_guardado()
 
 func _superficie_agua() -> float:

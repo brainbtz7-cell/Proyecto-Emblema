@@ -64,3 +64,7 @@ La devolución posterior pide reducir la redondez. Se ajusta la geometría de fr
 ## Mirada seria · 05/12/2026
 
 La nueva devolución pide una expresión más seria y definida. Revisión 4 con ojos almendrados pequeños, pupila vertical, órbitas adaptadas en la propia piel y arco de ceja afilado; mentón compacto y boca más corta con comisuras limitadas al hocico. Se reconstruyen las seis piezas oculares manteniendo nombres y anclaje Cabeza para el parpadeo. Cuerpo/indumentaria conservan pesos y los 24 huesos mantienen su reposo. Parámetros `expresion_seria` y módulo `mirada_portavoz.py`, con ambas exportaciones habituales actualizadas. 53 comprobaciones funcionales sin fallos, incluyendo cierre/reapertura ocular; pruebas sin ventana. Comparativa y limitaciones en **REFINADO_FAUNA_Y_PORTAVOZ.md**.
+
+## Equipo visible separado · 05/12/2026
+
+El primer conjunto ya se monta como mallas independientes sobre este mismo Skeleton3D. Nativo y GLB del cuerpo/rostro quedan intactos; FiguraPortavoz conserva un estado visual copiable para la arena y el retrato, reconstruido desde EquipoJugador en la aventura. Rig de referencia, fuente y cuatro GLB de prendas separados; al cambiar proporciones o reposo del personaje hay que regenerar/ajustar esas piezas desde su fuente. Guía, parámetros y verificación en **EQUIPO_VISIBLE_PORTAVOZ.md**. Los diseños de las prendas y el parecido del rostro continúan provisionales.

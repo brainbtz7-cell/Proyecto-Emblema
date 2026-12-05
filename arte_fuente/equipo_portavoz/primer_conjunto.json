@@ -1,0 +1,10 @@
+{
+  "descripcion": "Primer conjunto costero provisional y desmontable. No define arte final ni cambia estadísticas.",
+  "cuero": "644b36",
+  "metal": "697774",
+  "borde": "392d23",
+  "remaches": "a08b60",
+  "separacion_piel": 0.027,
+  "radio_remache": 0.015,
+  "tramos_cola": [1,2,3]
+}

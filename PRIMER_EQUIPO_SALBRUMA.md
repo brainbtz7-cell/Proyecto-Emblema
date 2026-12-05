@@ -19,7 +19,7 @@ I → Equipo muestra una copia 3D del personaje actual con su arma activa y cuat
 
 El contador de ranuras ocupadas y Defensa total permite comprobar el primer conjunto: **4 / 4 · Defensa +4**. Armas, Pasivas, Consumibles y Objetos clave mantienen sus pestañas y bloqueos. La clase sigue siendo Guerrero y equipar armadura no enseña estilos.
 
-La vista usa el vestuario del modelo aprobado vigente; los iconos y ranuras muestran el equipo real. Intercambiar las mallas de ropa/armadura sobre el cuerpo sigue pendiente (EQ-07). No se inventan cascos o prendas finales sobre el modelo aprobado. El retrato no modifica al personaje del mundo, libera su copia al cerrar/cambiar pestaña y la reconstruye al regresar; no corre animación ni audio continuo.
+Desde el 05/12, el primer conjunto también se ve sobre el Portavoz: cuatro apariencias originales provisionales se actualizan al equipar o quitar, en exploración, retrato y próxima pelea. No constituyen arte final aprobado. La ropa base se conserva y reaparece al retirar las armaduras. El retrato no modifica al personaje del mundo, libera su copia al cerrar/cambiar pestaña y la reconstruye al regresar; no corre animación ni audio continuo. Guía de edición, imágenes y verificación en **EQUIPO_VISIBLE_PORTAVOZ.md**.
 
 ## Recursos y persistencia
 
@@ -45,6 +45,6 @@ Pruebas con Godot 4.7.2 --headless y consola oculta, por preferencia del creador
 
 Se modifican el inventario, la ficha de armadura y sus cuatro recursos, las dos fichas de misión, la entrega del jugador y el campo opcional de recompensa en Encargo. Se agregan retrato, cuatro iconos y prueba de integración. No se modifica salbruma.tscn, project.godot, movimiento, cámara, modelos aprobados, Documento Maestro o remoto. Informe y notas de continuidad se actualizan juntos.
 
-Siguen pendientes más fuentes de botín, tiendas, economía, recetas/forja y vestuario intercambiable. Este primer conjunto no cierra esos sistemas ni define recompensas de otros actos.
+Siguen pendientes más fuentes de botín, mercancías, economía y recetas/forja. El vestuario intercambiable del primer conjunto del Portavoz queda implementado como prototipo; su arte final y otros cuerpos conservan sus revisiones propias. Este primer conjunto no cierra esos sistemas ni define recompensas de otros actos.
 
 Movimiento/cámara/agua y encargo Uscita con ocho combates y entrega completados sin ventanas, salida 0; ENCARGO_V2_FINAL: true. Las dos herramientas de captura conservan únicamente el aviso heredado de cuatro ObjectDB al cerrar (QA-03).
