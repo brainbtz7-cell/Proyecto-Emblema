@@ -3,6 +3,7 @@ import bpy, math, json, shutil, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from taller_costero import *
+from refinar_fauna_costera import refinar
 
 RAIZ=Path(__file__).resolve().parents[2]
 FUENTE=RAIZ/'arte_fuente/fauna_costera'
@@ -182,14 +183,22 @@ def krabchio():
         for j in range(6):
             a=math.tau*j/6;ovalo('Deposito mineral',(x+math.cos(a)*r,y+math.sin(a)*r,z),(.085,.075,.065),marfil,'Cuerpo',False)
 
+argumentos=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+seleccion=set(argumentos[argumentos.index('--solo')+1].split(',')) if '--solo' in argumentos else None
+anteriores={r['id']:r for r in indice}
 registros=[]
 for id,crear in [('uscita',uscita),('escarion',escarion),('krabchio',krabchio),('desgarracarnes',desgarracarnes)]:
+    if seleccion is not None and id not in seleccion:
+        registros.append(anteriores[id]);continue
     crear()
+    refinar(id)
     registro=rig_y_exportar(id,FUENTE,MODELOS,huesos,REFS/(id+'.png'))
     origen=next(r for r in indice if r['id']==id)
     carpeta=FUENTE/'referencias';carpeta.mkdir(parents=True,exist_ok=True)
     if (REFS/(id+'.png')).resolve()!=(carpeta/(id+'.png')).resolve():shutil.copyfile(REFS/(id+'.png'),carpeta/(id+'.png'))
     registro.update({k:origen[k] for k in ['original','sha256']});registro['estado']='Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable'
+    if id in ['uscita','escarion']:
+        registro['revision_visual']=2;registro['estado']='Refinado por referencia: anatomia continua, pigmentacion y detalle; rig y comportamiento conservados'
     registros.append(registro)
 (FUENTE/'procedencia.json').write_text(json.dumps({'archivo_del_creador':'Emblema_Imagenes_Desde_2026-10-05_Completo.zip','modelos':registros},ensure_ascii=False,indent=2),encoding='utf-8')
 print('FAUNA_COSTERA',json.dumps(registros,ensure_ascii=False),flush=True)

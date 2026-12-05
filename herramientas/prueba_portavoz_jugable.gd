@@ -16,6 +16,7 @@ func foto(nombre: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(salida.path_join(nombre+".png"))
 func _correr() -> void:
+	Sonido.silencio = true
 	var argumentos := OS.get_cmdline_user_args()
 	if not argumentos.is_empty():salida = argumentos[0]
 	DirAccess.make_dir_recursive_absolute(salida)
@@ -67,10 +68,15 @@ func _correr() -> void:
 	await foto("reposo")
 	var muslo := figura.esqueleto.find_bone("MusloDerecho")
 	var antes := figura.esqueleto.get_bone_pose_rotation(muslo)
-	for i in 20:
+	# Muestrear un ciclo completo evita comparar por azar dos apoyos equivalentes.
+	var giro_maximo := 0.0
+	figura.set_process(false)
+	for i in 96:
 		figura.animar(.016,Vector3(3,0,0),3,true,Vector3.ZERO)
-		await process_frame
-	verificar(figura.esqueleto.get_bone_pose_rotation(muslo).angle_to(antes)>.02,"marcha articula las piernas")
+		figura._process(.016)
+		giro_maximo = maxf(giro_maximo,figura.esqueleto.get_bone_pose_rotation(muslo).angle_to(antes))
+	figura.set_process(true)
+	verificar(giro_maximo>.02,"marcha articula las piernas")
 	await foto("marcha")
 	figura.nadando = true;await cuadros(12)
 	verificar(not arma.visible,"nado conserva equipo y aparta el arma visual")

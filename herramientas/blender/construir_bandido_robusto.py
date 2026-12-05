@@ -678,6 +678,10 @@ bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/(ARCHIVO+'.blend')))
 resumen={'revision_visual':1 if PERFIL else 2,'prioridad':'Adaptación del diseño por referencia' if PERFIL else 'Rostro, elegida por el creador','referencia':PERFIL.get('archivo_original','Bandido reptiliano de manos vacías.png'),'numero_confirmado':PERFIL.get('numero_referencia',12),'perfil':PERFIL.get('id','robusto_aprobado'),'vertices_piel':len(cuerpo.data.vertices),'caras_piel':len(cuerpo.data.polygons),'objetos_anatomia':len(ANATOMIA),'objetos_indumentaria':len(ROPA),'altura_exportada':maximo.z-minimo.z,'minimo':list(minimo),'maximo':list(maximo),'estado':'Portavoz jugable con rig inicial; animación procedural en Godot' if PERFIL.get('rig_jugable') else 'Estudio; sin rig ni animaciones, pendiente de revisión del creador'}
 resumen['ajuste_hocico']=hocicos_klaimyr.configuracion(DIRECCION)
 (FUENTE/(ARCHIVO+'.json')).write_text(json.dumps(resumen,ensure_ascii=False,indent=2),encoding='utf-8')
+if PERFIL.get('acabado_portavoz') and PERFIL.get('rig_jugable'):
+    import refinar_portavoz_actual
+    refinar_portavoz_actual.construir()
+    resumen=json.loads((FUENTE/(ARCHIVO+'.json')).read_text(encoding='utf-8'))
 print('ESTUDIO_GUARDADO',json.dumps(resumen),flush=True)
 argumentos=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 if '--sin-render' not in argumentos:

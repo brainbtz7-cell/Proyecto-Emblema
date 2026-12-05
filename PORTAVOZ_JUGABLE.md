@@ -52,3 +52,7 @@ El pedido posterior reemplaza el balanceo simple de muslo/tibia por una fase de 
 ## Hocico acortado · 30/11/2026
 
 Pedido nuevo del creador para todos los Klaimyr, incluido el protagonista. Se actualizan el rostro del nativo del Portavoz, su GLB estático y el articulado. Se conserva rig de 24 huesos, pesos, detalle/color facial, melena, manos/armas y animaciones. No se altera el ancho de la cara aprobado. Configuración y comprobaciones en **HOCICOS_KLAIMYR.md**.
+
+## Acabado por referencia · 04/12/2026
+
+Revisados color facial, escamas, cejas/labio, hombros/rodillas, hebilla y lino desde la lámina frontal aprobada. Se mantienen silueta, altura, ancho, hocico corto, 24 huesos y pesos. Acabado localizado y repetible en `refinar_portavoz_actual.py`, parámetros en `arte_fuente/estudios_klaimyr/acabado_portavoz.json`, integrado también al generador de base. GLB jugable y estático actualizados. 50 comprobaciones funcionales y comparación exacta de matrices con el respaldo, sin ventana. Imágenes de estudio Blender, alcance y pendientes en **REFINADO_FAUNA_Y_PORTAVOZ.md**.

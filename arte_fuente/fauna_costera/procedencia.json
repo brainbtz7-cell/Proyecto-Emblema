@@ -4,20 +4,22 @@
     {
       "id": "uscita",
       "huesos": 16,
-      "mallas": 63,
-      "vertices": 6350,
+      "mallas": 15,
+      "vertices": 52194,
       "original": "01_Fauna_Toon/Gacela costera estilizada en cuatro vistas.png",
       "sha256": "aba6b170d0d6b3855f9251c3430a73a1a7d6684f602e3123b48207a8fdbbafc7",
-      "estado": "Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable"
+      "estado": "Refinado por referencia: anatomia continua, pigmentacion y detalle; rig y comportamiento conservados",
+      "revision_visual": 2
     },
     {
       "id": "escarion",
       "huesos": 17,
-      "mallas": 89,
-      "vertices": 5613,
+      "mallas": 16,
+      "vertices": 60733,
       "original": "01_Fauna_Toon/Escarión en estilo toon 3D.png",
       "sha256": "39ed602a6a20652eb3cc30e8784d65ae76b9e58d00fd737d81fda1f4a20574f0",
-      "estado": "Primera adaptacion 3D para revision; referencia aprobada, malla nueva revisable"
+      "estado": "Refinado por referencia: anatomia continua, pigmentacion y detalle; rig y comportamiento conservados",
+      "revision_visual": 2
     },
     {
       "id": "krabchio",

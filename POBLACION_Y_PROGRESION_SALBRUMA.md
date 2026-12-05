@@ -81,3 +81,7 @@ Las ocho figuras antes estáticas ya tienen copias articuladas y un animador com
 ## Continuación de oficios · 29/11/2026
 
 Mercader y herrero ya tienen adaptaciones visuales, prefabs y presencia ambiental en Albor/Junco; el pendiente pasa a pulido y servicios de economía. No se agregaron precios o recetas. Ver `OFICIOS_COSTEROS.md`. El Capitán espera asignación del diseño consultado; otros civiles y fauna de escenarios posteriores siguen pendientes.
+
+## Acabado de Uscita y Escarión · 04/12/2026
+
+Revisadas anatomía, marcas, membranas/cuerno/pezuñas del Uscita y placas/collar/cola del Escarión desde sus láminas exactas. Se reemplazan los GLB existentes y sus nativos sin modificar escenas, poblaciones, perfiles, neutralidad o recompensas. Mallas agrupadas por hueso (15/16) y esqueletos de 16/17 huesos con reposo idéntico. Krabchio y Desgarracarnes conservan sus modelos. Prueba funcional actualizada a los siete Krabchio ya existentes y al reconocimiento exclusivo de misión: 73 comprobaciones sin fallos. Informe, galería Blender y pendientes en `REFINADO_FAUNA_Y_PORTAVOZ.md`.

@@ -1,0 +1,14 @@
+{
+  "descripcion": "Acabado visual del Portavoz; no altera proporciones aprobadas, hocico corto, rig ni reglas.",
+  "revision": 2,
+  "piel": "cf692c",
+  "escama_luz": "d77332",
+  "escama_sombra": "c2632b",
+  "vientre": "e7c79c",
+  "placas": "685546",
+  "membrana": "c35c2d",
+  "relieve_abdomen": 0.018,
+  "suavizado_normales_escamas": 0.68,
+  "rugosidad_piel": 0.72,
+  "rugosidad_ojo": 0.38
+}

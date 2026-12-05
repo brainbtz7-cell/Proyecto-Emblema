@@ -114,7 +114,7 @@ func _correr() -> void:
 				escariones += 1
 			elif animal.ficha_de_combate == krabchio:
 				krabchios += 1
-	comprobar(escariones == 13 and krabchios == 6, "trece Escariones y seis Krabchio en hábitats actuales")
+	comprobar(escariones == 13 and krabchios == 7, "trece Escariones y siete Krabchio en hábitats actuales")
 	for nombre in ["LagartosPoniente", "Krabchios"]:
 		var animal: CharacterBody3D = escena.get_node(nombre).get_child(0)
 		animal.set_physics_process(false)
@@ -152,7 +152,8 @@ func _correr() -> void:
 		comprobar(not is_instance_valid(referencia.get_ref()), "caza retira un único animal")
 		comprobar(not panel.visible and not root.get_node("Interfaz").ocupada(), "retorno libera exploración")
 		comprobar(jugador.global_position.distance_to(posicion) < .25, "retorno al lugar de caza")
-	# Los humanos de encargos siguen usando sus diálogos y sistema anterior.
-	comprobar(escena.get_node("Asaltantes").animal != null, "hostiles existentes conservados")
+	# El reconocimiento de Junco aparece sólo durante su encargo, separado de la fauna.
+	var reconocimiento: Node = escena.get_node("Asaltantes")
+	comprobar(reconocimiento.is_in_group("reconocimiento_de_junco") and reconocimiento.escena_del_rival != null, "hostiles de misión conservados")
 	print("FAUNA_FINAL: ", fallos, " fallos")
 	quit(0 if fallos == 0 else 1)

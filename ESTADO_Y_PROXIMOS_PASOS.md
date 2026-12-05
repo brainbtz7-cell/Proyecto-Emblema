@@ -1,6 +1,12 @@
 # Estado del frente Godot
 
-Actualizado: 2026-12-04. Frente más reciente: acceso único con rocas bajas, separación de árboles y bloqueo de salto en CIERRE_ACCESO_JUNCO.md. Arena/fachadas/barcas en ARENA_FACHADAS_Y_BARCAS.md. Riberas/Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+Actualizado: 2026-12-04. Frente más reciente: Uscita, Escarión y Portavoz por referencia en REFINADO_FAUNA_Y_PORTAVOZ.md. Acceso único con rocas bajas en CIERRE_ACCESO_JUNCO.md. Arena/fachadas/barcas en ARENA_FACHADAS_Y_BARCAS.md. Riberas/Bastión en CONTINUIDAD_RIBERAS_Y_BASTION.md. Pueblos completos en PUEBLOS_Y_COSTA.md. Cámara/interiores de Junco en JUNCO_TRES_ETAPAS.md. Muestra aprobada: JUNCO_ETAPA1_MUESTRA.md. Bastión vigente en BASTION_SIGILO.md; Riscabruna/Gruta/Bardo en RISCABRUNA_Y_BARDO.md. Los bloques anteriores conservan el historial.
+
+## Uscita, Escarión y Portavoz · 04/12/2026
+
+Frente más reciente: REFINADO_FAUNA_Y_PORTAVOZ.md. Los tres modelos usan un acabado revisado desde sus láminas aprobadas: superficies y marcas del Uscita, placas envolventes del Escarión y distribución de color/escamas/indumentaria del Portavoz. Fuentes y GLB actualizados en las rutas ya usadas por la aventura. Hocico corto, proporciones, rig, cámara, colisiones y mecánicas conservados. Otros animales/Klaimyr intactos.
+
+161 comprobaciones de Portavoz/fauna/galería sin fallos; matrices de reposo de 16/17/24 huesos idénticas a los respaldos. Movimiento/agua y encargo Uscita completos; importación sin ERROR/WARNING. QA-03 heredado al cerrar la herramienta histórica del encargo. Verificación final Godot exclusivamente sin ventana y renders Blender en segundo plano, por pedido de no abrir el depurador. Galería y límites en el informe. Datos de prueba separados y partida personal intacta. Abrir Jugar_Proyecto_Emblema.cmd y Continuar; siguiente paso, revisar el parecido y los materiales jugando antes de extender el acabado a otras especies.
 
 ## Acceso único y rocas bajas · 04/12/2026
 
