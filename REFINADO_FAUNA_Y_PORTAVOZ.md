@@ -69,3 +69,7 @@ La devolución siguiente señala que el diseño aprobado tiene una mirada más s
 Los nombres Ojo_/Iris_/Pupila_ se conservan para el parpadeo de FiguraPortavoz. Las seis mallas oculares nuevas reciben peso 1 del hueso Cabeza; el contrato de pesos del cuerpo/indumentaria y los 24 huesos se valida por separado. Matrices de reposo idénticas, vértices finitos y pesos normalizados en la exportación. La prueba del Portavoz añade reconocimiento de seis piezas, cierre y reapertura del parpadeo: **53 comprobaciones** sin fallos. Importación sin ERROR/WARNING, movimiento/agua y encargo completos sin ventana; QA-03 heredado al cerrar la herramienta del encargo. Registros y respaldo en `../PortavozMirada20261205/`.
 
 La galería actualiza el antes/después a esta devolución, bajo igual luz y cámara de estudio. Son renders de la fuente, no una aprobación del parecido por parte del creador ni capturas de juego. Se mantiene pendiente su revisión visual. No se abre el editor ni el depurador.
+
+## Devolución y continuidad · 05/12/2026
+
+El creador indica que mejoró y se acerca bastante, pero todavía no es el rostro buscado. Se conserva la adaptación actual como provisional y se deja de refinarla por ahora, sin declararla arte final aprobado. Pide recomendar el próximo frente; se propone el vestuario 3D intercambiable del primer conjunto existente (EQ-07). La implementación de esa propuesta queda pendiente de su elección.

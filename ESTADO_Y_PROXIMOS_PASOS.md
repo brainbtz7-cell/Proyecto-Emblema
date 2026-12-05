@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Punto de continuidad · 05/12/2026
+
+El creador considera que el Portavoz mejoró y se acerca bastante, aunque todavía no reproduce lo que busca. Se deja el rostro actual como adaptación provisional y se detiene este pulido para elegir el próximo frente. No equivale a aprobación final del parecido. Recomendación tras revisar los pendientes: vestuario/equipo 3D intercambiable (EQ-07), comenzando por brazales y protector de cola del conjunto ya obtenible. La recomendación aún no autoriza su implementación ni define arte final de armaduras o recetas de forja.
+
 ## Portavoz · mirada seria · 05/12/2026
 
 Última devolución: la mirada y los rasgos todavía no se acercaban al diseño. Revisión 4 con seis piezas oculares reconstruidas (almendra estrecha, ámbar y pupila vertical), órbitas adaptadas en la piel, cejas afiladas, mentón compacto y boca más corta/sobria. Mismo rig y parpadeo, cuerpo/armas y mecánicas; fuente y ambos GLB actualizados. Parámetros `expresion_seria` editables. 53 comprobaciones, importación sin ERROR/WARNING y movimiento/encargo completos sin ventana; QA-03 heredado al cerrar el encargo. Comparación antes/después en REFINADO_FAUNA_Y_PORTAVOZ.md, renders Blender en segundo plano. Próximo paso: devolución visual del creador y prueba con Continuar. Los bloques siguientes son antecedentes.
