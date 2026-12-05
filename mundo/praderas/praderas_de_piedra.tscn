@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mundo/praderas/praderas_de_piedra.gd" id="1_praderas"]
+[ext_resource type="Shader" path="res://shaders/cielo.gdshader" id="2_cielo"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="3_jugador"]
+[ext_resource type="Texture2D" path="res://mundo/praderas/texturas/pradera.png" id="4_pradera"]
+[ext_resource type="Texture2D" path="res://mundo/praderas/texturas/piedra.png" id="5_piedra"]
+[ext_resource type="Script" path="res://mundo/paso_entre_zonas.gd" id="6_paso"]
+
+[sub_resource type="ShaderMaterial" id="mat_cielo"]
+shader = ExtResource("2_cielo")
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("mat_cielo")
+
+[sub_resource type="Environment" id="entorno"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.77, 0.86, 1)
+ambient_light_energy = 0.66
+reflected_light_source = 1
+tonemap_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.73, 0.82, 0.85, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_begin = 95.0
+fog_depth_end = 280.0
+
+[node name="Praderas" type="Node3D"]
+script = ExtResource("1_praderas")
+texturas = Array[Texture2D]([ExtResource("5_piedra"), ExtResource("4_pradera")])
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("entorno")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -38, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.81
+shadow_enabled = true
+directional_shadow_mode = 2
+directional_shadow_max_distance = 100.0
+
+[node name="Jugador" parent="." instance=ExtResource("3_jugador")]
+doble_salto = false
+
+[node name="PasoAAlbor" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 7)
+script = ExtResource("6_paso")
+destino = "res://mundo/salbruma/salbruma.tscn"
+llegada_en_destino = "DesdePraderas"
+nombre_de_llegada = "DesdeAlbor"
+accion = "Volver a Puerto Albor"

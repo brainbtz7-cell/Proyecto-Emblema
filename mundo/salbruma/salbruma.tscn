@@ -49,6 +49,8 @@
 
 [ext_resource type="Script" path="res://mundo/salbruma/intriga_de_albor.gd" id="45_intriga"]
 [ext_resource type="Script" path="res://mundo/salbruma/paseantes_de_albor.gd" id="46_paseantes"]
+[ext_resource type="Script" path="res://mundo/paso_entre_zonas.gd" id="47_paso"]
+[ext_resource type="Resource" path="res://encargos/la_voz_misterios_de_la_montana.tres" id="48_montana"]
 
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
@@ -584,3 +586,12 @@ script = ExtResource("45_intriga")
 
 [node name="PaseantesAlbor" type="Node3D" parent="."]
 script = ExtResource("46_paseantes")
+
+[node name="PasoAPraderas" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 84, 2, -146.5)
+script = ExtResource("47_paso")
+destino = "res://mundo/praderas/praderas_de_piedra.tscn"
+llegada_en_destino = "DesdeAlbor"
+nombre_de_llegada = "DesdePraderas"
+accion = "Ir a las Praderas de Piedra"
+habilitado_por = ExtResource("48_montana")
