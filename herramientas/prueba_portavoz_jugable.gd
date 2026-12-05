@@ -33,6 +33,13 @@ func _correr() -> void:
 	verificar(figura != null,"escena predeterminada usa el Portavoz nuevo")
 	await cuadros(8)
 	verificar(figura.esqueleto != null and figura.esqueleto.get_bone_count() == 24,"esqueleto completo importado")
+	verificar(figura._ojos_visuales.size()==6,"ojos nuevos conservan seis piezas reconocidas")
+	figura._proximo_parpadeo = -.01
+	figura._process(0)
+	verificar(figura._ojos_visuales.all(func(o: MeshInstance3D) -> bool: return not o.visible),"parpadeo cierra ambas miradas")
+	figura._proximo_parpadeo = 1.0
+	figura._process(0)
+	verificar(figura._ojos_visuales.all(func(o: MeshInstance3D) -> bool: return o.visible),"parpadeo restituye ambas miradas")
 	var forma: CapsuleShape3D = jugador.get_node("Colision").shape
 	verificar(is_equal_approx(forma.radius,.3) and is_equal_approx(forma.height,1.5),"colisión de juego conservada")
 	var camara := Camera3D.new();mundo.add_child(camara);camara.current = true

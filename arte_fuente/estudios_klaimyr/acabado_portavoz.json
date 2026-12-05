@@ -1,6 +1,6 @@
 {
   "descripcion": "Acabado del Portavoz: rostro angular localizado, hocico corto y rig conservados.",
-  "revision": 3,
+  "revision": 4,
   "piel": "cf692c",
   "escama_luz": "d77332",
   "escama_sombra": "c2632b",
@@ -18,6 +18,24 @@
     "pendiente_frente": 0.28,
     "pendiente_bisel": 0.90,
     "origen_bisel": 0.13,
-    "punta_menton": 0.045
+    "punta_menton": 0.015
+  },
+  "expresion_seria": {
+    "centro_ojo_x": 0.235,
+    "altura_ojo": 3.985,
+    "ancho_ojo": 0.120,
+    "alto_ojo": 0.035,
+    "altura_orbita_original": 3.963,
+    "compresion_orbita": 0.58,
+    "inclinacion_ojo": 0.34,
+    "retraer_ceja": 0.080,
+    "acortar_menton": 0.080,
+    "boca_centro_z": 3.776,
+    "boca_ancho": 0.310,
+    "boca_caida_comisuras": 0.035,
+    "boca_profundidad_maxima": 0.190,
+    "iris": "b88527",
+    "orbita": "4b2b1d",
+    "ceja": "b85d29"
   }
 }

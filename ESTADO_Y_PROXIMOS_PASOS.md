@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Portavoz · mirada seria · 05/12/2026
+
+Última devolución: la mirada y los rasgos todavía no se acercaban al diseño. Revisión 4 con seis piezas oculares reconstruidas (almendra estrecha, ámbar y pupila vertical), órbitas adaptadas en la piel, cejas afiladas, mentón compacto y boca más corta/sobria. Mismo rig y parpadeo, cuerpo/armas y mecánicas; fuente y ambos GLB actualizados. Parámetros `expresion_seria` editables. 53 comprobaciones, importación sin ERROR/WARNING y movimiento/encargo completos sin ventana; QA-03 heredado al cerrar el encargo. Comparación antes/después en REFINADO_FAUNA_Y_PORTAVOZ.md, renders Blender en segundo plano. Próximo paso: devolución visual del creador y prueba con Continuar. Los bloques siguientes son antecedentes.
+
 ## Portavoz · rostro angular · 05/12/2026
 
 Última devolución: fauna mejorada, rostro del Portavoz todavía redondo. Revisión 3 de su geometría con frente/hocico por planos, mandíbula diagonal y mentón más estrecho, conservando hocico corto, ojos, melena y rig. Configuración `rostro_angular` dentro de acabado_portavoz.json, nativo y ambos GLB actualizados. Los otros modelos no cambian. Comparación antes/después en la galería de REFINADO_FAUNA_Y_PORTAVOZ.md. 50 comprobaciones sin fallos, importación sin ERROR/WARNING, movimiento/agua y encargo completos; QA-03 heredado al cerrar este último. Verificación sin ventanas y renders Blender en segundo plano. Próximo paso: revisión jugando del contorno facial, con Jugar_Proyecto_Emblema.cmd → Continuar.

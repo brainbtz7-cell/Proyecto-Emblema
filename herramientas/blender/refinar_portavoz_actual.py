@@ -7,6 +7,7 @@ from mathutils.bvhtree import BVHTree
 from direccion_klaimyr import Direccion, rgb
 from hocicos_klaimyr import altura_original, suave
 from rostro_angular_portavoz import transformar as angularizar
+import mirada_portavoz
 
 RAIZ=Path(__file__).resolve().parents[2]
 FUENTE=RAIZ/'arte_fuente/estudios_klaimyr/catalogo/portavoz_klaimyr/portavoz_klaimyr.blend'
@@ -38,7 +39,7 @@ def construir():
     raiz=bpy.data.objects['portavoz_klaimyr'];rig=bpy.data.objects['RigPortavoz']
     for o in list(raiz.children_recursive):
         if o.name.startswith('Acabado2_'):bpy.data.objects.remove(o,do_unlink=True)
-    objetos=[o for o in raiz.children_recursive if o.type=='MESH'];contrato=firma(rig,objetos)
+    objetos=[o for o in raiz.children_recursive if o.type=='MESH' and not mirada_portavoz.es_ojo(o)];contrato=firma(rig,objetos)
     cuerpo=bpy.data.objects['Cuerpo_organico'];escamas=bpy.data.objects['Escamas superpuestas']
     def matriz(o):return raiz.matrix_world.inverted()@o.matrix_world
     def relieve(p):
@@ -46,7 +47,7 @@ def construir():
         if y<-.25 and 2.15<altura<3.10 and abs(x)<.48:
             peso=(1-suave(.30,.48,abs(x)))*suave(2.15,2.32,altura)*(1-suave(2.90,3.10,altura))
             p.y-=c['relieve_abdomen']*peso*(.55+.45*math.cos((altura-2.15)*math.tau*3))
-        return angularizar(p,d,c)
+        return mirada_portavoz.esculpir(angularizar(p,d,c),d,c)
     for o in [cuerpo,escamas]:
         original(o);m=matriz(o);inversa=m.inverted()
         for v in o.data.vertices:v.co=inversa@relieve(m@v.co)
@@ -121,6 +122,7 @@ def construir():
     def proyectar(x,z):
         p,n,_,_=bvh.ray_cast(Vector((x,-3,d.alto(z))),Vector((0,1,0)),5)
         return None if p is None else p+n*.008
+    mirada_portavoz.construir(raiz,rig,d,bvh,c,material,pieza)
     # Placas pequeñas con punta: definen cejas y pómulos sin ensanchar el cráneo.
     naranja=material('Placa facial naranja',c['escama_luz']);oscuro=material('Borde facial tostado','8e4928')
     for lado in [-1,1]:
@@ -137,8 +139,19 @@ def construir():
                 pieza('Ceja laminar '+str(lado)+' '+str(i),vs+[centro],[(j,(j+1)%5,5) for j in range(5)],naranja,'Cabeza')
     # Costura real del labio y tira de lino que aparecen en la lámina aprobada.
     puntos=[]
+    expresion=c.get('expresion_seria',{})
+    ancho=expresion.get('boca_ancho',.39)
+    if expresion:
+        centro_boca=proyectar(0,expresion['boca_centro_z'])
+        # Las comisuras terminan en el hocico; un rayo lateral no debe alcanzar el cuello.
+        for intento in range(16):
+            extremo=proyectar(ancho*.5,expresion['boca_centro_z']-expresion['boca_caida_comisuras'])
+            if extremo is not None and extremo.y<=centro_boca.y+expresion['boca_profundidad_maxima']:break
+            ancho*=.95
     for i in range(33):
-        x=(i/32-.5)*.39;p=proyectar(x,3.737-.015*(abs(x)/.195)**1.4)
+        x=(i/32-.5)*ancho
+        altura=expresion.get('boca_centro_z',3.737)-expresion.get('boca_caida_comisuras',.015)*(abs(x)/(ancho*.5))**1.15
+        p=proyectar(x,altura)
         if p is not None:puntos.append(p)
     if len(puntos)>2:
         vs=[]
@@ -163,7 +176,7 @@ def construir():
     bpy.ops.export_scene.gltf(filepath=str(RAIZ/'personajes/modelos/klaimyr/portavoz_jugable.glb'),**opciones)
     rig.select_set(False)
     bpy.ops.export_scene.gltf(filepath=str(RAIZ/'personajes/modelos/klaimyr/catalogo/portavoz_klaimyr.glb'),**{**opciones,'export_apply':True,'export_skins':False})
-    ruta=FUENTE.with_suffix('.json');datos=json.loads(ruta.read_text(encoding='utf-8'));datos.update(revision_visual=c['revision'],acabado='Frente y mandíbula por planos, mentón triangular; hocico corto y rig conservados',contrato_rig_pesos=contrato)
+    ruta=FUENTE.with_suffix('.json');datos=json.loads(ruta.read_text(encoding='utf-8'));datos.update(revision_visual=c['revision'],acabado='Mirada almendrada bajo cejas afiladas, boca seria y planos faciales; hocico corto y rig conservados',contrato_rig_pesos=contrato)
     ruta.write_text(json.dumps(datos,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('ACABADO_PORTAVOZ_OK',len(rig.data.bones),contrato,flush=True)
 

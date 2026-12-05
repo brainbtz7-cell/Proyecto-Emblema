@@ -60,3 +60,7 @@ Revisados color facial, escamas, cejas/labio, hombros/rodillas, hebilla y lino d
 ## Rostro más angular · 05/12/2026
 
 La devolución posterior pide reducir la redondez. Se ajusta la geometría de frente/hocico/mandíbula y mentón mediante planos y contorno por altura, conservando hocico corto, ojos, melena y rig. Escamas reapoyadas y parámetros localizados editables; ambas exportaciones actualizadas. La galería muestra antes/después. 50 comprobaciones, matrices y pesos conservados, sin abrir editor ni depurador. Detalle en la corrección del 05/12 de **REFINADO_FAUNA_Y_PORTAVOZ.md**.
+
+## Mirada seria · 05/12/2026
+
+La nueva devolución pide una expresión más seria y definida. Revisión 4 con ojos almendrados pequeños, pupila vertical, órbitas adaptadas en la propia piel y arco de ceja afilado; mentón compacto y boca más corta con comisuras limitadas al hocico. Se reconstruyen las seis piezas oculares manteniendo nombres y anclaje Cabeza para el parpadeo. Cuerpo/indumentaria conservan pesos y los 24 huesos mantienen su reposo. Parámetros `expresion_seria` y módulo `mirada_portavoz.py`, con ambas exportaciones habituales actualizadas. 53 comprobaciones funcionales sin fallos, incluyendo cierre/reapertura ocular; pruebas sin ventana. Comparativa y limitaciones en **REFINADO_FAUNA_Y_PORTAVOZ.md**.
