@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Traspaso de cierre del Acto 1 · 06/12/2026
+
+El creador pidió un prompt extenso para continuar con Astra y confirmó el alcance: Salbruma hasta Serrabeak/Tableta y continuación preparada a Zona 2, con Guerrero y sus estilos; sin prólogo ni otras clases. Entregado en PROMPT_ASTRA_CIERRE_ACTO_1.txt, contrastado con Maestro v66, Misiones y Escenarios edición 3, guía ambiental, implementación y decisiones posteriores. El prompt organiza la crisis de Riscabruna, montaña, jefe, ramas, economía pendiente, arte, guardados y criterios de cierre; no declara implementados esos contenidos.
+
+Puntos a resolver durante la implementación: doble salto ya habilitado frente a recompensa de Estribos al final, etapas antiguas de Bajíos frente a costa aceptada, Bardo testigo si no se unió, detalle de remanente/recompensas/fichas/Tableta. Bardo 3D actual sigue provisional; el creador está considerando aportar un modelo hecho. Este pase es documental; no modifica mecánicas, escenas o partida. Al retomar, leer el prompt y el frente específico antes de implementar.
+
 ## Rostro del Bardo · 05/12/2026
 
 Devolución posterior: nariz plana y aspecto de plastilina. Refinada la superficie de cara/nariz, pómulos y mandíbula; párpados, cejas, bigote y labios más finos. Aplicado a Bardo normal y musical, con cuerpo y 21 huesos de la fuente conservados por firma/matrices. Referencia aprobada intacta; imágenes de frente/tres cuartos/perfil y fuentes en ENCUENTROS_PREVIOS_BARDO.md. El creador confirmó el camino Junco–Albor para el segundo encuentro. No equivale a aprobación final del parecido.
