@@ -631,3 +631,7 @@ CierreRocosoInterior reutiliza el perímetro exterior con vanos para Bajíos y a
 ## 07/12/2026 · Corrige el agarre y suaviza el Portavoz
 
 La empuñadura usa centro y orientación de palma, compensando la muñeca. Dedos y garras curvados en la fuente. Escamas con pesos de la piel subyacente, membranas contenidas y menor relieve en rostro/cejas. Fuente, configuración y ambos GLB actualizados. La prueba anterior solo verificaba muñecas y omitía orientación; ampliada a 85 comprobaciones, sin fallos. Equipo visible 60 sin fallos, pigmentos/movimiento/agua/encargo verificados. Detalles y límites de la imagen de revisión en AJUSTE_AGARRES_PORTAVOZ.md. Pendiente aprobación artística del creador.
+
+## 07/12/2026 · Evaluación artística del creador
+
+El creador deja el Portavoz actual provisionalmente, aunque todavía no le convence. Bardo, Uscita, Escarión y Klaimyr quedan pendientes de revisión artística porque sus adaptaciones 3D no alcanzan lo esperado. Habitantes de los pueblos aprobados explícitamente como resultado logrado. Se registra la devolución para futuras decisiones, sin cambios en modelos o mecánicas.

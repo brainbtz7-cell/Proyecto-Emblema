@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Evaluación artística del creador · 07/12/2026
+
+El Portavoz mejoró, pero todavía no convence al creador. Por pedido expreso se deja en su estado actual, como adaptación provisional. Los modelos 3D del Bardo, Uscita, Escarión y Klaimyr no alcanzan lo esperado y quedan pendientes de revisión artística futura. Los habitantes de los pueblos recibieron aprobación explícita y son la referencia de calidad lograda. Esta devolución no autoriza otra reconstrucción inmediata de personajes. Los antecedentes de pruebas técnicas no equivalen a aprobación del diseño.
+
 ## Manos y rostro del Portavoz · 07/12/2026
 
 El usuario rechazó el agarre y el exceso de relieve de la adaptación. Corregidos centro/orientación de las palmas, dedos/garras, pesos de las escamas y membranas del antebrazo. Rostro suavizado sobre la misma referencia. AJUSTE_AGARRES_PORTAVOZ.md registra fuente, verificación y vista de pose deformada. 85 comprobaciones de Portavoz y 60 de equipo sin fallos. Pendiente aprobación visual del creador jugando.
