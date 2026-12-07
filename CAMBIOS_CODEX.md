@@ -616,3 +616,8 @@ Devolución posterior del mismo frente: el creador confirma el bosque entre Junc
 ## 06/12/2026 · Prompt de cierre de Salbruma para Astra
 
 Preparado PROMPT_ASTRA_CIERRE_ACTO_1.txt con alcance confirmado por el creador: hasta Serrabeak y Tableta, Guerrero/Especialista/Bárbaro; prólogo, otras clases y Zona 2 construida fuera de esta entrega. Contrastado con los textos vigentes de Maestro v66, Misiones y Escenarios edición 3, guía ambiental, recursos y decisiones posteriores. Incluye 21 encargos/tres doradas, montaña/ramas, jefe, testigos, Estribos, servicios, fauna/arte, guardado, verificación y lecturas selectivas por bloque. Registra las diferencias de doble salto y etapas sin resolverlas por inferencia. Se conserva la espera de un posible modelo 3D aportado por el creador para el Bardo. Solo documentación y continuidad; no se ejecutan cambios del juego ni pruebas de motor en este pase.
+## 06/12/2026 · Primer tramo del cierre jugable de Salbruma
+
+Conectado Camino minero con Bordes clausurados, Terrazas activas y rotas y Frente profundo. Incluye pasos físicos de ida y vuelta, inspecciones con E, mapa local y mensajes provisionales. Se preparó la clave de mineral incrustado para las bajas de Krabchio del Cayo. Estado y decisiones pendientes en CIERRE_SALBRUMA.md.
+
+36 comprobaciones de Canteras sin fallos, con guardado y carga real en las tres etapas. Importación sin errores ni advertencias en el ensayo de Windows con acceso al almacén de certificados. Pruebas de fauna, movimiento/agua y entrega de encargo completadas sin ventana. La presentación visual queda para revisión jugando.

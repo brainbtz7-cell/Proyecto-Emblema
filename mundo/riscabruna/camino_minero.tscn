@@ -12,4 +12,4 @@ position = Vector3(-9,1.25,-4.5)
 script = ExtResource("dialogo")
 nombre = "Artesano de Riscabruna"
 modelo_visual = ExtResource("artesano")
-conversacion = "Estos anclajes sostienen el trabajo de las canteras. El camino está clausurado por los derrumbes."
+conversacion = "Seguí el camino hacia las canteras. Hay roca suelta junto a las cuerdas."

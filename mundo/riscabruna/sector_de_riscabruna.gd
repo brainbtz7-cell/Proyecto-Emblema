@@ -64,9 +64,8 @@ func _ready() -> void:
 			for x in [-20,-7,6]:
 				_carga(Vector3(x,1.25,7),false)
 				for lado in [-1,1]:_taller.bloque(Vector3(x,2.6,lado*8.8),Vector3(.22,2.7,.22),_m.oscura)
-			# La mina es el siguiente frente: cierre físico, sin ofrecer misiones imposibles.
-			bloque("DerrumbeDeMina",Vector3(-31,3,0),Vector3(4,3.5,7),_m.piedra)
-			_cartel(Vector3(-25,1.25,2.4),"CANTERAS\nPaso clausurado · Derrumbes")
+			bloque("Desprendimiento",Vector3(-29,2.4,7),Vector3(4,2.3,4),_m.piedra)
+			_cartel(Vector3(-25,1.25,3.7),"CANTERAS\nPrecaución · Derrumbes")
 	_taller.terminar(self,"ArquitecturaYAcopios")
 
 func contiene(punto: Vector3) -> bool:

@@ -286,6 +286,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+Canteras Escalonadas tiene una primera composición en tres tramos con derrumbes reconocibles, inspección con E y regreso a Riscabruna. Distribución, materiales y mensajes quedan para revisión jugando. Estado de las misiones en CIERRE_SALBRUMA.md.
+
 - **Rostro del Bardo · 05/12:** nariz y cara continuas, puente/punta nasal definidos y rasgos más finos, aplicados a los modelos normal y sentado. Conserva cuerpo, ropa y huesos; es una revisión del parecido solicitada, pendiente de evaluación jugando. La arboleda entre Junco y Albor quedó confirmada por el creador. Vistas y pruebas en ENCUENTROS_PREVIOS_BARDO.md.
 
 - **Bardo e instructor · 05/12:** hombros del instructor refinados en copia independiente. Bardo saluda junto al pescador en la primera visita a Junco, luego toca sentado en una arboleda provisional del camino a Albor y conserva su encuentro de compañía rumbo a Riscabruna. Textos breves y frase original de laúd/tarareo sin letra son provisionales; ubicación entre Junco y Albor confirmada, composición ajustable. Audio bajo y cercano, sin aumento al saltar. Los saludos se guardan; partidas avanzadas conservan su etapa narrativa. Guía y pruebas: ENCUENTROS_PREVIOS_BARDO.md.

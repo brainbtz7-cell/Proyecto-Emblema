@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Cierre en ejecución · Canteras Escalonadas
+
+El camino minero permite recorrer e inspeccionar tres frentes y volver a Riscabruna. Matriz de contenido, consultas de diseño y guía de prueba en CIERRE_SALBRUMA.md. La primera entrega del jefe espera la definición de cantidad y secuencia.
+
 ## Traspaso de cierre del Acto 1 · 06/12/2026
 
 El creador pidió un prompt extenso para continuar con Astra y confirmó el alcance: Salbruma hasta Serrabeak/Tableta y continuación preparada a Zona 2, con Guerrero y sus estilos; sin prólogo ni otras clases. Entregado en PROMPT_ASTRA_CIERRE_ACTO_1.txt, contrastado con Maestro v66, Misiones y Escenarios edición 3, guía ambiental, implementación y decisiones posteriores. El prompt organiza la crisis de Riscabruna, montaña, jefe, ramas, economía pendiente, arte, guardados y criterios de cierre; no declara implementados esos contenidos.

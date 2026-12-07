@@ -91,7 +91,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-11 | Conexión y Bardo implementados | Primer recorrido desde Albor, encuentro aprobado y acompañamiento persistente. Faltan las tres etapas completas, composición final y fauna de Praderas. | ME/GA; autorización creador |
 | MAP-12 | Conexión incorporada | Tramo del Paso conectado a Riscabruna con fundido/retorno, tras siete entregas de Albor. Composición definitiva y señales ambientales del desfiladero pendientes; sin mecánica nueva de viento. | ME/GA; RISCABRUNA_Y_BARDO.md |
 | MAP-13 | Ciudad transitable para revisión | Cuatro sectores aislados, siete vecinos caprinos, taberna con descanso y herrería propia. Comercio/forja y siete encargos con objetivos mineros siguen pendientes. Arquitectura y parecido de modelos revisables. | ME/GA; RISCABRUNA_Y_BARDO.md |
-| MAP-14 | Definido | Canteras Escalonadas 3 etapas: derrumbes, maquinaria, recursos y ataques. | ME/GA |
+| MAP-14 | Parcial jugable | Canteras Escalonadas tiene tres etapas con inspección física, retornos y mapa local. Pendientes encargo del jefe, Desgarracarnes y revisión visual. | ME/GA y CIERRE_SALBRUMA.md |
 | MAP-15 | Definido/parcial de diseño | Galerías Sin Luz 4 etapas, rescate, remanente caprino y pruebas. | ME/GA |
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |

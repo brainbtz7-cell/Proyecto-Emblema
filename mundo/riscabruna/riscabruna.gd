@@ -4,6 +4,7 @@ const PASO := preload("res://mundo/paso_con_fundido.gd")
 const CADENA_ALBOR := preload("res://encargos/cadenas/puerto_albor.tres")
 const MONTANA := preload("res://encargos/la_voz_misterios_de_la_montana.tres")
 const SECTORES := ["PuertaDeCarga","PlazaDeTalleres","BarrioDeCanteros","CaminoMinero"]
+const CANTERAS := preload("res://mundo/riscabruna/canteras.gd")
 ## Punto de paso en el extremo transitable ya existente; no cambia el trazado de la costa.
 @export var acceso_desde_paso := Vector2(-156,-174)
 ## Entrada de retorno, separada del disparador para evitar viajes en bucle.
@@ -48,6 +49,22 @@ func _ready() -> void:
 	retorno_gruta.call("_actualizar")
 	etapas[0].call("boca_de_gruta",Vector3(-2,1.25,-11.5))
 	etapas[0].set_meta("puntos_del_plano",[{"posicion":Vector2(-2,-10),"nombre":"Gruta Olvidada"}])
+	_conectar_canteras()
+
+func _conectar_canteras() -> void:
+	var anterior: Node3D = etapas.back()
+	anterior.set_meta("etapa_final",false)
+	for i in CANTERAS.NOMBRES.size():
+		var sector := CANTERAS.new()
+		sector.name = ["BordesClausurados","TerrazasRotas","FrenteProfundo"][i]
+		sector.tramo = i
+		sector.position = anterior.position + Vector3.LEFT * 360
+		add_child(sector)
+		var entrada := _entrada(sector,"EntradaEste",Vector3(26,1.4,0),PI*.5)
+		var regreso := _entrada(anterior,"RetornoDeCanteras",Vector3(-26,1.4,0),-PI*.5)
+		_paso(anterior,"HaciaCanteras",Vector3(-32,1.25,0),PI*.5,entrada,"Canteras Escalonadas",i==0)
+		_paso(sector,"RegresoEste",Vector3(32,1.25,0),-PI*.5,regreso,"Riscabruna",i==0)
+		anterior = sector
 
 func _physics_process(delta: float) -> void:
 	_reloj -= delta

@@ -112,7 +112,9 @@ func _actualizar_ubicacion() -> void:
 	if aislada: primer_paso = "Seguí los pasos entre etapas. El bote de la entrada de Caleta vuelve a Puerto Junco."
 	if lugar=="Bastión Sumergido": primer_paso = "Evitá los conos de visión y usá las coberturas. Buscá al jefe en el cautiverio; el bote permite retirarte antes del desenlace."
 	if aislada and lugar.begins_with("Riscabruna"):
-		primer_paso = "La calzada une los cuatro sectores. La puerta de carga vuelve al Paso o a la Gruta. La taberna está en la plaza de talleres."
+		primer_paso = "La puerta de carga vuelve al Paso o a la Gruta. El camino minero lleva a Canteras Escalonadas."
+	if lugar.begins_with("Canteras Escalonadas"):
+		primer_paso = "Seguí las terrazas al oeste. Acercate a los derrumbes y pulsá E para inspeccionarlos. Al este se vuelve a Riscabruna."
 	if aislada and region.has_meta("junco"):
 		primer_paso = "El pescador está en la llegada; taberna, herrería y tablón en la plaza; el guardia y la barca en el muelle."
 	if lugar == "Cayo de Salcristal":
