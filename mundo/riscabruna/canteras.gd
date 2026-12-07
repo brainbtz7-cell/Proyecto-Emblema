@@ -50,7 +50,6 @@ func _ready() -> void:
 			for x in [-18, -11, -4]:
 				taller.viga(Vector3(x,1.25,-7), Vector3(x,4.6,-9), .45, m.madera)
 				taller.viga(Vector3(x,4.6,-9), Vector3(x+4,4.8,-9), .36, m.oscura)
-			_roca(taller, Vector3(-34,4.25,0), Vector3(6,6,6), m.piedra)
 	var lado_derrumbe := 1 if tramo == 1 else -1
 	for i in 7:
 		var p := Vector3(-10 + 2 * i, 1.9, lado_derrumbe * (8 + cos(i * 2.3)))

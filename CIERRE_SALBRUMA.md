@@ -1,18 +1,18 @@
 # Cierre jugable de Salbruma
 
-## Estado al 06/12/2026
+## Estado al 07/12/2026
 
-La aventura llega a Canteras Escalonadas desde Camino minero. Se puede inspeccionar físicamente cada frente y volver. Las marcas de inspección usan la clave `derrumbe_de_canteras` y la identidad estable del sector. El gestor solo cuenta elementos para un encargo activo. La cantidad exigida y la secuencia de ofertas esperan la respuesta del creador.
+El creador confirmó tres derrumbes, premios provisionales y primera tanda simultánea de garras/minerales tras entregar la inspección. Hay recursos y dadores para los cuatro primeros encargos. Boca de mina y Galerías de rescate están conectadas y sus tres obreros son auxiliables. La población y ficha de Desgarracarnes siguen pendientes de confirmación, por lo que la caza aún no está resuelta como recorrido real. ENCARGOS_RISCABRUNA.md registra el bloque y las consultas siguientes.
 
 | Frente | Estado en la aventura | Fuente o decisión | Comprobación de cierre |
 | --- | --- | --- | --- |
 | 7 encargos de Junco | Integrados hasta el Capitán y la entrega | MISIONES_DESBLOQUEOS y BASTION_SIGILO | Siete entregas, un rescate, premios únicos y acceso a Albor |
 | 7 encargos de Albor | Integrados hasta la reconciliación | MISIONES_DESBLOQUEOS y decisión de siete Krabchio | Visita a Cayo, investigaciones, Profeta y salida a la montaña |
 | Doradas 1 y 2 | Recursos existentes, la segunda registra llegada a la ciudad | Maestro v66, RISCABRUNA_Y_BARDO | Guardar/cargar en cada desbloqueo |
-| Anúnciate ante el mandamás | Tres frentes transitables e inspeccionables. Oferta y entrega pendientes | Misiones y Escenarios ed. 3, Guía ambiental, consulta de cantidad | Inspecciones distintas tras aceptar, retorno al jefe y entrega |
-| Cazadores cazados | Modelo local de Desgarracarnes. Falta pelea y encargo | Misiones ed. 3, ficha rival pendiente | Cinco garras durante el encargo |
-| Reforzando las minas | Siete Krabchio existentes. Sus victorias notifican también la clave mineral_incrustado_de_krabchio. Falta conectar la oferta al jefe | Misiones ed. 3 | Siete minerales en visita posterior, sin reutilizar caparazones |
-| Ecos bajo la roca | Faltan Galerías, obreros y rescate | Guía ambiental y Misiones ed. 3 | Tres rescates únicos con retorno y carga |
+| Anúnciate ante el mandamás | Oferta, tres inspecciones y entrega conectadas | Cantidad confirmada, 5 monedas provisionales aprobadas | Inspecciones con E y recibo único verificados |
+| Cazadores cazados | Oferta y curativo preparados. Falta población y ficha del rival | Misiones ed. 3, ficha provisional consultada | Cinco victorias reales durante el encargo pendientes |
+| Reforzando las minas | Oferta y entrega conectadas al jefe, con siete minerales y 10 monedas | Misiones ed. 3 y premio provisional aprobado | Contrato de conteo/entrega y premio verificados; repetir recorrido real al Cayo |
+| Ecos bajo la roca | Boca de mina y Galerías de rescate integradas, tres obreros y curativo | Requiere entregar garras/minerales | Auxilios, acceso físico y carga verificados con preparación explícita de la caza |
 | Los olvidados de la veta | Faltan remanente y decisión persistente | Maestro 9.8, alternativa hostil en consulta | Auxilio abre título/comercio, ataque cierra ambos y permite seguir |
 | El nidal herido | Falta nidal e inspección de evidencia | Maestro 9.8 | Obtener las pruebas por ambas ramas |
 | El peso de la verdad | Falta entrega y guía temporal | Maestro 9.8 | Entrega al jefe y apertura de la tercera dorada |
@@ -28,4 +28,4 @@ Desde la aventura habitual, tras abrir Riscabruna, atravesar Camino minero hacia
 
 ## Punto de reanudación
 
-Las preguntas iniciales se refieren a cantidad de inspecciones, primeras tandas de encargos, prueba alternativa del remanente hostil y premios/diálogos provisionales. Registrar las respuestas antes de cablear sus dependencias. La geometría de Canteras es una primera composición editable con materiales locales. La prueba específica es `herramientas/prueba_canteras.gd`.
+Confirmadas tres inspecciones, primera tanda y recompensas propuestas. Consultas vigentes sobre ficha provisional del Desgarracarnes, secuencia posterior y evidencia del Nidal anterior a la cumbre. Pruebas específicas en herramientas/prueba_encargos_riscabruna.gd y herramientas/prueba_canteras.gd. El bloque del remanente y el cierre regional siguen pendientes.

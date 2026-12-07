@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[ext_resource type="Resource" path="res://encargos/cadenas/puerto_albor.tres" id="albor"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_mandamas"
+titulo = "Anúnciate ante el mandamás"
+cadena_previa = ExtResource("albor")
+oferta = "Llegaron noticias de tu ayuda en la costa. Necesitamos saber cuánto cedieron las canteras. Inspeccioná los tres derrumbes y volvé a informarme."
+objetivo = "Derrumbes inspeccionados"
+indicacion = "Seguí Camino minero hacia el oeste. Hay un derrumbe inspeccionable con E en cada tramo de Canteras."
+clave_de_conteo = &"derrumbe_de_canteras"
+cantidad = 3
+entregar_a = "el jefe de Riscabruna"
+recompensa_monedas = 5
+cierre = "Mientras preparo un plan, ayudá a los vecinos y reuní materiales para los anclajes."

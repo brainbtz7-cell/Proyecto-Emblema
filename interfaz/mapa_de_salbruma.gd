@@ -115,6 +115,8 @@ func _actualizar_ubicacion() -> void:
 		primer_paso = "La puerta de carga vuelve al Paso o a la Gruta. El camino minero lleva a Canteras Escalonadas."
 	if lugar.begins_with("Canteras Escalonadas"):
 		primer_paso = "Seguí las terrazas al oeste. Acercate a los derrumbes y pulsá E para inspeccionarlos. Al este se vuelve a Riscabruna."
+	if lugar.begins_with("Galerías Sin Luz"):
+		primer_paso = "Las marcas claras del suelo conducen a los obreros. Auxilialos con E y regresá hacia el este para volver a Canteras."
 	if aislada and region.has_meta("junco"):
 		primer_paso = "El pescador está en la llegada; taberna, herrería y tablón en la plaza; el guardia y la barca en el muelle."
 	if lugar == "Cayo de Salcristal":
@@ -337,18 +339,21 @@ func _marcador(punto: Vector2, hacia: Vector2) -> void:
 
 
 func _dibujar_encargos() -> void:
-	var volver_a_junco := false
+	var entregas: Array[Vector2] = []
 	for encargo in Encargos.en_curso():
 		if encargo == IMPOSTOR:
 			_diamante(_en_plano(TRAZADO.PUERTO_ALBOR) + Vector2(15, 15))
 		elif Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO:
-			volver_a_junco = true
+			var destino := TRAZADO.PUERTO
+			if str(encargo.id).begins_with("riscabruna_"):destino = TRAZADO.RISCABRUNA
+			elif str(encargo.id).begins_with("puerto_albor_"):destino = TRAZADO.PUERTO_ALBOR
+			if not entregas.has(destino):entregas.append(destino)
 		elif OTROS_DESTINOS.has(encargo.id):
 			_diamante(_en_plano(OTROS_DESTINOS[encargo.id]) + Vector2(14, -13))
 			if encargo.id == &"puerto_junco_guardia_asaltantes":
 				_rotulo(TRAZADO.RECONOCIMIENTO_JUNCO,Vector2(-150,-35),"Reconocimiento en Junco",20)
-	if volver_a_junco:
-		_diamante(_en_plano(TRAZADO.PUERTO) + Vector2(14, -13))
+	for destino in entregas:
+		_diamante(_en_plano(destino) + Vector2(14, -13))
 	for defensa in get_tree().get_nodes_in_group(&"defensas_de_junco"):
 		if defensa is DefensaDeJunco and defensa.pendiente():
 			var punto := Vector2(defensa.global_position.x, defensa.global_position.z)

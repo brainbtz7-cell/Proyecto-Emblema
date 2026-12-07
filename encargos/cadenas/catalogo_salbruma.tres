@@ -2,6 +2,7 @@
 [ext_resource type="Script" path="res://nucleo/catalogo_de_cadenas.gd" id="catalogo"]
 [ext_resource type="Resource" path="res://encargos/cadenas/puerto_junco.tres" id="junco"]
 [ext_resource type="Resource" path="res://encargos/cadenas/puerto_albor.tres" id="albor"]
+[ext_resource type="Resource" path="res://encargos/cadenas/riscabruna.tres" id="riscabruna"]
 [resource]
 script = ExtResource("catalogo")
-cadenas = Array[Resource]([ExtResource("junco"), ExtResource("albor")])
+cadenas = Array[Resource]([ExtResource("junco"), ExtResource("albor"), ExtResource("riscabruna")])

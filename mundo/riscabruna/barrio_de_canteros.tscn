@@ -4,6 +4,10 @@
 [ext_resource type="Script" path="res://personajes/habitante_de_riscabruna.gd" id="dialogo"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/jefe.tscn" id="jefe"]
 [ext_resource type="PackedScene" path="res://personajes/modelos/caprinos/aldeana.tscn" id="aldeana"]
+[ext_resource type="Resource" path="res://encargos/riscabruna_mandamas.tres" id="mandamas"]
+[ext_resource type="Resource" path="res://encargos/riscabruna_minerales.tres" id="minerales"]
+[ext_resource type="Resource" path="res://encargos/riscabruna_ecos.tres" id="ecos"]
+[ext_resource type="Resource" path="res://encargos/riscabruna_cazadores.tres" id="cazadores"]
 [node name="BarrioDeCanteros" type="Node3D"]
 script = ExtResource("sector")
 nombre_sector = "Riscabruna · Barrio de canteros"
@@ -12,11 +16,13 @@ composicion = 2
 position = Vector3(8,1.25,-4.8)
 script = ExtResource("dialogo")
 nombre = "Jefe de Riscabruna"
+encargos = Array[Resource]([ExtResource("mandamas"),ExtResource("minerales"),ExtResource("ecos")])
 modelo_visual = ExtResource("jefe")
 conversacion = "Llegan noticias de lo que hiciste en la costa. Aquí sufrimos derrumbes y hay obreros atrapados. La ciudad necesita ayuda."
 [node name="Aldeana" parent="." instance=ExtResource("habitante")]
 position = Vector3(-12,1.25,4.5)
 script = ExtResource("dialogo")
 nombre = "Vecina de Riscabruna"
+encargos = Array[Resource]([ExtResource("cazadores")])
 modelo_visual = ExtResource("aldeana")
 conversacion = "La ciudad vive de la piedra y del comercio. Desde los derrumbes, la gente espera noticias de las minas."

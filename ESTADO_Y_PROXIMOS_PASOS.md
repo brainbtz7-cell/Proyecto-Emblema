@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Encargos y rescate minero · 07/12/2026
+
+El creador aprobó tres derrumbes, la primera tanda simultánea de garras/minerales y los premios propuestos. Conectadas ofertas/entregas de los cuatro primeros encargos, recibos de curativos, dos tramos de Galerías y tres obreros auxiliables con guardado. ENCARGOS_RISCABRUNA.md detalla el bloque. La ficha y población de Desgarracarnes esperan respuesta a la propuesta editable; la caza todavía no tiene recorrido real verificado. Las pruebas preparan explícitamente esa entrega para comprobar el rescate. Pendientes secuencia posterior, evidencia previa del Nidal y remanente.
+
 ## Evaluación artística del creador · 07/12/2026
 
 El Portavoz mejoró, pero todavía no convence al creador. Por pedido expreso se deja en su estado actual, como adaptación provisional. Los modelos 3D del Bardo, Uscita, Escarión y Klaimyr no alcanzan lo esperado y quedan pendientes de revisión artística futura. Los habitantes de los pueblos recibieron aprobación explícita y son la referencia de calidad lograda. Esta devolución no autoriza otra reconstrucción inmediata de personajes. Los antecedentes de pruebas técnicas no equivalen a aprobación del diseño.

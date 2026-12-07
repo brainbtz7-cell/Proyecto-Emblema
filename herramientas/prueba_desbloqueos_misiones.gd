@@ -132,7 +132,7 @@ func _correr() -> void:
 	matriz("Testigo", j + a.slice(0,4), [a[4]])
 	matriz("Echa luz", j + a.slice(0,5), [a[5]])
 	matriz("Rostro", j + a.slice(0,6), [a[6]])
-	matriz("Albor completo", j + a, [])
+	matriz("Albor completo", j + a, ["riscabruna_mandamas"])
 	verificar(encargos.puede_aceptar(montana), "dorada de Albor exige siete entregas")
 	matriz("Última marea aislada", [j[6]], [j[0]])
 	verificar(not encargos.puede_aceptar(impostor), "último encargo aislado no saltea seis anteriores")
@@ -167,6 +167,8 @@ func _correr() -> void:
 	guardado.automatico = false
 	enlazar()
 	verificar(encargos.historial().is_empty() and jugador.nivel_de_prueba == 2 and guardado._datos.is_empty(), "Nueva sin archivo limpia memoria y no hereda escena anterior")
+	# El saludo ambiental tiene su propia prueba; aquí se verifica el diálogo de los dadores.
+	current_scene.get_node("Bardo/Apariciones").desde_diccionario({"saludo_junco":true})
 	for nombre in ["Tablon","HabitanteDeAlbor","Barquero","Pescadora"]:
 		var npc: Node = current_scene.get_node(nombre)
 		verificar(not npc.get_node("Interactuable").disponible and not npc.get_node("Globo").visible, "sin oferta ni globo prematuro: " + nombre)

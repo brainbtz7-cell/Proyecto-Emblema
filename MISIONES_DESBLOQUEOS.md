@@ -69,3 +69,9 @@ Pedido expreso del creador: impedir entrar en la próxima ciudad antes de comple
 Guardia y Pescador intercambian posiciones y orientaciones, conservando IDs, encargos y persistencia. El diario informa las siguientes ofertas y la entrega avisa cuando habilita una tanda. El objetivo de asaltantes señala Caleta y la brújula mantiene su marca incluso fuera del radio local mientras el encargo está activo. Los ocho enemigos ya existían; se verificó su generación y se redujo el pasto alto en su claro, sin resucitar bajas anteriores automáticamente.
 
 Prueba integrada: herramientas/prueba_revision_jugabilidad.gd; la matriz previa de 369 comprobaciones sigue pasando. Los tests de posada/natación ahora preparan las siete entregas y la dorada aceptada antes de entrar a Albor.
+
+## Riscabruna · primer bloque del 07/12/2026
+
+Tres derrumbes confirmados por el creador. Entregar Anúnciate ante el mandamás abre Cazadores cazados y Reforzando las minas simultáneamente; entregar ambos permite aceptar Ecos bajo la roca. Galerías se abre al aceptar el rescate. Recursos, premios provisionales y estado incompleto de la caza en ENCARGOS_RISCABRUNA.md. La tercera dorada espera los siete encargos completos del arco futuro; terminar esta primera tanda no abre la cumbre.
+
+La prueba histórica de desbloqueos espera ahora la primera oferta minera tras Albor. Prepara el saludo del Bardo como visto para probar los dadores sin otra conversación automática concurrente. Las apariciones del Bardo mantienen su prueba independiente.

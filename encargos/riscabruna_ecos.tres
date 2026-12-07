@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[ext_resource type="Resource" path="res://objetos/consumibles/curacion_prueba.tres" id="curativo"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_ecos"
+titulo = "Ecos bajo la roca"
+oferta = "Con los refuerzos podemos llegar a las galerías. Faltan tres obreros. Seguí las marcas de trabajo y ayudalos a salir."
+objetivo = "Obreros localizados y auxiliados"
+indicacion = "Atravesá Canteras hasta Frente profundo. La entrada a Galerías está al oeste. Buscá tres señales de trabajo en las Galerías de rescate."
+clave_de_conteo = &"obrero_de_galerias"
+cantidad = 3
+entregar_a = "el jefe de Riscabruna"
+requisitos = Array[StringName]([&"riscabruna_cazadores",&"riscabruna_minerales"])
+recompensas_consumibles = Array[Resource]([ExtResource("curativo")])

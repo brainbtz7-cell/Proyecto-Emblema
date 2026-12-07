@@ -31,7 +31,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | MIS-04 | Parcial | Doradas existentes exigen siete entregas y conservan anuncio único. Riscabruna ya es transitable; tercera dorada/cierre regional pendientes del bloque minero, Nidal y Cumbre. | M 9.1–9.3; ME |
 | MIS-05 | Cerrado en ruta actual | Gruta y bote exigen aceptar su encargo, no solo desbloquearlo; recogibles, arena, siete caparazones (corrección creador 02/12), viaje y guardado parcial probados. El nado al Cayo sigue permitido. | ME; GA Sendero/Cayo |
 | MIS-06 | Cerrado en prototipo | Continuidad de nota, víctima, testigos, guardias, líder, acompañamiento, desaparición y cierre probada. Se conserva la carga de avance y no se completan decisiones narrativas aún abiertas. | ME Albor |
-| MIS-07 | Ciudad disponible, objetivos pendientes | Incorporar los siete encargos de Riscabruna y el enlace con piedad. La ciudad de cuatro sectores y sus vecinos ya son transitables; faltan Canteras/Galerías/Nidal y sus objetivos. La llegada constata el objetivo existente de la dorada, sin resolver la cumbre. | ME Riscabruna; RISCABRUNA_Y_BARDO.md |
+| MIS-07 | Primer bloque parcial | Cuatro primeros recursos y dadores conectados, tres derrumbes y rescate de tres obreros con guardado. Caza pendiente de ficha/población de Desgarracarnes. Remanente, Nidal, verdad y dorada pendientes. | ME Riscabruna; ENCARGOS_RISCABRUNA.md |
 | MIS-08 | Parcial | Corregir marcadores/entregas del mapa para que Albor no apunte a Junco y el Cayo no quede recortado. | Estado técnico; M/GA geografía |
 | MIS-09 | Decisión | Nombres de líderes y zona del quinto encargo de Junco; identidad/afiliación del profeta y causa de su desaparición; diálogos y recompensas no fijados. | M 12.1; ME pendientes Zona1 |
 
@@ -92,7 +92,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-12 | Conexión incorporada | Tramo del Paso conectado a Riscabruna con fundido/retorno, tras siete entregas de Albor. Composición definitiva y señales ambientales del desfiladero pendientes; sin mecánica nueva de viento. | ME/GA; RISCABRUNA_Y_BARDO.md |
 | MAP-13 | Ciudad transitable para revisión | Cuatro sectores aislados, siete vecinos caprinos, taberna con descanso y herrería propia. Comercio/forja y siete encargos con objetivos mineros siguen pendientes. Arquitectura y parecido de modelos revisables. | ME/GA; RISCABRUNA_Y_BARDO.md |
 | MAP-14 | Parcial jugable | Canteras Escalonadas tiene tres etapas con inspección física, retornos y mapa local. Pendientes encargo del jefe, Desgarracarnes y revisión visual. | ME/GA y CIERRE_SALBRUMA.md |
-| MAP-15 | Definido/parcial de diseño | Galerías Sin Luz 4 etapas, rescate, remanente caprino y pruebas. | ME/GA |
+| MAP-15 | Dos tramos jugables | Boca de mina y Galerías de rescate conectadas con tres obreros auxiliables, lámparas y ambiente propio. Cámara del remanente y Veta herida pendientes. | ME/GA; ENCARGOS_RISCABRUNA.md |
 | MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |

@@ -635,3 +635,9 @@ La empuñadura usa centro y orientación de palma, compensando la muñeca. Dedos
 ## 07/12/2026 · Evaluación artística del creador
 
 El creador deja el Portavoz actual provisionalmente, aunque todavía no le convence. Bardo, Uscita, Escarión y Klaimyr quedan pendientes de revisión artística porque sus adaptaciones 3D no alcanzan lo esperado. Habitantes de los pueblos aprobados explícitamente como resultado logrado. Se registra la devolución para futuras decisiones, sin cambios en modelos o mecánicas.
+
+## 07/12/2026 · Primer bloque de encargos mineros
+
+Confirmados tres derrumbes, primera tanda simultánea y recompensas provisionales. Conectados jefe/vecina y cuatro recursos de encargo, recibos de consumibles reutilizando la bolsa, mapa de entregas regional y rescate de tres obreros en dos tramos nuevos de Galerías. Iluminación/ambiente de prueba local y retorno con fundido. La caza espera la ficha/población de Desgarracarnes; no se declara recorrido completo.
+
+36 comprobaciones mineras y 526 de desbloqueos sin fallos, importación limpia, movimiento/agua y entrega histórica completados. La prueba de desbloqueos incorpora la oferta nueva y prepara como visto el saludo del Bardo para aislar los diálogos de los dadores. Se corrigió la creación anticipada del perfil visual durante el montaje de hijos. Los tres recursos posteriores de Riscabruna se agregarán con sus objetivos; el catálogo actual muestra solo la primera tanda construida. Detalles y límites en ENCARGOS_RISCABRUNA.md. Pendientes las consultas sobre ficha del depredador, secuencia posterior y evidencia previa del Nidal.

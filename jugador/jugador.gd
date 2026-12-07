@@ -312,6 +312,12 @@ func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
 
 func _recibir_recompensas_de_encargo(encargo: Encargo, avisar: bool) -> bool:
 	var nuevas := false
+	for i in encargo.recompensas_consumibles.size():
+		var ficha := encargo.recompensas_consumibles[i]
+		if ficha == null:continue
+		if consumibles.reclamar("encargo:%s:consumible:%d"%[encargo.id,i],ficha.id,1):
+			nuevas = true
+			if avisar:Interfaz.mostrar_hallazgo(ficha.nombre,1,"Consumibles")
 	if monedero.recibir(encargo.recompensa_monedas,"encargo:"+str(encargo.id)):
 		nuevas = true
 		if avisar:Interfaz.mostrar_aviso_contextual("Recompensa de encargo","%s +%d"%[monedero.reglas.nombre_moneda,encargo.recompensa_monedas])

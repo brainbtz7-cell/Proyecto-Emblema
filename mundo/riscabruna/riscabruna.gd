@@ -5,6 +5,8 @@ const CADENA_ALBOR := preload("res://encargos/cadenas/puerto_albor.tres")
 const MONTANA := preload("res://encargos/la_voz_misterios_de_la_montana.tres")
 const SECTORES := ["PuertaDeCarga","PlazaDeTalleres","BarrioDeCanteros","CaminoMinero"]
 const CANTERAS := preload("res://mundo/riscabruna/canteras.gd")
+const GALERIAS := preload("res://mundo/riscabruna/galerias_de_rescate.gd")
+const RESCATE := preload("res://encargos/riscabruna_ecos.tres")
 ## Punto de paso en el extremo transitable ya existente; no cambia el trazado de la costa.
 @export var acceso_desde_paso := Vector2(-156,-174)
 ## Entrada de retorno, separada del disparador para evitar viajes en bucle.
@@ -64,6 +66,23 @@ func _conectar_canteras() -> void:
 		var regreso := _entrada(anterior,"RetornoDeCanteras",Vector3(-26,1.4,0),-PI*.5)
 		_paso(anterior,"HaciaCanteras",Vector3(-32,1.25,0),PI*.5,entrada,"Canteras Escalonadas",i==0)
 		_paso(sector,"RegresoEste",Vector3(32,1.25,0),-PI*.5,regreso,"Riscabruna",i==0)
+		anterior = sector
+	_conectar_galerias(anterior)
+
+func _conectar_galerias(anterior: Node3D) -> void:
+	anterior.set_meta("etapa_final",false)
+	for i in 2:
+		var sector := GALERIAS.new()
+		sector.name = "GaleriasDeRescate" if i else "BocaDeMina"
+		sector.rescates = i==1
+		sector.position = anterior.position+Vector3.LEFT*360
+		add_child(sector)
+		var entrada := _entrada(sector,"EntradaEste",Vector3(26,1.4,0),PI*.5)
+		var regreso := _entrada(anterior,"RetornoDeGalerias",Vector3(-26,1.4,0),-PI*.5)
+		var paso := _paso(anterior,"HaciaGalerias",Vector3(-32,1.25,0),PI*.5,entrada,"Galerías Sin Luz",i==0)
+		paso.habilitado_por = RESCATE
+		paso.call("_actualizar")
+		_paso(sector,"RegresoEste",Vector3(32,1.25,0),-PI*.5,regreso,"Canteras Escalonadas",i==0)
 		anterior = sector
 
 func _physics_process(delta: float) -> void:

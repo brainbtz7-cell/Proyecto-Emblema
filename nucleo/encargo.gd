@@ -34,6 +34,8 @@ extends Resource
 @export var recompensa_llave: Llave
 ## Piezas entregadas una sola vez al entregar el encargo; no se equipan automáticamente.
 @export var recompensas_equipo: Array[PiezaArmadura] = []
+## Una unidad por entrada. El inventario conserva el recibo aunque el objeto se use.
+@export var recompensas_consumibles: Array[Consumible] = []
 ## Pago único al entregar. Cero conserva los encargos sin recompensa monetaria.
 @export_range(0,100000,1) var recompensa_monedas := 0
 ## Identificadores de los encargos que se tienen que haber entregado.
