@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[ext_resource type="Resource" path="res://encargos/cadenas/riscabruna.tres" id="cadena"]
+[resource]
+script = ExtResource("script")
+id = &"la_voz_piedad"
+titulo = "La piedad es tu mayor aliado"
+de_la_voz = true
+oferta = "Ascendé a la cumbre y descubrí el llamado."
+objetivo = "Ascender a la Cumbre de la Tableta y descubrir el llamado"
+indicacion = "El jefe de Riscabruna se comprometió a guiarte durante el ascenso."
+clave_de_conteo = &"llamado_de_la_tableta"
+cantidad = 1
+entregar_a = "La Voz"
+cadena_previa = ExtResource("cadena")

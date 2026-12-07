@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_remanente"
+titulo = "Los olvidados de la veta"
+oferta = "También quedamos atrapados con los derrumbes. Escuchá lo que vimos, ayudanos y examiná los anclajes de la Veta. Después hablá con el jefe de Riscabruna."
+objetivo = "Resolver el encuentro con el remanente y examinar sus pruebas"
+indicacion = "Visitá la Cámara del remanente, más allá del rescate. Las pruebas de excavación están en la Veta herida."
+clave_de_conteo = &"respuesta_al_remanente"
+cantidad = 1
+entregar_a = "el jefe de Riscabruna"
+requisitos = Array[StringName]([&"riscabruna_ecos"])

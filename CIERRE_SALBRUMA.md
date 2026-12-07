@@ -2,7 +2,7 @@
 
 ## Estado al 07/12/2026
 
-El creador confirmó tres derrumbes, premios provisionales y primera tanda simultánea de garras/minerales tras entregar la inspección. Hay recursos y dadores para los cuatro primeros encargos. Boca de mina y Galerías de rescate están conectadas y sus tres obreros son auxiliables. La población y ficha de Desgarracarnes siguen pendientes de confirmación, por lo que la caza aún no está resuelta como recorrido real. ENCARGOS_RISCABRUNA.md registra el bloque y las consultas siguientes.
+El creador confirmó la ficha del Desgarracarnes, la secuencia de los siete encargos y las pruebas del Nidal anteriores a la cumbre. La vía pacífica está integrada hasta la entrega de la verdad y el anuncio de la tercera dorada. Se probó la caza real de cinco Desgarracarnes. Comercio del remanente y defensor físico esperan sus definiciones. ENCARGOS_RISCABRUNA.md distingue el auxilio provisional, las interacciones reales y los estados preparados de ensayo.
 
 | Frente | Estado en la aventura | Fuente o decisión | Comprobación de cierre |
 | --- | --- | --- | --- |
@@ -10,13 +10,13 @@ El creador confirmó tres derrumbes, premios provisionales y primera tanda simul
 | 7 encargos de Albor | Integrados hasta la reconciliación | MISIONES_DESBLOQUEOS y decisión de siete Krabchio | Visita a Cayo, investigaciones, Profeta y salida a la montaña |
 | Doradas 1 y 2 | Recursos existentes, la segunda registra llegada a la ciudad | Maestro v66, RISCABRUNA_Y_BARDO | Guardar/cargar en cada desbloqueo |
 | Anúnciate ante el mandamás | Oferta, tres inspecciones y entrega conectadas | Cantidad confirmada, 5 monedas provisionales aprobadas | Inspecciones con E y recibo único verificados |
-| Cazadores cazados | Oferta y curativo preparados. Falta población y ficha del rival | Misiones ed. 3, ficha provisional consultada | Cinco victorias reales durante el encargo pendientes |
+| Cazadores cazados | Ficha aprobada, seis ejemplares en Canteras, encargo y curativo | Propuesta provisional aceptada | Cinco combates reales, bajas/carga/descanso verificados |
 | Reforzando las minas | Oferta y entrega conectadas al jefe, con siete minerales y 10 monedas | Misiones ed. 3 y premio provisional aprobado | Contrato de conteo/entrega y premio verificados; repetir recorrido real al Cayo |
-| Ecos bajo la roca | Boca de mina y Galerías de rescate integradas, tres obreros y curativo | Requiere entregar garras/minerales | Auxilios, acceso físico y carga verificados con preparación explícita de la caza |
-| Los olvidados de la veta | Faltan remanente y decisión persistente | Maestro 9.8, alternativa hostil en consulta | Auxilio abre título/comercio, ataque cierra ambos y permite seguir |
-| El nidal herido | Falta nidal e inspección de evidencia | Maestro 9.8 | Obtener las pruebas por ambas ramas |
-| El peso de la verdad | Falta entrega y guía temporal | Maestro 9.8 | Entrega al jefe y apertura de la tercera dorada |
-| La piedad es tu mayor aliado | Falta dorada, ascenso y encuentro | Maestro 3.12 | Siete entregas, ascenso inicial sin Estribos |
+| Ecos bajo la roca | Boca de mina y Galerías de rescate integradas, tres obreros y curativo | Requiere entregar garras/minerales | Auxilios, acceso físico y carga verificados tras caza real |
+| Los olvidados de la veta | Escucha, auxilio provisional con E, pruebas y título integrados | Vía hostil y tienda pendientes de fichas/contenido | Vía pacífica real; contrato hostil probado por estado preparado |
+| El nidal herido | Nidal e indicios físicos integrados | Rastro/plumas previos a la cumbre aprobados | Recibos y acceso físico verificados, indicios conservados en vía hostil |
+| El peso de la verdad | Presentación, entrega y compromiso del jefe conectados | Orden aprobado | Siete entregas anuncian tercera dorada; guía físico pendiente del ascenso |
+| La piedad es tu mayor aliado | Recurso y anuncio único conectados; objetivo pendiente | Maestro 3.12 | Ascenso, Serrabeak y Tableta siguen pendientes |
 | Serrabeak | Faltan encuentro, ficha y resolución del turno límite | Maestro 3.12 | Ciclos de tres turnos, retirar anclaje o vencer, premio único |
 | Tableta y Estribos | Falta cierre. Doble salto ya habilitado en el prototipo | Maestro 3.12, decisión de migración y Bardo opcional pendiente | Dos desenlaces, testigos, retorno y continuación preparada |
 | Combate y progresión | Guerrero N2/N3 presente. Sicario/Profeta usan sistema anterior | Progresión v16 y reglas aprobadas | Verificar fichas, EXP real y una sola recompensa de jefe |
@@ -28,4 +28,4 @@ Desde la aventura habitual, tras abrir Riscabruna, atravesar Camino minero hacia
 
 ## Punto de reanudación
 
-Confirmadas tres inspecciones, primera tanda y recompensas propuestas. Consultas vigentes sobre ficha provisional del Desgarracarnes, secuencia posterior y evidencia del Nidal anterior a la cumbre. Pruebas específicas en herramientas/prueba_encargos_riscabruna.gd y herramientas/prueba_canteras.gd. El bloque del remanente y el cierre regional siguen pendientes.
+Confirmadas ficha del Desgarracarnes, secuencia posterior y evidencia del Nidal. Consultas vigentes sobre puesto del remanente y defensor caprino. El auxilio con E se adoptó provisionalmente reutilizando el patrón de los obreros. Pruebas en herramientas/prueba_encargos_riscabruna.gd, prueba_investigacion_minera.gd y prueba_canteras.gd. Subida, guía físico, Serrabeak y cierre regional siguen pendientes.

@@ -117,6 +117,10 @@ func _actualizar_ubicacion() -> void:
 		primer_paso = "Seguí las terrazas al oeste. Acercate a los derrumbes y pulsá E para inspeccionarlos. Al este se vuelve a Riscabruna."
 	if lugar.begins_with("Galerías Sin Luz"):
 		primer_paso = "Las marcas claras del suelo conducen a los obreros. Auxilialos con E y regresá hacia el este para volver a Canteras."
+	if lugar.ends_with("Cámara del remanente") or lugar.ends_with("Veta herida"):
+		primer_paso = "Escuchá al remanente y examiná los anclajes y las marcas de excavación. El camino de regreso queda al este."
+	if lugar=="Nidal Herido":
+		primer_paso = "Examiná los rastros del anclaje y las plumas junto a las sujeciones. Presentá las pruebas al jefe de Riscabruna."
 	if aislada and region.has_meta("junco"):
 		primer_paso = "El pescador está en la llegada; taberna, herrería y tablón en la plaza; el guardia y la barca en el muelle."
 	if lugar == "Cayo de Salcristal":

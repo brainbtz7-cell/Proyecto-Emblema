@@ -5,6 +5,8 @@ const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 const NOMBRES := ["Bordes clausurados", "Terrazas activas y rotas", "Frente profundo"]
 @export_range(0, 2) var tramo := 0
+## Cada etapa aporta dos ejemplares. Las bajas se conservan hasta descansar.
+@export var cantidad_desgarracarnes := 2
 
 func contiene(punto: Vector3) -> bool:
 	var local := to_local(punto)
@@ -16,6 +18,7 @@ func _ready() -> void:
 	set_meta("sentido_del_recorrido", -1)
 	set_meta("etapa_final", tramo == 2)
 	set_meta("color_plano", Color("a99a85"))
+	preload("res://mundo/perfil_visual_regional.gd").registrar.call_deferred(self,contiene,preload("res://mundo/junco/ambiente_junco.tres"),120)
 	var suelo := RELIEVE.new() as Terreno
 	suelo.name = "Terreno"
 	suelo.tamano = 100
@@ -56,6 +59,14 @@ func _ready() -> void:
 		_roca(taller, p, Vector3(2.2, 1.3 + .4 * sin(i), 2.4), m.piedra)
 	taller.terminar(self, "FrenteDeExtraccion")
 	_inspeccion(Vector3(-4,1.65,lado_derrumbe * 5.8))
+	var manada := Manada.new()
+	manada.name = "Desgarracarnes"
+	manada.animal = preload("res://fauna/desgarracarnes.tscn")
+	manada.cantidad = cantidad_desgarracarnes
+	manada.position = Vector3(-16,0,8) if tramo==1 else Vector3(14,0,-8)
+	manada.radio = 2.8
+	manada.separacion = 2.5
+	add_child(manada)
 
 func _inspeccion(punto: Vector3) -> void:
 	var zona := Interactuable.new()

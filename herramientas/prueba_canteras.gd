@@ -11,6 +11,7 @@ func correr() -> void:
 	await fisica(30)
 	enlazar()
 	var ciudad := current_scene.get_node("Riscabruna")
+	jugador.nivel_de_prueba = 3
 	var anterior: Node3D = ciudad.get_node("CaminoMinero")
 	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
 		var siguiente: Node3D = ciudad.get_node(nombre)

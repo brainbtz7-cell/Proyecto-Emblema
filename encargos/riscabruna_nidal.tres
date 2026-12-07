@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_nidal"
+titulo = "El nidal herido"
+oferta = "Los anclajes y la excavación dejan preguntas abiertas. Seguí sus rastros hasta el nidal y completá la investigación."
+objetivo = "Indicios de la mina y el nidal"
+indicacion = "Examiná el anclaje roto y las marcas de excavación en la Veta, y el rastro de plumas y sujeciones en el Nidal."
+clave_de_conteo = &"prueba_del_nidal"
+cantidad = 3
+entregar_a = "el jefe de Riscabruna"
+requisitos = Array[StringName]([&"riscabruna_remanente"])

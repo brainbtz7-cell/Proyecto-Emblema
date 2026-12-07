@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_verdad"
+titulo = "El peso de la verdad"
+oferta = "Presentame lo que descubriste. Tenemos que decidir cómo responder a lo ocurrido en la mina."
+objetivo = "Presentar las pruebas de la crisis minera"
+indicacion = "Volvé a hablar con el jefe de Riscabruna para presentar las tres pruebas."
+clave_de_conteo = &"verdad_de_la_mina"
+cantidad = 1
+entregar_a = "el jefe de Riscabruna"
+requisitos = Array[StringName]([&"riscabruna_nidal"])
+cierre = "La expansión de la mina invadió el nidal. El jefe acepta la responsabilidad, detiene las represalias y se compromete a guiar el ascenso."

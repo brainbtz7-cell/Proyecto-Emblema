@@ -1,5 +1,5 @@
 extends Node3D
-## Primer tramo de Galerías. La continuación profunda se construye al resolver sus eventos.
+## Suelo, límites y entibaciones compartidos por los frentes de Galerías.
 const RELIEVE := preload("res://mundo/riscabruna/terreno_de_riscabruna.gd")
 const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
@@ -7,6 +7,11 @@ const OBRERO := preload("res://personajes/obrero_atrapado.gd")
 const HABITANTE := preload("res://personajes/aldeano.tscn")
 const MINERO := preload("res://personajes/modelos/caprinos/minero.tscn")
 @export var rescates := false
+## Variante del recinto utilizada por los frentes profundos.
+@export var nombre_sector := ""
+@export var ambiente: Environment = preload("res://mundo/riscabruna/ambiente_galerias.tres")
+@export var cubierta_caverna := true
+@export var continuidad := false
 
 func contiene(punto: Vector3) -> bool:
 	var local := to_local(punto)
@@ -14,7 +19,7 @@ func contiene(punto: Vector3) -> bool:
 
 func _ready() -> void:
 	add_to_group("regiones_de_ambiente")
-	set_meta("nombre_escenario","Galerías Sin Luz · "+("Galerías de rescate" if rescates else "Boca de mina"))
+	set_meta("nombre_escenario",nombre_sector if not nombre_sector.is_empty() else "Galerías Sin Luz · "+("Galerías de rescate" if rescates else "Boca de mina"))
 	set_meta("sentido_del_recorrido",-1)
 	set_meta("etapa_final",rescates)
 	set_meta("color_plano",Color("777f83"))
@@ -26,7 +31,7 @@ func _ready() -> void:
 	material.albedo_color = Color("757c80")
 	suelo.material = material
 	add_child(suelo)
-	preload("res://mundo/perfil_visual_regional.gd").registrar.call_deferred(self,contiene,preload("res://mundo/riscabruna/ambiente_galerias.tres"),90)
+	preload("res://mundo/perfil_visual_regional.gd").registrar.call_deferred(self,contiene,ambiente,90)
 	var taller := TALLER.new()
 	var m := PIEZAS.materiales(Color("85847c"),Color("586773"))
 	for lado in [-1,1]:
@@ -64,7 +69,7 @@ func _ready() -> void:
 				taller.bloque(Vector3(puntos[i].x,1.30,signf(puntos[i].y)*(2+j*1.4)),Vector3(.8,.04,.24),m.crema)
 			_bloque(taller,obrero.position+Vector3(2,.6,1),Vector3(1.6,1.2,1.8),m.piedra)
 		set_meta("puntos_del_plano",plano)
-		_bloque(taller,Vector3(-34,4.5,0),Vector3(6,7,7),m.piedra)
+		if not continuidad:_bloque(taller,Vector3(-34,4.5,0),Vector3(6,7,7),m.piedra)
 	taller.terminar(self,"GaleriaYEntibaciones")
 	# Cubierta recortada para la cámara. Conserva la sombra interior.
 	var cubierta := MeshInstance3D.new()
@@ -72,7 +77,8 @@ func _ready() -> void:
 	techo.size = Vector3(78,2,28)
 	cubierta.mesh = techo
 	cubierta.position.y = 9
-	cubierta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	cubierta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if cubierta_caverna else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cubierta.visible = cubierta_caverna
 	add_child(cubierta)
 
 func _bloque(taller: RefCounted,p: Vector3,tamano: Vector3,material: Material) -> void:

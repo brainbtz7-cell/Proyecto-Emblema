@@ -7,6 +7,10 @@ const SECTORES := ["PuertaDeCarga","PlazaDeTalleres","BarrioDeCanteros","CaminoM
 const CANTERAS := preload("res://mundo/riscabruna/canteras.gd")
 const GALERIAS := preload("res://mundo/riscabruna/galerias_de_rescate.gd")
 const RESCATE := preload("res://encargos/riscabruna_ecos.tres")
+const REMANENTE := preload("res://encargos/riscabruna_remanente.tres")
+const NIDAL := preload("res://encargos/riscabruna_nidal.tres")
+const VERDAD := preload("res://encargos/riscabruna_verdad.tres")
+const PROFUNDO := preload("res://mundo/riscabruna/sector_minero_profundo.gd")
 ## Punto de paso en el extremo transitable ya existente; no cambia el trazado de la costa.
 @export var acceso_desde_paso := Vector2(-156,-174)
 ## Entrada de retorno, separada del disparador para evitar viajes en bucle.
@@ -75,6 +79,7 @@ func _conectar_galerias(anterior: Node3D) -> void:
 		var sector := GALERIAS.new()
 		sector.name = "GaleriasDeRescate" if i else "BocaDeMina"
 		sector.rescates = i==1
+		sector.continuidad = i==1
 		sector.position = anterior.position+Vector3.LEFT*360
 		add_child(sector)
 		var entrada := _entrada(sector,"EntradaEste",Vector3(26,1.4,0),PI*.5)
@@ -83,6 +88,45 @@ func _conectar_galerias(anterior: Node3D) -> void:
 		paso.habilitado_por = RESCATE
 		paso.call("_actualizar")
 		_paso(sector,"RegresoEste",Vector3(32,1.25,0),-PI*.5,regreso,"Canteras Escalonadas",i==0)
+		anterior = sector
+	_conectar_investigacion(anterior)
+
+func _conectar_investigacion(anterior: Node3D) -> void:
+	var crisis := preload("res://mundo/riscabruna/crisis_minera.gd").new()
+	crisis.name = "CrisisMinera"
+	add_child(crisis)
+	var jefe := get_node("BarrioDeCanteros/Jefe") as DadorDeEncargos
+	jefe.encargos = jefe.encargos.duplicate()
+	jefe.encargos.append_array([REMANENTE,NIDAL,VERDAD])
+	jefe.call("_actualizar")
+	var rescate_entregado := CadenaDeEncargos.new()
+	rescate_entregado.nombre = "Rescate de obreros"
+	rescate_entregado.encargos = [&"riscabruna_ecos"]
+	for i in 3:
+		anterior.set_meta("etapa_final",false)
+		var sector := PROFUNDO.new()
+		sector.name = ["CamaraDelRemanente","VetaHerida","NidalHerido"][i]
+		sector.frente = i
+		sector.position = anterior.position+Vector3.LEFT*360
+		add_child(sector)
+		var entrada := _entrada(sector,"EntradaEste",Vector3(26,1.4,0),PI*.5)
+		var regreso := _entrada(anterior,"RetornoDeInvestigacion",Vector3(-26,1.4,0),-PI*.5)
+		var titulo := "Nidal Herido" if i==2 else ""
+		var paso := _paso(anterior,"HaciaInvestigacion",Vector3(-32,1.25,0),PI*.5,entrada,titulo,i==2)
+		if i==0:paso.cadena_requerida = rescate_entregado
+		else:paso.habilitado_por = REMANENTE if i==1 else NIDAL
+		paso.call("_actualizar")
+		_paso(sector,"RegresoEste",Vector3(32,1.25,0),-PI*.5,regreso,"Galerías Sin Luz",i==2)
+		if i==0:
+			var habitante := preload("res://personajes/aldeano.tscn").instantiate()
+			habitante.set_script(preload("res://personajes/portavoz_del_remanente.gd"))
+			habitante.name = "Remanente"
+			habitante.set("nombre","Remanente caprino")
+			habitante.set("modelo_visual",preload("res://personajes/modelos/caprinos/minero.tscn"))
+			habitante.set("crisis",crisis)
+			habitante.get("encargos").append(REMANENTE)
+			habitante.position = Vector3(2,1.25,4)
+			sector.add_child(habitante)
 		anterior = sector
 
 func _physics_process(delta: float) -> void:

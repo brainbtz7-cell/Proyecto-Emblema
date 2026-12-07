@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Desgarracarnes y ruta pacífica minera · 07/12/2026
+
+Aprobadas ficha editable del Desgarracarnes, secuencia de los siete encargos y evidencia del Nidal previa a la cumbre. Integrados seis Desgarracarnes en Canteras y caza real de cinco, Cámara del remanente, Veta herida y Nidal, tres indicios persistentes, título y tercera dorada. La vía pacífica usa provisionalmente E para despejar el refugio, sin objetos. ENCARGOS_RISCABRUNA.md distingue las pruebas reales de las preparaciones de ensayo.
+
+Quedan pendientes las respuestas sobre comercio del remanente (curativo compra 5/venta 2, stock 2) y defensor caprino (N2, 14 PV, F10, A8, armadura 1, d4). El ataque y el puesto aún no son jugables. El contrato de hostilidad permanente está probado por estado preparado. El título se guarda y reconoce en diálogo; su personalización en UI sigue pendiente. Guía preparado es un estado narrativo; subida, Serrabeak y Tableta siguen pendientes. No declarar cerrado el acto.
+
 ## Encargos y rescate minero · 07/12/2026
 
 El creador aprobó tres derrumbes, la primera tanda simultánea de garras/minerales y los premios propuestos. Conectadas ofertas/entregas de los cuatro primeros encargos, recibos de curativos, dos tramos de Galerías y tres obreros auxiliables con guardado. ENCARGOS_RISCABRUNA.md detalla el bloque. La ficha y población de Desgarracarnes esperan respuesta a la propuesta editable; la caza todavía no tiene recorrido real verificado. Las pruebas preparan explícitamente esa entrega para comprobar el rescate. Pendientes secuencia posterior, evidencia previa del Nidal y remanente.

@@ -15,8 +15,47 @@ func cerrar_dialogo() -> void:
 	await cuadros()
 	interfaz.dialogo._avanzado.emit()
 	await cuadros()
-	interfaz.dialogo.cerrar()
-	await cuadros()
+
+func esperar_duelo(panel: Control) -> void:
+	var limite := Time.get_ticks_msec()+12000
+	while panel.visible and (panel._ocupado or panel.motor.fase==MotorDeCombate.Fase.RIVAL):
+		await physics_frame
+		if Time.get_ticks_msec()>limite:
+			verificar(false,"el turno termina dentro del margen")
+			return
+
+func cazar_desgarracarnes(ciudad: Node3D) -> void:
+	var rivales: Array[Node] = []
+	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
+		var manada := ciudad.get_node(nombre+"/Desgarracarnes")
+		verificar(manada.get_child_count()==2,"dos Desgarracarnes disponibles en "+nombre)
+		rivales.append_array(manada.get_children())
+	var panel: Control = interfaz.combate
+	for i in 5:
+		var rival: CharacterBody3D = rivales[i]
+		rival.set_physics_process(false)
+		jugador.teletransportar(rival.global_position+Vector3(1.2,.1,0))
+		jugador.pv_actuales = jugador.salud_maxima()
+		await fisica(12)
+		await tecla()
+		verificar(panel.visible and panel.motor!=null,"E abre el combate real del Desgarracarnes")
+		if not panel.visible or panel.motor==null:return
+		panel.motor.tirar = func(caras: int) -> int: return caras
+		await esperar_duelo(panel)
+		for intento in 12:
+			if not panel.visible or panel.motor.terminado():break
+			panel._accion("atacar")
+			await esperar_duelo(panel)
+		var limite := Time.get_ticks_msec()+6000
+		while panel.visible and Time.get_ticks_msec()<limite:await physics_frame
+		verificar(not panel.visible and gestor.avance_de(CAZA)==i+1,"victoria automática entrega una garra")
+		await fisica(8)
+		verificar(not is_instance_valid(rival),"la victoria retira al Desgarracarnes")
+	verificar(gestor.estado_de(CAZA)==gestor.Estado.CUMPLIDO,"cinco combates reales cumplen la caza")
+	var vivos := 0
+	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
+		vivos += ciudad.get_node(nombre+"/Desgarracarnes").get_child_count()
+	verificar(vivos==1,"las cinco bajas permanecen retiradas")
 
 func correr() -> void:
 	Sonido.silencio = true
@@ -32,6 +71,9 @@ func correr() -> void:
 	await fisica(35)
 	enlazar()
 	var ciudad: Node3D = current_scene.get_node("Riscabruna")
+	# Aísla las inspecciones. La caza usa E y el mismo perfil hostil del juego.
+	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
+		for rival in ciudad.get_node(nombre+"/Desgarracarnes").get_children():rival.nivel_hostil = 0
 	verificar(gestor.estado_de(INSPECCION)==gestor.Estado.BLOQUEADO,"Riscabruna espera las siete entregas de Albor")
 	progresion_completa()
 	var jefe := ciudad.get_node("BarrioDeCanteros/Jefe")
@@ -64,9 +106,8 @@ func correr() -> void:
 	verificar(gestor.estado_de(MINERALES)==gestor.Estado.CUMPLIDO and gestor.estado_de(CAZA)==gestor.Estado.DISPONIBLE,"minerales no completan ni aceptan la caza")
 	gestor.entregar(MINERALES)
 	verificar(jugador.monedero.saldo==dinero+15,"el pago de minerales se suma una sola vez")
-	# Preparación explícita del estado de caza para comprobar el contrato del rescate.
 	gestor.aceptar(CAZA)
-	for i in 5:gestor.contar(CAZA.clave_de_conteo)
+	await cazar_desgarracarnes(ciudad)
 	gestor.entregar(CAZA)
 	var id_curativo: String = CAZA.recompensas_consumibles[0].id
 	verificar(jugador.consumibles.cantidad(id_curativo)>0,"la entrega de garras concede el curativo acordado")
@@ -97,6 +138,17 @@ func correr() -> void:
 	enlazar()
 	ciudad = current_scene.get_node("Riscabruna")
 	verificar(not ciudad.get_node("GaleriasDeRescate/Obrero1").visible and gestor.avance_de(ECOS)==3,"carga conserva obreros auxiliados")
+	var vivos := 0
+	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
+		var grupo := ciudad.get_node(nombre+"/Desgarracarnes")
+		vivos += grupo.get_child_count()
+		grupo.reponer_tras_descanso()
+	verificar(vivos==1,"cargar conserva las bajas de la caza")
+	await fisica(10)
+	vivos = 0
+	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
+		vivos += ciudad.get_node(nombre+"/Desgarracarnes").get_child_count()
+	verificar(vivos==6 and gestor.avance_de(CAZA)==5,"descanso repone la fauna y conserva las garras entregadas")
 	jefe = ciudad.get_node("BarrioDeCanteros/Jefe")
 	await hablar(jefe)
 	await cerrar_dialogo()

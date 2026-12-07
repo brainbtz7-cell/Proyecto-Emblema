@@ -2,5 +2,5 @@
 [ext_resource type="Script" path="res://nucleo/cadena_de_encargos.gd" id="script"]
 [resource]
 script = ExtResource("script")
-nombre = "Riscabruna · primeros encargos"
-encargos = Array[StringName]([&"riscabruna_mandamas",&"riscabruna_cazadores",&"riscabruna_minerales",&"riscabruna_ecos"])
+nombre = "Riscabruna"
+encargos = Array[StringName]([&"riscabruna_mandamas",&"riscabruna_cazadores",&"riscabruna_minerales",&"riscabruna_ecos",&"riscabruna_remanente",&"riscabruna_nidal",&"riscabruna_verdad"])

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/criatura_de_prueba.gd" id="animal"]
+[ext_resource type="Script" path="res://nucleo/interactuable.gd" id="interaccion"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/desgarracarnes.tscn" id="visual"]
+[ext_resource type="Resource" path="res://nucleo/combate/desgarracarnes_prueba.tres" id="ficha"]
+[sub_resource type="CapsuleShape3D" id="cuerpo"]
+radius = 0.48
+height = 1.5
+[sub_resource type="SphereShape3D" id="alcance"]
+radius = 1.8
+[sub_resource type="SphereShape3D" id="deteccion"]
+radius = 4.0
+[node name="Desgarracarnes" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 19
+script = ExtResource("animal")
+modelo_visual = ExtResource("visual")
+ficha_de_combate = ExtResource("ficha")
+nombre_de_combate = "Desgarracarnes"
+nivel_hostil = 2
+velocidad = 1.5
+radio_de_paseo = 3.5
+objeto_de_encargo = &"garra_de_desgarracarnes"
+[node name="Colision" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.75,0)
+shape = SubResource("cuerpo")
+[node name="Modelo" type="Node3D" parent="."]
+[node name="Interactuable" type="Area3D" parent="."]
+script = ExtResource("interaccion")
+accion = "Enfrentar Desgarracarnes"
+[node name="Forma" type="CollisionShape3D" parent="Interactuable"]
+position = Vector3(0,0.7,0)
+shape = SubResource("alcance")
+[node name="Deteccion" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+[node name="Forma" type="CollisionShape3D" parent="Deteccion"]
+shape = SubResource("deteccion")

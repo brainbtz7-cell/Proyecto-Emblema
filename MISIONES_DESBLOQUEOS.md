@@ -75,3 +75,7 @@ Prueba integrada: herramientas/prueba_revision_jugabilidad.gd; la matriz previa 
 Tres derrumbes confirmados por el creador. Entregar Anúnciate ante el mandamás abre Cazadores cazados y Reforzando las minas simultáneamente; entregar ambos permite aceptar Ecos bajo la roca. Galerías se abre al aceptar el rescate. Recursos, premios provisionales y estado incompleto de la caza en ENCARGOS_RISCABRUNA.md. La tercera dorada espera los siete encargos completos del arco futuro; terminar esta primera tanda no abre la cumbre.
 
 La prueba histórica de desbloqueos espera ahora la primera oferta minera tras Albor. Prepara el saludo del Bardo como visto para probar los dadores sin otra conversación automática concurrente. Las apariciones del Bardo mantienen su prueba independiente.
+
+## Continuación minera del 07/12/2026
+
+El creador aceptó la ficha del Desgarracarnes, el orden rescate → remanente → Nidal → verdad y la evidencia previa a la cumbre. Integrada la vía pacífica con siete recursos y tercera dorada. El auxilio del refugio usa provisionalmente E sin coste de objetos. Contrato de hostilidad preparado; combate del defensor y puesto pendientes de las consultas de contenido. Detalle vigente en ENCARGOS_RISCABRUNA.md. La regresión de desbloqueos alcanza 622 comprobaciones sin fallos.

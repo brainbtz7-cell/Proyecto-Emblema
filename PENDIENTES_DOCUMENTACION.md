@@ -31,7 +31,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 | MIS-04 | Parcial | Doradas existentes exigen siete entregas y conservan anuncio único. Riscabruna ya es transitable; tercera dorada/cierre regional pendientes del bloque minero, Nidal y Cumbre. | M 9.1–9.3; ME |
 | MIS-05 | Cerrado en ruta actual | Gruta y bote exigen aceptar su encargo, no solo desbloquearlo; recogibles, arena, siete caparazones (corrección creador 02/12), viaje y guardado parcial probados. El nado al Cayo sigue permitido. | ME; GA Sendero/Cayo |
 | MIS-06 | Cerrado en prototipo | Continuidad de nota, víctima, testigos, guardias, líder, acompañamiento, desaparición y cierre probada. Se conserva la carga de avance y no se completan decisiones narrativas aún abiertas. | ME Albor |
-| MIS-07 | Primer bloque parcial | Cuatro primeros recursos y dadores conectados, tres derrumbes y rescate de tres obreros con guardado. Caza pendiente de ficha/población de Desgarracarnes. Remanente, Nidal, verdad y dorada pendientes. | ME Riscabruna; ENCARGOS_RISCABRUNA.md |
+| MIS-07 | Vía pacífica integrada | Siete encargos conectados, caza de Desgarracarnes, rescates, auxilio provisional, pruebas, título y anuncio de tercera dorada. Defensor/comercio del remanente pendientes. Guía físico y cumbre pendientes. | ME Riscabruna; ENCARGOS_RISCABRUNA.md |
 | MIS-08 | Parcial | Corregir marcadores/entregas del mapa para que Albor no apunte a Junco y el Cayo no quede recortado. | Estado técnico; M/GA geografía |
 | MIS-09 | Decisión | Nombres de líderes y zona del quinto encargo de Junco; identidad/afiliación del profeta y causa de su desaparición; diálogos y recompensas no fijados. | M 12.1; ME pendientes Zona1 |
 
@@ -92,8 +92,8 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | MAP-12 | Conexión incorporada | Tramo del Paso conectado a Riscabruna con fundido/retorno, tras siete entregas de Albor. Composición definitiva y señales ambientales del desfiladero pendientes; sin mecánica nueva de viento. | ME/GA; RISCABRUNA_Y_BARDO.md |
 | MAP-13 | Ciudad transitable para revisión | Cuatro sectores aislados, siete vecinos caprinos, taberna con descanso y herrería propia. Comercio/forja y siete encargos con objetivos mineros siguen pendientes. Arquitectura y parecido de modelos revisables. | ME/GA; RISCABRUNA_Y_BARDO.md |
 | MAP-14 | Parcial jugable | Canteras Escalonadas tiene tres etapas con inspección física, retornos y mapa local. Pendientes encargo del jefe, Desgarracarnes y revisión visual. | ME/GA y CIERRE_SALBRUMA.md |
-| MAP-15 | Dos tramos jugables | Boca de mina y Galerías de rescate conectadas con tres obreros auxiliables, lámparas y ambiente propio. Cámara del remanente y Veta herida pendientes. | ME/GA; ENCARGOS_RISCABRUNA.md |
-| MAP-16 | Definido | Nidal Herido 1 etapa, herida/anclaje y preparación de la resolución de Serrabeak. | ME/GA |
+| MAP-15 | Cuatro tramos jugables | Boca, rescate, Cámara del remanente y Veta conectadas. Auxilio/pruebas y retornos; revisión visual y rama de combate pendientes. | ME/GA; ENCARGOS_RISCABRUNA.md |
+| MAP-16 | Investigación jugable | Nidal con rastros del anclaje/plumas/sujeciones anteriores a la cumbre. Inspección persistente y retorno. Arte y subida siguientes pendientes. | ME/GA; ENCARGOS_RISCABRUNA.md |
 | MAP-17 | Definido/parcial de diseño | Cumbre de la Tableta 1 etapa, jefe, piedad, Tableta y continuación hacia Zona2. | ME/GA |
 | MAP-18 | Decisión | Secretos o pasadizos adicionales: forma, ubicación, requisitos y premios; no generar botín o señales de facción por inferencia. | M 12.1; GA |
 | MAP-19 | Disposición costera aceptada | El creador aceptó el rediseño costero el 03/12 y confirmó el pasaje de Gruta a Riscabruna tras Albor. Costa, siete Krabchio, cofres y rama hostil conservados. Ciudad/canciones en RISCABRUNA_Y_BARDO.md; relieve y revisión geográfica 2 del frente anterior se conservan. | Confirmación creador 03/12 |
@@ -103,7 +103,7 @@ El recorte Godot actual no implementa todavía las 16 SubZonas y 45 etapas compl
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
 | FAU-01 | Parcial | Revisar Uscita, Escarión y Krabchio: anatomía, escala, animación, conducta y balance. Los dos últimos son neutrales por decisión del creador; sus números siguen provisionales. | M fauna; decisiones actuales |
-| FAU-02 | Definido/faltan hábitats | Desgarracarnes hostil, Escarión de las Profundidades y Serrabeak en sus escenarios correctos; no insertarlos artificialmente en Bajíos/Cayo. | M fauna; alcance aprobado |
+| FAU-02 | Desgarracarnes en Canteras | Seis ejemplares, ficha provisional aprobada y caza real. Praderas/Galerías, Escarión de las Profundidades y Serrabeak siguen pendientes. | M fauna; ENCARGOS_RISCABRUNA.md |
 | FAU-03 | Definido, arte pendiente | Las cinco variantes visuales Anómalas canónicas, sustituyendo cambio de tono/cristales genéricos donde no correspondan. | M 4.3 |
 | FAU-04 | Parcial | Conservar 0,25 % independiente por aparición; experiencia doble ya existe, faltan objetos ordinarios dobles y revisión de reposición persistente. | M 4.3 |
 | FAU-05 | Decisión | Recurso ordinario específico de cada especie, probabilidades y nombre/uso final del objeto de Caparazones de la isla. | M 12.1; ME |

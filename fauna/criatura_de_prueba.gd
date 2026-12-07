@@ -177,7 +177,7 @@ func entrar_en_combate(jugador: Jugador, encadenado := false) -> bool:
 		estilo_de_combate, limite_de_turnos, ficha_de_combate, {
 			"encadenado": encadenado,
 			"nivel": ficha_de_combate.nivel if ficha_de_combate != null else maxi(1, nivel_hostil),
-			"repetible": not encuentro_unico and nivel_hostil == 0 and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
+			"repetible": not encuentro_unico and (get_parent() is Manada or nivel_hostil == 0) and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
 			"anomalo": anomala, "clave": clave_de_experiencia if not clave_de_experiencia.is_empty() else str(get_path()),
 			"incluido_en_hito": experiencia_incluida_en_hito,
 		}
