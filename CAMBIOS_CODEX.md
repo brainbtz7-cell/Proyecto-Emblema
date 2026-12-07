@@ -627,3 +627,7 @@ Conectado Camino minero con Bordes clausurados, Terrazas activas y rotas y Frent
 Portavoz reexportado con Color como canal principal, excluyendo el respaldo que desplazaba la pintura a COLOR_1. Uscita y Escarión reutilizan el importador existente para activar su pintura en Godot. Auditado el patrón en los 85 GLB locales. Corregido el generador del Portavoz para futuras exportaciones.
 
 CierreRocosoInterior reutiliza el perímetro exterior con vanos para Bajíos y ambos muelles, margen de árboles y bloqueo técnico de salto. Partidas sobre las rocas nuevas se recolocan en la entrada. Importación limpia, 53 pruebas Portavoz, 60 equipo y 30 cierre interior sin fallos; pigmentos, movimiento y encargo verificados. QA-03 heredado al cerrar captura encargo. Fuentes, pruebas e imágenes Blender en CORRECCION_PIGMENTOS_Y_CIERRE_INTERIOR.md.
+
+## 07/12/2026 · Corrige el agarre y suaviza el Portavoz
+
+La empuñadura usa centro y orientación de palma, compensando la muñeca. Dedos y garras curvados en la fuente. Escamas con pesos de la piel subyacente, membranas contenidas y menor relieve en rostro/cejas. Fuente, configuración y ambos GLB actualizados. La prueba anterior solo verificaba muñecas y omitía orientación; ampliada a 85 comprobaciones, sin fallos. Equipo visible 60 sin fallos, pigmentos/movimiento/agua/encargo verificados. Detalles y límites de la imagen de revisión en AJUSTE_AGARRES_PORTAVOZ.md. Pendiente aprobación artística del creador.

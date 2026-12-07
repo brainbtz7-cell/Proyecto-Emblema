@@ -20,6 +20,8 @@ extends FiguraKlaimyr
 @export var ritmo_pasos := 2.1
 ## Corrección máxima por desniveles bajo cada pie.
 @export var ajuste_suelo := .22
+## Centro de la palma, medido desde la muñeca en el espacio local del hueso.
+@export var centro_agarre := Vector3(0,.14,-.035)
 var _rapidez_visual := 0.0
 
 var esqueleto: Skeleton3D
@@ -115,7 +117,11 @@ func _process(delta: float) -> void:
 			brazo.rotation = Vector3(sin(_fase_de_paso+lado)*.15*_esfuerzo+golpe_de_combate+guardia_de_combate,0,lado*.05)
 			if nadando:
 				brazo.rotation = Vector3(sin(_ritmo+lado)*.55,0,lado*.45)
-		_resolver_brazo(sufijo,(brazo.get_node("Mano") as Node3D).global_position)
+		var objetivo := (brazo.get_node("Mano") as Node3D).global_position
+		if arma != null and not nadando:
+			_resolver_agarre(sufijo,objetivo,arma)
+		else:
+			_resolver_brazo(sufijo,objetivo)
 	_proximo_parpadeo -= delta
 	_ojos.visible = _proximo_parpadeo > 0
 	for ojo in _ojos_visuales:
@@ -138,6 +144,23 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	var lado := 1.0 if sufijo == "Derecho" else -1.0
 	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,avance_codo)
 	_resolver_cadena(superior,inferior,mano,objetivo,polo,estiramiento_maximo)
+
+func punto_de_agarre(sufijo: String) -> Vector3:
+	return esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Mano"+sufijo])*centro_agarre)
+
+func _resolver_agarre(sufijo: String,objetivo: Vector3,arma: Node3D) -> void:
+	var mano := _huesos["Mano"+sufijo]
+	var eje := arma.global_basis.y.normalized()
+	var frente := _giro.global_basis.z.normalized()
+	var dedos := -frente.slide(eje).normalized()
+	if dedos.length_squared()<.01:dedos = _giro.global_basis.x.slide(eje).normalized()
+	var base_mundo := Basis(eje,dedos,eje.cross(dedos).normalized())
+	var base_local := esqueleto.global_basis.orthonormalized().inverse()*base_mundo
+	var muneca := objetivo-esqueleto.global_basis*(base_local*centro_agarre)
+	_resolver_brazo(sufijo,muneca)
+	var padre := esqueleto.get_bone_parent(mano)
+	var base_padre := esqueleto.get_bone_global_pose(padre).basis.orthonormalized()
+	esqueleto.set_bone_pose_rotation(mano,(base_padre.inverse()*base_local).get_rotation_quaternion())
 
 func _resolver_pierna(sufijo: String) -> void:
 	var superior := _huesos["Muslo"+sufijo]

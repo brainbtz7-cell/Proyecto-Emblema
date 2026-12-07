@@ -55,12 +55,14 @@ func _correr() -> void:
 		for pose: int in [ArmaDelGuerrero.Postura.GUARDIA,ArmaDelGuerrero.Postura.ESTOCADA_BAJA,ArmaDelGuerrero.Postura.ALZAR,ArmaDelGuerrero.Postura.CAIMAN]:
 			arma.colocar(pose);await cuadros()
 			for sufijo: String in ["Derecho","Izquierdo"]:
-				var indice := figura.esqueleto.find_bone("Mano"+sufijo)
-				var real := figura.esqueleto.global_transform*figura.esqueleto.get_bone_global_pose(indice).origin
+				var real := figura.punto_de_agarre(sufijo)
 				var marca := (figura.get_node("Inclinacion/Giro/Torso/Brazo"+sufijo+"/Mano") as Node3D).global_position
 				var error := real.distance_to(marca)
 				print("AGARRE ",ident," ",pose," ",sufijo," error=",error)
 				verificar(error<.035,"mano sigue empuñadura · "+ident+"/"+str(pose)+"/"+sufijo)
+				var mano := figura.esqueleto.find_bone("Mano"+sufijo)
+				var transversal := figura.esqueleto.global_basis*figura.esqueleto.get_bone_global_pose(mano).basis.x
+				verificar(transversal.normalized().dot(arma.global_basis.y.normalized())>.999,"palma orientada alrededor del asta · "+ident+"/"+str(pose)+"/"+sufijo)
 			if pose == ArmaDelGuerrero.Postura.GUARDIA:await foto("guardia_"+ident)
 		var impactos := [0]
 		var origen := figura.position

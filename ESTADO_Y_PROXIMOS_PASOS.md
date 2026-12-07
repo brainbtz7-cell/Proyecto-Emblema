@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Manos y rostro del Portavoz · 07/12/2026
+
+El usuario rechazó el agarre y el exceso de relieve de la adaptación. Corregidos centro/orientación de las palmas, dedos/garras, pesos de las escamas y membranas del antebrazo. Rostro suavizado sobre la misma referencia. AJUSTE_AGARRES_PORTAVOZ.md registra fuente, verificación y vista de pose deformada. 85 comprobaciones de Portavoz y 60 de equipo sin fallos. Pendiente aprobación visual del creador jugando.
+
 ## Corrección de pintura y salida lateral de Junco · 06/12/2026
 
 Recuperados los colores exportados del Portavoz y activada la pintura de Uscita/Escarión en Godot. Junco incorpora contorno rocoso interior con acceso a Bajíos y ambos muelles. Detalles en CORRECCION_PIGMENTOS_Y_CIERRE_INTERIOR.md. El cierre de Salbruma sigue en Canteras y sus decisiones de misión continúan pendientes.

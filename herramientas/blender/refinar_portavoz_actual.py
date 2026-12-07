@@ -8,6 +8,7 @@ from direccion_klaimyr import Direccion, rgb
 from hocicos_klaimyr import altura_original, suave
 from rostro_angular_portavoz import transformar as angularizar
 import mirada_portavoz
+import ajustar_manos_portavoz
 
 RAIZ=Path(__file__).resolve().parents[2]
 FUENTE=RAIZ/'arte_fuente/estudios_klaimyr/catalogo/portavoz_klaimyr/portavoz_klaimyr.blend'
@@ -166,6 +167,8 @@ def construir():
     lino=pieza('Lazo de lino',vs,[(j*5+i,j*5+i+1,(j+1)*5+i+1,(j+1)*5+i) for j in range(11) for i in range(4)],material('Lino crudo','dac29a'),'Pelvis')
     for p in lino.data.polygons:p.use_smooth=True
     assert firma(rig,objetos)==contrato,'Se modificó el contrato del esqueleto o los pesos'
+    ajustar_manos_portavoz.aplicar(raiz,rig,d)
+    contrato=firma(rig,objetos)
     raiz['acabado_visual_revision']=c['revision'];raiz['contrato_rig_pesos']=contrato
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE))
     exportar(raiz,rig)
