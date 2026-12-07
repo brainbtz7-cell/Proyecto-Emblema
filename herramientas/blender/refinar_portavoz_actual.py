@@ -168,17 +168,22 @@ def construir():
     assert firma(rig,objetos)==contrato,'Se modificó el contrato del esqueleto o los pesos'
     raiz['acabado_visual_revision']=c['revision'];raiz['contrato_rig_pesos']=contrato
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE))
+    exportar(raiz,rig)
+    ruta=FUENTE.with_suffix('.json');datos=json.loads(ruta.read_text(encoding='utf-8'));datos.update(revision_visual=c['revision'],acabado='Mirada almendrada bajo cejas afiladas, boca seria y planos faciales; hocico corto y rig conservados',contrato_rig_pesos=contrato)
+    ruta.write_text(json.dumps(datos,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('ACABADO_PORTAVOZ_OK',len(rig.data.bones),contrato,flush=True)
+
+
+def exportar(raiz,rig):
     bpy.ops.object.select_all(action='DESELECT');raiz.select_set(True);rig.select_set(True);bpy.context.view_layer.objects.active=raiz
     for o in raiz.children_recursive:
         if o.type=='MESH' or o.name=='FocoRostro':o.select_set(True)
     opciones=dict(export_format='GLB',use_selection=True,export_animations=False,export_cameras=False,export_lights=False,export_apply=False,export_skins=True)
-    # Sólo Color debe ser el atributo activo de color del cuerpo; el respaldo no se exporta.
+    # Godot usa COLOR_0. El respaldo de pintura solo pertenece al archivo editable.
+    opciones.update(export_vertex_color='NAME',export_vertex_color_name='Color',export_all_vertex_colors=False)
     bpy.ops.export_scene.gltf(filepath=str(RAIZ/'personajes/modelos/klaimyr/portavoz_jugable.glb'),**opciones)
     rig.select_set(False)
     bpy.ops.export_scene.gltf(filepath=str(RAIZ/'personajes/modelos/klaimyr/catalogo/portavoz_klaimyr.glb'),**{**opciones,'export_apply':True,'export_skins':False})
-    ruta=FUENTE.with_suffix('.json');datos=json.loads(ruta.read_text(encoding='utf-8'));datos.update(revision_visual=c['revision'],acabado='Mirada almendrada bajo cejas afiladas, boca seria y planos faciales; hocico corto y rig conservados',contrato_rig_pesos=contrato)
-    ruta.write_text(json.dumps(datos,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('ACABADO_PORTAVOZ_OK',len(rig.data.bones),contrato,flush=True)
 
 
 if __name__=='__main__':

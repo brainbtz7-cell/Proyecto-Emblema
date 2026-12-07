@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Corrección de pintura y salida lateral de Junco · 06/12/2026
+
+Recuperados los colores exportados del Portavoz y activada la pintura de Uscita/Escarión en Godot. Junco incorpora contorno rocoso interior con acceso a Bajíos y ambos muelles. Detalles en CORRECCION_PIGMENTOS_Y_CIERRE_INTERIOR.md. El cierre de Salbruma sigue en Canteras y sus decisiones de misión continúan pendientes.
+
 ## Cierre en ejecución · Canteras Escalonadas
 
 El camino minero permite recorrer e inspeccionar tres frentes y volver a Riscabruna. Matriz de contenido, consultas de diseño y guía de prueba en CIERRE_SALBRUMA.md. La primera entrega del jefe espera la definición de cantidad y secuencia.

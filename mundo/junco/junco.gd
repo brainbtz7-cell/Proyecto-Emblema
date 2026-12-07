@@ -70,6 +70,20 @@ func preparar() -> void:
 	# Una partida anterior puede haber quedado sobre el terreno que ahora ocupa el cierre.
 	# Se comprueba solo al cargar, sin restaurar la antigua entrada automática por los lados.
 	if cierre.necesita_recolocar(_jugador.global_position):_jugador.teletransportar(regreso.global_position)
+	var interior := preload("res://mundo/junco/cierre_rocoso_del_acceso.gd").new()
+	interior.name = "CierreRocosoInterior"
+	interior.terreno = terreno
+	interior.recinto = Rect2(-38,872,143,56)
+	interior.centro_del_paso = 908.0
+	interior.ancho_del_paso = 7.0
+	interior.interior_es_vista = false
+	interior.pasos_ribera = [Vector2(889.5,894.5),Vector2(903.5,908.5)]
+	for barrio in etapas:
+		for arbol: Node3D in barrio.get_node("Vegetacion").get_children():
+			if arbol.scene_file_path.ends_with("/ArbolCostero.glb"):
+				interior.arboles_adicionales.append(Vector2(arbol.global_position.x,arbol.global_position.z))
+	add_child(interior)
+	if interior.necesita_recolocar(_jugador.global_position):_jugador.teletransportar(apoyo.global_position)
 	_paso(etapas[0],"RegresoABajios",Vector3(-32,1.25,8),PI/2,regreso,"Bajíos de Salbruma",true)
 	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,[etapas[0].arquitectura],Vector3(77,.7,-862))
 	# El embarque y ambos retornos del Bastión ahora apuntan al muelle físico nuevo.

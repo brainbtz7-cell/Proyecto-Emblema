@@ -621,3 +621,9 @@ Preparado PROMPT_ASTRA_CIERRE_ACTO_1.txt con alcance confirmado por el creador: 
 Conectado Camino minero con Bordes clausurados, Terrazas activas y rotas y Frente profundo. Incluye pasos físicos de ida y vuelta, inspecciones con E, mapa local y mensajes provisionales. Se preparó la clave de mineral incrustado para las bajas de Krabchio del Cayo. Estado y decisiones pendientes en CIERRE_SALBRUMA.md.
 
 36 comprobaciones de Canteras sin fallos, con guardado y carga real en las tres etapas. Importación sin errores ni advertencias en el ensayo de Windows con acceso al almacén de certificados. Pruebas de fauna, movimiento/agua y entrega de encargo completadas sin ventana. La presentación visual queda para revisión jugando.
+
+## 06/12/2026 · Recupera la pintura de modelos y cierra Junco desde dentro
+
+Portavoz reexportado con Color como canal principal, excluyendo el respaldo que desplazaba la pintura a COLOR_1. Uscita y Escarión reutilizan el importador existente para activar su pintura en Godot. Auditado el patrón en los 85 GLB locales. Corregido el generador del Portavoz para futuras exportaciones.
+
+CierreRocosoInterior reutiliza el perímetro exterior con vanos para Bajíos y ambos muelles, margen de árboles y bloqueo técnico de salto. Partidas sobre las rocas nuevas se recolocan en la entrada. Importación limpia, 53 pruebas Portavoz, 60 equipo y 30 cierre interior sin fallos; pigmentos, movimiento y encargo verificados. QA-03 heredado al cerrar captura encargo. Fuentes, pruebas e imágenes Blender en CORRECCION_PIGMENTOS_Y_CIERRE_INTERIOR.md.

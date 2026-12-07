@@ -13,6 +13,12 @@ extends Node3D
 ## Espacio libre entre la huella de cada roca y el centro de los troncos.
 @export var margen_arboles := 2.0
 @export var semilla := 412210
+## El cierre continental también retira partidas antiguas del interior de su vista decorativa.
+@export var interior_es_vista := true
+## Vanos de la ribera expresados como inicio y fin en Z. Permiten alcanzar los muelles físicos.
+@export var pasos_ribera: Array[Vector2] = []
+## Árboles de otros recintos que también deben quedar libres de rocas.
+@export var arboles_adicionales: Array[Vector2] = []
 var _puntos_base := PackedVector3Array()
 var _modelo: PackedScene = preload("res://mundo/junco_muestra/modelos/Roca.glb")
 var _azar := RandomNumberGenerator.new()
@@ -23,7 +29,7 @@ func necesita_recolocar(punto: Vector3) -> bool:
 	var p := Vector2(punto.x,punto.z)
 	var paso := Rect2(recinto.position.x-5,centro_del_paso-ancho_del_paso*.5,10,ancho_del_paso)
 	if paso.has_point(p):return false
-	if recinto.has_point(p):return true
+	if interior_es_vista and recinto.has_point(p):return true
 	for huella in _huellas:
 		if huella.grow(.35).has_point(p):return true
 	for tramo in _tramos_bloqueados:
@@ -33,6 +39,7 @@ func _ready() -> void:
 	_azar.seed = semilla
 	for arbol: Node3D in get_parent().get_parent().get_node("Arboleda").get_children():
 		_arboles.append(Vector2(arbol.global_position.x,arbol.global_position.z))
+	_arboles.append_array(arboles_adicionales)
 	var original := _modelo.instantiate() as Node3D
 	_reunir_vertices(original,Transform3D.IDENTITY)
 	original.free()
@@ -42,7 +49,11 @@ func _ready() -> void:
 	_tramo("FrenteSur",Vector2(x,centro_del_paso+ancho_del_paso*.5),Vector2(x,recinto.end.y))
 	_tramo("LateralNorte",Vector2(x,z),Vector2(recinto.end.x,z))
 	_tramo("LateralSur",Vector2(x,recinto.end.y),recinto.end)
-	_tramo("Ribera",Vector2(recinto.end.x,z),recinto.end)
+	var comienzo := z
+	for vano in pasos_ribera:
+		_tramo("Ribera",Vector2(recinto.end.x,comienzo),Vector2(recinto.end.x,vano.x))
+		comienzo = vano.y
+	_tramo("Ribera",Vector2(recinto.end.x,comienzo),recinto.end)
 func _reunir_vertices(nodo: Node3D,anterior: Transform3D) -> void:
 	var transformacion := anterior*nodo.transform
 	if nodo is MeshInstance3D:
