@@ -205,7 +205,7 @@ func actualizar(jugador: Node3D) -> void:
 	secciones.set_tab_hidden(2,clerigo)
 	secciones.set_tab_hidden(5,clerigo)
 	secciones.set_tab_hidden(6,not clerigo)
-	ayuda_armas.text = "Clase fija: %s · %s" % [estilo.clase,"Maza y escudo grande. Técnicas en Habilidades." if clerigo else "Aprendé estilos y elegí sus técnicas con un instructor."]
+	ayuda_armas.text = "Clase fija: %s · %s" % [estilo.clase,(estilo.nombre_de_arma(estilo.arma)+". Técnicas en Habilidades.") if clerigo else "Aprendé estilos y elegí sus técnicas con un instructor."]
 	posturas.clear()
 	for id: String in estilo.posturas_disponibles(jugador.nivel_de_prueba):
 		posturas.add_item(EstiloDelGuerrero.POSTURAS[id].nombre)

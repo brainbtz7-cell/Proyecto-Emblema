@@ -50,6 +50,7 @@ var _filo := Vector3.ZERO
 var _escudo: Node3D
 var _eje_maza := Vector3.UP
 var _escudo_alzado := false
+var _cetro_alzado := false
 
 func _ready() -> void:
 	if derecha == null:
@@ -69,7 +70,7 @@ func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 	derecha.get_node("Tridente").hide()
 	_mano_derecha = derecha.get_node("Mano").position
 	_mano_izquierda = izquierda.get_node("Mano").position
-	name = str(ARMAS.get(id,"Maza y escudo")).replace(" ", "")
+	name = str(ARMAS.get(id,"Cetro y escudo" if id=="scepter_shield" else "Maza y escudo")).replace(" ", "")
 	torso.add_child(self)
 	_construir()
 	colocar(reposo())
@@ -77,13 +78,15 @@ func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 func pesada() -> bool:
 	return id in ["greatsword", "war_axe", "mace_shield"]
 
+func con_escudo() -> bool:return id in ["mace_shield","scepter_shield"]
+
 func reposo() -> Postura:
 	if id == "trident":
 		return Postura.TRIDENTE
 	return Postura.PESADA if pesada() else Postura.REPOSO
 
 func alcance() -> float:
-	if id == "mace_shield":return .82
+	if con_escudo():return .82
 	if id == "greatsword":
 		return .93
 	if id == "war_axe":
@@ -94,7 +97,8 @@ func _process(_delta: float) -> void:
 	_aplicar()
 
 func colocar(pose: Postura, segundos := 0.0) -> void:
-	if id == "mace_shield":_escudo_alzado = pose in [Postura.GUARDIA,Postura.INSIGNIA]
+	if con_escudo():_escudo_alzado = pose in [Postura.GUARDIA,Postura.INSIGNIA]
+	_cetro_alzado=id=="scepter_shield" and pose==Postura.INSIGNIA
 	var agarres: Array = EMPUNADURAS[pose]
 	_colocar_agarres(agarres[0], agarres[1], Vector3.ZERO, segundos)
 
@@ -103,9 +107,12 @@ func orientar_corte(centro: Vector3, eje: Vector3, filo: Vector3, segundos := 0.
 	_colocar_agarres(centro - mitad, centro + mitad, filo, segundos)
 
 func _colocar_agarres(posterior: Vector3, delantero: Vector3, filo: Vector3, segundos: float) -> void:
-	if id == "mace_shield":
+	if con_escudo():
 		_eje_maza = (delantero-posterior).normalized()
 		if filo.is_zero_approx():posterior = Vector3(.38,.14,-.28)
+		if id=="scepter_shield":
+			_eje_maza=Vector3(.1,.98,-.16).normalized()
+			if _cetro_alzado:posterior=Vector3(.38,.34,-.35)
 		delantero = Vector3(-.32,.43,-.48) if _escudo_alzado else Vector3(-.39,.25,-.32)
 	if _postura != null:
 		_postura.kill()
@@ -127,7 +134,7 @@ func _aplicar() -> void:
 	_apuntar_brazo(derecha, _mano_derecha, punto_derecho+ajuste)
 	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo+ajuste)
 	position = punto_derecho+ajuste
-	if id == "mace_shield":
+	if con_escudo():
 		quaternion = Quaternion(Vector3.UP,_eje_maza)
 		if is_instance_valid(_escudo):
 			_escudo.transform = transform.affine_inverse()*Transform3D(Basis.IDENTITY,punto_izquierdo+ajuste+Vector3(0,0,-.12))
@@ -150,19 +157,24 @@ func _apuntar_brazo(brazo: Node3D, mano: Vector3, agarre: Vector3) -> void:
 	brazo.scale = Vector3.ONE * hacia.length() / mano.length()
 
 func eje_de_agarre(sufijo: String) -> Vector3:
-	return _escudo.global_basis.y.normalized() if id == "mace_shield" and sufijo == "Izquierdo" and is_instance_valid(_escudo) else global_basis.y.normalized()
+	return _escudo.global_basis.y.normalized() if con_escudo() and sufijo == "Izquierdo" and is_instance_valid(_escudo) else global_basis.y.normalized()
 
 func _construir() -> void:
 	var metal := Color("b9c8c2")
 	var laton := Color("ac8456")
 	var cuero := Color("453530")
-	if id == "mace_shield":
+	if con_escudo():
 		_cilindro("Mango",-.15,.60,.035,Color("744427"),.035)
 		_cilindro("Pomo",-.20,.09,.06,laton,.06)
-		_cilindro("CabezaDeMaza",.43,.24,.13,metal,.12)
-		for i in 6:
-			var aleta := _bloque("Aleta%d"%i,Vector3(0,.56,0),Vector3(.33,.23,.035),metal)
-			aleta.rotation.y = i*PI/3
+		if id=="scepter_shield":
+			_cilindro("CoronaDelCetro",.43,.18,.09,laton,.12)
+			var cristal:=_bloque("CristalDelCetro",Vector3(0,.68,0),Vector3(.17,.25,.17),Color("8abfd1"))
+			cristal.rotation_degrees.y=45
+		else:
+			_cilindro("CabezaDeMaza",.43,.24,.13,metal,.12)
+			for i in 6:
+				var aleta := _bloque("Aleta%d"%i,Vector3(0,.56,0),Vector3(.33,.23,.035),metal)
+				aleta.rotation.y = i*PI/3
 		_escudo = Node3D.new()
 		_escudo.name = "EscudoGrande"
 		add_child(_escudo)

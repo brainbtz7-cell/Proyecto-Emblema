@@ -1,20 +1,12 @@
 class_name KitMuro
-extends Resource
+extends KitDeClerigo
 ## Progresión v16. Los valores de prueba se concentran aquí, sin modificar el documento.
-## Salud de nivel 1, fijada por Progresión y Clases v16.
-@export var vida_inicial := 20
-## Crecimiento fijo de Salud por nivel.
-@export var vida_por_nivel := 10
 ## Precisión adicional del arma de ensayo.
 @export var precision_maza := 8
 ## Caras de un único dado de daño de la maza.
 @export var caras_maza := 8
 ## Daño añadido al dado y al modificador de Fuerza.
 @export var dano_fijo_maza := 6
-## El escudo suma Defensa, sin reducir directamente el daño.
-@export var defensa_escudo := 1
-## Atributos de ensayo; no constituyen una ficha definitiva de clase o raza.
-@export var atributos := {"fuerza":13,"agilidad":9,"arcana":7,"resonancia":8,"elocuencia":8}
 ## Activar ya cuenta como el primer turno. La descarga espera a la acción rival del tercero.
 @export var turnos_represalia := 3
 ## Fracción del daño efectivo recibido que se almacena, niveles 1 a 4.
@@ -41,6 +33,13 @@ const ACTIVAS := {
 	4:["escudo_resonancia","contragolpe_baluarte","aplastamiento","derribo_maza"],
 }
 const PASIVAS := ["peso_maza","guardia_paciente"]
+func activas() -> Dictionary:return ACTIVAS
+func pasivas() -> Array:return PASIVAS
+func nombres() -> Dictionary:return NOMBRES
+func insignia() -> String:return "represalia"
+func nombre_variante() -> String:return "Muro"
+func arma() -> Dictionary:
+	return {"id":"mace_shield","displayName":"Maza y escudo grande","hands":1,"accuracy":precision_maza,"damageDice":{"count":1,"sides":caras_maza},"flatDamage":dano_fijo_maza}
 const NOMBRES := {
 	"represalia":"Represalia", "guardia_baluarte":"Guardia de Baluarte", "rebote_escudo":"Rebote de Escudo",
 	"quebrantaguardia":"Quebrantaguardia", "golpe_campana":"Golpe de Campana", "peso_maza":"Peso de la Maza",

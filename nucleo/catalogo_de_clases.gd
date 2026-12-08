@@ -8,6 +8,7 @@ const CLASES := {
 	},
 	"Clérigo": {
 		"muro":{"nombre":"Muro","descripcion":"Maza y escudo grande. Resiste y prepara Represalia durante tres turnos para descargar el daño acumulado."},
+		"asedio":{"nombre":"Asedio","descripcion":"Cetro y escudo. Invoca un aura, acumula cargas y decide entre conservar sus bonos o gastarlas en magia, barreras y curación."},
 	},
 }
 
@@ -16,4 +17,4 @@ static func valida(clase: String, subclase: String) -> bool:
 
 static func crear(clase: String, subclase: String) -> EstiloDelGuerrero:
 	if not valida(clase,subclase):return null
-	return EstiloDelClerigo.new() if clase=="Clérigo" else EstiloDelGuerrero.new(subclase)
+	return EstiloDelClerigo.new(subclase) if clase=="Clérigo" else EstiloDelGuerrero.new(subclase)

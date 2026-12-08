@@ -36,14 +36,14 @@ func actualizar(jugador: Node3D) -> void:
 		hijo.queue_free()
 	if not jugador.estilo_de_pelea is EstiloDelClerigo:return
 	var estilo: EstiloDelClerigo = jugador.estilo_de_pelea
-	_rotulo("Clérigo · Muro · Nivel %d\nInsignia permanente: Represalia. Elegí una opción por nivel; confirmar fija tu elección." % jugador.nivel_de_prueba)
-	for hito: int in KitMuro.ACTIVAS:
+	_rotulo("Clérigo · %s · Nivel %d\nInsignia permanente: %s. Elegí una opción por nivel; confirmar fija tu elección." % [estilo.nombre_estilo(),jugador.nivel_de_prueba,estilo.kit.nombres()[estilo.kit.insignia()]])
+	for hito: int in estilo.kit.activas():
 		var elegida := str(estilo.elecciones.get(str(hito),""))
-		_rotulo("Nivel %d · %s" % [hito,KitMuro.NOMBRES[elegida] if not elegida.is_empty() else "Elegí una técnica" if jugador.nivel_de_prueba >= hito else "Bloqueado"])
-		for id: String in KitMuro.ACTIVAS[hito]:
+		_rotulo("Nivel %d · %s" % [hito,estilo.kit.nombres()[elegida] if not elegida.is_empty() else "Elegí una técnica" if jugador.nivel_de_prueba >= hito else "Bloqueado"])
+		for id: String in estilo.kit.activas()[hito]:
 			_opcion(id,hito,estilo.kit.descripcion(id),jugador.nivel_de_prueba < hito or not elegida.is_empty())
-	_rotulo("Nivel 3 · " + (KitMuro.NOMBRES[estilo.pasiva] if not estilo.pasiva.is_empty() else "Elegí una pasiva"))
-	for id: String in KitMuro.PASIVAS:
+	_rotulo("Nivel 3 · " + (estilo.kit.nombres()[estilo.pasiva] if not estilo.pasiva.is_empty() else "Elegí una pasiva"))
+	for id: String in estilo.kit.pasivas():
 		_opcion(id,3,estilo.kit.descripcion(id),jugador.nivel_de_prueba < 3 or not estilo.pasiva.is_empty())
 	_rotulo("Nivel 4 · +1 a un atributo" + (" · " + estilo.atributo_nivel_4.capitalize() if not estilo.atributo_nivel_4.is_empty() else ""))
 	var fila := HBoxContainer.new()
@@ -64,7 +64,7 @@ func _rotulo(texto: String) -> void:
 
 func _opcion(id: String, hito: int, descripcion: String, bloqueada: bool) -> void:
 	var boton := preload("res://interfaz/boton_con_ayuda.gd").new()
-	boton.text = KitMuro.NOMBRES[id]
+	boton.text = _jugador.estilo_de_pelea.kit.nombres()[id]
 	boton.tooltip_text = descripcion
 	boton.disabled = bloqueada
 	boton.add_theme_font_size_override("font_size",16)

@@ -47,18 +47,19 @@ func correr() -> void:
 		restaurado.restaurar(estilo.a_diccionario())
 		verificar(restaurado.estilo==id and restaurado.aprendido(id),"subclase inicial conserva su aprendizaje al restaurar: "+id)
 		verificar(not restaurado.aprendido("barbaro" if id=="especialista" else "especialista"),"no regala el aprendizaje de la otra subclase")
-	verificar(CatalogoDeClases.crear("Clérigo","asedio")==null,"no ofrece Asedio antes de implementarlo")
+	verificar(CatalogoDeClases.crear("Clérigo","inexistente")==null,"rechaza subclases sin implementar")
 	verificar(CatalogoDeClases.crear("Guerrero","muro")==null,"rechaza combinación incompatible")
 	for configuracion in [
 		{"clase":0,"subclase":0,"nombre":"Guerrero","id":"especialista","arma":"war_spear","insignia":"specialist_signature","pv":27},
 		{"clase":0,"subclase":1,"nombre":"Guerrero","id":"barbaro","arma":"greatsword","insignia":"barbarian_signature","pv":27},
 		{"clase":1,"subclase":0,"nombre":"Clérigo","id":"muro","arma":"mace_shield","insignia":"represalia","pv":30},
+		{"clase":1,"subclase":1,"nombre":"Clérigo","id":"asedio","arma":"scepter_shield","insignia":"aura_asedio","pv":30},
 	]:
 		await menu()
 		await elegir(configuracion.clase,configuracion.subclase)
 		var panel: SeleccionDeClase=current_scene._seleccion
 		verificar(panel.visible and current_scene.scene_file_path==MENU,"Nueva partida espera elegir clase y subclase")
-		verificar(panel.clases.item_count==2 and panel.subclases.item_count==(2 if configuracion.clase==0 else 1),"solo enumera las combinaciones jugables")
+		verificar(panel.clases.item_count==2 and panel.subclases.item_count==2,"solo enumera las combinaciones jugables")
 		verificar(root.get_visible_rect().encloses(current_scene.get_node("Inicio").get_global_rect()),"selección cabe dentro de la ventana")
 		verificar(not panel.descripcion.text.is_empty(),"la subclase informa su arma y enfoque")
 		panel.aceptar.pressed.emit()

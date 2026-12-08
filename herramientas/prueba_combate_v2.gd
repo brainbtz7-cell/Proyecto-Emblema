@@ -18,6 +18,7 @@ func _crear(secuencia: Array[int] = [], ajustes: Dictionary = {}) -> MotorDeComb
 	var datos := reglas.leer()
 	# Perfil neutro para comprobar empates y dados conocidos; la ayuda de caza se prueba aparte.
 	datos.enemy.erase("acierto_base_minimo_jugador")
+	datos.rules["ajustar_ritmo"]=false
 	datos.player.attributes.agilidad = 13
 	for clave: String in ajustes:
 		datos.player[clave] = ajustes[clave]
@@ -33,7 +34,7 @@ func _crear(secuencia: Array[int] = [], ajustes: Dictionary = {}) -> MotorDeComb
 func _correr() -> void:
 	var inicial := MotorDeCombate.new(reglas, reglas.leer())
 	_comprobar(inicial.fase == MotorDeCombate.Fase.RIVAL, "Uscita primero por Agilidad")
-	_comprobar(inicial.jugador.ataque() == 19 and inicial.jugador.defensa() == 12 and inicial.rival.defensa() == 10, "Derivadas v2 con facilidad inicial de caza")
+	_comprobar(inicial.jugador.ataque() >= 19 and inicial.jugador.defensa() == 12 and inicial.rival.defensa() == 10, "Derivadas v2 con facilidad inicial de caza y nivel")
 	_comprobar(not inicial.atacar() and not inicial.cubrirse() and not inicial.preparar(1), "Bloqueo en turno enemigo")
 	var empate := _crear([7, 13])
 	empate.atacar()

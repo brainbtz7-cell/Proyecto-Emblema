@@ -12,6 +12,8 @@ func verificar(valor: bool, texto: String) -> void:
 
 func correr() -> void:
 	var base:=reglas.leer()
+	# Aísla el piso propio de Uscita del ajuste posterior por diferencia de nivel.
+	base.rules["ajustar_ritmo"]=false
 	for clase: String in CatalogoDeClases.CLASES:
 		for subclase: String in CatalogoDeClases.CLASES[clase]:
 			for nivel in [1,2,3,4]:

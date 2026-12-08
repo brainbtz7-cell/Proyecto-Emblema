@@ -14,6 +14,7 @@ func crear(nivel := 2, tecnica := "guardia_baluarte", pasiva := "", rapido := tr
 	var datos := reglas.leer()
 	# Ficha de referencia para coeficientes; los encuentros reales usan el piso de Uscita.
 	datos.enemy.erase("acierto_base_minimo_jugador")
+	datos.rules["ajustar_ritmo"]=false
 	var estilo := EstiloDelClerigo.new()
 	estilo.elegir_activa(tecnica,2,nivel)
 	if not pasiva.is_empty():estilo.elegir_pasiva(pasiva,nivel)

@@ -55,6 +55,9 @@ var _controles: Control
 var _animador: AnimadorDeHud
 var _ultimo_resultado := ""
 var _preparadas_antes: Array[bool] = [false, false, false, false]
+var _magia: GestosAsedio
+var _costes: PopupPanel
+var _opciones_coste: VBoxContainer
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -120,6 +123,12 @@ func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Bu
 	return boton
 
 func _construir_hud() -> void:
+	_magia=GestosAsedio.new()
+	add_child(_magia)
+	_costes=PopupPanel.new()
+	add_child(_costes)
+	_opciones_coste=VBoxContainer.new()
+	_costes.add_child(_opciones_coste)
 	_controles = Control.new()
 	add_child(_controles)
 	_controles.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -312,6 +321,11 @@ func _actualizar() -> void:
 	_postura.visible = motor.jugador.postura
 	_postura.text = "Postura Escorpión · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion("escorpion")
+	if motor.jugador.asedio!=null:
+		_postura.visible=true
+		_postura.text=motor.jugador.asedio.resumen()
+		_postura.tooltip_text=motor.jugador.asedio.kit.descripcion("aura_asedio")
+		_magia.actualizar_aura(arena.modelo_propio,motor.jugador.asedio.aura,motor.jugador.asedio.cargas)
 	var bonos: Dictionary = motor.jugador.datos.get("bonos_companero",{})
 	_cancion.visible = not bonos.is_empty()
 	_cancion.text = CancionesDelBardo.resumen(bonos)
@@ -332,6 +346,7 @@ func _actualizar() -> void:
 		_animador.pulso(_resultado, piel.pergamino)
 	_atacar.disabled = _ocupado or not motor.puede_atacar()
 	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
+	if not is_equal_approx(motor.factor_de_ritmo(),1.0):_atacar.tooltip_text+="\nDaño ante este rival ×%.2f"%motor.factor_de_ritmo()
 	if motor.jugador.muro != null:
 		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
 	_guardia.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
@@ -344,14 +359,19 @@ func _actualizar() -> void:
 			estado = " · Lista"
 		elif motor.jugador.espera(i + 1) > 0:
 			estado = " · CD %d" % motor.jugador.espera(i + 1)
+		if opcion.get("id")=="aura_asedio" and motor.jugador.asedio.aura:estado=" · Activa"
 		_habilidades[i].text = str(opcion.get("label", "Sin equipar")) + estado
+		if int(opcion.get("coste_minimo",0))>0:
+			_habilidades[i].text+=" · %s C"%(str(opcion.coste_minimo) if opcion.coste_minimo==opcion.coste_maximo else "%d–%d"%[opcion.coste_minimo,opcion.coste_maximo])
 		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
+		if motor.jugador.asedio!=null and int(opcion.get("coste_maximo",0))>int(opcion.get("coste_minimo",0)):_habilidades[i].disabled=_ocupado or not motor.puede_elegir_coste(i+1)
 		var tipo: String = str(opcion.get("actionType", ""))
 		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else
 			"Refuerzo y ataque en una acción" if opcion.get("ataque_inmediato", false) else "Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
 		var probabilidad := motor.probabilidad_acierto(i+1)
 		if probabilidad >= 0:
 			_habilidades[i].tooltip_text += "\n%s: %.1f %%" % ["Acierto del primer impacto" if opcion.get("id") == "furia_encadenada" else "Probabilidad de acierto",probabilidad]
+		if not is_equal_approx(motor.factor_de_ritmo(),1.0) and (probabilidad>=0 or opcion.get("id")=="aura_asedio"):_habilidades[i].tooltip_text+="\nDaño ante este rival ×%.2f"%motor.factor_de_ritmo()
 		var lista := motor.jugador.preparados.has(i + 1)
 		if lista and not _preparadas_antes[i]:
 			_animador.pulso(_habilidades[i], Color("ffd587"))
@@ -393,10 +413,13 @@ func _postura_preparada() -> void:
 		pose = p.ESCORPION
 	lanza.colocar(pose, .17)
 
-func _preparar(casilla: int) -> void:
-	if _ocupado or _ficha.visible or motor == null:
+func _preparar(casilla: int, coste_confirmado := false) -> void:
+	if _ocupado or _ficha.visible or _costes.visible or motor == null:
 		return
 	var opcion := motor.jugador.habilidad(casilla)
+	if not coste_confirmado and motor.jugador.asedio!=null and int(opcion.get("coste_maximo",0))>int(opcion.get("coste_minimo",0)):
+		_abrir_costes(casilla,opcion)
+		return
 	var cantidad := motor.historial.size()
 	if not motor.usar(casilla):
 		return
@@ -405,7 +428,7 @@ func _preparar(casilla: int) -> void:
 		_actualizar()
 		return
 	_ocupado = true
-	if motor.jugador.muro != null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -435,7 +458,7 @@ func _preparar(casilla: int) -> void:
 
 
 func _accion(accion: String) -> void:
-	if _ocupado or _ficha.visible or motor == null:
+	if _ocupado or _ficha.visible or _costes.visible or motor == null:
 		return
 	var atacar := accion == "atacar"
 	# El motor consume las preparaciones al resolver el intento.
@@ -446,7 +469,7 @@ func _accion(accion: String) -> void:
 	if not aceptada:
 		return
 	_ocupado = true
-	if motor.jugador.muro != null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -499,7 +522,7 @@ func _empezar_respuesta() -> void:
 		_actualizar()
 		return
 	_actualizar()
-	if motor.jugador.muro != null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null:
 		await _mostrar_eventos_muro(golpes_antes)
 	elif motor.historial.size() > golpes_antes:
 		var golpe: Dictionary = motor.historial.back()
@@ -518,12 +541,45 @@ func _mostrar_eventos_muro(desde: int) -> void:
 	for i in range(desde,motor.historial.size()):
 		var golpe: Dictionary = motor.historial[i]
 		if golpe.get("propio",false):
-			if arena.arma_propia != null and golpe.get("evento","") != "Escudo":
+			if motor.jugador.asedio!=null:
+				await _magia.lanzar(arena.escenario,arena.modelo_propio,arena.modelo_rival,golpe,_gestos,arena.arma_propia)
+			elif arena.arma_propia != null and golpe.get("evento","") != "Escudo":
 				var contacto := func() -> void: _gestos.impacto_del_arma(arena.modelo_propio,arena.modelo_rival,int(golpe.dano))
 				await _gestos.corte(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,false,true,contacto)
 			else:await _gestos.golpear(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),false,func() -> void: pass)
 		else:await _gestos.golpear(arena.modelo_rival,arena.modelo_propio,int(golpe.dano),motor.jugador.guardia>0,func() -> void: pass)
 	_actualizar()
+
+func _abrir_costes(casilla: int, opcion: Dictionary) -> void:
+	if _ocupado or not motor.puede_elegir_coste(casilla):return
+	for hijo in _opciones_coste.get_children():
+		_opciones_coste.remove_child(hijo)
+		hijo.queue_free()
+	var texto:=_etiqueta(_opciones_coste,str(opcion.label)+" · Elegí cuántas cargas gastar",16)
+	texto.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	texto.custom_minimum_size=Vector2(450,60)
+	for coste in range(int(opcion.coste_minimo),int(opcion.coste_maximo)+1):
+		var boton:=Button.new()
+		boton.text="%d cargas · %s"%[coste,motor.jugador.asedio.kit.resumen_coste(opcion.id,coste,motor.factor_de_ritmo())]
+		boton.tooltip_text=str(opcion.descripcion)
+		var probabilidad:=motor.probabilidad_acierto(casilla,coste)
+		if probabilidad>=0:boton.tooltip_text+="\nProbabilidad de acierto: %.1f %%"%probabilidad
+		var propuesta:=opcion.duplicate()
+		propuesta.coste_elegido=coste
+		boton.disabled=motor.jugador.espera(casilla)>0 or not motor.jugador.asedio.puede(motor.jugador,propuesta)
+		boton.pressed.connect(_elegir_coste.bind(casilla,coste))
+		_opciones_coste.add_child(boton)
+	var cancelar:=Button.new()
+	cancelar.text="Cancelar"
+	cancelar.pressed.connect(_costes.hide)
+	_opciones_coste.add_child(cancelar)
+	_costes.popup_centered(Vector2i(470,240))
+	cancelar.grab_focus()
+
+func _elegir_coste(casilla: int, coste: int) -> void:
+	if not motor.seleccionar_coste(casilla,coste):return
+	_costes.hide()
+	_preparar(casilla,true)
 
 func _reiniciar() -> void:
 	if _ocupado or motor == null or motor.fase != MotorDeCombate.Fase.DERROTA:
@@ -617,7 +673,8 @@ func _refrescar_ficha() -> void:
 		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
 		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
 		texto += "Iniciativa: %d\n"%actor.iniciativa()
-		if actor.precision_del_encuentro>0:texto += "Facilidad de caza: Ataque +%d\n"%actor.precision_del_encuentro
+		if actor.precision_del_encuentro>0:texto += "Precisión ante este rival: +%d\n"%actor.precision_del_encuentro
+		if _ficha_propia and not is_equal_approx(motor.factor_de_ritmo(),1.0):texto+="Daño ante este rival ×%.2f\n"%motor.factor_de_ritmo()
 		if int(actor.datos.get("defensa_escudo",0))>0:texto += "Escudo: +%d Defensa\n"%int(actor.datos.defensa_escudo)
 		var cancion: Dictionary = actor.datos.get("bonos_companero",{})
 		if not cancion.is_empty(): texto += "Acompañante: "+CancionesDelBardo.resumen(cancion)+"\n"
@@ -645,7 +702,7 @@ func _refrescar_ficha() -> void:
 	_texto_ficha.text = texto
 
 func _esperar_ficha() -> void:
-	while _ficha.visible:
+	while _ficha.visible or _costes.visible:
 		await get_tree().process_frame
 
 func _tarjeta_rival(evento: InputEvent) -> void:
@@ -661,7 +718,7 @@ func _gui_input(evento: InputEvent) -> void:
 			_abrir_ficha(false)
 
 func _unhandled_key_input(evento: InputEvent) -> void:
-	if not visible or motor == null or _ocupado or evento.is_echo() or _legado != null and _legado.visible:
+	if not visible or motor == null or _ocupado or _costes.visible or evento.is_echo() or _legado != null and _legado.visible:
 		return
 	if evento.is_action_pressed("combate_atacar"):
 		_accion("atacar")

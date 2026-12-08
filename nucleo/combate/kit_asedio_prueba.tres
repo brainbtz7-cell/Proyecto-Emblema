@@ -1,0 +1,5 @@
+[gd_resource type="Resource" script_class="KitAsedio" format=3]
+[ext_resource type="Script" path="res://nucleo/combate/kit_asedio.gd" id="1"]
+[resource]
+script = ExtResource("1")
+atributos = {"fuerza":8,"agilidad":9,"arcana":7,"resonancia":13,"elocuencia":8}

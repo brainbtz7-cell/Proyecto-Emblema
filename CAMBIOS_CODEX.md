@@ -1,5 +1,17 @@
 # Registro local de adaptación
 
+## 08/12/2026 · Clérigo Asedio y ritmo de todas las clases
+
+Incorporado Asedio a Nueva partida y a la aventura principal. Comparte selector, progresión y persistencia con Muro; kit de cetro/escudo propio, insignia Aura de Asedio, generación de cargas, bonos impares/pares, cuatro alternativas N2, dos pasivas N3, cuatro alternativas N4 y atributo N4. Elección explícita de gasto, cancelación sin consumo, pronóstico de acierto después de gastar y HUD con aura/cargas/barrera. Guardado restaura la variante y sus elecciones; el estado temporal de pelea no se conserva. Arma, aura, proyectiles y reacciones originales provisionales, sin paquetes externos ni cambios de malla o locomoción. Lanzador Asedio con perfil separado, reutilizando el de Muro.
+
+El creador aceptó el nombre/activación de la insignia, generación de cargas y que Vulnerable de Detonación dure hasta finalizar el próximo turno propio. Las cifras abiertas siguen editables. Guía rectora ASEDIO_Y_RITMO.md, basada en Progresión y Clases v16 y Maestro v66; no se modifican esos documentos fuente.
+
+Por decisión posterior, el objetivo de ritmo rige para todas las clases: comunes iguales hasta cinco acciones propias e inferiores uno a tres; jefes conservan sus mecánicas. Ajuste común editable, 80/90 % de piso de acierto y ×1,25/×2 de daño saliente por relación de nivel. Capitán marcado como jefe. Comparación anterior/posterior reproducible y 80.000 duelos finales N2/N3 con las cuatro variantes, cinco especies y dos conductas: todas las combinaciones cumplen en el percentil 90, con mínimos por caso de 95,1 % en cinco y 93,5 % en tres. No es un límite artificial de turnos ni una validación de desgaste regional, N4 o jefes. El Guerrero inicial contra Uscita N1 tiene ahora 91,25 % real; el piso propio de la especie permanece independiente.
+
+Verificación sin ventanas ni depurador: Asedio 36 y recorrido integrado 21, ritmo 22, cuatro opciones iniciales/archivo aislado 62, Uscita 41; regresiones Muro 64, reglas v2 36, kit 36, pasivas 40, interfaz de pasivas 25 y Portavoz/armas 85. Movimiento/agua/reaparición y entrega histórica completos; importación y menú habitual y Asedio sin errores. Los ensayos de coeficientes desactivan el ajuste en sus fichas de referencia. El ensayo de reacción de Piel usa un rival resistente explícito para no rematarlo antes de comprobar la pasiva con el nuevo daño. Persiste QA-03, cuatro instancias ObjectDB al cerrar algunos ensayos; no se declara resuelto. Partida personal no cargada ni sobrescrita.
+
+Pendientes declarados: instructor/alternancia de estilos de Clérigo, respec, N5+, fórmulas mágicas finales, catálogo de estados, migración de encuentros antiguos de Sicario/Profeta y aprobación visual del creador. No se declara cerrado el Acto 1, todas las clases ni el balance completo. Cambio sin project.godot ni escenas grandes.
+
 ## 07/12/2026 · Uscita y selección de clase/subclase
 
 Aplicado el pedido de acierto base superior a 79 % contra Uscita para cualquier personaje. Perfil con piso editable de 80 %, cálculo del menor bono entero por encuentro y uso del mismo total en tiradas, ficha y porcentaje. Guerrero inicial 72,25 → 81,25 %; comprobado con las 400 parejas de dados reales. Sin reducción de precisión existente, modificación de daño u otros rivales. Penalizaciones y naturales siguen activos.

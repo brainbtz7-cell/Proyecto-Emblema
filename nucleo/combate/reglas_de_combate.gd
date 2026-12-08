@@ -10,6 +10,8 @@ extends Resource
 @export var empate_iniciativa_para_jugador := true
 @export var guardar_preparaciones := true
 @export var combinar_preparaciones := true
+## Ajuste compartido de duración según nivel. Los jefes conservan su propia mecánica.
+@export var ritmo: RitmoDeCombate = preload("res://nucleo/combate/ritmo_prueba.tres")
 
 func leer() -> Dictionary:
 	var datos: Variant = JSON.parse_string(FileAccess.get_file_as_string(archivo))

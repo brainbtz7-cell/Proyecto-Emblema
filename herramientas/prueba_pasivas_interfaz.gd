@@ -132,8 +132,12 @@ func _correr() -> void:
 	await turno()
 	verificar(panel.motor.jugador.tiene_pasiva("piel_de_guerra") and not panel.motor.jugador.tiene_pasiva("linea_inmovil"), "solo la pasiva del estilo activo entra a combate")
 	verificar(not jugador.elegir_pasiva("furia_ascendente"), "no se puede elegir otra pasiva durante combate")
+	# Rival de ensayo resistente: el nuevo ritmo no debe rematarlo antes de comprobar la reacción de Piel.
+	panel.motor.rival.datos.hpMax = 100
+	panel.motor.rival.pv = 100
 	panel.motor.jugador.pv = 19
 	panel._preparar(2)
+	await turno()
 	panel._accion("guardia")
 	await turno()
 	verificar(panel.motor.jugador.piel_activada and "Piel de Guerra" in panel._estado_propio.text, "Piel se activa por daño y aparece en HUD real")

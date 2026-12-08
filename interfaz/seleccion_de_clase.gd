@@ -37,8 +37,13 @@ func _ready() -> void:
 	add_child(atras)
 	clases.item_selected.connect(_al_elegir_clase)
 	subclases.item_selected.connect(_actualizar_descripcion)
-	if "--clerigo-muro" in OS.get_cmdline_user_args():clases.select(1)
+	var argumentos:=OS.get_cmdline_user_args()
+	if "--clerigo-muro" in argumentos or "--clerigo-asedio" in argumentos:clases.select(1)
 	_al_elegir_clase(clases.selected)
+	if "--clerigo-asedio" in argumentos:
+		for i in subclases.item_count:
+			if subclases.get_item_metadata(i)=="asedio":subclases.select(i)
+		_actualizar_descripcion(subclases.selected)
 	hide()
 
 func _rotulo(texto: String) -> Label:

@@ -3,6 +3,7 @@
 [resource]
 script = ExtResource("ficha")
 nombre = "Capitán Klaimyr"
+es_jefe = true
 disposicion = "hostile"
 nivel = 2
 salud = 22

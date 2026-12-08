@@ -1,5 +1,11 @@
 # Clases jugables
 
+## Asedio incorporado y criterio por nivel · 08/12/2026
+
+Frente vigente: ASEDIO_Y_RITMO.md. El menú ofrece Guerrero Especialista/Bárbaro y Clérigo Muro/Asedio. Ambos Clérigos comparten vida, selección y guardado; Asedio tiene cetro, aura, cargas, barreras y sus elecciones N2–4. Probar con el acceso habitual o Probar_Clerigo_Asedio.cmd, de perfil separado.
+
+Por precisión posterior del creador, el ritmo se mide por nivel: comunes iguales hasta cinco turnos, inferiores de uno a tres, en todas las clases. Configuración compartida y 80.000 simulaciones descritas en esa guía. Los jefes quedan fuera. El piso propio de Uscita sigue en 80 %, pero la ventaja de nivel eleva al Guerrero inicial frente al Uscita N1 a 91,25 %. Las cifras/tablas de los bloques siguientes son antecedentes anteriores a este ajuste.
+
 ## Nueva partida y acierto de Uscita · 07/12/2026
 
 Actualización posterior al bloque de Muro: el acceso habitual `Jugar_Proyecto_Emblema.cmd` abre el menú principal. Elegir **Nueva partida → Clase → Subclase → Empezar aventura**. Opciones integradas: Guerrero Especialista, Guerrero Bárbaro y Clérigo Muro. Cada opción prepara su arma e insignia en la misma aventura de Salbruma. Asedio y las clases todavía pendientes no se ofrecen como jugables.
@@ -67,7 +73,7 @@ Datos conservados en `herramientas/resultados/balance_muro_2026_12_07.json`. La 
 
 ## Límites y próximos bloques
 
-Primera entrega: Muro con desarrollo temprano, en encuentros del motor v2. Asedio todavía no está seleccionado ni implementado. Después se incorporará su núcleo de cargas/aura y sus opciones hasta nivel 4, consultando nombre de insignia y magnitudes abiertas.
+La primera entrega fue Muro. Asedio ya se incorporó en el bloque posterior, documentado en ASEDIO_Y_RITMO.md; allí se distinguen sus números de ensayo y los pendientes del Clérigo completo.
 
 Sicario y Profeta siguen usando el combate histórico, igual que antes. No se consideran adaptados a Muro: migrarlos al motor compartido es necesario antes de declarar el recorrido completo del Clérigo por Albor. No se inventan sus fichas en este bloque.
 

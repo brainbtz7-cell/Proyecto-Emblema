@@ -74,7 +74,7 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 			equipo.free()
 	escenario.add_child(modelo_propio)
 	escenario.add_child(modelo_rival)
-	if (ArmaDelGuerrero.ARMAS.has(arma) or arma == "mace_shield") and modelo_propio is FiguraKlaimyr:
+	if (ArmaDelGuerrero.ARMAS.has(arma) or arma in ["mace_shield","scepter_shield"]) and modelo_propio is FiguraKlaimyr:
 		arma_propia = ArmaDelGuerrero.new()
 		arma_propia.instalar(modelo_propio, arma)
 	modelo_propio.position = puntos[0]

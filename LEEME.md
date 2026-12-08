@@ -1,8 +1,10 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Clases jugables (07/12/2026):** en el acceso habitual, elegir Nueva partida → Clase → Subclase → Empezar aventura. Disponibles Guerrero Especialista/Bárbaro y Clérigo Muro; la clase queda fija. El arma y la insignia inicial corresponden a la elección. Muro elige técnicas y pasivas en I → Habilidades. `Probar_Clerigo_Muro.cmd` conserva su perfil de ensayo separado. Guía y límites en CLASES_JUGABLES.md; Asedio es el siguiente bloque y sicario/profeta aún requieren migración al combate actual.
+**Clases jugables (08/12/2026):** en el acceso habitual, elegir Nueva partida → Clase → Subclase → Empezar aventura. Disponibles Guerrero Especialista/Bárbaro y Clérigo Muro/Asedio; la clase queda fija. El arma y la insignia inicial corresponden a la elección. Ambos Clérigos eligen técnicas y pasivas en I → Habilidades. `Probar_Clerigo_Muro.cmd` y `Probar_Clerigo_Asedio.cmd` tienen perfiles separados de ensayo. Guías y límites en CLASES_JUGABLES.md y ASEDIO_Y_RITMO.md; sicario/profeta aún requieren migración al combate actual.
 
-**Caza inicial:** el acierto base contra Uscita supera 79 % con cualquier clase, mediante piso editable de 80 %. El Guerrero inicial obtiene 81,25 % real. El porcentaje mostrado usa la misma tirada; los estados negativos aún pueden reducirlo.
+**Ritmo por nivel:** criterio común para las cuatro variantes, con objetivo práctico de hasta cinco turnos contra comunes iguales y de uno a tres contra inferiores. Los jefes mantienen sus mecánicas. Ajuste editable en `nucleo/combate/ritmo_prueba.tres`; documentación de resultados y límites en ASEDIO_Y_RITMO.md. El piso propio de Uscita sigue siendo 80 %; la ventaja de nivel eleva al Guerrero inicial N2 frente al Uscita N1 a 91,25 %. Los estados negativos siguen teniendo efecto.
+
+**Qué es provisional en Asedio:** números del cetro, atributos, daño del aura/magias, curación y robo de vida; nombres descriptivos de pasivas, sellos y prioridad de limpieza de estados. El creador aceptó nombre/temporización de la insignia, cargas y ventana de Vulnerable. El aura y sus efectos temporales se reinician en cada pelea. No hay nuevas compras o assets externos.
 
 **Qué es provisional en Muro:** cifras de arma/atributos, balance de duración, interpretación numérica de B y presentación original de la maza/escudo. Aturdimiento inicial y +25 % tras Represalia aprobados como ensayo editable. Vida y habilidades N1–4 siguen Progresión y Clases v16; no se completan clases con reglas pendientes por inferencia.
 

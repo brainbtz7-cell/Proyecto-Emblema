@@ -1,5 +1,15 @@
 # Estado del frente Godot
 
+## Clérigo Asedio y ritmo transversal · 08/12/2026
+
+Asedio incorporado al selector de Nueva partida y a la aventura, con cetro/escudo, cargas, aura, activas N2/N4, pasivas N3, atributo N4 y guardado compartido. Nombre/temporización de Aura de Asedio y duración de Vulnerable aceptados por el creador; cifras provisionales editables. Guía rectora: ASEDIO_Y_RITMO.md. Muro comparte el kit base, selector y persistencia, sin duplicar esos sistemas.
+
+El criterio del creador aplica a todas las clases: mismo nivel hasta cinco turnos e inferiores uno a tres; jefes según su mecánica. Configuración común RitmoDeCombate, piso de acierto 80/90 % y daño ×1,25/×2 según relación, sin multiplicación acumulativa por niveles. Capitán excluido mediante es_jefe. Muestra final de 80.000 duelos con las cuatro variantes: todas las combinaciones cumplen el objetivo en el percentil 90; cada caso tiene al menos 95,1 % en ≤5 o 93,5 % en ≤3, según categoría. Hay rachas que lo superan. No es un límite artificial de turnos.
+
+Asedio puede probarse con el acceso habitual o Probar_Clerigo_Asedio.cmd, de perfil separado. Pendientes: instructor/alternancia de estilos de Clérigo, respec, N5+, magias/estados definitivos, migración de Sicario y Profeta y el resto del cierre de Salbruma. No declarar todo Clérigo o el acto terminados.
+
+Verificado sin depurador: reglas de Asedio 36, integración 21, ritmo 22, cuatro variantes desde menú 62 y acierto 41 sin fallos; regresiones Muro/Guerrero/Portavoz completas. Movimiento, agua y encargo histórico correctos; importación y menú limpios. Persiste aviso conocido QA-03 al cerrar algunos ensayos. Números, muestras, alcance y pruebas en la guía rectora.
+
 ## Acierto de Uscita y selección inicial · 07/12/2026
 
 Pedido posterior del creador: acierto base superior a 79 % contra Uscita para cualquier personaje y elección de clase/subclase en la aventura principal. Incorporado piso editable de 80 % en el perfil de Uscita, mediante bono real y compartido por todas las clases; Guerrero inicial 81,25 % (325/400 combinaciones), sin cambiar daño u otros rivales. Estados negativos siguen teniendo efecto.

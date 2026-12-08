@@ -20,6 +20,7 @@
     "preparation_carryover_stacking"
   ],
   "rules": {
+    "ajustar_ritmo": true,
     "training": "level - 1",
     "attack": "effectiveOffensiveAttribute + weaponAccuracy + training + actionAndStatusBonuses + introductoryHuntBonus",
     "defense": "10 + training + sumEquippedArmorAndShield + defensiveBonuses",
@@ -122,12 +123,12 @@
     "passives": [],
     "expectedDerived": {
       "training": 1,
-      "attack": 19,
-      "introductoryHuntBonus": 3,
+      "attack": 24,
+      "encounterAccuracyBonus": 8,
       "defense": 12,
       "guardDefense": 14,
-      "basicDamageMin": 3,
-      "basicDamageMax": 8
+      "basicDamageMin": 6,
+      "basicDamageMax": 16
     }
   },
   "enemy": {

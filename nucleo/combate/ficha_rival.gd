@@ -7,6 +7,8 @@ extends Resource
 @export_enum("neutral", "hostile") var disposicion := "neutral"
 ## Conserva la retirada gratuita de los encuentros anteriores que la permitían.
 @export var permite_retirada := false
+## Excluye al jefe del ajuste de duración de enemigos ordinarios.
+@export var es_jefe := false
 ## Nivel usado para el entrenamiento de ataque y defensa.
 @export_range(1, 10) var nivel := 2
 ## PV al comenzar cada encuentro.
@@ -50,6 +52,7 @@ func crear() -> Dictionary:
 		placas.append({"id":id_proteccion,"slot":"body","displayName":nombre_proteccion,"defense":armadura})
 	return {
 		"id": nombre, "species":nombre, "level":nivel, "disposition":disposicion,
+		"es_jefe":es_jefe,
 		"hpMax":salud, "hpInitial":salud,
 		"acierto_base_minimo_jugador":acierto_base_minimo_jugador,
 		"attributes":{"fuerza":fuerza,"agilidad":agilidad,"arcana":arcana,"resonancia":resonancia,"elocuencia":elocuencia},
