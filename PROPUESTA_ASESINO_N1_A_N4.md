@@ -1,6 +1,6 @@
 # Pícaro Asesino · Propuesta de kit N1–4
 
-Versión de propuesta 0.1 · 08/12/2026. Solicitada por el creador; pendiente de revisión y aprobación. **No implementada ni incorporada al canon.** No cambia el Maestro, Progresión y Clases ni la partida.
+Versión de propuesta 0.2 · 08/12/2026. Revisión por preferencia del creador: el Asesino no debe invertir un turno obligatorio de preparación. Se propone Camuflaje gratuito antes de la principal. El resto del kit sigue pendiente de revisión y aprobación. **No implementado.** No cambia el Maestro, Progresión y Clases ni la partida.
 
 ## Base que se conserva
 
@@ -22,11 +22,13 @@ CD significa turnos propios completos de espera después de activar. Con CD2, us
 
 ## N1 · Insignia: Camuflaje
 
-**Principal, CD3.** No inflige daño al activarse. Da Ventaja defensiva ante el próximo intento de ataque enemigo, como máximo hasta iniciar el siguiente turno propio. No vuelve intocable al personaje ni obliga al rival a perder su acción.
+**Preparación gratuita, CD3.** Se activa durante el turno propio sin consumir la principal ni pasar el turno. Cuenta como la preparación opcional permitida ese turno; no puede repetirse ni reiniciar su CD. No ataca automáticamente: después se elige el básico o la técnica ofensiva que se quiere potenciar y se ejecuta en ese mismo turno.
 
-El siguiente ataque propio obtiene **Ventaja y +50 % de B**. Puede ser básico o técnica ofensiva; una sola tirada y un solo bonus por acción. Este beneficio vence al finalizar el próximo turno propio. Se consume al intentar el ataque, acierte o falle. Si el jugador usa Guardia u otra principal sin atacar en ese turno, vence sin producir daño.
+Da Ventaja defensiva ante el próximo intento de ataque enemigo, como máximo hasta iniciar el siguiente turno propio. No vuelve intocable al personaje ni obliga al rival a perder su acción. Si el personaje prefiere cubrirse, puede hacerlo en vez de atacar; es una elección defensiva, no una espera obligatoria para completar la insignia.
 
-Así hay una elección real entre preparar la descarga o atacar de inmediato. El riesgo consiste en invertir una principal, soportar la respuesta rival y perder la preparación si falla la descarga; no en introducir una penalización artificial de precisión. Camuflaje conserva Ventaja/daño propio contra jefes inmunes a Veneno, Sangrado o Ceguera.
+El siguiente ataque de **este turno** obtiene **Ventaja y +50 % de B**. Puede ser básico o técnica ofensiva; una sola tirada y un solo bonus por acción. Se consume al intentar el ataque, acierte o falle, y vence al terminar el turno actual si no se usa. No puede guardarse para el turno posterior. La protección defensiva conserva su duración separada hasta el siguiente turno propio.
+
+Así el turno puede ser Camuflaje + Puñalada Oportuna, gastando una sola principal y sin esperar una respuesta rival entre ambos. No aumenta el número de ataques o acciones principales: el básico/técnica elegido consume la principal normal. El riesgo es perder la ventana y el CD al fallar, sin reintento gratuito; ya no se paga un turno previo. Camuflaje conserva Ventaja/daño propio contra jefes inmunes a estados. Al retirar el coste de principal, sus bonus requieren nueva calibración antes de implementarlos: las cifras de la propuesta no se consideran balance cerrado.
 
 **Mejora automática N2:** el ataque preparado suma además +1 a la tirada de Ataque. **Mejora N4:** el bonus de daño pasa de +50 % a +75 % de B, conservando la mejora de precisión. No se añade una casilla o una segunda insignia. No altera el sigilo de exploración del Bastión.
 
@@ -43,7 +45,7 @@ Se activan y ejecutan directamente como principal. No requieren pulsar una prepa
 
 ## Estados del ensayo
 
-- **Veneno:** 2 PV al inicio de cada una de las siguientes tres activaciones del rival. Total potencial 6. Su duración permite envenenar, preparar Camuflaje y aprovechar el estado en la tercera principal. El daño no hace una segunda tirada ni otro crítico.
+- **Veneno:** 2 PV al inicio de cada una de las siguientes tres activaciones del rival. Total potencial 6. Mantiene una ventana persistente para aprovecharlo con técnicas posteriores. El daño no hace una segunda tirada ni otro crítico.
 - **Sangrado:** 1 PV en esas mismas condiciones durante dos activaciones, conservando la magnitud básica ya probada con Guerrero. La pasiva propuesta de Asesino puede mejorar únicamente el Sangrado que él aplica.
 - **Ceguera:** Desventaja al siguiente intento de ataque enemigo. No aturde, no borra el turno y no se consume porque el enemigo se cubra o prepare una acción.
 - Reaplicar el mismo estado renueva su duración o reemplaza Ceguera por una única aplicación; no crea pilas ni suma duraciones. Veneno y Sangrado son distintos y pueden coexistir.
@@ -68,12 +70,13 @@ Ambas funcionan con la insignia desde el momento en que se eligen; no exigen esp
 | Humo Asfixiante | Ataque de 0,75 B que aplica Veneno y Ceguera al impactar. Prioriza preparación y protección mediante estados sobre la descarga inmediata. | 3 |
 | Paso de Humo | Ataque de 1 B. Tras ejecutarlo, obtiene Ventaja defensiva ante el próximo ataque rival, hasta iniciar el siguiente turno propio, incluso si el golpe falló. No activa ni renueva Camuflaje, no reinicia su CD y no concede una acción extra. | 3 |
 
-La descarga más alta propuesta es Eviscerar sobre un estado previo, Camuflaje N4 y Paciencia Letal: 2 B +0,75 B +0,25 B = **3 B**, en una tirada. Es alcanzable en N4 con Filo Envenenado → Camuflaje → Eviscerar: Veneno sigue presente antes de su tercer tick. Exige tres principales, condición previa y esa elección de pasiva; un fallo consume la ventana. Sin estado previo, el ataque suma 2,5 B. Se medirán ambos casos, especialmente contra jefes, antes de fijar cifras finales.
+La descarga más alta propuesta es Eviscerar sobre un estado previo, Camuflaje N4 y Paciencia Letal: 2 B +0,75 B +0,25 B = **3 B**, en una tirada. Es alcanzable con Filo Envenenado en T1 y Camuflaje gratuito + Eviscerar en T2. Exige dos principales, condición previa y esa elección de pasiva; un fallo consume la ventana. Sin estado previo, el ataque suma 2,5 B y puede salir en la primera principal. Se medirán ambos casos, especialmente contra jefes, antes de fijar cifras finales: la versión gratuita es más potente que la propuesta anterior.
 
 ## Ejemplos y criterios para integrar
 
-- **Descarga:** Camuflaje → Puñalada Oportuna. En N2 son dos principales y, si acierta, 2 B en la segunda; si falla, no se repite el ataque gratis.
-- **Desgaste:** Camuflaje → Filo Envenenado → Eviscerar. El rival conserva Veneno al comenzar la tercera principal si sobrevivió al primer tick; Eviscerar aprovecha esa condición. Con Heridas Profundas, el ataque preparado también aporta Sangrado.
+- **Descarga inmediata:** T1: Camuflaje gratuito + Puñalada Oportuna. En N2, una sola principal de 2 B si acierta; si falla, no se repite el ataque gratis.
+- **Desgaste:** T1: Camuflaje gratuito + Filo Envenenado. T2: Eviscerar aprovecha Veneno. Con Heridas Profundas, el ataque de T1 también aporta Sangrado.
+- **Descarga sobre un estado previo:** T1: Filo Envenenado. T2: Camuflaje gratuito + Eviscerar. Se reserva la insignia para potenciar el remate, sin gastar una principal intermedia para prepararse.
 - **Defensa con daño:** Polvo Cegador o Paso de Humo ejecutan el golpe en su propia principal. Ceguera modifica el siguiente ataque rival; no elimina la oportunidad de actuar.
 
 Antes de habilitarlo: aprobar/revisar esta propuesta; calibrar el dado, precisión y daño fijo del par de dagas; probar cada elección N2/N4 y ambas pasivas, salida de Camuflaje acertada/fallida, caducidad, inmunidades, críticos y renovaciones. Medir el motor real contra comunes iguales/inferiores y jefes por separado, no declarar validado el balance del Asesino a partir del ensayo de Duelista.

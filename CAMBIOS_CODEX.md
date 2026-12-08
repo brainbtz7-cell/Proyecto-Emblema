@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## 08/12/2026 · Asesino sin turno obligatorio de preparación
+
+El creador consulta la economía de la insignia y pide que Asesino no se demore más turnos. Propuesta actualizada a 0.2: Camuflaje como preparación gratuita, una vez según el límite de preparación y su CD, seguida del básico/técnica elegido en el mismo turno. No ataca automáticamente ni da una segunda principal. El bonus ofensivo vence ese turno o se consume al intentar el golpe; la protección defensiva mantiene su ventana hasta el siguiente turno. Usar Guardia es opcional y no conserva el bonus ofensivo.
+
+Corregidos ejemplos y coste temporal: Camuflaje + Puñalada en una principal; Filo en T1 y Camuflaje + Eviscerar en T2. El combo máximo ya no exige tres principales. Las magnitudes nuevas siguen como propuesta, ahora pendientes de recalibrar por eliminar ese coste. No se cambia código, canon documental original o partida, ni se abre el juego/depurador. La entrada anterior registra la versión sustituida.
+
 ## 08/12/2026 · Propuesta del kit Asesino N1–4
 
 Por pedido de diseño del creador, redactada propuesta original basada en Progresión y Clases v16, sección 11, y Maestro v66, 9.10–9.11. Camuflaje como insignia y mejoras N2/N4; cuatro candidatas N2, dos pasivas N3, cuatro candidatas N4, ejemplos y convenciones de resolución. Se mantienen dos dagas/Agilidad/Salud 16/+8 y la identidad de preparación, estados, descarga y riesgo, sin Lecturas/Posturas, recursos de casteo o turnos adicionales.

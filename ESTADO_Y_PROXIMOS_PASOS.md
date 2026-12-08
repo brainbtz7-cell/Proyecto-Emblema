@@ -2,9 +2,9 @@
 
 ## Propuesta de Asesino N1–4 · 08/12/2026
 
-El creador pide diseñar un kit de Asesino según la identidad aprobada. Entregada propuesta 0.1 en PROPUESTA_ASESINO_N1_A_N4.md: Camuflaje como insignia, mejoras N2/N4, cuatro candidatas N2, dos pasivas N3 y cuatro candidatas N4. Dos dagas, Agilidad, Salud 16/+8, sin Lecturas/Posturas o recursos nuevos. Todas las nuevas elecciones/nombres/cifras son propuestas pendientes de revisión; no se consolidan como canon ni se modifica el Maestro.
+El creador pide diseñar un kit de Asesino según la identidad aprobada. Propuesta 0.2 en PROPUESTA_ASESINO_N1_A_N4.md: Camuflaje como insignia, mejoras N2/N4, cuatro candidatas N2, dos pasivas N3 y cuatro candidatas N4. Dos dagas, Agilidad, Salud 16/+8, sin Lecturas/Posturas o recursos nuevos. Todas las nuevas elecciones/nombres/cifras siguen pendientes de revisión; no se consolida todo el kit como canon ni se modifica el Maestro.
 
-Camuflaje propuesto como principal defensiva con Ventaja y bonus al siguiente ataque, útil ante inmunidad a estados. Ofensivas directas, un impacto por acción y bonus aditivos sobre B. Veneno 2 por tres activaciones, Sangrado base 1 por dos y Ceguera como Desventaja sin quitar turnos; renovación sin pilas. Combo máximo alcanzable en tres principales, sin crítico garantizado. No hay implementación, opción Asesino en menú o validación estadística todavía. Próximo: revisar/aprobar el kit y recién después integrarlo y medirlo con el criterio común de duración.
+Corrección posterior solicitada: evitar un turno obligatorio de preparación. Camuflaje se propone gratuito antes de la principal, contando como preparación opcional; permite elegir y ejecutar básico/técnica en el mismo turno. No ataca automáticamente ni concede otra principal. Bonus ofensivo consumido en el intento y limitado al turno actual; defensa hasta el siguiente. CD y magnitudes pendientes de calibrar por su nueva economía. Ofensivas directas, un impacto y bonus aditivos sobre B; estados renovables sin pilas. Combo máximo ahora en dos principales. No hay implementación, opción Asesino en menú o simulación todavía. Próximo: revisar/aprobar el kit revisado y después integrar/medir.
 
 ## Vuelta a clases · Pícaro Duelista · 08/12/2026
 
