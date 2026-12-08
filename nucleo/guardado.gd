@@ -20,6 +20,7 @@ var _pendiente := false
 var _bloqueado := false
 ## Se decide antes de crear la aventura. Las partidas cargadas restauran su propia clase.
 var clase_inicial := "Guerrero"
+var subclase_inicial := "especialista"
 
 
 func _ready() -> void:
@@ -129,6 +130,7 @@ func borrar() -> bool:
 ## Nueva partida en memoria, aunque no haya archivo previo. No borra ningún archivo.
 func reiniciar_progreso() -> void:
 	clase_inicial = "Guerrero"
+	subclase_inicial = "especialista"
 	_restaurando = true
 	Encargos.desde_diccionario({})
 	FaunaAnomala.desde_diccionario({})

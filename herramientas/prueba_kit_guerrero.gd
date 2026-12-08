@@ -14,6 +14,8 @@ func comprobar(valor: bool, nombre: String) -> void:
 
 func crear(estilo: String, tecnica: String, dados: Array[int] = []) -> MotorDeCombate:
 	var datos := reglas.leer()
+	# Aísla los coeficientes del kit con la ficha de referencia, sin ayuda de caza.
+	datos.enemy.erase("acierto_base_minimo_jugador")
 	var equipo := EstiloDelGuerrero.new()
 	equipo.entrenar(estilo)
 	equipo.elegir_tecnica(tecnica)

@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 07/12/2026 · Uscita y selección de clase/subclase
+
+Aplicado el pedido de acierto base superior a 79 % contra Uscita para cualquier personaje. Perfil con piso editable de 80 %, cálculo del menor bono entero por encuentro y uso del mismo total en tiradas, ficha y porcentaje. Guerrero inicial 72,25 → 81,25 %; comprobado con las 400 parejas de dados reales. Sin reducción de precisión existente, modificación de daño u otros rivales. Penalizaciones y naturales siguen activos.
+
+El menú habitual abre, tras Nueva partida, una pantalla de clase/subclase con descripción, arma y enfoque. Guerrero Especialista/Bárbaro y Clérigo Muro entran en Salbruma con su insignia y equipo. Catálogo reutilizable; no se ofrecen variantes sin implementar. Bárbaro conserva solo su estilo inicial aprendido al guardar/cargar, y los archivos anteriores conservan sus estilos. Cancelar selección o reemplazo no escribe el archivo existente. Guía actual en CLASES_JUGABLES.md.
+
+Pruebas específicas: 33 de precisión y 48 de menú/aventura/inventario/archivo aislado sin fallos. Regresiones de Muro 64, reglas v2 36, kit 36, pasivas 40 e interfaz de pasivas 25 sin fallos, más movimiento/agua y encargo histórico completos. Los ensayos aritméticos fijan perfiles neutros cuando necesitan tiradas históricas exactas; el nuevo ensayo comprueba el ajuste real y conserva el bono del Bardo encima del piso. Importación y menú mediante el acceso habitual sin errores. Sin ventana ni depurador. Partida personal conservada. Asedio se mantiene para el siguiente bloque.
+
 ## 07/12/2026 · Clérigo Muro y elección de clase
 
 Autorizado ampliar las clases, empezando por Clérigo Muro y después Asedio. Primera variante en el menú de Nueva partida con clase fija, vida 20/+10, arma y escudo originales provisionales, Represalia con prioridad de activación y descarga tras el tercer rival, activas N2/N4, pasivas N3 y atributo N4. Las acciones ordinarias siguen la Iniciativa. HUD/inventario/guardado adaptados conservando el Guerrero y la clave histórica de sus datos. Lanzador separado para no sustituir la partida habitual.

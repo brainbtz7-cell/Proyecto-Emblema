@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Acierto de Uscita y selección inicial · 07/12/2026
+
+Pedido posterior del creador: acierto base superior a 79 % contra Uscita para cualquier personaje y elección de clase/subclase en la aventura principal. Incorporado piso editable de 80 % en el perfil de Uscita, mediante bono real y compartido por todas las clases; Guerrero inicial 81,25 % (325/400 combinaciones), sin cambiar daño u otros rivales. Estados negativos siguen teniendo efecto.
+
+Nueva partida abre selección explícita: Guerrero Especialista/Bárbaro o Clérigo Muro, con arma e insignia correctas. La clase queda fija y el Guerrero conserva el aprendizaje posterior de estilos. Cancelar no reemplaza la partida. Pruebas específicas de acierto 33 y tres ingresos a la aventura/guardado 48 sin fallos; mejora del Bardo conservada. Regresiones Muro/Guerrero y movimiento/encargo completas, importación y acceso habitual limpios y sin ventana. Detalles en CLASES_JUGABLES.md. Asedio sigue como próximo bloque; no se implementa otra clase en este ajuste.
+
 ## Clases jugables · Clérigo Muro · 07/12/2026
 
 El creador amplía el alcance y confirma Clérigo, primero Muro y después Asedio. Muro incorporado al menú de Nueva partida, con clase fija, vida propia, maza/escudo provisionales, Represalia, activas N2/N4, pasivas N3 y atributo N4. Inventario, HUD, guardado y motor v2 compartidos; partidas antiguas conservan Guerrero. Lanzador Probar_Clerigo_Muro.cmd con perfil separado. Guía rectora: CLASES_JUGABLES.md.

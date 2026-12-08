@@ -617,6 +617,7 @@ func _refrescar_ficha() -> void:
 		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
 		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
 		texto += "Iniciativa: %d\n"%actor.iniciativa()
+		if actor.precision_del_encuentro>0:texto += "Facilidad de caza: Ataque +%d\n"%actor.precision_del_encuentro
 		if int(actor.datos.get("defensa_escudo",0))>0:texto += "Escudo: +%d Defensa\n"%int(actor.datos.defensa_escudo)
 		var cancion: Dictionary = actor.datos.get("bonos_companero",{})
 		if not cancion.is_empty(): texto += "Acompañante: "+CancionesDelBardo.resumen(cancion)+"\n"

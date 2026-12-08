@@ -1,5 +1,17 @@
 # Clases jugables
 
+## Nueva partida y acierto de Uscita · 07/12/2026
+
+Actualización posterior al bloque de Muro: el acceso habitual `Jugar_Proyecto_Emblema.cmd` abre el menú principal. Elegir **Nueva partida → Clase → Subclase → Empezar aventura**. Opciones integradas: Guerrero Especialista, Guerrero Bárbaro y Clérigo Muro. Cada opción prepara su arma e insignia en la misma aventura de Salbruma. Asedio y las clases todavía pendientes no se ofrecen como jugables.
+
+Especialista comienza con lanza, Bárbaro con mandoble y Muro con maza/escudo. La clase se conserva fija; se mantiene el aprendizaje posterior de estilos dentro del Guerrero. Al elegir Bárbaro no se regala el aprendizaje de Especialista. Seleccionar o cancelar no modifica el archivo existente; la confirmación de reemplazo aparece después de elegir. Continuar conserva la clase y los estilos guardados.
+
+Por pedido del creador, Uscita incorpora `acierto_base_minimo_jugador = 0.8`, editable en `nucleo/combate/combate_jugable_config.json`. El motor calcula el menor bono entero necesario al comenzar cada encuentro, sin condiciones sobre la clase o el atributo usado para atacar. La ficha inicial del Guerrero pasa de 72,25 % a 81,25 %: +3 Ataque contra esa fauna. Personajes con acierto superior conservan su precisión sin rebaja ni bono innecesario. `FichaRival` expone el mismo parámetro para futuros perfiles; los rivales actuales distintos de Uscita lo tienen en cero.
+
+El ajuste entra en la tirada real, la ficha y los porcentajes al pasar el mouse, también al continuar una partida existente. La prueba exhaustiva confirma 325 impactos entre las 400 parejas posibles de D20 del Guerrero inicial. Se conservan el fallo de 1, el crítico de 20, las mejoras por Ventaja, la canción de Ataque del Bardo y las penalizaciones de estados. Es un piso de acierto **base**, antes de estados, acompañantes o Guardia; no es una eliminación de rachas de fallos ni una alteración del daño.
+
+Comprobaciones específicas: `herramientas/prueba_acierto_uscita.gd` (33) y `herramientas/prueba_inicio_clases.gd` (48). Se recorren las tres selecciones hasta la aventura real, sus armas/insignias/PV e inventario, guardado separado y cancelación sin modificar el archivo. Los ensayos aritméticos históricos fijan un perfil neutro para conservar sus empates/dados conocidos; las pruebas nuevas y los combates reales conservan la ayuda de caza. Regresiones: Muro 64, reglas v2 36, kit 36, pasivas 40 e interfaz de pasivas 25 sin fallos; movimiento/agua y encargo histórico completos. Importación y menú comprobados con el acceso habitual, sin ventana ni depurador.
+
 ## Incorporación de Clérigo · 07/12/2026
 
 El creador pidió empezar las demás clases y confirmó Clérigo, primero Muro y después Asedio. Esta decisión amplía el alcance anterior del cierre de Salbruma, que incluía solo Guerrero. No da por terminado el Acto 1 ni las demás clases.
@@ -10,7 +22,7 @@ Fuentes de reglas: Progresión y Clases v16, sección 12, y Maestro v66, secció
 
 Abrir `Probar_Clerigo_Muro.cmd`, también disponible en la carpeta Emblema. El menú preselecciona Clérigo — Muro para Nueva partida. Usa un perfil propio en `Codex/PerfilesPrueba/ClerigoMuro`, separado de la partida habitual. Continuar recupera la partida de ese perfil.
 
-El lanzador habitual también permite elegir Guerrero o Clérigo en Nueva partida. Como antes, confirmar Nueva partida reemplaza el progreso de ese perfil; Continuar no cambia su clase. No hay cambio de clase durante la aventura.
+El lanzador habitual ofrece ahora una pantalla de clase y subclase después de Nueva partida. Confirmar el reemplazo de una partida existente sustituye el progreso de ese perfil; Continuar no cambia su clase. No hay cambio de clase durante la aventura.
 
 El prototipo mantiene su inicio de nivel 2. Muro tiene Represalia desde nivel 1 y 20 PV iniciales, +10 por nivel. En nivel 2 tiene 30 PV. Elegir una técnica desde I → Habilidades, pasando el mouse para leer su descripción y confirmando. En nivel 3 elegir una pasiva; en nivel 4 elegir una técnica adicional y +1 a un atributo. Las elecciones no se sustituyen gratuitamente. Respec pago sigue pendiente de economía.
 

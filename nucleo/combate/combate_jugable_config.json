@@ -7,7 +7,8 @@
     "one_optional_preparation_before_main_action",
     "guard_plus_2_until_next_own_turn",
     "gradual_armor_first_piece_in_tutorial",
-    "warrior_level_2_hp_27"
+    "warrior_level_2_hp_27",
+    "uscita_base_hit_chance_at_least_80_percent"
   ],
   "prototypeOnly": [
     "level_training_N_minus_1",
@@ -20,7 +21,7 @@
   ],
   "rules": {
     "training": "level - 1",
-    "attack": "effectiveOffensiveAttribute + weaponAccuracy + training + actionAndStatusBonuses",
+    "attack": "effectiveOffensiveAttribute + weaponAccuracy + training + actionAndStatusBonuses + introductoryHuntBonus",
     "defense": "10 + training + sumEquippedArmorAndShield + defensiveBonuses",
     "hitComparison": ">",
     "offensiveNaturalOne": "automaticMiss",
@@ -121,7 +122,8 @@
     "passives": [],
     "expectedDerived": {
       "training": 1,
-      "attack": 16,
+      "attack": 19,
+      "introductoryHuntBonus": 3,
       "defense": 12,
       "guardDefense": 14,
       "basicDamageMin": 3,
@@ -131,6 +133,7 @@
   "enemy": {
     "id": "uscita_1",
     "species": "Uscita",
+    "acierto_base_minimo_jugador": 0.8,
     "level": 1,
     "disposition": "neutral",
     "hpMax": 12,

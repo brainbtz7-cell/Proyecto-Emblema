@@ -89,7 +89,8 @@ var _ultimo_lugar_seguro := Vector3.ZERO
 
 
 func _ready() -> void:
-	if Guardado.clase_inicial == "Clérigo":estilo_de_pelea = EstiloDelClerigo.new()
+	var inicial := CatalogoDeClases.crear(Guardado.clase_inicial,Guardado.subclase_inicial)
+	if inicial!=null:estilo_de_pelea=inicial
 	if pv_actuales < 0:
 		pv_actuales = salud_maxima()
 	add_to_group(&"persistentes")

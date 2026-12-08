@@ -12,6 +12,8 @@ func verificar(valor: bool, texto: String) -> void:
 
 func crear(nivel := 2, tecnica := "guardia_baluarte", pasiva := "", rapido := true) -> MotorDeCombate:
 	var datos := reglas.leer()
+	# Ficha de referencia para coeficientes; los encuentros reales usan el piso de Uscita.
+	datos.enemy.erase("acierto_base_minimo_jugador")
 	var estilo := EstiloDelClerigo.new()
 	estilo.elegir_activa(tecnica,2,nivel)
 	if not pasiva.is_empty():estilo.elegir_pasiva(pasiva,nivel)
@@ -192,8 +194,10 @@ func correr() -> void:
 	change_scene_to_file("res://interfaz/menu_principal.tscn")
 	await scene_changed
 	await cuadros()
-	current_scene._selector_clase.select(1)
 	current_scene._pedir_partida_nueva()
+	current_scene._selector_clase.select(1)
+	current_scene._selector_clase.item_selected.emit(1)
+	current_scene._seleccion.aceptar.pressed.emit()
 	await scene_changed
 	for i in 35:await physics_frame
 	var jugador: CharacterBody3D = current_scene.get_node("Jugador")

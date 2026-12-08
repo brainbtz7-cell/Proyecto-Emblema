@@ -41,6 +41,7 @@ class Combatiente extends RefCounted:
 	var muro: CombateMuro
 	var debilidad_defensa := 0
 	var acciones_anuladas := 0
+	var precision_del_encuentro := 0
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
 		datos = definicion.duplicate(true)
@@ -73,7 +74,7 @@ class Combatiente extends RefCounted:
 		datos.armor.append(pieza.duplicate())
 
 	func ataque() -> int:
-		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento() + int(datos.get("bonos_companero",{}).get("ataque",0))
+		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento() + int(datos.get("bonos_companero",{}).get("ataque",0)) + precision_del_encuentro
 
 	func iniciativa() -> int:
 		return atributo("agilidad") + int(datos.get("bonos_companero",{}).get("iniciativa",0))
@@ -147,6 +148,7 @@ func _init(configuracion: ReglasDeCombate, definicion: Dictionary, dados := Call
 func reiniciar() -> void:
 	jugador = Combatiente.new(datos.player, reglas)
 	rival = Combatiente.new(datos.enemy, reglas)
+	_configurar_acierto_inicial()
 	historial.clear()
 	var primero := jugador.iniciativa() > rival.iniciativa()
 	if jugador.iniciativa() == rival.iniciativa():
@@ -491,15 +493,33 @@ func probabilidad_acierto(casilla := 0) -> float:
 		basico = tipo == "preparation"
 		if basico and not jugador.preparados.has(casilla):extra = opcion.get("nextBasic",{})
 	var ajustes := _ajustes_ataque(jugador,rival,basico,extra)
+	return _probabilidad_tirada(int(ajustes.ataque),int(ajustes.defensa),int(ajustes.ventaja),int(ajustes.desventaja),rival.ventaja_defensa,rival.desventaja_defensa)*100
+
+## El mismo bono entra en la tirada real y en el pronóstico; nunca se redondea solo la interfaz.
+func _configurar_acierto_inicial() -> void:
+	var objetivo := clampf(float(rival.datos.get("acierto_base_minimo_jugador",0.0)),0.0,.95)
+	if not is_finite(objetivo) or objetivo<=0:return
+	var ataque := jugador.ataque()-int(jugador.datos.get("bonos_companero",{}).get("ataque",0))
+	var defensa := rival.defensa()
+	if _probabilidad_tirada(ataque,defensa)>=objetivo:return
+	var inferior := 0
+	var superior := maxi(0,defensa-ataque+20)
+	while inferior<superior:
+		var medio := floori((inferior+superior)*.5)
+		if _probabilidad_tirada(ataque+medio,defensa)+.00000001>=objetivo:superior=medio
+		else:inferior=medio+1
+	jugador.precision_del_encuentro=inferior
+
+func _probabilidad_tirada(ataque: int, defensa: int, ventaja := 0, desventaja := 0, ventaja_defensa := 0, desventaja_defensa := 0) -> float:
 	var probabilidad := 0.0
 	for ofensivo in range(1,21):
-		var peso_a := _peso_d20(ofensivo,int(ajustes.ventaja),int(ajustes.desventaja))
+		var peso_a := _peso_d20(ofensivo,ventaja,desventaja)
 		for defensivo in range(1,21):
-			var impacto := ofensivo+int(ajustes.ataque)>defensivo+int(ajustes.defensa) if reglas.empate_para_defensor else ofensivo+int(ajustes.ataque)>=defensivo+int(ajustes.defensa)
+			var impacto := ofensivo+ataque>defensivo+defensa if reglas.empate_para_defensor else ofensivo+ataque>=defensivo+defensa
 			if reglas.veinte_critico and ofensivo == 20:impacto = true
 			if reglas.uno_falla and ofensivo == 1:impacto = false
-			if impacto:probabilidad += peso_a*_peso_d20(defensivo,rival.ventaja_defensa,rival.desventaja_defensa)
-	return probabilidad*100
+			if impacto:probabilidad += peso_a*_peso_d20(defensivo,ventaja_defensa,desventaja_defensa)
+	return probabilidad
 
 func puede_atacar() -> bool:
 	return fase == Fase.JUGADOR and (jugador.muro == null or jugador.muro.puede_basico(jugador))

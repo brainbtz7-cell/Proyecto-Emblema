@@ -18,6 +18,12 @@ var _confirmados: Array[String] = []
 var _tecnica_heredada := ""
 var _postura := "escorpion"
 
+func _init(estilo_inicial := "especialista") -> void:
+	if ESTILOS.has(estilo_inicial):
+		_estilo=estilo_inicial
+		_arma=INICIALES[_estilo]
+		_aprendidos=[_estilo]
+
 ## Registro separado de las técnicas. Agregar aquí posturas al implementar sus efectos.
 const POSTURAS := {"escorpion": {"nombre": "Postura Escorpión", "nivel": 2}}
 
@@ -106,6 +112,7 @@ func restaurar(datos: Dictionary) -> void:
 		if not _aprendidos.has(_estilo):_aprendidos.append(_estilo)
 	var aprendidos: Variant = datos.get("aprendidos",[])
 	if aprendidos is Array:
+		if datos.has("aprendidos"):_aprendidos=[_estilo]
 		for id: Variant in aprendidos:
 			if id is String and ESTILOS.has(id) and not _aprendidos.has(id):_aprendidos.append(id)
 	var equipo: Variant = datos.get("arma", _arma)

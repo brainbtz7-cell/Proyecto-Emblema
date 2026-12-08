@@ -23,6 +23,8 @@ extends Resource
 @export var elocuencia := 0
 ## Defensa antes de entrenamiento, armadura y Guardia.
 @export var defensa_base := 10
+## Piso de acierto inicial del jugador, antes de estados o Guardia. Cero conserva las tiradas normales.
+@export_range(0.0, .95, .01) var acierto_base_minimo_jugador := 0.0
 ## Bonificación de Ataque del arma.
 @export var precision := 0
 ## Protección sumada a Defensa, no reducción de daño.
@@ -49,6 +51,7 @@ func crear() -> Dictionary:
 	return {
 		"id": nombre, "species":nombre, "level":nivel, "disposition":disposicion,
 		"hpMax":salud, "hpInitial":salud,
+		"acierto_base_minimo_jugador":acierto_base_minimo_jugador,
 		"attributes":{"fuerza":fuerza,"agilidad":agilidad,"arcana":arcana,"resonancia":resonancia,"elocuencia":elocuencia},
 		"offensiveAttribute":"fuerza","defenseBase":defensa_base,"armor":placas,
 		"weapon":{"id":id_arma,"displayName":arma,"accuracy":precision,

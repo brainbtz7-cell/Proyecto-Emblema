@@ -1,6 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Clases jugables (07/12/2026):** Nueva partida permite Guerrero o Clérigo — Muro. La clase queda fija. Muro elige técnicas y pasivas en I → Habilidades y tiene su propia vida, Represalia y maza/escudo. `Probar_Clerigo_Muro.cmd` abre un perfil separado para no reemplazar la partida habitual. Guía, controles y límites en CLASES_JUGABLES.md; Asedio es el siguiente bloque y sicario/profeta aún requieren migración al combate actual.
+**Clases jugables (07/12/2026):** en el acceso habitual, elegir Nueva partida → Clase → Subclase → Empezar aventura. Disponibles Guerrero Especialista/Bárbaro y Clérigo Muro; la clase queda fija. El arma y la insignia inicial corresponden a la elección. Muro elige técnicas y pasivas en I → Habilidades. `Probar_Clerigo_Muro.cmd` conserva su perfil de ensayo separado. Guía y límites en CLASES_JUGABLES.md; Asedio es el siguiente bloque y sicario/profeta aún requieren migración al combate actual.
+
+**Caza inicial:** el acierto base contra Uscita supera 79 % con cualquier clase, mediante piso editable de 80 %. El Guerrero inicial obtiene 81,25 % real. El porcentaje mostrado usa la misma tirada; los estados negativos aún pueden reducirlo.
 
 **Qué es provisional en Muro:** cifras de arma/atributos, balance de duración, interpretación numérica de B y presentación original de la maza/escudo. Aturdimiento inicial y +25 % tras Represalia aprobados como ensayo editable. Vida y habilidades N1–4 siguen Progresión y Clases v16; no se completan clases con reglas pendientes por inferencia.
 

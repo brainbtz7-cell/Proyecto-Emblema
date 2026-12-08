@@ -15,6 +15,8 @@ func verificar(valor: bool, texto: String) -> void:
 
 func crear(estilo: String, id: String) -> MotorDeCombate:
 	var datos := reglas.leer()
+	# Perfil neutro: conserva las tiradas de referencia de las pasivas.
+	datos.enemy.erase("acierto_base_minimo_jugador")
 	var equipo := EstiloDelGuerrero.new()
 	equipo.entrenar(estilo)
 	equipo.elegir_pasiva(id,3)

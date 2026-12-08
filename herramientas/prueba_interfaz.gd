@@ -224,6 +224,8 @@ func _probar_menu_principal() -> void:
 	await _accion(&"ui_cancel")
 	_verificar(not controles.visible and acciones.visible, "Cancelar vuelve al menú principal")
 	acciones.get_node("Nueva").pressed.emit()
+	_verificar(current_scene._seleccion.visible,"Nueva partida abre selección de clase")
+	current_scene._seleccion.aceptar.pressed.emit()
 	await scene_changed
 	await _esperar_mundo()
 	_verificar(current_scene.scene_file_path == SALBRUMA and _seguimiento.visible, "Nueva partida abre Salbruma desde cero")
@@ -237,6 +239,7 @@ func _probar_menu_principal() -> void:
 	_verificar(not acciones.get_node("Continuar").disabled, "Continuar se habilita con una partida")
 	await _capturar("menu_con_partida")
 	acciones.get_node("Nueva").pressed.emit()
+	current_scene._seleccion.aceptar.pressed.emit()
 	var confirmacion := current_scene.get_node("Inicio/Columna/Confirmacion") as Control
 	_verificar(confirmacion.visible and root.gui_get_focus_owner() == confirmacion.get_node("Cancelar"),
 		"Nueva partida advierte el borrado y enfoca Conservar partida")
@@ -253,6 +256,7 @@ func _probar_menu_principal() -> void:
 	await scene_changed
 	var nuevo := current_scene.get_node("Inicio/Columna/Acciones/Nueva") as Button
 	nuevo.pressed.emit()
+	current_scene._seleccion.aceptar.pressed.emit()
 	current_scene.get_node("Inicio/Columna/Confirmacion/Confirmar").pressed.emit()
 	await scene_changed
 	await _esperar_mundo()

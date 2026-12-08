@@ -2,6 +2,7 @@ extends Control
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
 var _selector_clase: OptionButton
+var _seleccion: SeleccionDeClase
 
 @onready var _inicio: PanelContainer = $Inicio
 @onready var _acciones: VBoxContainer = $Inicio/Columna/Acciones
@@ -21,13 +22,11 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_continuar.pressed.connect(_cargar_partida)
 	_nueva.pressed.connect(_pedir_partida_nueva)
-	_selector_clase = OptionButton.new()
-	_selector_clase.add_item("Nueva partida · Guerrero")
-	_selector_clase.add_item("Nueva partida · Clérigo — Muro")
-	if "--clerigo-muro" in OS.get_cmdline_user_args():_selector_clase.select(1)
-	_selector_clase.tooltip_text = "La clase queda fija durante toda la partida. Muro usa maza y escudo; acumula daño y bloqueos con Represalia."
-	_acciones.add_child(_selector_clase)
-	_acciones.move_child(_selector_clase, _nueva.get_index())
+	_seleccion=SeleccionDeClase.new()
+	$Inicio/Columna.add_child(_seleccion)
+	_selector_clase=_seleccion.clases
+	_seleccion.comenzar.connect(_confirmar_seleccion)
+	_seleccion.volver.connect(_cancelar_borrado)
 	_ver_controles.pressed.connect(_mostrar_controles.bind(true))
 	$Inicio/Columna/Acciones/Salir.pressed.connect(get_tree().quit)
 	_cancelar.pressed.connect(_cancelar_borrado)
@@ -47,6 +46,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 	if _controles.visible:
 		_mostrar_controles(false)
 	elif _confirmacion.visible:
+		_cancelar_borrado()
+	elif _seleccion.visible:
 		_cancelar_borrado()
 	else:
 		return
@@ -70,10 +71,20 @@ func _cargar_partida() -> void:
 
 
 func _pedir_partida_nueva() -> void:
+	_estado.hide()
+	_acciones.hide()
+	_confirmacion.hide()
+	_seleccion.show()
+	_selector_clase.grab_focus()
+
+func _confirmar_seleccion() -> void:
+	if not CatalogoDeClases.valida(_seleccion.clase_elegida(),_seleccion.subclase_elegida()):return
 	if _hay_partida():
 		_estado.hide()
 		_acciones.hide()
+		_seleccion.hide()
 		_confirmacion.show()
+		$Inicio/Columna/Confirmacion/Advertencia.text="¿Empezar como %s · %s? Se reemplazará tu partida actual y su progreso."%[_seleccion.clase_elegida(),_seleccion.subclases.get_item_text(_seleccion.subclases.selected)]
 		_cancelar.grab_focus()
 	else:
 		Guardado.reiniciar_progreso()
@@ -83,6 +94,7 @@ func _pedir_partida_nueva() -> void:
 
 func _cancelar_borrado() -> void:
 	_confirmacion.hide()
+	_seleccion.hide()
 	_acciones.show()
 	_continuar.disabled = not _hay_partida()
 	_nueva.grab_focus()
@@ -97,7 +109,8 @@ func _empezar_de_nuevo() -> void:
 	_abrir_salbruma()
 
 func _aplicar_clase_nueva() -> void:
-	Guardado.clase_inicial = "Clérigo" if _selector_clase.selected == 1 else "Guerrero"
+	Guardado.clase_inicial = _seleccion.clase_elegida()
+	Guardado.subclase_inicial = _seleccion.subclase_elegida()
 
 
 func _abrir_salbruma() -> void:
