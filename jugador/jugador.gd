@@ -89,6 +89,7 @@ var _ultimo_lugar_seguro := Vector3.ZERO
 
 
 func _ready() -> void:
+	if Guardado.clase_inicial == "Clérigo":estilo_de_pelea = EstiloDelClerigo.new()
 	if pv_actuales < 0:
 		pv_actuales = salud_maxima()
 	add_to_group(&"persistentes")
@@ -231,13 +232,14 @@ func desde_diccionario(datos: Dictionary) -> void:
 	nivel_de_prueba = maxi(1, int(datos.get("nivel", nivel_de_prueba)))
 	var progreso_guardado: Variant = datos.get("progreso", {})
 	progreso.restaurar(progreso_guardado if progreso_guardado is Dictionary else {}, nivel_de_prueba)
+	var estilo_guardado: Variant = datos.get("equipo_guerrero", {})
+	estilo_de_pelea = EstiloDelClerigo.new() if estilo_guardado is Dictionary and estilo_guardado.get("clase", "Guerrero") == "Clérigo" else EstiloDelGuerrero.new()
+	estilo_de_pelea.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
 	var pv_guardados: Variant = datos.get("pv")
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
 		pv_actuales = clampi(int(pv_guardados), 0, salud_maxima())
-	var estilo_guardado: Variant = datos.get("equipo_guerrero", {})
-	estilo_de_pelea.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
 	var armaduras: Variant = datos.get("armaduras", {})
-	equipo.restaurar(armaduras if armaduras is Dictionary else {}, nivel_de_prueba)
+	equipo.restaurar(armaduras if armaduras is Dictionary else {}, nivel_de_prueba, estilo_de_pelea.clase)
 	var bolsa: Variant = datos.get("consumibles",{})
 	consumibles.restaurar(bolsa if bolsa is Dictionary else {})
 	var llaves_guardadas: Variant = datos.get("llaves",[])
@@ -249,6 +251,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 
 
 func entrenar_estilo(instructor: Node3D, estilo: String, tecnica := "") -> bool:
+	if estilo_de_pelea.clase != "Guerrero":return false
 	if not is_instance_valid(instructor) or not instructor.is_in_group("instructores_de_estilos"):
 		return false
 	if global_position.distance_to(instructor.global_position) > 3.2 or Interfaz.combate.visible:
@@ -297,9 +300,9 @@ func elegir_pasiva(id: String) -> bool:
 	return true
 
 
-## Maestro v66: el Guerrero parte de 18 PV y suma 9 por nivel.
+## La clase fija determina la Salud; equipar otro estilo no cambia este crecimiento.
 func salud_maxima() -> int:
-	return 18 + 9 * (nivel_de_prueba - 1)
+	return estilo_de_pelea.salud_maxima(nivel_de_prueba)
 
 func _al_cambiar_progreso() -> void:
 	nivel_de_prueba = progreso.nivel

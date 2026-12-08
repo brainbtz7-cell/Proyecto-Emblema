@@ -38,11 +38,15 @@ class Combatiente extends RefCounted:
 	var linea_lista := false
 	var pasivas: PasivasGuerrero = preload("res://nucleo/combate/pasivas_guerrero_nivel_3.tres")
 	var reglas: ReglasDeCombate
+	var muro: CombateMuro
+	var debilidad_defensa := 0
+	var acciones_anuladas := 0
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
 		datos = definicion.duplicate(true)
 		reglas = convenciones
 		pv = int(datos.hpInitial)
+		if CombateMuro.corresponde(self):muro = CombateMuro.new()
 		postura = int(datos.level) >= 2 and datos.get("postura", "") == "escorpion"
 
 	func atributo(nombre: String) -> int:
@@ -75,7 +79,7 @@ class Combatiente extends RefCounted:
 		return atributo("agilidad") + int(datos.get("bonos_companero",{}).get("iniciativa",0))
 
 	func defensa() -> int:
-		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia + defensa_pasiva()
+		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia + defensa_pasiva() + int(datos.get("defensa_escudo",0)) - debilidad_defensa + (muro.defensa(self) if muro != null else 0)
 
 	func tiene_pasiva(id: String) -> bool:
 		if int(datos.level) < 3 or datos.get("variant") not in ["Bárbaro","Especialista"]:
@@ -117,6 +121,7 @@ class Combatiente extends RefCounted:
 		if postura:
 			turnos_en_postura += 1
 		preparaciones_usadas = 0
+		if muro != null:muro.iniciar_turno(self)
 		if not reglas.guardar_preparaciones:
 			preparados.clear()
 
@@ -130,6 +135,8 @@ var ultimo_mensaje := ""
 var tirar: Callable
 var _siguiente_jugador := false
 var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
+var _muro_rival_primero := false
+var _accion_diferida := ""
 
 func _init(configuracion: ReglasDeCombate, definicion: Dictionary, dados := Callable()) -> void:
 	reglas = configuracion
@@ -144,6 +151,9 @@ func reiniciar() -> void:
 	var primero := jugador.iniciativa() > rival.iniciativa()
 	if jugador.iniciativa() == rival.iniciativa():
 		primero = reglas.empate_iniciativa_para_jugador
+	_muro_rival_primero = jugador.muro != null and not primero
+	_accion_diferida = ""
+	if jugador.muro != null:primero = true
 	_iniciar_turno(primero)
 	ultimo_mensaje = "Tu turno" if primero else "Turno de %s" % rival.datos.get("species", "rival")
 	cambiado.emit()
@@ -160,7 +170,15 @@ func _iniciar_turno(propio: bool) -> void:
 		return
 	fase = Fase.JUGADOR if propio else Fase.RIVAL
 	var actor := jugador if propio else rival
+	var guardia_previa := actor.guardia
+	var respuesta_previa := actor.muro.respuesta if actor.muro != null else 0.0
 	actor.iniciar_turno()
+	# Muro decide antes de la iniciativa rival; su acción ordinaria sigue ocurriendo después.
+	if propio and _muro_rival_primero:
+		actor.guardia = guardia_previa
+		actor.muro.respuesta = respuesta_previa
+	if propio and not _muro_rival_primero and jugador.muro != null and jugador.muro.reduccion_defensa_hasta <= jugador.turno:
+		rival.debilidad_defensa = 0
 	if actor.sangrado_restante > 0:
 		actor.sangrado_restante -= 1
 		actor.pv = maxi(0, actor.pv - kit.sangrado)
@@ -196,6 +214,7 @@ func puede_usar(casilla: int) -> bool:
 	var opcion := jugador.habilidad(casilla)
 	if opcion.is_empty() or fase != Fase.JUGADOR or jugador.espera(casilla) > 0:
 		return false
+	if jugador.muro != null:return jugador.muro.puede(jugador,opcion)
 	if opcion.actionType == "preparation":
 		return puede_preparar(casilla)
 	if opcion.actionType == "posture":
@@ -209,6 +228,11 @@ func usar(casilla: int) -> bool:
 	if not puede_usar(casilla):
 		return false
 	var opcion := jugador.habilidad(casilla)
+	if jugador.muro != null:
+		if opcion.id != "represalia" and _diferir_muro(str(casilla)):return true
+		_ejecutar_muro(casilla)
+		cambiado.emit()
+		return true
 	if opcion.actionType == "preparation":
 		if not preparar(casilla):
 			return false
@@ -239,6 +263,8 @@ func usar(casilla: int) -> bool:
 
 func estados(actor: Combatiente) -> String:
 	var lista := PackedStringArray()
+	if actor.muro != null and not actor.muro.resumen().is_empty():lista.append(actor.muro.resumen())
+	if actor.acciones_anuladas > 0:lista.append("Aturdido · pierde la próxima acción")
 	if actor.guardia > 0:
 		lista.append("Guardia +%d" % actor.guardia)
 	if actor.postura:
@@ -274,8 +300,9 @@ func estados(actor: Combatiente) -> String:
 
 
 func atacar() -> bool:
-	if fase != Fase.JUGADOR:
+	if not puede_atacar():
 		return false
+	if _diferir_muro("basico"):return true
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = false
 	_resolver_ataque(jugador, rival)
@@ -285,6 +312,7 @@ func atacar() -> bool:
 func cubrirse() -> bool:
 	if fase != Fase.JUGADOR:
 		return false
+	if _diferir_muro("guardia"):return true
 	fase = Fase.RESOLVIENDO
 	jugador.guardia = int(datos.rules.guard.defenseBonus)
 	_siguiente_jugador = false
@@ -297,6 +325,13 @@ func responder() -> bool:
 		return false
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = true
+	if rival.acciones_anuladas > 0:
+		rival.acciones_anuladas -= 1
+		rival.concentrado = false
+		ultimo_mensaje = "El rival pierde su acción"
+		_finalizar_respuesta_muro()
+		cambiado.emit()
+		return true
 	match intencion_rival():
 		"Cubrirse":
 			rival.guardia = int(datos.rules.guard.defenseBonus)
@@ -311,6 +346,7 @@ func responder() -> bool:
 			_resolver_ataque(rival, jugador)
 			rival.ventaja_ataque = ventaja
 			rival.concentrado = false
+	_finalizar_respuesta_muro()
 	cambiado.emit()
 	return true
 
@@ -371,8 +407,9 @@ func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := tru
 	var quitar_guardia := defensor.guardia if basico and (atacante.preparado("breakGuard")+int(extra.get("breakGuard",0)))>0 else 0
 	return {"ventaja":ventaja,"desventaja":desventaja,"penetracion":penetracion,"ataque":atacante.ataque()+bono_ataque,"defensa":defensor.defensa()-quitar_guardia-penetracion,"bono_dano":bono_dano}
 
-func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true) -> void:
+func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true, efecto := {}) -> void:
 	var ajustes := _ajustes_ataque(atacante,defensor,basico)
+	ajustes.ataque += int(efecto.get("bono_ataque",0))
 	atacante.desventaja_siguiente = false
 	if basico:
 		atacante.ventaja_siguiente = false
@@ -385,9 +422,11 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	var penetracion: int = ajustes.penetracion
 	var bono_dano: int = ajustes.bono_dano
 	var ofensivo := _d20(int(ajustes.ventaja), int(ajustes.desventaja))
+	var magico: bool = atacante.datos.weapon.get("tipo", "fisico") == "magico"
+	var defensa_magica := defensor.muro.defensa_magica if defensor.muro != null and magico else 0
 	var defensivo := _d20(defensor.ventaja_defensa, defensor.desventaja_defensa)
 	var ataque := ofensivo + int(ajustes.ataque)
-	var defensa := defensivo + int(ajustes.defensa)
+	var defensa := defensivo + int(ajustes.defensa) + defensa_magica
 	var critico := reglas.veinte_critico and ofensivo == 20
 	var impacto := ataque > defensa if reglas.empate_para_defensor else ataque >= defensa
 	if critico:
@@ -401,9 +440,12 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		for i in int(dado.count):
 			dano += int(dado.sides) if critico else _dado(int(dado.sides))
 		dano = maxi(1, dano + atacante.bono_dano() + bono_dano)
+		var factor: float = float(efecto.get("factor",1.0)) * (atacante.muro.ajustes_basico(atacante,basico) if atacante.muro != null else 1.0)
+		dano = maxi(1,roundi(dano*factor))
+		if efecto.has("dano_fijo"):dano = int(efecto.dano_fijo)
 		defensor.pv = maxi(0, defensor.pv - dano)
 		_activar_piel(defensor)
-		if critico or (basico and atacante.preparado("interrupt") > 0):
+		if critico or efecto.get("interrumpe",false) or (basico and atacante.preparado("interrupt") > 0):
 			defensor.concentrado = false
 		if basico and atacante.postura and atacante.datos.get("variant") == "Especialista":
 			defensor.herida = true
@@ -416,6 +458,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		if defensor.tiene_pasiva("linea_inmovil"):
 			defensor.linea_lista = true
 	if basico:
+		if atacante.muro != null:atacante.muro.despues_basico(atacante,defensor,impacto)
 		atacante.ultimo_basico_acerto = impacto
 		if atacante.tiene_pasiva("furia_ascendente"):
 			atacante.furia_acumulada = mini(atacante.pasivas.furia_maxima, atacante.furia_acumulada + 1) if impacto else 0
@@ -428,9 +471,12 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 				atacante.cadena_aciertos = 0
 	var resultado := "Crítico" if critico else ("Impacto" if impacto else "Fallo")
 	historial.append({"ofensivo": ofensivo, "defensivo": defensivo, "ataque": ataque, "defensa": defensa,
-		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion})
+		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion,"propio":atacante==jugador,"evento":efecto.get("evento","")})
 	ultimo_mensaje = resultado + (" · %d de daño" % dano if impacto else "")
 	_comprobar_final()
+	if defensor.muro != null:
+		if magico:defensor.muro.defensa_magica = 0
+		defensor.muro.recibir(self,dano,not impacto and ofensivo != 1)
 
 
 ## Porcentaje exacto del primer impacto, sin tirar dados ni consumir estados/CD.
@@ -454,6 +500,42 @@ func probabilidad_acierto(casilla := 0) -> float:
 			if reglas.uno_falla and ofensivo == 1:impacto = false
 			if impacto:probabilidad += peso_a*_peso_d20(defensivo,rival.ventaja_defensa,rival.desventaja_defensa)
 	return probabilidad*100
+
+func puede_atacar() -> bool:
+	return fase == Fase.JUGADOR and (jugador.muro == null or jugador.muro.puede_basico(jugador))
+
+func _diferir_muro(accion: String) -> bool:
+	if not _muro_rival_primero:return false
+	_accion_diferida = accion
+	fase = Fase.RESOLVIENDO
+	_siguiente_jugador = false
+	ultimo_mensaje = "Acción elegida · El rival actúa primero por Iniciativa"
+	cambiado.emit()
+	return true
+
+func _ejecutar_muro(casilla: int) -> void:
+	var opcion := jugador.habilidad(casilla)
+	fase = Fase.RESOLVIENDO
+	_siguiente_jugador = false
+	if opcion.id != "represalia":jugador.disponibles[casilla] = jugador.turno+int(opcion.cooldownOwnTurns)+1
+	jugador.muro.activar(self,opcion)
+
+func _finalizar_respuesta_muro() -> void:
+	if jugador.muro == null or terminado():return
+	if _muro_rival_primero:
+		jugador.guardia = 0
+		jugador.muro.respuesta = 0
+		if jugador.muro.reduccion_defensa_hasta <= jugador.turno:rival.debilidad_defensa = 0
+	if not _accion_diferida.is_empty():
+		var accion := _accion_diferida
+		_accion_diferida = ""
+		if accion == "basico":_resolver_ataque(jugador,rival)
+		elif accion == "guardia":
+			jugador.guardia = int(datos.rules.guard.defenseBonus)
+			ultimo_mensaje = "Guardia · Defensa reforzada"
+		else:_ejecutar_muro(int(accion))
+		_siguiente_jugador = true
+	jugador.muro.despues_rival(self)
 
 func _peso_d20(cara: int,ventaja: int,desventaja: int) -> float:
 	if (ventaja>0)==(desventaja>0):return .05

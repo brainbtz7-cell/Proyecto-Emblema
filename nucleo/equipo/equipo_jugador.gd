@@ -59,7 +59,7 @@ func para_combate() -> Array:
 func a_diccionario() -> Dictionary:
 	return {"propiedad":propiedad.duplicate(), "equipados":equipados.duplicate(), "origenes":origenes_recogidos.keys()}
 
-func restaurar(datos: Dictionary, nivel: int) -> void:
+func restaurar(datos: Dictionary, nivel: int, clase := "Guerrero") -> void:
 	origenes_recogidos.clear()
 	var origenes: Variant = datos.get("origenes",[])
 	if origenes is Array:
@@ -79,6 +79,6 @@ func restaurar(datos: Dictionary, nivel: int) -> void:
 		if guardados is Dictionary:
 			for ranura: Variant in guardados:
 				var id: Variant = guardados[ranura]
-				if ranura is String and id is String and puede_equipar(id, nivel) and catalogo[id].ranura == ranura:
+				if ranura is String and id is String and puede_equipar(id, nivel, clase) and catalogo[id].ranura == ranura:
 					equipados[ranura] = id
 	cambiado.emit()

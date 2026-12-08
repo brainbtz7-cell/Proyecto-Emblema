@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Clases jugables · Clérigo Muro · 07/12/2026
+
+El creador amplía el alcance y confirma Clérigo, primero Muro y después Asedio. Muro incorporado al menú de Nueva partida, con clase fija, vida propia, maza/escudo provisionales, Represalia, activas N2/N4, pasivas N3 y atributo N4. Inventario, HUD, guardado y motor v2 compartidos; partidas antiguas conservan Guerrero. Lanzador Probar_Clerigo_Muro.cmd con perfil separado. Guía rectora: CLASES_JUGABLES.md.
+
+Aprobados primer básico acertado con aturdimiento de una acción (una vez) y siguiente básico tras Represalia +25 %, editables. Ajuste calculado de 40.000 duelos comunes: medias de 1,64–3,43 turnos y al menos 92 % de cada combinación en hasta cinco; los fallos pueden prolongar casos individuales. Jefes según su mecánica, confirmado por el creador. Maza y descarga con números provisionales detallados en la guía. Asedio es el siguiente bloque. Sicario/Profeta siguen históricos, sin adaptación de Muro todavía; no declarar recorrido completo de Clérigo ni cierre del acto.
+
 ## Desgarracarnes y ruta pacífica minera · 07/12/2026
 
 Aprobadas ficha editable del Desgarracarnes, secuencia de los siete encargos y evidencia del Nidal previa a la cumbre. Integrados seis Desgarracarnes en Canteras y caza real de cinco, Cámara del remanente, Veta herida y Nidal, tres indicios persistentes, título y tercera dorada. La vía pacífica usa provisionalmente E para despejar el refugio, sin objetos. ENCARGOS_RISCABRUNA.md distingue las pruebas reales de las preparaciones de ensayo.

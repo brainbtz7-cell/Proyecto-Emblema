@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 07/12/2026 · Clérigo Muro y elección de clase
+
+Autorizado ampliar las clases, empezando por Clérigo Muro y después Asedio. Primera variante en el menú de Nueva partida con clase fija, vida 20/+10, arma y escudo originales provisionales, Represalia con prioridad de activación y descarga tras el tercer rival, activas N2/N4, pasivas N3 y atributo N4. Las acciones ordinarias siguen la Iniciativa. HUD/inventario/guardado adaptados conservando el Guerrero y la clave histórica de sus datos. Lanzador separado para no sustituir la partida habitual.
+
+Aprobados primer acierto básico con aturdimiento de una acción, una vez por pelea, y refuerzo +25 % al básico tras descargar. Por pedido del creador se calcula el ritmo de comunes con objetivo de cinco turnos; jefes conservan sus mecánicas. Maza calibrada 1d8, daño fijo +6, precisión +8. Base provisional de descarga 1,5 básicos medios más lo acumulado, con +4 Ataque por preparación. Valores editables; no se alteran los perfiles rivales ni las cifras de Guerrero. Simulación final de 40.000 duelos, cuatro conductas y cinco especies en N2/N3: media máxima 3,43, al menos 92 % de cada combinación en hasta cinco turnos. Las tiradas pueden prolongar casos individuales.
+
+Comprobaciones funcionales de Muro 64, reglas v2 36, kit Guerrero 36, pasivas Guerrero 40, interfaz de pasivas 25 y agarres Portavoz 85 sin fallos; movimiento/agua y encargo histórico completados. Importación y menú mediante el lanzador separados y sin ventana. Partida personal intacta. Fuentes, números y límites en CLASES_JUGABLES.md. Sicario/Profeta siguen históricos y Asedio aún pendiente; no se da por cerrado todo Clérigo ni el Acto 1.
+
 ## 2026-11-19
 
 - Base Godot elegida explícitamente por el creador; exploración 3D conservada.

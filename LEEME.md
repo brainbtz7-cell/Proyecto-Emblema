@@ -1,5 +1,9 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Clases jugables (07/12/2026):** Nueva partida permite Guerrero o Clérigo — Muro. La clase queda fija. Muro elige técnicas y pasivas en I → Habilidades y tiene su propia vida, Represalia y maza/escudo. `Probar_Clerigo_Muro.cmd` abre un perfil separado para no reemplazar la partida habitual. Guía, controles y límites en CLASES_JUGABLES.md; Asedio es el siguiente bloque y sicario/profeta aún requieren migración al combate actual.
+
+**Qué es provisional en Muro:** cifras de arma/atributos, balance de duración, interpretación numérica de B y presentación original de la maza/escudo. Aturdimiento inicial y +25 % tras Represalia aprobados como ensayo editable. Vida y habilidades N1–4 siguen Progresión y Clases v16; no se completan clases con reglas pendientes por inferencia.
+
 **Recorrido vigente (04/12/2026):** Junco y Albor son pueblos completos, con un único escenario por pueblo. Llegada, plaza y muelle de Junco se recorren a pie, sin fundidos internos. Accesos exteriores con nombre sobre el suelo, vista del pueblo y fundido; exploración costera con el mismo acabado definido. Misiones y guardados conservados. Guía actual: PUEBLOS_Y_COSTA.md. Riscabruna queda para una revisión propia; las menciones anteriores a tres etapas de Junco son antecedentes reemplazados.
 
 Base jugable en Godot 4.7. La costa y los pueblos costeros usan 3D estilizado definido; las muestras históricas y regiones todavía no renovadas conservan su perfil anterior.

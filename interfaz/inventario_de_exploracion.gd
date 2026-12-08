@@ -18,6 +18,8 @@ var pista_ranura: Label
 var saldo: Label
 var posturas: OptionButton
 var descripcion_postura: Label
+var habilidades_muro: PanelHabilidadesMuro
+var ayuda_armas: Label
 var _jugador: Node3D
 var _id_elegido := ""
 var _ranura := "torso"
@@ -127,6 +129,7 @@ func _ready() -> void:
 	arsenal.name = "Armas"
 	secciones.add_child(arsenal)
 	var ayuda := Label.new()
+	ayuda_armas = ayuda
 	ayuda.text = "Clase fija: Guerrero · Aprendé estilos y elegí sus técnicas con un instructor."
 	arsenal.add_child(ayuda)
 	armas = ItemList.new()
@@ -161,6 +164,15 @@ func _ready() -> void:
 	descripcion_postura.custom_minimum_size = Vector2(800, 150)
 	descripcion_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel_posturas.add_child(descripcion_postura)
+	var desplazamiento := ScrollContainer.new()
+	desplazamiento.follow_focus = true
+	desplazamiento.name = "Habilidades"
+	desplazamiento.custom_minimum_size = Vector2(840,350)
+	secciones.add_child(desplazamiento)
+	habilidades_muro = PanelHabilidadesMuro.new()
+	habilidades_muro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.add_child(habilidades_muro)
+	habilidades_muro.aprendida.connect(func() -> void: actualizar(_jugador))
 	var cerrar_boton := Button.new()
 	cerrar_boton.text = "Cerrar · I / Esc"
 	cerrar_boton.pressed.connect(func() -> void: cerrar.emit())
@@ -189,6 +201,11 @@ func actualizar(jugador: Node3D) -> void:
 	resumen_equipo.text = "Ranuras ocupadas: %d / %d · Defensa +%d"%[equipo.equipados.size(),EquipoJugador.RANURAS.size(),equipo.defensa_total()]
 	retrato.actualizar(jugador)
 	var estilo: EstiloDelGuerrero = jugador.estilo_de_pelea
+	var clerigo := estilo is EstiloDelClerigo
+	secciones.set_tab_hidden(2,clerigo)
+	secciones.set_tab_hidden(5,clerigo)
+	secciones.set_tab_hidden(6,not clerigo)
+	ayuda_armas.text = "Clase fija: %s · %s" % [estilo.clase,"Maza y escudo grande. Técnicas en Habilidades." if clerigo else "Aprendé estilos y elegí sus técnicas con un instructor."]
 	posturas.clear()
 	for id: String in estilo.posturas_disponibles(jugador.nivel_de_prueba):
 		posturas.add_item(EstiloDelGuerrero.POSTURAS[id].nombre)
@@ -196,7 +213,7 @@ func actualizar(jugador: Node3D) -> void:
 		if id == estilo.postura_equipada(jugador.nivel_de_prueba): posturas.select(posturas.item_count - 1)
 	posturas.disabled = posturas.item_count < 2
 	descripcion_postura.text = preload("res://nucleo/combate/kit_guerrero_prueba.tres").descripcion("escorpion") if posturas.item_count > 0 else "Las posturas se desbloquean a partir del nivel 2."
-	var contenido := "[b]Guerrero · Nivel %d · Defensa por armadura +%d[/b]\nEstilo: %s · Arma: %s\n" % [jugador.nivel_de_prueba, equipo.defensa_total(), EstiloDelGuerrero.ESTILOS[estilo.estilo], ArmaDelGuerrero.ARMAS[estilo.arma]]
+	var contenido := "[b]%s · Nivel %d · Defensa por armadura +%d[/b]\nEstilo: %s · Arma: %s\n" % [estilo.clase,jugador.nivel_de_prueba, equipo.defensa_total(), estilo.nombre_estilo(), estilo.nombre_de_arma(estilo.arma)]
 	contenido += "[b]Objetos de misión[/b]"
 	var hay_objetos := false
 	for encargo in get_node("/root/Encargos").en_curso():
@@ -209,7 +226,8 @@ func actualizar(jugador: Node3D) -> void:
 	contenido += "\nFichas Anómalas: %d" % FaunaAnomala.fichas
 	texto.text = contenido
 	_actualizar_seleccion()
-	pasivas.actualizar(jugador)
+	if clerigo:habilidades_muro.actualizar(jugador)
+	else:pasivas.actualizar(jugador)
 	secciones.set_tab_title(2,"Pasivas · Elegir" if jugador.nivel_de_prueba >= 3 and estilo.pasiva_elegida().is_empty() else "Pasivas")
 	_actualizar_armas()
 	consumibles.actualizar(jugador)
@@ -224,17 +242,18 @@ func abrir(jugador: Node3D) -> void:
 	consumibles.limpiar_aviso()
 
 	actualizar(jugador)
-	secciones.current_tab = 2 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
+	secciones.current_tab = 6 if jugador.estilo_de_pelea is EstiloDelClerigo else 2 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
 
 func _actualizar_armas() -> void:
 	var estilo: EstiloDelGuerrero = _jugador.estilo_de_pelea
 	if _arma_elegida.is_empty():_arma_elegida = estilo.arma
 	armas.clear()
-	for id: String in ArmaDelGuerrero.ARMAS:
-		var rol: String = EstiloDelGuerrero.ARMAS[id]
+	if not estilo.armas_del_estilo().has(_arma_elegida):_arma_elegida = estilo.arma
+	for id: String in estilo.armas_del_estilo():
+		var rol: String = estilo.armas_del_estilo()[id]
 		var motivo := estilo.motivo_bloqueo(id)
 		var estado := "Equipada" if id == estilo.arma else "Disponible" if motivo.is_empty() else "Bloqueada"
-		armas.add_item("%s · %s · %s" % [ArmaDelGuerrero.ARMAS[id],EstiloDelGuerrero.ESTILOS[rol],estado])
+		armas.add_item("%s · %s · %s" % [estilo.nombre_de_arma(id),estilo.nombre_de_rol(rol),estado])
 		var indice := armas.item_count-1
 		armas.set_item_metadata(indice,id)
 		armas.set_item_tooltip(indice,motivo if not motivo.is_empty() else "Equipar activa este estilo aprendido. La clase no cambia.")
@@ -244,11 +263,11 @@ func _actualizar_armas() -> void:
 
 func _describir_arma() -> void:
 	var estilo: EstiloDelGuerrero = _jugador.estilo_de_pelea
-	if not EstiloDelGuerrero.ARMAS.has(_arma_elegida):return
-	var rol: String = EstiloDelGuerrero.ARMAS[_arma_elegida]
+	if not estilo.armas_del_estilo().has(_arma_elegida):return
+	var rol: String = estilo.armas_del_estilo()[_arma_elegida]
 	var tecnica := estilo.tecnica_de(rol)
 	var motivo := estilo.motivo_bloqueo(_arma_elegida)
-	detalle_arma.text = "%s · %s\nTécnica: %s\n%s" % [ArmaDelGuerrero.ARMAS[_arma_elegida],EstiloDelGuerrero.ESTILOS[rol],KitGuerrero.NOMBRES.get(tecnica,"Pendiente de elegir"),motivo if not motivo.is_empty() else "Podés alternar los estilos aprendidos desde este inventario."]
+	detalle_arma.text = "%s · %s\nTécnica: %s\n%s" % [estilo.nombre_de_arma(_arma_elegida),estilo.nombre_de_rol(rol),estilo.nombre_tecnica(tecnica),motivo if not motivo.is_empty() else "Arma de tu clase."]
 	equipar_arma.disabled = not motivo.is_empty() or estilo.arma == _arma_elegida
 	equipar_arma.tooltip_text = motivo
 
@@ -263,7 +282,7 @@ func _equipar_arma() -> void:
 func _actualizar_seleccion() -> void:
 	var equipo: EquipoJugador = _jugador.equipo
 	retirar.disabled = not equipo.equipados.has(_ranura)
-	equipar.disabled = _id_elegido.is_empty() or not equipo.puede_equipar(_id_elegido, _jugador.nivel_de_prueba) or _id_elegido in equipo.equipados.values()
+	equipar.disabled = _id_elegido.is_empty() or not equipo.puede_equipar(_id_elegido, _jugador.nivel_de_prueba, _jugador.estilo_de_pelea.clase) or _id_elegido in equipo.equipados.values()
 	detalle.text = "Ranura: " + EquipoJugador.RANURAS[_ranura]
 	pista_ranura.text = ""
 	equipar.tooltip_text = "Seleccioná una pieza de tu inventario."
@@ -278,7 +297,7 @@ func _actualizar_seleccion() -> void:
 		pista_ranura.text = pieza.descripcion+"\n"+pieza.obtencion
 		var actual: String = str(equipo.equipados.get(pieza.ranura,""))
 		if actual == pieza.id:equipar.tooltip_text = "Esta pieza ya está equipada."
-		elif not equipo.puede_equipar(pieza.id,_jugador.nivel_de_prueba):equipar.tooltip_text = "No cumplís el nivel o la clase de esta pieza."
+		elif not equipo.puede_equipar(pieza.id,_jugador.nivel_de_prueba,_jugador.estilo_de_pelea.clase):equipar.tooltip_text = "No cumplís el nivel o la clase de esta pieza."
 		else:
 			var antes: int = equipo.catalogo[actual].defensa if not actual.is_empty() else 0
 			equipar.tooltip_text = "Defensa total: %d → %d. Reemplaza solo esta ranura."%[equipo.defensa_total(),equipo.defensa_total()-antes+pieza.defensa]
@@ -302,7 +321,7 @@ func _seleccionar(indice: int) -> void:
 func _equipar() -> void:
 	if not is_instance_valid(_jugador) or get_node("/root/Interfaz").combate.visible:
 		return
-	_jugador.equipo.equipar(_id_elegido, _jugador.nivel_de_prueba)
+	_jugador.equipo.equipar(_id_elegido, _jugador.nivel_de_prueba, _jugador.estilo_de_pelea.clase)
 	actualizar(_jugador)
 
 func _retirar() -> void:

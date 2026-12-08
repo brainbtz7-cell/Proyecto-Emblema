@@ -1,0 +1,66 @@
+# Clases jugables
+
+## Incorporación de Clérigo · 07/12/2026
+
+El creador pidió empezar las demás clases y confirmó Clérigo, primero Muro y después Asedio. Esta decisión amplía el alcance anterior del cierre de Salbruma, que incluía solo Guerrero. No da por terminado el Acto 1 ni las demás clases.
+
+Fuentes de reglas: Progresión y Clases v16, sección 12, y Maestro v66, sección 9.10. Se conservan los originales. Cifras de ensayo concentradas en `nucleo/combate/kit_muro_prueba.tres` y su script `kit_muro.gd`.
+
+## Cómo probar Muro
+
+Abrir `Probar_Clerigo_Muro.cmd`, también disponible en la carpeta Emblema. El menú preselecciona Clérigo — Muro para Nueva partida. Usa un perfil propio en `Codex/PerfilesPrueba/ClerigoMuro`, separado de la partida habitual. Continuar recupera la partida de ese perfil.
+
+El lanzador habitual también permite elegir Guerrero o Clérigo en Nueva partida. Como antes, confirmar Nueva partida reemplaza el progreso de ese perfil; Continuar no cambia su clase. No hay cambio de clase durante la aventura.
+
+El prototipo mantiene su inicio de nivel 2. Muro tiene Represalia desde nivel 1 y 20 PV iniciales, +10 por nivel. En nivel 2 tiene 30 PV. Elegir una técnica desde I → Habilidades, pasando el mouse para leer su descripción y confirmando. En nivel 3 elegir una pasiva; en nivel 4 elegir una técnica adicional y +1 a un atributo. Las elecciones no se sustituyen gratuitamente. Respec pago sigue pendiente de economía.
+
+## Implementación
+
+- Represalia se activa antes del enemigo, incluso si Muro tiene menos Iniciativa. Activar consume la acción principal y cuenta como primer turno. El segundo y tercer turno conservan una acción para Guardia o escudo. Descarga después de la acción rival del tercero; no se descarga si el personaje murió.
+- Las acciones ordinarias respetan la Iniciativa. Con Muro lento se eligen antes para presentar una sola ventana de decisión, pero se ejecutan después de la respuesta rival. La Guardia previa conserva su duración hasta entonces.
+- La ficha mejora automáticamente el porcentaje almacenado y N por bloqueo en niveles 1–4. El CD de la insignia comienza después de descargar. El básico tiene CD de un turno y está bloqueado durante la preparación.
+- Técnicas N2: Guardia de Baluarte, Rebote de Escudo, Quebrantaguardia y Golpe de Campana. Una sola elección.
+- Pasivas N3: Peso de la Maza y Guardia Paciente. Una sola elección.
+- Técnicas N4: Escudo de Resonancia, Contragolpe de Baluarte, Aplastamiento y Derribo de Maza. Una sola elección; Derribo una vez por pelea y solo niega acción si interrumpe una preparación.
+- Maza y escudo originales provisionales sobre el rig actual del Portavoz, en exploración, inventario y arena. Golpes descendentes; el escudo permanece en la mano izquierda. No se modifica la malla aprobada del personaje.
+- Vida, equipo, curativos, encargos, EXP y regreso tras victoria usan los sistemas compartidos. El instructor del Guerrero reconoce la clase y no la convierte.
+- Guardado conserva el nombre histórico `equipo_guerrero` para no invalidar archivos anteriores; su campo `clase` selecciona el perfil correcto. Si falta, se restaura Guerrero. Se restaura la clase antes de limitar PV para no recortar la Salud mayor del Clérigo.
+
+## Valores pendientes y criterios de ensayo
+
+El creador aceptó provisionalmente que el primer básico que acierte niegue una acción rival, una sola vez por pelea, y que el siguiente intento básico después de Represalia obtenga +25 % de daño. Ambos son editables.
+
+Objetivo confirmado: enemigos comunes en torno a un máximo práctico de cinco turnos. Los jefes conservan sus mecánicas, incluida la alternativa pacífica de Serrabeak en el turno 12. La simulación usa el motor real y dados aleatorios reproducibles. No introduce un corte automático ni una victoria por alcanzar cinco turnos; los fallos y las decisiones defensivas pueden extender una pelea.
+
+Convenciones de prueba por falta de fórmula cerrada: B de referencia es el daño medio de un básico, con modificador de Fuerza y daño del arma. Las fracciones de acumulación se suman y se redondean al descargar. Un fallo numérico enemigo, salvo su 1 natural automático, cuenta como golpe detenido por escudo. Las respuestas de escudo hacen su propia tirada y no conceden otro turno. Rebote/Contragolpe se conservan hasta el siguiente turno propio. Todo esto queda sujeto a revisión jugando.
+
+### Calibración aplicada
+
+El ensayo inicial de maza 1d6, daño fijo +1 y precisión +2 producía medias de hasta 9,88 turnos al preparar Represalia. Se reemplazó por maza 1d8, daño fijo +6 y precisión +8, con los atributos actuales. El escudo suma +1 Defensa. Son valores de ensayo, no estadísticas finales de esas armas para otras clases.
+
+Para sostener el objetivo de una descarga de aproximadamente 1,5–2 básicos, la fórmula de prueba es `redondear(1,5 × B + daño almacenado + N por bloqueo)`, con una tirada de Ataque que obtiene +4 por la preparación. La parte base 1,5 B y la precisión adicional son decisiones de calibración provisionales; la ficha no cerraba una fórmula completa de descarga. Se pueden editar ambas sin tocar el motor.
+
+Simulación final: 40.000 duelos, 1.000 semillas por combinación, niveles 2 y 3, protección inicial y cinco rivales comunes. Se probaron cuatro conductas: ofensiva, Represalia con Quebrantaguardia, Represalia con Guardia de Baluarte y Represalia con Rebote. No se incluye el tiempo real de animación ni un jugador que se limite a defender indefinidamente.
+
+| Conducta | Mayor media entre rivales/niveles | Menor proporción terminada en hasta 5 turnos |
+| --- | --- | --- |
+| Ofensiva | 2,61 | 98,0 % |
+| Represalia + Quebrantaguardia | 3,30 | 96,8 % |
+| Represalia + Baluarte | 3,43 | 92,0 % |
+| Represalia + Rebote | 3,37 | 93,2 % |
+
+Los cinco rivales son Uscita, Asaltante Klaimyr, Escarión, Krabchio y Desgarracarnes. Todas las combinaciones tienen percentil 90 de duración de cinco turnos o menos; hubo cero derrotas en esta muestra de enemigos comunes. Se espera dificultad de los jefes y del desgaste entre encuentros, cuyo balance completo no se da por verificado. Una racha de fallos puede superar cinco turnos. No se afirma un límite absoluto incompatible con las tiradas o con elegir Guardia continuamente.
+
+Datos conservados en `herramientas/resultados/balance_muro_2026_12_07.json`. La herramienta usa el motor real con una semilla reproducible por duelo y conserva los perfiles rivales existentes. La vida o reglas de los enemigos y el Guerrero no se alteran para lograr esta cifra.
+
+## Límites y próximos bloques
+
+Primera entrega: Muro con desarrollo temprano, en encuentros del motor v2. Asedio todavía no está seleccionado ni implementado. Después se incorporará su núcleo de cargas/aura y sus opciones hasta nivel 4, consultando nombre de insignia y magnitudes abiertas.
+
+Sicario y Profeta siguen usando el combate histórico, igual que antes. No se consideran adaptados a Muro: migrarlos al motor compartido es necesario antes de declarar el recorrido completo del Clérigo por Albor. No se inventan sus fichas en este bloque.
+
+La magia enemiga y sus estados aún no tienen un catálogo final. Escudo de Resonancia se comprueba con un ataque mágico de ensayo, sin afirmar que ya existan todos esos enemigos. N5+, respec, adquisición de equipo propio adicional y presentación artística final siguen pendientes. Pícaro necesita sus abanicos; Cazador y Mago su desarrollo de núcleo; Domador sus habilidades/misiones posteriores.
+
+## Verificación
+
+Pruebas sin ventana ni depurador. `herramientas/prueba_clerigo_muro.gd` comprueba el motor, selección desde el menú, inventario real, guardado aislado, restauración histórica, combate real y retorno con EXP. `herramientas/medir_balance_muro.gd` compara números mediante duelos reproducibles. No se toca la partida personal ni se agregan paquetes o assets externos.

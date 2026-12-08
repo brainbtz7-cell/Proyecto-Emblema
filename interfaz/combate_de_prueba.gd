@@ -304,6 +304,8 @@ func _actualizar() -> void:
 		_programar_retorno()
 	var nombres := ["Tu turno", "Turno rival", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
+	if motor.fase == MotorDeCombate.Fase.JUGADOR and motor._muro_rival_primero:
+		_titulo.text = "Elegí acción · Rival más rápido"
 	var limite := int(motor.datos.rules.get("limiteTurnosPropios", 0))
 	if limite > 0: _titulo.text += " · %d/%d" % [motor.jugador.turno, limite]
 	_lugar.text = arena.entorno.nombre
@@ -313,7 +315,7 @@ func _actualizar() -> void:
 	var bonos: Dictionary = motor.jugador.datos.get("bonos_companero",{})
 	_cancion.visible = not bonos.is_empty()
 	_cancion.text = CancionesDelBardo.resumen(bonos)
-	_identidad.text = "Portavoz · Guerrero\n" + str(motor.jugador.datos.variant)
+	_identidad.text = "Portavoz · %s\n%s" % [motor.jugador.datos.get("class","Guerrero"),motor.jugador.datos.variant]
 	_estado_propio.text = motor.estados(motor.jugador)
 	_estado_rival.text = motor.estados(motor.rival)
 	if motor.rival.datos.has("patron"):
@@ -328,9 +330,11 @@ func _actualizar() -> void:
 	if _ultimo_resultado != motor.ultimo_mensaje:
 		_ultimo_resultado = motor.ultimo_mensaje
 		_animador.pulso(_resultado, piel.pergamino)
-	_atacar.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
+	_atacar.disabled = _ocupado or not motor.puede_atacar()
 	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
-	_guardia.disabled = _atacar.disabled
+	if motor.jugador.muro != null:
+		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
+	_guardia.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
 	_retirada.visible = _permite_retirada and not motor.terminado()
 	_retirada.disabled = _atacar.disabled
 	for i in 4:
@@ -371,6 +375,9 @@ func _postura_preparada() -> void:
 	var insignia := _preparacion_activa("specialist_signature")
 	var palanca := _preparacion_activa("punta_palanca")
 	var pose := lanza.reposo()
+	if motor.jugador.muro != null:
+		lanza.colocar(p.GUARDIA if motor.jugador.muro.activa or motor.jugador.guardia > 0 else lanza.reposo(),.17)
+		return
 	if insignia and palanca:
 		pose = p.COMBINADA
 	elif insignia:
@@ -398,6 +405,10 @@ func _preparar(casilla: int) -> void:
 		_actualizar()
 		return
 	_ocupado = true
+	if motor.jugador.muro != null:
+		await _mostrar_eventos_muro(cantidad)
+		await _terminar_accion()
+		return
 	if motor.historial.size() > cantidad:
 		var golpe: Dictionary = motor.historial.back()
 		var arma := arena.arma_propia
@@ -430,10 +441,15 @@ func _accion(accion: String) -> void:
 	# El motor consume las preparaciones al resolver el intento.
 	var insignia := atacar and _preparacion_activa("specialist_signature")
 	var palanca := atacar and _preparacion_activa("punta_palanca")
+	var cantidad := motor.historial.size()
 	var aceptada := motor.atacar() if atacar else motor.cubrirse()
 	if not aceptada:
 		return
 	_ocupado = true
+	if motor.jugador.muro != null:
+		await _mostrar_eventos_muro(cantidad)
+		await _terminar_accion()
+		return
 	var lanza := arena.arma_propia
 	if atacar and lanza != null:
 		_titulo.text = "Resolviendo"
@@ -483,7 +499,9 @@ func _empezar_respuesta() -> void:
 		_actualizar()
 		return
 	_actualizar()
-	if motor.historial.size() > golpes_antes:
+	if motor.jugador.muro != null:
+		await _mostrar_eventos_muro(golpes_antes)
+	elif motor.historial.size() > golpes_antes:
 		var golpe: Dictionary = motor.historial.back()
 		await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
 	else:
@@ -493,6 +511,18 @@ func _empezar_respuesta() -> void:
 	motor.avanzar()
 	_ocupado = false
 	_postura_preparada()
+	_actualizar()
+
+func _mostrar_eventos_muro(desde: int) -> void:
+	_postura_preparada()
+	for i in range(desde,motor.historial.size()):
+		var golpe: Dictionary = motor.historial[i]
+		if golpe.get("propio",false):
+			if arena.arma_propia != null and golpe.get("evento","") != "Escudo":
+				var contacto := func() -> void: _gestos.impacto_del_arma(arena.modelo_propio,arena.modelo_rival,int(golpe.dano))
+				await _gestos.corte(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,false,true,contacto)
+			else:await _gestos.golpear(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),false,func() -> void: pass)
+		else:await _gestos.golpear(arena.modelo_rival,arena.modelo_propio,int(golpe.dano),motor.jugador.guardia>0,func() -> void: pass)
 	_actualizar()
 
 func _reiniciar() -> void:
@@ -587,6 +617,7 @@ func _refrescar_ficha() -> void:
 		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
 		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
 		texto += "Iniciativa: %d\n"%actor.iniciativa()
+		if int(actor.datos.get("defensa_escudo",0))>0:texto += "Escudo: +%d Defensa\n"%int(actor.datos.defensa_escudo)
 		var cancion: Dictionary = actor.datos.get("bonos_companero",{})
 		if not cancion.is_empty(): texto += "Acompañante: "+CancionesDelBardo.resumen(cancion)+"\n"
 		var estados := motor.estados(actor)

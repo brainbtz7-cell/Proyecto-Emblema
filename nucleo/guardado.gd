@@ -18,6 +18,8 @@ var _datos: Dictionary = {}
 var _restaurando := false
 var _pendiente := false
 var _bloqueado := false
+## Se decide antes de crear la aventura. Las partidas cargadas restauran su propia clase.
+var clase_inicial := "Guerrero"
 
 
 func _ready() -> void:
@@ -126,6 +128,7 @@ func borrar() -> bool:
 
 ## Nueva partida en memoria, aunque no haya archivo previo. No borra ningún archivo.
 func reiniciar_progreso() -> void:
+	clase_inicial = "Guerrero"
 	_restaurando = true
 	Encargos.desde_diccionario({})
 	FaunaAnomala.desde_diccionario({})

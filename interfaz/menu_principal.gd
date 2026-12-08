@@ -1,6 +1,7 @@
 extends Control
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
+var _selector_clase: OptionButton
 
 @onready var _inicio: PanelContainer = $Inicio
 @onready var _acciones: VBoxContainer = $Inicio/Columna/Acciones
@@ -20,6 +21,13 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_continuar.pressed.connect(_cargar_partida)
 	_nueva.pressed.connect(_pedir_partida_nueva)
+	_selector_clase = OptionButton.new()
+	_selector_clase.add_item("Nueva partida · Guerrero")
+	_selector_clase.add_item("Nueva partida · Clérigo — Muro")
+	if "--clerigo-muro" in OS.get_cmdline_user_args():_selector_clase.select(1)
+	_selector_clase.tooltip_text = "La clase queda fija durante toda la partida. Muro usa maza y escudo; acumula daño y bloqueos con Represalia."
+	_acciones.add_child(_selector_clase)
+	_acciones.move_child(_selector_clase, _nueva.get_index())
 	_ver_controles.pressed.connect(_mostrar_controles.bind(true))
 	$Inicio/Columna/Acciones/Salir.pressed.connect(get_tree().quit)
 	_cancelar.pressed.connect(_cancelar_borrado)
@@ -69,6 +77,7 @@ func _pedir_partida_nueva() -> void:
 		_cancelar.grab_focus()
 	else:
 		Guardado.reiniciar_progreso()
+		_aplicar_clase_nueva()
 		_abrir_salbruma()
 
 
@@ -84,7 +93,11 @@ func _empezar_de_nuevo() -> void:
 		_cancelar_borrado()
 		_mostrar_error(Guardado.ultimo_mensaje)
 		return
+	_aplicar_clase_nueva()
 	_abrir_salbruma()
+
+func _aplicar_clase_nueva() -> void:
+	Guardado.clase_inicial = "Clérigo" if _selector_clase.selected == 1 else "Guerrero"
 
 
 func _abrir_salbruma() -> void:

@@ -39,7 +39,15 @@ var estilo: String:
 var arma: String:
 	get: return _arma
 var clase: String:
-	get: return CLASE
+	get: return nombre_clase()
+
+func nombre_clase() -> String: return CLASE
+func nombre_estilo() -> String: return ESTILOS[_estilo]
+func armas_del_estilo() -> Dictionary: return ARMAS
+func nombre_de_arma(id: String) -> String: return str(ArmaDelGuerrero.ARMAS.get(id, id))
+func nombre_de_rol(id: String) -> String: return str(ESTILOS.get(id, id))
+func nombre_tecnica(id: String) -> String: return str(KitGuerrero.NOMBRES.get(id, "Pendiente de elegir"))
+func salud_maxima(nivel: int) -> int: return 18 + 9 * (nivel - 1)
 
 func admite(id: String) -> bool:
 	return ARMAS.get(id, "") == _estilo
@@ -155,7 +163,8 @@ func elegir_tecnica(id: String) -> bool:
 
 func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 	datos.player.level = nivel
-	datos.player.hpMax = 18 + 9 * (nivel - 1)
+	datos.player["class"] = clase
+	datos.player.hpMax = salud_maxima(nivel)
 	datos.player.hpInitial = mini(int(datos.player.hpInitial), int(datos.player.hpMax))
 	datos.player.variant = ESTILOS[_estilo]
 	datos.player.weapon.id = _arma

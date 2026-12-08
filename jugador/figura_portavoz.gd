@@ -150,7 +150,7 @@ func punto_de_agarre(sufijo: String) -> Vector3:
 
 func _resolver_agarre(sufijo: String,objetivo: Vector3,arma: Node3D) -> void:
 	var mano := _huesos["Mano"+sufijo]
-	var eje := arma.global_basis.y.normalized()
+	var eje: Vector3 = arma.eje_de_agarre(sufijo) if arma.has_method("eje_de_agarre") else arma.global_basis.y.normalized()
 	var frente := _giro.global_basis.z.normalized()
 	var dedos := -frente.slide(eje).normalized()
 	if dedos.length_squared()<.01:dedos = _giro.global_basis.x.slide(eje).normalized()

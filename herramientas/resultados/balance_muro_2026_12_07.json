@@ -1,0 +1,402 @@
+[
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 99.9,
+		"media": 1.64,
+		"nivel": 2,
+		"p90": 2,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 99.1,
+		"media": 3.12,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 97.0,
+		"media": 3.17,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 98.4,
+		"media": 3.1,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 98.2,
+		"media": 2.39,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 98.6,
+		"media": 3.12,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 96.6,
+		"media": 3.16,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 96.2,
+		"media": 3.18,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 98.0,
+		"media": 2.61,
+		"nivel": 2,
+		"p90": 5,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 96.8,
+		"media": 3.3,
+		"nivel": 2,
+		"p90": 4,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 92.0,
+		"media": 3.43,
+		"nivel": 2,
+		"p90": 4,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 93.2,
+		"media": 3.37,
+		"nivel": 2,
+		"p90": 4,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 98.5,
+		"media": 2.08,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 98.4,
+		"media": 3.14,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 96.1,
+		"media": 3.2,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 97.0,
+		"media": 3.16,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 98.7,
+		"media": 2.42,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 98.9,
+		"media": 3.13,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 95.6,
+		"media": 3.19,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 96.5,
+		"media": 3.18,
+		"nivel": 2,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 100.0,
+		"media": 1.61,
+		"nivel": 3,
+		"p90": 2,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 99.2,
+		"media": 3.11,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 97.4,
+		"media": 3.15,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 98.5,
+		"media": 3.11,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "Uscita"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 98.7,
+		"media": 2.32,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 99.2,
+		"media": 3.09,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 96.2,
+		"media": 3.15,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 96.6,
+		"media": 3.14,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "asaltante"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 99.1,
+		"media": 2.47,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 97.4,
+		"media": 3.25,
+		"nivel": 3,
+		"p90": 4,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 93.3,
+		"media": 3.36,
+		"nivel": 3,
+		"p90": 4,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 94.7,
+		"media": 3.3,
+		"nivel": 3,
+		"p90": 4,
+		"rival": "escarion"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 99.3,
+		"media": 2.01,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 98.7,
+		"media": 3.12,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 96.9,
+		"media": 3.17,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 97.8,
+		"media": 3.13,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "krabchio"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "ofensiva",
+		"hasta_cinco": 99.1,
+		"media": 2.34,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "represalia",
+		"hasta_cinco": 99.1,
+		"media": 3.1,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "escudo",
+		"hasta_cinco": 96.2,
+		"media": 3.16,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	},
+	{
+		"candidato": "ajuste_actual",
+		"derrotas": 0,
+		"estrategia": "rebote",
+		"hasta_cinco": 97.5,
+		"media": 3.13,
+		"nivel": 3,
+		"p90": 3,
+		"rival": "desgarracarnes"
+	}
+]

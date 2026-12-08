@@ -18,6 +18,10 @@ func _ready() -> void:
 
 func _hablar(jugador: Jugador) -> void:
 	var dialogo := Interfaz.dialogo
+	if jugador.estilo_de_pelea.clase != "Guerrero":
+		await dialogo.decir(nombre,"Tu clase es Clérigo. La clase no se cambia con entrenamiento. Podés elegir tus técnicas de Muro desde I → Habilidades.")
+		dialogo.cerrar()
+		return
 	var abierto := true
 	while abierto:
 		var actual: String = EstiloDelGuerrero.ESTILOS[jugador.estilo_de_pelea.estilo]
