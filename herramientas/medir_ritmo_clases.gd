@@ -12,20 +12,22 @@ func correr() -> void:
 	var enemigos: Dictionary={"Uscita":base.enemy}
 	for nombre in ["asaltante","escarion","krabchio","desgarracarnes"]:enemigos[nombre]=load("res://nucleo/combate/%s_prueba.tres"%nombre).crear()
 	var informe: Array=[]
-	for id in ["especialista","barbaro","muro","asedio"]:
+	var variantes: Array=["especialista","barbaro","muro","asedio","duelista"]
+	if args.size()>2:variantes=Array(args[2].split(","))
+	for id: String in variantes:
 		for nivel in [2,3]:
 			for nombre: String in enemigos:
-				for estrategia in ["basicos","nucleo"]:
+				for estrategia in (["basicos","nucleo","cerrada"] if id=="duelista" else ["basicos","nucleo"]):
 					var duraciones: Array[int]=[]
 					var derrotas:=0
 					for muestra in muestras:
 						rng.seed=muestra+31000
 						var datos:=base.duplicate(true)
-						var estilo: EstiloDelGuerrero=EstiloDelClerigo.new(id) if id in ["muro","asedio"] else EstiloDelGuerrero.new(id)
+						var estilo: EstiloDelGuerrero=EstiloDelPicaro.new() if id=="duelista" else EstiloDelClerigo.new(id) if id in ["muro","asedio"] else EstiloDelGuerrero.new(id)
 						if estilo is EstiloDelClerigo:
 							estilo.elegir_activa(("guardia_baluarte" if estrategia=="nucleo" else "quebrantaguardia") if id=="muro" else "descarga_asedio",2,nivel)
 							if nivel>=3:estilo.elegir_pasiva(("guardia_paciente" if estrategia=="nucleo" else "peso_maza") if id=="muro" else "vampirismo_resonante",nivel)
-						else:
+						elif id!="duelista":
 							estilo.elegir_tecnica("punta_palanca" if id=="especialista" else "rompeguardia")
 							if nivel>=3:estilo.elegir_pasiva("linea_inmovil" if id=="especialista" else "furia_ascendente",nivel)
 						estilo.aplicar_al_duelo(datos,nivel)
@@ -55,6 +57,11 @@ func correr() -> void:
 	quit()
 
 func accion(m: MotorDeCombate, id: String, estrategia: String) -> void:
+	if id=="duelista" and m.jugador.turno==1:
+		if estrategia=="cerrada":m.cambiar_guardia_duelo("cerrada")
+		if estrategia!="basicos":
+			m.usar(1)
+			return
 	if estrategia=="nucleo":
 		if id in ["asedio","muro"] and m.jugador.turno==1 and m.puede_usar(1):
 			m.usar(1)

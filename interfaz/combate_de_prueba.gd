@@ -58,6 +58,8 @@ var _preparadas_antes: Array[bool] = [false, false, false, false]
 var _magia: GestosAsedio
 var _costes: PopupPanel
 var _opciones_coste: VBoxContainer
+var _guardia_duelo: Button
+var _gestos_duelista: GestosDuelista
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -123,6 +125,8 @@ func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Bu
 	return boton
 
 func _construir_hud() -> void:
+	_gestos_duelista=GestosDuelista.new()
+	add_child(_gestos_duelista)
 	_magia=GestosAsedio.new()
 	add_child(_magia)
 	_costes=PopupPanel.new()
@@ -149,6 +153,11 @@ func _construir_hud() -> void:
 	_postura = _etiqueta(turno, "", 13)
 	_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_postura.custom_minimum_size.x = 240
+	_guardia_duelo=Button.new()
+	_guardia_duelo.add_theme_font_size_override("font_size",13)
+	_guardia_duelo.pressed.connect(_cambiar_guardia_duelo)
+	turno.add_child(_guardia_duelo)
+	_guardia_duelo.hide()
 	_cancion = _etiqueta(turno,"",13)
 	_cancion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_cancion.custom_minimum_size.x = 240
@@ -326,6 +335,15 @@ func _actualizar() -> void:
 		_postura.text=motor.jugador.asedio.resumen()
 		_postura.tooltip_text=motor.jugador.asedio.kit.descripcion("aura_asedio")
 		_magia.actualizar_aura(arena.modelo_propio,motor.jugador.asedio.aura,motor.jugador.asedio.cargas)
+	_guardia_duelo.visible=motor.jugador.duelista!=null
+	if motor.jugador.duelista!=null:
+		var duelo:=motor.jugador.duelista
+		_postura.visible=true
+		_postura.text=duelo.resumen()
+		_postura.tooltip_text=duelo.kit.descripcion("parry")
+		_guardia_duelo.text="Cambiar a Guardia " + ("cerrada" if duelo.guardia=="apertura" else "de apertura")
+		_guardia_duelo.disabled=_ocupado or motor.fase!=MotorDeCombate.Fase.JUGADOR or duelo.cambio_usado
+		_guardia_duelo.tooltip_text="Gratis, una vez al inicio de tu turno. Conserva las Lecturas; no consume una acción."
 	var bonos: Dictionary = motor.jugador.datos.get("bonos_companero",{})
 	_cancion.visible = not bonos.is_empty()
 	_cancion.text = CancionesDelBardo.resumen(bonos)
@@ -347,6 +365,7 @@ func _actualizar() -> void:
 	_atacar.disabled = _ocupado or not motor.puede_atacar()
 	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
 	if not is_equal_approx(motor.factor_de_ritmo(),1.0):_atacar.tooltip_text+="\nDaño ante este rival ×%.2f"%motor.factor_de_ritmo()
+	if motor.jugador.duelista!=null:_atacar.tooltip_text+="\nBásico en esta Guardia: %d %% del daño."%roundi(motor.jugador.duelista.factor_basico()*100)
 	if motor.jugador.muro != null:
 		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
 	_guardia.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
@@ -395,6 +414,9 @@ func _postura_preparada() -> void:
 	var insignia := _preparacion_activa("specialist_signature")
 	var palanca := _preparacion_activa("punta_palanca")
 	var pose := lanza.reposo()
+	if motor.jugador.duelista!=null:
+		lanza.colocar(p.GUARDIA if motor.jugador.duelista.parry_activo or motor.jugador.duelista.guardia=="cerrada" or motor.jugador.guardia>0 else lanza.reposo(),.17)
+		return
 	if motor.jugador.muro != null:
 		lanza.colocar(p.GUARDIA if motor.jugador.muro.activa or motor.jugador.guardia > 0 else lanza.reposo(),.17)
 		return
@@ -428,7 +450,7 @@ func _preparar(casilla: int, coste_confirmado := false) -> void:
 		_actualizar()
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -469,7 +491,7 @@ func _accion(accion: String) -> void:
 	if not aceptada:
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -522,7 +544,7 @@ func _empezar_respuesta() -> void:
 		_actualizar()
 		return
 	_actualizar()
-	if motor.jugador.muro != null or motor.jugador.asedio!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null:
 		await _mostrar_eventos_muro(golpes_antes)
 	elif motor.historial.size() > golpes_antes:
 		var golpe: Dictionary = motor.historial.back()
@@ -541,14 +563,27 @@ func _mostrar_eventos_muro(desde: int) -> void:
 	for i in range(desde,motor.historial.size()):
 		var golpe: Dictionary = motor.historial[i]
 		if golpe.get("propio",false):
-			if motor.jugador.asedio!=null:
+			if motor.jugador.duelista!=null:
+				if golpe.get("tipo","")=="proteccion":
+					arena.arma_propia.colocar(ArmaDelGuerrero.Postura.GUARDIA,.17)
+					await get_tree().create_timer(.17).timeout
+				else:await _gestos_duelista.atacar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
+			elif motor.jugador.asedio!=null:
 				await _magia.lanzar(arena.escenario,arena.modelo_propio,arena.modelo_rival,golpe,_gestos,arena.arma_propia)
 			elif arena.arma_propia != null and golpe.get("evento","") != "Escudo":
 				var contacto := func() -> void: _gestos.impacto_del_arma(arena.modelo_propio,arena.modelo_rival,int(golpe.dano))
 				await _gestos.corte(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,false,true,contacto)
 			else:await _gestos.golpear(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),false,func() -> void: pass)
-		else:await _gestos.golpear(arena.modelo_rival,arena.modelo_propio,int(golpe.dano),motor.jugador.guardia>0,func() -> void: pass)
+		else:await _gestos.golpear(arena.modelo_rival,arena.modelo_propio,int(golpe.dano),motor.jugador.guardia>0 or golpe.get("parry_exitoso",false),func() -> void: pass)
+	if motor.jugador.duelista!=null:_postura_preparada()
 	_actualizar()
+
+func _cambiar_guardia_duelo() -> void:
+	if _ocupado or motor==null or motor.jugador.duelista==null or _ficha.visible or _costes.visible:return
+	var destino:="cerrada" if motor.jugador.duelista.guardia=="apertura" else "apertura"
+	if motor.cambiar_guardia_duelo(destino):
+		_postura_preparada()
+		_actualizar()
 
 func _abrir_costes(casilla: int, opcion: Dictionary) -> void:
 	if _ocupado or not motor.puede_elegir_coste(casilla):return
@@ -675,6 +710,7 @@ func _refrescar_ficha() -> void:
 		texto += "Iniciativa: %d\n"%actor.iniciativa()
 		if actor.precision_del_encuentro>0:texto += "Precisión ante este rival: +%d\n"%actor.precision_del_encuentro
 		if _ficha_propia and not is_equal_approx(motor.factor_de_ritmo(),1.0):texto+="Daño ante este rival ×%.2f\n"%motor.factor_de_ritmo()
+		if actor.duelista!=null:texto+="Lecturas: Ataque +%d · Defensa +%d\nBásico en esta Guardia: %d %%\n"%[actor.duelista.bono_ataque(),actor.duelista.bono_defensa(),roundi(actor.duelista.factor_basico()*100)]
 		if int(actor.datos.get("defensa_escudo",0))>0:texto += "Escudo: +%d Defensa\n"%int(actor.datos.defensa_escudo)
 		var cancion: Dictionary = actor.datos.get("bonos_companero",{})
 		if not cancion.is_empty(): texto += "Acompañante: "+CancionesDelBardo.resumen(cancion)+"\n"

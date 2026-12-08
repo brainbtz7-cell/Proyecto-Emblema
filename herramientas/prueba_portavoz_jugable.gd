@@ -52,7 +52,9 @@ func _correr() -> void:
 	var blanco := Node3D.new();mundo.add_child(blanco);blanco.position = Vector3(0,0,-2.8)
 	for ident: String in ArmaDelGuerrero.ARMAS:
 		arma.free();arma = ArmaDelGuerrero.new();arma.instalar(figura,ident)
-		for pose: int in [ArmaDelGuerrero.Postura.GUARDIA,ArmaDelGuerrero.Postura.ESTOCADA_BAJA,ArmaDelGuerrero.Postura.ALZAR,ArmaDelGuerrero.Postura.CAIMAN]:
+		var poses: Array=[ArmaDelGuerrero.Postura.GUARDIA,ArmaDelGuerrero.Postura.ESTOCADA_BAJA,ArmaDelGuerrero.Postura.ALZAR,ArmaDelGuerrero.Postura.CAIMAN]
+		if arma.doble():poses.append_array([ArmaDelGuerrero.Postura.CARGA,ArmaDelGuerrero.Postura.ESTOCADA])
+		for pose: int in poses:
 			arma.colocar(pose);await cuadros()
 			for sufijo: String in ["Derecho","Izquierdo"]:
 				var real := figura.punto_de_agarre(sufijo)
@@ -62,7 +64,7 @@ func _correr() -> void:
 				verificar(error<.035,"mano sigue empuñadura · "+ident+"/"+str(pose)+"/"+sufijo)
 				var mano := figura.esqueleto.find_bone("Mano"+sufijo)
 				var transversal := figura.esqueleto.global_basis*figura.esqueleto.get_bone_global_pose(mano).basis.x
-				verificar(transversal.normalized().dot(arma.global_basis.y.normalized())>.999,"palma orientada alrededor del asta · "+ident+"/"+str(pose)+"/"+sufijo)
+				verificar(transversal.normalized().dot(arma.eje_de_agarre(sufijo))>.999,"palma orientada a su propia empuñadura · "+ident+"/"+str(pose)+"/"+sufijo)
 			if pose == ArmaDelGuerrero.Postura.GUARDIA:await foto("guardia_"+ident)
 		var impactos := [0]
 		var origen := figura.position

@@ -10,7 +10,7 @@ func verificar(valor: bool, texto: String) -> void:
 func motor(id: String, enemigo: Dictionary, ajustar:=true) -> MotorDeCombate:
 	var datos:=reglas.leer()
 	datos.rules.ajustar_ritmo=ajustar
-	var estilo: EstiloDelGuerrero=EstiloDelClerigo.new(id) if id in ["muro","asedio"] else EstiloDelGuerrero.new(id)
+	var estilo: EstiloDelGuerrero=EstiloDelPicaro.new() if id=="duelista" else EstiloDelClerigo.new(id) if id in ["muro","asedio"] else EstiloDelGuerrero.new(id)
 	estilo.aplicar_al_duelo(datos,2)
 	datos.enemy=enemigo.duplicate(true)
 	datos.enemy.hpInitial=500
@@ -22,7 +22,7 @@ func correr() -> void:
 	var inferior:=comun.duplicate(true)
 	inferior.level=1
 	var jefe:=preload("res://nucleo/combate/capitan_klaimyr_prueba.tres").crear()
-	for id in ["especialista","barbaro","muro","asedio"]:
+	for id in ["especialista","barbaro","muro","asedio","duelista"]:
 		var referencia:=motor(id,comun,false)
 		referencia.atacar()
 		var base: int=referencia.historial[0].dano

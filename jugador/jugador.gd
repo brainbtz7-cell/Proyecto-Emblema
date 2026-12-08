@@ -234,8 +234,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 	var progreso_guardado: Variant = datos.get("progreso", {})
 	progreso.restaurar(progreso_guardado if progreso_guardado is Dictionary else {}, nivel_de_prueba)
 	var estilo_guardado: Variant = datos.get("equipo_guerrero", {})
-	estilo_de_pelea = EstiloDelClerigo.new(str(estilo_guardado.get("estilo","muro"))) if estilo_guardado is Dictionary and estilo_guardado.get("clase", "Guerrero") == "Clérigo" else EstiloDelGuerrero.new()
-	estilo_de_pelea.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
+	estilo_de_pelea = CatalogoDeClases.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
 	var pv_guardados: Variant = datos.get("pv")
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
 		pv_actuales = clampi(int(pv_guardados), 0, salud_maxima())

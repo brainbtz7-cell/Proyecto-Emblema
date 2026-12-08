@@ -1,5 +1,5 @@
 extends SceneTree
-## Flujo real del menú principal y tres entradas a la aventura, con guardado aislado.
+## Flujo real del menú principal y todas las opciones jugables, con guardado aislado.
 const MENU := "res://interfaz/menu_principal.tscn"
 const MUNDO := "res://mundo/salbruma/salbruma.tscn"
 var fallos := 0
@@ -54,12 +54,13 @@ func correr() -> void:
 		{"clase":0,"subclase":1,"nombre":"Guerrero","id":"barbaro","arma":"greatsword","insignia":"barbarian_signature","pv":27},
 		{"clase":1,"subclase":0,"nombre":"Clérigo","id":"muro","arma":"mace_shield","insignia":"represalia","pv":30},
 		{"clase":1,"subclase":1,"nombre":"Clérigo","id":"asedio","arma":"scepter_shield","insignia":"aura_asedio","pv":30},
+		{"clase":2,"subclase":0,"nombre":"Pícaro","id":"duelista","arma":"shortsword_dagger","insignia":"parry","pv":24},
 	]:
 		await menu()
 		await elegir(configuracion.clase,configuracion.subclase)
 		var panel: SeleccionDeClase=current_scene._seleccion
 		verificar(panel.visible and current_scene.scene_file_path==MENU,"Nueva partida espera elegir clase y subclase")
-		verificar(panel.clases.item_count==2 and panel.subclases.item_count==2,"solo enumera las combinaciones jugables")
+		verificar(panel.clases.item_count==3 and panel.subclases.item_count==(1 if configuracion.nombre=="Pícaro" else 2),"solo enumera las combinaciones jugables")
 		verificar(root.get_visible_rect().encloses(current_scene.get_node("Inicio").get_global_rect()),"selección cabe dentro de la ventana")
 		verificar(not panel.descripcion.text.is_empty(),"la subclase informa su arma y enfoque")
 		panel.aceptar.pressed.emit()

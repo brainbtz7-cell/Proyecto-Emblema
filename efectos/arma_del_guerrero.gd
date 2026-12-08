@@ -30,6 +30,7 @@ const ARMAS := {
 	"trident": "Tridente",
 	"greatsword": "Mandoble",
 	"war_axe": "Hacha de guerra",
+	"shortsword_dagger": "Espada corta y daga",
 }
 const ALCANCE_VISUAL := 2.02
 
@@ -51,8 +52,10 @@ var _escudo: Node3D
 var _eje_maza := Vector3.UP
 var _escudo_alzado := false
 var _cetro_alzado := false
+var _daga: Node3D
 
 func _ready() -> void:
+	if doble() and _daga==null:_daga=get_node_or_null("DagaIzquierda") as Node3D
 	if derecha == null:
 		var torso := get_parent()
 		derecha = torso.get_node("BrazoDerecho")
@@ -79,6 +82,7 @@ func pesada() -> bool:
 	return id in ["greatsword", "war_axe", "mace_shield"]
 
 func con_escudo() -> bool:return id in ["mace_shield","scepter_shield"]
+func doble() -> bool:return id=="shortsword_dagger"
 
 func reposo() -> Postura:
 	if id == "trident":
@@ -86,6 +90,7 @@ func reposo() -> Postura:
 	return Postura.PESADA if pesada() else Postura.REPOSO
 
 func alcance() -> float:
+	if doble():return .72
 	if con_escudo():return .82
 	if id == "greatsword":
 		return .93
@@ -97,6 +102,17 @@ func _process(_delta: float) -> void:
 	_aplicar()
 
 func colocar(pose: Postura, segundos := 0.0) -> void:
+	if doble():
+		var r:=Vector3(.32,.20,-.26)
+		var l:=Vector3(-.31,.36,-.32)
+		if pose in [Postura.GUARDIA,Postura.INSIGNIA]:
+			r=Vector3(.17,.52,-.44);l=Vector3(-.18,.44,-.48)
+		elif pose==Postura.CARGA:
+			r=Vector3(.43,.38,-.16);l=Vector3(-.30,.42,-.37)
+		elif pose==Postura.ESTOCADA:
+			r=Vector3(.06,.30,-.63);l=Vector3(-.31,.35,-.43)
+		_colocar_agarres(r,l,Vector3.ZERO,segundos)
+		return
 	if con_escudo():_escudo_alzado = pose in [Postura.GUARDIA,Postura.INSIGNIA]
 	_cetro_alzado=id=="scepter_shield" and pose==Postura.INSIGNIA
 	var agarres: Array = EMPUNADURAS[pose]
@@ -134,6 +150,12 @@ func _aplicar() -> void:
 	_apuntar_brazo(derecha, _mano_derecha, punto_derecho+ajuste)
 	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo+ajuste)
 	position = punto_derecho+ajuste
+	if doble():
+		quaternion=Quaternion(Vector3.UP,Vector3(.12,.60,-.79).normalized())
+		if is_instance_valid(_daga):
+			var base_daga:=Basis(Quaternion(Vector3.UP,Vector3(-.15,.87,-.47).normalized()))
+			_daga.transform=transform.affine_inverse()*Transform3D(base_daga,punto_izquierdo+ajuste)
+		return
 	if con_escudo():
 		quaternion = Quaternion(Vector3.UP,_eje_maza)
 		if is_instance_valid(_escudo):
@@ -157,12 +179,28 @@ func _apuntar_brazo(brazo: Node3D, mano: Vector3, agarre: Vector3) -> void:
 	brazo.scale = Vector3.ONE * hacia.length() / mano.length()
 
 func eje_de_agarre(sufijo: String) -> Vector3:
+	if doble() and sufijo=="Izquierdo" and is_instance_valid(_daga):return _daga.global_basis.y.normalized()
 	return _escudo.global_basis.y.normalized() if con_escudo() and sufijo == "Izquierdo" and is_instance_valid(_escudo) else global_basis.y.normalized()
 
 func _construir() -> void:
 	var metal := Color("b9c8c2")
 	var laton := Color("ac8456")
 	var cuero := Color("453530")
+	if doble():
+		_cilindro("EmpunaduraEspada",-.10,.20,.035,cuero,.035)
+		_bloque("GuardaEspada",Vector3(0,.11,0),Vector3(.20,.042,.055),laton)
+		_bloque("HojaEspadaCorta",Vector3(0,.36,0),Vector3(.105,.47,.025),metal)
+		_cilindro("PuntaEspadaCorta",.59,.13,.056,metal,0).scale.z=.25
+		_daga=Node3D.new()
+		_daga.name="DagaIzquierda"
+		add_child(_daga)
+		var piezas: Array[MeshInstance3D]=[]
+		piezas.append(_cilindro("EmpunaduraDaga",-.08,.16,.029,cuero,.029))
+		piezas.append(_bloque("GuardaDaga",Vector3(0,.085,0),Vector3(.14,.035,.048),laton))
+		piezas.append(_bloque("HojaDaga",Vector3(0,.22,0),Vector3(.075,.24,.024),metal))
+		piezas.append(_cilindro("PuntaDaga",.34,.10,.040,metal,0))
+		for pieza in piezas:pieza.reparent(_daga,false)
+		return
 	if con_escudo():
 		_cilindro("Mango",-.15,.60,.035,Color("744427"),.035)
 		_cilindro("Pomo",-.20,.09,.06,laton,.06)

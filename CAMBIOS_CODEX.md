@@ -1,5 +1,15 @@
 # Registro local de adaptación
 
+## 08/12/2026 · Pícaro Duelista y Guardias de duelo
+
+El creador retoma las clases antes de integrar las demás naciones. Núcleo documental de Pícaro Duelista en Nueva partida y aventura: Agilidad, Salud 16/+8, espada corta/daga, Parry, tres Lecturas persistentes por encuentro y Guardias de apertura/cerrada. Botón gratuito una vez al inicio del turno, fuera de casillas activas. No hay Posturas del Guerrero ni contraataque automático; Contrarréplica, mejoras y abanicos N2–4 siguen pendientes explícitos. Atributo común N4 confirmado y guardado. Clase fija, EXP, equipo y retorno automático compartidos.
+
+Aprobados provisionalmente Parry como principal +4 Defensa hasta el siguiente turno propio, repetible cada turno; cerrada al 75 % de básico y apertura inicial. Arma calibrada 1d6, precisión +4, fijo +7 y atributos de ensayo, editables. Fijo +5 daba 84 % del peor caso inferior dentro de tres; muestra final de 30.000 duelos, cinco especies, N2/N3 y tres conductas: todas cumplen en el percentil 90, mínimos 97,4 % en cinco contra iguales y 90,1 % en tres contra inferiores. Sin victoria forzada; jefes excluidos. Convención del 1 automático editable. Datos y límites en DUELISTA_JUGABLE.md.
+
+KitDeClase y EstiloConHitos extraen el código de elecciones/persistencia del Clérigo; Muro/Asedio conservan sus tipos y guardados. Catálogo restaura la clase antes de PV, manteniendo clave histórica. Selector/inventario informan que Duelista es núcleo en prueba, sin pedir pasivas sin diseño. Espada y daga originales con empuñaduras/ejes independientes, gesto corto y copia de arena/inventario. Sin cambios de anatomía, escenario, project.godot, escenas grandes o paquetes externos. Lanzador separado Probar_Picaro_Duelista.cmd.
+
+Verificación sin ventanas: Duelista 34 e integración 17, menú/archivo aislado 76, Uscita 49, ritmo 27, agarres 111; Muro 64, Asedio 36 e integración 21, reglas v2 36, kit 36, pasivas 40 e interfaz 25 sin fallos. Movimiento/agua/reaparición y entrega histórica correctos; acceso habitual y perfil Duelista importan/inician menú sin errores. QA-03 persiste al cerrar el encargo de ensayo. No se abre depurador ni se carga/sobrescribe la partida personal. No se declara completo Pícaro ni el Acto 1.
+
 ## 08/12/2026 · Anatomía de razas y muestra de Nerakai
 
 El creador cambia la prioridad de nuevas clases a las otras razas aprobadas. Confirma que Depredadores y Abisales mantienen cola sin piernas; aclara que Abisales corresponde a Volthyr/Eléctricos/Soberana Abisal. Klaimyr, Vaelith y Venyrix usan la adaptación con piernas. Decisión posterior registrada en RAZAS_JUGABLES.md; no se reescriben originales ni se inventan bonificaciones raciales, clases iniciales o prólogos.

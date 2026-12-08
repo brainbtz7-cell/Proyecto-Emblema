@@ -160,6 +160,9 @@ func elegir_pasiva(id: String, nivel: int) -> bool:
 func pasiva_elegida() -> String:
 	return str(_pasivas[_estilo])
 
+func tiene_pasiva_pendiente(nivel: int) -> bool:
+	return nivel>=3 and pasiva_elegida().is_empty()
+
 func elegir_tecnica(id: String) -> bool:
 	if not id in KitGuerrero.ALTERNATIVAS[_estilo]:
 		return false

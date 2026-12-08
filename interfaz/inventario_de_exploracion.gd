@@ -201,11 +201,11 @@ func actualizar(jugador: Node3D) -> void:
 	resumen_equipo.text = "Ranuras ocupadas: %d / %d · Defensa +%d"%[equipo.equipados.size(),EquipoJugador.RANURAS.size(),equipo.defensa_total()]
 	retrato.actualizar(jugador)
 	var estilo: EstiloDelGuerrero = jugador.estilo_de_pelea
-	var clerigo := estilo is EstiloDelClerigo
-	secciones.set_tab_hidden(2,clerigo)
-	secciones.set_tab_hidden(5,clerigo)
-	secciones.set_tab_hidden(6,not clerigo)
-	ayuda_armas.text = "Clase fija: %s · %s" % [estilo.clase,(estilo.nombre_de_arma(estilo.arma)+". Técnicas en Habilidades.") if clerigo else "Aprendé estilos y elegí sus técnicas con un instructor."]
+	var con_hitos := estilo is EstiloConHitos
+	secciones.set_tab_hidden(2,con_hitos)
+	secciones.set_tab_hidden(5,con_hitos)
+	secciones.set_tab_hidden(6,not con_hitos)
+	ayuda_armas.text = "Clase fija: %s · %s" % [estilo.clase,(estilo.nombre_de_arma(estilo.arma)+". Técnicas en Habilidades.") if con_hitos else "Aprendé estilos y elegí sus técnicas con un instructor."]
 	posturas.clear()
 	for id: String in estilo.posturas_disponibles(jugador.nivel_de_prueba):
 		posturas.add_item(EstiloDelGuerrero.POSTURAS[id].nombre)
@@ -226,9 +226,9 @@ func actualizar(jugador: Node3D) -> void:
 	contenido += "\nFichas Anómalas: %d" % FaunaAnomala.fichas
 	texto.text = contenido
 	_actualizar_seleccion()
-	if clerigo:habilidades_muro.actualizar(jugador)
+	if con_hitos:habilidades_muro.actualizar(jugador)
 	else:pasivas.actualizar(jugador)
-	secciones.set_tab_title(2,"Pasivas · Elegir" if jugador.nivel_de_prueba >= 3 and estilo.pasiva_elegida().is_empty() else "Pasivas")
+	secciones.set_tab_title(2,"Pasivas · Elegir" if estilo.tiene_pasiva_pendiente(jugador.nivel_de_prueba) else "Pasivas")
 	_actualizar_armas()
 	consumibles.actualizar(jugador)
 	objetos_clave.actualizar(jugador)
@@ -242,7 +242,7 @@ func abrir(jugador: Node3D) -> void:
 	consumibles.limpiar_aviso()
 
 	actualizar(jugador)
-	secciones.current_tab = 6 if jugador.estilo_de_pelea is EstiloDelClerigo else 2 if jugador.nivel_de_prueba >= 3 and jugador.estilo_de_pelea.pasiva_elegida().is_empty() else 0
+	secciones.current_tab = 6 if jugador.estilo_de_pelea is EstiloConHitos else 2 if jugador.estilo_de_pelea.tiene_pasiva_pendiente(jugador.nivel_de_prueba) else 0
 
 func _actualizar_armas() -> void:
 	var estilo: EstiloDelGuerrero = _jugador.estilo_de_pelea
@@ -266,6 +266,7 @@ func _describir_arma() -> void:
 	if not estilo.armas_del_estilo().has(_arma_elegida):return
 	var rol: String = estilo.armas_del_estilo()[_arma_elegida]
 	var tecnica := estilo.tecnica_de(rol)
+	if estilo is EstiloConHitos and tecnica.is_empty():tecnica=estilo.kit.insignia()
 	var motivo := estilo.motivo_bloqueo(_arma_elegida)
 	detalle_arma.text = "%s · %s\nTécnica: %s\n%s" % [estilo.nombre_de_arma(_arma_elegida),estilo.nombre_de_rol(rol),estilo.nombre_tecnica(tecnica),motivo if not motivo.is_empty() else "Arma de tu clase."]
 	equipar_arma.disabled = not motivo.is_empty() or estilo.arma == _arma_elegida

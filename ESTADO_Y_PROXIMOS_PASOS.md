@@ -1,5 +1,15 @@
 # Estado del frente Godot
 
+## Vuelta a clases · Pícaro Duelista · 08/12/2026
+
+El creador prioriza nuevamente las clases; integración de otras naciones pospuesta, sin cambiar su decisión anatómica. Núcleo de Duelista conectado al menú principal, aventura, inventario, armas, HUD y guardado. Parry, Lecturas y dos Guardias documentales; aprobados como ensayo +4 Defensa, principal disponible cada turno, 75 % de básico en cerrada y apertura inicial. Salud 16/+8; números del arma editables. Guía rectora DUELISTA_JUGABLE.md.
+
+Cinco opciones en Nueva partida; Duelista se identifica como núcleo en prueba. No tiene técnicas/pasivas tempranas inventadas, Contrarréplica regalada o Posturas del Guerrero. Habilidades explica pendientes y permite el atributo común N4. KitDeClase/EstiloConHitos comparten elecciones y persistencia con Clérigo, cuyos tipos y partidas se conservan.
+
+Medición final: 30.000 duelos N2/N3, cinco comunes y tres conductas, incluidos Parry/cerrada. Percentil 90 en hasta cinco acciones propias contra iguales y hasta tres contra inferiores; mínimos por caso 97,4 % y 90,1 %. Jefes excluidos, sin límite artificial de turnos. Pendientes cerrar abanicos/mejoras de Duelista, Asesino y los otros núcleos de clase; encuentros legacy y cierre de Salbruma continúan pendientes.
+
+Verificaciones sin depurador: Duelista 34, integración 17, menú/archivo 76, acierto 49, ritmo 27, agarres 111 y regresiones Clérigo/Guerrero sin fallos. Movimiento/agua y encargo histórico completos; menús/importación limpios. Persiste QA-03 en el encargo de ensayo. Sin guardar sobre la partida personal ni publicar a GitHub.
+
 ## Razas jugables · Anatomía y muestra Nerakai · 08/12/2026
 
 El creador prioriza integrar las otras razas aprobadas por encima de diseñar clases pendientes. Decisión: Nerakai/Depredadores y Volthyr/Eléctricos conservan cola sin piernas; «Abisales» significa Volthyr/Soberana Abisal, confirmado expresamente. Klaimyr, Vaelith y Venyrix usan adaptación con piernas. Guía rectora RAZAS_JUGABLES.md; los originales no se reescriben.

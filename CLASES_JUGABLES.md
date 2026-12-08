@@ -1,5 +1,11 @@
 # Clases jugables
 
+## Pícaro Duelista · Núcleo integrado · 08/12/2026
+
+Frente vigente: DUELISTA_JUGABLE.md. Nueva partida ofrece además Pícaro → Duelista · Núcleo en prueba: espada corta/daga, Parry, Lecturas y dos Guardias. Salud 16/+8 y uso de Agilidad documentales; +4 Defensa, principal cada turno, cerrada al 75 % y apertura inicial aprobados provisionalmente. Elección fija de clase, guardado y servicios compartidos; prueba separada Probar_Picaro_Duelista.cmd.
+
+Los abanicos N2/N3/N4 y mejoras de insignia siguen sin diseño; no se completan por inferencia. Inventario informa los pendientes y ofrece el atributo común N4. Medición de 30.000 duelos y criterios transversales en la guía. Las cifras de los bloques siguientes son antecedentes de sus respectivos pases.
+
 ## Asedio incorporado y criterio por nivel · 08/12/2026
 
 Frente vigente: ASEDIO_Y_RITMO.md. El menú ofrece Guerrero Especialista/Bárbaro y Clérigo Muro/Asedio. Ambos Clérigos comparten vida, selección y guardado; Asedio tiene cetro, aura, cargas, barreras y sus elecciones N2–4. Probar con el acceso habitual o Probar_Clerigo_Asedio.cmd, de perfil separado.

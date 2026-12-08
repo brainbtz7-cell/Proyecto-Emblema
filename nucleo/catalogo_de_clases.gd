@@ -10,6 +10,9 @@ const CLASES := {
 		"muro":{"nombre":"Muro","descripcion":"Maza y escudo grande. Resiste y prepara Represalia durante tres turnos para descargar el daño acumulado."},
 		"asedio":{"nombre":"Asedio","descripcion":"Cetro y escudo. Invoca un aura, acumula cargas y decide entre conservar sus bonos o gastarlas en magia, barreras y curación."},
 	},
+	"Pícaro": {
+		"duelista":{"nombre":"Duelista · Núcleo en prueba","descripcion":"Espada corta y daga. Parry permite aprender del rival; sus Lecturas mejoran la Guardia cerrada o la de apertura. Núcleo jugable: habilidades y pasivas de niveles 2–4 todavía pendientes de diseño."},
+	},
 }
 
 static func valida(clase: String, subclase: String) -> bool:
@@ -17,4 +20,13 @@ static func valida(clase: String, subclase: String) -> bool:
 
 static func crear(clase: String, subclase: String) -> EstiloDelGuerrero:
 	if not valida(clase,subclase):return null
-	return EstiloDelClerigo.new(subclase) if clase=="Clérigo" else EstiloDelGuerrero.new(subclase)
+	if clase=="Clérigo":return EstiloDelClerigo.new(subclase)
+	if clase=="Pícaro":return EstiloDelPicaro.new()
+	return EstiloDelGuerrero.new(subclase)
+
+static func restaurar(datos: Dictionary) -> EstiloDelGuerrero:
+	var clase:=str(datos.get("clase","Guerrero"))
+	var estilo:=crear(clase,str(datos.get("estilo","especialista" if clase=="Guerrero" else "muro")))
+	if estilo==null:estilo=EstiloDelGuerrero.new()
+	estilo.restaurar(datos)
+	return estilo

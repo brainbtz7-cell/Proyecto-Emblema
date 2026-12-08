@@ -34,15 +34,16 @@ func actualizar(jugador: Node3D) -> void:
 	for hijo in _lista.get_children():
 		_lista.remove_child(hijo)
 		hijo.queue_free()
-	if not jugador.estilo_de_pelea is EstiloDelClerigo:return
-	var estilo: EstiloDelClerigo = jugador.estilo_de_pelea
-	_rotulo("Clérigo · %s · Nivel %d\nInsignia permanente: %s. Elegí una opción por nivel; confirmar fija tu elección." % [estilo.nombre_estilo(),jugador.nivel_de_prueba,estilo.kit.nombres()[estilo.kit.insignia()]])
+	if not jugador.estilo_de_pelea is EstiloConHitos:return
+	var estilo: EstiloConHitos = jugador.estilo_de_pelea
+	_rotulo("%s · %s · Nivel %d\nInsignia permanente: %s." % [estilo.clase,estilo.nombre_estilo(),jugador.nivel_de_prueba,estilo.kit.nombres()[estilo.kit.insignia()]])
+	if estilo.kit.activas().is_empty():_rotulo("Núcleo en prueba. Técnicas de niveles 2 y 4 pendientes de diseño.\n" + estilo.kit.descripcion(estilo.kit.insignia()))
 	for hito: int in estilo.kit.activas():
 		var elegida := str(estilo.elecciones.get(str(hito),""))
 		_rotulo("Nivel %d · %s" % [hito,estilo.kit.nombres()[elegida] if not elegida.is_empty() else "Elegí una técnica" if jugador.nivel_de_prueba >= hito else "Bloqueado"])
 		for id: String in estilo.kit.activas()[hito]:
 			_opcion(id,hito,estilo.kit.descripcion(id),jugador.nivel_de_prueba < hito or not elegida.is_empty())
-	_rotulo("Nivel 3 · " + (estilo.kit.nombres()[estilo.pasiva] if not estilo.pasiva.is_empty() else "Elegí una pasiva"))
+	_rotulo("Nivel 3 · " + ("Pasivas pendientes de diseño" if estilo.kit.pasivas().is_empty() else estilo.kit.nombres()[estilo.pasiva] if not estilo.pasiva.is_empty() else "Elegí una pasiva"))
 	for id: String in estilo.kit.pasivas():
 		_opcion(id,3,estilo.kit.descripcion(id),jugador.nivel_de_prueba < 3 or not estilo.pasiva.is_empty())
 	_rotulo("Nivel 4 · +1 a un atributo" + (" · " + estilo.atributo_nivel_4.capitalize() if not estilo.atributo_nivel_4.is_empty() else ""))
@@ -74,7 +75,7 @@ func _opcion(id: String, hito: int, descripcion: String, bloqueada: bool) -> voi
 func _elegir(id: String, hito: int) -> void:
 	_pendiente = id
 	_hito = hito
-	var estilo: EstiloDelClerigo = _jugador.estilo_de_pelea
+	var estilo: EstiloConHitos = _jugador.estilo_de_pelea
 	_aviso.text = (estilo.kit.descripcion(id) if hito > 0 else "+1 a " + id.capitalize()) + "\n¿Confirmás esta elección?"
 	_confirmacion.show()
 	_cancelar_boton.grab_focus()
@@ -85,7 +86,7 @@ func _cancelar() -> void:
 
 func _confirmar() -> void:
 	if not is_visible_in_tree() or not is_instance_valid(_jugador) or _pendiente.is_empty() or get_node("/root/Interfaz").combate.visible:return
-	var estilo: EstiloDelClerigo = _jugador.estilo_de_pelea
+	var estilo: EstiloConHitos = _jugador.estilo_de_pelea
 	var elegida := estilo.elegir_pasiva(_pendiente,_jugador.nivel_de_prueba) if _hito == 3 else estilo.elegir_atributo(_pendiente,_jugador.nivel_de_prueba) if _hito == 0 else estilo.elegir_activa(_pendiente,_hito,_jugador.nivel_de_prueba)
 	if elegida:
 		get_node("/root/Guardado").solicitar_guardado()
