@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Razas jugables (08/12/2026):** en preparación, empezando por una muestra independiente de Nerakai/Colmillo Abisal. `Ver_Nerakai.cmd` abre su visor, separado de la aventura. Por decisión posterior del creador, Nerakai y Volthyr (Soberana Abisal) no tienen piernas; las otras naciones usan la adaptación con piernas. Modelos nuevos pendientes de revisión artística e integración; no se ofrecen como personajes terminados. Alcance y fuentes en RAZAS_JUGABLES.md.
+
 **Clases jugables (08/12/2026):** en el acceso habitual, elegir Nueva partida → Clase → Subclase → Empezar aventura. Disponibles Guerrero Especialista/Bárbaro y Clérigo Muro/Asedio; la clase queda fija. El arma y la insignia inicial corresponden a la elección. Ambos Clérigos eligen técnicas y pasivas en I → Habilidades. `Probar_Clerigo_Muro.cmd` y `Probar_Clerigo_Asedio.cmd` tienen perfiles separados de ensayo. Guías y límites en CLASES_JUGABLES.md y ASEDIO_Y_RITMO.md; sicario/profeta aún requieren migración al combate actual.
 
 **Ritmo por nivel:** criterio común para las cuatro variantes, con objetivo práctico de hasta cinco turnos contra comunes iguales y de uno a tres contra inferiores. Los jefes mantienen sus mecánicas. Ajuste editable en `nucleo/combate/ritmo_prueba.tres`; documentación de resultados y límites en ASEDIO_Y_RITMO.md. El piso propio de Uscita sigue siendo 80 %; la ventaja de nivel eleva al Guerrero inicial N2 frente al Uscita N1 a 91,25 %. Los estados negativos siguen teniendo efecto.

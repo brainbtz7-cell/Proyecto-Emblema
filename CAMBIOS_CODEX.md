@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 08/12/2026 · Anatomía de razas y muestra de Nerakai
+
+El creador cambia la prioridad de nuevas clases a las otras razas aprobadas. Confirma que Depredadores y Abisales mantienen cola sin piernas; aclara que Abisales corresponde a Volthyr/Eléctricos/Soberana Abisal. Klaimyr, Vaelith y Venyrix usan la adaptación con piernas. Decisión posterior registrada en RAZAS_JUGABLES.md; no se reescriben originales ni se inventan bonificaciones raciales, clases iniciales o prólogos.
+
+Primer estudio independiente de Nerakai/Colmillo Abisal a partir de Depredador masculino.png: fuente Blender y constructor original, GLB con rig de 23 huesos sin piernas y clips Reposo/Deslizamiento/Nado. Visor con giro, acercamiento y vista de rostro mediante Ver_Nerakai.cmd; perfil separado y sin crear Jugador. Materiales básicos originales y geometría, sin assets externos. Trece mallas, unos 135.500 triángulos, pendiente de retopología. Pendientes aprobación artística e integración en selección, agarres, equipo, inventario, arena y persistencia; no se ofrece como personaje terminado ni se reemplaza al Portavoz.
+
+Pruebas sin ventanas: 13 comprobaciones de rig/piel/materiales/deformación de clips/copia, visor y menú habitual sin errores; movimiento, agua/reaparición y entrega histórica correctos. Persiste QA-03 en movimiento. Renders revisados desde Blender; no son capturas del juego. No se abre el depurador, se toca la partida personal ni se modifican project.godot, escenas grandes o mecánicas existentes. Fuente y GLB guardados; falla únicamente la miniatura auxiliar de Blender en la caché local, registrada en la guía.
+
 ## 08/12/2026 · Clérigo Asedio y ritmo de todas las clases
 
 Incorporado Asedio a Nueva partida y a la aventura principal. Comparte selector, progresión y persistencia con Muro; kit de cetro/escudo propio, insignia Aura de Asedio, generación de cargas, bonos impares/pares, cuatro alternativas N2, dos pasivas N3, cuatro alternativas N4 y atributo N4. Elección explícita de gasto, cancelación sin consumo, pronóstico de acierto después de gastar y HUD con aura/cargas/barrera. Guardado restaura la variante y sus elecciones; el estado temporal de pelea no se conserva. Arma, aura, proyectiles y reacciones originales provisionales, sin paquetes externos ni cambios de malla o locomoción. Lanzador Asedio con perfil separado, reutilizando el de Muro.

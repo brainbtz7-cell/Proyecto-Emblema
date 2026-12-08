@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Razas jugables · Anatomía y muestra Nerakai · 08/12/2026
+
+El creador prioriza integrar las otras razas aprobadas por encima de diseñar clases pendientes. Decisión: Nerakai/Depredadores y Volthyr/Eléctricos conservan cola sin piernas; «Abisales» significa Volthyr/Soberana Abisal, confirmado expresamente. Klaimyr, Vaelith y Venyrix usan adaptación con piernas. Guía rectora RAZAS_JUGABLES.md; los originales no se reescriben.
+
+Primer paso de revisión: muestra independiente Colmillo Abisal, con fuente Blender, rig sin piernas, GLB y visor Ver_Nerakai.cmd. Adaptación provisional pendiente de evaluación artística; no sustituye al protagonista ni aparece todavía como una opción terminada de Nueva partida. Próximo: validar la muestra, resolver agarres/equipo/arena/inventario/guardado y extender a las otras naciones. No inventar aptitudes raciales o clases iniciales por nación.
+
+Verificación: 13 comprobaciones de anatomía, materiales, clips y copia sin fallos; visor/menú importan limpios, movimiento/agua y encargo histórico completos. Sin ventanas, depurador o guardado personal. QA-03 conocido persiste en movimiento. Estudio de unos 135.500 triángulos pendiente de optimización; técnica verificada no equivale a aprobación visual.
+
 ## Clérigo Asedio y ritmo transversal · 08/12/2026
 
 Asedio incorporado al selector de Nueva partida y a la aventura, con cetro/escudo, cargas, aura, activas N2/N4, pasivas N3, atributo N4 y guardado compartido. Nombre/temporización de Aura de Asedio y duración de Vulnerable aceptados por el creador; cifras provisionales editables. Guía rectora: ASEDIO_Y_RITMO.md. Muro comparte el kit base, selector y persistencia, sin duplicar esos sistemas.
