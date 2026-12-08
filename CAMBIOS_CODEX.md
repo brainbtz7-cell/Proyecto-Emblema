@@ -1,5 +1,12 @@
 # Registro local de adaptación
 
+## 08/12/2026 · Propuesta del kit Asesino N1–4
+
+Por pedido de diseño del creador, redactada propuesta original basada en Progresión y Clases v16, sección 11, y Maestro v66, 9.10–9.11. Camuflaje como insignia y mejoras N2/N4; cuatro candidatas N2, dos pasivas N3, cuatro candidatas N4, ejemplos y convenciones de resolución. Se mantienen dos dagas/Agilidad/Salud 16/+8 y la identidad de preparación, estados, descarga y riesgo, sin Lecturas/Posturas, recursos de casteo o turnos adicionales.
+
+Nombres, cifras y mecánicas nuevas explícitamente propuestas para revisión, no canon aprobado: Veneno 2×3 activaciones, Sangrado 1×2 con mejora propia opcional, Ceguera al siguiente intento, Camuflaje defensivo/ofensivo temporal y bonus aditivos sobre una básica. Revisadas la economía de una principal, duración necesaria de Veneno para Filo → Camuflaje → Eviscerar, una sola elección por hito, renovaciones e inmunidades. Propuesta todavía sin simulación o balance validado.
+
+Documento PROPUESTA_ASESINO_N1_A_N4.md y punto de reanudación actualizados. No se cambian scripts, recursos, menú, escenas, guardados, referencias originales ni Documento Maestro. No se abre el juego/depurador ni se publica a GitHub. La siguiente fase requiere revisión del kit, no se presenta como Asesino ya implementado.
 ## 08/12/2026 · Pícaro Duelista y Guardias de duelo
 
 El creador retoma las clases antes de integrar las demás naciones. Núcleo documental de Pícaro Duelista en Nueva partida y aventura: Agilidad, Salud 16/+8, espada corta/daga, Parry, tres Lecturas persistentes por encuentro y Guardias de apertura/cerrada. Botón gratuito una vez al inicio del turno, fuera de casillas activas. No hay Posturas del Guerrero ni contraataque automático; Contrarréplica, mejoras y abanicos N2–4 siguen pendientes explícitos. Atributo común N4 confirmado y guardado. Clase fija, EXP, equipo y retorno automático compartidos.
