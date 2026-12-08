@@ -18,6 +18,11 @@ set "emblema_variante=duelista"
 set "emblema_perfil=PicaroDuelista"
 set "emblema_argumento=picaro-duelista"
 )
+if /I "%~1"=="/asesino" (
+set "emblema_variante=asesino"
+set "emblema_perfil=PicaroAsesino"
+set "emblema_argumento=picaro-asesino"
+)
 set "emblema_proyecto=%~dp0."
 set "emblema_herramientas=%~dp0..\Herramientas\Godot_4.7.2"
 set "emblema_motor=%emblema_herramientas%\Godot_v4.7.2-stable_win64.exe"

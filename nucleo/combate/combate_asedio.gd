@@ -127,15 +127,21 @@ func curar(actor, cantidad: int) -> int:
 	return actor.pv-antes
 
 func tiene_estado_negativo(actor) -> bool:
-	return actor.sangrado_restante>0 or actor.herida or actor.desventaja_siguiente or not actor.reducciones_defensa.is_empty() or actor.debilidad_defensa>0
+	return actor.sangrado_restante>0 or actor.veneno_restante>0 or actor.herida or actor.ceguera_siguiente or actor.desventaja_siguiente or not actor.reducciones_defensa.is_empty() or actor.debilidad_defensa>0
 
 func limpiar_estado(actor) -> String:
 	if actor.sangrado_restante>0:
 		actor.sangrado_restante=0
 		return "Sangrado eliminado"
+	if actor.veneno_restante>0:
+		actor.veneno_restante=0
+		return "Veneno eliminado"
 	if actor.herida:
 		actor.herida=false
 		return "Herida eliminada"
+	if actor.ceguera_siguiente:
+		actor.ceguera_siguiente=false
+		return "Ceguera eliminada"
 	if actor.desventaja_siguiente:
 		actor.desventaja_siguiente=false
 		return "Desventaja eliminada"

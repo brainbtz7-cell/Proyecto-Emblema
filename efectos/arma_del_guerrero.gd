@@ -31,6 +31,7 @@ const ARMAS := {
 	"greatsword": "Mandoble",
 	"war_axe": "Hacha de guerra",
 	"shortsword_dagger": "Espada corta y daga",
+	"dual_daggers": "Dos dagas",
 }
 const ALCANCE_VISUAL := 2.02
 
@@ -82,7 +83,7 @@ func pesada() -> bool:
 	return id in ["greatsword", "war_axe", "mace_shield"]
 
 func con_escudo() -> bool:return id in ["mace_shield","scepter_shield"]
-func doble() -> bool:return id=="shortsword_dagger"
+func doble() -> bool:return id in ["shortsword_dagger","dual_daggers"]
 
 func reposo() -> Postura:
 	if id == "trident":
@@ -90,6 +91,7 @@ func reposo() -> Postura:
 	return Postura.PESADA if pesada() else Postura.REPOSO
 
 func alcance() -> float:
+	if id=="dual_daggers":return .48
 	if doble():return .72
 	if con_escudo():return .82
 	if id == "greatsword":
@@ -111,6 +113,8 @@ func colocar(pose: Postura, segundos := 0.0) -> void:
 			r=Vector3(.43,.38,-.16);l=Vector3(-.30,.42,-.37)
 		elif pose==Postura.ESTOCADA:
 			r=Vector3(.06,.30,-.63);l=Vector3(-.31,.35,-.43)
+		elif id=="dual_daggers" and pose==Postura.ESTOCADA_BAJA:
+			r=Vector3(.30,.25,-.34);l=Vector3(-.04,.30,-.62)
 		_colocar_agarres(r,l,Vector3.ZERO,segundos)
 		return
 	if con_escudo():_escudo_alzado = pose in [Postura.GUARDIA,Postura.INSIGNIA]
@@ -187,10 +191,16 @@ func _construir() -> void:
 	var laton := Color("ac8456")
 	var cuero := Color("453530")
 	if doble():
-		_cilindro("EmpunaduraEspada",-.10,.20,.035,cuero,.035)
-		_bloque("GuardaEspada",Vector3(0,.11,0),Vector3(.20,.042,.055),laton)
-		_bloque("HojaEspadaCorta",Vector3(0,.36,0),Vector3(.105,.47,.025),metal)
-		_cilindro("PuntaEspadaCorta",.59,.13,.056,metal,0).scale.z=.25
+		if id=="dual_daggers":
+			_cilindro("EmpunaduraDagaDerecha",-.08,.16,.029,cuero,.029)
+			_bloque("GuardaDagaDerecha",Vector3(0,.085,0),Vector3(.14,.035,.048),laton)
+			_bloque("HojaDagaDerecha",Vector3(0,.22,0),Vector3(.075,.24,.024),metal)
+			_cilindro("PuntaDagaDerecha",.34,.10,.040,metal,0)
+		else:
+			_cilindro("EmpunaduraEspada",-.10,.20,.035,cuero,.035)
+			_bloque("GuardaEspada",Vector3(0,.11,0),Vector3(.20,.042,.055),laton)
+			_bloque("HojaEspadaCorta",Vector3(0,.36,0),Vector3(.105,.47,.025),metal)
+			_cilindro("PuntaEspadaCorta",.59,.13,.056,metal,0).scale.z=.25
 		_daga=Node3D.new()
 		_daga.name="DagaIzquierda"
 		add_child(_daga)

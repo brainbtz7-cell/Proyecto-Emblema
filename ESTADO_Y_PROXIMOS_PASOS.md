@@ -1,10 +1,14 @@
 # Estado del frente Godot
 
-## Propuesta de Asesino N1–4 · 08/12/2026
+## Pícaro Asesino N1–4 implementado · 08/12/2026
 
-El creador pide diseñar un kit de Asesino según la identidad aprobada. Propuesta 0.2 en PROPUESTA_ASESINO_N1_A_N4.md: Camuflaje como insignia, mejoras N2/N4, cuatro candidatas N2, dos pasivas N3 y cuatro candidatas N4. Dos dagas, Agilidad, Salud 16/+8, sin Lecturas/Posturas o recursos nuevos. Todas las nuevas elecciones/nombres/cifras siguen pendientes de revisión; no se consolida todo el kit como canon ni se modifica el Maestro.
+El creador aprobó la revisión 0.2, incluida la corrección de Camuflaje gratuito antes de la principal. Integrado en Nueva partida normal y aventura: dos dagas, insignia N1, mejoras N2/N4, una de cuatro técnicas N2, una de dos pasivas N3, una de cuatro técnicas N4 y atributo N4. I → Habilidades permite elegir y confirmar; guardado conserva variante/equipo/elecciones/PV. Seis opciones de clase/subclase; no se permite cambiar de clase. Guía vigente ASESINO_JUGABLE.md; no se reescribe el Maestro.
 
-Corrección posterior solicitada: evitar un turno obligatorio de preparación. Camuflaje se propone gratuito antes de la principal, contando como preparación opcional; permite elegir y ejecutar básico/técnica en el mismo turno. No ataca automáticamente ni concede otra principal. Bonus ofensivo consumido en el intento y limitado al turno actual; defensa hasta el siguiente. CD y magnitudes pendientes de calibrar por su nueva economía. Ofensivas directas, un impacto y bonus aditivos sobre B; estados renovables sin pilas. Combo máximo ahora en dos principales. No hay implementación, opción Asesino en menú o simulación todavía. Próximo: revisar/aprobar el kit revisado y después integrar/medir.
+Camuflaje no ataca ni pasa turno: permite básico/técnica inmediatamente, una principal, bonus aditivos sobre B. Veneno, Sangrado y Ceguera renovables sin pilas; inmunidades explícitas configurables, sin inmunidades nuevas por inferencia. Estados temporales aislados por encuentro. Arma, atributos y cifras provisionales exportados. HUD/porcentajes, inventario y gestos cortos compartidos; no se cambian modelos o materiales de personajes.
+
+50 verificaciones del kit y 18 de integración sin fallos. Simulación de 44.000 duelos, todas las elecciones N2–4 contra cinco perfiles comunes actuales: muestra completa dentro de cinco acciones para iguales y tres para inferiores. Descarga fuerte: máximo de media 1,51 y p90 de 3 contra iguales; inferiores media 1. Sin límite artificial de turnos; no valida desgaste, jefes o futuros comunes N3/N4. Resultados y límites en la guía. Acceso separado Probar_Picaro_Asesino.cmd; sin depurador ni partida personal tocada.
+
+Pendientes: abanicos/mejoras de Duelista, otras clases, N5+, respec, revisión artística, encuentros históricos de Sicario/Profeta y cierre de Salbruma. Razas siguen pospuestas; no declarar Pícaro o el acto completos. QA-03 conocido continúa abierto.
 
 ## Vuelta a clases · Pícaro Duelista · 08/12/2026
 

@@ -9,6 +9,8 @@ extends Resource
 @export var permite_retirada := false
 ## Excluye al jefe del ajuste de duración de enemigos ordinarios.
 @export var es_jefe := false
+## Estados rechazados explícitamente. No se asignan inmunidades a todos los jefes.
+@export var inmunidades: PackedStringArray = []
 ## Nivel usado para el entrenamiento de ataque y defensa.
 @export_range(1, 10) var nivel := 2
 ## PV al comenzar cada encuentro.
@@ -59,5 +61,5 @@ func crear() -> Dictionary:
 		"offensiveAttribute":"fuerza","defenseBase":defensa_base,"armor":placas,
 		"weapon":{"id":id_arma,"displayName":arma,"accuracy":precision,
 			"damageDice":{"count":1,"sides":dado_dano},"flatDamage":dano_fijo},
-		"abilities":[],"passives":[],"patron":patron.duplicate(),
+		"abilities":[],"passives":[],"patron":patron.duplicate(),"inmunidades":inmunidades.duplicate(),
 	}

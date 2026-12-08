@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="KitAsesino" format=3]
+[ext_resource type="Script" path="res://nucleo/combate/kit_asesino.gd" id="1"]
+[resource]
+script = ExtResource("1")
+vida_inicial = 16
+vida_por_nivel = 8
+defensa_escudo = 0
+atributos = {"fuerza": 10, "agilidad": 13, "arcana": 7, "resonancia": 7, "elocuencia": 8}

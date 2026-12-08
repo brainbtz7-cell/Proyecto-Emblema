@@ -24,11 +24,15 @@ class Combatiente extends RefCounted:
 	var guardia_de_asta := false
 	var ventaja_siguiente := false
 	var desventaja_siguiente := false
+	var ceguera_siguiente := false
 	var postura := false
 	var turnos_en_postura := 0
 	var cambio_postura := false
 	var herida := false
 	var sangrado_restante := 0
+	var sangrado_dano := 0
+	var veneno_restante := 0
+	var veneno_dano := 0
 	var cadena_activa := false
 	var cadena_aciertos := 0
 	var furia_acumulada := 0
@@ -44,6 +48,7 @@ class Combatiente extends RefCounted:
 	var precision_del_encuentro := 0
 	var asedio: CombateAsedio
 	var duelista: CombateDuelista
+	var asesino: CombateAsesino
 	var reducciones_defensa: Dictionary = {}
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
@@ -55,6 +60,7 @@ class Combatiente extends RefCounted:
 			asedio=CombateAsedio.new()
 			asedio.maximo=maxi(1,int(datos.level))
 		if CombateDuelista.corresponde(self):duelista=CombateDuelista.new()
+		if CombateAsesino.corresponde(self):asesino=CombateAsesino.new()
 		postura = int(datos.level) >= 2 and datos.get("postura", "") == "escorpion"
 
 	func atributo(nombre: String) -> int:
@@ -81,7 +87,7 @@ class Combatiente extends RefCounted:
 		datos.armor.append(pieza.duplicate())
 
 	func ataque() -> int:
-		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento() + int(datos.get("bonos_companero",{}).get("ataque",0)) + precision_del_encuentro + (asedio.bono_ataque() if asedio!=null else 0) + (duelista.bono_ataque() if duelista!=null else 0)
+		return atributo(datos.offensiveAttribute) + int(datos.weapon.accuracy) + entrenamiento() + int(datos.get("bonos_companero",{}).get("ataque",0)) + precision_del_encuentro + (asedio.bono_ataque() if asedio!=null else 0) + (duelista.bono_ataque() if duelista!=null else 0) + (asesino.precision(self) if asesino!=null else 0)
 
 	func iniciativa() -> int:
 		return atributo("agilidad") + int(datos.get("bonos_companero",{}).get("iniciativa",0))
@@ -134,6 +140,7 @@ class Combatiente extends RefCounted:
 		if muro != null:muro.iniciar_turno(self)
 		if asedio!=null:asedio.iniciar_turno(self)
 		if duelista!=null:duelista.iniciar_turno()
+		if asesino!=null:asesino.iniciar_turno(self)
 		if not reglas.guardar_preparaciones:
 			preparados.clear()
 
@@ -195,9 +202,16 @@ func _iniciar_turno(propio: bool) -> void:
 		rival.debilidad_defensa = 0
 	if actor.sangrado_restante > 0:
 		actor.sangrado_restante -= 1
-		actor.pv = maxi(0, actor.pv - kit.sangrado)
+		var dano_sangrado:=actor.sangrado_dano if actor.sangrado_dano>0 else kit.sangrado
+		actor.pv = maxi(0, actor.pv - dano_sangrado)
 		_activar_piel(actor)
-		ultimo_mensaje = "Sangrado · %d de daño" % kit.sangrado
+		ultimo_mensaje = "Sangrado · %d de daño" % dano_sangrado
+		_comprobar_final()
+	if actor.veneno_restante>0 and not terminado():
+		actor.veneno_restante-=1
+		actor.pv=maxi(0,actor.pv-actor.veneno_dano)
+		_activar_piel(actor)
+		ultimo_mensaje="Veneno · %d de daño"%actor.veneno_dano
 		_comprobar_final()
 
 func puede_preparar(casilla: int) -> bool:
@@ -208,12 +222,20 @@ func puede_preparar(casilla: int) -> bool:
 		return false
 	if jugador.espera(casilla) > 0 or jugador.preparados.has(casilla):
 		return false
+	if jugador.asesino!=null:return not jugador.asesino.camuflado
 	return reglas.combinar_preparaciones or jugador.preparados.is_empty()
 
 func preparar(casilla: int) -> bool:
 	if not puede_preparar(casilla):
 		return false
 	var opcion := jugador.habilidad(casilla)
+	if jugador.asesino!=null:
+		jugador.asesino.activar(jugador)
+		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
+		jugador.preparaciones_usadas+=1
+		ultimo_mensaje="Camuflaje listo · Elegí básico o técnica este turno"
+		cambiado.emit()
+		return true
 	jugador.preparados[casilla] = opcion.get("nextBasic", {}).duplicate()
 	if opcion.id == "furia_encadenada":
 		jugador.cadena_activa = true
@@ -243,6 +265,14 @@ func usar(casilla: int) -> bool:
 	if not puede_usar(casilla):
 		return false
 	var opcion := jugador.habilidad(casilla)
+	if jugador.asesino!=null:
+		if opcion.id=="camuflaje":return preparar(casilla)
+		fase=Fase.RESOLVIENDO
+		_siguiente_jugador=false
+		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
+		_resolver_ataque(jugador,rival,false,{"habilidad_asesino":str(opcion.id),"evento":str(opcion.label)})
+		cambiado.emit()
+		return true
 	if jugador.asedio!=null:
 		fase=Fase.RESOLVIENDO
 		_siguiente_jugador=false
@@ -290,6 +320,7 @@ func usar(casilla: int) -> bool:
 
 func estados(actor: Combatiente) -> String:
 	var lista := PackedStringArray()
+	if actor.asesino!=null:lista.append(actor.asesino.resumen())
 	if actor.duelista!=null:lista.append(actor.duelista.resumen())
 	if actor.asedio!=null:lista.append(actor.asedio.resumen())
 	if actor==rival and jugador.asedio!=null and jugador.asedio.vulnerable_hasta>0:lista.append("Vulnerable al aura")
@@ -320,12 +351,14 @@ func estados(actor: Combatiente) -> String:
 		lista.append("Herida")
 	if actor.sangrado_restante > 0:
 		lista.append("Sangrado %d" % actor.sangrado_restante)
+	if actor.veneno_restante>0:lista.append("Veneno %d · %d PV/activación"%[actor.veneno_restante,actor.veneno_dano])
 	if actor.ventaja_siguiente:
 		lista.append("Ventaja en el próximo básico")
 	if actor.concentrado:
 		lista.append("Preparado")
 	if actor.desventaja_siguiente:
 		lista.append("Próximo ataque con Desventaja")
+	if actor.ceguera_siguiente:lista.append("Ceguera · próximo ataque con Desventaja")
 	return " · ".join(lista)
 
 
@@ -346,6 +379,7 @@ func cubrirse() -> bool:
 	if _diferir_muro("guardia"):return true
 	fase = Fase.RESOLVIENDO
 	jugador.guardia = int(datos.rules.guard.defenseBonus)
+	if jugador.asesino!=null:jugador.asesino.camuflado=false
 	_siguiente_jugador = false
 	ultimo_mensaje = "Guardia · Defensa reforzada"
 	if jugador.asedio!=null:jugador.asedio.al_terminar_accion(self)
@@ -411,7 +445,7 @@ func _d20(ventaja: int, desventaja: int) -> int:
 
 func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := true, extra := {}) -> Dictionary:
 	var ventaja := atacante.ventaja_ataque
-	var desventaja := atacante.desventaja_ataque + int(atacante.desventaja_siguiente)
+	var desventaja := atacante.desventaja_ataque + int(atacante.desventaja_siguiente) + int(atacante.ceguera_siguiente)
 	var penetracion := 0
 	var bono_ataque := 0
 	var bono_dano := 0
@@ -435,6 +469,8 @@ func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := tru
 			penetracion += atacante.pasivas.penetracion_presion
 		if atacante.tiene_pasiva("linea_inmovil") and atacante.linea_lista:
 			bono_ataque += atacante.pasivas.ataque_linea
+	if atacante.asesino!=null and atacante.asesino.camuflado:
+		ventaja+=1
 	penetracion = mini(penetracion,defensor.armadura())
 	var quitar_guardia := defensor.guardia if basico and (atacante.preparado("breakGuard")+int(extra.get("breakGuard",0)))>0 else 0
 	return {"ventaja":ventaja,"desventaja":desventaja,"penetracion":penetracion,"ataque":atacante.ataque()+bono_ataque,"defensa":defensor.defensa()-quitar_guardia-penetracion,"bono_dano":bono_dano}
@@ -443,6 +479,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	var ajustes := _ajustes_ataque(atacante,defensor,basico)
 	ajustes.ataque += int(efecto.get("bono_ataque",0))
 	atacante.desventaja_siguiente = false
+	atacante.ceguera_siguiente = false
 	if basico:
 		atacante.ventaja_siguiente = false
 		if atacante.preparado("breakGuard")>0 and defensor.guardia>0:
@@ -475,6 +512,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		dano = maxi(1, dano + atacante.bono_dano() + bono_dano)
 		var factor: float = float(efecto.get("factor",1.0)) * (atacante.muro.ajustes_basico(atacante,basico) if atacante.muro != null else 1.0)
 		if basico and atacante.duelista!=null:factor*=atacante.duelista.factor_basico()
+		if atacante.asesino!=null:factor*=atacante.asesino.factor(atacante,defensor,str(efecto.get("habilidad_asesino","")))
 		dano = maxi(1,roundi(dano*factor))
 		if efecto.has("dano_fijo"):dano = int(efecto.dano_fijo)
 		var aplicacion:=_aplicar_dano(atacante,defensor,dano,magico)
@@ -487,6 +525,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 			if atacante.turnos_en_postura >= 2:
 				defensor.herida = false
 				defensor.sangrado_restante = kit.duracion_sangrado
+				defensor.sangrado_dano=0
 	else:
 		if defensor.guardia_de_asta:
 			defensor.ventaja_siguiente = true
@@ -508,7 +547,12 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	historial.append({"ofensivo": ofensivo, "defensivo": defensivo, "ataque": ataque, "defensa": defensa,
 		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion,"propio":atacante==jugador,"evento":efecto.get("evento",""),"tipo":"magico" if magico else "fisico"})
 	ultimo_mensaje = resultado + (" · %d de daño" % dano if impacto else "") + (" · Barrera absorbió %d"%absorbido if absorbido>0 else "")
+	if atacante.asesino!=null:
+		var estados_aplicados:=atacante.asesino.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_asesino","")))
+		historial.back()["efectos_estado"]=estados_aplicados
+		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
 	_comprobar_final()
+	if defensor.asesino!=null:defensor.asesino.consumir_proteccion(defensor)
 	if defensor.duelista!=null and defensor.duelista.recibir(not impacto,ofensivo):
 		ultimo_mensaje="Parry exitoso · Lecturas %d/%d"%[defensor.duelista.lecturas,defensor.duelista.kit.maximo_lecturas]
 		historial.back()["parry_exitoso"]=true
@@ -525,6 +569,7 @@ func probabilidad_acierto(casilla := 0, coste_previo := -1) -> float:
 	if casilla > 0:
 		var opcion := jugador.habilidad(casilla)
 		if opcion.is_empty():return -1
+		if opcion.get("id")=="camuflaje":return -1
 		var tipo: String = opcion.get("actionType","")
 		if tipo in ["heal","defend","posture"]:return -1
 		basico = tipo == "preparation"

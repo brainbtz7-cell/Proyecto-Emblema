@@ -1,5 +1,11 @@
 # Clases jugables
 
+## Pícaro Asesino · Integración N1–4 · 08/12/2026
+
+Frente vigente: ASESINO_JUGABLE.md. Seis opciones en el menú normal: Guerrero Especialista/Bárbaro, Clérigo Muro/Asedio y Pícaro Duelista/Asesino. Asesino dispone de dos dagas, Camuflaje gratuito antes de la principal, técnicas/pasiva/atributo por hito y guardado compartido. El prototipo inicia en N2: elegir técnica en I → Habilidades. Probar_Picaro_Asesino.cmd conserva un perfil separado. No se cambia de clase durante la aventura.
+
+Propuesta 0.2 aceptada para implementación; magnitudes editables y 44.000 duelos de ensayo descritos en la guía. Camuflaje no exige un turno extra ni dispara un básico automáticamente. Los abanicos del Duelista, N5+ y encuentros históricos siguen pendientes; los bloques siguientes conservan antecedentes de cada entrega.
+
 ## Pícaro Duelista · Núcleo integrado · 08/12/2026
 
 Frente vigente: DUELISTA_JUGABLE.md. Nueva partida ofrece además Pícaro → Duelista · Núcleo en prueba: espada corta/daga, Parry, Lecturas y dos Guardias. Salud 16/+8 y uso de Agilidad documentales; +4 Defensa, principal cada turno, cerrada al 75 % y apertura inicial aprobados provisionalmente. Elección fija de clase, guardado y servicios compartidos; prueba separada Probar_Picaro_Duelista.cmd.

@@ -1,8 +1,8 @@
 class_name EstiloDelPicaro
 extends EstiloConHitos
-## Solo Duelista tiene núcleo jugable; no inventa el abanico temprano pendiente.
-func _init() -> void:
-	_estilo = "duelista"
-	kit = preload("res://nucleo/combate/kit_duelista_prueba.tres")
+## Variantes fijas al crear personaje; Duelista conserva sus abanicos pendientes.
+func _init(variante := "duelista") -> void:
+	_estilo = "asesino" if variante=="asesino" else "duelista"
+	kit = load("res://nucleo/combate/kit_asesino_prueba.tres") if _estilo=="asesino" else load("res://nucleo/combate/kit_duelista_prueba.tres")
 	_arma = kit.arma().id
 func nombre_clase() -> String:return "Pícaro"

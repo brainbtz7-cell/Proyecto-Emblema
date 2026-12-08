@@ -39,11 +39,15 @@ func _ready() -> void:
 	subclases.item_selected.connect(_actualizar_descripcion)
 	var argumentos:=OS.get_cmdline_user_args()
 	if "--clerigo-muro" in argumentos or "--clerigo-asedio" in argumentos:clases.select(1)
-	if "--picaro-duelista" in argumentos:clases.select(2)
+	if "--picaro-duelista" in argumentos or "--picaro-asesino" in argumentos:clases.select(2)
 	_al_elegir_clase(clases.selected)
 	if "--clerigo-asedio" in argumentos:
 		for i in subclases.item_count:
 			if subclases.get_item_metadata(i)=="asedio":subclases.select(i)
+		_actualizar_descripcion(subclases.selected)
+	if "--picaro-asesino" in argumentos:
+		for i in subclases.item_count:
+			if subclases.get_item_metadata(i)=="asesino":subclases.select(i)
 		_actualizar_descripcion(subclases.selected)
 	hide()
 

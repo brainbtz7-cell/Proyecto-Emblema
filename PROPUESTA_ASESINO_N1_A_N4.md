@@ -1,6 +1,6 @@
 # Pícaro Asesino · Propuesta de kit N1–4
 
-Versión de propuesta 0.2 · 08/12/2026. Revisión por preferencia del creador: el Asesino no debe invertir un turno obligatorio de preparación. Se propone Camuflaje gratuito antes de la principal. El resto del kit sigue pendiente de revisión y aprobación. **No implementado.** No cambia el Maestro, Progresión y Clases ni la partida.
+Revisión 0.2 aprobada por el creador e implementada el 08/12/2026. Camuflaje es gratuito antes de la principal y permite atacar en el mismo turno. El cuerpo conserva la especificación revisada como antecedente; las frases de trabajo pendiente se refieren al momento de la propuesta. Estado, cifras de ensayo, simulación y alcance actuales en ASESINO_JUGABLE.md. No se modifican los documentos fuente originales.
 
 ## Base que se conserva
 
