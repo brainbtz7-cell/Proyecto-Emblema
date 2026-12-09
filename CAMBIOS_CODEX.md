@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Muestra 3D animé / cómic
+
+El creador pidió realizar la muestra sugerida antes de extender un cambio de arte. Visor separado con Portavoz actual y Pescador albatros aprobado, casa principal, vegetación/rocas, secadero, muelle y barca de los assets locales. 1/2 cambia acabado actual/cómic conservando cámara/geometría/iluminación; botones Entorno/Personajes/Rostro, giro/zoom y salida. Material de ensayo con bandas de luz, sombras azuladas, contorno selectivo, pintura mate y arena clara. No se reconstruye anatomía ni se afirma corregido el parecido de modelos pendientes.
+
+Adaptador local preserva texturas, color base y por vértices, UV, recorte alpha y doble cara; conserva shaders/transparencias desconocidos. Evita contornos de láminas recortadas y no modifica los materiales fuente. A/B restaura overrides exactos. Sin Jugador, misiones/premios o guardado automático; perfil de muestra independiente. No se cambian la aventura, combate, mapa, project.godot, escenas grandes o archivos originales de arte, ni se agregan assets externos. Riscabruna espera el mapa y no se rediseña en este estudio.
+
+Diez pruebas de aislamiento/restauración/esqueletos/pintura/cámara sin fallos. Seis renders reales de la muestra fuera de pantalla, sin editor o depurador; composición revisada para despejar muelle/rocas y mostrar fachada. Materiales y vistas inspeccionados; render final sin ERROR/WARNING. Movimiento/agua y entrega histórica completados; acceso habitual importa e inicia menú limpio. Persiste QA-03 conocido al cerrar esos ensayos. Capturas en ../MuestraComic20261209/Capturas. Guía MUESTRA_COMIC.md y acceso Ver_Muestra_Comic.cmd. Pendiente aprobación artística antes de extenderlo; no se publica a GitHub.
+
 ## 09/12/2026 · Aura automática, vara de Asedio y encuentros de Albor
 
 Por devolución del creador, Asedio reduce básico de d6 +4 a d4 +0, manteniendo Resonancia/precisión y ajuste compartido de nivel. Aura activa desde que comienza el encuentro, sin principal ni casilla de habilidad; se muestra bajo el turno. Sin cargas previas a la primera activación propia, sin pulso de entrada; pulso tras cada principal según las cargas restantes. KitDeClase expone insignia_automatica y EstiloConHitos evita incluirla entre activas; las demás clases conservan su contrato. Partidas anteriores reciben la corrección por su kit, sin migración destructiva. Vara original más larga/fina, cristal pequeño y salida real del proyectil en su punta; escudo/agarres compartidos y anatomía conservados.

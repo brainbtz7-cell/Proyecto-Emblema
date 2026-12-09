@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Muestra animé/cómic (09/12/2026):** abrir Ver_Muestra_Comic.cmd en Emblema. 1/2 compara materiales actuales y acabado por bandas; Entorno/Personajes/Rostro, giro con botón derecho y zoom con rueda. Esc cierra. Perfil independiente, sin modificar aventura o partida. Dirección provisional pendiente de evaluación; conserva la geometría actual. Guía MUESTRA_COMIC.md.
+
 **Correcciones del 09/12/2026:** Asedio tiene aura automática desde el inicio, sin acción ni casilla; básico d4 sin fijo y vara larga con disparo desde la punta. Sicario y Profeta usan el mismo combate/arena que las demás clases; misiones y guardados conservados. Balance, perfiles provisionales y pruebas en ASEDIO_Y_RITMO.md. Riscabruna espera el mapa del creador antes de su reconstrucción visual.
 
 **Pícaro Asesino (08/12/2026):** integrado N1–4 en Nueva partida → Pícaro → Asesino. Dos dagas, Camuflaje gratuito y ataque en el mismo turno, sin espera obligatoria. Elegir técnicas/pasiva en I → Habilidades. Partida y HUD compartidos; prueba separada Probar_Picaro_Asesino.cmd. Kit aprobado de ensayo, números editables y límites en ASESINO_JUGABLE.md; no se modifican los originales ni se da por cerrado Pícaro.

@@ -1,5 +1,14 @@
 # Estado del frente Godot
 
+## Muestra de acabado animé / cómic · 09/12/2026
+
+El creador autorizó una muestra antes de extender el cambio artístico. Preparado visor independiente Ver_Muestra_Comic.cmd, con Portavoz actual y Pescador aprobado en un pequeño entorno costero de assets locales. Alternancia 1/2 entre materiales originales y sombreado por bandas, sombra azulada, contornos finos y arena clara; misma geometría/cámara/iluminación. Vistas Entorno/Personajes/Rostro, giro y zoom. Guía rectora MUESTRA_COMIC.md.
+
+Diez verificaciones de aislamiento, pintura/textura, esqueletos, cámara y restauración exacta A/B sin fallos. Seis capturas renderizadas fuera de pantalla y revisadas, render final sin ERROR/WARNING, sin editor o depurador visible. Perfil propio sin partida personal. Materiales fuente y anatomía intactos; no se cambian mapas, mecánicas, escenas grandes o project.godot.
+
+Pendiente: devolución artística del creador sobre la muestra. No aplicar globalmente ni declarar resuelto el parecido del Portavoz por cambiar sombreado. Modelos rechazados siguen provisionales; Riscabruna espera su mapa. Capturas en Codex/MuestraComic20261209/Capturas.
+
+
 ## Asedio corregido y encuentros de Albor · 09/12/2026
 
 Por pedido del creador: básico de Asedio reducido a d4, fijo 0; Aura de Asedio automática al entrar, sin principal/botón/casilla activa, visible bajo el turno. Cargas solo desde cada turno propio; pulso al cerrar la principal. Vara larga y fina diferenciada de maza, proyectiles desde su punta. Compatible con partidas guardadas. Guía y resultados vigentes en ASEDIO_Y_RITMO.md; sustituye la decisión anterior de activación manual.
