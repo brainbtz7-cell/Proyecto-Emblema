@@ -145,7 +145,7 @@ func correr() -> void:
 	await continuar()
 	verificar(jugador.equipo.equipados.get("brazos")==PIEZA and jugador.equipo.propiedad[PIEZA]==1 and not cofre._premio.visible,"equipo y cofre vacío persisten al continuar")
 	verificar(jugador.llaves.tiene(LLAVE_ID),"llave se conserva al utilizarla")
-	call_group("manadas","reponer_tras_descanso")
+	call_group("manadas","_physics_process",180.0)
 	jugador.recuperar_vida()
 	await cuadros()
 	verificar(not cofre._premio.visible and jugador.equipo.propiedad[PIEZA]==1,"descansar no repone el cofre")

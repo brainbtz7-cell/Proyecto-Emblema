@@ -2,7 +2,7 @@ class_name Manada
 extends Node3D
 ## Reparte animales por una zona y repone los que falten.
 ##
-## Las bajas persisten hasta confirmar el descanso en una posada.
+## Cada baja conserva su propia cuenta de reaparición, también al guardar y continuar.
 
 ## Escena del animal que aparece.
 @export var animal: PackedScene
@@ -17,7 +17,14 @@ extends Node3D
 @export var altura_maxima := 2.0
 
 
+## Segundos de juego desde cada derrota. La pausa detiene las cuentas; cerrar el juego las conserva.
+@export_range(1,3600,1) var demora_reaparicion := 180.0
+## Intentos de colocación por individuo; si no hay sitio se vuelve a intentar, sin perder el punto.
+@export_range(60,600,10) var intentos_de_aparicion := 240
+
 var _bajas: Dictionary[int,bool] = {}
+var _reapariciones: Dictionary[int,float] = {}
+var _reintento := 0.0
 
 func _ready() -> void:
 	add_to_group("manadas")
@@ -54,7 +61,7 @@ func _vivos() -> int:
 
 func _crear_uno(clave: String) -> void:
 	# Prueba lugares al azar hasta dar con uno que tenga suelo a buena altura.
-	for intento in 60:
+	for intento in intentos_de_aparicion:
 		var angulo := randf() * TAU
 		var distancia := sqrt(randf()) * radio
 		var x := global_position.x + cos(angulo) * distancia
@@ -92,26 +99,62 @@ func _clave(indice: int) -> String:
 func registrar_derrota(clave: String) -> void:
 	for indice in cantidad:
 		if _clave(indice) == clave:
-			_bajas[indice] = true
+			if not _bajas.has(indice):
+				_bajas[indice] = true
+				_reapariciones[indice] = demora_reaparicion
 			return
 
+## Conservado para herramientas antiguas; descansar ya no elimina ni adelanta las cuentas.
 func reponer_tras_descanso() -> void:
-	_bajas.clear()
-	reponer()
+	pass
+
+func _physics_process(delta: float) -> void:
+	var cambio := false
+	for indice: int in _reapariciones.keys():
+		_reapariciones[indice] = maxf(0,_reapariciones[indice]-delta)
+		if _reapariciones[indice]<=0:
+			_reapariciones.erase(indice)
+			_bajas.erase(indice)
+			cambio = true
+	_reintento -= delta
+	if cambio or _reintento<=0:
+		_reintento = 1.0
+		reponer()
+	if cambio:get_node("/root/Guardado").solicitar_guardado()
+
+func segundos_restantes(clave: String) -> float:
+	for indice: int in _reapariciones:
+		if _clave(indice)==clave:return _reapariciones[indice]
+	return 0.0
 
 func a_diccionario() -> Dictionary:
-	return {"bajas": _bajas.keys()}
+	var cuentas: Array[Dictionary] = []
+	for indice: int in _reapariciones:
+		cuentas.append({"indice":indice,"restante":_reapariciones[indice]})
+	return {"bajas":_bajas.keys(),"reapariciones":cuentas}
 
 func desde_diccionario(datos: Dictionary) -> void:
 	_bajas.clear()
-	var bajas: Variant = datos.get("bajas", [])
+	_reapariciones.clear()
+	var bajas: Variant = datos.get("bajas",[])
 	if bajas is Array:
 		for indice: Variant in bajas:
-			if (indice is int or indice is float) and indice == int(indice) and indice >= 0 and indice < cantidad:
+			if (indice is int or indice is float) and is_finite(float(indice)) and indice==int(indice) and indice>=0 and indice<cantidad:
 				_bajas[int(indice)] = true
+				# Las partidas sin temporizadores empiezan una cuenta, sin bajas permanentes.
+				_reapariciones[int(indice)] = demora_reaparicion
+	var cuentas: Variant = datos.get("reapariciones",[])
+	if cuentas is Array:
+		for cuenta: Variant in cuentas:
+			if not cuenta is Dictionary:continue
+			var indice: Variant = cuenta.get("indice")
+			var restante: Variant = cuenta.get("restante")
+			if not (indice is int or indice is float) or not is_finite(float(indice)) or indice!=int(indice):continue
+			if not _bajas.has(int(indice)) or not (restante is int or restante is float) or not is_finite(float(restante)):continue
+			_reapariciones[int(indice)] = clampf(float(restante),0,demora_reaparicion)
 	for criatura in get_children():
 		if criatura is CriaturaDePrueba:
-			for indice in _bajas:
-				if criatura.clave_de_experiencia == _clave(indice):
+			for indice: int in _bajas:
+				if criatura.clave_de_experiencia==_clave(indice):
 					criatura.hide()
 					criatura.queue_free()

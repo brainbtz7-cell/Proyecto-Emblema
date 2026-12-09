@@ -1,10 +1,12 @@
 extends Terreno
 ## Copia el relieve original de Albor sin alterar el continente ni sus alturas.
+var distribucion: Resource = preload("res://mundo/albor/distribucion_espacial.tres")
 var nativo: Terreno
 var desplazamiento := Vector3.ZERO
 var recinto := Rect2(-196,-196,392,392)
 func altura_en(x: float,z: float) -> float:
-	return nativo.altura_en(x-desplazamiento.x,z-desplazamiento.z)
+	var p: Vector3 = distribucion.invertir(Vector3(x,0,z)-desplazamiento)
+	return nativo.altura_en(p.x,p.z)
 func _ready() -> void:
 	var datos := nativo.get("_malla").mesh.surface_get_arrays(0) as Array
 	var vertices: PackedVector3Array = datos[Mesh.ARRAY_VERTEX]
@@ -12,7 +14,7 @@ func _ready() -> void:
 	for i in range(0,vertices.size(),3):
 		var centro := (vertices[i]+vertices[i+1]+vertices[i+2])/3
 		if not recinto.has_point(Vector2(centro.x,centro.z)):continue
-		for k in range(i,i+3):caras.append(vertices[k]-position)
+		for k in range(i,i+3):caras.append(distribucion.distribuir(vertices[k])-position)
 	_colision = CollisionShape3D.new()
 	var forma := ConcavePolygonShape3D.new()
 	forma.set_faces(caras)

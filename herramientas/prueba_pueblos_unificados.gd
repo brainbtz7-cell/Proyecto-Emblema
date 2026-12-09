@@ -65,7 +65,7 @@ func correr() -> void:
 		var nuevo: Dictionary = mundo.adaptar_guardado({"Geografia":{"revision":4},"Jugador":{"posicion":[p.x,p.y,p.z],"pv":17,"marca":"conservar"}})
 		verificar(is_equal_approx(float(nuevo.Jugador.posicion[0]),42*i-20) and nuevo.Jugador.pv==17 and nuevo.Jugador.marca=="conservar","migra barrio antiguo sin perder estado: "+str(i))
 	var previo: Dictionary = mundo.adaptar_guardado({"Geografia":{"revision":4},"Jugador":{"posicion":[-4,2.3,-131],"pv":13}})
-	verificar(is_equal_approx(float(previo.Jugador.posicion[2]),1369) and previo.Jugador.pv==13,"migra Albor sin reiniciar el personaje")
+	verificar(absf(float(previo.Jugador.posicion[2])-1370.32)<.02 and previo.Jugador.pv==13,"migra Albor sin reiniciar el personaje")
 	await cruzar(albor.get_node("SalidaAlSendero"),mundo.get_node("RetornoDeAlbor").global_position,"retorno de Albor sin rebote")
 	verificar(root.scaling_3d_scale==1.0,"exploración conserva la definición gráfica de los pueblos")
 	verificar(not albor.get_node("SalidaAPraderas")._zona.disponible,"la salida a montaña espera los siete encargos de Albor")

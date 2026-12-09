@@ -177,7 +177,7 @@ func correr() -> void:
 	enlazar()
 	verificar(jugador.consumibles.cantidad(ID)==0 and jugador.consumibles.recogido(secreto.clave) and not secreto._premio.visible,"consumo y secreto vacío persisten al continuar")
 	# Misma operación de reposición de la taberna; su interacción se cubre por la regresión existente.
-	call_group("manadas","reponer_tras_descanso")
+	call_group("manadas","_physics_process",180.0)
 	jugador.recuperar_vida()
 	await cuadros()
 	verificar(not secreto._premio.visible and not secreto.get_node("Interactuable").disponible and jugador.consumibles.cantidad(ID)==0,"descansar no repone el premio único")

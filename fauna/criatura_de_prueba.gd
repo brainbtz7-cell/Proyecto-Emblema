@@ -72,6 +72,9 @@ func _ready() -> void:
 		_modelo = modelo_visual.instantiate() as Node3D
 		_modelo.name = "Modelo"
 		add_child(_modelo)
+	var indicador := preload("res://fauna/indicador_de_encargo.gd").new()
+	indicador.name = "IndicadorDeEncargo"
+	add_child(indicador)
 	_hogar = global_position
 	_destino = _hogar
 	_pausa = randf_range(0.0, pausa_maxima)

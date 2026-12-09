@@ -142,13 +142,13 @@ func correr() -> void:
 	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
 		var grupo := ciudad.get_node(nombre+"/Desgarracarnes")
 		vivos += grupo.get_child_count()
-		grupo.reponer_tras_descanso()
+		grupo._physics_process(180.0)
 	verificar(vivos==1,"cargar conserva las bajas de la caza")
 	await fisica(10)
 	vivos = 0
 	for nombre in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
 		vivos += ciudad.get_node(nombre+"/Desgarracarnes").get_child_count()
-	verificar(vivos==6 and gestor.avance_de(CAZA)==5,"descanso repone la fauna y conserva las garras entregadas")
+	verificar(vivos==6 and gestor.avance_de(CAZA)==5,"tres minutos reponen fauna y conservan las garras entregadas")
 	jefe = ciudad.get_node("BarrioDeCanteros/Jefe")
 	await hablar(jefe)
 	await cerrar_dialogo()

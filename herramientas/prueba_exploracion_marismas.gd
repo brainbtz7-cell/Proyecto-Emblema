@@ -109,7 +109,7 @@ func correr() -> void:
 	await guardar_y_continuar()
 	bajios = current_scene.get_node("SecretoBajios")
 	verificar(jugador.consumibles.cantidad(ID)==1 and not secreto._premio.visible and not bajios._premio.visible,"ambos hallazgos y consumo persisten al continuar")
-	call_group("manadas","reponer_tras_descanso")
+	call_group("manadas","_physics_process",180.0)
 	jugador.recuperar_vida()
 	await cuadros()
 	verificar(jugador.consumibles.cantidad(ID)==1 and not secreto.get_node("Interactuable").disponible and not bajios.get_node("Interactuable").disponible,"descanso conserva ambos recibos sin reponer objetos únicos")

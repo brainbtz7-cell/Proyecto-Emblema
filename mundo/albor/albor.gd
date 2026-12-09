@@ -13,6 +13,8 @@ const PERFIL := preload("res://mundo/perfil_visual_regional.gd")
 @export var margen_visual := 12.0
 ## Coordenadas técnicas del recinto, sin cambiar su ubicación en el mapa del acto.
 @export var desplazamiento := Vector3(0,0,1500)
+## Distribución compartida con el suelo y las migraciones, sin escalar las casas.
+@export var distribucion: Resource = preload("res://mundo/albor/distribucion_espacial.tres")
 var terreno: Terreno
 var acceso: BoteDeViaje
 var preparada := false
@@ -28,6 +30,7 @@ func _ready() -> void:
 	terreno.name = "Terreno"
 	terreno.set("nativo",_terreno)
 	terreno.set("desplazamiento",desplazamiento)
+	terreno.set("distribucion",distribucion)
 	terreno.position = Vector3(0,0,-142)
 	terreno.tamano = 140
 	add_child(terreno)
@@ -35,12 +38,14 @@ func _ready() -> void:
 	set_meta("nombre_escenario","Puerto Albor")
 	set_meta("pueblo_unificado",true)
 	set_meta("ambiente",ambiente)
-	set_meta("origen_plano",desplazamiento+Vector3(0,0,-142))
-	set_meta("plano_rect",Rect2(-47,-30,86,58))
-	set_meta("puntos_del_plano",[{"posicion":Vector2(-34,7),"nombre":"Salida al sendero"},{"posicion":Vector2(26,7),"nombre":"Barca al Cayo"},{"posicion":Vector2(-11,-19),"nombre":"Praderas · montaña"}])
+	set_meta("origen_plano",convertir(Vector3(0,0,-142)))
+	set_meta("plano_rect",Rect2(Vector2(-47,-30)*distribucion.separacion,Vector2(86,58)*distribucion.separacion))
+	set_meta("calles_del_plano",[{"id":"calle_de_albor","ancho":5,"puntos":[[-35*distribucion.separacion.x,0],[27*distribucion.separacion.x,0]]}])
+	set_meta("puntos_del_plano",[{"posicion":Vector2(-34,7)*distribucion.separacion,"nombre":"Salida al sendero"},{"posicion":Vector2(26,7)*distribucion.separacion,"nombre":"Barca al Cayo"},{"posicion":Vector2(-11,-19)*distribucion.separacion,"nombre":"Praderas · montaña"}])
 	preparar.call_deferred()
 func contiene(p: Vector3) -> bool:
-	return recinto.grow(margen_visual).has_point(Vector2(p.x-desplazamiento.x,p.z-desplazamiento.z)) and p.y<30
+	var q: Vector3 = distribucion.invertir(p-desplazamiento)
+	return recinto.grow(margen_visual).has_point(Vector2(q.x,q.z)) and p.y<30
 func preparar() -> void:
 	for i in 4:await get_tree().physics_frame
 	_terreno = get_parent().get_node("Terreno")
@@ -65,9 +70,12 @@ func preparar() -> void:
 	var casas: Array[Dictionary] = []
 	for solar: Node3D in get_parent().get_node("Elementos").get_children():
 		if solar.get_meta("poblado_visual","")!="Albor":continue
-		casas.append({"posicion":Vector2(solar.global_position.x,solar.global_position.z-desplazamiento.z+142),"planta":solar.get_meta("planta"),"giro":solar.global_rotation.y})
+		casas.append({"posicion":Vector2(solar.global_position.x-convertir(Vector3(0,0,-142)).x,solar.global_position.z-desplazamiento.z+142),"planta":solar.get_meta("planta"),"giro":solar.global_rotation.y})
 	var posada := get_parent().get_node("DescansoAlbor") as Node3D
-	casas.append({"posicion":Vector2(posada.global_position.x,posada.global_position.z-desplazamiento.z+142),"planta":posada.get("planta"),"giro":posada.global_rotation.y})
+	casas.append({"posicion":Vector2(posada.global_position.x-convertir(Vector3(0,0,-142)).x,posada.global_position.z-desplazamiento.z+142),"planta":posada.get("planta"),"giro":posada.global_rotation.y})
+	var ayuntamiento := get_node("Ayuntamiento") as Node3D
+	var origen: Vector3 = get_meta("origen_plano")
+	casas.append({"posicion":Vector2(ayuntamiento.global_position.x-origen.x,ayuntamiento.global_position.z-origen.z),"planta":ayuntamiento.medio*2,"giro":0.0})
 	set_meta("casas_del_plano",casas)
 	_bordes_del_recinto()
 	preload("res://mundo/pueblos/paisaje_del_pueblo.gd").ambientar_albor(self,terreno)
@@ -104,7 +112,7 @@ func _suelo() -> void:
 		for k in range(i,i+3):
 			superficie.set_normal(normales[k])
 			superficie.set_uv(Vector2(vertices[k].x,vertices[k].z))
-			superficie.add_vertex(vertices[k]+Vector3.UP*.012)
+			superficie.add_vertex(distribuir(vertices[k])+Vector3.UP*.012)
 	superficie.generate_tangents()
 	var visual := MeshInstance3D.new()
 	visual.name = "SueloVisualSinColision"
@@ -114,7 +122,8 @@ func _suelo() -> void:
 	material.set_shader_parameter("textura",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
 	material.set_shader_parameter("relieve",preload("res://mundo/junco_muestra/texturas/suelo_normal.png"))
 	material.set_shader_parameter("desfase",Vector2(desplazamiento.x,desplazamiento.z))
-	material.set_shader_parameter("recinto",Vector4(recinto.position.x,recinto.position.y,recinto.size.x,recinto.size.y))
+	var esquina := distribuir(Vector3(recinto.position.x,0,recinto.position.y))
+	material.set_shader_parameter("recinto",Vector4(esquina.x,esquina.z,recinto.size.x*distribucion.separacion.x,recinto.size.y*distribucion.separacion.y))
 	visual.material_override = material
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(visual)
@@ -122,7 +131,7 @@ func _suelo() -> void:
 func _prop(nombre: String,p: Vector2,escala: float,giro: float,grupo: Node3D) -> void:
 	if not _modelos.has(nombre):_modelos[nombre] = load(FACHADA.BIBLIOTECA+nombre+".glb")
 	var modelo := (_modelos[nombre] as PackedScene).instantiate() as Node3D
-	modelo.position = Vector3(p.x,_terreno.altura_en(p.x,p.y)-.02,p.y)
+	modelo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)-.02,p.y))
 	modelo.scale = Vector3.ONE*escala
 	modelo.rotation.y = giro
 	grupo.add_child(modelo)
@@ -150,35 +159,51 @@ func _ambientar() -> void:
 	_prop("Cargas",Vector2(-17,-128),.8,.15,oficios)
 	_prop("Cargas",Vector2(6,-155),.8,-.35,oficios)
 
+func distribuir(p: Vector3) -> Vector3:
+	return distribucion.distribuir(p)
+
 func convertir(p: Vector3) -> Vector3:
-	return p+desplazamiento
+	return distribuir(p)+desplazamiento
+
+func adaptar_posicion_anterior(p: Vector2) -> Vector2:
+	var local := p-Vector2(desplazamiento.x,desplazamiento.z)
+	if not recinto.grow(margen_visual).has_point(local):return p
+	var q := convertir(Vector3(local.x,0,local.y))
+	return Vector2(q.x,q.z)
 func _trasladar_recinto() -> void:
 	var mundo := get_parent()
 	var fuentes: Array[Node3D] = []
 	for construccion: Node3D in mundo.get_node("Elementos").get_children():
 		if recinto.has_point(Vector2(construccion.position.x,construccion.position.z)):
-			construccion.position += desplazamiento
+			construccion.position = convertir(construccion.position)
 			fuentes.append(construccion)
 	for nombre in ["HabitanteDeAlbor","Barquero","Pescadora","InstructorAlbor","MercaderAlbor","DescansoAlbor","BoteAlCayo","LlegadaAlbor","PuertoAlbor","PobladoAlbor"]:
-		mundo.get_node(nombre).position += desplazamiento
+		mundo.get_node(nombre).position = convertir(mundo.get_node(nombre).position)
 	fuentes.append(mundo.get_node("DescansoAlbor/Exterior"))
 	for hijo in mundo.get_node("IntrigaAlbor").get_children():
 		if hijo is StaticBody3D:fuentes.append(hijo)
+	var ayuntamiento := preload("res://mundo/albor/ayuntamiento.gd").new()
+	ayuntamiento.name = "Ayuntamiento"
+	ayuntamiento.intriga = mundo.get_node("IntrigaAlbor")
+	ayuntamiento.distribucion = distribucion
+	ayuntamiento.terreno = _terreno as Terreno
+	add_child(ayuntamiento)
+	fuentes.append(ayuntamiento)
 	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,fuentes,-desplazamiento)
 	# La vista exterior ya está en coordenadas continentales: se guarda bajo el mundo.
 	get_node("VistaExteriorSinInteracciones").reparent(mundo,true)
 	mundo.get_node("DescansoAlbor").terreno_local = terreno
 	preload("res://mundo/costa/agua_de_recinto.gd").crear(self,terreno,mundo.get_node("Jugador"),Rect2(-196,1304,392,392))
 	var montaje := preload("res://mundo/pueblos/presentacion_de_pueblo.gd")
-	var llegada := montaje.entrada(self,"EntradaDesdeSendero",Vector3(-26,_terreno.altura_en(-26,-136)+.15,-136))
+	var llegada := montaje.entrada(self,"EntradaDesdeSendero",distribuir(Vector3(-26,_terreno.altura_en(-26,-136)+.15,-136)))
 	var retorno := montaje.entrada(mundo,"RetornoDeAlbor",Vector3(-44,_terreno.altura_en(-44,-132)+.15,-132))
 	acceso = montaje.paso(mundo,"EntradaAPuertoAlbor",Vector3(-38,_terreno.altura_en(-38,-132),-132),-PI/2,llegada,"Puerto Albor")
 	acceso.cadena_requerida = preload("res://encargos/cadenas/puerto_junco.tres")
 	acceso._actualizar()
-	montaje.paso(self,"SalidaAlSendero",Vector3(-34,_terreno.altura_en(-34,-135),-135),PI/2,retorno,"Sendero de los Faros")
-	var llegada_norte := montaje.entrada(self,"EntradaDesdePraderas",Vector3(-11,_terreno.altura_en(-11,-158)+.15,-158))
+	montaje.paso(self,"SalidaAlSendero",distribuir(Vector3(-34,_terreno.altura_en(-34,-135),-135)),PI/2,retorno,"Sendero de los Faros")
+	var llegada_norte := montaje.entrada(self,"EntradaDesdePraderas",distribuir(Vector3(-11,_terreno.altura_en(-11,-158)+.15,-158)))
 	var retorno_norte := montaje.entrada(mundo,"RetornoDeAlborAPraderas",Vector3(-48,_terreno.altura_en(-48,-160)+.15,-160))
-	var salida_norte := montaje.paso(self,"SalidaAPraderas",Vector3(-11,_terreno.altura_en(-11,-161),-161),0,retorno_norte,"Praderas de Piedra")
+	var salida_norte := montaje.paso(self,"SalidaAPraderas",distribuir(Vector3(-11,_terreno.altura_en(-11,-161),-161)),0,retorno_norte,"Praderas de Piedra")
 	salida_norte.cadena_requerida = preload("res://encargos/cadenas/puerto_albor.tres")
 	salida_norte._actualizar()
 	var entrada_norte := montaje.paso(mundo,"EntradaAAlborDesdePraderas",Vector3(-43,_terreno.altura_en(-43,-160),-160),-PI/2,llegada_norte,"Puerto Albor")
@@ -197,7 +222,7 @@ func _bordes_del_recinto() -> void:
 			var p := Vector2(-40+i*2.8,-142+lado*22)
 			if lado==-1 and absf(p.x+11)<3:continue
 			var nodo := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
-			nodo.position = Vector3(p.x,_terreno.altura_en(p.x,p.y)-.1,p.y)
+			nodo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)-.1,p.y))
 			nodo.scale = Vector3(1.6,2.5,1.3)
 			nodo.rotation.y = i*.73
 			borde.add_child(nodo)
@@ -205,7 +230,7 @@ func _bordes_del_recinto() -> void:
 			cuerpo.position = nodo.position+Vector3.UP*.6
 			var forma := CollisionShape3D.new()
 			var caja := BoxShape3D.new()
-			caja.size = Vector3(3.2,2.2,1.6)
+			caja.size = Vector3(3.2*distribucion.separacion.x,2.2,1.6)
 			forma.shape = caja
 			cuerpo.add_child(forma)
 			borde.add_child(cuerpo)
@@ -214,10 +239,10 @@ func _bordes_del_recinto() -> void:
 		var p := Vector2(-40,z)
 		_prop("Valla",p,1,PI/2,borde)
 		var cuerpo := StaticBody3D.new()
-		cuerpo.position = Vector3(p.x,_terreno.altura_en(p.x,p.y)+.65,p.y)
+		cuerpo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+.65,p.y))
 		var forma := CollisionShape3D.new()
 		var caja := BoxShape3D.new()
-		caja.size = Vector3(.18,1.3,3.0)
+		caja.size = Vector3(.18,1.3,3.0*distribucion.separacion.y)
 		forma.shape = caja
 		cuerpo.add_child(forma)
 		borde.add_child(cuerpo)

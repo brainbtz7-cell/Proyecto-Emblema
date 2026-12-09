@@ -1,5 +1,15 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Cayo, reapariciones individuales, Albor y sigilo
+
+Por correcciones del creador: Cayo de semiejes 14,5 × 10 frente a 11 × 7,5, sin unirlo a tierra; siete Krabchio físicos con reintentos de colocación. La cantidad ya era siete: no se incrementa a nueve. Manada conserva por individuo 180 segundos desde la derrota, pausables y persistentes, con conversión de bajas antiguas. Curación en taberna sin reposición; mantiene bajas únicas y experiencia por repetición. Indicador amarillo de misión activa sobre fauna/enemigos necesarios, apagado al cumplir la cantidad y en combate; respeta ocultamiento y profundidad.
+
+Albor separa solares 16 % X/12 % Z sin agrandar o añadir casas. Suelo físico/visual, vecinos, patio, pasajes, bordes, vista y planos comparten la distribución. Cubierta de paja sobre el ayuntamiento existente, retirada solo al entrar y restituida al salir. Revisión geográfica 7 adapta partidas sin reiniciar. Bastión con tres patrullas y ocho coberturas: acopios altos cierran el antiguo atajo y dejan ventanas protegidas, conservando la incursión única, Jefe, Capitán y regreso.
+
+Se comprueba que el sicario tiene ficha propia pero visual genérico: modelo específico pendiente. Registrado siguiente bloque pedido de personalidad/La Voz con viñetas estáticas de diálogo y elecciones cuando corresponda; no se cambia el estilo 3D ni se inventan sus láminas o diálogos.
+
+Pruebas: fauna/compatibilidad 49, pueblos 41, sigilo 57 e integración Riscabruna 80, todas sin fallos; primera tanda de Albor con siete combates/caparazones y entrega, investigación completa con Sicario/Profeta/La Voz, regresiones de movimiento/agua y encargo base completadas. Cinco capturas revisadas sin editor/depurador visible. QA-03 de cuatro ObjectDB sigue en algunos ensayos históricos. Guía CORRECCIONES_COSTERAS_20261209.md; ajustes de prueba editables. Sin assets externos, Maestro o remoto modificados.
+
 ## 09/12/2026 · Riscabruna nueva integrada en la aventura principal
 
 El lanzador habitual y Continuar usan Carga y Oficios / Canteros y Anclajes, con los 28 modelos individuales y diez interiores del plano aprobado. La arquitectura comparte el pasaje cubierto y mantiene sus recortes/cámara; no se instancia el controlador de muestra que desactiva guardado e interfaz. Habitantes originales trasladados a A01, A02, A03, A05, A06, A07 y A11, sin duplicar NPCs o servicio de descanso. Taberna conserva identidad, señales, curación y reposición de fauna; el edificio nuevo gestiona su recorte.

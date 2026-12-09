@@ -1,5 +1,7 @@
 # Correcciones de costa y combate
 
+**Estado posterior · 09/12/2026:** Cayo, cuentas individuales de fauna, Albor y dificultad de sigilo actualizados en [CORRECCIONES_COSTERAS_20261209.md](CORRECCIONES_COSTERAS_20261209.md). El descanso ya no repone fauna. Las ubicaciones y dos visitas del texto histórico de abajo no son el estado vigente.
+
 Actualización vigente del Bastión · 03/12/2026: una incursión compacta de sigilo sustituye las dos visitas y dos soldados obligatorios. Ver BASTION_SIGILO.md. Posturas, emboscada de Junco, herrería y ajustes de costa de este informe se mantienen.
 
 **Actualización posterior · 02/12/2026:** la reubicación de Albor/Cayo y la adaptación conjunta del río, terreno y accesos ya se implementan en REUBICACION_REGIONAL_SALBRUMA.md. Las menciones de geografía pendiente de este informe registran el estado anterior.

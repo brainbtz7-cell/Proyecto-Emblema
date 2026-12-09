@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+[ext_resource type="Script" path="res://mundo/albor/distribucion_espacial.gd" id="distribucion"]
+[resource]
+script = ExtResource("distribucion")
+centro = Vector2(-6,-142)
+separacion = Vector2(1.16,1.12)

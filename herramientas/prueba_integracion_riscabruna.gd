@@ -39,7 +39,7 @@ func correr() -> void:
 		var esperado: Vector2 = ciudad.adaptar_posicion_anterior(Vector2(-700-360*i,-600))
 		verificar(Vector2(despues.Jugador.posicion[0],despues.Jugador.posicion[2])==esperado,"migra región urbana histórica %d"%i)
 		verificar(antes==copia and despues.Jugador.inventario==copia.Jugador.inventario and despues["Riscabruna/CrisisMinera"]==copia["Riscabruna/CrisisMinera"],"migración no altera inventario, crisis ni entrada original")
-		verificar(despues.Geografia.revision==6 and current_scene.adaptar_guardado(despues)==despues,"migración idempotente y revisión 6")
+		verificar(despues.Geografia.revision==7 and current_scene.adaptar_guardado(despues)==despues,"migración idempotente y revisión 7")
 	for punto in [Vector3(-2140,1.4,-600),Vector3(-4660,1.4,-600),jugador.position]:
 		var sin_cambio := {"Geografia":{"revision":5},"Jugador":{"posicion":[punto.x,punto.y,punto.z]}}
 		verificar(current_scene.adaptar_guardado(sin_cambio).Jugador==sin_cambio.Jugador,"no mueve guardados fuera de los sectores urbanos antiguos")
@@ -91,7 +91,7 @@ func correr() -> void:
 	verificar(bardo.unido and bardo.cancion==&"ataque" and bardo.position.distance_to(jugador.position)<6,"Bardo y canción acompañan la migración")
 	verificar(guardado.guardar(),"guarda la nueva revisión tras continuar")
 	archivo = JSON.parse_string(FileAccess.get_file_as_string(ruta))
-	verificar(archivo.escenarios[current_scene.scene_file_path].Geografia.revision==6,"siguiente guardado conserva la revisión actualizada")
+	verificar(archivo.escenarios[current_scene.scene_file_path].Geografia.revision==7,"siguiente guardado conserva la revisión actualizada")
 	for sufijo in ["",".bak",".tmp"]:
 		if FileAccess.file_exists(ruta+sufijo):DirAccess.remove_absolute(ruta+sufijo)
 	print("INTEGRACION_RISCABRUNA_FINAL: %d comprobaciones · %d fallos"%[total,fallos])

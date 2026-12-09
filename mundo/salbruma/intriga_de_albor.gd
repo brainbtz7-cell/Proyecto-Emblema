@@ -444,7 +444,8 @@ func _pared(nombre: String, desde: Vector2, hasta: Vector2, color: Color, grosor
 		alto = maxf(alto, altura)
 	var base := bajo - 0.4
 	var cima := alto + ALTO_DEL_MURO
-	var tamano := Vector3(grosor, cima - base, desde.distance_to(hasta) + grosor)
+	var distancia_real := _posicion_de_albor(Vector3(desde.x,0,desde.y)).distance_to(_posicion_de_albor(Vector3(hasta.x,0,hasta.y)))
+	var tamano := Vector3(grosor,cima-base,distancia_real+grosor)
 	var cuerpo := StaticBody3D.new()
 	cuerpo.name = nombre
 	var forma := CollisionShape3D.new()

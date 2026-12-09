@@ -139,7 +139,7 @@ func correr() -> void:
 	await create_timer(.25).timeout
 	await continuar()
 	verificar(jugador.equipo.equipados.size()==4 and jugador.equipo.defensa_total()==4 and jugador.equipo.propiedad.size()==4,"conjunto equipado persiste al continuar")
-	call_group("manadas","reponer_tras_descanso")
+	call_group("manadas","_physics_process",180.0)
 	jugador.recuperar_vida()
 	jugador._recuperar_recompensas_de_encargos()
 	verificar(jugador.equipo.propiedad.casco_sencillo==1 and jugador.equipo.propiedad.protector_cola==1,"descanso no repone premios de misión")

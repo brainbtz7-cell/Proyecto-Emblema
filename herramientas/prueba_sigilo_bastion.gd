@@ -81,7 +81,9 @@ func caminar(p: Vector3,texto: String) -> bool:
 	soltar()
 	var bien: bool = Time.get_ticks_msec()<fin and not interfaz.combate.visible
 	verificar(bien and not jugador.nadando,texto)
-	if not bien: print("POSICION: ",rama.recinto.to_local(jugador.global_position))
+	if not bien:
+		print("POSICION: ",rama.recinto.to_local(jugador.global_position))
+		for vigia in incursion.centinelas:print("PATRULLA: ",vigia.name," ",vigia.position," sospecha=",vigia.sospecha," frente=",-vigia._modelo.global_basis.z)
 	return bien
 func ganar() -> void:
 	var fin := Time.get_ticks_msec()+8000
@@ -132,7 +134,9 @@ func correr() -> void:
 	await elegir(0)
 	await esperar_libre()
 	verificar(Suelo.region_en(jugador,jugador.global_position)==rama.recinto,"bote directo al Bastión y aparición definida")
-	verificar(incursion.centinelas.size()==2 and current_scene.get_node("UltimaMarea")._rivales.is_empty(),"dos patrullas opcionales; Capitán espera encontrar al jefe")
+	verificar(incursion.centinelas.size()==3 and current_scene.get_node("UltimaMarea")._rivales.is_empty(),"tres patrullas opcionales; Capitán espera encontrar al jefe")
+	var prueba_atago := PhysicsRayQueryParameters3D.create(rama.recinto.to_global(Vector3(-20,1.8,11)),rama.recinto.to_global(Vector3(18,1.8,11)),1)
+	verificar(not jugador.get_world_3d().direct_space_state.intersect_ray(prueba_atago).is_empty(),"el antiguo atajo sur está cerrado por acopios físicos")
 	incursion._gracia = 999
 	var vigia: CharacterBody3D = incursion.centinelas[0]
 	vigia.ruta_de_patrulla.clear()
@@ -159,13 +163,25 @@ func correr() -> void:
 		c.restablecer_sospecha()
 	incursion._gracia = 0
 	await cerca(Vector3(-22,1.4,8))
-	if not await caminar(Vector3(-20,1.3,11),"ruta de sigilo: desembarco a primera cobertura"): terminar(); return
-	if not await caminar(Vector3(18,1.3,10),"ruta de sigilo: coberturas hasta el patio"): terminar(); return
+	if not await caminar(Vector3(-20,1.3,11),"sigilo: cobertura de desembarco"): terminar(); return
+	if not await caminar(Vector3(-20,1.3,-10),"sigilo: rodear el primer acopio por el norte"): terminar(); return
+	var primero: CharacterBody3D = incursion.centinelas[0]
+	var fin := Time.get_ticks_msec()+20000
+	while (primero.velocity.z<.3 or primero.position.z<-2.5) and Time.get_ticks_msec()<fin:await physics_frame
+	verificar(Time.get_ticks_msec()<fin,"esperar al primer vigía abre el cruce norte")
+	if not await caminar(Vector3(-3.2,1.3,-10),"sigilo: cruzar detrás del primer vigía"): terminar(); return
 	var segundo: CharacterBody3D = incursion.centinelas[1]
-	var fin := Time.get_ticks_msec()+12000
-	while (segundo.velocity.x>-.3 or (-segundo._modelo.global_basis.z).dot(Vector3.LEFT)<.9) and Time.get_ticks_msec()<fin and not interfaz.combate.visible: await physics_frame
-	verificar(Time.get_ticks_msec()<fin and not interfaz.combate.visible,"esperar el giro de la patrulla abre una ventana de paso")
-	if not await caminar(Vector3(18,1.3,-2.9),"ruta de sigilo: llegar al jefe sin ser descubierto"): terminar(); return
+	fin = Time.get_ticks_msec()+20000
+	while (segundo.velocity.x<.3 or segundo.position.x>5 or (-segundo._modelo.global_basis.z).dot(Vector3.RIGHT)<.95) and Time.get_ticks_msec()<fin:await physics_frame
+	if not await caminar(Vector3(-3.2,1.3,6.5),"sigilo: buscar el corredor entre acopios"): terminar(); return
+	if not await caminar(Vector3(11,1.3,6.5),"sigilo: cobertura baja evita al segundo vigía"): terminar(); return
+	var tercero: CharacterBody3D = incursion.centinelas[2]
+	fin = Time.get_ticks_msec()+24000
+	while (tercero.velocity.z>-.3 or tercero.position.z<4 or (-tercero._modelo.global_basis.z).dot(Vector3.FORWARD)<.95) and Time.get_ticks_msec()<fin:await physics_frame
+	if not await caminar(Vector3(17,1.3,6.5),"sigilo: avanzar cuando gira el vigía del cautiverio"): terminar(); return
+	fin = Time.get_ticks_msec()+24000
+	while (tercero.velocity.z>-.3 or tercero.position.z> -5) and Time.get_ticks_msec()<fin:await physics_frame
+	if not await caminar(Vector3(18,1.3,-2.9),"sigilo: seguir el giro y llegar al jefe sin combatir"): terminar(); return
 	verificar(incursion.bajas.is_empty() and gestor.avance_de(RESCATE)==0,"sigilo permite omitir todos los combates de patrulla")
 	await tecla()
 	verificar(interfaz.dialogo.abierto and gestor.contado(RESCATE,&"liberar"),"E encuentra al jefe dentro del mismo recinto")
@@ -233,18 +249,18 @@ func probar_descubrimiento_y_carga() -> void:
 	while not interfaz.combate.visible and Time.get_ticks_msec()<fin: await process_frame
 	verificar(interfaz.combate.visible and incursion._combatiendo,"exposición sostenida inicia combate aunque no use agresión por nivel")
 	await ganar()
-	verificar(&"Soldado01" in incursion.bajas and incursion.centinelas.size()==1,"victoria retira al vigía y permite continuar el sigilo")
+	verificar(&"Soldado01" in incursion.bajas and incursion.centinelas.size()==2,"victoria retira al vigía y permite continuar el sigilo")
 	var vida := int(jugador.pv_actuales)
 	var exp: Dictionary = jugador.progreso.a_diccionario()
 	verificar(guardado.guardar() and guardado.cargar(),"guardar y continuar después de ser descubierto")
 	await scene_changed
 	await fisica(35)
 	enlazar()
-	verificar(&"Soldado01" in incursion.bajas and incursion.centinelas.size()==1 and jugador.pv_actuales==vida,"continuar conserva baja única y PV")
+	verificar(&"Soldado01" in incursion.bajas and incursion.centinelas.size()==2 and jugador.pv_actuales==vida,"continuar conserva baja única y PV")
 	verificar(jugador.progreso.a_diccionario()==exp,"continuar no vuelve a premiar al vigía")
-	call_group("manadas","reponer_tras_descanso")
+	call_group("manadas","_physics_process",180.0)
 	await fisica()
-	verificar(incursion.centinelas.size()==1,"reponer fauna por descanso no resucita vigías de misión")
+	verificar(incursion.centinelas.size()==2,"vencer las cuentas de fauna no resucita vigías de misión")
 	await probar_guardado_anterior()
 
 func probar_guardado_anterior() -> void:

@@ -19,13 +19,26 @@ tamano = Vector3(4.2,1.9,2.0)
 [node name="Fondo" parent="Coberturas" instance=ExtResource("cobertura")]
 position = Vector3(14,2.2,-10.5)
 tamano = Vector3(5,1.9,2.4)
+[node name="AcopioSur" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(-7,2.85,8.5)
+tamano = Vector3(1.2,3.2,13)
+[node name="AcopioNorte" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(8,2.85,-8.5)
+tamano = Vector3(1.2,3.2,13)
+[node name="EsperaDelPatio" parent="Coberturas" instance=ExtResource("cobertura")]
+position = Vector3(14,2.2,4.5)
+tamano = Vector3(2.5,1.9,2.4)
 [node name="Puestos" type="Node3D" parent="."]
 [node name="Soldado01" type="Marker3D" parent="Puestos"]
 position = Vector3(-11,1.3,3)
 script = ExtResource("puesto")
 ruta = Array[Vector3]([Vector3(-11,1.3,3),Vector3(-11,1.3,-6)])
 [node name="Soldado02" type="Marker3D" parent="Puestos"]
-position = Vector3(3,1.3,-5)
+position = Vector3(3,1.3,1.5)
 rotation_degrees = Vector3(0,-90,0)
 script = ExtResource("puesto")
-ruta = Array[Vector3]([Vector3(3,1.3,-5),Vector3(11,1.3,-5)])
+ruta = Array[Vector3]([Vector3(3,1.3,1.5),Vector3(11,1.3,1.5)])
+[node name="Soldado03" type="Marker3D" parent="Puestos"]
+position = Vector3(21,1.3,7)
+script = ExtResource("puesto")
+ruta = Array[Vector3]([Vector3(21,1.3,7),Vector3(21,1.3,-9)])

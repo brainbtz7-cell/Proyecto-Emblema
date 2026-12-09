@@ -100,7 +100,7 @@ func _paso_hacia_albor(p: Vector2,h: float,detalle: float) -> float:
 	return lerpf(h,minf(subida,bajada)+detalle*.04,1-smoothstep(3,10,medida.x))
 
 func _cayo(punto: Vector2, detalle: float) -> float:
-	var forma := ((punto - TRAZADO.CAYO) / Vector2(11.0, 7.5)).length() + detalle * 0.08
+	var forma := ((punto - TRAZADO.CAYO) / TRAZADO.EXTENSION_CAYO).length() + detalle * 0.08
 	if forma > 1.25:
 		return -10.0
 	var tierra := 1.0 - smoothstep(0.55, 1.0, forma)

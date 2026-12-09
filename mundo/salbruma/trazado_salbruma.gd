@@ -20,6 +20,8 @@ const PUERTO_ALBOR := Vector2(0,-142)
 const RECINTO_ALBOR := Rect2(-38,-161,72,38)
 ## Cayo de Salcristal: isla en el río, separada de las orillas, del lado de Salbruma.
 const CAYO := Vector2(20,-103)
+## Semiejes de la isla ampliada; permanece separada de las dos orillas del río.
+const EXTENSION_CAYO := Vector2(14.5,10.0)
 const MUELLE_ALBOR := Vector2(26,-134)
 const MUELLE_CAYO := Vector2(18,-110)
 const RECONOCIMIENTO_JUNCO := Vector2(74, 14)
@@ -96,7 +98,7 @@ static func distancia_a_tramo(punto: Vector2, tramo: Array[Vector2]) -> float:
 ## Comparte la ubicación mostrada por el mapa y las arenas.
 static func nombre_en(posicion: Vector2, radio_albor := 28.0, margen_faros := 24.0) -> String:
 	if en_refugio(posicion): return NOMBRES_ETAPAS[etapa_en(posicion)]
-	if ((posicion - CAYO) / Vector2(15.0, 11.0)).length_squared() < 1.0:
+	if ((posicion - CAYO) / (EXTENSION_CAYO+Vector2(2,2))).length_squared() < 1.0:
 		return "Cayo de Salcristal"
 	if posicion.x < -38 and posicion.y < -151:
 		return "Paso de los Vientos" if posicion.x < -132 else "Praderas de Piedra"

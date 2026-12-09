@@ -196,7 +196,7 @@ func probar_mundo() -> void:
 	verificar(cargado.size()==6,"continuar conserva las dos bajas")
 	verificar(cargado.keys().all(func(clave: String) -> bool:return cargado[clave]==inicial[clave]),"cada punto conserva su diseño al continuar")
 	# Misma operación de reposición que llama la taberna; su flujo E se prueba en las regresiones.
-	grupo.reponer_tras_descanso()
+	grupo._physics_process(180.0)
 	await fisica(10)
 	verificar(reparto()==inicial,"reposiciones conservan los ocho diseños sin duplicados")
 	verificar(encargos.avance_de(mermar)==2,"descanso no duplica avance")

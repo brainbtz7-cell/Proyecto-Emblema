@@ -1,5 +1,7 @@
 # Pueblos completos y continuidad gráfica de la costa
 
+**Actualización vigente · 09/12/2026:** Albor gana 16 % de separación en X y 12 % en Z, sin nuevas viviendas ni cambios de tamaño de modelos. Suelo, vecinos, conexiones, vista y guardado se adaptan juntos. El ayuntamiento tiene techo completo con corte solo al entrar. El descanso cura y la fauna reaparece mediante cuentas individuales de 180 segundos. Ver [CORRECCIONES_COSTERAS_20261209.md](CORRECCIONES_COSTERAS_20261209.md).
+
 04/12/2026 · Godot 4.7.2 / Forward+.
 
 Corrección posterior vigente: CONTINUIDAD_RIBERAS_Y_BASTION.md. Tierra continua hasta los muelles, río con ribera opuesta, vista de regreso a Bajíos y accesos sin arcos. Sustituye la presentación insular y los marcos de la primera entrega.

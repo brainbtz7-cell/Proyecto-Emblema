@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Correcciones costeras y sigilo · 09/12/2026
+
+Cayo ampliado, siete Krabchio reales y cuentas de fauna independientes de 180 segundos, persistentes y pausables; descansar conserva la curación pero no repone. Marcas amarillas de objetivo activo. Albor con 16 % más de separación en X y 12 % en Z, sin escalar/sumar casas, suelo/conexiones/vista compartidos y techo del ayuntamiento con corte por entrada. Revisión geográfica 7 conserva las partidas anteriores. Bastión con tres patrullas opcionales, acopios que cierran el atajo y coberturas de espera; mismo rescate/Capitán y regreso. Guía CORRECCIONES_COSTERAS_20261209.md. Verificado: fauna 49, pueblos 41, sigilo 57 y compatibilidad Riscabruna 80, todas sin fallos; las siete entregas de Albor se recorrieron con combates/interacciones y cinco capturas revisadas. Importación limpia. QA-03 permanece en algunos ensayos históricos.
+
+Sicario: ficha y combate propios, visual genérico pendiente. Próximo bloque solicitado: personalidad de habitantes/La Voz con viñetas estáticas de diálogo y elecciones puntuales; no confundir con cambiar el arte 3D al estilo cómic descartado. La narrativa de catorce encargos de Riscabruna sigue pendiente.
+
 ## Riscabruna integrada en la aventura · 09/12/2026
 
 Por pedido del creador, la aventura habitual sustituye los cuatro sectores visuales anteriores por Carga y Oficios / Canteros y Anclajes: 28 edificios, diez interiores, calzada y recintos aprobados. Reutiliza los siete habitantes originales y la taberna/descanso; mantiene rutas de nodo para misiones y todo el frente minero. No se instancia el controlador de revisión que desactiva el guardado. Perfil visual regional, plano y brújula usan los distritos reales.

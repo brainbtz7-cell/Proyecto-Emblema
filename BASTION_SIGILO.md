@@ -1,5 +1,7 @@
 # Bastión compacto: infiltración y rescate
 
+**Dificultad vigente · 09/12/2026:** tres patrullas opcionales y ocho coberturas; acopios altos cierran el antiguo atajo recto y dejan un recorrido con esperas protegidas. Conserva sospecha/detección, duelos, Jefe, Capitán y regreso en una incursión. Las dos patrullas/cinco coberturas citadas abajo son el antecedente sustituido. Fauna por timer; descansar ya no la repone. Guía y pruebas: [CORRECCIONES_COSTERAS_20261209.md](CORRECCIONES_COSTERAS_20261209.md).
+
 03/12/2026. Pedido y confirmaciones del creador: **una sola incursión**, bote directo desde Junco, sigilo hasta el Jefe Pesquero, Capitán en ese mismo lugar y regreso juntos al pueblo. Se conservan los siete encargos. Sustituye las dos visitas y los nueve recintos del ramal anterior. Caleta y Campamento quedan reservados para contenido propio; sus fuentes no se destruyen ni se modifica el Documento Maestro.
 
 ## Acabado posterior · 04/12/2026

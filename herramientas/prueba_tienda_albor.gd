@@ -121,7 +121,7 @@ func correr() -> void:
 	await create_timer(.25).timeout
 	await continuar()
 	verificar(jugador.monedero.saldo==2 and jugador.consumibles.cantidad(ID)==2 and mercader.comercio.existencias[ID]==0,"continuar conserva gasto, curativo usado y tienda agotada")
-	call_group("manadas","reponer_tras_descanso")
+	call_group("manadas","_physics_process",180.0)
 	jugador.recuperar_vida()
 	await cuadros()
 	verificar(mercader.comercio.existencias[ID]==0 and jugador.monedero.saldo==2,"descanso no repone stock ni dinero")
