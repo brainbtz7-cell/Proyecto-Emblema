@@ -1,0 +1,62 @@
+{
+  "autor": "Geometría y texturas originales de Proyecto Emblema",
+  "semilla": 9122026,
+  "direccion": "Inspiración romana adaptada a ciudad caprina minera, autorizada el 09/12/2026",
+  "alcance": "Tres fachadas de estudio aisladas; sin modelos externos, nuevos NPC, misiones o interiores definitivos.",
+  "modelos": [
+    {
+      "modelo": "ViviendaCantera",
+      "partes": [
+        "Basamento",
+        "Cubierta",
+        "Galeria",
+        "Muros",
+        "PiedraYCarpinteria",
+        "Utileria"
+      ],
+      "poligonos_fuente": 4051,
+      "dimensiones_propuestas": {
+        "ancho": 8.4,
+        "fondo": 6.6,
+        "muro": 4.25,
+        "subida_techo": 2.0
+      }
+    },
+    {
+      "modelo": "TallerDePiedra",
+      "partes": [
+        "Basamento.001",
+        "Cubierta.001",
+        "Galeria.001",
+        "Muros.001",
+        "PiedraYCarpinteria.001",
+        "Utileria.001"
+      ],
+      "poligonos_fuente": 5475,
+      "dimensiones_propuestas": {
+        "ancho": 11.2,
+        "fondo": 8.0,
+        "muro": 4.1,
+        "subida_techo": 1.9
+      }
+    },
+    {
+      "modelo": "CasaCivica",
+      "partes": [
+        "Basamento.002",
+        "Cubierta.002",
+        "Galeria.002",
+        "Muros.002",
+        "PiedraYCarpinteria.002",
+        "Utileria.002"
+      ],
+      "poligonos_fuente": 7712,
+      "dimensiones_propuestas": {
+        "ancho": 14.0,
+        "fondo": 9.0,
+        "muro": 5.35,
+        "subida_techo": 2.3
+      }
+    }
+  ]
+}

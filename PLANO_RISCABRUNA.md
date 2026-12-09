@@ -34,6 +34,8 @@ V3 reserva una reunión pública frente a la casa del jefe. Allí se ve al compa
 
 Ciudad caprina minera y comercial, próspera pero sobria. Bases y muros de piedra gris cálida; madera oscura en portones y galerías; cubiertas de laja/pizarra; lana, lino y cuero en talleres y toldos. Viviendas, talleres y edificios cívicos deben tener fachadas distintas. La taberna conserva su señal reconocible, adaptada a esta arquitectura.
 
+Actualización autorizada después de aprobar este plano (09/12): explorar inspiración romana adaptada, con revoque marfil, piedra cálida, arcos, galerías y tejas de terracota apagada. Sustituye la pizarra como cubierta predominante de esta propuesta; se conserva la distribución. Los techos grises del dibujo son una clave gráfica, no la paleta final. Primera biblioteca independiente de tres fachadas en [FACHADAS_RISCABRUNA.md](FACHADAS_RISCABRUNA.md).
+
 Los bordes del dibujo representan terrazas rocosas y contenciones, no una muralla militar continua. En 3D sus siluetas deben ser irregulares y combinar afloramientos, taludes y vegetación de montaña contenida. Los patios reciben bancos de trabajo, piedra cortada, cestas y ropa tendida. Se reservan claros alrededor de puertas y escenas; los objetos pequeños no deben invadir las calles ni ocultar al personaje.
 
 El verde de fondo en B es una clave del plano para distinguir la terraza, no una orden de hacer toda la plaza de césped. Suelo firme mineral, adoquines irregulares en zonas cívicas y hierba solo en bordes/grietas. No importar techos de paja o un paisaje costero para agrandar Junco con otro nombre.

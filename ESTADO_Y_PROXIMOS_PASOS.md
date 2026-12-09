@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Riscabruna: tres fachadas de inspiración romana · 09/12/2026
+
+El creador acepta el plano y autoriza empezar por vivienda, taller y edificio cívico con inspiración romana adaptada a la ciudad caprina minera. Conserva el acabado 3D actual. Muestra independiente Ver_Fachadas_Riscabruna.cmd, sin editor/depurador: materiales mates, piedra cálida/revoque marfil/madera oscura/teja, arcos geométricos, porches y utilería. Guía FACHADAS_RISCABRUNA.md; GLB/escenas en mundo/riscabruna_muestra y fuente Blender/generador originales conservados.
+
+Cuatro capturas reales revisadas y acceso /comprobar correcto; importación y render final sin ERROR/WARNING. Regresiones de movimiento/agua y encargo sin ventana y con perfiles separados. Soportes de cubierta opacos evitan puntos de luz por juntas; colores de texturas corregidos. Visor sin partida JSON. Sin escenas de aventura, project.godot, modelos de personajes, misiones o fuentes canónicas cambiadas; nada publicado a GitHub.
+
+Siguiente paso: revisar fachadas y construir maqueta según el plano aprobado, adaptando huellas, patios y rampas. Las escenas de muestra todavía no son edificios transitables: faltan colisiones, puertas, interiores y servicios, que deben reutilizar los sistemas actuales. No extender automáticamente la biblioteca a toda la ciudad antes de evaluar esa integración.
+
 ## Riscabruna: plano espacial 0.1 · 09/12/2026
 
 El creador acepta la visión narrativa 0.2 y solicita avanzar con un plano. Preparados plano general y dos ampliaciones en arte_diseno/riscabruna, con guía PLANO_RISCABRUNA.md y fuente editable JSON/Python/PowerShell. Propuesta de 28 edificios y diez interiores, plazas de carga/oficios y alta, viviendas, rampas y escenas V1–3 para el compañero/La Voz. No se construyó aún en la aventura.

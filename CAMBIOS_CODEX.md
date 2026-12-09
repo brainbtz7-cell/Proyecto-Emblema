@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Biblioteca inicial de fachadas romanas para Riscabruna
+
+Tras aprobar el plano, el creador autoriza una muestra de tres fachadas con inspiración romana adaptada, conservando acabado actual y ciudad caprina minera. Vivienda con porche, taller con carga/chimenea y casa cívica con galería de tres arcos. Geometría/texturas originales, materiales mates, fuente Blender y generador incluidos; basamento, muros, cubierta, galería, carpintería y utilería separados. Sin assets externos. Cubiertas con soporte opaco y color sRGB explícito, corrigiendo puntos de luz y contraste incorrecto entre tejas de las primeras capturas.
+
+Visor independiente Ver_Fachadas_Riscabruna.cmd, cuatro encuadres, giro/zoom y captura automática; perfil propio sin JSON de partida. GLB/escenas en mundo/riscabruna_muestra, guía FACHADAS_RISCABRUNA.md, cuatro PNG revisados en arte_diseno/riscabruna/fachadas. arte_diseno/.gdignore evita importar documentación como assets del juego. Acceso /comprobar, importación y render final correctos sin ERROR/WARNING de Godot. Regresiones existentes de movimiento/agua y encargo sin ventana y con perfiles separados. Sin editor/depurador visible, fuentes canónicas, project.godot, escenas de aventura o personajes cambiados; sin publicación remota. Interiores transitables, colisiones, puertas/servicios y maqueta de ciudad todavía pendientes.
+
 ## 09/12/2026 · Plano de Riscabruna en dos mitades
 
 Por aprobación de la dirección narrativa 0.2 y pedido de un plano: propuesta espacial 0.1 con planta general y ampliaciones de Carga y Oficios / Canteros y Anclajes, edificios numerados y leyendas, diez interiores entre 28 edificios, plazas, puertas, escenas V1–3, cotas y recorridos. PLANO_RISCABRUNA.md explica arquitectura caprina, usos y límites de la propuesta; fuente editable en herramientas/diseno y arte_diseno/riscabruna.
