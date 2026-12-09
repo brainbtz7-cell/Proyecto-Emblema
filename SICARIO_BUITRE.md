@@ -10,6 +10,14 @@ Túnica gris azulada y plumaje pardo, con el mismo acabado mate de los vecinos. 
 
 El sicario real usa `figura_del_sicario`, exportada en `IntrigaAlbor`, que apunta a `personajes/modelos/sicario/sicario_buitre.tscn`. La figura comparte el contrato `FiguraHabitante`: respiración, mirada, marcha y parpadeo; la arena duplica este mismo modelo. Sigue apareciendo después de examinar al testigo en el Cayo y su derrota sigue siendo única. Las partidas no se reinician para volver a mostrar un enemigo ya vencido.
 
+## Cómo probarlo en la aventura
+
+Abrir `Jugar_Proyecto_Emblema.cmd`, en la carpeta Emblema, y elegir **Continuar**. El menú habitual carga `mundo/salbruma/salbruma.tscn`, donde está integrado el modelo nuevo. Se conserva el requisito de examinar al testigo del Cayo y la derrota única del sicario; no hace falta empezar de nuevo.
+
+Para verlo directamente, abrir `Probar_Sicario_Buitre.cmd`, también en Emblema. Inicia esa misma aventura junto al sicario, con los encargos previos preparados y el cuerpo ya examinado. **E** inicia el encuentro normal. Usa `Codex/EnsayoSicario/perfil` como perfil aparte, progreso temporal y guardado automático desactivado. No reemplaza la partida habitual. Puede recorrerse el resto del mundo; este acceso no es una escena de combate aislada.
+
+El lanzador del repositorio admite `/comprobar`: importa y arranca en segundo plano, comprueba el modelo real, suelo e interacción, siete Krabchio, Albor, Riscabruna, demora de fauna y patrullas del Bastión. La comprobación y el lanzador principal pasaron sin errores, sin abrir editor o debugger visibles. Los registros quedan en `Codex/EnsayoSicario` y `Codex/RegistrosLanzador`, respectivamente.
+
 ## Fuente y edición
 
 - Fuente editable: `arte_fuente/sicario_buitre/Sicario_Buitre.blend`.

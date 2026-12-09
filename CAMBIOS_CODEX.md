@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Aventura principal verificada y acceso directo al sicario
+
+Confirmada la integración existente desde el menú habitual: Salbruma contiene el sicario buitre, costa ampliada, siete Krabchio, fauna temporizada, Albor espaciado con cubierta y Bastión reforzado. Sin sustituir escenas o reiniciar la partida. Añadido Probar_Sicario_Buitre.cmd y su entrada herramientas/ensayo_sicario_buitre.gd: abre la escena real junto al rival con requisitos previos preparados, perfil separado y progreso temporal. E usa la interacción y combate vigentes; el lanzador habitual sigue conservando la partida normal.
+
+Lanzador principal /comprobar y acceso nuevo /comprobar correctos, sin errores: figura articulada, interacción a mano, suelo, siete Krabchio, Albor/Riscabruna, demora de 180 segundos y tres puestos del Bastión. Sin editor/depurador visibles, assets externos, cambios al Maestro o publicación remota. Documentado el acceso; las viñetas y catorce encargos de Riscabruna siguen pendientes.
+
 ## 09/12/2026 · Sicario con rostro de buitre
 
 Por pedido explícito: modelo propio en el estilo de habitantes de Junco/Albor. Conserva cuerpo y prendas del civil gris, sobre copia independiente; nueva cabeza/cuello desnudos, cráneo con volumen orbital, pico ganchudo, ojos ámbar estrechos bajo arcos óseos y collar de plumas. Paleta parda/gris azulada. Daga acorde a su ficha con dedos cerrados y pesos a ManoDerecho. 21 huesos/21 mallas/9.379 vértices, sin vértices sin peso; no se sobrescribe la fuente civil ni se reconstruye el pueblo. Procedencia, parámetros artísticos y Blender incluidos, sin referencia gráfica nueva fingida o assets externos.

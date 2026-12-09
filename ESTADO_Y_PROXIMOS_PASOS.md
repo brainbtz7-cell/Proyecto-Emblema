@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Acceso a la aventura y prueba del sicario · 09/12/2026
+
+Verificados el lanzador habitual y el menú principal: Continuar utiliza la aventura con sicario buitre y las correcciones recientes ya integradas. Añadido `Probar_Sicario_Buitre.cmd`, disponible también en la carpeta Emblema, para abrir la misma Salbruma junto al rival con un perfil aparte y progreso temporal. El cuerpo aparece ya examinado; E inicia el combate normal. No se reinician partidas ni bajas únicas. Comprobación de arranque, figura, suelo, interacción y elementos recientes sin errores. Guía SICARIO_BUITRE.md. La cadena de catorce encargos y las viñetas siguen pendientes, fuera de esta comprobación de integración.
+
 ## Sicario buitre integrado · 09/12/2026
 
 Pedido explícito del creador: cara de buitre, mirada amenazante y el estilo de los vecinos costeros. Nueva cabeza/cuello, pico ganchudo, collar y ojos hundidos; cuerpo civil reutilizado sin modificar su fuente, ropa/paleta propia y mano cerrada sobre una daga acorde a su ficha. Misma figura articulada de 21 huesos en exploración y arena; ficha, ubicación, misión y derrota única intactas. Figura reemplazable en IntrigaAlbor. Generador/fuente/procedencia y siete capturas en SICARIO_BUITRE.md; diseño original nuevo, pendiente del juicio artístico del creador.

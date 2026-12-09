@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Para probar la integración · 09/12/2026:** abrir `Jugar_Proyecto_Emblema.cmd` en la carpeta Emblema y elegir **Continuar**. El sicario buitre, los cambios costeros, Albor y el Bastión están en esa aventura. `Probar_Sicario_Buitre.cmd` abre la misma escena principal junto al encuentro del Cayo, con el testigo ya examinado: pulsar **E**. Usa un perfil separado y progreso temporal; permite revisar al rival aunque ya haya sido derrotado en la partida habitual. No abre editor ni depurador. Detalles en [SICARIO_BUITRE.md](SICARIO_BUITRE.md).
+
 **Sicario buitre · 09/12/2026:** modelo propio integrado en el Cayo y en combate: cabeza/cuello desnudos, pico ganchudo, mirada amenazante, collar de plumas y daga articulada. Conserva cuerpo/estilo costero y las reglas actuales del encuentro. Fuente Blender original y capturas en [SICARIO_BUITRE.md](SICARIO_BUITRE.md); diseño creado a partir del pedido escrito, para revisión artística.
 
 **Costa y sigilo · 09/12/2026:** Cayo ampliado y siete Krabchio físicos; fauna con reaparición individual a los tres minutos, conservada al guardar, sin depender de tabernas. Exclamaciones amarillas para objetivos activos. Albor más espaciado sin casas adicionales y ayuntamiento con cubierta completa. Bastión con tres patrullas y recorrido entre acopios. Continuar conserva la partida mediante revisión geográfica 7. Guía [CORRECCIONES_COSTERAS_20261209.md](CORRECCIONES_COSTERAS_20261209.md). Sicario renovado en el pase posterior; viñetas de personajes/La Voz registradas como siguiente bloque.
