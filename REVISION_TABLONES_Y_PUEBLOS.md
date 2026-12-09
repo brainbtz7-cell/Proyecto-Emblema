@@ -1,5 +1,7 @@
 # Encargos, acompañantes y accesos de pueblos
 
+**Actualización posterior del 09/12:** los dos pedidos del pescador ahora se entregan en el tablón; el Bardo del bosque espera a entregar la primera misión. Contactos concretos, grupos de anuncios/historial, todas las misiones en HUD y nueva acusación/huida del Profeta están detallados en [FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md](FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md). Las descripciones siguientes conservan el antecedente de implementación y ceden ante ese cambio.
+
 09/12/2026. Cambios autorizados en el chat, sobre la aventura principal de Salbruma. No se reconstruyen clases, combate, misiones ni modelos aprobados. No hay assets o paquetes externos nuevos.
 
 ## Cómo probar

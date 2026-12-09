@@ -9,6 +9,7 @@ const POLVO := preload("res://efectos/polvo.tscn")
 @export var sitio := ""
 
 var _lista := false
+var _marca: Sprite3D
 
 @onready var _zona: Interactuable = $Interactuable
 @onready var _senal: Label3D = $Senal
@@ -20,6 +21,15 @@ var _lista := false
 
 func _ready() -> void:
 	add_to_group(&"defensas_de_junco")
+	_marca = Sprite3D.new()
+	_marca.name = "ObjetivoPendiente"
+	_marca.texture = preload("res://personajes/globo_de_encargo.svg")
+	_marca.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_marca.pixel_size = .028
+	_marca.position.y = 2.5
+	_marca.modulate = Color("f3d15f")
+	_marca.hide()
+	add_child(_marca)
 	_senal.text = "◇  " + sitio
 	_zona.disponible = false
 	_zona.usado.connect(_levantar)
@@ -48,6 +58,7 @@ func _actualizar(animar := true) -> void:
 	var hecha := Encargos.contado(ENCARGO, clave)
 	_zona.disponible = clave != &"" and not hecha and Encargos.estado_de(ENCARGO) == Encargos.Estado.ACTIVO
 	_senal.visible = pendiente()
+	_marca.visible = pendiente()
 	if not hecha or _barrera.visible:
 		return
 

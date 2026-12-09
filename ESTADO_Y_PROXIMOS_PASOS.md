@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Flujo de encargos y acusación del Profeta · 09/12/2026
+
+Aplicadas las nueve correcciones del creador: Poción de curación con ID/efecto intactos; pescador orienta al tablón y ambos pedidos se aceptan/entregan allí, con premios únicos. Bardo del bosque espera la primera entrega efectiva. Contactos específicos, tablón con exclamación solo por ofertas aún sin tomar, señales amarillas de acopios pendientes, grupos de pendientes/historial y todos los activos en HUD.
+
+Regreso con la nota: desembarco físico, Profeta y tres habitantes, viñeta con referencia aprobada, carrera guiada usando al jugador real hasta el límite de Albor, fundido existente y control en el sendero. Fase/ruta persistentes con carga real durante la carrera; sin repetir acusación ni alterar el resto de la investigación. 40 comprobaciones específicas y 34 de Bardo sin fallos. Guía, archivos y evidencia en FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md. Sin depurador visible, assets externos, clases, escenas grandes, Maestro o remotos alterados.
+
 ## Tablones, acompañante y accesos · 09/12/2026
 
 Integrado el reparto aprobado de anuncios/contactos en Junco, Albor y ambos distritos de Riscabruna. Tablones con lista/historial local y requisitos actuales; consultas previas persistentes sin activar prematuramente objetivos; entregas en los NPC actuales y eventos narrativos conservados. La Voz sigue privada y el hito de llegada a Riscabruna se completa sin buscar un cuerpo. Bardo reclutado en HUD, sin seguimiento físico o E; canciones desde Tab → Compañeros, retrato aprobado en sus diálogos y encuentros previos conservados. Primera presentación con retrato, no viñetas narrativas completas.

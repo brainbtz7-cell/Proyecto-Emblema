@@ -13,6 +13,7 @@ extends PanelContainer
 
 const LOMOS := preload("res://encargos/puerto_junco_pescador_lomos.tres")
 
+var _adicionales: VBoxContainer
 var _primer_paso := ""
 var _indicacion_vista := ""
 var _tiempo_de_indicacion := 0.0
@@ -28,6 +29,10 @@ var _salida_de_indicacion: Tween
 
 
 func _ready() -> void:
+	_adicionales = VBoxContainer.new()
+	_adicionales.name = "OtrosEncargosActivos"
+	_adicionales.add_theme_constant_override("separation",6)
+	$Columna.add_child(_adicionales)
 	custom_minimum_size.x = ancho
 	size.x = ancho
 	minimum_size_changed.connect(_ajustar_alto.call_deferred)
@@ -68,7 +73,13 @@ func _actualizar() -> void:
 			elegido = encargo
 	_titulo.visible = elegido != null
 	_objetivo.visible = elegido != null
-	_otros.visible = abiertos.size() > 1
+	_otros.visible = false
+	for hijo in _adicionales.get_children():
+		_adicionales.remove_child(hijo)
+		hijo.queue_free()
+	for encargo: Encargo in abiertos:
+		if encargo==elegido:continue
+		_agregar_fila(encargo)
 	_otros.text = "+%d en el diario" % (abiertos.size() - 1)
 	theme_type_variation = &"PanelSeguimientoDeLaVoz" if elegido and elegido.de_la_voz else &"PanelSeguimiento"
 	var indicacion := ""
@@ -90,7 +101,7 @@ func _actualizar() -> void:
 		_progreso.hide()
 		indicacion = _primer_paso
 		if _primer_paso.is_empty() and Encargos.estado_de(LOMOS) == Encargos.Estado.DISPONIBLE:
-			indicacion = "Hablá con el pescador para empezar."
+			indicacion = "El pescador puede orientarte. Consultá el tablón de la plaza de Junco para aceptar y entregar sus pedidos."
 	_mostrar_indicacion(indicacion)
 	_ajustar_alto.call_deferred()
 
@@ -126,3 +137,20 @@ func _actualizar_presencia() -> void:
 ## No reiniciar el ancho: lo angosta y deja una altura antigua de muchas líneas.
 func _ajustar_alto() -> void:
 	size.y = get_combined_minimum_size().y
+
+func _agregar_fila(encargo: Encargo) -> void:
+	var fila := VBoxContainer.new()
+	fila.name = String(encargo.id)
+	fila.add_child(HSeparator.new())
+	var titulo := Label.new()
+	titulo.text = encargo.titulo
+	titulo.add_theme_font_size_override("font_size",16)
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	titulo.theme_type_variation = &"EnfasisDeLaVoz" if encargo.de_la_voz else &"Enfasis"
+	fila.add_child(titulo)
+	var objetivo := Label.new()
+	objetivo.add_theme_font_size_override("font_size",14)
+	objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	objetivo.text = encargo.texto_de_entrega() if Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO else "%s · %d/%d"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad]
+	fila.add_child(objetivo)
+	_adicionales.add_child(fila)

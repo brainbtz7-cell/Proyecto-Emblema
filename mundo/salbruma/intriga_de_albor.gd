@@ -58,6 +58,7 @@ var _habitantes: Array[DadorDeEncargos] = []
 var _paso: StaticBody3D
 var _sicario: CriaturaDePrueba
 var _profeta: CriaturaDePrueba
+var acusacion: Node3D
 var _tramitando := false
 var _resolviendo := false
 var _acompanaba := false
@@ -112,6 +113,10 @@ func _ready() -> void:
 	for i in 3:
 		var sitio := Vector2(PATIO.x + MEDIO_PATIO.x + 1.9, PATIO.y + 1.6 * (i - 1))
 		_bloqueadores.append(_persona("Entrada%d" % i, "Habitante de la entrada", sitio))
+	acusacion = preload("res://mundo/salbruma/acusacion_y_huida_albor.gd").new()
+	acusacion.name = "AcusacionYHuida"
+	acusacion.intriga = self
+	add_child(acusacion)
 	Encargos.cambiado.connect(_actualizar)
 	_actualizar()
 
@@ -168,7 +173,7 @@ func _physics_process(delta: float) -> void:
 	var ciudad := _mundo.get_node("Albor")
 	if ciudad.contiene(_jugador.global_position):posicion -= Vector2(ciudad.desplazamiento.x,ciudad.desplazamiento.z)
 	if _mundo.get_node("Junco").contiene(_jugador.global_position):posicion = TrazadoSalbruma.PUERTO
-	if not _contado(TESTIGO, &"acusacion") and posicion.distance_to(TrazadoSalbruma.PUERTO_ALBOR) < 16.0:
+	if not _contado(TESTIGO, &"acusacion") and ciudad.preparada and ciudad.contiene(_jugador.global_position):
 		_acusar.call_deferred()
 	elif _contado(TESTIGO, &"acusacion") and posicion.distance_to(TrazadoSalbruma.PUERTO) < 18.0:
 		Encargos.contar(TESTIGO.clave_de_conteo, &"junco")
@@ -226,9 +231,7 @@ func _acusar() -> void:
 	if _tramitando:
 		return
 	_tramitando = true
-	await Interfaz.dialogo.decir("Habitante de Albor", "El profeta te acusa de haber asesinado al vecino. ¡Tenés que irte!")
-	Encargos.contar(TESTIGO.clave_de_conteo, &"acusacion")
-	Interfaz.dialogo.cerrar()
+	await acusacion.ejecutar()
 	_tramitando = false
 
 

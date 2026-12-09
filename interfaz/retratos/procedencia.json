@@ -3,5 +3,11 @@
   "fuente_existente": "arte_fuente/profeta_y_bardo/referencias/bardo.png",
   "uso": "Retrato de interfaz y diálogos mediante AtlasTexture; imagen original sin modificaciones",
   "recurso_de_recorte": "interfaz/retrato_bardo.tres",
-  "assets_externos_nuevos": false
+  "assets_externos_nuevos": false,
+  "profeta": {
+    "fuente_existente": "arte_fuente/profeta_y_bardo/referencias/profeta.png",
+    "copia_sin_modificar": "interfaz/retratos/profeta_aprobado.png",
+    "recurso_de_recorte": "interfaz/retrato_profeta.tres",
+    "uso": "Viñeta de acusación y diálogos del Profeta, diseño aprobado por el creador"
+  }
 }

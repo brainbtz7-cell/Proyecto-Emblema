@@ -22,7 +22,11 @@ func _actualizar() -> void:
 	if _zona==null:return
 	_zona.disponible = is_visible_in_tree()
 	_zona.accion = "Leer tablón"
-	mostrar_marca(_encargo_actual())
+	_globo.hide()
+	for encargo: Encargo in publicaciones():
+		if Encargos.puede_aceptar(encargo) and not Encargos.consulta_pendiente(encargo):
+			mostrar_marca(encargo)
+			break
 
 func _al_hablar(_jugador: Jugador) -> void:
 	Interfaz.abrir_tablon(self)

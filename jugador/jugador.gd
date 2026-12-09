@@ -52,6 +52,9 @@ var _arma_visible: ArmaDelGuerrero
 ## No trepa acantilados al salir del agua.
 @export var altura_maxima_de_orilla := 0.65
 var nadando := false
+## Una secuencia puede guiar la carrera sin simular teclas ni mover el cuerpo por fuera de su física.
+var recorrido_guiado := false
+var destino_guiado := Vector3.ZERO
 
 @export_group("Salto")
 ## Altura máxima del salto, en metros.
@@ -147,10 +150,13 @@ func _physics_process(delta: float) -> void:
 	if libre:
 		entrada = Input.get_vector("mover_izquierda", "mover_derecha", "mover_adelante", "mover_atras")
 	var direccion := Vector3(entrada.x, 0.0, entrada.y).rotated(Vector3.UP, camara.rotation.y)
+	var guiado: bool = recorrido_guiado and not Interfaz.dialogo.abierto and not Interfaz.combate.visible and not Interfaz.en_travesia
+	if guiado:
+		direccion = Vector3(destino_guiado.x-global_position.x,0,destino_guiado.z-global_position.z).normalized()
 	var profundidad := clampf(-global_position.y / 0.90, 0.0, 1.0)
-	var impulso := ritmo_de_carrera if libre and Input.is_action_pressed(&"correr") else 1.0
+	var impulso := ritmo_de_carrera if guiado or (libre and Input.is_action_pressed(&"correr")) else 1.0
 	var velocidad_objetivo := velocidad * lerpf(impulso, ritmo_en_agua, profundidad)
-	var cambio := aceleracion if entrada != Vector2.ZERO else frenado
+	var cambio := aceleracion if direccion.length_squared()>.001 else frenado
 	if not en_el_suelo:
 		cambio *= control_en_el_aire
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z).move_toward(direccion * velocidad_objetivo, cambio * delta)
@@ -158,7 +164,7 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 
 	var velocidad_de_caida := -velocity.y
-	if libre and en_el_suelo and velocity.y<=0:
+	if (libre or guiado) and en_el_suelo and velocity.y<=0:
 		_subir_canto(Vector3(velocity.x,0,velocity.z)*delta)
 	move_and_slide()
 
@@ -173,7 +179,7 @@ func _physics_process(delta: float) -> void:
 	var desplazamiento := get_real_velocity()
 	var rapidez := Vector2(desplazamiento.x, desplazamiento.z).length()
 	var carrera := clampf((rapidez - velocidad) / maxf(0.01, velocidad * (ritmo_de_carrera - 1.0)), 0.0, 1.0)
-	camara.impulso_de_carrera = carrera if libre else 0.0
+	camara.impulso_de_carrera = carrera if libre or guiado else 0.0
 	modelo.animar(delta, velocity, velocidad, is_on_floor(), direccion, carrera)
 
 
@@ -443,3 +449,12 @@ func _subir_canto(movimiento: Vector3) -> void:
 	if subida<.015 or subida>altura_de_escalon:return
 	global_position.y += subida+.002
 	velocity.y = 0
+
+func guiar_hacia(destino: Vector3) -> void:
+	destino_guiado = destino
+	recorrido_guiado = true
+
+func detener_recorrido_guiado() -> void:
+	recorrido_guiado = false
+	velocity.x = 0
+	velocity.z = 0

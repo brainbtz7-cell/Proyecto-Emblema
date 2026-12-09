@@ -151,7 +151,7 @@ func _hablar(nombre: String, encargo: Resource, entregar: bool) -> bool:
 	await _pulsar("interactuar")
 	if habitante.has_method("publicaciones"):
 		if not _verificar(_interfaz.tablon.visible,"Lista de anuncios de "+nombre):return false
-		var indice: int = habitante.publicaciones().find(encargo)
+		var indice: int = _interfaz.tablon._publicaciones.find(encargo)
 		if not _verificar(indice>=0,"Anuncio publicado · "+encargo.titulo):return false
 		_interfaz.tablon._seleccionar(indice)
 		_interfaz.tablon._activar()
@@ -176,13 +176,30 @@ func _viajar(bote: String, llegada: String) -> bool:
 	await _pulsar("interactuar")
 	if not _verificar(_interfaz.en_travesia and not nodo.get_node("Interactuable").disponible, "Travesía bloquea interacciones repetidas"):
 		return false
-	var antes := _jugador.global_position
+	var anterior := _jugador.global_position
+	var punto_de_llegada: Node3D = current_scene.get_node(llegada)
+	var sin_caminar := true
+	var traslados := 0
 	Input.action_press("mover_adelante")
-	await create_timer(0.10).timeout
+	for i in 6:
+		await physics_frame
+		if not _interfaz.en_travesia:break
+		var actual := _jugador.global_position
+		var delta_horizontal := Vector2(actual.x-anterior.x,actual.z-anterior.z).length()
+		# El cambio instantáneo al muelle bajo negro es parte del viaje, no una caminata.
+		if delta_horizontal>.025:
+			var al_destino := Vector2(actual.x-punto_de_llegada.global_position.x,actual.z-punto_de_llegada.global_position.z).length()<.15
+			if delta_horizontal>1 and al_destino and traslados==0:traslados+=1
+			else:sin_caminar=false
+		anterior = actual
 	Input.action_release("mover_adelante")
-	if not _verificar(antes.distance_to(_jugador.global_position) < 0.08, "No camina durante el fundido del bote"):
+	if not _verificar(sin_caminar,"El fundido bloquea caminar y solo permite el traslado al muelle"):
 		return false
 	await create_timer(1.5).timeout
+	if bote=="BoteAAlbor":
+		var testigo: Resource = load("res://encargos/puerto_albor_testigo_silenciado.tres")
+		if _encargos.estado_de(testigo)==1 and _encargos.contado(testigo,&"nota"):
+			return _verificar(current_scene.get_node("IntrigaAlbor/AcusacionYHuida").fase>0,"regreso activa la secuencia del Profeta")
 	var destino: Node3D = current_scene.get_node(llegada)
 	return _verificar(not _interfaz.en_travesia and _jugador.global_position.distance_to(destino.global_position) < 1.0, "Viaje completado · " + bote)
 

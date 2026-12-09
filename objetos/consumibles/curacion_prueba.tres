@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("consumible")
 id = "curacion_prueba"
-nombre = "Consumible de curación"
+nombre = "Poción de curación"
 descripcion = "Se usa durante la exploración, sin superar tu vida máxima."
 curacion = 6

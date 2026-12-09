@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Flujo de encargos y acusación del Profeta · 09/12/2026
+
+Aplicadas las nueve correcciones del creador: Poción de curación con ID/efecto intactos; pescador orienta al tablón y ambos pedidos se aceptan/entregan allí, con premios únicos. Bardo del bosque espera la primera entrega efectiva. Contactos específicos, tablón con exclamación solo por ofertas aún sin tomar, señales amarillas de acopios pendientes, grupos de pendientes/historial y todos los activos en HUD.
+
+Regreso con la nota: desembarco físico, Profeta y tres habitantes, viñeta con referencia aprobada, carrera guiada usando al jugador real hasta el límite de Albor, fundido existente y control en el sendero. Fase/ruta persistentes con carga real durante la carrera; sin repetir acusación ni alterar el resto de la investigación. 40 comprobaciones específicas y 34 de Bardo sin fallos. Guía, archivos y evidencia en FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md. Sin depurador visible, assets externos, clases, escenas grandes, Maestro o remotos alterados.
+
 ## 09/12/2026 · Tablones regionales, compañero en HUD y accesos caminables
 
 Aplicado el reparto aprobado de encargos: anuncios regionales con historial y contactos opcionales/configurables, consultas persistentes antes de activar objetivos, entregas originales y continuación del Capitán sin vuelta obligatoria al pueblo. Dos tablones en Riscabruna comparten estado; sin anticipar el remanente ni publicar La Voz. Echa luz conserva su charla como objetivo y El peso de la verdad cierra en una visita. Textos complementarios de prueba editables.

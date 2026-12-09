@@ -104,12 +104,14 @@ func _correr() -> void:
 		return
 	if not await _viajar("BoteAAlbor", "LlegadaAlbor"):
 		return
-	_colocar(Vector3(-2, 0, -142))
-	await _fisica(10)
 	if not await _esperar(func() -> bool: return _interfaz.dialogo.abierto, "La acusación se presenta al regresar a Albor"):
 		return
 	await _cerrar_dialogo()
 	if not _verificar(_encargos.contado(CADENA_TESTIGO, &"acusacion"), "La acusación queda registrada"):
+		return
+	var limite_huida := Time.get_ticks_msec()+20000
+	while (_interfaz.en_secuencia or _interfaz.en_travesia) and Time.get_ticks_msec()<limite_huida:await physics_frame
+	if not _verificar(current_scene.get_node("IntrigaAlbor/AcusacionYHuida").fase==3 and not _interfaz.en_secuencia,"huida automática termina fuera de Albor"):
 		return
 	_colocar(Vector3(75, 0, 30))
 	await _fisica(15)

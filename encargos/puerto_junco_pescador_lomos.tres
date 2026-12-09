@@ -14,5 +14,7 @@ objetivo = "Lomos de Uscita"
 clave_de_conteo = &"lomo_de_uscita"
 cantidad = 7
 entregar_a = "el pescador"
-cierre = "El pescador te entrega un casco sencillo. Podés equiparlo desde I → Equipo."
+cierre = "Recibís un casco sencillo al entregar en el tablón. Podés equiparlo desde I → Equipo."
 recompensas_equipo = Array[ExtResource("3_pieza")]([ExtResource("2_casco")])
+
+entrega_en_tablon = true

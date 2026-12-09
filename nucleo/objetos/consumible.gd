@@ -3,7 +3,7 @@ extends Resource
 ## Identificador estable para inventario y guardado.
 @export var id := ""
 ## Nombre mostrado; no determina el efecto.
-@export var nombre := "Consumible de curación"
+@export var nombre := "Poción de curación"
 ## Explicación visible al seleccionarlo en el inventario.
 @export_multiline var descripcion := ""
 ## PV que recupera durante la exploración; cifra provisional editable.

@@ -40,6 +40,8 @@ extends Resource
 @export var cantidad := 1
 ## A quién hay que volver al cumplirlo, tal como se lee en pantalla.
 @export var entregar_a := ""
+## El tablón local recibe este pedido en nombre del solicitante.
+@export var entrega_en_tablon := false
 ## Aviso opcional que aparece después de entregar el encargo.
 @export var cierre := ""
 ## Objeto clave que se recibe al entregar, no al aceptar o cumplir el objetivo.
@@ -72,7 +74,7 @@ func indicacion_para(avance: int) -> String:
 func texto_de_entrega() -> String:
 	if de_la_voz:
 		return "Continuá el encuentro en la Cumbre de la Tableta." if id==&"la_voz_piedad" else "El llamado se resuelve al avanzar en la historia."
-	return "Volvé con %s"%entregar_a
+	return "Entregá el encargo en el tablón." if entrega_en_tablon else "Volvé con %s"%entregar_a
 
 func texto_de_oferta() -> String:
 	return oferta+("\n\n"+detalle_previo if not detalle_previo.is_empty() else "")

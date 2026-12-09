@@ -25,6 +25,8 @@ var abierto := false
 ## Momento, en milisegundos, en que se cerró por última vez.
 var cerrado_en := -100000
 
+## Retratos de viñeta reemplazables por personaje; las demás conversaciones conservan su caja.
+@export var retratos: Dictionary[String,Texture2D] = {"Bardo":preload("res://interfaz/retrato_bardo.tres"),"Bardo viajero":preload("res://interfaz/retrato_bardo.tres"),"Profeta":preload("res://interfaz/retrato_profeta.tres")}
 var _retrato: TextureRect
 var _escribiendo := false
 var _letras := 0.0
@@ -144,7 +146,8 @@ func _mostrar(quien: String, texto: String) -> void:
 		# El ratón queda libre para poder elegir opciones con un clic.
 		_raton_anterior = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_retrato.visible = quien in ["Bardo", "Bardo viajero"]
+	_retrato.texture = retratos.get(quien)
+	_retrato.visible = _retrato.texture!=null
 	_nombre.text = quien
 	_nombre.visible = quien != ""
 	var de_la_voz := quien == NOMBRE_DE_LA_VOZ

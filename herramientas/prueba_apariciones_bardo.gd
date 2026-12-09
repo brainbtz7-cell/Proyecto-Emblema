@@ -85,9 +85,15 @@ func correr() -> void:
 	comprobar(root.get_node("Encargos").historial().is_empty(),"saludo conserva las misiones sin aceptar ninguna")
 	await avanzar()
 	var limite := Time.get_ticks_msec()+17000
-	while apariciones.momento != apariciones.Momento.BOSQUE and Time.get_ticks_msec()<limite:await physics_frame
-	comprobar(apariciones.momento == apariciones.Momento.BOSQUE,"camina y deja Junco tras saludar")
+	while apariciones.momento != apariciones.Momento.ESPERANDO and Time.get_ticks_msec()<limite:await physics_frame
+	comprobar(apariciones.momento == apariciones.Momento.ESPERANDO and not bardo.visible,"sale de Junco y espera la primera entrega")
 	comprobar(apariciones._paso == apariciones._ruta_salida.size(),"completa físicamente su ruta sin necesitar el respaldo de salida")
+	var lomos: Resource = load("res://encargos/puerto_junco_pescador_lomos.tres")
+	root.get_node("Encargos").aceptar(lomos)
+	for i in 7:root.get_node("Encargos").contar(lomos.clave_de_conteo,StringName("lomo%d"%i))
+	comprobar(not bardo.visible,"cumplido sin entregar todavía no muestra al músico")
+	root.get_node("Encargos").entregar(lomos)
+	comprobar(apariciones.momento==apariciones.Momento.BOSQUE and bardo.visible,"entregar la primera misión habilita el bosque")
 	comprobar(bardo.global_position.distance_to(inicio)>50,"segunda aparición en otro lugar")
 	comprobar(apariciones._musical.visible and not bardo.get_node("Modelo").visible,"una sola figura visible, sentada y musical")
 	jugador.teletransportar(bardo.global_position+Vector3(0,.1,2.5))
@@ -124,7 +130,7 @@ func correr() -> void:
 	root.get_node("Encargos").desde_diccionario({"encargos":[{"id":"puerto_junco_pescador_lomos","estado":1,"avance":0}]})
 	bardo.desde_diccionario({"unido":false})
 	await fisica(5)
-	comprobar(apariciones.saludo_junco and apariciones.momento == apariciones.Momento.BOSQUE,"partida anterior avanzada omite una falsa primera visita")
+	comprobar(apariciones.saludo_junco and apariciones.momento == apariciones.Momento.ESPERANDO,"partida con misión sin entregar espera sin repetir la llegada")
 	var entregas: Array[Dictionary] = []
 	for cadena: String in ["puerto_junco","puerto_albor"]:
 		for id: StringName in load("res://encargos/cadenas/%s.tres"%cadena).encargos:

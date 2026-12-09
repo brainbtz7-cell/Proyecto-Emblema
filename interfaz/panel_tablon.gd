@@ -5,6 +5,9 @@ var tablon: Node3D
 var lista: ItemList
 var detalle: Label
 var accion: Button
+var _grupo_pendientes: Button
+var _grupo_completados: Button
+var _mostrar_completados := false
 var _publicaciones: Array[Encargo] = []
 var _seleccion := 0
 
@@ -27,6 +30,15 @@ func _ready() -> void:
 	titulo.text = "Tablón de encargos"
 	titulo.add_theme_font_size_override("font_size",26)
 	columna.add_child(titulo)
+	var grupos := HBoxContainer.new()
+	columna.add_child(grupos)
+	_grupo_pendientes = Button.new()
+	_grupo_completados = Button.new()
+	for boton: Button in [_grupo_pendientes,_grupo_completados]:
+		boton.toggle_mode = true
+		grupos.add_child(boton)
+	_grupo_pendientes.pressed.connect(mostrar_grupo.bind(false))
+	_grupo_completados.pressed.connect(mostrar_grupo.bind(true))
 	lista = ItemList.new()
 	lista.custom_minimum_size = Vector2(820,190)
 	columna.add_child(lista)
@@ -54,18 +66,29 @@ func _ready() -> void:
 func abrir(origen: Node3D) -> void:
 	tablon = origen
 	_seleccion = 0
+	_mostrar_completados = false
 	show()
 	actualizar()
 	lista.grab_focus()
 
 func actualizar() -> void:
 	if not visible or not is_instance_valid(tablon):return
-	_publicaciones = tablon.publicaciones()
+	var todas: Array[Encargo] = tablon.publicaciones()
+	_publicaciones.clear()
+	var completadas := 0
+	for encargo: Encargo in todas:
+		var completa: bool = Encargos.estado_de(encargo)==Encargos.Estado.COMPLETADO
+		completadas += int(completa)
+		if completa==_mostrar_completados:_publicaciones.append(encargo)
+	_grupo_pendientes.text = "Disponibles y en curso (%d)"%(todas.size()-completadas)
+	_grupo_completados.text = "Completados (%d)"%completadas
+	_grupo_pendientes.set_pressed_no_signal(not _mostrar_completados)
+	_grupo_completados.set_pressed_no_signal(_mostrar_completados)
 	lista.clear()
 	for encargo: Encargo in _publicaciones:
 		var estado: int = Encargos.estado_de(encargo)
 		var etiqueta: String = ["Disponible","En curso","Por entregar","Entregado"][estado]
-		if Encargos.consulta_pendiente(encargo):etiqueta="Hablar con solicitante"
+		if Encargos.consulta_pendiente(encargo):etiqueta="Hablar con %s"%encargo.contacto_previo
 		lista.add_item("%s · %s"%[etiqueta,encargo.titulo])
 	_seleccion = clampi(_seleccion,0,maxi(0,_publicaciones.size()-1))
 	if not _publicaciones.is_empty():lista.select(_seleccion)
@@ -78,24 +101,24 @@ func _seleccionar(indice: int) -> void:
 func _describir() -> void:
 	accion.disabled = true
 	if _publicaciones.is_empty():
-		detalle.text = "Todavía no hay anuncios disponibles. Las próximas tandas aparecen al avanzar y entregar los encargos."
+		detalle.text = "Todavía no completaste encargos de este pueblo." if _mostrar_completados else "Todavía no hay anuncios disponibles. Las próximas tandas aparecen al avanzar y entregar los encargos."
 		accion.text = "Sin anuncios"
 		return
 	var encargo := _publicaciones[_seleccion]
 	var estado: int = Encargos.estado_de(encargo)
-	detalle.text = encargo.titulo+"\n\n"+encargo.oferta+"\n\nEntrega: "+encargo.entregar_a
+	detalle.text = encargo.titulo+"\n\n"+encargo.oferta+"\n\nSolicitante: "+encargo.entregar_a+"\nEntrega: "+("tablón del pueblo" if encargo.entrega_en_tablon else encargo.entregar_a)
 	if estado==Encargos.Estado.DISPONIBLE:
 		var previo := not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo
 		detalle.text += "\n\n"+("Antes de partir, hablá con %s."%encargo.contacto_previo if previo else encargo.indicacion)
-		accion.text = "Consultar al solicitante" if previo else "Aceptar encargo"
+		accion.text = "Hablar con %s"%encargo.contacto_previo if previo else "Aceptar encargo"
 		accion.disabled = encargo.inicio_en_evento or Encargos.consulta_pendiente(encargo)
 	elif estado==Encargos.Estado.COMPLETADO:
 		detalle.text += "\n\nEntregado. "+encargo.cierre
 		accion.text = "Entregado"
 	else:
 		detalle.text += "\n\n%s · %d/%d\n%s"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad,encargo.indicacion_para(Encargos.avance_de(encargo))]
-		accion.text = "Entregar en el tablón" if estado==Encargos.Estado.CUMPLIDO and encargo.entregar_a in ["el tablón","Puerto Junco"] else encargo.texto_de_entrega() if estado==Encargos.Estado.CUMPLIDO else "En curso"
-		accion.disabled = not (estado==Encargos.Estado.CUMPLIDO and encargo.entregar_a in ["el tablón","Puerto Junco"])
+		accion.text = "Entregar en el tablón" if estado==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"]) else encargo.texto_de_entrega() if estado==Encargos.Estado.CUMPLIDO else "En curso"
+		accion.disabled = not (estado==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"]))
 
 func _activar() -> void:
 	if _publicaciones.is_empty() or accion.disabled:return
@@ -105,4 +128,9 @@ func _activar() -> void:
 		else:Encargos.aceptar(encargo)
 	elif Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO:Encargos.entregar(encargo)
 	Guardado.solicitar_guardado()
+	actualizar()
+
+func mostrar_grupo(completados: bool) -> void:
+	_mostrar_completados = completados
+	_seleccion = 0
 	actualizar()

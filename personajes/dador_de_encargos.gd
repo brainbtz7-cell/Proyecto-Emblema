@@ -14,6 +14,8 @@ extends StaticBody3D
 @export var encargos: Array[Encargo] = []
 ## Si la interfaz muestra su nombre sobre la cabeza cuando el protagonista está cerca.
 @export var mostrar_nombre := true
+## Texto de orientación para personajes cuyos pedidos se gestionan completamente en el tablón.
+@export_multiline var orientacion_al_tablon := ""
 
 var _accion_base := ""
 var _altura_del_globo := 0.0
@@ -59,6 +61,11 @@ func _encargo_actual() -> Encargo:
 
 
 func _actualizar() -> void:
+	if not orientacion_al_tablon.is_empty():
+		_zona.disponible = is_visible_in_tree()
+		_zona.accion = "Hablar · "+nombre
+		mostrar_conversacion(true)
+		return
 	var encargo := _encargo_actual()
 	_zona.disponible = visible and encargo != null
 	mostrar_marca(encargo)
@@ -83,6 +90,11 @@ func establecer_presencia(presente: bool) -> void:
 
 
 func _al_hablar(jugador: Jugador) -> void:
+	if not orientacion_al_tablon.is_empty():
+		if girar_al_hablar:_mirar_a(jugador.global_position)
+		await Interfaz.dialogo.decir(nombre,orientacion_al_tablon)
+		Interfaz.dialogo.cerrar()
+		return
 	var encargo := _encargo_actual()
 	if encargo == null:
 		return

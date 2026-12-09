@@ -1,6 +1,6 @@
 extends Node
 ## Dos encuentros ambientales sobre la identidad persistente del Bardo existente.
-enum Momento { JUNCO, SALUDANDO, SALIENDO, DESVANECIENDO, BOSQUE, DEFINITIVO }
+enum Momento { JUNCO, SALUDANDO, SALIENDO, DESVANECIENDO, BOSQUE, DEFINITIVO, ESPERANDO }
 ## Radio para que salude al aproximarse; no consume la interacción del pescador.
 @export var radio_saludo := 3.5
 ## Punto regional del rincón del bosque, separado del sendero y editable.
@@ -121,6 +121,7 @@ func _final_disponible() -> bool:
 
 func _actualizar_momento() -> void:
 	if not preparada:return
+	if not saludo_junco and momento==Momento.JUNCO and Encargos.estado_de(preload("res://encargos/puerto_junco_pescador_lomos.tres"))==Encargos.Estado.COMPLETADO:saludo_junco=true
 	if _bardo.unido:
 		momento = Momento.DEFINITIVO
 		_bardo.hide()
@@ -133,7 +134,7 @@ func _actualizar_momento() -> void:
 			_bardo.velocity = Vector3.ZERO
 		momento = Momento.DEFINITIVO
 	elif momento not in [Momento.SALUDANDO,Momento.SALIENDO,Momento.DESVANECIENDO]:
-		momento = Momento.BOSQUE if saludo_junco else Momento.JUNCO
+		momento = (Momento.BOSQUE if Encargos.estado_de(preload("res://encargos/puerto_junco_pescador_lomos.tres"))==Encargos.Estado.COMPLETADO else Momento.ESPERANDO) if saludo_junco else Momento.JUNCO
 		_bardo.global_position = _rincon.global_position if saludo_junco else _punto_junco
 	_musical.visible = momento == Momento.BOSQUE
 	_bardo.get_node("Modelo").visible = momento != Momento.BOSQUE
@@ -144,13 +145,13 @@ func _actualizar_momento() -> void:
 	else:
 		_bardo.get_node("Colision").position.y = .85
 		_bardo.get_node("Interactuable/Forma").position.y = .8
-	_bardo.visible = true
+	_bardo.visible = momento!=Momento.ESPERANDO
 	_bardo.get_node("Interactuable").disponible = momento in [Momento.BOSQUE,Momento.DEFINITIVO]
 	if momento == Momento.BOSQUE:_bardo.get_node("Interactuable").accion = "Escuchar al Bardo"
 	if momento != Momento.JUNCO and not _pescador_restaurado:
 		_pescador.get_node("Modelo").rotation.y = _origen_pescador
 		_pescador_restaurado = true
-	if momento == Momento.DEFINITIVO:_voz.stop()
+	if momento!=Momento.BOSQUE:_voz.stop()
 
 ## Devuelve true mientras estas apariciones conducen al actor; la compañía original sigue intacta.
 func conducir(delta: float) -> bool:
