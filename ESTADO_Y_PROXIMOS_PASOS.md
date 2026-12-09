@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Riscabruna: plano espacial 0.1 · 09/12/2026
+
+El creador acepta la visión narrativa 0.2 y solicita avanzar con un plano. Preparados plano general y dos ampliaciones en arte_diseno/riscabruna, con guía PLANO_RISCABRUNA.md y fuente editable JSON/Python/PowerShell. Propuesta de 28 edificios y diez interiores, plazas de carga/oficios y alta, viviendas, rampas y escenas V1–3 para el compañero/La Voz. No se construyó aún en la aventura.
+
+Canteras accesible desde A antes de M7, conexión exterior dibujada fuera de escala mediante transición; el atajo desde Canteras a B comparte el requisito de M7 en ambos sentidos. Gruta conserva requisito de Albor. El jefe atiende en A02 y se traslada a B01, sin duplicarse. Cada mitad continua, pasaje cubierto/fundido entre ambas y sin nombre de destino en el suelo interno.
+
+Composición 2D comprobada sin solapamientos de edificios o calles principales/secundarias sobre sus plantas; tres imágenes revisadas. Medidas orientativas: pruebas de cámara, colisiones y tiempos pendientes de maqueta. Siguiente paso: revisar distribución con el creador y construir volúmenes transitables antes de extender arquitectura. Sin escenas, mecánicas, guardados o Maestro modificados; sin editor/depurador en vivo ni publicación remota.
+
 ## Riscabruna: revisión narrativa 0.2 · 09/12/2026
 
 Se conservan gráficos actuales y dirección de ciudad mayor de Salbruma en dos mitades, catorce encargos y apertura de la segunda al entregar el séptimo. Todavía no se modifica la ciudad ni la cadena jugable.

@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Plano de Riscabruna en dos mitades
+
+Por aprobación de la dirección narrativa 0.2 y pedido de un plano: propuesta espacial 0.1 con planta general y ampliaciones de Carga y Oficios / Canteros y Anclajes, edificios numerados y leyendas, diez interiores entre 28 edificios, plazas, puertas, escenas V1–3, cotas y recorridos. PLANO_RISCABRUNA.md explica arquitectura caprina, usos y límites de la propuesta; fuente editable en herramientas/diseno y arte_diseno/riscabruna.
+
+Revisada la practicidad: Canteras se alcanza desde el primer distrito antes de M7; su atajo al segundo está condicionado en ambos sentidos. Enlace exterior fuera de escala y con transición existente, no un rodeo físico vacío. Jefe temporalmente en registro inferior y luego en su casa alta; servicios agrupados y espacio para escenas del compañero. Medidas y pendiente son hipótesis de maqueta. Verificación 2D sin solapamientos de plantas ni calles principales/secundarias sobre ellas; exportación y revisión visual de tres PNG. No se ejecutaron pruebas de juego porque no se cambiaron archivos jugables. Sin editor/depurador, assets externos o cambios remotos. Construcción y prueba real pendientes de revisión espacial.
+
 ## 09/12/2026 · Nehemías, compañero protagonista y La Voz
 
 El creador rechaza que el acompañante sea periférico y recompensa final. Dirección corregida: debe protagonizar las misiones, mostrar parecido reconocible con Nehemías e incorporar frases/versículos; La Voz mueve al Portavoz a ayudarlo a tomar ese camino.

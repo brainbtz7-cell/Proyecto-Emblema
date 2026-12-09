@@ -1,6 +1,8 @@
 # Riscabruna · Dos distritos y catorce misiones
 
-Propuesta de diseño 0.2 · 09/12/2026 · Para revisión del creador. No implementada. Se conserva el estilo gráfico actual; la muestra animé/cómic fue descartada para la aventura.
+Propuesta de diseño 0.2 · 09/12/2026 · Dirección narrativa aceptada por el creador; detalles abiertos para revisión. No implementada. Se conserva el estilo gráfico actual; la muestra animé/cómic fue descartada para la aventura.
+
+Plano espacial 0.1 preparado por pedido posterior: [plano general, dos ampliaciones y guía de circulación](PLANO_RISCABRUNA.md). Propone 28 edificios y diez interiores; sus medidas y posiciones todavía se revisan antes de construir la ciudad.
 
 El creador solicita que Riscabruna sea la ciudad más grande de Salbruma, dividida en dos partes con siete encargos cada una; completar el séptimo abre la segunda. La trama debe desarrollarse entre trabajos cotidianos, incorporar una adaptación bíblica y ofrecer una decisión que afecte a un acompañante. Esta autorización sustituye para Riscabruna la regla anterior de siete encargos por ciudad. No cambia automáticamente los siete de Junco/Albor.
 

@@ -1,6 +1,6 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Dirección vigente (09/12/2026):** conservar los gráficos actuales; la muestra cómic fue descartada para la aventura. Riscabruna se está diseñando como ciudad mayor en dos mitades y catorce encargos. Propuesta 0.2 para revisión en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md, con compañero protagonista inspirado en Nehemías y empuje de La Voz; el juego todavía conserva los escenarios y siete encargos actuales.
+**Dirección vigente (09/12/2026):** conservar los gráficos actuales; la muestra cómic fue descartada para la aventura. Riscabruna se está diseñando como ciudad mayor en dos mitades y catorce encargos. Visión narrativa 0.2 aceptada, con compañero protagonista inspirado en Nehemías y empuje de La Voz; detalles en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md. Plano general y dos ampliaciones para revisar en [PLANO_RISCABRUNA.md](PLANO_RISCABRUNA.md), con 28 edificios y diez interiores propuestos. El juego todavía conserva los escenarios y siete encargos actuales.
 
 **Muestra animé/cómic (09/12/2026):** abrir Ver_Muestra_Comic.cmd en Emblema. 1/2 compara materiales actuales y acabado por bandas; Entorno/Personajes/Rostro, giro con botón derecho y zoom con rueda. Esc cierra. Perfil independiente, sin modificar aventura o partida. Muestra histórica descartada para la aventura; conserva la geometría actual. Guía MUESTRA_COMIC.md.
 
@@ -305,6 +305,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   atributos, experiencia ni objetos ordinarios.
 
 ## Qué es provisional
+
+- **Plano Riscabruna · 09/12:** distribución 0.1, 28 edificios/diez interiores, medidas locales, terrazas y accesos propuestos en PLANO_RISCABRUNA.md. La visión narrativa está aceptada; nombres nuevos, detalle de decisiones y posiciones siguen abiertos. Solo documentación y fuente del dibujo, sin reconstruir la ciudad jugable ni alterar el Maestro.
 
 Canteras Escalonadas tiene una primera composición en tres tramos con derrumbes reconocibles, inspección con E y regreso a Riscabruna. Distribución, materiales y mensajes quedan para revisión jugando. Estado de las misiones en CIERRE_SALBRUMA.md.
 
