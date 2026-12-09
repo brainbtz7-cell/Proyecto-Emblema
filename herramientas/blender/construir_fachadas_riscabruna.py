@@ -1,4 +1,4 @@
-"""Tres fachadas originales de estudio. Blender --background --python este_archivo.
+"""Familias de fachadas originales de estudio. Blender --background --python este_archivo.
 
 Metros, frente -Y en Blender / +Z en Godot. No modifica la ciudad de aventura.
 Las proporciones son de muestra: se ajustarán a las huellas del plano aprobado.
@@ -20,9 +20,12 @@ FUENTE.mkdir(parents=True, exist_ok=True)
 SALIDA.mkdir(parents=True, exist_ok=True)
 AZAR = random.Random(9122026)
 CONFIGURACION = {
-    'ViviendaCantera': {'ancho': 8.4, 'fondo': 6.6, 'muro': 4.25, 'subida_techo': 2.0},
-    'TallerDePiedra': {'ancho': 11.2, 'fondo': 8.0, 'muro': 4.1, 'subida_techo': 1.9},
-    'CasaCivica': {'ancho': 14.0, 'fondo': 9.0, 'muro': 5.35, 'subida_techo': 2.3},
+    'ViviendaCantera': {'familia':'vivienda','color':'marfil','ancho':8.4,'fondo':6.6,'muro':4.25,'subida_techo':2.0},
+    'TallerDePiedra': {'familia':'taller','color':'marfil','ancho':11.2,'fondo':8.0,'muro':4.1,'subida_techo':1.9},
+    'CasaCivica': {'familia':'civico','color':'marfil','ancho':14.0,'fondo':9.0,'muro':5.35,'subida_techo':2.3},
+    'ViviendaDeDosPlantas': {'familia':'vivienda','color':'ocre','pisos':2,'ancho':7.4,'fondo':7.0,'muro':6.6,'subida_techo':1.85},
+    'TallerBajo': {'familia':'taller','color':'terracota','ancho':12.6,'fondo':7.2,'muro':3.55,'subida_techo':1.35,'radio_puerta':1.4,'arranque_puerta':1.72},
+    'ArchivoDeTerraza': {'familia':'civico','color':'salvia','pisos':2,'ancho':10.4,'fondo':8.5,'muro':7.4,'subida_techo':1.65},
 }
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
@@ -93,6 +96,12 @@ SOMBRA = material('Sombra_interior', '373b37')
 LINO = material('Lino_crudo', 'd3c2a0')
 TELA = material('Tela_verde_mineral', '5a6a5e')
 CERAMICA = material('Ceramica', 'a57c59')
+PALETA_REVOQUES = {
+    'marfil': REVOQUE,
+    'ocre': material('Revoque_ocre_suave','c8a66d','revoque'),
+    'terracota': material('Revoque_terracota_apagado','b8826c','revoque'),
+    'salvia': material('Revoque_gris_salvia','9cae9e','revoque'),
+}
 
 
 class Malla:
@@ -294,9 +303,9 @@ def construir(nombre,cfg):
     w,d,h,subida=[cfg[k] for k in ['ancho','fondo','muro','subida_techo']]
     cimiento,muros,detalle,cubierta,portico,utiles=[Malla() for _ in range(6)]
     cimentar(cimiento,w,d)
-    es_civico=nombre=='CasaCivica';es_taller=nombre=='TallerDePiedra'
-    radio=1.65 if es_taller else (1.35 if es_civico else .85)
-    arranque=1.9 if es_taller else (2.0 if es_civico else 2.1)
+    es_civico=cfg['familia']=='civico';es_taller=cfg['familia']=='taller'
+    radio=cfg.get('radio_puerta',1.65 if es_taller else (1.35 if es_civico else .85))
+    arranque=cfg.get('arranque_puerta',1.9 if es_taller else (2.0 if es_civico else 2.1))
     muro_puerta(muros,w,-d/2,h,radio,arranque)
     for x in [-w/2,w/2]:muros.caja((x,0,(h+.36)/2),(.34,d,h-.36),REVOQUE)
     muros.caja((0,d/2,(h+.36)/2),(w,.34,h-.36),REVOQUE)
@@ -311,25 +320,29 @@ def construir(nombre,cfg):
     frente=-d/2
     if es_civico:
         f=frente-2.7
+        vanos=3 if w>=13 else 2
+        ancho_galeria=vanos*4.2+.8
         portico.caja((0,frente-1.5,.20),(w+.5,3.6,.4),PIEDRA)
-        for x in [-6.3,-2.1,2.1,6.3]:
+        for x in [(i-vanos/2)*4.2 for i in range(vanos+1)]:
             portico.caja((x,f,.53),(.88,.88,.26),CLARA)
             portico.palo((x,f,.65),(x,f,2.73),.27,CLARA,.23,16)
             portico.caja((x,f,2.78),(.76,.76,.20),CLARA)
-        for x in [-4.2,0,4.2]:
+        for x in [(i-(vanos-1)/2)*4.2 for i in range(vanos)]:
             arco(portico,x,f,2.85,1.73,.25,.48)
             for i in range(18):
                 a=-1.73+3.46*i/18;b=-1.73+3.46*(i+1)/18
                 za=2.85+math.sqrt(max(0,1.73**2-a*a));zb=2.85+math.sqrt(max(0,1.73**2-b*b))
                 portico.prisma([(x+a,za+.06),(x+b,zb+.06),(x+b,4.90),(x+a,4.90)],f,.32,REVOQUE)
-        portico.caja((0,f,4.96),(13.6,.62,.20),CLARA)
+        portico.caja((0,f,4.96),(ancho_galeria,.62,.20),CLARA)
         for i in range(3):portico.caja((0,frente-3.5-i*.35,.30-i*.10),(7.3,1.0,.14),PIEDRA)
         # Tejadillo de galería inclinado, sin cruzar la cubierta principal.
-        faldon(portico,-6.9,7.13,frente-.05,f-.40,5.24,5.09,MADERA)
-        for s in range(26):
-            x=-6.9+s*.54
-            portico.cara([(x,frente-.05,5.26),(x+.53,frente-.05,5.26),(x+.53,f-.40,5.11),(x,f-.40,5.11)],TEJA)
-        for x in [-5.5,5.5]:banco(utiles,x,frente-1.0)
+        faldon(portico,-ancho_galeria/2,ancho_galeria/2,frente-.05,f-.40,5.24,5.09,MADERA)
+        cantidad=math.ceil(ancho_galeria/.54)
+        for s in range(cantidad):
+            x=-ancho_galeria/2+s*ancho_galeria/cantidad
+            dx=ancho_galeria/cantidad-.01
+            portico.cara([(x,frente-.05,5.26),(x+dx,frente-.05,5.26),(x+dx,f-.40,5.11),(x,f-.40,5.11)],TEJA)
+        for x in [-w*.39,w*.39]:banco(utiles,x,frente-1.0)
         detalle.caja((0,frente-.21,4.62),(2.4,.08,.38),PIEDRA)
         # Relieve geométrico de oficio; sin emblema religioso inventado.
         for s in [-1,1]:detalle.palo((s*.45,frente-.28,4.51),(0,frente-.28,4.78),.045,MADERA_CLARA,lados=6)
@@ -366,11 +379,25 @@ def construir(nombre,cfg):
         vasija(utiles,(3.0,frente-.65,0))
         vasija(utiles,(3.55,frente-.85,0),.21)
         # Segundo nivel contenido: respiraderos bajo alero y franja de taller textil.
-        for x in [-1.8,1.8]:detalle.caja((x,frente-.18,3.75),(.60,.05,.28),SOMBRA)
+        if cfg.get('pisos',1)==1:
+            for x in [-1.8,1.8]:detalle.caja((x,frente-.18,h-.50),(.60,.05,.28),SOMBRA)
         detalle.caja((-2.9,frente-.20,.94),(1.7,.08,.19),TELA)
+    if cfg.get('pisos',1)==2:
+        # Planta adicional construida: nuevas ventanas y franja entre pisos, sin escalar puertas.
+        for x in [-w*.27,w*.27]:ventana(detalle,x,frente-.17,h-.97,1.15)
+        for y in [-d/2,d/2]:detalle.caja((0,y,3.62),(w+.26,.42,.20),PIEDRA)
+        lateral=Malla()
+        for y in [-d*.24,d*.24]:ventana(lateral,y,-.17,h-.97,1.10)
+        inicio=len(detalle.vertices)
+        detalle.vertices.extend([(w/2-y,x,z) for x,y,z in lateral.vertices])
+        detalle.caras.extend([tuple(inicio+i for i in cara) for cara in lateral.caras])
+        detalle.materiales.extend(lateral.materiales)
     partes=[('Basamento',cimiento,.018),('Muros',muros,.015),('PiedraYCarpinteria',detalle,.012),
             ('Cubierta',cubierta,0),('Galeria',portico,.012),('Utileria',utiles,.015)]
-    for n,m,b in partes:m.objeto(n,root,b)
+    for n,m,b in partes:
+        objeto=m.objeto(n,root,b)
+        for poligono in objeto.data.polygons:
+            if poligono.material_index==REVOQUE:poligono.material_index=PALETA_REVOQUES[cfg['color']]
     return root
 
 
@@ -392,5 +419,5 @@ bpy.context.preferences.filepaths.file_preview_type='NONE'
 bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'Fachadas_Riscabruna.blend'))
 (FUENTE/'procedencia.json').write_text(json.dumps({'autor':'Geometría y texturas originales de Proyecto Emblema',
     'semilla':9122026,'direccion':'Inspiración romana adaptada a ciudad caprina minera, autorizada el 09/12/2026',
-    'alcance':'Tres fachadas de estudio aisladas; sin modelos externos, nuevos NPC, misiones o interiores definitivos.',
+    'alcance':'Seis fachadas de estudio aisladas: tres iniciales aprobadas y tres variantes de altura, planta y color. Sin modelos externos, nuevos NPC, misiones o interiores definitivos.',
     'modelos':informe},ensure_ascii=False,indent=2),encoding='utf8')

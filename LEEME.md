@@ -2,6 +2,8 @@
 
 **Fachadas Riscabruna (09/12/2026):** plano aceptado y muestra autorizada de arquitectura romana adaptada. Abrir Ver_Fachadas_Riscabruna.cmd en Emblema: 0 conjunto, 1 vivienda, 2 taller, 3 edificio cívico; botón derecho para girar, rueda para zoom y Esc para salir. Sin editor/depurador ni partida personal. Guía [FACHADAS_RISCABRUNA.md](FACHADAS_RISCABRUNA.md). Todavía no reemplaza la ciudad jugable ni incluye interiores/colisiones de edificio.
 
+**Variedad de fachadas:** primera muestra aprobada y ampliada por pedido del creador a seis modelos. B alterna los tres marfil iniciales y variantes ocre/terracota/gris salvia, con alturas/planta/ventanas distintas. El visor abre con las variantes; conserva el mismo estilo constructivo y el plano aceptado. Medidas y asignación a edificios son de estudio.
+
 **Dirección vigente (09/12/2026):** conservar los gráficos actuales; la muestra cómic fue descartada para la aventura. Riscabruna se está diseñando como ciudad mayor en dos mitades y catorce encargos. Visión narrativa 0.2 aceptada, con compañero protagonista inspirado en Nehemías y empuje de La Voz; detalles en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md. Plano general y dos ampliaciones para revisar en [PLANO_RISCABRUNA.md](PLANO_RISCABRUNA.md), con 28 edificios y diez interiores propuestos. El juego todavía conserva los escenarios y siete encargos actuales.
 
 **Muestra animé/cómic (09/12/2026):** abrir Ver_Muestra_Comic.cmd en Emblema. 1/2 compara materiales actuales y acabado por bandas; Entorno/Personajes/Rostro, giro con botón derecho y zoom con rueda. Esc cierra. Perfil independiente, sin modificar aventura o partida. Muestra histórica descartada para la aventura; conserva la geometría actual. Guía MUESTRA_COMIC.md.

@@ -2,7 +2,7 @@
   "autor": "Geometría y texturas originales de Proyecto Emblema",
   "semilla": 9122026,
   "direccion": "Inspiración romana adaptada a ciudad caprina minera, autorizada el 09/12/2026",
-  "alcance": "Tres fachadas de estudio aisladas; sin modelos externos, nuevos NPC, misiones o interiores definitivos.",
+  "alcance": "Seis fachadas de estudio aisladas: tres iniciales aprobadas y tres variantes de altura, planta y color. Sin modelos externos, nuevos NPC, misiones o interiores definitivos.",
   "modelos": [
     {
       "modelo": "ViviendaCantera",
@@ -16,6 +16,8 @@
       ],
       "poligonos_fuente": 4051,
       "dimensiones_propuestas": {
+        "familia": "vivienda",
+        "color": "marfil",
         "ancho": 8.4,
         "fondo": 6.6,
         "muro": 4.25,
@@ -34,6 +36,8 @@
       ],
       "poligonos_fuente": 5475,
       "dimensiones_propuestas": {
+        "familia": "taller",
+        "color": "marfil",
         "ancho": 11.2,
         "fondo": 8.0,
         "muro": 4.1,
@@ -50,12 +54,78 @@
         "PiedraYCarpinteria.002",
         "Utileria.002"
       ],
-      "poligonos_fuente": 7712,
+      "poligonos_fuente": 7711,
       "dimensiones_propuestas": {
+        "familia": "civico",
+        "color": "marfil",
         "ancho": 14.0,
         "fondo": 9.0,
         "muro": 5.35,
         "subida_techo": 2.3
+      }
+    },
+    {
+      "modelo": "ViviendaDeDosPlantas",
+      "partes": [
+        "Basamento.003",
+        "Cubierta.003",
+        "Galeria.003",
+        "Muros.003",
+        "PiedraYCarpinteria.003",
+        "Utileria.003"
+      ],
+      "poligonos_fuente": 4387,
+      "dimensiones_propuestas": {
+        "familia": "vivienda",
+        "color": "ocre",
+        "pisos": 2,
+        "ancho": 7.4,
+        "fondo": 7.0,
+        "muro": 6.6,
+        "subida_techo": 1.85
+      }
+    },
+    {
+      "modelo": "TallerBajo",
+      "partes": [
+        "Basamento.004",
+        "Cubierta.004",
+        "Galeria.004",
+        "Muros.004",
+        "PiedraYCarpinteria.004",
+        "Utileria.004"
+      ],
+      "poligonos_fuente": 5565,
+      "dimensiones_propuestas": {
+        "familia": "taller",
+        "color": "terracota",
+        "ancho": 12.6,
+        "fondo": 7.2,
+        "muro": 3.55,
+        "subida_techo": 1.35,
+        "radio_puerta": 1.4,
+        "arranque_puerta": 1.72
+      }
+    },
+    {
+      "modelo": "ArchivoDeTerraza",
+      "partes": [
+        "Basamento.005",
+        "Cubierta.005",
+        "Galeria.005",
+        "Muros.005",
+        "PiedraYCarpinteria.005",
+        "Utileria.005"
+      ],
+      "poligonos_fuente": 6028,
+      "dimensiones_propuestas": {
+        "familia": "civico",
+        "color": "salvia",
+        "pisos": 2,
+        "ancho": 10.4,
+        "fondo": 8.5,
+        "muro": 7.4,
+        "subida_techo": 1.65
       }
     }
   ]

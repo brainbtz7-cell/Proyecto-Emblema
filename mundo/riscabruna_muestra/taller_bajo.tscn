@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://mundo/riscabruna_muestra/modelos/TallerBajo.glb" id="1"]
+[node name="TallerBajo" type="Node3D"]
+metadata/uso = "Variante baja y ancha con revoque terracota; sin interiores o colisiones de edificio"
+[node name="Modelo" parent="." instance=ExtResource("1")]

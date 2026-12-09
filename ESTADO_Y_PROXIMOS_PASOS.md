@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Riscabruna: variedad aprobada para ampliar · 09/12/2026
+
+El creador aprueba la primera muestra y pide más alturas/colores con el mismo sistema constructivo. Biblioteca ampliada a seis modelos: vivienda de dos plantas ocre, taller bajo/ancho terracota y archivo alto gris salvia, además de los tres marfil iniciales. Plantas, filas de ventanas, cornisas, arcos y puertas adaptados; no se limita a escalar las mallas. Alturas/paletas de muestra siguen editables en el generador.
+
+Visor abre con variantes; B/botón alterna con la muestra inicial conservando cámara/giro/zoom. Cuatro vistas por grupo, ocho PNG revisados y guardados en arte_diseno/riscabruna/fachadas. Importación, render y /comprobar correctos, sin depurador. Se conserva el plano y sigue pendiente construir la ciudad con interiores/colisiones y misiones; no se da por integrada la biblioteca a la aventura. Guía vigente FACHADAS_RISCABRUNA.md.
+
 ## Riscabruna: tres fachadas de inspiración romana · 09/12/2026
 
 El creador acepta el plano y autoriza empezar por vivienda, taller y edificio cívico con inspiración romana adaptada a la ciudad caprina minera. Conserva el acabado 3D actual. Muestra independiente Ver_Fachadas_Riscabruna.cmd, sin editor/depurador: materiales mates, piedra cálida/revoque marfil/madera oscura/teja, arcos geométricos, porches y utilería. Guía FACHADAS_RISCABRUNA.md; GLB/escenas en mundo/riscabruna_muestra y fuente Blender/generador originales conservados.

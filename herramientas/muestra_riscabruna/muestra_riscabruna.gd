@@ -6,6 +6,16 @@ const EDIFICIOS: Array[PackedScene] = [
 	preload("res://mundo/riscabruna_muestra/casa_civica.tscn"),
 ]
 const NOMBRES: Array[String] = ["Conjunto", "Vivienda cantera", "Taller de piedra", "Casa cívica"]
+const VARIANTES: Array[PackedScene] = [
+	preload("res://mundo/riscabruna_muestra/vivienda_de_dos_plantas.tscn"),
+	preload("res://mundo/riscabruna_muestra/taller_bajo.tscn"),
+	preload("res://mundo/riscabruna_muestra/archivo_de_terraza.tscn"),
+]
+const NOMBRES_VARIANTES: Array[String] = ["Conjunto variado", "Vivienda de dos plantas · ocre", "Taller bajo · terracota", "Archivo alto · gris salvia"]
+var variantes := true
+var _basicas: Node3D
+var _variantes: Node3D
+var _boton_variantes: Button
 ## Separación de las tres muestras, independiente del plano de la ciudad.
 @export var emplazamientos: Array[Vector3] = [Vector3(-16,0,0), Vector3(0,0,-1), Vector3(18,0,-2)]
 ## Luz cálida y materiales mates del acabado actual, sin cambio global de shaders.
@@ -13,7 +23,7 @@ const NOMBRES: Array[String] = ["Conjunto", "Vivienda cantera", "Taller de piedr
 var camara: Camera3D
 var vista := 0
 var _foco := Vector3(1,2.3,0)
-var _distancia := 58.0
+var _distancia := 48.0
 var _giro := .22
 var _inclinacion := .38
 var _estado: Label
@@ -48,6 +58,7 @@ func _ready() -> void:
 	add_child(camara)
 	camara.current = true
 	_interfaz()
+	mostrar_variantes(true)
 	cambiar_vista(0)
 	var args := OS.get_cmdline_user_args()
 	if "--capturar-fachadas" in args:
@@ -121,11 +132,18 @@ func _escenario() -> void:
 	var muestras := Node3D.new()
 	muestras.name = "Fachadas"
 	add_child(muestras)
+	_basicas = Node3D.new()
+	_basicas.name = "MuestraInicial"
+	muestras.add_child(_basicas)
+	_variantes = Node3D.new()
+	_variantes.name = "VariantesDeAlturaYColor"
+	muestras.add_child(_variantes)
 	for i in EDIFICIOS.size():
-		var edificio := EDIFICIOS[i].instantiate() as Node3D
-		muestras.add_child(edificio)
-		edificio.position = emplazamientos[i]
-		_caja(suelo,"Acera%02d"%i,emplazamientos[i]+Vector3(0,.03,1.1),Vector3([10.5,13.2,16.5][i],.12,[11.6,13.8,17.4][i]),Color("b0a58d"))
+		for pareja: Array in [[EDIFICIOS,_basicas],[VARIANTES,_variantes]]:
+			var edificio := (pareja[0][i] as PackedScene).instantiate() as Node3D
+			(pareja[1] as Node3D).add_child(edificio)
+			edificio.position = emplazamientos[i]
+		_caja(suelo,"Acera%02d"%i,emplazamientos[i]+Vector3(0,.03,1.1),Vector3([10.5,14.0,16.5][i],.12,[12.0,13.8,17.4][i]),Color("b0a58d"))
 
 func _interfaz() -> void:
 	var capa := CanvasLayer.new()
@@ -172,12 +190,16 @@ func _interfaz() -> void:
 	for i in NOMBRES.size():
 		var boton := Button.new()
 		boton.text = "%d · %s"%[i,NOMBRES[i]]
-		boton.custom_minimum_size = Vector2(146,36)
+		boton.custom_minimum_size = Vector2(125,36)
 		boton.pressed.connect(cambiar_vista.bind(i))
 		fila.add_child(boton)
+	_boton_variantes = Button.new()
+	_boton_variantes.custom_minimum_size = Vector2(180,36)
+	_boton_variantes.pressed.connect(func() -> void:mostrar_variantes(not variantes))
+	fila.add_child(_boton_variantes)
 	var ayuda := Label.new()
-	ayuda.text = "Botón derecho: girar · Rueda: zoom\nF: siguiente vista · Esc: salir"
-	ayuda.add_theme_font_size_override("font_size",15)
+	ayuda.text = "Derecho: girar · Rueda: zoom\nB: variantes · F: vista · Esc: salir"
+	ayuda.add_theme_font_size_override("font_size",14)
 	ayuda.add_theme_color_override("font_color",Color("445747"))
 	fila.add_child(ayuda)
 
@@ -185,16 +207,26 @@ func cambiar_vista(indice: int) -> void:
 	vista = clampi(indice,0,3)
 	if vista == 0:
 		_foco = Vector3(1,2.3,0)
-		_distancia = 58
+		_distancia = 48
 		_giro = .18
 		_inclinacion = .37
 	else:
-		_foco = emplazamientos[vista-1]+Vector3(0,2.5,.4)
-		_distancia = [19.0,24.0,30.0][vista-1]
+		_foco = emplazamientos[vista-1]+Vector3(0,3.2,.4)
+		_distancia = [22.0,24.0,30.0][vista-1]
 		_giro = .42
 		_inclinacion = .28
-	_estado.text = NOMBRES[vista]+" · Piedra cálida, revoque marfil y teja · Muestra independiente"
+	_actualizar_rotulo()
 	_encuadrar()
+
+func _actualizar_rotulo() -> void:
+	_estado.text = (NOMBRES_VARIANTES[vista] if variantes else NOMBRES[vista])+" · Muestra independiente"
+
+func mostrar_variantes(activas: bool) -> void:
+	variantes = activas
+	_basicas.visible = not activas
+	_variantes.visible = activas
+	_boton_variantes.text = "B · Ver muestra inicial" if activas else "B · Ver variantes"
+	_actualizar_rotulo()
 
 func _encuadrar() -> void:
 	camara.position = _foco+Vector3(sin(_giro)*cos(_inclinacion),sin(_inclinacion),cos(_giro)*cos(_inclinacion))*_distancia
@@ -215,16 +247,20 @@ func _unhandled_input(evento: InputEvent) -> void:
 			KEY_1:cambiar_vista(1)
 			KEY_2:cambiar_vista(2)
 			KEY_3:cambiar_vista(3)
+			KEY_B:mostrar_variantes(not variantes)
 			KEY_F:cambiar_vista((vista+1)%4)
 			KEY_ESCAPE:get_tree().quit()
 
 func _capturar(salida: String) -> void:
 	DirAccess.make_dir_recursive_absolute(salida)
-	for i in 4:
-		cambiar_vista(i)
-		for cuadro in 12:await get_tree().process_frame
-		await RenderingServer.frame_post_draw
-		var archivo := salida.path_join(["01_conjunto","02_vivienda","03_taller","04_civico"][i]+".png")
-		var error := get_viewport().get_texture().get_image().save_png(archivo)
-		print("FACHADAS_CAPTURA: ",archivo," guardada=",error==OK)
+	for modo in [false,true]:
+		mostrar_variantes(modo)
+		for i in 4:
+			cambiar_vista(i)
+			for cuadro in 12:await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			var prefijo := ["05_variantes","06_dos_plantas","07_taller_bajo","08_archivo_alto"] if modo else ["01_conjunto","02_vivienda","03_taller","04_civico"]
+			var archivo := salida.path_join(prefijo[i]+".png")
+			var error := get_viewport().get_texture().get_image().save_png(archivo)
+			print("FACHADAS_CAPTURA: ",archivo," guardada=",error==OK)
 	get_tree().quit()

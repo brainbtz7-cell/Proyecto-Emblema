@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Variedad de alturas y colores en Riscabruna
+
+Devolución del creador: primera muestra aprobada, solicita mayor variedad conservando el mismo estilo de construcción. Añadidas vivienda ocre de dos plantas (muros 6,6 m), taller bajo/ancho terracota (3,55 m) y archivo alto gris salvia (7,4 m), además de los tres marfil. Plantas, fila adicional de ventanas frontales/laterales, franjas entre pisos, galería de dos arcos y puerta bajo cubierta ajustadas; no se estira el modelo completo. Parámetros y paleta en generador, seis GLB/escenas y fuente Blender conservados.
+
+B/botón compara grupos manteniendo cámara, giro y zoom; cuatro vistas por grupo y ocho capturas revisadas. Importación, apertura y render sin errores/advertencias del motor. Visor y datos siguen separados de aventura y partida personal. No se alteran plano, misiones, servicios o project.godot; interiores y colisiones de edificios todavía pendientes. Sin depurador ni publicación remota.
+
 ## 09/12/2026 · Biblioteca inicial de fachadas romanas para Riscabruna
 
 Tras aprobar el plano, el creador autoriza una muestra de tres fachadas con inspiración romana adaptada, conservando acabado actual y ciudad caprina minera. Vivienda con porche, taller con carga/chimenea y casa cívica con galería de tres arcos. Geometría/texturas originales, materiales mates, fuente Blender y generador incluidos; basamento, muros, cubierta, galería, carpintería y utilería separados. Sin assets externos. Cubiertas con soporte opaco y color sRGB explícito, corrigiendo puntos de luz y contraste incorrecto entre tejas de las primeras capturas.

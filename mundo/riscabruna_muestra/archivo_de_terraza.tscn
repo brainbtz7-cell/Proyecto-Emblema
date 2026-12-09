@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="PackedScene" path="res://mundo/riscabruna_muestra/modelos/ArchivoDeTerraza.glb" id="1"]
+[node name="ArchivoDeTerraza" type="Node3D"]
+metadata/uso = "Variante alta de dos arcos y revoque gris salvia; sin interiores o colisiones de edificio"
+[node name="Modelo" parent="." instance=ExtResource("1")]
