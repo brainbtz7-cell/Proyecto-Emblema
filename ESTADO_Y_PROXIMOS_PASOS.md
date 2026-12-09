@@ -1,15 +1,16 @@
 # Estado del frente Godot
 
-## Riscabruna: propuesta de ciudad y catorce encargos · 09/12/2026
+## Riscabruna: revisión narrativa 0.2 · 09/12/2026
 
-El creador descartó el acabado animé/cómic y confirma conservar los gráficos actuales. La muestra queda como antecedente, sin incorporarla. Solicita diseñar Riscabruna como la mayor ciudad de Salbruma, dos mitades de siete encargos, con la séptima abriendo la segunda, adaptación bíblica y decisión que afecte un acompañante. Esta dirección sustituye para Riscabruna el objetivo anterior de cuatro escenarios urbanos y siete encargos, pero todavía no cambia su implementación.
+Se conservan gráficos actuales y dirección de ciudad mayor de Salbruma en dos mitades, catorce encargos y apertura de la segunda al entregar el séptimo. Todavía no se modifica la ciudad ni la cadena jugable.
 
-Entregada propuesta 0.1 en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md: Carga y Oficios / Canteros y Anclajes; conserva los cuatro barrios como identidades y las siete misiones existentes, intercaladas con siete nuevas. Ramal exterior desde la primera mitad a Canteras evita que el primer encargo requiera atravesar la mitad bloqueada. Jefe recibe inicialmente en mesa de crisis inferior. Programa arquitectónico de ciudad de piedra comercial/minera, servicios e interiores, circuito y atajos; escala métrica pendiente de mapa y prueba.
+Corrección expresa del creador: el acompañante debe protagonizar las misiones y encarnar reconociblemente a Nehemías. La Voz impulsa al Portavoz a acercarse, alentar y respaldar a ese personaje; deben integrarse frases/pasajes bíblicos en las interacciones. Esto sustituye la propuesta 0.1 de un aprendiz periférico reclutado como premio al final.
 
-Trama propuesta inspirada en Nehemías 2–6, especialmente 5: reconstrucción comunitaria, coste humano y reparación, manteniendo responsabilidad minera sobre Serrabeak y sin inventar el origen del destierro. Aprendiz caprino opcional, presentado temprano, con reclutamiento posible si se escucha/auxilia al remanente y se prioriza reparar antes de reabrir. Alternativa de reapertura rápida lo deja ayudando en la ciudad. Jefe sigue guiando a la cumbre en ambas ramas; Bardo intacto. Nombres nuevos, detalle social, acompañante y premios siguen propuestas, no canon aprobado.
+PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md, revisión 0.2: maestro de obras caprino que vuelve afectado por el desastre, inspecciona, obtiene respaldo, reúne oficios, dirige la reapertura, auxilia a ambos grupos y confronta daños internos. Catorce encargos con acción propia del compañero, cinco escenas breves de La Voz y cuatro citas breves verificadas de Nehemías, separadas de diálogos originales. La Voz orienta sin revelar anticipadamente las pruebas de Serrabeak; el personaje decide y crece.
 
-No se modifican código, escenas, requisitos activos o guardados. Antes de implementar hay que revisar esta propuesta y definir migración que conserve el progreso anterior. Los documentos fuente originales permanecen intactos.
+Decisión propuesta en 11: respaldar públicamente su reclamo o apartarse para limitarse al encargo. Tras 14 puede ofrecer compañía si se construyó ese respaldo y no se rompió el vínculo atacando al remanente; si no, permanece trabajando en la ciudad. Esta condición concreta sigue para revisión, no está aprobada como canon ni programada. El jefe sigue guiando la cumbre en ambas ramas y el Bardo conserva su vínculo. Nombre, kit/modelo y detalles sociales siguen pendientes.
 
+La distribución espacial, ruta inicial a Canteras, siete identidades originales y objetivos aprobados permanecen en el diseño. Solo documentación: sin scripts, escenas, requisitos activos, premios o guardados cambiados. Antes de implementar hay que revisar escenas y migración de progreso. Las fuentes originales siguen intactas.
 
 ## Muestra de acabado animé / cómic · 09/12/2026
 

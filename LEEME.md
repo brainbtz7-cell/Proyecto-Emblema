@@ -1,6 +1,6 @@
 # Proyecto Emblema — prototipo en Godot
 
-**Dirección vigente (09/12/2026):** conservar los gráficos actuales; la muestra cómic fue descartada para la aventura. Riscabruna se está diseñando como ciudad mayor en dos mitades y catorce encargos. Propuesta para revisión en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md; el juego todavía conserva los escenarios y siete encargos actuales.
+**Dirección vigente (09/12/2026):** conservar los gráficos actuales; la muestra cómic fue descartada para la aventura. Riscabruna se está diseñando como ciudad mayor en dos mitades y catorce encargos. Propuesta 0.2 para revisión en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md, con compañero protagonista inspirado en Nehemías y empuje de La Voz; el juego todavía conserva los escenarios y siete encargos actuales.
 
 **Muestra animé/cómic (09/12/2026):** abrir Ver_Muestra_Comic.cmd en Emblema. 1/2 compara materiales actuales y acabado por bandas; Entorno/Personajes/Rostro, giro con botón derecho y zoom con rueda. Esc cierra. Perfil independiente, sin modificar aventura o partida. Muestra histórica descartada para la aventura; conserva la geometría actual. Guía MUESTRA_COMIC.md.
 

@@ -1,6 +1,6 @@
 # Crisis minera de Riscabruna
 
-**Propuesta del 09/12:** por pedido del creador se diseña una ampliación a catorce encargos, siete por mitad de ciudad; entregar el séptimo abre la segunda. Las siete identidades actuales se conservan e intercalan con siete encargos nuevos en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md. Nuevos detalles de trama y acompañante pendientes de revisión. No se han modificado recursos, requisitos, premios o partidas: los bloques siguientes describen la implementación vigente y antecedentes.
+**Propuesta del 09/12:** por pedido del creador se diseña una ampliación a catorce encargos, siete por mitad de ciudad; entregar el séptimo abre la segunda. Las siete identidades actuales se conservan e intercalan con siete encargos nuevos en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md. La revisión 0.2 pone al compañero como protagonista del arco de Nehemías, con intervención de La Voz y citas breves en escenas concretas. Guion y condiciones de vínculo siguen pendientes de revisión. No se han modificado recursos, requisitos, premios o partidas: los bloques siguientes describen la implementación vigente y antecedentes.
 
 ## Actualización del 07/12 · Desgarracarnes e investigación
 

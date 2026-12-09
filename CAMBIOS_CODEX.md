@@ -1,5 +1,15 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Nehemías, compañero protagonista y La Voz
+
+El creador rechaza que el acompañante sea periférico y recompensa final. Dirección corregida: debe protagonizar las misiones, mostrar parecido reconocible con Nehemías e incorporar frases/versículos; La Voz mueve al Portavoz a ayudarlo a tomar ese camino.
+
+Reescritas las secciones narrativas de PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md como revisión 0.2. Propuesto maestro de obras caprino que pasa del dolor a inspección/plan, convocatoria de oficios, organización, rescate, confrontación de daños y delegación. Cinco momentos de La Voz con diálogos originales explícitamente separados de cuatro citas breves verificadas (Neh 2:18; 4:14; 5:9; 6:3). No se inventan una segunda Marca o audición directa del compañero, ni se adelanta el resultado de las pruebas del nidal.
+
+Los catorce encargos conservan objetivos originales y siete añadidos, ahora con acciones/decisiones físicas del compañero. El apoyo público se propone como decisión en 11, con consecuencias de vínculo en 14, sin premio monetario alternativo o contador secreto. La ruptura por agresión al remanente se declara propuesta de vínculo por revisar. Jefe temporal, Bardo y progresión a la Tableta se conservan en ambas ramas. Espacio de dos distritos, gráficos actuales y acceso temprano a Canteras intactos.
+
+Solo documentación y punto de reanudación. La 0.1 permanece en el historial como antecedente sustituido. No se cambian Documento Maestro, recursos de misión, escenas, código, guardados o remoto. No se abre el depurador. La corrección del creador fija la función narrativa; las escenas y nuevas condiciones concretas no se dan por aprobadas automáticamente.
+
 ## 09/12/2026 · Diseño de Riscabruna y conservación del arte actual
 
 El creador prefiere los gráficos actuales y descarta extender la muestra cómic; se conserva documentada como antecedente. Nueva dirección solicitada: ciudad mayor de Salbruma, dos mitades con siete encargos cada una, paso abierto por la séptima, historia bíblica adaptada y decisión que pueda incorporar un acompañante.
