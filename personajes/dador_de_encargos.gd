@@ -90,30 +90,21 @@ func _al_hablar(jugador: Jugador) -> void:
 		_mirar_a(jugador.global_position)
 
 	var dialogo := Interfaz.dialogo
+	if encargo.cierre_en_conversacion and Encargos.puede_aceptar(encargo):
+		await dialogo.decir(nombre,encargo.texto_de_oferta())
+		Encargos.aceptar(encargo)
+		if Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO:await _entregar_con_aviso(encargo)
+		dialogo.cerrar()
+		return
 	match Encargos.estado_de(encargo):
 		Encargos.Estado.DISPONIBLE:
-			var eleccion: int = await dialogo.preguntar(nombre, encargo.oferta, ["Aceptar", "Ahora no"], 1)
+			var eleccion: int = await dialogo.preguntar(nombre, encargo.texto_de_oferta(), ["Aceptar", "Ahora no"], 1)
 			if eleccion == 0:
 				Encargos.aceptar(encargo)
 		Encargos.Estado.ACTIVO:
 			await dialogo.decir("", "%s: %d de %d." % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad])
 		Encargos.Estado.CUMPLIDO:
-			var cadena: CadenaDeEncargos = Encargos.cadena_de(encargo)
-			var anteriores := Encargos.ofertas_habilitadas()
-			Encargos.entregar(encargo)
-			var nuevas := PackedStringArray()
-			for oferta: Encargo in Encargos.ofertas_habilitadas():
-				if oferta not in anteriores:nuevas.append("%s · %s" % [oferta.titulo,oferta.entregar_a])
-			var aviso := "Encargo completado: %s." % encargo.titulo
-			if not encargo.cierre.is_empty():
-				aviso += "\n" + encargo.cierre
-			if not nuevas.is_empty():aviso += "\nNuevos encargos: " + "; ".join(nuevas) + ". Consultá el diario con Tab."
-			elif cadena!=null and not Encargos.cadena_completa(cadena):
-				var disponibles := Encargos.ofertas_de(cadena)
-				if not disponibles.is_empty():
-					aviso += "\nTodavía hay encargos disponibles en %s. Consultá el diario con Tab para saber con quién hablar."%cadena.nombre
-				else:aviso += "\nEntregá también los encargos en curso del pueblo para habilitar la siguiente tanda."
-			await dialogo.decir("", aviso)
+			await _entregar_con_aviso(encargo)
 	dialogo.cerrar()
 
 
@@ -136,3 +127,21 @@ func mostrar_conversacion(activa: bool) -> void:
 	_globo.visible = visible and activa
 	_globo.texture = preload("res://personajes/globo_de_conversacion.svg")
 	_globo.modulate = Color.WHITE
+
+func _entregar_con_aviso(encargo: Encargo) -> void:
+	var cadena: CadenaDeEncargos = Encargos.cadena_de(encargo)
+	var anteriores := Encargos.ofertas_habilitadas()
+	Encargos.entregar(encargo)
+	var nuevas := PackedStringArray()
+	for oferta: Encargo in Encargos.ofertas_habilitadas():
+		if oferta not in anteriores and not oferta.oculto_hasta_iniciar and not oferta.inicio_en_evento:nuevas.append("%s · %s" % [oferta.titulo,oferta.entregar_a])
+	var aviso := "Encargo completado: %s." % encargo.titulo
+	if not encargo.cierre.is_empty():
+		aviso += "\n" + encargo.cierre
+	if not nuevas.is_empty():aviso += "\nNuevos encargos: " + "; ".join(nuevas) + ". Consultá el diario con Tab."
+	elif cadena!=null and not Encargos.cadena_completa(cadena):
+		var disponibles := Encargos.ofertas_de(cadena)
+		if not disponibles.is_empty():
+			aviso += "\nTodavía hay encargos disponibles en %s. Consultá el diario con Tab para saber con quién hablar."%cadena.nombre
+		else:aviso += "\nEntregá también los encargos en curso del pueblo para habilitar la siguiente tanda."
+	await Interfaz.dialogo.decir("", aviso)

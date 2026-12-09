@@ -7,6 +7,9 @@ signal reiniciar
 const DIARIO := 0
 const CONTROLES := 1
 const PARTIDA := 2
+const COMPANEROS := 3
+var _companeros: VBoxContainer
+var _boton_companeros: Button
 
 var pagina := PARTIDA
 
@@ -29,6 +32,7 @@ var pagina := PARTIDA
 
 
 func _ready() -> void:
+	_crear_companeros()
 	$Caja/Columna/Cabecera/Volver.pressed.connect(volver.emit)
 	_boton_diario.pressed.connect(mostrar_pagina.bind(DIARIO))
 	_boton_controles.pressed.connect(mostrar_pagina.bind(CONTROLES))
@@ -48,6 +52,9 @@ func mostrar_pagina(destino: int) -> void:
 	_diario.visible = pagina == DIARIO
 	_controles.visible = pagina == CONTROLES
 	_partida.visible = pagina == PARTIDA
+	_companeros.visible = pagina == COMPANEROS
+	_boton_companeros.set_pressed_no_signal(pagina == COMPANEROS)
+	if pagina == COMPANEROS:_actualizar_companeros()
 	_boton_partida.set_pressed_no_signal(pagina == PARTIDA)
 	_boton_diario.set_pressed_no_signal(pagina == DIARIO)
 	_boton_controles.set_pressed_no_signal(pagina == CONTROLES)
@@ -56,7 +63,7 @@ func mostrar_pagina(destino: int) -> void:
 	elif pagina == PARTIDA:
 		_actualizar_partida()
 	_interior.scroll_vertical = 0
-	var botones: Array[Button] = [_boton_diario, _boton_controles, _boton_partida]
+	var botones: Array[Button] = [_boton_diario, _boton_controles, _boton_partida, _boton_companeros]
 	botones[pagina].grab_focus()
 	actualizar_atajos()
 
@@ -98,13 +105,14 @@ func _actualizar_diario() -> void:
 			if Encargos.iniciada(load("res://encargos/%s.tres"%id)):iniciada = true
 		if habilitada or iniciada:
 			_lista.add_child(_rotulo("%s · %d/%d encargos entregados" % [cadena.nombre,Encargos.entregados_de(cadena),cadena.encargos.size()],&"Enfasis"))
-			_lista.add_child(_rotulo("Las nuevas tandas aparecen al entregar la anterior. Completá las siete entregas para acceder a Puerto Albor." if previa==null else "Las nuevas ofertas de Albor aparecen al entregar los encargos de su tanda. Cumplir el objetivo todavía requiere entregarlo.",&"Secundario"))
+			_lista.add_child(_rotulo("Las nuevas tandas aparecen al entregar la anterior. Completá las siete entregas para acceder a Puerto Albor." if previa==null else "Las nuevas ofertas aparecen al entregar los encargos de su tanda. Cada anuncio indica el solicitante y su lugar de entrega.",&"Secundario"))
 			for oferta: Encargo in Encargos.ofertas_de(cadena):
-				_lista.add_child(_rotulo("Disponible · %s — Hablá con %s."%[oferta.titulo,oferta.entregar_a],&"Confirmado"))
+				if oferta.oculto_hasta_iniciar or oferta.inicio_en_evento:continue
+				_lista.add_child(_rotulo(("Consulta pendiente · %s — Hablá con %s."%[oferta.titulo,oferta.contacto_previo]) if Encargos.consulta_pendiente(oferta) else "Disponible en el tablón · %s"%oferta.titulo,&"Confirmado"))
 		previa = cadena
 	var historial := Encargos.historial()
 	if historial.is_empty():
-		_lista.add_child(_rotulo("Todavía no aceptaste encargos. En Puerto Junco, hablá con el pescador o el guardia. Los encargos aparecen acá al aceptarlos.", &"Secundario"))
+		_lista.add_child(_rotulo("Todavía no aceptaste encargos. Consultá el tablón del pueblo: los anuncios indican si hace falta hablar con el solicitante.", &"Secundario"))
 		return
 	var en_curso := Encargos.en_curso()
 	if not en_curso.is_empty():
@@ -135,7 +143,7 @@ func _agregar_encargo(encargo: Encargo) -> void:
 			resumen.text = "%s  ·  %d/%d" % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad]
 			nota = encargo.indicacion_para(Encargos.avance_de(encargo))
 		Encargos.Estado.CUMPLIDO:
-			resumen.text = "Listo para entregar  ·  Volvé con %s" % encargo.entregar_a
+			resumen.text = "Objetivo cumplido  ·  "+encargo.texto_de_entrega()
 			resumen.theme_type_variation = &"Confirmado"
 		Encargos.Estado.COMPLETADO:
 			resumen.text = "Entregado"
@@ -209,3 +217,43 @@ func _borrar_partida() -> void:
 		reiniciar.emit()
 	else:
 		cancelar_borrado()
+
+func _crear_companeros() -> void:
+	_boton_companeros = Button.new()
+	_boton_companeros.text = "Compañeros"
+	_boton_companeros.toggle_mode = true
+	_boton_companeros.custom_minimum_size.y = 44
+	$Caja/Columna/Cuerpo/Menu.add_child(_boton_companeros)
+	_boton_companeros.pressed.connect(mostrar_pagina.bind(COMPANEROS))
+	_companeros = VBoxContainer.new()
+	_companeros.name = "Companeros"
+	_companeros.hide()
+	$Caja/Columna/Cuerpo/Interior/Paginas.add_child(_companeros)
+
+func _actualizar_companeros() -> void:
+	_vaciar(_companeros)
+	_companeros.add_child(_rotulo("Compañeros de viaje",&"Enfasis"))
+	var encontrados := false
+	for companero: Node in get_tree().get_nodes_in_group("acompanantes"):
+		if not companero.get("unido"):continue
+		encontrados = true
+		var retrato := TextureRect.new()
+		retrato.texture = preload("res://interfaz/retrato_bardo.tres")
+		retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		retrato.custom_minimum_size = Vector2(100,108)
+		_companeros.add_child(retrato)
+		_companeros.add_child(_rotulo(companero.nombre,&"Enfasis"))
+		_companeros.add_child(_rotulo("Una sola canción activa. Se conserva al guardar y se aplica al próximo combate.",&"Secundario"))
+		for id: StringName in [&"iniciativa",&"ataque"]:
+			var boton := Button.new()
+			boton.text = ("✓ " if companero.cancion==id else "")+companero.canciones.nombre_de(id)
+			boton.tooltip_text = companero.canciones.descripcion_de(id)
+			boton.disabled = companero.cancion==id or Interfaz.combate.visible or Interfaz.en_secuencia or Interfaz.en_travesia
+			boton.pressed.connect(_cambiar_cancion.bind(companero,id))
+			_companeros.add_child(boton)
+			_companeros.add_child(_rotulo(companero.canciones.descripcion_de(id),&"Secundario"))
+	if not encontrados:_companeros.add_child(_rotulo("Todavía no se unió ningún compañero.",&"Secundario"))
+
+func _cambiar_cancion(companero: Node,id: StringName) -> void:
+	if is_instance_valid(companero) and companero.equipar_cancion(id):_actualizar_companeros()

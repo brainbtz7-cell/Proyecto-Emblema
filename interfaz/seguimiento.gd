@@ -76,7 +76,7 @@ func _actualizar() -> void:
 		var cumplido := Encargos.estado_de(elegido) == Encargos.Estado.CUMPLIDO
 		_titulo.text = elegido.titulo
 		_titulo.theme_type_variation = &"EnfasisDeLaVoz" if elegido.de_la_voz else &"Enfasis"
-		_objetivo.text = "Volvé con %s" % elegido.entregar_a if cumplido else "%s   %d/%d" % [
+		_objetivo.text = elegido.texto_de_entrega() if cumplido else "%s   %d/%d" % [
 			elegido.objetivo, Encargos.avance_de(elegido), elegido.cantidad
 		]
 		_objetivo.theme_type_variation = &"Confirmado" if cumplido else &"Label"

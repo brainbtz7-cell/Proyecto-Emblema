@@ -18,3 +18,5 @@ cantidad = 5
 entregar_a = "Puerto Junco"
 requisitos = Array[StringName]([&"puerto_albor_dudas_razonables"])
 indicaciones_por_paso = PackedStringArray("Buscá al habitante en el Cayo de Salcristal. El bote sale del muelle de Albor.", "Enfrentá al sicario que acecha junto al cuerpo.", "Leé la nota que quedó junto al cuerpo.", "Volvé a Puerto Albor con la nota.", "Huí a Puerto Junco.")
+
+inicio_en_evento = false

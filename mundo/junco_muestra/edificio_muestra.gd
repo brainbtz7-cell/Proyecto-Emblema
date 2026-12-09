@@ -40,8 +40,9 @@ func _ready() -> void:
 	for x in [-1.32,1.32]:
 		puntos.append(Vector3(x,.00,d/2+3.82))
 		puntos.append(Vector3(x,.82,d/2+2.55))
-		puntos.append(Vector3(x,.82,d/2+2.13))
-		puntos.append(Vector3(x,.00,d/2+2.13))
+		puntos.append(Vector3(x,.82,d/2+1.8))
+		puntos.append(Vector3(x,-.12,d/2+1.8))
+		puntos.append(Vector3(x,-.12,d/2+3.82))
 	rampa.points = puntos
 	forma.shape = rampa
 	add_child(cuerpo)

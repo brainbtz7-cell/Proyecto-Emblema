@@ -121,6 +121,12 @@ func _final_disponible() -> bool:
 
 func _actualizar_momento() -> void:
 	if not preparada:return
+	if _bardo.unido:
+		momento = Momento.DEFINITIVO
+		_bardo.hide()
+		_bardo.get_node("Interactuable").disponible = false
+		_voz.stop()
+		return
 	if _final_disponible():
 		if momento != Momento.DEFINITIVO:
 			_bardo.position = _destino_final if not _bardo.unido else _bardo.position

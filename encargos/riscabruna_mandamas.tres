@@ -14,3 +14,6 @@ cantidad = 3
 entregar_a = "el jefe de Riscabruna"
 recompensa_monedas = 5
 cierre = "Mientras preparo un plan, ayudá a los vecinos y reuní materiales para los anclajes."
+
+contacto_previo = "el jefe de Riscabruna"
+detalle_previo = "Hay tres derrumbes inspeccionables en Canteras, uno por tramo. Revisalos antes de presentar el informe."

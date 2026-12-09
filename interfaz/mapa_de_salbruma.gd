@@ -257,7 +257,7 @@ func _dibujar_contexto() -> void:
 		draw_multiline_string(PIXEL, Vector2(x, y), "Los encargos aceptados se marcan en el plano.", HORIZONTAL_ALIGNMENT_LEFT, ancho, 20, 3, CLARO)
 	for encargo in abiertos.slice(0, 3):
 		var cumplido := Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO
-		var avance := "Volvé con %s" % encargo.entregar_a if cumplido else "%d/%d  ·  %s" % [
+		var avance: String = encargo.texto_de_entrega() if cumplido else "%d/%d  ·  %s" % [
 			Encargos.avance_de(encargo), encargo.cantidad, encargo.objetivo
 		]
 		var color := get_theme_color(&"font_color", &"EnfasisDeLaVoz") if encargo.de_la_voz else MARFIL

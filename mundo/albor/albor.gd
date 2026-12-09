@@ -175,10 +175,38 @@ func _trasladar_recinto() -> void:
 	var fuentes: Array[Node3D] = []
 	for construccion: Node3D in mundo.get_node("Elementos").get_children():
 		if recinto.has_point(Vector2(construccion.position.x,construccion.position.z)):
+			if construccion.has_meta("tramo_pasarela"):
+				# Recalcular ambos extremos evita huecos al separar las construcciones del pueblo.
+				var tramo: Array = construccion.get_meta("tramo_pasarela")
+				var elementos := mundo.get_node("Elementos")
+				elementos._pasarela(convertir(tramo[0]),convertir(tramo[1]),tramo[2],tramo[3])
+				var nueva := elementos.get_child(elementos.get_child_count()-1) as Node3D
+				_acabados(nueva)
+				fuentes.append(nueva)
+				construccion.free()
+				continue
+			var antes := Vector2(construccion.position.x,construccion.position.z)
+			for origen: Vector2 in distribucion.solares:
+				if antes.distance_to(origen)>.1:continue
+				var destino: Vector2 = distribucion.solares[origen]
+				construccion.position += Vector3(destino.x-antes.x,_terreno.altura_en(destino.x,destino.y)-_terreno.altura_en(antes.x,antes.y),destino.y-antes.y)
 			construccion.position = convertir(construccion.position)
 			fuentes.append(construccion)
 	for nombre in ["HabitanteDeAlbor","Barquero","Pescadora","InstructorAlbor","MercaderAlbor","DescansoAlbor","BoteAlCayo","LlegadaAlbor","PuertoAlbor","PobladoAlbor"]:
-		mundo.get_node(nombre).position = convertir(mundo.get_node(nombre).position)
+		var actor := mundo.get_node(nombre) as Node3D
+		if distribucion.actores.has(nombre):
+			var destino: Vector2 = distribucion.actores[nombre]
+			actor.position = Vector3(destino.x,_terreno.altura_en(destino.x,destino.y)+(.05 if nombre!="DescansoAlbor" else 0),destino.y)
+		actor.position = convertir(actor.position)
+		var figura := actor.get_node_or_null("Modelo") as Node3D
+		if figura!=null and distribucion.actores.has(nombre):
+			var centro_calle := convertir(Vector3(distribucion.actores[nombre].x,0,-142))
+			centro_calle.y = figura.global_position.y
+			if figura.global_position.distance_to(centro_calle)>.1:figura.look_at(centro_calle,Vector3.UP)
+	for ruta: String in ["IntrigaAlbor/HabitanteDesconfiado","IntrigaAlbor/TablonAlbor"]:
+		var actor := mundo.get_node(ruta) as Node3D
+		var p: Vector2 = distribucion.actores[ruta]
+		actor.global_position = convertir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+.05,p.y))
 	fuentes.append(mundo.get_node("DescansoAlbor/Exterior"))
 	for hijo in mundo.get_node("IntrigaAlbor").get_children():
 		if hijo is StaticBody3D:fuentes.append(hijo)

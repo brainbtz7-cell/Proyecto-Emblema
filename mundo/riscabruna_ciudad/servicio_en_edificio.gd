@@ -21,7 +21,7 @@ func configurar(original: TabernaCostera,casa: Node3D,terreno: Terreno) -> void:
 	servicio.posicion_de_atencion = Vector3(0,.4,-1.4)
 	servicio.posicion_del_habitante = Vector3(0,.38,1.4)
 	servicio.get_node("Tabernera").position = servicio.posicion_del_habitante
-	servicio.get_node("Tabernera").rotation.y = PI
+	servicio.get_node("Tabernera").rotation.y = 0
 	servicio.get_node("CuerpoDelHabitante").position = servicio.posicion_del_habitante
 	servicio.get_node("Interactuable").position = Vector3(0,1.1,-.8)
 

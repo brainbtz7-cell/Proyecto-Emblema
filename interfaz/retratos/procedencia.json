@@ -1,0 +1,7 @@
+{
+  "autor": "Diseño suministrado y aprobado por el creador de Proyecto Emblema",
+  "fuente_existente": "arte_fuente/profeta_y_bardo/referencias/bardo.png",
+  "uso": "Retrato de interfaz y diálogos mediante AtlasTexture; imagen original sin modificaciones",
+  "recurso_de_recorte": "interfaz/retrato_bardo.tres",
+  "assets_externos_nuevos": false
+}

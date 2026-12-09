@@ -18,3 +18,8 @@ cantidad = 4
 entregar_a = "el líder de Puerto Albor"
 requisitos = Array[StringName]([&"puerto_albor_testigo_silenciado"])
 indicaciones_por_paso = PackedStringArray("Mostrá la nota al jefe pesquero de Puerto Junco.", "Volvé a Albor con el jefe y convencé a los habitantes que bloquean el portón del líder.", "Volvé a Albor con el jefe y convencé a los habitantes que bloquean el portón del líder.", "Volvé a Albor con el jefe y convencé a los habitantes que bloquean el portón del líder.")
+
+contacto_previo = "el jefe pesquero de Junco"
+detalle_previo = "Mostrale la nota al jefe pesquero. Esa conversación ya forma parte de la investigación: no requiere una visita adicional."
+inicio_en_evento = false
+contacto_es_parte_del_objetivo = true

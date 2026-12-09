@@ -33,6 +33,9 @@ var _arma_visible: ArmaDelGuerrero
 ## Cuánto control queda en el aire (0 = ninguno, 1 = igual que en el suelo).
 @export_range(0.0, 1.0) var control_en_el_aire := 0.55
 
+## Altura máxima de un canto que puede subir caminando; no permite trepar muros.
+@export_range(0.0,0.4,0.01) var altura_de_escalon := 0.32
+
 @export_group("Natación de superficie")
 ## Permite nadar donde hay agua y un fondo del escenario válido.
 @export var puede_nadar := true
@@ -155,6 +158,8 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 
 	var velocidad_de_caida := -velocity.y
+	if libre and en_el_suelo and velocity.y<=0:
+		_subir_canto(Vector3(velocity.x,0,velocity.z)*delta)
 	move_and_slide()
 
 	if is_on_floor() and not _estaba_en_el_suelo and velocidad_de_caida > 4.0:
@@ -418,3 +423,23 @@ func _actualizar_natacion(delta: float) -> bool:
 	camara.impulso_de_carrera = 0
 	modelo.animar(delta, velocity, velocidad_de_nado, false, direccion, 0)
 	return true
+
+## Comprueba espacio sobre la cápsula y apoyo firme antes de salvar un escalón bajo.
+func _subir_canto(movimiento: Vector3) -> void:
+	if altura_de_escalon<=0 or movimiento.length_squared()<.00001:return
+	var choque := KinematicCollision3D.new()
+	if not test_move(global_transform,movimiento,choque):return
+	if choque.get_normal().y>.65:return
+	var elevado := global_transform
+	if test_move(elevado,Vector3.UP*altura_de_escalon):return
+	elevado.origin.y += altura_de_escalon
+	var avance := movimiento.normalized()*maxf(movimiento.length(),.18)
+	if test_move(elevado,avance):return
+	elevado.origin += avance
+	var apoyo := KinematicCollision3D.new()
+	if not test_move(elevado,Vector3.DOWN*(altura_de_escalon+.05),apoyo):return
+	if apoyo.get_normal().y<cos(floor_max_angle):return
+	var subida := altura_de_escalon+apoyo.get_travel().y
+	if subida<.015 or subida>altura_de_escalon:return
+	global_position.y += subida+.002
+	velocity.y = 0

@@ -26,7 +26,7 @@ func correr() -> void:
 			verificar(not casa.generar_habitantes_de_revision,"sin ocupantes o premios duplicados: "+str(casa.ficha.id))
 	var vecinos := 0
 	for vecino: Node in get_nodes_in_group("personajes_con_nombre"):
-		if ciudad.is_ancestor_of(vecino) and (ciudad.etapas[0].contiene(vecino.global_position) or ciudad.etapas[1].contiene(vecino.global_position)):vecinos+=1
+		if not vecino.has_method("publicaciones") and ciudad.is_ancestor_of(vecino) and (ciudad.etapas[0].contiene(vecino.global_position) or ciudad.etapas[1].contiene(vecino.global_position)):vecinos+=1
 	verificar(vecinos==7,"siete habitantes originales conservan identidad y función")
 	verificar(ciudad.get_node("PlazaDeTalleres/Herreria").get_child_count()==0,"sin geometría ni colisiones de la herrería anterior")
 	var nombres := ["BordesClausurados","TerrazasRotas","FrenteProfundo","BocaDeMina","GaleriasDeRescate","CamaraDelRemanente","VetaHerida","NidalHerido"]
@@ -39,7 +39,7 @@ func correr() -> void:
 		var esperado: Vector2 = ciudad.adaptar_posicion_anterior(Vector2(-700-360*i,-600))
 		verificar(Vector2(despues.Jugador.posicion[0],despues.Jugador.posicion[2])==esperado,"migra región urbana histórica %d"%i)
 		verificar(antes==copia and despues.Jugador.inventario==copia.Jugador.inventario and despues["Riscabruna/CrisisMinera"]==copia["Riscabruna/CrisisMinera"],"migración no altera inventario, crisis ni entrada original")
-		verificar(despues.Geografia.revision==7 and current_scene.adaptar_guardado(despues)==despues,"migración idempotente y revisión 7")
+		verificar(despues.Geografia.revision==8 and current_scene.adaptar_guardado(despues)==despues,"migración idempotente y revisión 8")
 	for punto in [Vector3(-2140,1.4,-600),Vector3(-4660,1.4,-600),jugador.position]:
 		var sin_cambio := {"Geografia":{"revision":5},"Jugador":{"posicion":[punto.x,punto.y,punto.z]}}
 		verificar(current_scene.adaptar_guardado(sin_cambio).Jugador==sin_cambio.Jugador,"no mueve guardados fuera de los sectores urbanos antiguos")
@@ -88,10 +88,10 @@ func correr() -> void:
 		if jugador_despues.get(clave)!=jugador_antes[clave]:print("DIFERENCIA_GUARDADO: ",clave," antes=",jugador_antes[clave]," después=",jugador_despues.get(clave))
 	verificar(jugador_despues==jugador_antes,"conserva PV, experiencia, clase, habilidades, inventario y equipo")
 	verificar(gestor.a_diccionario()==encargos_antes,"sin completar encargos ni repetir recompensas al migrar")
-	verificar(bardo.unido and bardo.cancion==&"ataque" and bardo.position.distance_to(jugador.position)<6,"Bardo y canción acompañan la migración")
+	verificar(bardo.unido and bardo.cancion==&"ataque" and not bardo.visible and not bardo.get_node("Interactuable").disponible,"Bardo y canción acompañan la migración")
 	verificar(guardado.guardar(),"guarda la nueva revisión tras continuar")
 	archivo = JSON.parse_string(FileAccess.get_file_as_string(ruta))
-	verificar(archivo.escenarios[current_scene.scene_file_path].Geografia.revision==7,"siguiente guardado conserva la revisión actualizada")
+	verificar(archivo.escenarios[current_scene.scene_file_path].Geografia.revision==8,"siguiente guardado conserva la revisión actualizada")
 	for sufijo in ["",".bak",".tmp"]:
 		if FileAccess.file_exists(ruta+sufijo):DirAccess.remove_absolute(ruta+sufijo)
 	print("INTEGRACION_RISCABRUNA_FINAL: %d comprobaciones · %d fallos"%[total,fallos])

@@ -320,6 +320,7 @@ func _pasarela(inicio: Vector3, fin: Vector3, ancho: float, baranda: bool) -> vo
 	var base := Node3D.new()
 	add_child(base)
 	base.transform = Transform3D(Basis.looking_at(linea, Vector3.UP), inicio.lerp(fin, 0.5))
+	base.set_meta("tramo_pasarela",[inicio,fin,ancho,baranda])
 	_bloque(base, Vector3(0, -0.18, 0), Vector3(ancho, 0.36, largo + 0.06), _madera_oscura, true)
 	var tablones := ceili(largo / 0.57)
 	for fila in tablones:

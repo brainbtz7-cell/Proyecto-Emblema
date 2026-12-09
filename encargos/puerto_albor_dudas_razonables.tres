@@ -17,3 +17,6 @@ clave_de_conteo = &"dudas_de_albor"
 cantidad = 3
 entregar_a = "el habitante desconfiado"
 requisitos = Array[StringName]([&"puerto_albor_gruta_olvidada", &"puerto_albor_arena", &"puerto_albor_caparazones"])
+
+contacto_previo = "el habitante desconfiado"
+detalle_previo = "Consultá al habitante de Albor, al barquero y a la pescadora. Necesitamos sus testimonios antes de acusar a nadie."

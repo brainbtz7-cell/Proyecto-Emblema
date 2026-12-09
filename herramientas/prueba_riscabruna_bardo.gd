@@ -92,7 +92,9 @@ func correr() -> void:
 	await tecla()
 	verificar(interfaz.dialogo.abierto,"Bardo ofrece su compañía por E")
 	await elegir(0)
-	await elegir(1)
+	interfaz._abrir_pausa(3)
+	interfaz.get_node("Pausa")._cambiar_cancion(bardo,&"ataque")
+	interfaz._cerrar_pausa()
 	verificar(bardo.unido and bardo.cancion==&"ataque" and not interfaz.dialogo.abierto,"aceptar y elegir Ataque incorpora una sola canción")
 	var bonos := CancionesDelBardo.bonos_en(self)
 	verificar(bonos.ataque==1 and bonos.iniciativa==0,"Ataque no acumula Iniciativa")
@@ -116,8 +118,8 @@ func correr() -> void:
 	# Acceso exterior, dos distritos y regreso por los pasajes con recodo.
 	var acceso := ciudad.acceso as Node3D
 	await cruzar(acceso,acceso.global_position+Vector3(5,.15,0),ciudad.etapas[0])
-	verificar(gestor.estado_de(MONTANA)==2,"llegada constata el objetivo existente")
-	verificar(bardo.global_position.distance_to(jugador.global_position)<6,"el Bardo cruza junto al jugador")
+	verificar(gestor.estado_de(MONTANA)==3,"llegada constata el objetivo existente")
+	verificar(not bardo.visible and not bardo.get_node("Interactuable").disponible,"el Bardo permanece en el HUD al cruzar")
 	var paso := ciudad.etapas[0].get_node("PasoOeste") as Node3D
 	await cruzar(paso,paso.global_position-Vector3(0,-.15,3),ciudad.etapas[1])
 	paso = ciudad.etapas[1].get_node("PasoEste") as Node3D

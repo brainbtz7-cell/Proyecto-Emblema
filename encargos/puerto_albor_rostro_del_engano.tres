@@ -17,3 +17,6 @@ clave_de_conteo = &"profeta_de_albor"
 cantidad = 1
 entregar_a = "el líder de Puerto Albor"
 requisitos = Array[StringName]([&"puerto_albor_echa_luz"])
+
+contacto_previo = "el líder de Puerto Albor"
+detalle_previo = "Ahora que las pruebas y los testimonios abrieron el paso, debemos confrontar al Profeta en el patio."

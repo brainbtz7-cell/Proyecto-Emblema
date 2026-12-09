@@ -1,5 +1,5 @@
 [gd_scene format=3]
-[ext_resource type="Script" path="res://personajes/dador_de_encargos.gd" id="dador"]
+[ext_resource type="Script" path="res://personajes/tablon_de_encargos.gd" id="dador"]
 [ext_resource type="Script" path="res://nucleo/interactuable.gd" id="zona"]
 [ext_resource type="Texture2D" path="res://personajes/globo_de_encargo.svg" id="globo"]
 [ext_resource type="PackedScene" path="res://mundo/pueblos/modelos/tablon_costero.glb" id="visual"]

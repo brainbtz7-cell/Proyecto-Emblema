@@ -77,7 +77,7 @@ func _fisica() -> void:
 	if ficha.galeria and ficha.rol in ["registro","jefe","archivo","cooperativa"]:
 		_colision("PisoGaleria",Vector3(0,.20,d/2+1.5),Vector3(w+.4,.4,3.6))
 	# El acceso se apoya sobre los peldaños visuales, con pendiente continua sin salto.
-	if ficha.interior:
+	if ficha.interior or ficha.rol=="galeria":
 		var piso_galeria: bool = ficha.galeria and ficha.rol in ["registro","jefe","archivo","cooperativa"]
 		_rampa(d/2+(3.4 if piso_galeria else 0),.42 if piso_galeria else .38)
 

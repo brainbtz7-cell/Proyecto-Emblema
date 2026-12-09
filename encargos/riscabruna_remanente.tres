@@ -11,3 +11,7 @@ clave_de_conteo = &"respuesta_al_remanente"
 cantidad = 1
 entregar_a = "el jefe de Riscabruna"
 requisitos = Array[StringName]([&"riscabruna_ecos"])
+
+contacto_previo = "el remanente caprino"
+detalle_previo = "Escuchá lo que ocurrió y examiná las pruebas antes de decidir cómo responder."
+oculto_hasta_iniciar = true

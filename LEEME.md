@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Tablones y compañeros · 09/12/2026:** Continuar conserva la partida. E ante el tablón abre los anuncios locales, activos y entregados; algunos remiten al solicitante antes de iniciar el objetivo. El Bardo reclutado aparece en el HUD y sus canciones se eligen desde **Tab → Compañeros**, sin interacción E ni cuerpo siguiéndote. Riscabruna con vecinos orientados, Albor repartido y accesos/muelles caminables. El hito de La Voz al llegar a Riscabruna se cierra automáticamente. Partidas antiguas de Albor retoman una vez en la entrada segura (revisión geográfica 8). Guía y límites en [REVISION_TABLONES_Y_PUEBLOS.md](REVISION_TABLONES_Y_PUEBLOS.md).
+
 **Para probar la integración · 09/12/2026:** abrir `Jugar_Proyecto_Emblema.cmd` en la carpeta Emblema y elegir **Continuar**. El sicario buitre, los cambios costeros, Albor y el Bastión están en esa aventura. `Probar_Sicario_Buitre.cmd` abre la misma escena principal junto al encuentro del Cayo, con el testigo ya examinado: pulsar **E**. Usa un perfil separado y progreso temporal; permite revisar al rival aunque ya haya sido derrotado en la partida habitual. No abre editor ni depurador. Detalles en [SICARIO_BUITRE.md](SICARIO_BUITRE.md).
 
 **Sicario buitre · 09/12/2026:** modelo propio integrado en el Cayo y en combate: cabeza/cuello desnudos, pico ganchudo, mirada amenazante, collar de plumas y daga articulada. Conserva cuerpo/estilo costero y las reglas actuales del encuentro. Fuente Blender original y capturas en [SICARIO_BUITRE.md](SICARIO_BUITRE.md); diseño creado a partir del pedido escrito, para revisión artística.
@@ -52,6 +54,8 @@ Para abrir el editor:
    y pulsar **F6**.
 
 ## Controles
+
+Tab abre el menú con Diario y Compañeros. El cambio de canción del Bardo se realiza allí, fuera de combate. Los detalles de contacto añadidos a los anuncios son textos de prueba editables; los objetivos y recompensas se conservan. La presentación con retratos es una base para futuras viñetas.
 
 | Acción | Teclado y ratón | Mando |
 | --- | --- | --- |

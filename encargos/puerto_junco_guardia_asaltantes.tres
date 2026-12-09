@@ -13,3 +13,6 @@ clave_de_conteo = &"asaltante_klaimyr"
 cantidad = 7
 entregar_a = "el guardia"
 requisitos = Array[StringName]([&"puerto_junco_jefe_defensas", &"puerto_junco_pescador_cuero"])
+
+contacto_previo = "el guardia"
+detalle_previo = "Es un equipo de reconocimiento de siete exploradores. Están en los bordes de Junco y solo aparecerán durante este encargo."

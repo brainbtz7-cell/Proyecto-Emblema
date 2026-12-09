@@ -140,7 +140,7 @@ func correr() -> void:
 	bardo.get_node("Interactuable").usar(jugador)
 	await fisica(5)
 	await elegir(0)
-	await elegir(2)
+	comprobar(not bardo.visible and not bardo.get_node("Interactuable").disponible,"compañero unido aparece solo en HUD, sin robar E")
 	comprobar(bardo.unido and not bardo.bonos_de_cancion().is_empty(),"compañía y canción original siguen funcionando")
 	comprobar(get_nodes_in_group("acompanantes").filter(func(n: Node) -> bool:return mundo.is_ancestor_of(n)).size()==1,"una sola identidad del Bardo, sin compañeros duplicados")
 	var instructor := mundo.get_node("InstructorJunco/Modelo").get_child(0)

@@ -11,3 +11,6 @@ clave_de_conteo = &"prueba_del_nidal"
 cantidad = 3
 entregar_a = "el jefe de Riscabruna"
 requisitos = Array[StringName]([&"riscabruna_remanente"])
+
+contacto_previo = "el jefe de Riscabruna"
+detalle_previo = "Seguí los indicios de la Veta y el Nidal. Necesitamos completar las tres pruebas antes de sacar conclusiones."

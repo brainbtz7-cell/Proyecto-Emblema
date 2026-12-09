@@ -16,5 +16,6 @@ objetivo = "Llegar a la ciudad minera"
 indicacion = "Desde Puerto Albor, seguí por las Praderas de Piedra y el Paso de los Vientos hasta Riscabruna."
 clave_de_conteo = &"misterios_de_la_montana"
 cantidad = 1
-entregar_a = "La Voz"
+entregar_a = "Riscabruna"
+cierre = "Llegaste a Riscabruna. Ayudá a sus habitantes para preparar el ascenso hacia la Cumbre de la Tableta."
 requisitos = Array[StringName]([&"puerto_albor_rostro_del_engano"])

@@ -73,6 +73,13 @@ func _ready() -> void:
 	a.set_meta("puntos_del_plano",[{"posicion":Vector2(137,36),"nombre":"Gruta Olvidada"},{"posicion":Vector2(63,58),"nombre":"Canteras"},{"posicion":Vector2(3,7),"nombre":"Distrito alto"}])
 	b.set_meta("puntos_del_plano",[{"posicion":Vector2(-140,-10),"nombre":"Canteras"},{"posicion":Vector2(-3,-3),"nombre":"Carga y Oficios"}])
 	_trasladar_habitantes()
+	for distrito: Node3D in etapas:
+		var tablero := preload("res://personajes/tablon_de_junco.tscn").instantiate()
+		tablero.name = "TablonDeEncargos"
+		tablero.cadena = preload("res://encargos/cadenas/riscabruna.tres")
+		tablero.position = Vector3(77,1.25,-8) if distrito==etapas[0] else Vector3(-75,1.25,-10)
+		distrito.add_child(tablero)
+
 	_conectar_canteras()
 
 func _trasladar_habitantes() -> void:
@@ -82,14 +89,17 @@ func _trasladar_habitantes() -> void:
 		var casa: Node3D = edificios[dato[1]]
 		habitante.global_transform = casa.global_transform
 		habitante.global_position = casa.to_global(Vector3(0,.39,-1.4))
+		habitante.get_node("Modelo").rotation.y = PI
 	var jefe := get_node("BarrioDeCanteros/Jefe") as Node3D
 	var registro: Node3D = edificios.A02
 	jefe.global_transform = registro.global_transform
 	jefe.global_position = registro.to_global(Vector3(-2,.39,registro.d/2+1.2))
+	jefe.get_node("Modelo").rotation.y = PI
 	var aldeana := get_node("BarrioDeCanteros/Aldeana") as Node3D
 	var vivienda: Node3D = edificios.A11
 	aldeana.global_transform = vivienda.global_transform
 	aldeana.global_position = vivienda.to_global(Vector3(0,.1,vivienda.d/2+1.3))
+	aldeana.get_node("Modelo").rotation.y = PI
 	var herreria := get_node("PlazaDeTalleres/Herreria")
 	herreria.set_physics_process(false)
 	for pieza: Node in herreria.get_children():pieza.free()
@@ -190,6 +200,9 @@ func _physics_process(delta: float) -> void:
 	# Solo constata el objetivo ya existente de llegar a la ciudad; no cierra el arco de la cumbre.
 	if is_instance_valid(_jugador) and not etapas.is_empty() and etapas[0].contiene(_jugador.global_position) and Encargos.estado_de(MONTANA)==Encargos.Estado.ACTIVO:
 		Encargos.contar(MONTANA.clave_de_conteo,&"llegada_a_riscabruna")
+	# Este hito es la llegada a Riscabruna; el llamado a la Tableta es otra misión.
+	if Encargos.estado_de(MONTANA)==Encargos.Estado.CUMPLIDO:
+		Encargos.entregar(MONTANA)
 
 func _entrada(padre: Node3D,nombre: String,punto: Vector3,giro: float) -> Marker3D:
 	var entrada := Marker3D.new()

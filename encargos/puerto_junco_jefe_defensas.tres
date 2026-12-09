@@ -16,3 +16,6 @@ entregar_a = "el jefe pesquero"
 cierre = "El jefe pesquero te entrega la llave de un cofre en las Marismas del Caparazón."
 recompensa_llave = ExtResource("llave")
 requisitos = Array[StringName]([&"puerto_junco_pescador_lomos"])
+
+contacto_previo = "el jefe pesquero"
+detalle_previo = "Los tres acopios señalados corresponden a la entrada y los bordes de Junco. Revisalos y levantá las defensas allí."

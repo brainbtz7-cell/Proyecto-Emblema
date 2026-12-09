@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Tablones, acompañante y accesos · 09/12/2026
+
+Integrado el reparto aprobado de anuncios/contactos en Junco, Albor y ambos distritos de Riscabruna. Tablones con lista/historial local y requisitos actuales; consultas previas persistentes sin activar prematuramente objetivos; entregas en los NPC actuales y eventos narrativos conservados. La Voz sigue privada y el hito de llegada a Riscabruna se completa sin buscar un cuerpo. Bardo reclutado en HUD, sin seguimiento físico o E; canciones desde Tab → Compañeros, retrato aprobado en sus diálogos y encuentros previos conservados. Primera presentación con retrato, no viñetas narrativas completas.
+
+Habitantes caprinos orientados hacia accesos; Albor repartido dentro de su extensión actual. Muelles de Albor reconstruidos por extremos para cerrar los huecos de la separación anterior; accesos/rampas y cantos bajos caminables. Revisión geográfica 8 conserva la partida y lleva los guardados anteriores de Albor a su entrada segura. Guía, archivos y pruebas en REVISION_TABLONES_Y_PUEBLOS.md. Sin depurador visible, assets nuevos externos o publicación remota. La ampliación a catorce encargos y las viñetas completas siguen pendientes.
+
 ## Acceso a la aventura y prueba del sicario · 09/12/2026
 
 Verificados el lanzador habitual y el menú principal: Continuar utiliza la aventura con sicario buitre y las correcciones recientes ya integradas. Añadido `Probar_Sicario_Buitre.cmd`, disponible también en la carpeta Emblema, para abrir la misma Salbruma junto al rival con un perfil aparte y progreso temporal. El cuerpo aparece ya examinado; E inicia el combate normal. No se reinician partidas ni bajas únicas. Comprobación de arranque, figura, suelo, interacción y elementos recientes sin errores. Guía SICARIO_BUITRE.md. La cadena de catorce encargos y las viñetas siguen pendientes, fuera de esta comprobación de integración.

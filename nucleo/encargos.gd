@@ -20,6 +20,8 @@ enum Estado {
 	COMPLETADO,  ## Entregado.
 }
 
+var _consultas: Array[StringName] = []
+
 var _estados: Dictionary[StringName, Estado] = {}
 var _avances: Dictionary[StringName, int] = {}
 var _elementos_contados: Dictionary[StringName, Dictionary] = {}
@@ -110,6 +112,7 @@ func puede_aceptar(encargo: Encargo) -> bool:
 func aceptar(encargo: Encargo) -> void:
 	if not puede_aceptar(encargo):
 		return
+	_consultas.erase(encargo.id)
 	_estados[encargo.id] = Estado.ACTIVO
 	_avances[encargo.id] = 0
 	_en_curso.append(encargo)
@@ -177,7 +180,7 @@ func a_diccionario() -> Dictionary:
 		var elementos: Dictionary = _elementos_contados.get(encargo.id, {})
 		registros.append({"id": String(encargo.id), "estado": estado_de(encargo),
 			"avance": avance_de(encargo), "elementos": elementos.keys()})
-	return {"encargos": registros}
+	return {"encargos": registros,"consultas":_consultas.duplicate()}
 
 
 ## Restaura solamente encargos conocidos; no carga recursos desde el archivo.
@@ -189,6 +192,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 			var encargo := load(ruta) as Encargo
 			if encargo:
 				recursos_conocidos[String(encargo.id)] = encargo
+	_consultas.clear()
 	_estados.clear()
 	_avances.clear()
 	_elementos_contados.clear()
@@ -222,4 +226,19 @@ func desde_diccionario(datos: Dictionary) -> void:
 			_historial.append(encargo)
 			if estado != Estado.COMPLETADO:
 				_en_curso.append(encargo)
+	var consultas: Variant = datos.get("consultas",[])
+	if consultas is Array:
+		for id: Variant in consultas:
+			var encargo: Encargo = recursos_conocidos.get(str(id))
+			if encargo!=null and puede_aceptar(encargo) and not encargo.contacto_previo.is_empty() and not _consultas.has(encargo.id):_consultas.append(encargo.id)
 	cambiado.emit()
+
+func solicitar_contacto(encargo: Encargo) -> bool:
+	if not puede_aceptar(encargo) or encargo.contacto_previo.is_empty() or encargo.inicio_en_evento:return false
+	if not _consultas.has(encargo.id):
+		_consultas.append(encargo.id)
+		cambiado.emit()
+	return true
+
+func consulta_pendiente(encargo: Encargo) -> bool:
+	return _consultas.has(encargo.id) and puede_aceptar(encargo)

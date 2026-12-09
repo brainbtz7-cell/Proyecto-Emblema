@@ -12,3 +12,7 @@ cantidad = 1
 entregar_a = "el jefe de Riscabruna"
 requisitos = Array[StringName]([&"riscabruna_nidal"])
 cierre = "La expansión de la mina invadió el nidal. El jefe acepta la responsabilidad, detiene las represalias y se compromete a guiar el ascenso."
+
+contacto_previo = "el jefe de Riscabruna"
+detalle_previo = "Presentá las pruebas reunidas para resolver la crisis minera."
+cierre_en_conversacion = true

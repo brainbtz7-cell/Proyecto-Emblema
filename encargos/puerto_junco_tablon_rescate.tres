@@ -13,3 +13,6 @@ clave_de_conteo = &"rescate_de_junco"
 cantidad = 2
 entregar_a = "Puerto Junco"
 requisitos = Array[StringName]([&"puerto_junco_guardia_emboscada"])
+
+contacto_previo = "el guardia"
+detalle_previo = "Preparáte bien antes de subir a la barca del muelle. En el Bastión, usá las coberturas para evitar a las patrullas. Si te descubren, tendrás que combatir."

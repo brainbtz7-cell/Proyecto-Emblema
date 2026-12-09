@@ -149,6 +149,15 @@ func _hablar(nombre: String, encargo: Resource, entregar: bool) -> bool:
 	await _fisica(12)
 	await _reposo() # Respeta el bloqueo breve de E al terminar una travesía.
 	await _pulsar("interactuar")
+	if habitante.has_method("publicaciones"):
+		if not _verificar(_interfaz.tablon.visible,"Lista de anuncios de "+nombre):return false
+		var indice: int = habitante.publicaciones().find(encargo)
+		if not _verificar(indice>=0,"Anuncio publicado · "+encargo.titulo):return false
+		_interfaz.tablon._seleccionar(indice)
+		_interfaz.tablon._activar()
+		_interfaz._cerrar_tablon()
+		await _reposo()
+		return _verificar(_encargos.estado_de(encargo)==(3 if entregar else 1),"Tablón · "+encargo.titulo)
 	if not _interfaz.dialogo.abierto:
 		print("DIAGNOSTICO_DIALOGO: ",nombre," npc=",habitante.global_position," jugador=",_jugador.global_position," alcance=",_jugador.get_node("Alcance").get("_a_mano")," disponible=",habitante.get_node("Interactuable").disponible," ocupada=",_interfaz.ocupada())
 	if not _verificar(_interfaz.dialogo.abierto, "Diálogo de " + nombre):

@@ -17,3 +17,5 @@ recompensa_monedas = 20
 requisitos = Array[StringName]([])
 encargo_del_hito = &"puerto_junco_tablon_rescate"
 elemento_del_hito = &"liberar"
+
+inicio_en_evento = true

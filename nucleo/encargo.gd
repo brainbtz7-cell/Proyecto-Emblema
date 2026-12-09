@@ -15,6 +15,18 @@ extends Resource
 @export var titulo := ""
 ## Distingue en dorado las misiones de La Voz.
 @export var de_la_voz := false
+## Contacto previo a realizar el encargo; vacío permite aceptarlo desde el anuncio.
+@export var contacto_previo := ""
+## Detalle que aporta ese personaje antes de activar el objetivo.
+@export_multiline var detalle_previo := ""
+## La charla ya es un paso del objetivo, por lo que el anuncio se acepta directamente.
+@export var contacto_es_parte_del_objetivo := false
+## Presentar pruebas puede aceptar y cerrar en una sola conversación, sin otro menú.
+@export var cierre_en_conversacion := false
+## Las continuaciones se activan en su evento; el tablón solo las registra.
+@export var inicio_en_evento := false
+## Evita revelar descubrimientos narrativos antes del encuentro real.
+@export var oculto_hasta_iniciar := false
 ## Lo que dice quien lo ofrece.
 @export_multiline var oferta := ""
 ## Qué se está contando, por ejemplo "Lomos de Uscita".
@@ -56,3 +68,11 @@ func indicacion_para(avance: int) -> String:
 	if avance >= 0 and avance < indicaciones_por_paso.size() and not indicaciones_por_paso[avance].is_empty():
 		return indicaciones_por_paso[avance]
 	return indicacion
+
+func texto_de_entrega() -> String:
+	if de_la_voz:
+		return "Continuá el encuentro en la Cumbre de la Tableta." if id==&"la_voz_piedad" else "El llamado se resuelve al avanzar en la historia."
+	return "Volvé con %s"%entregar_a
+
+func texto_de_oferta() -> String:
+	return oferta+("\n\n"+detalle_previo if not detalle_previo.is_empty() else "")

@@ -19,7 +19,12 @@ const BOTONES_MANDO := {
 }
 const NOMBRES_TECLAS := {KEY_ESCAPE: "Esc", KEY_SPACE: "Espacio", KEY_ENTER: "Enter"}
 
+var _companeros_hud: PanelContainer
+var _cancion_hud: Label
 var inventario: InventarioDeExploracion
+var tablon: Control
+var _pausa_tablon := false
+var _raton_tablon := Input.MOUSE_MODE_VISIBLE
 var comercio: PanelComercio
 var _pausa_comercio := false
 var _raton_comercio := Input.MOUSE_MODE_VISIBLE
@@ -117,6 +122,11 @@ func _input(evento: InputEvent) -> void:
 	var diario := evento.is_action_pressed(&"ver_diario")
 	var pausa := evento.is_action_pressed(&"pausar")
 	var mochila := evento.is_action_pressed(&"ver_inventario")
+	if tablon.visible:
+		if pausa or evento.is_action_pressed(&"ui_cancel"):
+			_cerrar_tablon()
+			get_viewport().set_input_as_handled()
+		return
 	if comercio.visible:
 		if pausa or mochila or evento.is_action_pressed(&"ui_cancel"):
 			_cerrar_comercio()
@@ -149,6 +159,7 @@ func _input(evento: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_actualizar_companeros_hud()
 	_actualizar_vida_hud()
 	_actualizar_experiencia()
 	if not _explorando:
@@ -193,7 +204,7 @@ func _process(delta: float) -> void:
 func ocupada(ignorar_secuencia := false) -> bool:
 	var ultimo_cierre := maxi(_ultimo_cierre, maxi(dialogo.cerrado_en, combate.cerrado_en))
 	if en_secuencia and not ignorar_secuencia: return true
-	return (comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
+	return (tablon != null and tablon.visible) or (comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.abierto or combate.visible or Time.get_ticks_msec() - ultimo_cierre < MARGEN_TRAS_CIERRE
 
 
 ## Suspende los atajos y el HUD hasta que el menú abra el mundo.
@@ -285,11 +296,11 @@ func _anotar_hito(encargo: Encargo, estado: int) -> void:
 
 func _anotar_ofertas(ofertas: Array[Encargo]) -> void:
 	for oferta in ofertas:
-		if Encargos.puede_aceptar(oferta):_avisos_pendientes[oferta] = Encargos.Estado.DISPONIBLE
+		if not oferta.oculto_hasta_iniciar and not oferta.inicio_en_evento and Encargos.puede_aceptar(oferta):_avisos_pendientes[oferta] = Encargos.Estado.DISPONIBLE
 
 
 func _actualizar_hud() -> void:
-	_explorando = not ((comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
+	_explorando = not ((tablon != null and tablon.visible) or (comercio != null and comercio.visible) or (inventario != null and inventario.visible) or en_travesia or _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or combate.visible)
 	_explorando = _explorando and not en_secuencia
 	if brujula != null:
 		brujula.visible = _explorando
@@ -411,11 +422,16 @@ func _crear_hud_nuevo() -> void:
 	comercio.theme = inventario.theme
 	add_child(comercio)
 	comercio.cerrar.connect(_cerrar_comercio)
+	tablon = preload("res://interfaz/panel_tablon.gd").new()
+	tablon.theme = inventario.theme
+	add_child(tablon)
+	tablon.cerrar.connect(_cerrar_tablon)
 	_crear_vida_hud()
+	_crear_companeros_hud()
 
 func _actualizar_experiencia() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
-	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or inventario.visible or comercio.visible or dialogo.visible)
+	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or tablon.visible or inventario.visible or comercio.visible or dialogo.visible)
 	if jugador == null:
 		return
 	var progreso: ProgresoJugador = jugador.progreso
@@ -516,3 +532,59 @@ func mostrar_hallazgo(nombre: String, cantidad: int, destino := "Consumibles") -
 
 func mostrar_aviso_contextual(titulo: String, detalle: String) -> void:
 	_hallazgos_pendientes.append({"titulo":titulo,"detalle":detalle})
+
+func _crear_companeros_hud() -> void:
+	_companeros_hud = PanelContainer.new()
+	_companeros_hud.name = "CompanerosHUD"
+	_companeros_hud.theme = preload("res://interfaz/tema.tres")
+	_companeros_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_companeros_hud)
+	_companeros_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_companeros_hud.offset_left = -232
+	_companeros_hud.offset_right = -20
+	_companeros_hud.offset_top = 244
+	var fila := HBoxContainer.new()
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_companeros_hud.add_child(fila)
+	var rostro := TextureRect.new()
+	rostro.texture = preload("res://interfaz/retrato_bardo.tres")
+	rostro.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	rostro.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rostro.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rostro.custom_minimum_size = Vector2(58,64)
+	rostro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fila.add_child(rostro)
+	_cancion_hud = Label.new()
+	_cancion_hud.add_theme_font_size_override("font_size",14)
+	_cancion_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fila.add_child(_cancion_hud)
+	_companeros_hud.hide()
+
+func _actualizar_companeros_hud() -> void:
+	if _companeros_hud==null:return
+	_companeros_hud.hide()
+	if not _explorando and not combate.visible:return
+	if _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible:return
+	for companero: Node in get_tree().get_nodes_in_group("acompanantes"):
+		if not companero.get("unido"):continue
+		_companeros_hud.position.y = maxf(244,_notificacion.position.y+_notificacion.size.y+12) if _notificacion.visible else 244
+		_cancion_hud.text = "Bardo · Tab\n"+("+%d Ataque"%companero.canciones.bono_ataque if companero.cancion==&"ataque" else "+%d Iniciativa"%companero.canciones.bono_iniciativa)
+		_companeros_hud.show()
+		return
+
+func abrir_tablon(origen: Node3D) -> void:
+	if ocupada():return
+	_pausa_tablon = get_tree().paused
+	_raton_tablon = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+	tablon.abrir(origen)
+	tablon.move_to_front()
+	_actualizar_hud()
+
+func _cerrar_tablon() -> void:
+	tablon.hide()
+	get_tree().paused = _pausa_tablon
+	Input.mouse_mode = _raton_tablon
+	registrar_cierre()
+	_actualizar_hud()

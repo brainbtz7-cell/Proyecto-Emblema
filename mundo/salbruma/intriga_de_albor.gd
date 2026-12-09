@@ -102,6 +102,11 @@ func _ready() -> void:
 	var jefe_original := _mundo.get_node("JefePesquero") as DadorDeEncargos
 	_interaccion(jefe_original, "NotaDeAlbor", "Mostrar la nota al jefe", _mostrar_nota)
 
+	var guardia := _mundo.get_node("Guardia") as DadorDeEncargos
+	var rescate: Encargo = load("res://encargos/puerto_junco_tablon_rescate.tres")
+	guardia.encargos = guardia.encargos.duplicate()
+	guardia.encargos.append(rescate)
+	guardia._actualizar()
 	_construir_patio()
 	# Los tres habitantes se plantan frente al portón del patio.
 	for i in 3:
@@ -182,7 +187,7 @@ func _ofrecer(nombre: String, encargo: Encargo, al_cumplir: String, al_terminar 
 	match Encargos.estado_de(encargo):
 		Encargos.Estado.DISPONIBLE:
 			if Encargos.puede_aceptar(encargo):
-				var opcion: int = await Interfaz.dialogo.preguntar(nombre, encargo.oferta, ["Aceptar", "Ahora no"], 1)
+				var opcion: int = await Interfaz.dialogo.preguntar(nombre, encargo.texto_de_oferta(), ["Aceptar", "Ahora no"], 1)
 				if opcion == 0:
 					Encargos.aceptar(encargo)
 		Encargos.Estado.CUMPLIDO:

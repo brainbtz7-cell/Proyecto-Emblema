@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Tablones regionales, compañero en HUD y accesos caminables
+
+Aplicado el reparto aprobado de encargos: anuncios regionales con historial y contactos opcionales/configurables, consultas persistentes antes de activar objetivos, entregas originales y continuación del Capitán sin vuelta obligatoria al pueblo. Dos tablones en Riscabruna comparten estado; sin anticipar el remanente ni publicar La Voz. Echa luz conserva su charla como objetivo y El peso de la verdad cierra en una visita. Textos complementarios de prueba editables.
+
+Bardo reclutado sin seguimiento físico ni E, retrato aprobado y bono en HUD, canciones desde Tab → Compañeros, encuentros previos y efectos de combate conservados. Retrato en sus diálogos sobre el sistema actual, sin inventar nuevas escenas ni dar por hechas las viñetas completas. Vecinos caprinos y tabernera orientados; Albor repartido sin más casas o extensión. Corregidos huecos de sus muelles al recalcular ambos extremos, rampas de galerías y cantos bajos de hasta 0,32 m con comprobación de apoyo/techo. Revisión geográfica 8 migra guardados de Albor a entrada segura. Hito de llegada de La Voz con cierre automático; pistas mineras actualizadas al temporizador de fauna.
+
+62 comprobaciones específicas, apariciones 32, encargos mineros 58 y Bardo/viajes/combate 74 e integración/migraciones 80 sin fallos, investigación de Albor completa y regresiones de movimiento/encargo correctas. Importación limpia; QA-03 heredado permanece en algunos ensayos históricos. Guía REVISION_TABLONES_Y_PUEBLOS.md. Sin depurador/editor visible, assets externos, cambios al Maestro, project.godot o escenas grandes de aventura, y sin publicación remota.
+
 ## 09/12/2026 · Aventura principal verificada y acceso directo al sicario
 
 Confirmada la integración existente desde el menú habitual: Salbruma contiene el sicario buitre, costa ampliada, siete Krabchio, fauna temporizada, Albor espaciado con cubierta y Bastión reforzado. Sin sustituir escenas o reiniciar la partida. Añadido Probar_Sicario_Buitre.cmd y su entrada herramientas/ensayo_sicario_buitre.gd: abre la escena real junto al rival con requisitos previos preparados, perfil separado y progreso temporal. E usa la interacción y combate vigentes; el lanzador habitual sigue conservando la partida normal.

@@ -13,3 +13,6 @@ cantidad = 3
 entregar_a = "el jefe de Riscabruna"
 requisitos = Array[StringName]([&"riscabruna_cazadores",&"riscabruna_minerales"])
 recompensas_consumibles = Array[Resource]([ExtResource("curativo")])
+
+contacto_previo = "el jefe de Riscabruna"
+detalle_previo = "Son tres obreros atrapados. Seguí las marcas de trabajo desde Frente profundo hacia las Galerías y ayudalos a salir."

@@ -25,6 +25,7 @@ var abierto := false
 ## Momento, en milisegundos, en que se cerró por última vez.
 var cerrado_en := -100000
 
+var _retrato: TextureRect
 var _escribiendo := false
 var _letras := 0.0
 var _salida := -1
@@ -38,6 +39,15 @@ var _raton_anterior := Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
+	_retrato = TextureRect.new()
+	_retrato.texture = preload("res://interfaz/retrato_bardo.tres")
+	_retrato.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_retrato.custom_minimum_size = Vector2(116,125)
+	_retrato.hide()
+	$Caja/Columna.add_child(_retrato)
+	$Caja/Columna.move_child(_retrato,0)
 	visible = false
 	_seguir.pressed.connect(_seguir_dialogo)
 	Interfaz.dispositivo_cambiado.connect(_actualizar_pie)
@@ -134,6 +144,7 @@ func _mostrar(quien: String, texto: String) -> void:
 		# El ratón queda libre para poder elegir opciones con un clic.
 		_raton_anterior = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_retrato.visible = quien in ["Bardo", "Bardo viajero"]
 	_nombre.text = quien
 	_nombre.visible = quien != ""
 	var de_la_voz := quien == NOMBRE_DE_LA_VOZ
