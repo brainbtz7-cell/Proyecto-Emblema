@@ -1,6 +1,25 @@
 # Asedio y ritmo de los combates
 
-## Estado · 08/12/2026
+## Corrección vigente · 09/12/2026
+
+Por devolución del creador, Aura de Asedio pasa a ser automática, como una postura permanente: activa desde que se crea el encuentro, sin acción de activación, preparación, botón o casilla activa. Se muestra debajo del turno/ubicación. Si el rival actúa primero, el aura ya está activa, pero no se regalan cargas ni pulsos: la primera carga llega al primer turno propio. Cada principal propia termina con un pulso según las cargas conservadas, salvo que ya haya victoria/derrota. No hay daño ni turno extra al entrar. Se conserva el sistema de gastos, regeneración y Vulnerable. El inventario explica su activación automática; guardados existentes de Asedio reciben la corrección sin reiniciar personaje.
+
+Básico reducido de **1d6 + 4 + modificador de Resonancia** a **1d4 + modificador de Resonancia**, sin tocar atributos, precisión, curativos, Descarga o Detonación. Con Resonancia 13 el rango base pasa de 6–11 a 2–5 antes del ajuste compartido por nivel. El aura aporta por separado. Todos los valores siguen editables en KitAsedio. La eliminación del turno de activación compensa parte de la reducción sin mantener un básico desproporcionado.
+
+La vara conserva escudo y agarres independientes, pero mide 1,94 m de extremo a extremo en su escala local, con asta estrecha y cristal pequeño. El proyectil sale de SalidaMagica en la punta real, sin origen flotando en la antigua posición de la cabeza de maza. No se rehace la anatomía del Portavoz.
+
+Medición actual: **10.000 duelos**, N2/N3, cinco perfiles comunes y dos conductas (básicos con aura automática; uso de Descarga cuando hay cargas), 500 semillas por caso. Todos los casos cumplen en p90: máximo 4 turnos contra iguales y 3 contra inferiores. Mínimos por caso: 99,8 % en hasta cinco y 98,4 % en hasta tres; cero derrotas en esta muestra. Media máxima 2,73/2,14 respectivamente. Datos en herramientas/resultados/asedio_automatico_2026_12_09.json. No valida desgaste regional, N4, jefes o todas las políticas defensivas; no hay tope artificial de victoria. Las tablas de 08/12 siguientes son antecedentes de la calibración sustituida.
+
+Sicario y Profeta migrados al motor/arena actuales mediante perfiles editables sicario_prueba.tres y profeta_prueba.tres. Conservan 16/22 PV, misión, ubicación, retiradas y retorno automático. El Profeta mantiene 15 turnos propios, marca de jefe sin ajuste para comunes y premio incluido en su hito. El Sicario conserva recompensa por derrota única. Nivel 1 mantiene el nivel de premio anterior; atributos, protección, dados/patrones y ataque mágico del Profeta son equivalencias provisionales, no nuevas reglas canónicas. FichaRival permite elegir atributo ofensivo/tipo de daño, conservando Fuerza/físico por defecto en las fichas anteriores. Sin inmunidades añadidas a los jefes.
+
+Los interactuables de esos encuentros tienen prioridad 1 frente a fauna cercana, para que un Krabchio no impida seleccionar al Sicario. El resto conserva prioridad 0 y desempate por distancia. No se reubican las siete criaturas ni se desactiva su caza. Riscabruna continúa con arquitectura/terreno provisionales y se deja intacta por decisión expresa: esperar su mapa antes de reconstruirla.
+
+
+### Verificación del 09/12
+
+Sin ventanas o depurador: Asedio 37 e integración 22; perfiles de Albor con las seis subclases y vara 32; menú/archivo 90; agarres/Portavoz 137; Profeta/Bardo 23; Muro 64; Asesino 50; Duelista 34; motor v2 36; Uscita 57 y ritmo 32, sin fallos. Cadena completa de investigación por interacciones reales: Sicario, nota, acusación, jefe acompañante, testimonios, retirada del Profeta, victoria, desaparición y siguiente misión, sin duplicar cierres. Movimiento/agua/reaparición y encargo histórico correctos. Lanzadores habitual y Asedio importan e inician menú con cero ERROR/WARNING. Se usan perfiles y archivos temporales; la partida personal no se carga ni sobrescribe. QA-03 conocido persiste al cerrar movimiento, encargo e investigación (cuatro instancias ObjectDB). No se declara corregido ese aviso ni aprobada visualmente la vara a partir de pruebas headless.
+
+## Antecedente · Estado del 08/12/2026
 
 Asedio se incorpora a la aventura principal: Nueva partida → Clérigo → Asedio. Es la cuarta combinación jugable, junto con Especialista, Bárbaro y Muro. Conserva movimiento, cámara, mapa, modelo del Portavoz, equipo, encargos, EXP y guardado compartidos. El prototipo comienza en nivel 2, igual que las otras opciones.
 
@@ -51,7 +70,7 @@ Las primeras 40.000 simulaciones mostraron que Guerrero todavía podía promedia
 
 El piso propio de Uscita (80 %) sigue funcionando independientemente. En el Guerrero inicial N2 frente a Uscita N1, el ajuste de nivel da 91,25 % real. Ventaja, Desventaja y la canción del Bardo siguen operando. El bono y el multiplicador son visibles en la ficha y las ayudas de combate. Los valores base de clase no se sustituyen por resultados ficticios en la interfaz.
 
-El ajuste de daño se aplica una sola vez, después de los refuerzos de cada clase y antes de barreras/daño efectivo/robo de vida. Incluye aura y respuestas de escudo; no altera la cantidad de acciones, las preparaciones de tres turnos de Muro, los costes o el daño rival. Sangrado conserva su valor propio anterior. El Capitán tiene `es_jefe = true`; los jefes futuros deben declarar ese campo. Los encuentros antiguos de Sicario y Profeta siguen pendientes de migración.
+El ajuste de daño se aplica una sola vez, después de los refuerzos de cada clase y antes de barreras/daño efectivo/robo de vida. Incluye aura y respuestas de escudo; no altera la cantidad de acciones, las preparaciones de tres turnos de Muro, los costes o el daño rival. Sangrado conserva su valor propio anterior. El Capitán tiene `es_jefe = true`; los jefes futuros deben declarar ese campo. Sicario y Profeta fueron migrados el 09/12; ver corrección vigente.
 
 No se instala un tope que otorgue victoria o derrota por llegar al turno objetivo. Las tiradas y las elecciones defensivas pueden extender casos individuales. Cada clase futura deberá volver a medirse con este criterio; el recurso compartido no sustituye la definición de sus armas y habilidades.
 
@@ -78,7 +97,7 @@ Cetro y escudo son geometría original provisional, con agarres independientes. 
 
 El archivo histórico `equipo_guerrero` se conserva como contenedor de clase y subclase. Cargar Asedio reconstruye su propio kit antes de restaurar PV y elecciones; Muro y Guerrero siguen siendo compatibles. No se conservan estados de combate entre encuentros o al descansar/cargar.
 
-Pendientes: estilos aprendidos e instructor específico de Clérigo, respec pago, desarrollo posterior al nivel 4, fórmulas finales de las magias de daño fijo, catálogo completo de resistencias/estados mágicos de enemigos, migración de Sicario/Profeta y evaluación artística final. Las funciones abiertas se mantienen identificadas; no se declara completo el Acto 1 ni todas las clases.
+Pendientes: estilos aprendidos e instructor específico de Clérigo, respec pago, desarrollo posterior al nivel 4, fórmulas finales de las magias de daño fijo, catálogo completo de resistencias/estados mágicos de enemigos, evaluación artística final y calibración de sus nuevas fichas. Las funciones abiertas se mantienen identificadas; no se declara completo el Acto 1 ni todas las clases.
 
 ## Verificación · 08/12/2026
 

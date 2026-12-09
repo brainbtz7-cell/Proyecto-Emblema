@@ -72,7 +72,7 @@ func correr() -> void:
 		verificar(jugador.pv_actuales==configuracion.pv and jugador._arma_visible.id==configuracion.arma,"vida y arma equipadas corresponden a la subclase")
 		var datos:=base.duplicate(true)
 		jugador.configurar_duelo(datos)
-		verificar(datos.player.abilities[0].id==configuracion.insignia,"insignia corresponde a la subclase elegida")
+		verificar((jugador.estilo_de_pelea.kit.insignia_automatica() and datos.player.abilities.is_empty()) if configuracion.id=="asedio" else datos.player.abilities[0].id==configuracion.insignia,"insignia corresponde a la subclase elegida")
 		var m:=MotorDeCombate.new(preload("res://nucleo/combate/reglas_especialista.tres"),datos)
 		verificar(m.probabilidad_acierto()>79,"Uscita supera 79 por ciento con el personaje del mundo")
 		interfaz.inventario.abrir(jugador)

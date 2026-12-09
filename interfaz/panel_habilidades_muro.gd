@@ -37,6 +37,7 @@ func actualizar(jugador: Node3D) -> void:
 	if not jugador.estilo_de_pelea is EstiloConHitos:return
 	var estilo: EstiloConHitos = jugador.estilo_de_pelea
 	_rotulo("%s · %s · Nivel %d\nInsignia permanente: %s." % [estilo.clase,estilo.nombre_estilo(),jugador.nivel_de_prueba,estilo.kit.nombres()[estilo.kit.insignia()]])
+	if estilo.kit.insignia_automatica():_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
 	if estilo.kit.activas().is_empty():_rotulo("Núcleo en prueba. Técnicas de niveles 2 y 4 pendientes de diseño.\n" + estilo.kit.descripcion(estilo.kit.insignia()))
 	for hito: int in estilo.kit.activas():
 		var elegida := str(estilo.elecciones.get(str(hito),""))

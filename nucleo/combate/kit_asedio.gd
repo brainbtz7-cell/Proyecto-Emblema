@@ -4,9 +4,9 @@ extends KitDeClerigo
 ## Precisión del ataque de cetro, que usa Resonancia.
 @export var precision_cetro := 4
 ## Caras del dado de daño del cetro.
-@export var caras_cetro := 6
+@export var caras_cetro := 4
 ## Daño añadido al dado y al modificador de Resonancia.
-@export var dano_fijo_cetro := 4
+@export var dano_fijo_cetro := 0
 ## Daño automático del aura por carga conservada.
 @export var aura_por_carga := 2
 ## Daño añadido al aura completa por la primera pasiva.
@@ -38,6 +38,7 @@ func activas() -> Dictionary:return ACTIVAS
 func pasivas() -> Array:return PASIVAS
 func nombres() -> Dictionary:return NOMBRES
 func insignia() -> String:return "aura_asedio"
+func insignia_automatica() -> bool:return true
 func nombre_variante() -> String:return "Asedio"
 func atributo_ofensivo() -> String:return "resonancia"
 func arma() -> Dictionary:
@@ -52,7 +53,7 @@ func habilidad(id: String, slot: int) -> Dictionary:
 
 func descripcion(id: String) -> String:
 	match id:
-		"aura_asedio":return "Activa el aura durante esta pelea. Una acción principal. Al final de tu turno inflige %d de daño por carga conservada, sin tirada. Ganás una carga al inicio de cada turno; máximo igual a tu nivel. Las cargas impares suman Ataque y las pares Defensa."%aura_por_carga
+		"aura_asedio":return "Aura permanente: se activa sola al entrar en combate, sin gastar acción ni casilla activa. Al final de tu turno inflige %d de daño por carga conservada, sin tirada. Ganás una carga al inicio de cada turno propio; máximo igual a tu nivel. Las cargas impares suman Ataque y las pares Defensa."%aura_por_carga
 		"descarga_asedio":return "2 cargas. Descarga mágica de %d de daño, con tirada de Ataque. CD %d turnos."%[dano_descarga,cd_tecnica_inicial]
 		"guardia_carga":return "1 carga. Ventaja defensiva hasta tu próximo turno. Si falla un ataque rival, recuperás una carga. CD %d turnos."%cd_tecnica_inicial
 		"transfusion_arcana":return "1 carga. Recupera %d %% de tu Salud máxima; no se gasta con Salud completa. CD %d turnos."%[roundi(curacion_inicial*100),cd_curacion_inicial]

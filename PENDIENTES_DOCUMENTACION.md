@@ -57,7 +57,7 @@ Revisión completada sobre los requisitos existentes. Se corrigieron los desbloq
 
 | ID | Estado | Pendiente y criterio de cierre | Fuente |
 | --- | --- | --- | --- |
-| COM-01 | Parcial | Reconocimiento, emboscada, vigías de sigilo y Capitán usan v2. Emboscada consecutiva conservada; patrullas opcionales por descubrimiento y Capitán único al encontrar al jefe. Sin dos soldados forzados; ficha/límite 15 conservados. Sicario/profeta pendientes. | BASTION_SIGILO.md; decisión creador 03/12 |
+| COM-01 | Parcial | Reconocimiento, emboscada, vigías de sigilo y Capitán usan v2. Emboscada consecutiva conservada; patrullas opcionales por descubrimiento y Capitán único al encontrar al jefe. Sin dos soldados forzados; ficha/límite 15 conservados. Sicario/Profeta migrados a v2 el 09/12, con retirada, clases actuales y cierre de Albor; fichas provisionales editables. Otros jefes/cierre del acto pendientes. | BASTION_SIGILO.md; decisión creador 03/12 |
 | COM-02 | Implementado en v2 | Guerrero N3 por estilo y guardado; efectos, HUD/ficha y cifras confirmadas. Aplicado a comunes, emboscada y capitán; sicario/profeta dependen de COM-01. Escorpión es postura equipada desde N2, independiente de las activas. Ver CORRECCIONES_COSTA_Y_COMBATE.md. | PC Guerrero N3; corrección creador |
 | COM-03 | Definido con cifras abiertas | Guerrero nivel 4: Buey, Martillo de la Manada, Cambio de Presa, Réplica Salvaje; Buey, Compás del Cazador, Fijar al Rival y Quebranto de Asta del Especialista. Llevar del ensayo a combate real. | PC Guerrero N4 |
 | COM-04 | Parcial | Mejoras de insignia de cada nivel par; selección/desbloqueo de activas y pasivas por nivel y hasta cinco espacios activos; incremento de estadística en niveles 4 y 7. | PC; M 9.10 |

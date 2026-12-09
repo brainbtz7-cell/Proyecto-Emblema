@@ -54,7 +54,7 @@ func correr() -> void:
 	jugador = current_scene.get_node("Jugador")
 	var profeta: CharacterBody3D = current_scene.get_node("IntrigaAlbor/Profeta")
 	var figura: FiguraProfeta = profeta.get_node("Modelo")
-	verificar(profeta.vida_de_combate==22 and profeta.dano_de_combate==5 and profeta.limite_de_turnos==15 and profeta.ficha_de_combate==null,"profeta conserva su ficha y encuentro anteriores")
+	verificar(profeta.vida_de_combate==22 and profeta.dano_de_combate==5 and profeta.limite_de_turnos==15 and profeta.ficha_de_combate!=null and profeta.ficha_de_combate.es_jefe,"profeta conserva PV y límite con ficha del motor actual")
 	revisar_modelo(figura,"Profeta")
 	var posicion := profeta.global_transform
 	figura.ajustar_relieve = false

@@ -8,7 +8,7 @@ const CLASES := {
 	},
 	"Clérigo": {
 		"muro":{"nombre":"Muro","descripcion":"Maza y escudo grande. Resiste y prepara Represalia durante tres turnos para descargar el daño acumulado."},
-		"asedio":{"nombre":"Asedio","descripcion":"Cetro y escudo. Invoca un aura, acumula cargas y decide entre conservar sus bonos o gastarlas en magia, barreras y curación."},
+		"asedio":{"nombre":"Asedio","descripcion":"Vara y escudo. Aura automática desde el inicio de la pelea; acumula cargas y decide entre conservar sus bonos o gastarlas en magia, barreras y curación."},
 	},
 	"Pícaro": {
 		"duelista":{"nombre":"Duelista · Núcleo en prueba","descripcion":"Espada corta y daga. Parry permite aprender del rival; sus Lecturas mejoran la Guardia cerrada o la de apertura. Núcleo jugable: habilidades y pasivas de niveles 2–4 todavía pendientes de diseño."},

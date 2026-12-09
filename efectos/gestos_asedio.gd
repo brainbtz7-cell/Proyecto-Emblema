@@ -42,7 +42,7 @@ func lanzar(escenario: Node3D, propio: Node3D, rival: Node3D, golpe: Dictionary,
 	orbe.mesh=esfera
 	orbe.material_override=_material(Color("a5dce6"))
 	escenario.add_child(orbe)
-	orbe.global_position=cetro.global_position+cetro.global_basis.y*.80 if is_instance_valid(cetro) else propio.global_position+Vector3.UP*1.1
+	orbe.global_position=cetro.get_node("SalidaMagica").global_position if is_instance_valid(cetro) else propio.global_position+Vector3.UP*1.1
 	var viaje:=create_tween()
 	viaje.tween_property(orbe,"global_position",rival.global_position+Vector3.UP*.7,.28)
 	await viaje.finished

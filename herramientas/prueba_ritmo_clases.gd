@@ -42,7 +42,7 @@ func correr() -> void:
 	var dificil:=motor("especialista",arriba)
 	verificar(dificil.factor_de_ritmo()==1 and dificil.jugador.precision_del_encuentro==0,"enemigo superior conserva dificultad")
 	var m:=motor("asedio",inferior)
-	m.usar(1)
+	m.cubrirse()
 	verificar(m.historial[0].dano==4,"aura también comparte el ajuste de nivel")
 	print("RITMO_FINAL: ",comprobaciones," comprobaciones; ",fallos," fallos")
 	quit(1 if fallos>0 else 0)

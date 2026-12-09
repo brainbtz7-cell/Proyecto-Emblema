@@ -1,5 +1,7 @@
 # Clases jugables
 
+**Actualización 09/12:** aura de Asedio automática, básico reducido y vara larga. Sicario/Profeta usan el motor/arena actuales para las seis elecciones de clase/subclase. Se conservan sus misiones y guardados; detalles en ASEDIO_Y_RITMO.md. Las menciones a encuentros históricos de los bloques anteriores son antecedentes sustituidos.
+
 ## Pícaro Asesino · Integración N1–4 · 08/12/2026
 
 Frente vigente: ASESINO_JUGABLE.md. Seis opciones en el menú normal: Guerrero Especialista/Bárbaro, Clérigo Muro/Asedio y Pícaro Duelista/Asesino. Asesino dispone de dos dagas, Camuflaje gratuito antes de la principal, técnicas/pasiva/atributo por hito y guardado compartido. El prototipo inicia en N2: elegir técnica en I → Habilidades. Probar_Picaro_Asesino.cmd conserva un perfil separado. No se cambia de clase durante la aventura.

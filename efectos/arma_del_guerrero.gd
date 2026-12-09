@@ -91,6 +91,7 @@ func reposo() -> Postura:
 	return Postura.PESADA if pesada() else Postura.REPOSO
 
 func alcance() -> float:
+	if id=="scepter_shield":return 1.48
 	if id=="dual_daggers":return .48
 	if doble():return .72
 	if con_escudo():return .82
@@ -212,13 +213,19 @@ func _construir() -> void:
 		for pieza in piezas:pieza.reparent(_daga,false)
 		return
 	if con_escudo():
-		_cilindro("Mango",-.15,.60,.035,Color("744427"),.035)
-		_cilindro("Pomo",-.20,.09,.06,laton,.06)
 		if id=="scepter_shield":
-			_cilindro("CoronaDelCetro",.43,.18,.09,laton,.12)
-			var cristal:=_bloque("CristalDelCetro",Vector3(0,.68,0),Vector3(.17,.25,.17),Color("8abfd1"))
+			_cilindro("Mango",-.42,1.64,.027,Color("744427"),.027)
+			_cilindro("Pomo",-.46,.07,.043,laton,.043)
+			_cilindro("CoronaDelCetro",1.19,.09,.065,laton,.080)
+			var cristal:=_bloque("CristalDelCetro",Vector3(0,1.37,0),Vector3(.12,.22,.12),Color("8abfd1"))
 			cristal.rotation_degrees.y=45
+			var punta:=Marker3D.new()
+			punta.name="SalidaMagica"
+			punta.position.y=1.48
+			add_child(punta)
 		else:
+			_cilindro("Mango",-.15,.60,.035,Color("744427"),.035)
+			_cilindro("Pomo",-.20,.09,.06,laton,.06)
 			_cilindro("CabezaDeMaza",.43,.24,.13,metal,.12)
 			for i in 6:
 				var aleta := _bloque("Aleta%d"%i,Vector3(0,.56,0),Vector3(.33,.23,.035),metal)

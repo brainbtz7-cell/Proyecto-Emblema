@@ -14,6 +14,7 @@ func activas() -> Dictionary:return {}
 func pasivas() -> Array:return []
 func nombres() -> Dictionary:return {}
 func insignia() -> String:return ""
+func insignia_automatica() -> bool:return false
 func nombre_variante() -> String:return ""
 func atributo_ofensivo() -> String:return "fuerza"
 func arma() -> Dictionary:return {}

@@ -16,6 +16,8 @@ const CAPA := 4
 @export var accion := "Interactuar"
 ## Si está apagado, el protagonista lo ignora.
 @export var disponible := true
+## A igual prioridad se elige por distancia. Un encuentro de misión puede preceder a la fauna cercana.
+@export_range(-10, 10) var prioridad := 0
 
 
 func _ready() -> void:

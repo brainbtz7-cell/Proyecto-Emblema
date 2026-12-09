@@ -15,14 +15,18 @@ extends Resource
 @export_range(1, 10) var nivel := 2
 ## PV al comenzar cada encuentro.
 @export_range(1, 100) var salud := 18
-## Atributo ofensivo; también determina el modificador de daño.
+## Fuerza del rival, usada ofensivamente cuando la ficha la selecciona.
 @export var fuerza := 12
 ## Decide quién actúa primero.
 @export var agilidad := 6
-## Atributo sin uso ofensivo en estos perfiles.
+## Arcana disponible para perfiles con ataque mágico.
 @export var arcana := 0
-## Atributo sin uso ofensivo en estos perfiles.
+## Resonancia disponible para perfiles con ataque mágico.
 @export var resonancia := 0
+## Atributo de la tirada ofensiva y del modificador de daño.
+@export_enum("fuerza", "agilidad", "arcana", "resonancia") var atributo_ofensivo := "fuerza"
+## Permite distinguir hechizos de golpes físicos sin otro motor de combate.
+@export_enum("fisico", "magico") var tipo_de_dano := "fisico"
 ## Atributo sin uso ofensivo en estos perfiles.
 @export var elocuencia := 0
 ## Defensa antes de entrenamiento, armadura y Guardia.
@@ -39,7 +43,7 @@ extends Resource
 @export var nombre_proteccion := "Protección natural"
 ## Caras del único dado de daño del rival.
 @export_range(2, 12) var dado_dano := 4
-## Daño adicional al dado y al modificador de Fuerza.
+## Daño adicional al dado y al modificador del atributo ofensivo.
 @export var dano_fijo := 0
 ## Identificador del arma, independiente de su modelo visual y estadísticas.
 @export var id_arma := "natural"
@@ -58,8 +62,8 @@ func crear() -> Dictionary:
 		"hpMax":salud, "hpInitial":salud,
 		"acierto_base_minimo_jugador":acierto_base_minimo_jugador,
 		"attributes":{"fuerza":fuerza,"agilidad":agilidad,"arcana":arcana,"resonancia":resonancia,"elocuencia":elocuencia},
-		"offensiveAttribute":"fuerza","defenseBase":defensa_base,"armor":placas,
+		"offensiveAttribute":atributo_ofensivo,"defenseBase":defensa_base,"armor":placas,
 		"weapon":{"id":id_arma,"displayName":arma,"accuracy":precision,
-			"damageDice":{"count":1,"sides":dado_dano},"flatDamage":dano_fijo},
+			"damageDice":{"count":1,"sides":dado_dano},"flatDamage":dano_fijo,"tipo":tipo_de_dano},
 		"abilities":[],"passives":[],"patron":patron.duplicate(),"inmunidades":inmunidades.duplicate(),
 	}

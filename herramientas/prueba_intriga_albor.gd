@@ -157,14 +157,12 @@ func _correr() -> void:
 		return
 	if not await _enfrentar_intriga("IntrigaAlbor/Profeta", true):
 		return
-	var panel: Control = _interfaz.combate._legado
-	if not _verificar(panel._limite_de_turnos == 15, "El enfrentamiento con el profeta tiene límite de 15 turnos"):
+	var panel: Control = _interfaz.combate
+	if not _verificar(not panel._usando_legado and panel.motor!=null and int(panel.motor.datos.rules.limiteTurnosPropios)==15, "Profeta usa arena actual y conserva límite de 15 turnos"):
 		return
-	# Se abandona el primer encuentro para comprobar un reintento legítimo.
-	if not await _esperar(func() -> bool: return not panel._en_animacion, "Acciones disponibles para huir"):
+	if not await _esperar(func() -> bool: return not panel._ocupado and panel.motor.fase==MotorDeCombate.Fase.JUGADOR, "Acciones disponibles para retirarse"):
 		return
-	await _pulsar("combate_huir")
-	await _pulsar("ui_accept")
+	panel._retirarse()
 	await _reposo()
 	if not _verificar(_intriga.has_node("Profeta") and _encargos.avance_de(CADENA_ROSTRO) == 0, "Huir conserva al profeta y permite volver a confrontarlo"):
 		return
@@ -261,25 +259,15 @@ func _enfrentar_intriga(ruta: String, confrontar: bool) -> bool:
 
 
 func _ganar_intriga(nombre: String) -> bool:
-	var panel: Control = _interfaz.combate._legado
-	var atacar: Button = panel.get_node("Columna/Acciones/Atacar")
-	var estado: Label = panel.get_node("Columna/Cabecera/Estado")
+	var panel: Control = _interfaz.combate
+	if not _verificar(not panel._usando_legado and panel.motor!=null and panel.arena.visible,"Motor y arena actuales contra "+nombre):return false
+	panel.pausa_de_resultado=.01
+	# Dados conocidos: comprueba la cadena real sin depender de una racha aleatoria.
+	panel.motor.tirar=func(caras: int) -> int:return caras
 	for turno in 24:
-		if not await _esperar(func() -> bool: return panel._resuelto or not atacar.disabled, "Turno de " + nombre):
-			return false
-		if panel._resuelto:
-			break
-		var pronostico: Label = panel.get_node("Columna/Senal/Fila/Pronostico")
-		var preparar: Button = panel.get_node("Columna/Acciones/Preparar")
-		if "Embestida" in pronostico.text:
-			await _pulsar("combate_defender")
-		elif not preparar.disabled and ("Coraza" in pronostico.text or "Guardia" in pronostico.text):
-			await _pulsar("combate_preparar")
-		else:
-			await _pulsar("combate_atacar")
-	if not _verificar(estado.text == "Victoria", "Victoria contra " + nombre):
-		return false
-	if not await _esperar(func() -> bool: return not _interfaz.combate.visible, "Retorno automático de " + nombre):
-		return false
+		if not await _esperar(func() -> bool: return not panel.visible or (not panel._ocupado and panel.motor.fase==MotorDeCombate.Fase.JUGADOR), "Turno de " + nombre):return false
+		if not panel.visible:break
+		panel._accion("atacar")
+	if not _verificar(not panel.visible,"Retorno automático de "+nombre):return false
 	await _reposo()
 	return true

@@ -1,7 +1,7 @@
 extends Area3D
 ## Detecta lo que el protagonista tiene a mano y lo usa al pulsar "interactuar".
 ##
-## Si hay varias cosas cerca, elige la más cercana y muestra su acción en pantalla.
+## Prioriza encuentros señalados; entre las demás cosas elige la más cercana.
 
 var _a_mano: Interactuable
 
@@ -34,7 +34,7 @@ func _mas_cercano() -> Interactuable:
 		if candidato == null or not candidato.disponible:
 			continue
 		var distancia := global_position.distance_squared_to(candidato.global_position)
-		if distancia < menor_distancia:
+		if mejor==null or candidato.prioridad>mejor.prioridad or (candidato.prioridad==mejor.prioridad and distancia<menor_distancia):
 			menor_distancia = distancia
 			mejor = candidato
 	return mejor

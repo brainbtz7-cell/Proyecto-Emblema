@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "Profeta"
+disposicion = "hostile"
+permite_retirada = true
+es_jefe = true
+nivel = 1
+salud = 22
+fuerza = 10
+agilidad = 8
+resonancia = 12
+atributo_ofensivo = "resonancia"
+tipo_de_dano = "magico"
+armadura = 1
+id_proteccion = "vestiduras_profeta"
+nombre_proteccion = "Vestiduras rituales"
+dado_dano = 4
+dano_fijo = 2
+id_arma = "magia_profeta"
+arma = "Conjuro del profeta"
+patron = Array[String](["golpe", "carga", "embestida", "guardia"])

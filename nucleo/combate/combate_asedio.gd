@@ -4,7 +4,7 @@ extends RefCounted
 var kit: KitAsedio = preload("res://nucleo/combate/kit_asedio_prueba.tres")
 var cargas := 0
 var maximo := 1
-var aura := false
+var aura := true
 var barrera := 0
 var ventaja_otorgada := false
 var recuperar_al_fallar := false
@@ -34,7 +34,7 @@ func tiene_pasiva(actor, id: String) -> bool:
 func coste(opcion: Dictionary) -> int:return int(opcion.get("coste_elegido",opcion.get("coste_minimo",0)))
 
 func puede(actor, opcion: Dictionary) -> bool:
-	if opcion.id=="aura_asedio":return not aura
+	if opcion.id=="aura_asedio":return false
 	var gasto:=coste(opcion)
 	if gasto<int(opcion.coste_minimo) or gasto>int(opcion.coste_maximo) or gasto>cargas:return false
 	if opcion.id in ["transfusion_arcana","transfusion_profunda"]:
@@ -46,9 +46,6 @@ func activar(motor, opcion: Dictionary) -> void:
 	var gasto:=coste(opcion)
 	cargas-=gasto
 	match str(opcion.id):
-		"aura_asedio":
-			aura=true
-			motor.ultimo_mensaje="Aura de Asedio activa"
 		"descarga_asedio","detonacion_asedio":
 			var dano:=kit.dano_descarga if opcion.id=="descarga_asedio" else kit.detonacion_por_carga*gasto
 			motor._resolver_ataque(actor,motor.rival,false,{"dano_fijo":dano,"tipo":"magico","evento":str(opcion.label)})

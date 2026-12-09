@@ -71,7 +71,7 @@ func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 	datos.player["defensa_escudo"] = kit.defensa_escudo
 	datos.player["postura"] = ""
 	datos.player.passives = [{"id":pasiva,"label":kit.nombres()[pasiva],"descripcion":kit.descripcion(pasiva)}] if nivel >= 3 and not pasiva.is_empty() else []
-	datos.player.abilities = [kit.habilidad(kit.insignia(),1)]
+	datos.player.abilities = [] if kit.insignia_automatica() else [kit.habilidad(kit.insignia(),1)]
 	for hito: int in kit.activas():
 		if nivel >= hito and elecciones.has(str(hito)):
 			datos.player.abilities.append(kit.habilidad(elecciones[str(hito)],2 if hito==2 else 3))

@@ -378,6 +378,7 @@ func _actualizar() -> void:
 	_retirada.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
+		_habilidades[i].visible = motor.jugador.asedio==null or not opcion.is_empty()
 		var estado := ""
 		if motor.jugador.preparados.has(i + 1):
 			estado = " · Lista"

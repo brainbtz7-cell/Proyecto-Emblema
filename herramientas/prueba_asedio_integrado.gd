@@ -68,12 +68,13 @@ func correr() -> void:
 	enemigo.entrar_en_combate(jugador)
 	await cuadros(15)
 	combate.motor.tirar=func(caras: int) -> int:return caras
-	verificar(combate.motor.jugador.asedio.cargas==1 and not combate.motor.jugador.asedio.aura,"cada combate empieza sin aura activa y con la primera carga")
+	verificar(combate.motor.jugador.asedio.cargas==1 and combate.motor.jugador.asedio.aura,"cada combate empieza con aura automática y primera carga")
 	verificar(combate._identidad.text.contains("Asedio") and combate._postura.text.contains("Cargas"),"HUD muestra variante, cargas y bonos")
 	verificar(combate.arena.arma_propia.id=="scepter_shield","arena conserva cetro propio, sin lanza ni maza")
-	combate._preparar(1)
+	verificar(not combate._habilidades[0].visible and combate.motor.jugador.habilidad(1).is_empty(),"aura no ocupa botón activo")
+	combate._accion("atacar")
 	await esperar_turno(combate,2)
-	verificar(combate._magia.aura_visual.visible and combate.motor.jugador.asedio.cargas==2,"aura animada y generación real después de activar")
+	verificar(combate._magia.aura_visual.visible and combate.motor.jugador.asedio.cargas==2,"aura visible desde el inicio y regeneración tras actuar")
 	for turno in [3,4]:
 		combate._accion("guardia")
 		await esperar_turno(combate,turno)

@@ -20,6 +20,8 @@ const ALDEANO := preload("res://personajes/aldeano.tscn")
 const TABLON := preload("res://personajes/tablon_de_junco.tscn")
 const PERSONAJE := preload("res://personajes/personaje_de_intriga.gd")
 const VISUAL_PROFETA := preload("res://personajes/modelos/profeta_y_bardo/profeta.tscn")
+const FICHA_SICARIO := preload("res://nucleo/combate/sicario_prueba.tres")
+const FICHA_PROFETA := preload("res://nucleo/combate/profeta_prueba.tres")
 const POLVO := preload("res://efectos/polvo.tscn")
 const TOON := preload("res://shaders/toon.gdshader")
 ## Referencias del creador. Los oficios civiles siguen siendo un reparto provisional.
@@ -361,6 +363,8 @@ func _rival(nombre: String, sitio: Vector2, encargo: Encargo, clave: StringName,
 	var rival := CriaturaDePrueba.new()
 	rival.name = nombre
 	rival.nombre_de_combate = nombre
+	rival.ficha_de_combate = FICHA_PROFETA if nombre=="Profeta" else FICHA_SICARIO
+	rival.encuentro_unico = true
 	rival.vida_de_combate = vida
 	rival.dano_de_combate = dano
 	rival.estilo_de_combate = ManiobrasDeCombate.Estilo.ASALTANTE
@@ -386,7 +390,8 @@ func _rival(nombre: String, sitio: Vector2, encargo: Encargo, clave: StringName,
 	colision.shape = capsula
 	colision.position.y = 0.75
 	rival.add_child(colision)
-	_interaccion(rival, "Interactuable", "Enfrentar al " + nombre.to_lower(), Callable())
+	var zona := _interaccion(rival, "Interactuable", "Enfrentar al " + nombre.to_lower(), Callable())
+	zona.prioridad = 1
 	# CriaturaDePrueba toma su hogar en _ready: debe conocer antes su posición real.
 	rival.position = _suelo(sitio)
 	add_child(rival)

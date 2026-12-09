@@ -1,5 +1,16 @@
 # Estado del frente Godot
 
+## Asedio corregido y encuentros de Albor · 09/12/2026
+
+Por pedido del creador: básico de Asedio reducido a d4, fijo 0; Aura de Asedio automática al entrar, sin principal/botón/casilla activa, visible bajo el turno. Cargas solo desde cada turno propio; pulso al cerrar la principal. Vara larga y fina diferenciada de maza, proyectiles desde su punta. Compatible con partidas guardadas. Guía y resultados vigentes en ASEDIO_Y_RITMO.md; sustituye la decisión anterior de activación manual.
+
+Sicario y Profeta pasan al motor v2 y arena común con las clases/equipo reales. Perfiles editables y equivalencias provisionales, 16/22 PV y nivel de recompensa anterior; Profeta jefe con límite 15 y EXP incluida en hito. Interacciones de misión priorizadas sobre fauna cercana; recompensas, retirada, retorno y cadena de Albor conservados.
+
+10.000 simulaciones de Asedio con básicos/Descarga: p90 máximo 4 turnos contra iguales y 3 contra inferiores; proporción mínima por caso 99,8 %/98,4 %, cero derrotas. N4, jefes y desgaste no calibrados por esa muestra. Asedio 37 e integración 22, perfiles Albor/seis subclases/vara 32, menú 90 y agarres 137 sin fallos; investigación real completa con retirada y cierre único, más movimiento/agua/encargo. Regresiones y límites en la guía. Sin depurador ni guardado personal. No hay cambios a escenas grandes o anatomía del protagonista. QA-03 persiste al cerrar algunos ensayos.
+
+Riscabruna auditada: conserva terreno, viviendas/rocas y sectores provisionales, distintos del acabado de Junco/Albor. El creador confirmó esperar el mapa antes de reconstruirla; no actualizarla por inferencia. Consulta artística: el 3D puede orientarse a animé/cómic con modelado acorde a referencias, materiales pintados, sombras por bandas y contornos selectivos. Es una dirección a revisar, no autorización para una conversión global ni aprobación de modelos pendientes.
+
+
 ## Pícaro Asesino N1–4 implementado · 08/12/2026
 
 El creador aprobó la revisión 0.2, incluida la corrección de Camuflaje gratuito antes de la principal. Integrado en Nueva partida normal y aventura: dos dagas, insignia N1, mejoras N2/N4, una de cuatro técnicas N2, una de dos pasivas N3, una de cuatro técnicas N4 y atributo N4. I → Habilidades permite elegir y confirmar; guardado conserva variante/equipo/elecciones/PV. Seis opciones de clase/subclase; no se permite cambiar de clase. Guía vigente ASESINO_JUGABLE.md; no se reescribe el Maestro.
