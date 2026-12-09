@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Riscabruna integrada en la aventura · 09/12/2026
+
+Por pedido del creador, la aventura habitual sustituye los cuatro sectores visuales anteriores por Carga y Oficios / Canteros y Anclajes: 28 edificios, diez interiores, calzada y recintos aprobados. Reutiliza los siete habitantes originales y la taberna/descanso; mantiene rutas de nodo para misiones y todo el frente minero. No se instancia el controlador de revisión que desactiva el guardado. Perfil visual regional, plano y brújula usan los distritos reales.
+
+Paso y Gruta conservan las siete entregas de Albor. Ramal sur a Canteras desde el distrito bajo y atajo bidireccional desde el alto; pasaje cubierto entre ambos sin rótulo interno. Revisión geográfica 6 migra las cuatro posiciones urbanas antiguas, con reunión del Bardo y sin tocar sistemas/recompensas; coordenadas y estados persistentes de minas conservados.
+
+La integración conserva los siete encargos actuales y deja ambos distritos accesibles como antes. Pendiente adaptar el guion aprobado de catorce, su cierre tras M7, escenas de La Voz/compañero y actividad del distrito alto. No se presenta esa narrativa como implementada. Guía CIUDAD_RISCABRUNA.md; lanzador habitual Jugar_Proyecto_Emblema.cmd → Continuar. El ensayo independiente sigue disponible. Los apartados siguientes son antecedentes y ceden ante esta integración. 298 comprobaciones sin fallos, importación y render de aventura limpios; las regresiones históricas de movimiento/encargo conservan únicamente QA-03. Capturas y evidencia en CIUDAD_RISCABRUNA.md.
+
 ## Riscabruna: primera ciudad recorrible construida · 09/12/2026
 
 El creador aprueba las variantes y pide comenzar la ciudad revisando cada edificio, sin limitarla a tres modelos. Construcción independiente Probar_Riscabruna_Ciudad.cmd: dos distritos de catorce solares según el plano, 28 GLB individuales para dieciocho usos, alturas/revoques/cubiertas/galerías/oficios diversos. Dos escenas de solares con modelos visibles y nodos seleccionables para recolocar en el editor. Diez interiores, galería pública abierta, NPC caprinos existentes, taberna con curación, calles/plazas, acopios y límites naturales. Guía CIUDAD_RISCABRUNA.md y ficha REVISION_EDIFICIOS_RISCABRUNA.md.

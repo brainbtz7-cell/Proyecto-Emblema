@@ -1,5 +1,15 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Riscabruna nueva integrada en la aventura principal
+
+El lanzador habitual y Continuar usan Carga y Oficios / Canteros y Anclajes, con los 28 modelos individuales y diez interiores del plano aprobado. La arquitectura comparte el pasaje cubierto y mantiene sus recortes/cámara; no se instancia el controlador de muestra que desactiva guardado e interfaz. Habitantes originales trasladados a A01, A02, A03, A05, A06, A07 y A11, sin duplicar NPCs o servicio de descanso. Taberna conserva identidad, señales, curación y reposición de fauna; el edificio nuevo gestiona su recorte.
+
+Paso y Gruta mantienen el requisito de Albor y retornos; ramal sur a Canteras y atajo bidireccional del distrito alto. Todas las coordenadas y rutas persistentes del frente minero se conservan, junto con investigación y conexión posterior al ascenso. Plano/brújula reciben calles reales y marcadores de accesos, sin desbordar el panel. Revisión geográfica 6 migra las cuatro posiciones urbanas históricas a calles seguras y reúne al Bardo; no cambia inventario/equipo, clase/habilidades, EXP/PV, misiones o recompensas. No hace falta reiniciar la partida.
+
+Se mantienen los siete encargos existentes y ambos distritos abiertos como antes. Pendiente adaptar el guion de catorce, cierre tras M7 y escenas del compañero/La Voz. No se inventa un requisito para ese futuro cierre ni se simula su progreso.
+
+298 comprobaciones sin fallos: integración/migración 80, Bardo/servicios/Gruta 75, encargos 58, investigación minera 33, muestra independiente 47 y calzadas/ramal sur 5. Importación final y cuatro capturas de la aventura sin ERROR/WARNING. Regresiones de movimiento/agua y encargo con salida 0 y ENCARGO_V2_FINAL true; solo permanece QA-03 de cuatro ObjectDB en esos ensayos históricos. Guía CIUDAD_RISCABRUNA.md. Sin editor/depurador visible, assets externos, Maestro, project.godot o escenas grandes de aventura alterados; sin publicación remota.
+
 ## 09/12/2026 · Construcción de Riscabruna por solar
 
 El creador aprueba las fachadas variadas y pide comenzar la ciudad sin limitarla a tres modelos repetidos. Construidos los dos distritos del plano con 28 modelos/fichas individuales para dieciocho usos: distintas plantas, alturas, revoques, ventanas, cubiertas a dos/cuatro aguas, galerías y utilería. Galería pública abierta, almacén con lucarna, naves y viviendas de una/dos plantas. Generador/Blender originales, registro de revisión por edificio, distribución JSON y dos escenas con solares seleccionables en el editor. Importar las herramientas compartidas ya no exporta automáticamente la muestra anterior.

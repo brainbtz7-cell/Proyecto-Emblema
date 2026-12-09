@@ -1,5 +1,7 @@
 # Crisis minera de Riscabruna
 
+**Estado vigente · 09/12/2026:** ciudad nueva integrada en dos distritos con los siete encargos existentes y sus recompensas. Guía de ubicaciones y guardado: [CIUDAD_RISCABRUNA.md](CIUDAD_RISCABRUNA.md). Las descripciones de cuatro sectores de abajo son antecedentes; sus rutas de nodos persisten para conservar identidades, pero ya no construyen la ciudad anterior. El guion de catorce encargos y el cierre entre mitades por M7 siguen pendientes.
+
 **Propuesta del 09/12:** por pedido del creador se diseña una ampliación a catorce encargos, siete por mitad de ciudad; entregar el séptimo abre la segunda. Las siete identidades actuales se conservan e intercalan con siete encargos nuevos en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md. La revisión 0.2 pone al compañero como protagonista del arco de Nehemías, con intervención de La Voz y citas breves en escenas concretas. Guion y condiciones de vínculo siguen pendientes de revisión. No se han modificado recursos, requisitos, premios o partidas: los bloques siguientes describen la implementación vigente y antecedentes.
 
 ## Actualización del 07/12 · Desgarracarnes e investigación

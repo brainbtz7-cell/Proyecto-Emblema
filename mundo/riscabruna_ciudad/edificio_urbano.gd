@@ -6,6 +6,8 @@ const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 @export var ficha: Dictionary = {}
 ## Solo se retiran cubiertas cuando el jugador cruza el umbral real.
 @export var inclinacion_interior := -35.0
+## La muestra genera ocupantes; la aventura conserva sus personajes y servicios originales.
+@export var generar_habitantes_de_revision := true
 var modelo: Node3D
 var interior: Node3D
 var _cortes: Array[Node3D] = []
@@ -43,8 +45,9 @@ func _ready() -> void:
 				_cortes.append(parte)
 		if ficha.interior:_amueblar()
 		_muros_bajos()
-	if ficha.rol=="taberna":_descanso()
-	elif ficha.interior or ficha.id in ["A02","A14","B03","B05"]:_habitante()
+	if generar_habitantes_de_revision:
+		if ficha.rol=="taberna":_descanso()
+		elif ficha.interior or ficha.id in ["A02","A14","B03","B05"]:_habitante()
 	if ficha.id in ["A03","A05","A06","A07","B01","B02","B04"]:_senal()
 
 func _colision(nombre: String, p: Vector3, tamano: Vector3, apoyo := true) -> void:

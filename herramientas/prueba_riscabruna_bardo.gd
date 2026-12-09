@@ -56,7 +56,7 @@ func correr() -> void:
 	enlazar()
 	var ciudad: Node3D = current_scene.get_node("Riscabruna")
 	var bardo: CharacterBody3D = current_scene.get_node("Bardo")
-	verificar(ciudad.etapas.size()==4,"cuatro sectores de Riscabruna")
+	verificar(ciudad.etapas.size()==2,"dos distritos urbanos de Riscabruna")
 	verificar(not ciudad.acceso._zona.disponible and not ciudad.acceso_gruta._zona.disponible,"ciudad y pasaje del fondo cerrados antes de las entregas de Albor")
 	verificar(CancionesDelBardo.bonos_en(self).is_empty(),"sin Bardo unido no hay bonificación")
 	var modelos: Array[String] = ["PuertaDeCarga/Minero/Modelo/Figura","PlazaDeTalleres/Herrero/Modelo/Figura","PlazaDeTalleres/Mercader/Modelo/Figura","PlazaDeTalleres/Taberna/Tabernera","BarrioDeCanteros/Jefe/Modelo/Figura","BarrioDeCanteros/Aldeana/Modelo/Figura","CaminoMinero/Artesano/Modelo/Figura"]
@@ -64,16 +64,16 @@ func correr() -> void:
 		var figura := ciudad.get_node(ruta_modelo) as FiguraHabitante
 		verificar(figura!=null and figura.esqueleto.get_bone_count()==21,"modelo articulado cargado: "+ruta_modelo)
 		verificar(figura.find_children("*","MeshInstance3D",true,false).size()>0,"malla presente: "+ruta_modelo)
-	for i in 4:
+	for i in 2:
 		verificar(ciudad.etapas[i].is_in_group("regiones_de_ambiente"),"región física propia: %d"%i)
 		if i>0: verificar(ciudad.etapas[i].position.distance_to(ciudad.etapas[i-1].position)>300,"aislamiento visual entre sectores: %d"%i)
-		if i<3: verificar(not ciudad.etapas[i].get_node("PasoOeste").has_node("DestinoEnSuelo"),"sin rótulo de destino entre sectores: %d"%i)
+		if i<1: verificar(not ciudad.etapas[i].get_node("PasoOeste").has_node("DestinoEnSuelo"),"sin rótulo de destino entre sectores: %d"%i)
 	verificar(ciudad.acceso_gruta.get_node("DestinoEnSuelo").text=="RISCABRUNA","rótulo de ciudad al fondo de la Gruta")
 	verificar(ciudad.acceso.get_node("DestinoEnSuelo").global_position.x>ciudad.acceso.global_position.x,"rótulo de ciudad antes del límite al avanzar al oeste")
 	var salida_ciudad := ciudad.etapas[0].get_node("PasoEste") as Node3D
 	verificar(salida_ciudad.get_node("DestinoEnSuelo").global_position.x<salida_ciudad.global_position.x,"rótulo de retorno antes del límite al avanzar al este")
 	var herrero := ciudad.get_node("PlazaDeTalleres/Herrero") as Node3D
-	verificar(absf(herrero.position.y-1.48)<.1,"herrero dentro de su taller, apoyado sobre el piso")
+	verificar(absf(herrero.global_position.y-1.64)<.1,"herrero dentro de su taller, apoyado sobre el piso")
 	# La exploración temprana de la Gruta no depende de completar su propia cadena.
 	gestor.desde_diccionario({"encargos":[{"id":String(GRUTA.id),"estado":1,"avance":0}]})
 	await fisica()
@@ -113,27 +113,22 @@ func correr() -> void:
 	bardo.desde_diccionario({"unido":true,"posicion":[bardo.position.x,bardo.position.y,bardo.position.z],"cancion":"inventada"})
 	verificar(bardo.cancion==&"iniciativa","canción inválida migra a una alternativa válida")
 	verificar(not bardo.equipar_cancion(&"otra"),"no equipa canciones inexistentes")
-	# Recorrido por el acceso exterior y los cuatro sectores, con retorno real.
+	# Acceso exterior, dos distritos y regreso por los pasajes con recodo.
 	var acceso := ciudad.acceso as Node3D
 	await cruzar(acceso,acceso.global_position+Vector3(5,.15,0),ciudad.etapas[0])
-	verificar(gestor.estado_de(MONTANA)==2,"llegada a la ciudad constata el objetivo existente, sin completar la cumbre")
+	verificar(gestor.estado_de(MONTANA)==2,"llegada constata el objetivo existente")
 	verificar(bardo.global_position.distance_to(jugador.global_position)<6,"el Bardo cruza junto al jugador")
-	for i in 3:
-		await recorrer_sector(ciudad.etapas[i])
-		var paso := ciudad.etapas[i].get_node("PasoOeste") as Node3D
-		await cruzar(paso,paso.global_position+Vector3(5,.15,0),ciudad.etapas[i+1])
-	await recorrer_sector(ciudad.etapas[3])
-	for i in [3,2,1]:
-		var paso := ciudad.etapas[i].get_node("PasoEste") as Node3D
-		await cruzar(paso,paso.global_position-Vector3(5,-.15,0),ciudad.etapas[i-1])
-	var paso_plaza := ciudad.etapas[0].get_node("PasoOeste") as Node3D
-	await cruzar(paso_plaza,paso_plaza.global_position+Vector3(5,.15,0),ciudad.etapas[1])
-	var taberna: Node3D = ciudad.etapas[1].get_node("Taberna")
+	var paso := ciudad.etapas[0].get_node("PasoOeste") as Node3D
+	await cruzar(paso,paso.global_position-Vector3(0,-.15,3),ciudad.etapas[1])
+	paso = ciudad.etapas[1].get_node("PasoEste") as Node3D
+	await cruzar(paso,paso.global_position-Vector3(0,-.15,3),ciudad.etapas[0])
+	var taberna: Node3D = ciudad.get_node("PlazaDeTalleres/Taberna")
 	var entrada: Vector3 = taberna.punto_de_entrada()
 	jugador.teletransportar(entrada)
 	jugador.camara.rotation.y = 0
 	await fisica()
-	mover(Vector2(0,1))
+	var direccion := -Vector2(entrada.x-taberna.global_position.x,entrada.z-taberna.global_position.z).normalized()
+	mover(direccion)
 	var fin := Time.get_ticks_msec()+4500
 	while not taberna.contiene(jugador.global_position) and Time.get_ticks_msec()<fin: await physics_frame
 	mover(Vector2.ZERO)
@@ -149,7 +144,7 @@ func correr() -> void:
 	interfaz.dialogo._avanzado.emit()
 	await cuadros()
 	interfaz.dialogo.cerrar()
-	jugador.teletransportar(ciudad.etapas[1].global_position+Vector3(2,1.4,0))
+	jugador.teletransportar(ciudad.etapas[0].global_position+Vector3(46,1.4,0))
 	await fisica()
 	bardo.equipar_cancion(&"ataque")
 	jugador.pv_actuales = 19
@@ -164,7 +159,7 @@ func correr() -> void:
 	verificar(bardo.unido and bardo.cancion==&"ataque" and CancionesDelBardo.bonos_en(self).ataque==1,"continuar conserva compañía y canción sin duplicar el bono")
 	await probar_combate(bardo)
 	var regreso := ciudad.retorno_gruta as Node3D
-	await cruzar(regreso,regreso.global_position+Vector3(0,.15,4),current_scene)
+	await cruzar(regreso,regreso.global_position-Vector3(4,-.15,0),current_scene)
 	verificar(Vector2(jugador.position.x,jugador.position.z).distance_to(T.GRUTA+Vector2(0,-6.5))<1,"retorno al interior de la Gruta")
 	await cruzar(ciudad.acceso_gruta,ciudad.acceso_gruta.global_position+Vector3(0,.15,3),ciudad.etapas[0])
 	verificar(not interfaz.en_travesia,"pasaje bidireccional termina sin bucle ni bloqueo de controles")

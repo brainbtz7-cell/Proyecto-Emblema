@@ -70,12 +70,20 @@ func _draw() -> void:
 		if region!=null and region.has_meta("pueblo_unificado"):
 			var centro_pueblo: Vector3 = region.get_meta("origen_plano")
 			var junco: bool = str(region.get_meta("nombre_escenario"))=="Puerto Junco"
-			for i in 96:
+			for trazado: Dictionary in region.get_meta("calles_del_plano",[]):
+				for i in trazado.puntos.size()-1:
+					var a := Vector2(trazado.puntos[i][0],trazado.puntos[i][1])
+					var b := Vector2(trazado.puntos[i+1][0],trazado.puntos[i+1][1])
+					var pasos := maxi(1,ceili(a.distance_to(b)/1.5))
+					for n in pasos+1:
+						var cerca := Vector2(centro_pueblo.x,centro_pueblo.z)+a.lerp(b,float(n)/pasos)-origen
+						if cerca.length()<radio_mundo-2:draw_circle(_punto(cerca),1.6,Color(.91,.78,.52,.82))
+			for i in (0 if region.has_meta("calles_del_plano") else 96):
 				var x := -32+i*1.5 if junco else -35+i*.65
 				var z := 8*(1-smoothstep(22,43,x)) if junco else 0.0
 				var cerca := Vector2(centro_pueblo.x+x,centro_pueblo.z+z)-origen
 				if cerca.length()<radio_mundo-2:draw_circle(_punto(cerca),1.6,Color(.91,.78,.52,.82))
-		if region!=null and region.has_meta("sentido_del_recorrido"):
+		if region!=null and region.has_meta("sentido_del_recorrido") and not region.has_meta("calles_del_plano"):
 			for i in 47:
 				var p := region.to_global(Vector3(-34+i*1.5,0,float(region.get_meta("centro_camino",0.0))))
 				var cerca := Vector2(p.x,p.z)-origen

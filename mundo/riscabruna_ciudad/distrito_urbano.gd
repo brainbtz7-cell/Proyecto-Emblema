@@ -7,6 +7,8 @@ const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 @export_enum("A","B") var identificador := "A"
 ## Datos editables del plano y de la revisión por edificio.
 @export var datos: Dictionary = {}
+## Desactiva ocupantes de muestra cuando se integra en Salbruma.
+@export var en_aventura := false
 var terreno: Terreno
 var edificios: Dictionary = {}
 var recinto := Rect2()
@@ -23,6 +25,11 @@ func _ready() -> void:
 	set_meta("origen_plano",global_position)
 	set_meta("pueblo_unificado",true)
 	set_meta("color_plano",Color("bbb397"))
+	var calles_del_plano: Array[Dictionary] = []
+	for calle: Dictionary in datos.calles:
+		if str(calle.id).begins_with(identificador+"_") or (es_a and calle.id=="ramal_cantera"):
+			if calle.tipo!="enlace":calles_del_plano.append(calle)
+	set_meta("calles_del_plano",calles_del_plano)
 	terreno = TERRENO.new()
 	terreno.name = "Terreno"
 	terreno.position = Vector3(_centro.x,0,_centro.y)
@@ -36,6 +43,8 @@ func _ready() -> void:
 	add_child(terreno)
 	var ruta := "res://mundo/riscabruna_ciudad/solares/"+("carga_y_oficios" if es_a else "canteros_y_anclajes")+".tscn"
 	var casas := (load(ruta) as PackedScene).instantiate() as Node3D
+	for casa: Node3D in casas.get_children():
+		casa.generar_habitantes_de_revision = not en_aventura
 	add_child(casas)
 	var plano_casas: Array[Dictionary] = []
 	for casa: Node3D in casas.get_children():

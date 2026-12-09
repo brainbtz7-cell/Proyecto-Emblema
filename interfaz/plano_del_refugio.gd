@@ -20,7 +20,16 @@ static func dibujar(lienzo: Control, jugador: Node3D, marco: Rect2, fuente: Font
 			var x := -32+i*1.78 if junco else -35+i*.78
 			var z := 8*(1-smoothstep(22,43,x)) if junco else 0.0
 			calle.append(marco.position+(Vector2(x,z)-rect.position)/rect.size*marco.size)
-		lienzo.draw_polyline(calle,Color("dbc29a"),6,true)
+		if region.has_meta("calles_del_plano"):
+			for trazado: Dictionary in region.get_meta("calles_del_plano"):
+				var puntos := PackedVector2Array()
+				var ancho := maxf(2,float(trazado.ancho)/rect.size.x*marco.size.x)
+				var limite := marco.grow(-ancho/2)
+				for punto: Array in trazado.puntos:
+					var dibujo := marco.position+(Vector2(punto[0],punto[1])-rect.position)/rect.size*marco.size
+					puntos.append(dibujo.clamp(limite.position,limite.end))
+				if puntos.size()>1:lienzo.draw_polyline(puntos,Color("dbc29a"),ancho,true)
+		else:lienzo.draw_polyline(calle,Color("dbc29a"),6,true)
 		for casa: Dictionary in region.get_meta("casas_del_plano",[]):
 			var poligono := PackedVector2Array()
 			for esquina in [Vector2(-.5,-.5),Vector2(.5,-.5),Vector2(.5,.5),Vector2(-.5,.5)]:
@@ -49,6 +58,7 @@ static func dibujar(lienzo: Control, jugador: Node3D, marco: Rect2, fuente: Font
 		lienzo.draw_circle(dibujo,4,Color("9cdbbd") if persona.is_in_group("puntos_descanso") else Color("f3cd7c"))
 	for punto: Dictionary in region.get_meta("puntos_del_plano",[]):
 		var dibujo: Vector2 = marco.position+(Vector2(punto.posicion)-rect.position)/rect.size*marco.size
+		dibujo = dibujo.clamp(marco.position+Vector2.ONE*6,marco.end-Vector2.ONE*6)
 		lienzo.draw_circle(dibujo,5,Color("f3cd7c"))
 		var texto := str(punto.nombre)
 		var ancho := fuente.get_string_size(texto,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x

@@ -1,9 +1,12 @@
 extends Node3D
-## La ciudad utiliza el mismo protagonista, fundido, regiones físicas y guardado que la costa.
+## Dos distritos urbanos con los habitantes, encargos y servicios de la aventura.
 const PASO := preload("res://mundo/paso_con_fundido.gd")
 const CADENA_ALBOR := preload("res://encargos/cadenas/puerto_albor.tres")
 const MONTANA := preload("res://encargos/la_voz_misterios_de_la_montana.tres")
-const SECTORES := ["PuertaDeCarga","PlazaDeTalleres","BarrioDeCanteros","CaminoMinero"]
+const DISTRITO := preload("res://mundo/riscabruna_ciudad/distrito_urbano.gd")
+const CONEXIONES := preload("res://mundo/riscabruna_ciudad/conexiones_urbanas.gd")
+## Orígenes históricos usados únicamente para migrar partidas anteriores.
+const ORIGENES_ANTERIORES := [-700.0,-1060.0,-1420.0,-1780.0]
 const CANTERAS := preload("res://mundo/riscabruna/canteras.gd")
 const GALERIAS := preload("res://mundo/riscabruna/galerias_de_rescate.gd")
 const RESCATE := preload("res://encargos/riscabruna_ecos.tres")
@@ -27,49 +30,100 @@ var _reloj := 0.0
 func _ready() -> void:
 	var mundo := get_parent()
 	_jugador = mundo.get_node("Jugador") as Node3D
-	for nombre: String in SECTORES:
-		var etapa := get_node(nombre) as Node3D
-		etapas.append(etapa)
-		entradas_este.append(_entrada(etapa,"EntradaEste",Vector3(26,1.4,0),PI*.5))
-		entradas_oeste.append(_entrada(etapa,"EntradaOeste",Vector3(-26,1.4,0),-PI*.5))
-		etapa.set_meta("etapa_final",nombre==SECTORES[-1])
+	var datos: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://mundo/riscabruna_ciudad/distribucion.json"))
+	for i in 2:
+		var distrito := DISTRITO.new()
+		distrito.name = "CargaYOficios" if i==0 else "CanterosYAnclajes"
+		distrito.identificador = "A" if i==0 else "B"
+		distrito.datos = datos
+		distrito.en_aventura = true
+		distrito.position = Vector3(-700,0,-600) if i==0 else Vector3(-1420,6,-600)
+		add_child(distrito)
+		etapas.append(distrito)
+		var ambiente := preload("res://mundo/junco/ambiente_junco.tres").duplicate(true) as Environment
+		ambiente.fog_density = .0005
+		ambiente.fog_light_color = Color("b7c3b8")
+		preload("res://mundo/perfil_visual_regional.gd").registrar.call_deferred(distrito,distrito.contiene,ambiente,240.0)
+	var a: Node3D = etapas[0]
+	var b: Node3D = etapas[1]
+	entradas_este.append(_entrada(a,"EntradaDesdeElPaso",Vector3(128,1.45,0),PI*.5))
+	entradas_este.append(_entrada(b,"EntradaDesdeCarga",Vector3(-16,1.45,-10),-PI*.5))
+	entradas_oeste.append(_entrada(a,"RetornoDesdeDistritoAlto",Vector3(15,1.45,0),-PI*.5))
+	entradas_oeste.append(_entrada(b,"RetornoDesdeCanteras",Vector3(-134,1.45,-10),-PI*.5))
+	CONEXIONES.tunel(a,Vector3(3,1.25,0),false)
+	CONEXIONES.tunel(b,Vector3(-3,1.25,-10),true)
+	_paso(a,"PasoOeste",Vector3(3,1.25,7),0,entradas_este[1],"",false)
+	_paso(b,"PasoEste",Vector3(-3,1.25,-3),0,entradas_oeste[0],"",false)
 	var terreno := mundo.get_node("Terreno") as Terreno
 	var regreso := _entrada(self,"RegresoAlPaso",Vector3(retorno_al_paso.x,terreno.altura_en(retorno_al_paso.x,retorno_al_paso.y)+.15,retorno_al_paso.y),-PI*.5)
 	acceso = _paso(self,"AccesoDesdeElPaso",Vector3(acceso_desde_paso.x,terreno.altura_en(acceso_desde_paso.x,acceso_desde_paso.y)+.05,acceso_desde_paso.y),PI*.5,entradas_este[0],"Riscabruna",true)
 	acceso.cadena_requerida = CADENA_ALBOR
 	acceso.call("_actualizar")
-	for i in etapas.size():
-		_paso(etapas[i],"PasoEste",Vector3(32,1.25,0),-PI*.5,regreso if i==0 else entradas_oeste[i-1],"Paso de los Vientos",i==0)
-		if i<etapas.size()-1:
-			_paso(etapas[i],"PasoOeste",Vector3(-32,1.25,0),PI*.5,entradas_este[i+1],"",false)
-	# La visita de Albor sigue disponible antes; solo el pasaje del fondo espera sus siete entregas.
+	_paso(a,"PasoEste",Vector3(140,1.25,0),-PI*.5,regreso,"Paso de los Vientos",true)
 	var gruta := TrazadoSalbruma.GRUTA
 	var piso_gruta := terreno.altura_en(gruta.x,gruta.y)
 	var regreso_gruta := _entrada(self,"RegresoAlFondoDeGruta",Vector3(gruta.x,piso_gruta+.15,gruta.y-6.5),PI)
-	var llegada_gruta := _entrada(etapas[0],"EntradaDesdeGruta",Vector3(-2,1.4,-5),PI)
+	var llegada_gruta := _entrada(a,"EntradaDesdeGruta",Vector3(129,1.45,36),PI*.5)
 	acceso_gruta = _paso(self,"PasoDelFondoDeGruta",Vector3(gruta.x,piso_gruta,gruta.y-9.8),0,llegada_gruta,"Riscabruna",true)
 	acceso_gruta.cadena_requerida = CADENA_ALBOR
 	acceso_gruta.call("_actualizar")
-	retorno_gruta = _paso(etapas[0],"RegresoPorLaGruta",Vector3(-2,1.25,-10),0,regreso_gruta,"Sendero de los Faros",true)
+	retorno_gruta = _paso(a,"RegresoPorLaGruta",Vector3(137,1.25,36),-PI*.5,regreso_gruta,"Gruta Olvidada",true)
 	retorno_gruta.cadena_requerida = CADENA_ALBOR
 	retorno_gruta.call("_actualizar")
-	etapas[0].call("boca_de_gruta",Vector3(-2,1.25,-11.5))
-	etapas[0].set_meta("puntos_del_plano",[{"posicion":Vector2(-2,-10),"nombre":"Gruta Olvidada"}])
+	a.set_meta("puntos_del_plano",[{"posicion":Vector2(137,36),"nombre":"Gruta Olvidada"},{"posicion":Vector2(63,58),"nombre":"Canteras"},{"posicion":Vector2(3,7),"nombre":"Distrito alto"}])
+	b.set_meta("puntos_del_plano",[{"posicion":Vector2(-140,-10),"nombre":"Canteras"},{"posicion":Vector2(-3,-3),"nombre":"Carga y Oficios"}])
+	_trasladar_habitantes()
 	_conectar_canteras()
 
+func _trasladar_habitantes() -> void:
+	var edificios: Dictionary = etapas[0].edificios
+	for dato: Array in [["PuertaDeCarga/Minero","A01"],["PlazaDeTalleres/Herrero","A06"],["PlazaDeTalleres/Mercader","A05"],["CaminoMinero/Artesano","A07"]]:
+		var habitante := get_node(dato[0]) as Node3D
+		var casa: Node3D = edificios[dato[1]]
+		habitante.global_transform = casa.global_transform
+		habitante.global_position = casa.to_global(Vector3(0,.39,-1.4))
+	var jefe := get_node("BarrioDeCanteros/Jefe") as Node3D
+	var registro: Node3D = edificios.A02
+	jefe.global_transform = registro.global_transform
+	jefe.global_position = registro.to_global(Vector3(-2,.39,registro.d/2+1.2))
+	var aldeana := get_node("BarrioDeCanteros/Aldeana") as Node3D
+	var vivienda: Node3D = edificios.A11
+	aldeana.global_transform = vivienda.global_transform
+	aldeana.global_position = vivienda.to_global(Vector3(0,.1,vivienda.d/2+1.3))
+	var herreria := get_node("PlazaDeTalleres/Herreria")
+	herreria.set_physics_process(false)
+	for pieza: Node in herreria.get_children():pieza.free()
+	var adaptador := preload("res://mundo/riscabruna_ciudad/servicio_en_edificio.gd").new()
+	adaptador.name = "ServicioDeTaberna"
+	add_child(adaptador)
+	adaptador.configurar(get_node("PlazaDeTalleres/Taberna"),edificios.A03,etapas[0].terreno)
+
+## Solo las cuatro regiones urbanas antiguas cambian de ubicación; la mina no se mueve.
+func adaptar_posicion_anterior(p: Vector2) -> Vector2:
+	var destinos: Array[Vector2] = [Vector2(128,0),Vector2(46,0),Vector2(86,-17),Vector2(63,52)]
+	for i in ORIGENES_ANTERIORES.size():
+		if p.distance_to(Vector2(ORIGENES_ANTERIORES[i],-600))<85:
+			return Vector2(etapas[0].global_position.x,etapas[0].global_position.z)+destinos[i]
+	return p
+
 func _conectar_canteras() -> void:
-	var anterior: Node3D = etapas.back()
-	anterior.set_meta("etapa_final",false)
+	var anterior: Node3D = etapas[0]
 	for i in CANTERAS.NOMBRES.size():
 		var sector := CANTERAS.new()
 		sector.name = ["BordesClausurados","TerrazasRotas","FrenteProfundo"][i]
 		sector.tramo = i
-		sector.position = anterior.position + Vector3.LEFT * 360
+		# Mantiene posiciones y rutas persistentes de todos los frentes de la mina.
+		sector.position = Vector3(-2140-360*i,0,-600)
 		add_child(sector)
 		var entrada := _entrada(sector,"EntradaEste",Vector3(26,1.4,0),PI*.5)
-		var regreso := _entrada(anterior,"RetornoDeCanteras",Vector3(-26,1.4,0),-PI*.5)
-		_paso(anterior,"HaciaCanteras",Vector3(-32,1.25,0),PI*.5,entrada,"Canteras Escalonadas",i==0)
+		var regreso := _entrada(anterior,"RetornoDeCanteras",Vector3(63,1.45,52) if i==0 else Vector3(-26,1.4,0),0 if i==0 else -PI*.5)
+		_paso(anterior,"HaciaCanteras",Vector3(63,1.25,58) if i==0 else Vector3(-32,1.25,0),0 if i==0 else PI*.5,entrada,"Canteras Escalonadas",i==0)
 		_paso(sector,"RegresoEste",Vector3(32,1.25,0),-PI*.5,regreso,"Riscabruna",i==0)
+		if i==0:
+			var atajo := _entrada(sector,"EntradaDesdeDistritoAlto",Vector3(20,1.4,2),PI)
+			_paso(etapas[1],"HaciaCanteras",Vector3(-140,1.25,-10),PI*.5,atajo,"Canteras Escalonadas",true)
+			_paso(sector,"RegresoAlDistritoAlto",Vector3(20,1.25,7),0,entradas_oeste[1],"Riscabruna",true)
+			sector.set_meta("puntos_del_plano",[{"posicion":Vector2(20,7),"nombre":"Distrito alto de Riscabruna"}])
 		anterior = sector
 	_conectar_galerias(anterior)
 

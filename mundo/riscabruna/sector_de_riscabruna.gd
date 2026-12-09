@@ -10,10 +10,13 @@ const CASA := preload("res://mundo/casa_costera.gd")
 @export_range(0,3) var composicion := 0
 ## Extensión del recorte para los servicios regionales.
 @export var radio_region := 65.0
+## Conserva rutas e identidades de misión sin construir la arquitectura anterior.
+@export var solo_identidades := false
 var _taller: RefCounted
 var _m: Dictionary
 
 func _ready() -> void:
+	if solo_identidades:return
 	add_to_group("regiones_de_ambiente")
 	set_meta("nombre_escenario",nombre_sector)
 	set_meta("sentido_del_recorrido",-1)

@@ -1,12 +1,12 @@
 extends "res://mundo/nivel_de_prueba.gd"
 ## La revisión local adapta las posiciones históricas sin alterar inventario o encargos.
 const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const REVISION := 5
+const REVISION := 6
 const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
 const FAROS_REVISION_1: Array[Vector2] = [Vector2(-33,-123),Vector2(-48,-126),Vector2(-62,-137),Vector2(-63,-149),Vector2(-54,-154),Vector2(-44,-153),Vector2(-32,-150),Vector2(-20,-154),Vector2(-10,-160),Vector2(0,-161),Vector2(9,-161)]
 
 class RevisionGeografica extends Node:
-	var actual := 5
+	var actual := 6
 	func _ready() -> void: add_to_group("persistentes")
 	func a_diccionario() -> Dictionary: return {"revision":actual}
 	func desde_diccionario(_datos: Dictionary) -> void: pass
@@ -51,16 +51,21 @@ func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 					p.x = p.x-500*i+42*i
 					break
 			if Rect2(-38,-161,72,38).has_point(p):p += Vector2(0,1500)
+		var migra_ciudad := false
+		if version<6:
+			var destino: Vector2 = $Riscabruna.adaptar_posicion_anterior(p)
+			migra_ciudad = destino!=p
+			p = destino
 		if p!=original:
 			var region := Suelo.region_en($Jugador,Vector3(p.x,1.25,p.y))
 			var piso := region.get_node_or_null("Terreno") as Terreno if region else terreno
 			datos["posicion"] = [p.x,piso.altura_en(p.x,p.y)+.2,p.y]
-			_apoyar_guardado.call_deferred(p)
+			_apoyar_guardado.call_deferred(p,migra_ciudad)
 	nuevos["Geografia"] = {"revision":REVISION}
 	return nuevos
 
 ## Espera a los colliders: un guardado sobre una pasarela debe apoyarse en la madera.
-func _apoyar_guardado(p: Vector2) -> void:
+func _apoyar_guardado(p: Vector2,reunir := false) -> void:
 	if not is_inside_tree(): return
 	var arbol := get_tree()
 	for i in 2:
@@ -78,6 +83,7 @@ func _apoyar_guardado(p: Vector2) -> void:
 	consulta.exclude = excluidos
 	var golpe := actor.get_world_3d().direct_space_state.intersect_ray(consulta)
 	if not golpe.is_empty(): actor.teletransportar(golpe.position+Vector3.UP*.12)
+	if reunir:arbol.call_group("acompanantes","reunir_tras_viaje",actor)
 
 func _a_revision_1(p: Vector2) -> Vector2:
 	if Rect2(96,-201,35,28).has_point(p): return Vector2(p.x-78,-306-p.y)

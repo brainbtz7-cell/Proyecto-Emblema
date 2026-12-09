@@ -25,6 +25,9 @@ const INTERIOR := preload("res://mundo/edificios/interior_de_taberna.gd")
 ## Distancia exterior opcional para galerías; cero conserva el acceso histórico.
 @export var retiro_de_acceso := 0.0
 
+## Punto de conversación ajustable al mostrador de cada edificio.
+@export var posicion_de_atencion := Vector3(0,.28,-.40)
+
 var en_interior := false
 var _jugador: Node3D
 var _camara: Node3D
@@ -77,7 +80,7 @@ func _puede_descansar(jugador: Jugador) -> bool:
 	return contiene(jugador.global_position)
 
 func punto_de_atencion() -> Vector3:
-	return to_global(Vector3(0,.28,-.40))
+	return to_global(posicion_de_atencion)
 
 func punto_del_rotulo() -> Vector3:
 	return to_global(posicion_del_habitante+Vector3.UP*altura_del_rotulo)
