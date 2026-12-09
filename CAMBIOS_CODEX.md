@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Construcción de Riscabruna por solar
+
+El creador aprueba las fachadas variadas y pide comenzar la ciudad sin limitarla a tres modelos repetidos. Construidos los dos distritos del plano con 28 modelos/fichas individuales para dieciocho usos: distintas plantas, alturas, revoques, ventanas, cubiertas a dos/cuatro aguas, galerías y utilería. Galería pública abierta, almacén con lucarna, naves y viviendas de una/dos plantas. Generador/Blender originales, registro de revisión por edificio, distribución JSON y dos escenas con solares seleccionables en el editor. Importar las herramientas compartidas ya no exporta automáticamente la muestra anterior.
+
+Construcción recorrible independiente Probar_Riscabruna_Ciudad.cmd, perfil propio sin guardado personal. Diez interiores, cámara y corte coherente solo al cruzar umbral, rampas con rellano, colisiones de muebles/galerías/roca, taberna con servicio existente y NPC caprinos. Adoquines únicos en cruces, plazas, cisterna, bancos, carga y vegetación reservada fuera de solares. Pasaje cubierto/fundido bidireccional con el sistema actual, sin rótulos internos; cierre futuro por cadena configurable. Riscabruna habitual y sus siete misiones permanecen intactas hasta integrar/migrar el diseño de catorce.
+
+47 pruebas físicas sin fallos, cero solapamientos de envolventes de los 28 modelos; nueve capturas de ciudad y 28 vistas individuales para la lámina. Importación, prueba urbana y render final sin ERROR/WARNING. Regresiones históricas de movimiento/agua y encargo completadas con el aviso heredado QA-03 de cuatro ObjectDB; no se modifica para esta tarea. Sin depurador/editor visible, assets externos, Documento Maestro, escenas grandes de aventura, project.godot o remoto alterados. Guía CIUDAD_RISCABRUNA.md; pendientes actividad fina, interiores, integración de aventura y narrativa.
+
 ## 09/12/2026 · Variedad de alturas y colores en Riscabruna
 
 Devolución del creador: primera muestra aprobada, solicita mayor variedad conservando el mismo estilo de construcción. Añadidas vivienda ocre de dos plantas (muros 6,6 m), taller bajo/ancho terracota (3,55 m) y archivo alto gris salvia (7,4 m), además de los tres marfil. Plantas, fila adicional de ventanas frontales/laterales, franjas entre pisos, galería de dos arcos y puerta bajo cubierta ajustadas; no se estira el modelo completo. Parámetros y paleta en generador, seis GLB/escenas y fuente Blender conservados.

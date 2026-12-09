@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://mundo/riscabruna_ciudad/ciudad_riscabruna.gd" id="1"]
+[ext_resource type="PackedScene" path="res://jugador/jugador.tscn" id="2"]
+[node name="RiscabrunaCiudad" type="Node3D"]
+script = ExtResource("1")
+[node name="Jugador" parent="." instance=ExtResource("2")]
+position = Vector3(128,1.5,0)
+[node name="CamaraRevision" type="Camera3D" parent="."]
+fov = 42.0
+far = 240.0

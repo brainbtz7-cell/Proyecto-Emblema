@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Ciudad Riscabruna en construcción (09/12/2026):** abrir Probar_Riscabruna_Ciudad.cmd en Emblema para recorrer los dos distritos del plano aceptado, con 28 edificios individuales, diez interiores y descanso en taberna. WASD/Shift/E y cámara habituales; F6 conjunto, F7 entrada. Escenas de solares editables y lámina de los 28 modelos en [CIUDAD_RISCABRUNA.md](CIUDAD_RISCABRUNA.md). Es una construcción independiente con perfil propio; la aventura habitual conserva todavía la ciudad anterior y sus siete misiones.
+
 **Fachadas Riscabruna (09/12/2026):** plano aceptado y muestra autorizada de arquitectura romana adaptada. Abrir Ver_Fachadas_Riscabruna.cmd en Emblema: 0 conjunto, 1 vivienda, 2 taller, 3 edificio cívico; botón derecho para girar, rueda para zoom y Esc para salir. Sin editor/depurador ni partida personal. Guía [FACHADAS_RISCABRUNA.md](FACHADAS_RISCABRUNA.md). Todavía no reemplaza la ciudad jugable ni incluye interiores/colisiones de edificio.
 
 **Variedad de fachadas:** primera muestra aprobada y ampliada por pedido del creador a seis modelos. B alterna los tres marfil iniciales y variantes ocre/terracota/gris salvia, con alturas/planta/ventanas distintas. El visor abre con las variantes; conserva el mismo estilo constructivo y el plano aceptado. Medidas y asignación a edificios son de estudio.
@@ -309,6 +311,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   atributos, experiencia ni objetos ordinarios.
 
 ## Qué es provisional
+
+- **Ciudad Riscabruna · 09/12:** primera construcción de los 28 solares, con interiores básicos, mobiliario y conversaciones ambientales originales, sin recompensas nuevas. Ambas mitades abiertas para revisión; integración de misión 7/catorce encargos y migración pendientes. Modelos por solar y medidas editables; plantas superiores decorativas. El artesano cubre provisionalmente la presencia en el futuro taller del constructor, sin implementar compañero o kit nuevos. Guía CIUDAD_RISCABRUNA.md.
 
 - **Fachadas Riscabruna · 09/12:** tres modelos originales con inspiración romana autorizada, separados de la aventura. Proporciones, utilería, relieve geométrico y asignación a edificios son de estudio; puertas cerradas y sin interiores/colisiones todavía. Teja/revoque/arcos sustituyen la pizarra predominante de la primera propuesta. Plano aprobado conservado; guía FACHADAS_RISCABRUNA.md.
 

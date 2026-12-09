@@ -1,5 +1,7 @@
 # Riscabruna · Muestra de arquitectura romana adaptada
 
+Continuación del 09/12: el creador aprobó las variantes y pidió construir la ciudad revisando cada edificio. Primera construcción independiente con 28 modelos individuales y dos distritos en [CIUDAD_RISCABRUNA.md](CIUDAD_RISCABRUNA.md). Este visor conserva la comparación de seis modelos que originó la biblioteca; no es la única variedad usada en la ciudad.
+
 09/12/2026. El creador aprobó la primera muestra y pidió mayor variedad de alturas y colores, conservando el estilo de construcción. Biblioteca ampliada a seis modelos: tres iniciales y tres variantes, conservando el acabado 3D actual y la distribución del [plano de ciudad](PLANO_RISCABRUNA.md). Todavía no sustituye la ciudad de aventura.
 
 ## Abrir la muestra

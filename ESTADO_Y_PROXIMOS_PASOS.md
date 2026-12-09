@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Riscabruna: primera ciudad recorrible construida · 09/12/2026
+
+El creador aprueba las variantes y pide comenzar la ciudad revisando cada edificio, sin limitarla a tres modelos. Construcción independiente Probar_Riscabruna_Ciudad.cmd: dos distritos de catorce solares según el plano, 28 GLB individuales para dieciocho usos, alturas/revoques/cubiertas/galerías/oficios diversos. Dos escenas de solares con modelos visibles y nodos seleccionables para recolocar en el editor. Diez interiores, galería pública abierta, NPC caprinos existentes, taberna con curación, calles/plazas, acopios y límites naturales. Guía CIUDAD_RISCABRUNA.md y ficha REVISION_EDIFICIOS_RISCABRUNA.md.
+
+47 comprobaciones físicas sin fallos: accesos sin salto, cortes de interior/restauración, mobiliario y cierres, ambos fundidos sin rótulos internos/bucles, límites con doble salto, descanso y aislamiento de misiones. Cero solapamientos de envolventes entre edificios; nueve capturas de ciudad y 28 de modelos en Godot, con lámina de revisión. Importación/prueba/render nuevos sin errores o advertencias. Regresiones de movimiento/agua y encargo completas; QA-03 de cuatro ObjectDB sigue en esos ensayos históricos.
+
+La construcción no sustituye aún Riscabruna en la aventura: se mantienen sus siete encargos y guardados. Ambos distritos abiertos en el ensayo; el requisito de la futura misión 7 queda configurable mediante cadena existente. Accesos exteriores reservados, sin fingir conexiones activas. Pendiente revisar escala/actividad, pulir interiores e integrar la ciudad junto con migración/catorce encargos y escenas del compañero/La Voz. Sin editor/depurador visible, assets externos, cambios al Maestro o publicación remota.
+
 ## Riscabruna: variedad aprobada para ampliar · 09/12/2026
 
 El creador aprueba la primera muestra y pide más alturas/colores con el mismo sistema constructivo. Biblioteca ampliada a seis modelos: vivienda de dos plantas ocre, taller bajo/ancho terracota y archivo alto gris salvia, además de los tres marfil iniciales. Plantas, filas de ventanas, cornisas, arcos y puertas adaptados; no se limita a escalar las mallas. Alturas/paletas de muestra siguen editables en el generador.

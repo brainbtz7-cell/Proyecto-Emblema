@@ -1,5 +1,7 @@
 # Riscabruna · Plano de ciudad 0.1
 
+Actualización posterior del 09/12: plano aprobado y primera construcción recorrible de sus 28 solares disponible en [CIUDAD_RISCABRUNA.md](CIUDAD_RISCABRUNA.md). Conserva esta distribución, añade arquitectura romana adaptada y escenas editables. Todavía no sustituye la ciudad anterior de la aventura ni su cadena de misiones. Las notas originales siguientes documentan la propuesta que dio origen a la construcción.
+
 09/12/2026. Propuesta espacial para revisión; todavía no construida en la aventura. El creador aprobó la dirección narrativa 0.2: compañero protagonista inspirado en Nehemías, alentado por el Portavoz mediante La Voz. Los nombres propios, el detalle de las decisiones y las medidas de este plano siguen abiertos. Se conserva el acabado gráfico actual.
 
 ## Planos

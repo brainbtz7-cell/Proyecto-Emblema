@@ -301,7 +301,7 @@ def banco(m,x,y):
 def construir(nombre,cfg):
     root=raiz(nombre)
     w,d,h,subida=[cfg[k] for k in ['ancho','fondo','muro','subida_techo']]
-    cimiento,muros,detalle,cubierta,portico,utiles=[Malla() for _ in range(6)]
+    cimiento,muros,detalle,cubierta,portico,utiles,hojas=[Malla() for _ in range(7)]
     cimentar(cimiento,w,d)
     es_civico=cfg['familia']=='civico';es_taller=cfg['familia']=='taller'
     radio=cfg.get('radio_puerta',1.65 if es_taller else (1.35 if es_civico else .85))
@@ -313,7 +313,7 @@ def construir(nombre,cfg):
     esquinas(detalle,w,d,h)
     arco(detalle,0,-d/2-.07,arranque,radio,.22,.48)
     for s in [-1,1]:detalle.caja((s*(radio+.11),-d/2-.07,(arranque+.36)/2),(.22,.48,arranque-.36),CLARA)
-    puerta(detalle,0,-d/2+.18,radio*2-.12,arranque+radio-.38)
+    puerta(hojas if cfg.get('puertas_separadas') else detalle,0,-d/2+.18,radio*2-.12,arranque+radio-.38)
     for x in [-w*.34,w*.34]:ventana(detalle,x,-d/2-.17,2.30,1.4 if es_civico else 1.14)
     techo(cubierta,w,d,h,subida)
     # Peldaños de muestra; la futura entrada jugable usará rampa de colisión compartida.
@@ -394,6 +394,7 @@ def construir(nombre,cfg):
         detalle.materiales.extend(lateral.materiales)
     partes=[('Basamento',cimiento,.018),('Muros',muros,.015),('PiedraYCarpinteria',detalle,.012),
             ('Cubierta',cubierta,0),('Galeria',portico,.012),('Utileria',utiles,.015)]
+    if hojas.vertices:partes.append(('Puertas',hojas,.012))
     for n,m,b in partes:
         objeto=m.objeto(n,root,b)
         for poligono in objeto.data.polygons:
@@ -401,23 +402,26 @@ def construir(nombre,cfg):
     return root
 
 
-modelos=[construir(n,c) for n,c in CONFIGURACION.items()]
-informe=[]
-for root in modelos:
-    bpy.ops.object.select_all(action='DESELECT')
-    root.select_set(True)
-    for o in root.children_recursive:o.select_set(True)
-    bpy.context.view_layer.objects.active=root
-    bpy.ops.export_scene.gltf(filepath=str(SALIDA/f'{root.name}.glb'),use_selection=True,
-        export_format='GLB',export_yup=True,export_apply=True,export_cameras=False,export_lights=False)
-    informe.append({'modelo':root.name,'partes':[o.name for o in root.children],
-                    'poligonos_fuente':sum(len(o.data.polygons) for o in root.children if o.type=='MESH'),
-                    'dimensiones_propuestas':CONFIGURACION[root.name]})
-    print('FACHADA_EXPORTADA',root.name,flush=True)
-bpy.context.preferences.filepaths.save_version=0
-bpy.context.preferences.filepaths.file_preview_type='NONE'
-bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'Fachadas_Riscabruna.blend'))
-(FUENTE/'procedencia.json').write_text(json.dumps({'autor':'Geometría y texturas originales de Proyecto Emblema',
-    'semilla':9122026,'direccion':'Inspiración romana adaptada a ciudad caprina minera, autorizada el 09/12/2026',
-    'alcance':'Seis fachadas de estudio aisladas: tres iniciales aprobadas y tres variantes de altura, planta y color. Sin modelos externos, nuevos NPC, misiones o interiores definitivos.',
-    'modelos':informe},ensure_ascii=False,indent=2),encoding='utf8')
+def exportar_muestra():
+    modelos=[construir(n,c) for n,c in CONFIGURACION.items()]
+    informe=[]
+    for root in modelos:
+        bpy.ops.object.select_all(action='DESELECT')
+        root.select_set(True)
+        for o in root.children_recursive:o.select_set(True)
+        bpy.context.view_layer.objects.active=root
+        bpy.ops.export_scene.gltf(filepath=str(SALIDA/f'{root.name}.glb'),use_selection=True,
+            export_format='GLB',export_yup=True,export_apply=True,export_cameras=False,export_lights=False)
+        informe.append({'modelo':root.name,'partes':[o.name for o in root.children],
+                        'poligonos_fuente':sum(len(o.data.polygons) for o in root.children if o.type=='MESH'),
+                        'dimensiones_propuestas':CONFIGURACION[root.name]})
+        print('FACHADA_EXPORTADA',root.name,flush=True)
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.context.preferences.filepaths.file_preview_type='NONE'
+    bpy.ops.wm.save_as_mainfile(filepath=str(FUENTE/'Fachadas_Riscabruna.blend'))
+    (FUENTE/'procedencia.json').write_text(json.dumps({'autor':'Geometría y texturas originales de Proyecto Emblema',
+        'semilla':9122026,'direccion':'Inspiración romana adaptada a ciudad caprina minera, autorizada el 09/12/2026',
+        'alcance':'Seis fachadas de estudio aisladas: tres iniciales aprobadas y tres variantes de altura, planta y color. Sin modelos externos, nuevos NPC, misiones o interiores definitivos.',
+        'modelos':informe},ensure_ascii=False,indent=2),encoding='utf8')
+
+if __name__=='__main__':exportar_muestra()

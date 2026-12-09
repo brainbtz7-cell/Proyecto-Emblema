@@ -1,0 +1,313 @@
+{
+  "edificios": [
+    {
+      "id": "A01",
+      "sha256": "7a87de66a86c9242412cbe017a8deae69d44b249a85a9606588c3005e36ae9f5",
+      "revision": "Portón de carga, ventilación y lucarna; acopios laterales, eje de descarga libre.",
+      "limites_visuales": [
+        98.96000003814697,
+        -40.05499982833862,
+        118.97500038146973,
+        -24.3149995803833
+      ]
+    },
+    {
+      "id": "A02",
+      "sha256": "2251dcea07e92e036523a1e264cb44f65d94b7b1f1ab1cc3a267b0dbfceaa901",
+      "revision": "Galería cívica de tres vanos; mesa pública y tablillas bajo techo.",
+      "limites_visuales": [
+        77.94999980926514,
+        -37.05000019073486,
+        94.05000019073486,
+        -19.75
+      ]
+    },
+    {
+      "id": "A03",
+      "sha256": "c2f416af0bf86d9f37eb797cedc25ea1e93b2d5eb9dedc0294ad3a884532619e",
+      "revision": "Frente largo y galería de madera; mesas, banco y señal común de descanso.",
+      "limites_visuales": [
+        28.949999809265137,
+        -42.17500019073486,
+        51.05000019073486,
+        -24.649999618530273
+      ]
+    },
+    {
+      "id": "A04",
+      "sha256": "03df6e0d1b2a3f1b70bc94fe608047822998b60928d86dfdb2b73cc6b2abf22a",
+      "revision": "Volumen bajo, acceso ancho y lino crudo; estancia tranquila para cuidados.",
+      "limites_visuales": [
+        9.949999809265137,
+        -30.050000190734863,
+        24.050000190734863,
+        -15.650000095367432
+      ]
+    },
+    {
+      "id": "A05",
+      "sha256": "8ab32986a789eaad9bd75a205e007b9ecd02efa4326923882b66963820f98f0d",
+      "revision": "Toldo largo con exposición lateral, portón central y estantes de mercancías.",
+      "limites_visuales": [
+        71.02499961853027,
+        12.100000381469727,
+        88.03999996185303,
+        28.054999828338623
+      ]
+    },
+    {
+      "id": "A06",
+      "sha256": "f3cbbc68d4d3f5348c9e208650e05f868e5322d248b831dcd5ef4b0b1050b505",
+      "revision": "Fachada industrial, chimenea alta y patio de herramientas; entrada sin toldo sobre la calle.",
+      "limites_visuales": [
+        35.02499961853027,
+        18.3149995803833,
+        57.03999996185303,
+        34.05499982833862
+      ]
+    },
+    {
+      "id": "A07",
+      "sha256": "e77d78f06bd9bfff88794c70db5290a3daf0b87ac8471420db89a30f063cfd25",
+      "revision": "Bastidores con lino/lana y umbral corto; acceso despejado junto al circuito.",
+      "limites_visuales": [
+        9.949999809265135,
+        19.3149995803833,
+        28.050000190734863,
+        35.05000019073486
+      ]
+    },
+    {
+      "id": "A08",
+      "sha256": "5c1b3418f5c8cd7052bcefe2d6239b0113fc95916b21b823ba83b04012ab9137",
+      "revision": "Portón sencillo, ventilación alta y paquetes ordenados sin chimenea.",
+      "limites_visuales": [
+        56.96000003814697,
+        -46.05499982833862,
+        70.97499990463257,
+        -34.31500005722046
+      ]
+    },
+    {
+      "id": "A09",
+      "sha256": "c6129316bc99bdbb3c4fa82891e5d62373b14be2d9a3bb565eecfd48e6439c9e",
+      "revision": "Casa baja, teja a cuatro aguas y pequeño umbral de piedra.",
+      "limites_visuales": [
+        9.949999809265137,
+        38.94999980926514,
+        22.050000190734863,
+        48.68499994277954
+      ]
+    },
+    {
+      "id": "A10",
+      "sha256": "e5e0a4468fde7df28e4ef036989d7374a8a8a0a309fb5019e8e6fea9caf65251",
+      "revision": "Casa estrecha de dos plantas, ventanas altas y franja entre pisos.",
+      "limites_visuales": [
+        26.960000038146973,
+        38.94500017166138,
+        39.05999994277954,
+        48.68499994277954
+      ]
+    },
+    {
+      "id": "A11",
+      "sha256": "c3290efc982a40edf603e2e7251a6d8b08396864a0eff31cef276707e5c592d2",
+      "revision": "Vivienda más alta de una planta, postigos y banco lateral.",
+      "limites_visuales": [
+        43.96000003814697,
+        38.94500017166138,
+        55.97499990463257,
+        48.68499994277954
+      ]
+    },
+    {
+      "id": "A12",
+      "sha256": "8574e980c068e52803d7d710c6601a699c7a98f73946c3c85a396f2ff69fd10a",
+      "revision": "Casa de esquina de dos plantas, acceso orientado al oeste y ventanas laterales.",
+      "limites_visuales": [
+        99.31500005722046,
+        31.949999809265137,
+        112.05000019073486,
+        44.05999994277954
+      ]
+    },
+    {
+      "id": "A13",
+      "sha256": "ed86a35be8fda8facedd4a6efb87948f05f1ab3d19fcbdaca6af65bca0ab1800",
+      "revision": "Cobertizo bajo con herramientas en bastidor y doble hoja sencilla.",
+      "limites_visuales": [
+        118.02500009536743,
+        19.31500005722046,
+        130.03999996185303,
+        31.054999828338623
+      ]
+    },
+    {
+      "id": "A14",
+      "sha256": "c0a83d8c9d45312d2c8d6ea9979056d36869f8d377d044d41874d2bde955c4fa",
+      "revision": "Puesto pequeño de llegada, nicho de avisos y umbral de piedra.",
+      "limites_visuales": [
+        123.94999980926514,
+        -27.050000190734863,
+        132.05000019073486,
+        -16.31500005722046
+      ]
+    },
+    {
+      "id": "B01",
+      "sha256": "e637900e1a0862b56c6f0644b3abbbe3f93b2eeb8367f9238aa232a5093d2fae",
+      "revision": "Casa cívica de dos plantas, galería central y despacho con mesa grande.",
+      "limites_visuales": [
+        -100.05000019073486,
+        -55.05000019073486,
+        -77.9399995803833,
+        -34.75
+      ]
+    },
+    {
+      "id": "B02",
+      "sha256": "b926da8b7a6beb43e8acad4a1f4d6afc2034a3a18fb3a569927342b77baa3947",
+      "revision": "Archivo vertical, ventanas superiores, estantes y galería de tres arcos.",
+      "limites_visuales": [
+        -59.03999996185303,
+        -51.05500030517578,
+        -39.9399995803833,
+        -30.75
+      ]
+    },
+    {
+      "id": "B03",
+      "sha256": "492d699f0de0099a8ac9feecd1fdfe4021332002acb9147a04872f61d2448537",
+      "revision": "Sala pública abierta sobre columnas: no es otra casa con ventanas.",
+      "limites_visuales": [
+        -125.05000019073486,
+        -36.05000019073486,
+        -104.94999980926514,
+        -21.949999809265137
+      ]
+    },
+    {
+      "id": "B04",
+      "sha256": "b77724670d72a2cb99fe81d561fb5e95df33fe41057fec176350dc43231f991d",
+      "revision": "Taller de planos, caballetes y estantes; acceso ancho sin pórtico monumental.",
+      "limites_visuales": [
+        -29.039999961853027,
+        -32.05499982833862,
+        -14.025000095367432,
+        -16.3149995803833
+      ]
+    },
+    {
+      "id": "B05",
+      "sha256": "9c1cc722eba731872f39a113e9a925cbcbaf2bb90b08afceff570ae02417680f",
+      "revision": "Nave de oficio con toldo, herramientas y acopios; trabajo visible bajo cubierta.",
+      "limites_visuales": [
+        -127.97500038146973,
+        5.100000381469727,
+        -105.96000003814697,
+        24.05500030517578
+      ]
+    },
+    {
+      "id": "B06",
+      "sha256": "f370b2a1bbc34c99bf756480c6bb46ec04c073dc10f2eefd46cc302fb216f9ce",
+      "revision": "Casa comunitaria de dos plantas, entrada amplia y sala de bancos.",
+      "limites_visuales": [
+        -80.0600004196167,
+        14.649999618530273,
+        -63.94999980926514,
+        30.050000190734863
+      ]
+    },
+    {
+      "id": "B07",
+      "sha256": "eeaa4a811c6f5a28713c519d53fcc1fd416a21f5c2945f99628a99694f917cec",
+      "revision": "Casa baja de canteros, umbral corto que no invade el callejón.",
+      "limites_visuales": [
+        -121.05000019073486,
+        29.31500005722046,
+        -108.94999980926514,
+        40.05000019073486
+      ]
+    },
+    {
+      "id": "B08",
+      "sha256": "a75bb78ee49002dc508ab6867703a467c26a41eedf4695773b47d79652b1577b",
+      "revision": "Vivienda alta con dos ventanas superiores, distinta a la vecina baja.",
+      "limites_visuales": [
+        -103.05999994277954,
+        29.31500005722046,
+        -90.96000003814697,
+        40.05499982833862
+      ]
+    },
+    {
+      "id": "B09",
+      "sha256": "be88ea5ee59bcb1b98ba9baff520289ae6b222cf342a6d73098a194fa28deb64",
+      "revision": "Vivienda de patio, postigos oscuros y banco fuera del acceso.",
+      "limites_visuales": [
+        -42.97499990463257,
+        25.31500005722046,
+        -30.960000038146973,
+        38.05499982833862
+      ]
+    },
+    {
+      "id": "B10",
+      "sha256": "e988d3c5072d7b3b67d515f8cda224f8a97b727fc2dc725425004a52fadec113",
+      "revision": "Casa de esquina alta y techo a cuatro aguas; ropa tendida al costado.",
+      "limites_visuales": [
+        -24.05999994277954,
+        25.31500005722046,
+        -11.949999809265137,
+        38.05000019073486
+      ]
+    },
+    {
+      "id": "B11",
+      "sha256": "1bffc114a8e6da751f41f9ee02f113ab71b0c570c4ed1e9eb3eb81af0486d22c",
+      "revision": "Almacén horizontal de piedra cortada, portón y apoyo de carga lateral.",
+      "limites_visuales": [
+        -103.97500038146973,
+        4.315000057220459,
+        -86.96000003814697,
+        18.054999828338623
+      ]
+    },
+    {
+      "id": "B12",
+      "sha256": "70983f19985a5b31b28ffc36afe90bd9404cf46f4a91ed43e2fb43a6f53d4631",
+      "revision": "Edificio de oficios con galería de reunión y mesa comunitaria.",
+      "limites_visuales": [
+        -58.05000019073486,
+        2.75,
+        -39.94999980926514,
+        19.050000190734863
+      ]
+    },
+    {
+      "id": "B13",
+      "sha256": "120b62378b0a4d670cac318762071faa3adcdbbe580e0e0be4a79fd206f582dc",
+      "revision": "Casa del encargado de dos plantas, fachada estrecha y porche eliminado del paso.",
+      "limites_visuales": [
+        -73.05000019073486,
+        -59.05000019073486,
+        -61.94000005722046,
+        -47.31500005722046
+      ]
+    },
+    {
+      "id": "B14",
+      "sha256": "e5c36be5d8cb6d5b9feefd94bddcfd913cf68570b027d6082fb913fb51a6d33b",
+      "revision": "Pequeño cobertizo con banco de herramientas y puerta orientada al callejón.",
+      "limites_visuales": [
+        -55.97499990463257,
+        25.31500005722046,
+        -45.96000003814697,
+        38.05499982833862
+      ]
+    }
+  ],
+  "solapamientos_de_envolventes": []
+}

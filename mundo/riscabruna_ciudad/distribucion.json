@@ -1,0 +1,1503 @@
+{
+  "version": "0.1",
+  "fecha": "2026-12-09",
+  "estado": "Construcción urbana independiente: no migra todavía misiones o guardados de aventura.",
+  "unidad": "metros locales orientativos; enlaces exteriores fuera de escala",
+  "cotas": {
+    "A": 0,
+    "B": 6
+  },
+  "edificios": [
+    {
+      "id": "A01",
+      "nombre": "Almacén de carga",
+      "rect": [
+        99,
+        -40,
+        20,
+        15
+      ],
+      "puerta": "S",
+      "interior": true,
+      "nota": "Recepción de suministros; misión 2.",
+      "rol": "almacen",
+      "color": "marfil",
+      "altura": 5.7,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Portón de carga, ventilación y lucarna; acopios laterales, eje de descarga libre.",
+      "modelo_ancho": 19.1,
+      "modelo_fondo": 14.1,
+      "giro": 0,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A01.glb"
+    },
+    {
+      "id": "A02",
+      "nombre": "Registro y mesa del jefe",
+      "rect": [
+        78,
+        -37,
+        16,
+        13
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "Galería pública de emergencia. Jefe aquí hasta abrir B.",
+      "rol": "registro",
+      "color": "salvia",
+      "altura": 5.3,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Galería cívica de tres vanos; mesa pública y tablillas bajo techo.",
+      "modelo_ancho": 15.1,
+      "modelo_fondo": 12.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A02.glb"
+    },
+    {
+      "id": "A03",
+      "nombre": "Taberna y descanso",
+      "rect": [
+        29,
+        -42,
+        22,
+        16
+      ],
+      "puerta": "S",
+      "interior": true,
+      "nota": "Cura y relevos. Misión 5.",
+      "rol": "taberna",
+      "color": "ocre",
+      "altura": 4.8,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Frente largo y galería de madera; mesas, banco y señal común de descanso.",
+      "modelo_ancho": 21.1,
+      "modelo_fondo": 15.1,
+      "giro": 0,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A03.glb"
+    },
+    {
+      "id": "A04",
+      "nombre": "Puesto de cuidados",
+      "rect": [
+        10,
+        -30,
+        14,
+        13
+      ],
+      "puerta": "S",
+      "interior": true,
+      "nota": "Atención a rescatados y familias. Misión 9.",
+      "rol": "cuidados",
+      "color": "marfil",
+      "altura": 3.9,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Volumen bajo, acceso ancho y lino crudo; estancia tranquila para cuidados.",
+      "modelo_ancho": 13.1,
+      "modelo_fondo": 12.1,
+      "giro": 0,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A04.glb"
+    },
+    {
+      "id": "A05",
+      "nombre": "Mercader",
+      "rect": [
+        71,
+        14,
+        17,
+        14
+      ],
+      "puerta": "N",
+      "interior": true,
+      "nota": "Tienda local; economía por definir.",
+      "rol": "mercado",
+      "color": "terracota",
+      "altura": 4.0,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": true,
+      "revision": "Toldo largo con exposición lateral, portón central y estantes de mercancías.",
+      "modelo_ancho": 16.1,
+      "modelo_fondo": 13.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A05.glb"
+    },
+    {
+      "id": "A06",
+      "nombre": "Herrería",
+      "rect": [
+        35,
+        19,
+        22,
+        15
+      ],
+      "puerta": "N",
+      "interior": true,
+      "nota": "Patio de forja al sur, separado del paso principal.",
+      "rol": "herreria",
+      "color": "marfil",
+      "altura": 4.9,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Fachada industrial, chimenea alta y patio de herramientas; entrada sin toldo sobre la calle.",
+      "modelo_ancho": 21.1,
+      "modelo_fondo": 14.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A06.glb"
+    },
+    {
+      "id": "A07",
+      "nombre": "Artesano y textiles",
+      "rect": [
+        10,
+        20,
+        18,
+        15
+      ],
+      "puerta": "N",
+      "interior": true,
+      "nota": "Cuero, lana y lino. Misiones 6 y 13.",
+      "rol": "textiles",
+      "color": "salvia",
+      "altura": 4.6,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Bastidores con lino/lana y umbral corto; acceso despejado junto al circuito.",
+      "modelo_ancho": 17.1,
+      "modelo_fondo": 14.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A07.glb"
+    },
+    {
+      "id": "A08",
+      "nombre": "Depósito de lana y lino",
+      "rect": [
+        57,
+        -46,
+        14,
+        11
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "Suministros accesibles desde el patio de trabajo.",
+      "rol": "deposito",
+      "color": "ocre",
+      "altura": 4.5,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Portón sencillo, ventilación alta y paquetes ordenados sin chimenea.",
+      "modelo_ancho": 13.1,
+      "modelo_fondo": 10.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A08.glb"
+    },
+    {
+      "id": "A09",
+      "nombre": "Vivienda de trabajadores",
+      "rect": [
+        10,
+        39,
+        12,
+        9
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "marfil",
+      "altura": 3.35,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Casa baja, teja a cuatro aguas y pequeño umbral de piedra.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 8.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A09.glb"
+    },
+    {
+      "id": "A10",
+      "nombre": "Vivienda de trabajadores",
+      "rect": [
+        27,
+        39,
+        12,
+        9
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "terracota",
+      "altura": 6.5,
+      "pisos": 2,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Casa estrecha de dos plantas, ventanas altas y franja entre pisos.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 8.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A10.glb"
+    },
+    {
+      "id": "A11",
+      "nombre": "Vivienda de trabajadores",
+      "rect": [
+        44,
+        39,
+        12,
+        9
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "ocre",
+      "altura": 3.85,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Vivienda más alta de una planta, postigos y banco lateral.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 8.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A11.glb"
+    },
+    {
+      "id": "A12",
+      "nombre": "Casa del almacenero",
+      "rect": [
+        100,
+        32,
+        12,
+        12
+      ],
+      "puerta": "O",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "salvia",
+      "altura": 6.8,
+      "pisos": 2,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Casa de esquina de dos plantas, acceso orientado al oeste y ventanas laterales.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 11.1,
+      "giro": -1.5707963267948966,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A12.glb"
+    },
+    {
+      "id": "A13",
+      "nombre": "Cobertizo de herramientas",
+      "rect": [
+        118,
+        20,
+        12,
+        11
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "cobertizo",
+      "color": "marfil",
+      "altura": 3.2,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Cobertizo bajo con herramientas en bastidor y doble hoja sencilla.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 10.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A13.glb"
+    },
+    {
+      "id": "A14",
+      "nombre": "Puesto de llegada",
+      "rect": [
+        124,
+        -27,
+        8,
+        10
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "",
+      "rol": "puesto",
+      "color": "terracota",
+      "altura": 3.45,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Puesto pequeño de llegada, nicho de avisos y umbral de piedra.",
+      "modelo_ancho": 7.1,
+      "modelo_fondo": 9.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/A14.glb"
+    },
+    {
+      "id": "B01",
+      "nombre": "Casa y oficina del jefe",
+      "rect": [
+        -100,
+        -55,
+        22,
+        16
+      ],
+      "puerta": "S",
+      "interior": true,
+      "nota": "Destino del jefe tras M7; cierre de M14.",
+      "rol": "jefe",
+      "color": "marfil",
+      "altura": 7.65,
+      "pisos": 2,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Casa cívica de dos plantas, galería central y despacho con mesa grande.",
+      "modelo_ancho": 21.1,
+      "modelo_fondo": 15.1,
+      "giro": 0,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B01.glb"
+    },
+    {
+      "id": "B02",
+      "nombre": "Archivo de obra",
+      "rect": [
+        -59,
+        -51,
+        19,
+        16
+      ],
+      "puerta": "S",
+      "interior": true,
+      "nota": "Contratos y pruebas sociales de M11.",
+      "rol": "archivo",
+      "color": "salvia",
+      "altura": 7.4,
+      "pisos": 2,
+      "cubierta": "dos_aguas",
+      "galeria": true,
+      "revision": "Archivo vertical, ventanas superiores, estantes y galería de tres arcos.",
+      "modelo_ancho": 18.1,
+      "modelo_fondo": 15.1,
+      "giro": 0,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B02.glb"
+    },
+    {
+      "id": "B03",
+      "nombre": "Galería de reunión",
+      "rect": [
+        -125,
+        -36,
+        20,
+        14
+      ],
+      "puerta": "E",
+      "interior": false,
+      "nota": "Pórtico abierto hacia la plaza; reunión pública.",
+      "rol": "galeria",
+      "color": "marfil",
+      "altura": 5.3,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Sala pública abierta sobre columnas: no es otra casa con ventanas.",
+      "modelo_ancho": 13.1,
+      "modelo_fondo": 19.1,
+      "giro": 1.5707963267948966,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B03.glb"
+    },
+    {
+      "id": "B04",
+      "nombre": "Taller del constructor",
+      "rect": [
+        -29,
+        -32,
+        15,
+        15
+      ],
+      "puerta": "S",
+      "interior": true,
+      "nota": "Planos y personaje central del arco de Nehemías.",
+      "rol": "constructor",
+      "color": "ocre",
+      "altura": 4.4,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Taller de planos, caballetes y estantes; acceso ancho sin pórtico monumental.",
+      "modelo_ancho": 14.1,
+      "modelo_fondo": 14.1,
+      "giro": 0,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B04.glb"
+    },
+    {
+      "id": "B05",
+      "nombre": "Taller de anclajes",
+      "rect": [
+        -128,
+        7,
+        22,
+        17
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "Actividad en patio abierto; preparación y ayuda del rescate.",
+      "rol": "anclajes",
+      "color": "terracota",
+      "altura": 4.2,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": true,
+      "revision": "Nave de oficio con toldo, herramientas y acopios; trabajo visible bajo cubierta.",
+      "modelo_ancho": 21.1,
+      "modelo_fondo": 16.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B05.glb"
+    },
+    {
+      "id": "B06",
+      "nombre": "Casa de familias rescatadas",
+      "rect": [
+        -80,
+        16,
+        16,
+        14
+      ],
+      "puerta": "N",
+      "interior": true,
+      "nota": "Reencuentros de M9 y estado posterior de la ciudad.",
+      "rol": "familias",
+      "color": "ocre",
+      "altura": 6.8,
+      "pisos": 2,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Casa comunitaria de dos plantas, entrada amplia y sala de bancos.",
+      "modelo_ancho": 15.1,
+      "modelo_fondo": 13.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 1.3,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B06.glb"
+    },
+    {
+      "id": "B07",
+      "nombre": "Vivienda de canteros",
+      "rect": [
+        -121,
+        30,
+        12,
+        10
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "salvia",
+      "altura": 3.4,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Casa baja de canteros, umbral corto que no invade el callejón.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 9.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B07.glb"
+    },
+    {
+      "id": "B08",
+      "nombre": "Vivienda de canteros",
+      "rect": [
+        -103,
+        30,
+        12,
+        10
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "marfil",
+      "altura": 6.5,
+      "pisos": 2,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Vivienda alta con dos ventanas superiores, distinta a la vecina baja.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 9.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B08.glb"
+    },
+    {
+      "id": "B09",
+      "nombre": "Vivienda de canteros",
+      "rect": [
+        -43,
+        26,
+        12,
+        12
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "terracota",
+      "altura": 3.7,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Vivienda de patio, postigos oscuros y banco fuera del acceso.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 11.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B09.glb"
+    },
+    {
+      "id": "B10",
+      "nombre": "Vivienda de canteros",
+      "rect": [
+        -24,
+        26,
+        12,
+        12
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "ocre",
+      "altura": 6.9,
+      "pisos": 2,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Casa de esquina alta y techo a cuatro aguas; ropa tendida al costado.",
+      "modelo_ancho": 11.1,
+      "modelo_fondo": 11.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B10.glb"
+    },
+    {
+      "id": "B11",
+      "nombre": "Almacén de piedra",
+      "rect": [
+        -104,
+        5,
+        17,
+        13
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "almacen",
+      "color": "marfil",
+      "altura": 4.7,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Almacén horizontal de piedra cortada, portón y apoyo de carga lateral.",
+      "modelo_ancho": 16.1,
+      "modelo_fondo": 12.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B11.glb"
+    },
+    {
+      "id": "B12",
+      "nombre": "Cooperativa de oficios",
+      "rect": [
+        -58,
+        7,
+        18,
+        12
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "",
+      "rol": "cooperativa",
+      "color": "salvia",
+      "altura": 5.35,
+      "pisos": 1,
+      "cubierta": "lima",
+      "galeria": true,
+      "revision": "Edificio de oficios con galería de reunión y mesa comunitaria.",
+      "modelo_ancho": 17.1,
+      "modelo_fondo": 11.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B12.glb"
+    },
+    {
+      "id": "B13",
+      "nombre": "Casa del encargado",
+      "rect": [
+        -73,
+        -59,
+        11,
+        11
+      ],
+      "puerta": "S",
+      "interior": false,
+      "nota": "",
+      "rol": "vivienda",
+      "color": "terracota",
+      "altura": 6.4,
+      "pisos": 2,
+      "cubierta": "lima",
+      "galeria": false,
+      "revision": "Casa del encargado de dos plantas, fachada estrecha y porche eliminado del paso.",
+      "modelo_ancho": 10.1,
+      "modelo_fondo": 10.1,
+      "giro": 0,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B13.glb"
+    },
+    {
+      "id": "B14",
+      "nombre": "Cobertizo de herramientas",
+      "rect": [
+        -56,
+        26,
+        10,
+        12
+      ],
+      "puerta": "N",
+      "interior": false,
+      "nota": "Rastro de carga de M13 hacia el atajo residencial.",
+      "rol": "cobertizo",
+      "color": "ocre",
+      "altura": 3.25,
+      "pisos": 1,
+      "cubierta": "dos_aguas",
+      "galeria": false,
+      "revision": "Pequeño cobertizo con banco de herramientas y puerta orientada al callejón.",
+      "modelo_ancho": 9.1,
+      "modelo_fondo": 11.1,
+      "giro": 3.141592653589793,
+      "radio_puerta": 0.95,
+      "modelo": "res://mundo/riscabruna_ciudad/modelos/B14.glb"
+    }
+  ],
+  "calles": [
+    {
+      "id": "A_principal",
+      "tipo": "principal",
+      "ancho": 8,
+      "puntos": [
+        [
+          6,
+          0
+        ],
+        [
+          146,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_circuito",
+      "tipo": "secundaria",
+      "ancho": 4,
+      "puntos": [
+        [
+          19,
+          0
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          63,
+          14
+        ],
+        [
+          63,
+          52
+        ],
+        [
+          94,
+          52
+        ],
+        [
+          94,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_residencial",
+      "tipo": "secundaria",
+      "ancho": 3,
+      "puntos": [
+        [
+          16,
+          52
+        ],
+        [
+          63,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "A_entrada_almacen",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          109,
+          -25
+        ],
+        [
+          109,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_registro",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          86,
+          -24
+        ],
+        [
+          86,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_taberna",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          40,
+          -26
+        ],
+        [
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_cuidados",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          17,
+          -17
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_mercader",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          79.5,
+          14
+        ],
+        [
+          79.5,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_herreria",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          46,
+          19
+        ],
+        [
+          46,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "A_artesano",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "A_lana",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          64,
+          -35
+        ],
+        [
+          64,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_casas",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          16,
+          48
+        ],
+        [
+          16,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "A_casas2",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          33,
+          48
+        ],
+        [
+          33,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "A_casas3",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          50,
+          48
+        ],
+        [
+          50,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "A_almacenero",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          100,
+          38
+        ],
+        [
+          94,
+          38
+        ]
+      ]
+    },
+    {
+      "id": "A_herramientas",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          124,
+          20
+        ],
+        [
+          124,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A_puesto",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          128,
+          -17
+        ],
+        [
+          128,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "B_principal",
+      "tipo": "principal",
+      "ancho": 8,
+      "puntos": [
+        [
+          -145,
+          -10
+        ],
+        [
+          -6,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_circuito",
+      "tipo": "secundaria",
+      "ancho": 4,
+      "puntos": [
+        [
+          -99,
+          -10
+        ],
+        [
+          -99,
+          -30
+        ],
+        [
+          -35,
+          -30
+        ],
+        [
+          -35,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_barrio_oeste",
+      "tipo": "secundaria",
+      "ancho": 3,
+      "puntos": [
+        [
+          -117,
+          -10
+        ],
+        [
+          -117,
+          0
+        ],
+        [
+          -83,
+          0
+        ],
+        [
+          -83,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "B_barrio_este",
+      "tipo": "secundaria",
+      "ancho": 3,
+      "puntos": [
+        [
+          -28,
+          -10
+        ],
+        [
+          -28,
+          22
+        ],
+        [
+          -58,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "B_atras",
+      "tipo": "secundaria",
+      "ancho": 3,
+      "puntos": [
+        [
+          -115,
+          27
+        ],
+        [
+          -83,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "B_senda_este",
+      "tipo": "secundaria",
+      "ancho": 3,
+      "puntos": [
+        [
+          -51,
+          22
+        ],
+        [
+          -18,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "B_jefe",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -89,
+          -39
+        ],
+        [
+          -89,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_archivo",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -49.5,
+          -35
+        ],
+        [
+          -49.5,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_portico",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -105,
+          -29
+        ],
+        [
+          -89,
+          -29
+        ]
+      ]
+    },
+    {
+      "id": "B_constructor",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -21.5,
+          -17
+        ],
+        [
+          -21.5,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_anclajes",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -117,
+          7
+        ],
+        [
+          -117,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "B_familias",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -72,
+          16
+        ],
+        [
+          -72,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_casa7",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -115,
+          30
+        ],
+        [
+          -115,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "B_casa8",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -97,
+          30
+        ],
+        [
+          -97,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "B_casa9",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -37,
+          26
+        ],
+        [
+          -37,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "B_casa10",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -18,
+          26
+        ],
+        [
+          -18,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "B_piedra",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -95.5,
+          5
+        ],
+        [
+          -95.5,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "B_cooperativa",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -49,
+          7
+        ],
+        [
+          -49,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_encargado",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -67.5,
+          -48
+        ],
+        [
+          -67.5,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_cobertizo",
+      "tipo": "acceso",
+      "ancho": 3,
+      "puntos": [
+        [
+          -51,
+          26
+        ],
+        [
+          -51,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "ramal_cantera",
+      "tipo": "servicio",
+      "ancho": 6,
+      "puntos": [
+        [
+          63,
+          14
+        ],
+        [
+          63,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "enlace_cantera",
+      "tipo": "enlace",
+      "ancho": 1,
+      "puntos": [
+        [
+          63,
+          58
+        ],
+        [
+          -147,
+          58
+        ],
+        [
+          -157,
+          -10
+        ],
+        [
+          -173,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "B_atajo_cantera",
+      "tipo": "enlace",
+      "ancho": 1,
+      "puntos": [
+        [
+          -145,
+          -10
+        ],
+        [
+          -157,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "pasaje_M7",
+      "tipo": "pasaje",
+      "ancho": 4.5,
+      "puntos": [
+        [
+          6,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          28
+        ],
+        [
+          -4,
+          28
+        ],
+        [
+          -4,
+          -10
+        ],
+        [
+          -6,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "gruta",
+      "tipo": "exterior",
+      "ancho": 4,
+      "puntos": [
+        [
+          129,
+          0
+        ],
+        [
+          143,
+          0
+        ],
+        [
+          143,
+          35
+        ],
+        [
+          157,
+          46
+        ]
+      ]
+    }
+  ],
+  "plazas": [
+    {
+      "nombre": "Plaza de carga",
+      "rect": [
+        95,
+        -12,
+        28,
+        24
+      ]
+    },
+    {
+      "nombre": "Plaza de oficios",
+      "rect": [
+        29,
+        -17,
+        35,
+        30
+      ]
+    },
+    {
+      "nombre": "Plaza alta",
+      "rect": [
+        -101,
+        -31,
+        38,
+        37
+      ]
+    },
+    {
+      "nombre": "Patio de anclajes",
+      "rect": [
+        -134,
+        -1,
+        30,
+        29
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "id": "V1",
+      "p": [
+        28,
+        -10
+      ],
+      "nombre": "Encuentro con el constructor",
+      "detalle": "La Voz / llegada. Mesa de planos móvil."
+    },
+    {
+      "id": "V2",
+      "p": [
+        48,
+        7
+      ],
+      "nombre": "Convocatoria de los oficios",
+      "detalle": "M6–7: el constructor reúne y dirige a la cuadrilla."
+    },
+    {
+      "id": "V3",
+      "p": [
+        -81,
+        -25
+      ],
+      "nombre": "Reunión pública",
+      "detalle": "M11 y M14: respaldo al compañero y verdad de la ciudad."
+    }
+  ],
+  "accesos_cantera": {
+    "A": {
+      "p": [
+        63,
+        58
+      ],
+      "requisito": "desde misión 1"
+    },
+    "B": {
+      "p": [
+        -145,
+        -10
+      ],
+      "requisito": "entregar misión 7; también bloquea el retorno desde Canteras a B"
+    }
+  },
+  "nota_enlaces": "Los trazos enlace representan viajes con la transición existente, no calles físicas ni tramos nuevos de exploración.",
+  "revision": {
+    "edificios": 28,
+    "interiores": 10,
+    "pasaje_m": 78.0,
+    "pendiente_porcentaje": 7.7,
+    "incidencias": []
+  }
+}
