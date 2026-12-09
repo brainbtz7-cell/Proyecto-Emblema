@@ -1,5 +1,15 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Diseño de Riscabruna y conservación del arte actual
+
+El creador prefiere los gráficos actuales y descarta extender la muestra cómic; se conserva documentada como antecedente. Nueva dirección solicitada: ciudad mayor de Salbruma, dos mitades con siete encargos cada una, paso abierto por la séptima, historia bíblica adaptada y decisión que pueda incorporar un acompañante.
+
+PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md presenta programa arquitectónico/comercial, distribución de servicios e interiores, cuatro identidades de barrio agrupadas en dos escenarios, circuito y atajos. Ruta de servicio de primera mitad a Canteras evita la dependencia circular de inspeccionar derrumbes antes de abrir el distrito superior. Conserva conexiones del Paso y Gruta y geografía regional del ascenso. Reordena las siete misiones actuales e intercala siete propuestas, con hitos paralelos y esperas narrativas sin cronómetros.
+
+Inspiración contrastada en Nehemías 2–6/5, adaptada a reparación comunitaria y costes de la crisis. Preserva invasión minera del nidal, herida de Serrabeak, Pacificador/comercio y guía temporal obligatorio. Propone aprendiz caprino opcional presentado desde el comienzo; desenlace de reparación previa permite compañía si hubo paz con el remanente, reapertura inmediata lo deja auxiliando en la ciudad. No sustituye al Bardo ni bloquea la Tableta. Origen del destierro, kit, nombres propios y recompensas nuevas no se completan como canon.
+
+Actualizados estado, LEEME y guías de ciudad/encargos. Es una propuesta documental para revisar, no una implementación: sin scripts, escenas, guardados, requisitos activos, documentos originales o remoto modificados. Antes de cambiar la cadena se deberá conservar progreso y premios de partidas anteriores. No se abre el juego/depurador ni se necesitan pruebas de compilación por este cambio de documentación.
+
 ## 09/12/2026 · Muestra 3D animé / cómic
 
 El creador pidió realizar la muestra sugerida antes de extender un cambio de arte. Visor separado con Portavoz actual y Pescador albatros aprobado, casa principal, vegetación/rocas, secadero, muelle y barca de los assets locales. 1/2 cambia acabado actual/cómic conservando cámara/geometría/iluminación; botones Entorno/Personajes/Rostro, giro/zoom y salida. Material de ensayo con bandas de luz, sombras azuladas, contorno selectivo, pintura mate y arena clara. No se reconstruye anatomía ni se afirma corregido el parecido de modelos pendientes.

@@ -1,12 +1,23 @@
 # Estado del frente Godot
 
+## Riscabruna: propuesta de ciudad y catorce encargos · 09/12/2026
+
+El creador descartó el acabado animé/cómic y confirma conservar los gráficos actuales. La muestra queda como antecedente, sin incorporarla. Solicita diseñar Riscabruna como la mayor ciudad de Salbruma, dos mitades de siete encargos, con la séptima abriendo la segunda, adaptación bíblica y decisión que afecte un acompañante. Esta dirección sustituye para Riscabruna el objetivo anterior de cuatro escenarios urbanos y siete encargos, pero todavía no cambia su implementación.
+
+Entregada propuesta 0.1 en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md: Carga y Oficios / Canteros y Anclajes; conserva los cuatro barrios como identidades y las siete misiones existentes, intercaladas con siete nuevas. Ramal exterior desde la primera mitad a Canteras evita que el primer encargo requiera atravesar la mitad bloqueada. Jefe recibe inicialmente en mesa de crisis inferior. Programa arquitectónico de ciudad de piedra comercial/minera, servicios e interiores, circuito y atajos; escala métrica pendiente de mapa y prueba.
+
+Trama propuesta inspirada en Nehemías 2–6, especialmente 5: reconstrucción comunitaria, coste humano y reparación, manteniendo responsabilidad minera sobre Serrabeak y sin inventar el origen del destierro. Aprendiz caprino opcional, presentado temprano, con reclutamiento posible si se escucha/auxilia al remanente y se prioriza reparar antes de reabrir. Alternativa de reapertura rápida lo deja ayudando en la ciudad. Jefe sigue guiando a la cumbre en ambas ramas; Bardo intacto. Nombres nuevos, detalle social, acompañante y premios siguen propuestas, no canon aprobado.
+
+No se modifican código, escenas, requisitos activos o guardados. Antes de implementar hay que revisar esta propuesta y definir migración que conserve el progreso anterior. Los documentos fuente originales permanecen intactos.
+
+
 ## Muestra de acabado animé / cómic · 09/12/2026
 
 El creador autorizó una muestra antes de extender el cambio artístico. Preparado visor independiente Ver_Muestra_Comic.cmd, con Portavoz actual y Pescador aprobado en un pequeño entorno costero de assets locales. Alternancia 1/2 entre materiales originales y sombreado por bandas, sombra azulada, contornos finos y arena clara; misma geometría/cámara/iluminación. Vistas Entorno/Personajes/Rostro, giro y zoom. Guía rectora MUESTRA_COMIC.md.
 
 Diez verificaciones de aislamiento, pintura/textura, esqueletos, cámara y restauración exacta A/B sin fallos. Seis capturas renderizadas fuera de pantalla y revisadas, render final sin ERROR/WARNING, sin editor o depurador visible. Perfil propio sin partida personal. Materiales fuente y anatomía intactos; no se cambian mapas, mecánicas, escenas grandes o project.godot.
 
-Pendiente: devolución artística del creador sobre la muestra. No aplicar globalmente ni declarar resuelto el parecido del Portavoz por cambiar sombreado. Modelos rechazados siguen provisionales; Riscabruna espera su mapa. Capturas en Codex/MuestraComic20261209/Capturas.
+Actualización posterior: el creador prefiere el acabado actual y descarta extender la muestra. No aplicar globalmente ni declarar resuelto el parecido del Portavoz por cambiar sombreado. Modelos rechazados siguen provisionales; Riscabruna espera su mapa. Capturas en Codex/MuestraComic20261209/Capturas.
 
 
 ## Asedio corregido y encuentros de Albor · 09/12/2026

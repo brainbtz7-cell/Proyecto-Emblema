@@ -1,5 +1,7 @@
 # Crisis minera de Riscabruna
 
+**Propuesta del 09/12:** por pedido del creador se diseña una ampliación a catorce encargos, siete por mitad de ciudad; entregar el séptimo abre la segunda. Las siete identidades actuales se conservan e intercalan con siete encargos nuevos en PROPUESTA_RISCABRUNA_DOS_DISTRITOS.md. Nuevos detalles de trama y acompañante pendientes de revisión. No se han modificado recursos, requisitos, premios o partidas: los bloques siguientes describen la implementación vigente y antecedentes.
+
 ## Actualización del 07/12 · Desgarracarnes e investigación
 
 El creador aprobó la ficha provisional del Desgarracarnes y el orden rescate, remanente, Nidal y verdad. También aprobó investigar el rastro del anclaje y las plumas antes de llegar a Serrabeak. La herida queda como confirmación posterior en la cumbre.

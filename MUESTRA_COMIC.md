@@ -1,6 +1,6 @@
 # Muestra 3D animé / cómic · 09/12/2026
 
-Estudio solicitado por el creador antes de extender una dirección artística nueva al juego. Pendiente de revisión visual; no equivale a aprobación del acabado, de los modelos actuales o de una conversión global.
+Estudio histórico solicitado antes de extender una dirección artística nueva. Devolución del 09/12/2026: el creador prefiere el estilo actual y descarta aplicar esta muestra. Se conserva como antecedente; no es la dirección aprobada para la aventura ni una aprobación de los modelos pendientes.
 
 ## Abrir y comparar
 
