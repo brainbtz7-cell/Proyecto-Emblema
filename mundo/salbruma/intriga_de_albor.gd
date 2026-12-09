@@ -24,6 +24,8 @@ const FICHA_SICARIO := preload("res://nucleo/combate/sicario_prueba.tres")
 const FICHA_PROFETA := preload("res://nucleo/combate/profeta_prueba.tres")
 const POLVO := preload("res://efectos/polvo.tscn")
 const TOON := preload("res://shaders/toon.gdshader")
+## Modelo reemplazable del sicario; no modifica su ficha, combate o clave de misión.
+@export var figura_del_sicario: PackedScene = preload("res://personajes/modelos/sicario/sicario_buitre.tscn")
 ## Referencias del creador. Los oficios civiles siguen siendo un reparto provisional.
 @export var figura_del_lider: PackedScene = preload("res://personajes/modelos/habitantes/animados/lider_albor.tscn")
 @export var figura_del_vecino: PackedScene = preload("res://personajes/modelos/habitantes/animados/anciano.tscn")
@@ -262,7 +264,7 @@ func _confrontar(quien: Jugador) -> void:
 
 func _actualizar_rivales() -> void:
 	if _activo(TESTIGO) and _contado(TESTIGO, &"cuerpo") and not _contado(TESTIGO, &"sicario") and not is_instance_valid(_sicario):
-		_sicario = _rival("Sicario", TrazadoSalbruma.CAYO+Vector2(3.5,1), TESTIGO, &"sicario", 16, 4)
+		_sicario = _rival("Sicario", TrazadoSalbruma.CAYO+Vector2(3.5,1), TESTIGO, &"sicario", 16, 4, figura_del_sicario)
 		var zona_sicario := _sicario.get_node("Interactuable") as Interactuable
 		zona_sicario.usado.disconnect(_sicario.entrar_en_combate)
 		zona_sicario.usado.connect(_enfrentar_sicario)

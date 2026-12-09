@@ -1,10 +1,16 @@
 # Estado del frente Godot
 
+## Sicario buitre integrado · 09/12/2026
+
+Pedido explícito del creador: cara de buitre, mirada amenazante y el estilo de los vecinos costeros. Nueva cabeza/cuello, pico ganchudo, collar y ojos hundidos; cuerpo civil reutilizado sin modificar su fuente, ropa/paleta propia y mano cerrada sobre una daga acorde a su ficha. Misma figura articulada de 21 huesos en exploración y arena; ficha, ubicación, misión y derrota única intactas. Figura reemplazable en IntrigaAlbor. Generador/fuente/procedencia y siete capturas en SICARIO_BUITRE.md; diseño original nuevo, pendiente del juicio artístico del creador.
+
+15 comprobaciones específicas sin fallos, investigación completa de Albor, regresiones de movimiento/encargo e importación correctas. QA-03 persiste al cerrar algunos ensayos. Sin debugger/editor visible, assets externos o cambios remotos. Próximo bloque narrativo pendiente: viñetas estáticas de personajes/La Voz y elecciones puntuales; también la cadena ampliada de Riscabruna.
+
 ## Correcciones costeras y sigilo · 09/12/2026
 
 Cayo ampliado, siete Krabchio reales y cuentas de fauna independientes de 180 segundos, persistentes y pausables; descansar conserva la curación pero no repone. Marcas amarillas de objetivo activo. Albor con 16 % más de separación en X y 12 % en Z, sin escalar/sumar casas, suelo/conexiones/vista compartidos y techo del ayuntamiento con corte por entrada. Revisión geográfica 7 conserva las partidas anteriores. Bastión con tres patrullas opcionales, acopios que cierran el atajo y coberturas de espera; mismo rescate/Capitán y regreso. Guía CORRECCIONES_COSTERAS_20261209.md. Verificado: fauna 49, pueblos 41, sigilo 57 y compatibilidad Riscabruna 80, todas sin fallos; las siete entregas de Albor se recorrieron con combates/interacciones y cinco capturas revisadas. Importación limpia. QA-03 permanece en algunos ensayos históricos.
 
-Sicario: ficha y combate propios, visual genérico pendiente. Próximo bloque solicitado: personalidad de habitantes/La Voz con viñetas estáticas de diálogo y elecciones puntuales; no confundir con cambiar el arte 3D al estilo cómic descartado. La narrativa de catorce encargos de Riscabruna sigue pendiente.
+Sicario: el visual genérico de ese pase fue sustituido por el modelo buitre descrito arriba. Próximo bloque solicitado: personalidad de habitantes/La Voz con viñetas estáticas de diálogo y elecciones puntuales; no confundir con cambiar el arte 3D al estilo cómic descartado. La narrativa de catorce encargos de Riscabruna sigue pendiente.
 
 ## Riscabruna integrada en la aventura · 09/12/2026
 

@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## 09/12/2026 · Sicario con rostro de buitre
+
+Por pedido explícito: modelo propio en el estilo de habitantes de Junco/Albor. Conserva cuerpo y prendas del civil gris, sobre copia independiente; nueva cabeza/cuello desnudos, cráneo con volumen orbital, pico ganchudo, ojos ámbar estrechos bajo arcos óseos y collar de plumas. Paleta parda/gris azulada. Daga acorde a su ficha con dedos cerrados y pesos a ManoDerecho. 21 huesos/21 mallas/9.379 vértices, sin vértices sin peso; no se sobrescribe la fuente civil ni se reconstruye el pueblo. Procedencia, parámetros artísticos y Blender incluidos, sin referencia gráfica nueva fingida o assets externos.
+
+IntrigaAlbor expone figura_del_sicario y usa la escena nueva en el encuentro real del Cayo; la arena duplica la misma figura. Reutiliza FiguraHabitante para respiración, mirada, marcha y parpadeo. No cambia ficha, misión, diálogos, ubicación, premios, derrota única o guardados. 15 comprobaciones específicas sin fallos, investigación completa de Albor y regresiones de movimiento/encargo completadas. Importación y renders correctos; QA-03 de cuatro ObjectDB sigue en herramientas de prueba. Siete capturas revisadas, cuerpo/rostro/perfil/espalda/comparación/Cayo/combate. Guía SICARIO_BUITRE.md. Sin debugger/editor visible, cambios al Maestro o publicación remota.
+
 ## 09/12/2026 · Cayo, reapariciones individuales, Albor y sigilo
 
 Por correcciones del creador: Cayo de semiejes 14,5 × 10 frente a 11 × 7,5, sin unirlo a tierra; siete Krabchio físicos con reintentos de colocación. La cantidad ya era siete: no se incrementa a nueve. Manada conserva por individuo 180 segundos desde la derrota, pausables y persistentes, con conversión de bajas antiguas. Curación en taberna sin reposición; mantiene bajas únicas y experiencia por repetición. Indicador amarillo de misión activa sobre fauna/enemigos necesarios, apagado al cumplir la cantidad y en combate; respeta ocultamiento y profundidad.

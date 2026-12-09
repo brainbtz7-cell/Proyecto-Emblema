@@ -1,5 +1,7 @@
 # Costa, reapariciones y sigilo · 09/12/2026
 
+**Actualización posterior:** el sicario ya tiene figura propia de buitre por pedido del creador. Ver [SICARIO_BUITRE.md](SICARIO_BUITRE.md). El apartado que describe el genérico conserva el antecedente de estas correcciones.
+
 Pedido del creador: ampliar el Cayo, garantizar siete Krabchio, sustituir la reposición por descanso por cuentas individuales de tres minutos, señalar fauna de misión, dar aire y techo al edificio cívico de Albor y complejizar la infiltración. Se conserva la aventura, sus encargos y el combate actual. Sin debugger/editor visible, nuevos paquetes, assets externos o cambios al Maestro.
 
 ## Cayo y fauna

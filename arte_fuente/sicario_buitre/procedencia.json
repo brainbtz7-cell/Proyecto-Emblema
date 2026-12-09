@@ -1,0 +1,29 @@
+{
+  "pedido": "Sicario con cara de buitre y mirada amenazante, mismo estilo costero",
+  "fuente_corporal": "arte_fuente\\habitantes_animados\\civil_gris.blend",
+  "sha256_fuente": "da4dfeb296c1f8aedefb14bc87420586247e8850229bf49c07fcb52ad649902f",
+  "geometria_nueva": "craneo, cuello, ojos, pico ganchudo, collar y daga",
+  "estado": "Adaptación original solicitada, pendiente de revisión artística del creador",
+  "paleta": {
+    "piel": "b4a08c",
+    "pliegue": "917b6c",
+    "cuello": "998174",
+    "orbita": "554737",
+    "ojo": "e5d9b6",
+    "iris": "b98a36",
+    "negro": "282820",
+    "pico": "bba26e",
+    "punta": "776853",
+    "collar": "c7b99b",
+    "pluma": "756b57",
+    "tela": "56616a",
+    "cuero": "594638",
+    "hierro": "909da2",
+    "filo": "bac5c5"
+  },
+  "huesos": 21,
+  "mallas": 21,
+  "vertices": 9379,
+  "vertices_retirados": 4514,
+  "sin_peso": 0
+}
