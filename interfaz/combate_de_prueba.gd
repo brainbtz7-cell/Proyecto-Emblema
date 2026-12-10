@@ -173,6 +173,8 @@ func _construir_hud() -> void:
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
 	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
 	_pv_rival = _etiqueta(enemigo, "", 13)
+	_pv_rival.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_pv_rival.custom_minimum_size.x=200
 	_barra_rival = ProgressBar.new()
 	_barra_rival.show_percentage = false
 	_barra_rival.custom_minimum_size.y = 8

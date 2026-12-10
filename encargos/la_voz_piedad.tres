@@ -11,5 +11,5 @@ objetivo = "Ascender a la Cumbre de la Tableta y descubrir el llamado"
 indicacion = "El jefe de Riscabruna se comprometió a guiarte durante el ascenso."
 clave_de_conteo = &"llamado_de_la_tableta"
 cantidad = 1
-entregar_a = "La Voz"
+entregar_a = "Tableta de la cumbre"
 cadena_previa = ExtResource("cadena")

@@ -1,8 +1,8 @@
 {
   "id": "serrabeak",
   "huesos": 18,
-  "mallas": 141,
-  "vertices": 9050,
+  "mallas": 145,
+  "vertices": 9146,
   "referencia": "Serrabeak alado en toon 3D.png",
   "sha256_referencia": "64519249738ecd36406c32b3c1fb8bb2315761b4e892e697bbaa13133fc6e513",
   "estado": "Adaptación original revisable; cuatro patas aviares, alas de equilibrio y anclaje minero. No sustituye al Desgarracarnes."

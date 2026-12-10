@@ -33,7 +33,7 @@ func correr() -> void:
 	ascenso.desde_diccionario({})
 	await cuadros(2)
 	verificar(ascenso.puentes.all(func(p: Node3D) -> bool:return not p.visible),"restaurar vacío no inventa anclajes")
-	ascenso.desde_diccionario(datos)
+	ascenso.desde_diccionario(JSON.parse_string(JSON.stringify(datos)))
 	await cuadros(2)
 	verificar(ascenso.puentes.all(func(p: Node3D) -> bool:return p.visible),"los tres pasos conservan su estado")
 	jugador.teletransportar(ascenso.to_global(Vector3(-27,2,0)))

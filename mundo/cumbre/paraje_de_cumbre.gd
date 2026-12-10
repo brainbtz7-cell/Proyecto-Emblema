@@ -131,9 +131,19 @@ func _crear_meseta(taller: RefCounted,m: Dictionary) -> void:
 	zona.name="LecturaDeLaTableta"
 	zona.usado.connect(func(_jugador: Jugador) -> void:leer_tableta.emit())
 	# El guía opera el mecanismo desde un resguardo lateral, fuera de la arena.
-	taller.bloque(Vector3(-1,1.65,-7),Vector3(3,.8,2),m.madera)
-	for lado in [-1,1]:taller.viga(Vector3(lado*1.4,1.25,-7),Vector3(lado*1.4,3.7,-7),.23,m.madera)
-	taller.viga(Vector3(-1.4,3.7,-7),Vector3(1.4,3.7,-7),.18,m.oscura)
+	taller.bloque(Vector3(-8,1.65,-7),Vector3(3,.8,2),m.madera)
+	for lado in [-1,1]:taller.viga(Vector3(-8+lado*1.4,1.25,-7),Vector3(-8+lado*1.4,3.7,-7),.23,m.madera)
+	taller.viga(Vector3(-9.4,3.7,-7),Vector3(-6.6,3.7,-7),.18,m.oscura)
+	var cuerda := MeshInstance3D.new()
+	cuerda.name="CuerdaDelMecanismo"
+	var cable := BoxMesh.new()
+	cable.size=Vector3(.08,.08,6)
+	cuerda.mesh=cable
+	cuerda.material_override=m.crema
+	cuerda.position=Vector3(-4,2,-3.5)
+	cuerda.rotation.y=PI/3
+	cuerda.visible=false
+	add_child(cuerda)
 	set_meta("puntos_del_plano",[{"posicion":Vector2(0,0),"nombre":"Meseta de Serrabeak"},{"posicion":Vector2(27.5,0),"nombre":"Tableta"}])
 
 func _interaccion(p: Vector3,accion: String) -> Interactuable:
@@ -167,5 +177,9 @@ func a_diccionario() -> Dictionary:
 	return {"pasos_instalados":pasos}
 
 func desde_diccionario(datos: Dictionary) -> void:
-	var pasos: Array=datos.get("pasos_instalados",[])
+	var pasos: Array[int]=[]
+	var valores: Variant=datos.get("pasos_instalados",[])
+	if valores is Array:
+		for valor: Variant in valores:
+			if (valor is int or valor is float) and is_finite(float(valor)) and int(valor)==valor and int(valor)>=0 and int(valor)<puentes.size():pasos.append(int(valor))
 	for i in puentes.size():mostrar_paso(i,pasos.has(i))

@@ -36,6 +36,8 @@ func correr() -> void:
 	combate.iniciar(jugador.modelo,modelo,ficha.nombre,1,1,0,0,ficha,{"incluido_en_hito":true})
 	await cuadros(3)
 	verificar(combate.visible and combate.motor.encuentro!=null and combate._ciclo.visible,"perfil cíclico usa la arena y el HUD habituales")
+	var piezas_rival: Array= modelo.find_children("*","MeshInstance3D",true,false).map(func(p: MeshInstance3D) -> Mesh:return p.mesh)
+	verificar(not combate.arena.entorno.get_children().any(func(p: Node) -> bool:return p is MeshInstance3D and p.mesh in piezas_rival),"la arena excluye al rival original del decorado")
 	verificar(not combate._anclaje.visible and not combate._despejar.visible,"acciones contextuales no aparecen antes de tiempo")
 	verificar(is_equal_approx((combate.arena.camara.position.y-(jugador.modelo.global_position.y+modelo.global_position.y)*.5),10),"encuadre propio del rival grande sin tocar exploración")
 	var motor: MotorDeCombate=combate.motor

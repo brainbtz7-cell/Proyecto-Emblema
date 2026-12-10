@@ -14,6 +14,8 @@ signal _avanzado
 signal _elegido(indice: int)
 
 const NOMBRE_DE_LA_VOZ := "La Voz"
+## Excepción narrativa local de la Tableta; las demás intervenciones siguen privadas.
+var manifestacion_publica := false
 
 ## Letras que se escriben por segundo.
 @export var rapidez := 45.0
@@ -161,7 +163,7 @@ func _mostrar(quien: String, texto: String) -> void:
 	_nombre.text = quien
 	_nombre.visible = quien != ""
 	var de_la_voz := quien == NOMBRE_DE_LA_VOZ
-	_banda.text = "Solo vos escuchás esta voz" if de_la_voz else "Conversación" if quien in ["Bardo","Bardo viajero","Maestro de obras"] else ""
+	_banda.text = ("Manifestación ante los tres" if manifestacion_publica else "Solo vos escuchás esta voz") if de_la_voz else "Conversación" if quien in ["Bardo","Bardo viajero","Maestro de obras"] else ""
 	_banda.visible = not _banda.text.is_empty()
 	if _entrada and _entrada.is_valid():_entrada.kill()
 	_texto.modulate.a = .5 if entrada_de_vineta>0 else 1.0

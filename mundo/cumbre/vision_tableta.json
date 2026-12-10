@@ -1,0 +1,62 @@
+{
+  "llegada": [
+    [
+      "Jefe de Riscabruna",
+      "La piedra está incrustada en la montaña. Ninguna de nuestras cuadrillas pudo traerla hasta aquí."
+    ],
+    [
+      "Bardo viajero",
+      "Es la Tableta de mi sueño. Tu Marca está reaccionando."
+    ]
+  ],
+  "marca": [
+    [
+      "La Voz",
+      "La Marca responde ante vosotros. Este es mi Portavoz."
+    ],
+    [
+      "Jefe de Riscabruna",
+      "Los tres lo hemos visto. No era solamente una historia."
+    ]
+  ],
+  "profeta": [
+    [
+      "Portavoz",
+      "¿Y el falso profeta de Albor?"
+    ],
+    [
+      "La Voz",
+      "Era solo uno de cientos que todavía actúan en el mundo. El engaño no termina en Salbruma."
+    ]
+  ],
+  "llamado": [
+    [
+      "La Voz",
+      "Continuá hacia la siguiente región. Allí alguien necesita tu intervención y será una pieza clave para conocer la verdad."
+    ],
+    [
+      "Bardo viajero",
+      "Entonces este camino apenas comienza."
+    ]
+  ],
+  "jefe": [
+    [
+      "Jefe de Riscabruna",
+      "Portavoz..."
+    ],
+    [
+      "Portavoz",
+      "Levantate. No tenés que inclinarte ante mí. La Voz me guía; todavía estoy aprendiendo a escucharla."
+    ],
+    [
+      "Jefe de Riscabruna",
+      "Rescataste a nuestra gente y nos ayudaste a esclarecer lo ocurrido. Estos Estribos del Risco son obra de nuestros mejores artesanos: podrás impulsarte otra vez en el aire y volver sin depender de mi ayuda."
+    ]
+  ],
+  "cierre": [
+    [
+      "La Voz",
+      "El llamado de la Tableta ha sido descubierto. El camino continúa más allá de Salbruma."
+    ]
+  ]
+}

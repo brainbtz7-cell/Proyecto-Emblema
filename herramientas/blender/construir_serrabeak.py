@@ -10,6 +10,10 @@ fuente=Path(__file__).with_name('construir_fauna_costera.py')
 arbol=ast.parse(fuente.read_text(encoding='utf-8'))
 funciones=[n for n in arbol.body if isinstance(n,ast.FunctionDef) and n.name in ['iniciar','hueso','pata','desgarracarnes']]
 exec(compile(ast.Module(body=funciones,type_ignores=[]),str(fuente),'exec'),globals())
+pata_original=pata
+def pata(sufijo,hip,knee,ankle,toe,grosor,mat,pie_mat,casco=False):
+    pata_original(sufijo,hip,knee,ankle,toe,grosor,mat,pie_mat,casco)
+    tubo('Corvejon '+sufijo,ankle,toe,grosor*.48,pie_mat,grosor*.43,'Pie'+sufijo)
 desgarracarnes()
 # Pizarra, marfil y garras oscuras de la referencia aprobada; nada de corrupción ni ojos luminosos.
 paleta={'Piel de rapaz':'737e7c','Plumas crema':'e3dcc4','Pluma 0':'414f54','Pluma 1':'627176','Pluma 2':'87928e','Pluma 3':'a5aaa0','Pluma 4':'d2cdb7'}

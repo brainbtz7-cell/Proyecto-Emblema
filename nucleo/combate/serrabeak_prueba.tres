@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=4 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="f"]
+[ext_resource type="Script" path="res://nucleo/combate/reglas_de_encuentro_ciclico.gd" id="c"]
+[sub_resource type="Resource" id="ciclo"]
+script = ExtResource("c")
+rondas_maximas = 15
+periodo = 3
+oportunidades_de_piedad = Array[int]([4])
+factor_hostigamiento = 0.45
+factor_carga = 1.5
+[resource]
+script = ExtResource("f")
+nombre = "Serrabeak · Madre de las Cumbres"
+disposicion = "hostile"
+es_jefe = true
+permite_retirada = true
+nivel = 3
+salud = 75
+fuerza = 12
+agilidad = 5
+defensa_base = 11
+acierto_base_minimo_jugador = 0.9
+precision = 0
+armadura = 1
+dado_dano = 4
+dano_fijo = 1
+arma = "Garras y ráfagas"
+encuentro_ciclico = SubResource("ciclo")

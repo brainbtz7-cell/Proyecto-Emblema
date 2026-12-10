@@ -240,7 +240,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 			var destino := Vector3(posicion_guardada[0], posicion_guardada[1], posicion_guardada[2])
 			if destino.is_finite() and destino.y > altura_minima + margen_seguro:
 				teletransportar(destino + Vector3.UP * 0.05)
-	doble_salto = bool(datos.get("doble_salto", doble_salto))
+	doble_salto = bool(datos.get("doble_salto", true))
 	nivel_de_prueba = maxi(1, int(datos.get("nivel", nivel_de_prueba)))
 	var progreso_guardado: Variant = datos.get("progreso", {})
 	progreso.restaurar(progreso_guardado if progreso_guardado is Dictionary else {}, nivel_de_prueba)

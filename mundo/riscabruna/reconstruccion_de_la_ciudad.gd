@@ -98,11 +98,12 @@ func _actualizar() -> void:
 		paso.cadena_requerida = null if abierta() else requisito
 		paso.call("_actualizar")
 	var jefe := ciudad.get_node("BarrioDeCanteros/Jefe") as Node3D
-	if abierta():
-		var casa: Node3D = ciudad.etapas[1].edificios.B01
-		jefe.global_transform = casa.global_transform
-		jefe.global_position = casa.to_global(Vector3(-2,.1,casa.d/2+2))
-	else:jefe.global_transform=_jefe_transform
+	if not jefe.get_meta("guiando_cumbre",false):
+		if abierta():
+			var casa: Node3D = ciudad.etapas[1].edificios.B01
+			jefe.global_transform = casa.global_transform
+			jefe.global_position = casa.to_global(Vector3(-2,.1,casa.d/2+2))
+		else:jefe.global_transform=_jefe_transform
 	for i in familias.size():
 		var presente := Encargos.estado_de(ficha("ecos"))>=Encargos.Estado.CUMPLIDO or Encargos.contado(ficha("ecos"),StringName("obrero_%d"%(i+1)))
 		familias[i].global_position=ciudad.etapas[1].to_global(Vector3(-87+i*2,1.25,-17) if Encargos.iniciada(ficha("cobros")) else Vector3(-72+i*2,1.25,10))

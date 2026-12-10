@@ -40,7 +40,8 @@ func consumir_impacto() -> void:
 	obstaculo=true
 
 func resumen() -> String:
-	var texto := "Ronda %d/%d · %s"%[mini(rondas+1,int(reglas.rondas_maximas)),int(reglas.rondas_maximas),intencion()]
+	var numero := rondas if inmovilizado else mini(rondas+1,int(reglas.rondas_maximas))
+	var texto := "Ronda %d/%d · %s"%[numero,int(reglas.rondas_maximas),"Respuesta al mecanismo" if inmovilizado else intencion()]
 	if inmovilizado:texto+="\nMecanismo del guía · Próximo ataque: acierto garantizado, sin crítico automático"
 	if puede_piedad():texto+="\nPodés retirar el anclaje en lugar de atacar"
 	if obstaculo:texto+="\nUn obstáculo: despejar, usar magia a distancia o aprovechar el próximo anclaje"

@@ -820,3 +820,9 @@ Si ya completaste ambas misiones y querés probar el diseño nuevo desde cero, a
 ## Cumbre · base en revisión (10/12/2026)
 
 Preparados ascenso físico, meseta/Tableta, Serrabeak original revisable y perfil opcional de combate cíclico. **Todavía no accesibles desde la aventura ni cierre del Acto 1.** Diseño provisional: geometría/artes del recorte, factores del perfil genérico y convención de rondas en ensayo; sin ficha balanceada del jefe ni guion de la visión. Doble salto, recompensas y estado de las partidas sin cambios. Ver [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md).
+
+## Cierre jugable del Acto 1 (10/12/2026)
+
+Integrado en la aventura habitual; sustituye la base aislada descrita antes. Tras los catorce encargos de Riscabruna, volver al Nidal, pedir ayuda con E en tres anclajes y alcanzar la meseta. Serrabeak ofrece piedad tras la cuarta inmovilización (12) o victoria letal. La Tableta entrega los Estribos, completa el acto y permite regresar a Riscabruna. Las partidas anteriores conservan su doble salto; las nuevas lo reciben con los Estribos. Albor tiene una salida norte propia custodiada hasta completar sus encargos.
+
+**Provisional:** ficha/balance del jefe, guion de ensayo aprobado, geometría/modelo de la cumbre y nombres genéricos de materiales. No hay receta/estadística permanente inventada ni Zona 2 construida. El balance todavía difiere por clase (Bárbaro más lento; Asedio/Pícaros más rápidos). Instrucciones, archivos, datos editables y pruebas en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md).

@@ -84,6 +84,9 @@ func _ready() -> void:
 	var reconstruccion := preload("res://mundo/riscabruna/reconstruccion_de_la_ciudad.gd").new()
 	reconstruccion.name = "Reconstruccion"
 	add_child(reconstruccion)
+	var cierre := preload("res://mundo/cumbre/cierre_del_acto.gd").new()
+	cierre.name="CierreDelActo"
+	add_child(cierre)
 
 func _trasladar_habitantes() -> void:
 	var edificios: Dictionary = etapas[0].edificios

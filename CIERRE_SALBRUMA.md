@@ -1,5 +1,7 @@
 # Cierre jugable de Salbruma
 
+**Cierre integrado · 10/12/2026:** ascenso, guía temporal, Serrabeak con dos desenlaces, Tableta, Estribos, cierre del acto, retorno y guardado ya jugables. Salida de Albor revisada. Reemplaza los pendientes históricos de cumbre de esta auditoría; guía y límites de balance en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md). Recetas, comercio/recursos definitivos y Zona 2 siguen pendientes.
+
 **Base de cumbre · 10/12/2026:** recortes, Serrabeak revisable y componente cíclico probados en aislamiento; todavía sin cierre integrado. Consultas y próximos pasos en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md).
 
 **Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.

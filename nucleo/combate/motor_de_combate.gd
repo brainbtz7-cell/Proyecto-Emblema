@@ -521,7 +521,6 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		critico=false
 	if garantizado:
 		impacto=true
-		critico=false
 		encuentro.consumir_impacto()
 	var dano := 0
 	var absorbido:=0
@@ -766,6 +765,8 @@ func retirar_anclaje() -> bool:
 	return true
 
 func _responder_ciclo() -> bool:
+	# La ventana del mecanismo termina al ceder la acción: no permite curar indefinidamente con el rival inmóvil.
+	if encuentro.inmovilizado:encuentro.consumir_impacto()
 	var paso := encuentro.accion_siguiente()
 	var periodo := int(encuentro.reglas.periodo)
 	if rival.acciones_anuladas>0 and not encuentro.no_interrumpible():

@@ -54,6 +54,14 @@ func _ready() -> void:
 	marca.visible = false
 	escenario.add_child(marca)
 
+var contexto: Node3D
+
+func crear_contexto() -> Node3D:
+	contexto=Node3D.new()
+	contexto.name="ContextoDelEncuentro"
+	escenario.add_child(contexto)
+	return contexto
+
 func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	limpiar()
 	var definido := not preload("res://mundo/perfil_visual_regional.gd").perfil_en(propio,propio.global_position).is_empty()
@@ -99,6 +107,8 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 		_camara_origen.cull_mask = 0
 
 func limpiar() -> void:
+	if is_instance_valid(contexto):contexto.queue_free()
+	contexto=null
 	if is_instance_valid(_camara_origen):
 		_camara_origen.cull_mask = _capas_origen
 	_camara_origen = null

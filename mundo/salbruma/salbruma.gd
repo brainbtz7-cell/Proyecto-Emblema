@@ -25,6 +25,7 @@ func _ready() -> void:
 	$Bardo.apariciones = apariciones
 	$Bardo.add_child(apariciones)
 	super._ready()
+	$Jugador.doble_salto=false
 	var reacciones := preload("res://mundo/salbruma/reacciones_de_los_pueblos.gd").new()
 	reacciones.name = "ReaccionesDeLosPueblos"
 	add_child(reacciones)

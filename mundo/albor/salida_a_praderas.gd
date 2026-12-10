@@ -1,0 +1,165 @@
+extends Node3D
+## Acceso propio al camino montañoso: conserva los requisitos y viajes de Albor.
+const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
+const ROCA := preload("res://mundo/junco_muestra/modelos/Roca.glb")
+const CADENA := preload("res://encargos/cadenas/puerto_albor.tres")
+## Extremo del sendero en las coordenadas de diseño del pueblo.
+@export var extremo := Vector2(-11,-187)
+## Altura final y ancho del sendero, independientes de las casas.
+@export var altura_final := 3.5
+@export var ancho := 7.0
+var guardia: Node3D
+var bloqueo: StaticBody3D
+var valla: MeshInstance3D
+var albor: Node3D
+var inicio: Vector3
+var final: Vector3
+
+func _ready() -> void:
+	albor=get_parent()
+	var nativo: Terreno=albor.get("_terreno")
+	inicio=albor.convertir(Vector3(-11,nativo.altura_en(-11,-158),-158))
+	final=albor.convertir(Vector3(extremo.x,altura_final,extremo.y-3))
+	var piso := StaticBody3D.new()
+	piso.name="CaminoFirme"
+	piso.position=albor.to_local(inicio.lerp(final,.5))-Vector3.UP*.15
+	piso.rotation.x=atan2(final.y-inicio.y,absf(final.z-inicio.z))
+	var largo := inicio.distance_to(final)
+	var forma := CollisionShape3D.new()
+	var caja := BoxShape3D.new()
+	caja.size=Vector3(ancho,.3,largo)
+	forma.shape=caja
+	piso.add_child(forma)
+	var vista := MeshInstance3D.new()
+	var malla := BoxMesh.new()
+	malla.size=caja.size
+	vista.mesh=malla
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color=Color("b4aa83")
+	mat.albedo_texture=preload("res://mundo/junco_muestra/texturas/suelo_color.png")
+	mat.uv1_triplanar=true
+	mat.uv1_scale=Vector3.ONE*.4
+	vista.material_override=mat
+	piso.add_child(vista)
+	add_child(piso)
+	for lado in [-1,1]:
+		for i in 12:
+			var p := inicio.lerp(final,i/11.0)+Vector3(lado*(ancho*.5+1),-.1,0)
+			var roca := ROCA.instantiate() as Node3D
+			roca.position=albor.to_local(p)
+			roca.scale=Vector3(1.5,2.2,1.9)
+			roca.rotation.y=i*.71
+			add_child(roca)
+		var cierre := StaticBody3D.new()
+		cierre.add_to_group("sin_superficie_de_apoyo")
+		cierre.position=albor.to_local(inicio.lerp(final,.5))+Vector3(lado*(ancho*.5+.7),4,0)
+		var solido := CollisionShape3D.new()
+		var pared := BoxShape3D.new()
+		pared.size=Vector3(1,12,largo+3)
+		solido.shape=pared
+		cierre.add_child(solido)
+		add_child(cierre)
+	# Despeja los adornos anteriores del borde norte, sin mover casas ni vecinos.
+	var vegetacion: Node3D=albor.get_node("VegetacionDeBorde")
+	for planta: Node3D in vegetacion.get_children():
+		var p := planta.global_position
+		if absf(p.x-inicio.x)<ancho*.5+1.4 and p.z<inicio.z+3 and p.z>final.z-2:
+			p.x=inicio.x+(-1 if p.x<inicio.x else 1)*(ancho*.5+4)
+			planta.global_position=p
+	var paso: Node3D=albor.get_node("SalidaAPraderas")
+	paso.position=albor.to_local(punto_en(extremo.y))
+	albor.get_node("EntradaDesdePraderas").position=albor.to_local(punto_en(extremo.y+5))+Vector3.UP*.18
+	var mundo := albor.get_parent()
+	var entrada: Node3D=mundo.get_node("EntradaAAlborDesdePraderas")
+	entrada.position=Vector3(-56,nativo.altura_en(-56,-166),-166)
+	mundo.get_node("RetornoDeAlborAPraderas").position=Vector3(-62,nativo.altura_en(-62,-166)+.18,-166)
+	guardia=preload("res://personajes/aldeano.tscn").instantiate()
+	guardia.name="GuardiaDelPaso"
+	guardia.nombre="Guardia de Praderas"
+	guardia.modelo_visual=preload("res://personajes/modelos/habitantes/animados/civil_gris.tscn")
+	guardia.girar_al_hablar=false
+	guardia.position=albor.to_local(punto_en(-177))
+	add_child(guardia)
+	guardia.get_node("Modelo").rotation.y=PI
+	bloqueo=StaticBody3D.new()
+	bloqueo.name="PasoCustodiado"
+	bloqueo.position=albor.to_local(punto_en(-179))+Vector3.UP*4
+	bloqueo.add_to_group("sin_superficie_de_apoyo")
+	var forma_cierre := CollisionShape3D.new()
+	var caja_cierre := BoxShape3D.new()
+	caja_cierre.size=Vector3(ancho+2,10,.6)
+	forma_cierre.shape=caja_cierre
+	bloqueo.add_child(forma_cierre)
+	add_child(bloqueo)
+	valla=MeshInstance3D.new()
+	var barrera := BoxMesh.new()
+	barrera.size=Vector3(ancho,.12,.12)
+	valla.mesh=barrera
+	valla.position=albor.to_local(punto_en(-179))+Vector3.UP*.9
+	var madera := StandardMaterial3D.new()
+	madera.albedo_color=Color("826748")
+	valla.material_override=madera
+	add_child(valla)
+	_crear_fondo()
+	Encargos.cambiado.connect(actualizar)
+	actualizar()
+	var plano: Array=albor.get_meta("puntos_del_plano",[])
+	for punto: Dictionary in plano:
+		if str(punto.nombre).contains("Praderas"):
+			var local: Vector3=albor.to_local(punto_en(extremo.y))-albor.distribuir(Vector3(0,0,-142))
+			punto.posicion=Vector2(local.x,local.z)
+	albor.set_meta("plano_rect",Rect2(Vector2(-56,-63),Vector2(104,96)))
+
+func punto_en(z: float) -> Vector3:
+	var punto: Vector3=albor.convertir(Vector3(-11,0,z))
+	var t := clampf((punto.z-inicio.z)/(final.z-inicio.z),0,1)
+	punto.y=lerpf(inicio.y,final.y,t)
+	return punto
+
+func actualizar() -> void:
+	var abierto := Encargos.cadena_completa(CADENA)
+	(bloqueo.get_child(0) as CollisionShape3D).set_deferred("disabled",abierto)
+	valla.visible=not abierto
+	albor.get_node("SalidaAPraderas")._cerco.visible=false
+	guardia.position=albor.to_local(punto_en(-177))+Vector3(2.7 if abierto else 0,0,0)
+	guardia.orientacion_al_tablon="El camino a Praderas y Riscabruna está abierto. Seguí por este sendero." if abierto else "El paso hacia Praderas de Piedra sigue cerrado. Completá los encargos de Albor antes de partir hacia Riscabruna. El tablón de la plaza te indica lo pendiente."
+
+func _crear_fondo() -> void:
+	# Vista no visitable tras el fundido: praderas secas, no otra isla en el río.
+	var fondo := Node3D.new()
+	fondo.name="VistaDePraderasSinInteracciones"
+	fondo.position=albor.to_local(final)
+	add_child(fondo)
+	var superficie := SurfaceTool.new()
+	superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in 24:
+		for i in 32:
+			var puntos: Array[Vector3]=[]
+			for paso: Vector2i in [Vector2i(i,j),Vector2i(i+1,j),Vector2i(i,j+1),Vector2i(i+1,j+1)]:
+				var x := -96+paso.x*6.0
+				var z := 12-paso.y*6.0
+				var y := _altura_fondo(x,z)
+				puntos.append(Vector3(x,y,z))
+			for indice in [0,2,1,1,2,3]:
+				superficie.set_uv(Vector2(puntos[indice].x,puntos[indice].z)*.13)
+				superficie.add_vertex(puntos[indice])
+	superficie.generate_normals()
+	var visual := MeshInstance3D.new()
+	visual.mesh=superficie.commit()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color=Color("92916c")
+	mat.albedo_texture=preload("res://mundo/junco_muestra/texturas/suelo_color.png")
+	visual.material_override=mat
+	fondo.add_child(visual)
+	for i in 14:
+		var x := (-1 if i%2 else 1)*(10+(i%4)*4)
+		var z := -8-i*6
+		var arbol := preload("res://mundo/junco_muestra/modelos/ArbolCostero.glb").instantiate() as Node3D
+		arbol.position=Vector3(x,_altura_fondo(x,z),z)
+		arbol.scale=Vector3.ONE*(1.1+(i%3)*.1)
+		arbol.rotation.y=i*.83
+		fondo.add_child(arbol)
+
+func _altura_fondo(x: float,z: float) -> float:
+	if z>0:return (inicio.y-final.y)*z/(inicio.z-final.z)-.07+smoothstep(7,30,absf(x))*4
+	return minf(absf(z)*.075,7)+smoothstep(8,35,absf(x))*4+sin(x*.16)*sin(z*.11)*minf(absf(z)*.025,1.4)

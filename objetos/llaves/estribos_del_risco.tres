@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Llave" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/objetos/llave.gd" id="s"]
+[resource]
+script = ExtResource("s")
+id = "estribos_del_risco"
+nombre = "Estribos del Risco"
+descripcion = "Artesanía caprina entregada en la Tableta. Permite un segundo impulso permanente en el aire; no ocupa una ranura de armadura."

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Llave" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/objetos/llave.gd" id="s"]
+[resource]
+script = ExtResource("s")
+id = "lagrimas_cumbre"
+nombre = "Lágrimas"
+descripcion = "Recuerdo recibido al retirar el anclaje de Serrabeak. Material reservado para una receta futura: todavía no concede atributos ni puede consumirse."

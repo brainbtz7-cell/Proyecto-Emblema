@@ -50,6 +50,7 @@ func correr() -> void:
 	verificar(m.encuentro.rondas==6 and m.encuentro.inmovilizaciones==2 and m.rival.acciones_anuladas==0,"aturdimiento no interrumpe la carga y el mecanismo mantiene su ciclo")
 	while m.encuentro.rondas<12:ronda(m)
 	verificar(m.puede_retirar_anclaje() and m.rival.pv>0,"cuarta inmovilización abre piedad con rival vivo")
+	verificar(m.encuentro.resumen().contains("Ronda 12/15"),"la respuesta de piedad se rotula en la ronda 12, no 13")
 	var pv := m.rival.pv
 	verificar(m.retirar_anclaje() and m.fase==MotorDeCombate.Fase.VICTORIA and m.encuentro.resolucion=="piedad" and m.rival.pv==pv,"piedad termina sin simular una muerte ni daño")
 	verificar(not m.retirar_anclaje(),"resolución única")
@@ -70,5 +71,14 @@ func correr() -> void:
 	m.encuentro.inmovilizado=true
 	m.encuentro.consumir_impacto()
 	verificar(m.encuentro.obstaculo,"crear otro obstáculo reemplaza el anterior")
+	m=crear()
+	for i in 3:ronda(m)
+	m.tirar=func(caras: int) -> int:return caras
+	m.atacar()
+	verificar(m.historial.back().resultado=="Crítico","el mecanismo conserva un crítico natural sin concederlo automáticamente")
+	m=crear()
+	for i in 12:ronda(m)
+	m.cubrirse();m.avanzar();m.responder();m.avanzar()
+	verificar(not m.puede_retirar_anclaje() and not m.encuentro.inmovilizado,"ceder la principal cierra la cuarta ventana de piedad")
 	print("CICLO_FINAL: ",fallos==0," · ",total," comprobaciones")
 	quit(0 if fallos==0 else 1)

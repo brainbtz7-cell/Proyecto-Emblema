@@ -45,7 +45,7 @@ func _ready() -> void:
 	preparar.call_deferred()
 func contiene(p: Vector3) -> bool:
 	var q: Vector3 = distribucion.invertir(p-desplazamiento)
-	return recinto.grow(margen_visual).has_point(Vector2(q.x,q.z)) and p.y<30
+	return (recinto.grow(margen_visual).has_point(Vector2(q.x,q.z)) or Rect2(-16,-194,10,38).has_point(Vector2(q.x,q.z))) and p.y<30
 func preparar() -> void:
 	for i in 4:await get_tree().physics_frame
 	_terreno = get_parent().get_node("Terreno")
@@ -79,6 +79,9 @@ func preparar() -> void:
 	set_meta("casas_del_plano",casas)
 	_bordes_del_recinto()
 	preload("res://mundo/pueblos/paisaje_del_pueblo.gd").ambientar_albor(self,terreno)
+	var salida := preload("res://mundo/albor/salida_a_praderas.gd").new()
+	salida.name="SenderoDeSalidaAPraderas"
+	add_child(salida)
 	preparada = true
 
 func _acabados(nodo: Node) -> void:

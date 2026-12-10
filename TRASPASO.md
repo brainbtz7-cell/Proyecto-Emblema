@@ -1,5 +1,7 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Actualización Codex · 10/12/2026:** cierre jugable de Salbruma integrado y salida de Albor con guardia. Estado vigente y advertencias de balance en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md) y [ESTADO_Y_PROXIMOS_PASOS.md](ESTADO_Y_PROXIMOS_PASOS.md). Los datos operativos/anatomía/diseño de noviembre que siguen son antecedentes y ceden ante las decisiones posteriores del creador.
+
 Estado actualizado al 19 de noviembre de 2026. Este documento es para quien continúe el
 trabajo, sea persona o IA. Para uso diario del proyecto (controles, carpetas,
 cómo agregar un encargo o un árbol) está `LEEME.md`.

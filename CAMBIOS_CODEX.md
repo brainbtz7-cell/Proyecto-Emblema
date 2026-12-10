@@ -1,5 +1,14 @@
 # Registro local de adaptación
 
+## Cierre del Acto 1 y salida de Albor · 10/12/2026
+
+Integrados Nidal–ascenso–meseta, tres pasos físicos asistidos y jefe caprino temporal; Serrabeak en el combate habitual con piedad en la cuarta inmovilización, resolución letal, retirada/derrota/reintento, premios únicos y sin respawn. Tableta con testigos, consulta opcional del Profeta, manifestación pública, Estribos permanentes, entrega dorada, cierre explícito y regreso con fundido. El Bardo no se recluta por ser testigo; la rama hostil no recupera al Maestro. Nueva aventura sin doble salto hasta Estribos; guardados históricos compatibles.
+
+Salida norte de Albor prolongada hacia Praderas/Paso de los Vientos, con sendero propio, rocas, guardia físico mientras falta la cadena y viaje/retorno alejados del pueblo. Casas, servicios y encargos conservados. Guía actual: [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md). **Sustituye las consultas y el estado de base aislada registrados debajo.**
+
+410 comprobaciones sin fallos y 1.200 simulaciones de combate registradas. El balance sigue provisional: Bárbaro tarda más y Asedio/Pícaros menos que el objetivo ofensivo de 9–12; el informe conserva esas diferencias, sin modificar sus kits ni falsear el resultado. Zona 2, receta de Lágrimas, recursos concretos, inscripción/arte definitivos y comercio pendiente continúan fuera de este pase. Sin debugger visible, descargas o publicación remota.
+
+
 ## Ascenso, Serrabeak y Tableta · base en revisión · 10/12/2026
 
 Preparados dos recortes independientes, tres pasarelas físicas serializables y recuperación de caídas; modelo original revisable de Serrabeak por referencia aprobada. Extensión opcional del motor y HUD habituales para ciclos, carga no interrumpible, mecanismo, obstáculo único y piedad. **Aún sin conectar al juego principal ni cerrar el Acto 1.** No cambia el doble salto ni entrega recompensas reales.

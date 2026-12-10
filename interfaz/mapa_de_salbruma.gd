@@ -144,6 +144,9 @@ func _actualizar_ubicacion() -> void:
 		primer_paso = "Seguí el camino hacia el este para llegar a Puerto Junco."
 	elif lugar == "Llegada a Salbruma":
 		primer_paso = "Seguí el sendero hasta Puerto Junco."
+	if lugar=="Ascenso a la Cumbre":primer_paso="Pedí ayuda al jefe junto a los tres anclajes. El camino sube hacia el este; al oeste se vuelve al Nidal."
+	if lugar=="Cumbre · La Tableta":primer_paso="Resolvé el encuentro con Serrabeak y acercate a la Tableta, al este de la meseta."
+	if Encargos.estado_de(preload("res://encargos/la_voz_piedad.tres"))==Encargos.Estado.COMPLETADO:primer_paso="Acto 1 completado. Podés seguir explorando Salbruma; el llamado continúa hacia la próxima región."
 	if _ubicacion != lugar or _primer_paso != primer_paso:
 		_ubicacion = lugar
 		_primer_paso = primer_paso
