@@ -52,13 +52,16 @@ extends Resource
 ## Entradas válidas: guardia, golpe, carga, embestida. Cada una consume un turno rival. Una carga da Ventaja a la embestida posterior.
 @export var patron: Array[String] = ["guardia", "golpe", "carga", "embestida"]
 
+## Mecánica contextual opcional; no altera los encuentros ordinarios.
+@export var encuentro_ciclico: ReglasDeEncuentroCiclico
+
 func crear() -> Dictionary:
 	var placas: Array = []
 	if armadura > 0:
 		placas.append({"id":id_proteccion,"slot":"body","displayName":nombre_proteccion,"defense":armadura})
 	return {
 		"id": nombre, "species":nombre, "level":nivel, "disposition":disposicion,
-		"es_jefe":es_jefe,
+		"es_jefe":es_jefe, "encuentro_ciclico":encuentro_ciclico.crear() if encuentro_ciclico else {},
 		"hpMax":salud, "hpInitial":salud,
 		"acierto_base_minimo_jugador":acierto_base_minimo_jugador,
 		"attributes":{"fuerza":fuerza,"agilidad":agilidad,"arcana":arcana,"resonancia":resonancia,"elocuencia":elocuencia},

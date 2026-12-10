@@ -156,6 +156,7 @@ var _siguiente_jugador := false
 var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
 var _muro_rival_primero := false
 var _accion_diferida := ""
+var encuentro: EncuentroCiclico
 
 func _init(configuracion: ReglasDeCombate, definicion: Dictionary, dados := Callable()) -> void:
 	reglas = configuracion
@@ -168,6 +169,8 @@ func reiniciar() -> void:
 	rival = Combatiente.new(datos.enemy, reglas)
 	_configurar_acierto_inicial()
 	historial.clear()
+	var perfil: Dictionary = rival.datos.get("encuentro_ciclico",{})
+	encuentro = EncuentroCiclico.new(perfil) if not perfil.is_empty() else null
 	var primero := jugador.iniciativa() > rival.iniciativa()
 	if jugador.iniciativa() == rival.iniciativa():
 		primero = reglas.empate_iniciativa_para_jugador
@@ -183,7 +186,7 @@ func terminado() -> bool:
 
 func _iniciar_turno(propio: bool) -> void:
 	var limite := int(datos.rules.get("limiteTurnosPropios", 0))
-	if propio and limite > 0 and jugador.turno >= limite:
+	if encuentro==null and propio and limite > 0 and jugador.turno >= limite:
 		fase = Fase.DERROTA
 		ultimo_mensaje = "Se acabaron los %d turnos" % limite
 		derrota.emit()
@@ -250,6 +253,7 @@ func puede_usar(casilla: int) -> bool:
 	var opcion := jugador.habilidad(casilla)
 	if opcion.is_empty() or fase != Fase.JUGADOR or jugador.espera(casilla) > 0:
 		return false
+	if encuentro!=null and _ofensiva(opcion) and encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return false
 	if jugador.muro != null:return jugador.muro.puede(jugador,opcion)
 	if jugador.asedio!=null:return jugador.asedio.puede(jugador,opcion)
 	if opcion.actionType == "preparation":
@@ -391,6 +395,7 @@ func responder() -> bool:
 		return false
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = true
+	if encuentro!=null:return _responder_ciclo()
 	if rival.acciones_anuladas > 0:
 		rival.acciones_anuladas -= 1
 		rival.concentrado = false
@@ -417,6 +422,7 @@ func responder() -> bool:
 	return true
 
 func intencion_rival() -> String:
+	if encuentro!=null:return encuentro.intencion()
 	var patron: Array = rival.datos.get("patron", [])
 	if patron.is_empty():
 		return "Atacar"
@@ -427,6 +433,12 @@ func intencion_rival() -> String:
 func avanzar() -> bool:
 	if fase != Fase.RESOLVIENDO:
 		return false
+	if encuentro!=null and not _siguiente_jugador and encuentro.rondas>=int(encuentro.reglas.rondas_maximas):
+		fase=Fase.DERROTA
+		ultimo_mensaje="El mecanismo no resiste otro ciclo · Volvé a prepararte"
+		derrota.emit()
+		cambiado.emit()
+		return true
 	_iniciar_turno(_siguiente_jugador)
 	cambiado.emit()
 	return true
@@ -496,6 +508,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	var defensivo := _d20(defensor.ventaja_defensa, defensor.desventaja_defensa)
 	var ataque := ofensivo + int(ajustes.ataque)
 	var defensa := defensivo + int(ajustes.defensa) + defensa_magica
+	var garantizado := encuentro!=null and atacante==jugador and encuentro.inmovilizado
 	var critico := reglas.veinte_critico and ofensivo == 20
 	var impacto := ataque > defensa if reglas.empate_para_defensor else ataque >= defensa
 	if critico:
@@ -503,6 +516,13 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	if reglas.uno_falla and ofensivo == 1:
 		impacto = false
 		critico = false
+	if encuentro!=null and atacante==jugador and encuentro.obstruye(magico):
+		impacto=false
+		critico=false
+	if garantizado:
+		impacto=true
+		critico=false
+		encuentro.consumir_impacto()
 	var dano := 0
 	var absorbido:=0
 	if impacto:
@@ -518,7 +538,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		var aplicacion:=_aplicar_dano(atacante,defensor,dano,magico)
 		dano=aplicacion.dano
 		absorbido=aplicacion.absorbido
-		if critico or efecto.get("interrumpe",false) or (basico and atacante.preparado("interrupt") > 0):
+		if (critico or efecto.get("interrumpe",false) or (basico and atacante.preparado("interrupt") > 0)) and not (encuentro!=null and defensor==rival and encuentro.no_interrumpible()):
 			defensor.concentrado = false
 		if basico and atacante.postura and atacante.datos.get("variant") == "Especialista":
 			defensor.herida = true
@@ -551,6 +571,9 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		var estados_aplicados:=atacante.asesino.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_asesino","")))
 		historial.back()["efectos_estado"]=estados_aplicados
 		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
+	if encuentro!=null and defensor==rival and encuentro.no_interrumpible():
+		rival.acciones_anuladas=0
+		rival.concentrado=encuentro.accion_siguiente()==int(encuentro.reglas.periodo)
 	_comprobar_final()
 	if defensor.asesino!=null:defensor.asesino.consumir_proteccion(defensor)
 	if defensor.duelista!=null and defensor.duelista.recibir(not impacto,ofensivo):
@@ -574,6 +597,9 @@ func probabilidad_acierto(casilla := 0, coste_previo := -1) -> float:
 		if tipo in ["heal","defend","posture"]:return -1
 		basico = tipo == "preparation"
 		if basico and not jugador.preparados.has(casilla):extra = opcion.get("nextBasic",{})
+	if encuentro!=null:
+		if encuentro.inmovilizado:return 100.0
+		if encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return 0.0
 	var ajustes := _ajustes_ataque(jugador,rival,basico,extra)
 	if jugador.asedio!=null and casilla>0:
 		var gasto:=coste_previo if coste_previo>=0 else jugador.asedio.coste(jugador.habilidad(casilla))
@@ -610,7 +636,7 @@ func _probabilidad_tirada(ataque: int, defensa: int, ventaja := 0, desventaja :=
 	return probabilidad
 
 func puede_atacar() -> bool:
-	return fase == Fase.JUGADOR and (jugador.muro == null or jugador.muro.puede_basico(jugador))
+	return fase == Fase.JUGADOR and (encuentro==null or not encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico")) and (jugador.muro == null or jugador.muro.puede_basico(jugador))
 
 func cambiar_guardia_duelo(destino: String) -> bool:
 	if fase!=Fase.JUGADOR or jugador.duelista==null or not jugador.duelista.cambiar(destino):return false
@@ -684,6 +710,9 @@ func _finalizar_respuesta_muro() -> void:
 		elif accion == "guardia":
 			jugador.guardia = int(datos.rules.guard.defenseBonus)
 			ultimo_mensaje = "Guardia · Defensa reforzada"
+		elif accion=="despejar":
+			encuentro.obstaculo=false
+			ultimo_mensaje="Paso despejado"
 		else:_ejecutar_muro(int(accion))
 		_siguiente_jugador = true
 	jugador.muro.despues_rival(self)
@@ -702,8 +731,61 @@ func _comprobar_final() -> void:
 	if terminado():
 		return
 	if rival.pv <= 0:
+		if encuentro!=null:encuentro.resolucion="muerte"
 		fase = Fase.VICTORIA
 		victoria.emit()
 	elif jugador.pv <= 0:
 		fase = Fase.DERROTA
 		derrota.emit()
+
+## Acciones contextuales: consumen la misma acción principal que atacar o defender.
+func puede_despejar() -> bool:
+	return encuentro!=null and fase==Fase.JUGADOR and encuentro.obstaculo
+
+func despejar_obstaculo() -> bool:
+	if not puede_despejar():return false
+	if _diferir_muro("despejar"):return true
+	encuentro.obstaculo=false
+	fase=Fase.RESOLVIENDO
+	_siguiente_jugador=false
+	ultimo_mensaje="Paso despejado · Podés volver a alcanzar al rival"
+	if jugador.asedio!=null:jugador.asedio.al_terminar_accion(self)
+	cambiado.emit()
+	return true
+
+func puede_retirar_anclaje() -> bool:
+	return encuentro!=null and fase==Fase.JUGADOR and encuentro.puede_piedad()
+
+func retirar_anclaje() -> bool:
+	if not puede_retirar_anclaje():return false
+	encuentro.resolucion="piedad"
+	fase=Fase.VICTORIA
+	ultimo_mensaje="Retiraste el anclaje · El encuentro terminó sin matarla"
+	victoria.emit()
+	cambiado.emit()
+	return true
+
+func _responder_ciclo() -> bool:
+	var paso := encuentro.accion_siguiente()
+	var periodo := int(encuentro.reglas.periodo)
+	if rival.acciones_anuladas>0 and not encuentro.no_interrumpible():
+		rival.acciones_anuladas-=1
+		ultimo_mensaje="El hostigamiento fue interrumpido"
+	elif paso==periodo-1:
+		rival.acciones_anuladas=0
+		rival.concentrado=true
+		ultimo_mensaje="Carga anunciada · Prepará tu defensa; no se puede interrumpir"
+	else:
+		rival.acciones_anuladas=0
+		var factor := float(encuentro.reglas.factor_carga if paso==periodo else encuentro.reglas.factor_hostigamiento)
+		_resolver_ataque(rival,jugador,true,{"factor":factor,"evento":"Carga potente" if paso==periodo else "Hostigamiento"})
+		rival.concentrado=false
+	# Las respuestas automáticas de Muro ocurren antes de ofrecer la elección del anclaje.
+	_finalizar_respuesta_muro()
+	encuentro.despues_rival()
+	if paso==periodo and not terminado():ultimo_mensaje+=" · El guía acciona el mecanismo: inmovilizada"
+	cambiado.emit()
+	return true
+
+func _ofensiva(opcion: Dictionary) -> bool:
+	return opcion.get("actionType","") not in ["heal","defend","posture","preparation"] or bool(opcion.get("ataque_inmediato",false))

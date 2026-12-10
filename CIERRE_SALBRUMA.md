@@ -1,5 +1,7 @@
 # Cierre jugable de Salbruma
 
+**Base de cumbre · 10/12/2026:** recortes, Serrabeak revisable y componente cíclico probados en aislamiento; todavía sin cierre integrado. Consultas y próximos pasos en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md).
+
 **Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
 
 ## Estado al 07/12/2026

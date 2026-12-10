@@ -1,5 +1,12 @@
 # Estado del frente Godot
 
+## Ascenso, Serrabeak y Tableta · base en revisión · 10/12/2026
+
+Preparados dos recortes independientes, tres pasarelas físicas serializables y recuperación de caídas; modelo original revisable de Serrabeak por referencia aprobada. Extensión opcional del motor y HUD habituales para ciclos, carga no interrumpible, mecanismo, obstáculo único y piedad. **Aún sin conectar al juego principal ni cerrar el Acto 1.** No cambia el doble salto ni entrega recompensas reales.
+
+337 comprobaciones específicas/de regresión sin fallos (22 motor, 12 ascenso, 10 interfaz, 293 combate existente). Pendientes respuestas sobre Bardo testigo, Estribos/migración, piedad en 12/15, ficha provisional, visión/premios y convención de rondas. Próximo paso: resolver esas consultas y conectar guía real, Nidal, jefe calibrado, Tableta, guardado y retorno. Alcance, archivos y límites en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md). Sin debugger visible, assets externos ni cambios a otros modelos o remotos.
+
+
 ## Agresión al remanente y Maestro de obras · 10/12/2026
 
 Confirmados nombre por oficio y ruptura por agredir al remanente. Integrados aviso previo del Maestro, confirmación con No atacar/Escape como alternativa segura, defensor real con ficha provisional aprobada (N2, 14 PV, F10, Ag8, armadura 1, d4), retirada/reintento y victoria única en la arena habitual. El vínculo se rompe solo al confirmar, se conserva al guardar/cargar y no se restaura con el respaldo público posterior. La vía hostil mantiene pruebas, entrega y continuidad; cancela título/permiso pacíficos. Se conserva la invitación en la vía pacífica. Guía REMANENTE_Y_MAESTRO.md; cifras y textos editables. Sin depurador/editor visible, assets externos, Maestro o remotos alterados.
@@ -850,3 +857,5 @@ Se conecta Albor con un primer tramo de Praderas, encuentro del Bardo y aproxima
 Informe REDISENO_DE_RECORRIDOS_SALBRUMA.md. Terreno, senderos, pasarelas, muelles, mapa y brújula coordinados; movimiento/cámara/combatientes se conservan. Revisión geográfica 2 para continuar partidas de ambos trazados anteriores sin duplicar premios. Pruebas sin ventanas; fuente/modelos aprobados, project.godot, Documento Maestro, partida personal y remoto intactos. Se modifica la escena grande salbruma.tscn.
 
 Cierre verificado el 03/12/2026: importación final 0 ERROR/0 WARNING; 689 comprobaciones sin fallos: rediseño/recorridos/cofre/Bardo/guardado 76, cofre de Marismas 44, reconocimiento 57, dos visitas al Bastión 69, desbloqueos 400 y vida/equipo/natación al Cayo 43. Primera tanda de Albor con siete Krabchio y gruta, investigación completa hasta el profeta, movimiento/cámara/agua y encargo Uscita aprobados con salida 0; ENCARGO_V2_FINAL true. Recorridos costeros, desvío de gruta, acceso al muelle y camino del Bardo probados físicamente sin salto o nado obligatorio. Plano calculado con el terreno actual inspeccionado en ../RedisenoSalbruma/Mapa_Salbruma_Redisenado.png; no se presenta como captura de cámara. Todas las pruebas sin ventanas y con partidas temporales. Avisos ObjectDB heredados en algunas herramientas históricas (QA-03), sin errores de scripts/recursos en registros finales. Sin cambios a la partida personal o publicación remota.
+
+Verificación complementaria de esta base: importación y menú mediante el lanzador habitual correctos; recorrido/movimiento/cámara/agua completados y `ENCARGO_V2_FINAL: true`. El ensayo base de encargos conserva el aviso de cierre de cuatro instancias ObjectDB (QA-03 histórica); no hubo errores de scripts ni recursos en las ejecuciones finales. No se presenta ese aviso como resuelto.

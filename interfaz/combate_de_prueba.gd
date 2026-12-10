@@ -26,6 +26,10 @@ var _legado: Control
 var _jugador_explorando: Node3D
 var _raton_anterior := Input.MOUSE_MODE_VISIBLE
 var _ocupado := false
+var _ciclo: Label
+var _despejar: Button
+var _anclaje: Button
+var _obstaculo_visual: Node3D
 var _cerrando := false
 var _titulo: Label
 var _lugar: Label
@@ -158,6 +162,11 @@ func _construir_hud() -> void:
 	_guardia_duelo.pressed.connect(_cambiar_guardia_duelo)
 	turno.add_child(_guardia_duelo)
 	_guardia_duelo.hide()
+	_ciclo = _etiqueta(turno,"",12)
+	_ciclo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_ciclo.custom_minimum_size.x=260
+	_despejar=_boton(turno,"Despejar obstáculo",_accion_contextual.bind(false),Vector2(240,36))
+	_anclaje=_boton(turno,"Retirar el anclaje",_accion_contextual.bind(true),Vector2(240,36))
 	_cancion = _etiqueta(turno,"",13)
 	_cancion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_cancion.custom_minimum_size.x = 240
@@ -327,6 +336,14 @@ func _actualizar() -> void:
 	var limite := int(motor.datos.rules.get("limiteTurnosPropios", 0))
 	if limite > 0: _titulo.text += " · %d/%d" % [motor.jugador.turno, limite]
 	_lugar.text = arena.entorno.nombre
+	_ciclo.visible=motor.encuentro!=null
+	_despejar.visible=motor.encuentro!=null and motor.encuentro.obstaculo
+	_anclaje.visible=motor.puede_retirar_anclaje()
+	_despejar.disabled=_ocupado or not motor.puede_despejar()
+	_anclaje.disabled=_ocupado or not motor.puede_retirar_anclaje()
+	if motor.encuentro!=null:
+		_ciclo.text=motor.encuentro.resumen()
+		_actualizar_obstaculo_visual()
 	_postura.visible = motor.jugador.postura
 	_postura.text = "Postura Escorpión · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion("escorpion")
@@ -655,6 +672,8 @@ func _finalizar_encuentro(ganada: bool, conservar_vida: bool) -> void:
 	_animador.limpiar()
 	if conservar_vida and _jugador_explorando != null:
 		_jugador_explorando.pv_actuales = motor.jugador.pv
+	if is_instance_valid(_obstaculo_visual):_obstaculo_visual.queue_free()
+	_obstaculo_visual=null
 	arena.limpiar()
 	_ficha.hide()
 	cerrado_en = Time.get_ticks_msec()
@@ -796,3 +815,38 @@ func _registrar_victoria() -> void:
 	_jugador_explorando.progreso.por_combate(int(_premio.get("nivel", 1)),
 		bool(_premio.get("repetible", true)), bool(_premio.get("anomalo", false)),
 		str(_premio.get("clave", "encuentro")), bool(_premio.get("incluido_en_hito", false)))
+
+func _accion_contextual(piedad: bool) -> void:
+	if _ocupado or _ficha.visible or _costes.visible or motor==null:return
+	if piedad:
+		if not motor.puede_retirar_anclaje():return
+		_ocupado=true
+		motor.retirar_anclaje()
+		_actualizar()
+		await _gestos.alistar(arena.modelo_propio,0,"Retirar el anclaje",Color("e0d6b8"))
+	else:
+		if not motor.puede_despejar():return
+		_ocupado=true
+		motor.despejar_obstaculo()
+		_actualizar()
+		await _gestos.alistar(arena.modelo_propio,0,"Despejar el paso",Color("d6c692"))
+	await _terminar_accion()
+
+func _actualizar_obstaculo_visual() -> void:
+	if not is_instance_valid(_obstaculo_visual):
+		_obstaculo_visual=Node3D.new()
+		_obstaculo_visual.name="ObstaculoDelEncuentro"
+		arena.escenario.add_child(_obstaculo_visual)
+		var roca := MeshInstance3D.new()
+		var malla := PrismMesh.new()
+		malla.size=Vector3(1.8,1.5,1.2)
+		roca.mesh=malla
+		roca.position.y=.75
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color=Color("838b83")
+		roca.material_override=mat
+		_obstaculo_visual.add_child(roca)
+	var origen: Vector3=arena.modelo_propio.global_position
+	var destino: Vector3=arena.modelo_rival.global_position
+	_obstaculo_visual.global_position=origen.lerp(destino,.5)
+	_obstaculo_visual.visible=motor.encuentro.obstaculo

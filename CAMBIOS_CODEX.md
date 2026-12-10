@@ -1,5 +1,12 @@
 # Registro local de adaptación
 
+## Ascenso, Serrabeak y Tableta · base en revisión · 10/12/2026
+
+Preparados dos recortes independientes, tres pasarelas físicas serializables y recuperación de caídas; modelo original revisable de Serrabeak por referencia aprobada. Extensión opcional del motor y HUD habituales para ciclos, carga no interrumpible, mecanismo, obstáculo único y piedad. **Aún sin conectar al juego principal ni cerrar el Acto 1.** No cambia el doble salto ni entrega recompensas reales.
+
+337 comprobaciones específicas/de regresión sin fallos (22 motor, 12 ascenso, 10 interfaz, 293 combate existente). Pendientes respuestas sobre Bardo testigo, Estribos/migración, piedad en 12/15, ficha provisional, visión/premios y convención de rondas. Próximo paso: resolver esas consultas y conectar guía real, Nidal, jefe calibrado, Tableta, guardado y retorno. Alcance, archivos y límites en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md). Sin debugger visible, assets externos ni cambios a otros modelos o remotos.
+
+
 ## Agresión al remanente y Maestro de obras · 10/12/2026
 
 Confirmados nombre por oficio y ruptura por agredir al remanente. Integrados aviso previo del Maestro, confirmación con No atacar/Escape como alternativa segura, defensor real con ficha provisional aprobada (N2, 14 PV, F10, Ag8, armadura 1, d4), retirada/reintento y victoria única en la arena habitual. El vínculo se rompe solo al confirmar, se conserva al guardar/cargar y no se restaura con el respaldo público posterior. La vía hostil mantiene pruebas, entrega y continuidad; cancela título/permiso pacíficos. Se conserva la invitación en la vía pacífica. Guía REMANENTE_Y_MAESTRO.md; cifras y textos editables. Sin depurador/editor visible, assets externos, Maestro o remotos alterados.
@@ -847,3 +854,5 @@ Ficha provisional aceptada, seis ejemplares en Canteras, caza real de cinco y re
 Auxilio con E sin objetos adoptado como interacción provisional, reutilizando el patrón de los obreros. Representante con el minero caprino local provisional. Comercio/defensor esperan respuesta a las propuestas de precios/stock y ficha. La vía hostil solo tiene su contrato de estado y persistencia probado, sin botón de ataque o combate físico todavía. Título configurable, personalización UI pendiente.
 
 Comprobaciones sin fallos: caza/rescate 58, investigación/carga anterior 33, Canteras 36, desbloqueos 622. Importación limpia y comprobaciones históricas de movimiento/encargo completas. QA-03 heredado de cuatro ObjectDB al cerrar algunas herramientas. Se protege la carga contra indicios del mundo anterior y se corrige el auxiliar de prueba que podía cerrar el anuncio siguiente de La Voz. Sin ventana ni depurador. Fuentes/estado en ENCARGOS_RISCABRUNA.md y CIERRE_SALBRUMA.md.
+
+Verificación complementaria de esta base: importación y menú mediante el lanzador habitual correctos; recorrido/movimiento/cámara/agua completados y `ENCARGO_V2_FINAL: true`. El ensayo base de encargos conserva el aviso de cierre de cuatro instancias ObjectDB (QA-03 histórica); no hubo errores de scripts ni recursos en las ejecuciones finales. No se presenta ese aviso como resuelto.

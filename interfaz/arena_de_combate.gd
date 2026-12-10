@@ -59,10 +59,14 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	var definido := not preload("res://mundo/perfil_visual_regional.gd").perfil_en(propio,propio.global_position).is_empty()
 	stretch_shrink = 1 if definido else tamano_pixel
 	vista.msaa_3d = Viewport.MSAA_4X if definido else Viewport.MSAA_DISABLED
+	# El perfil visual del rival puede ampliar el encuadre sin tocar la cámara de exploración.
+	var encuadre: Dictionary=rival.get_meta("encuadre_combate",{})
+	var camara_del_encuentro: Vector3=encuadre.get("camara",posicion_camara)
+	var mira_del_encuentro: Vector3=encuadre.get("mira",mira)
 	var centro := (propio.global_position + rival.global_position) * .5
-	var puntos: Array[Vector3] = [centro + posicion_propia, centro + posicion_rival]
+	var puntos: Array[Vector3] = [centro + encuadre.get("propio",posicion_propia), centro + encuadre.get("rival",posicion_rival)]
 	entorno.radio = radio_de_entorno
-	entorno.preparar(propio, rival, vista, centro + posicion_camara, puntos)
+	entorno.preparar(propio, rival, vista, centro + camara_del_encuentro, puntos)
 	puntos[0].y = entorno.altura(puntos[0].x, puntos[0].z, centro.y)
 	puntos[1].y = entorno.altura(puntos[1].x, puntos[1].z, centro.y)
 	modelo_propio = propio.duplicate() as Node3D
@@ -83,9 +87,9 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	modelo_rival.rotation = Vector3.ZERO
 	modelo_propio.look_at(Vector3(puntos[1].x, puntos[0].y, puntos[1].z))
 	modelo_rival.look_at(Vector3(puntos[0].x, puntos[1].y, puntos[0].z))
-	camara.position = centro + posicion_camara
+	camara.position = centro + camara_del_encuentro
 	camara.position.y = maxf(camara.position.y, entorno.altura(camara.position.x, camara.position.z, centro.y) + 3)
-	camara.look_at(Vector3(centro.x, (puntos[0].y + puntos[1].y) * .5, centro.z) + mira)
+	camara.look_at(Vector3(centro.x, (puntos[0].y + puntos[1].y) * .5, centro.z) + mira_del_encuentro)
 	marca.position = puntos[1] + Vector3.UP * .035
 	marca.visible = true
 	# El mundo de exploración sigue procesando; solo evitamos dibujarlo detrás del duelo.
