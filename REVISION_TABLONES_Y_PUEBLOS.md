@@ -1,5 +1,7 @@
 # Encargos, acompañantes y accesos de pueblos
 
+**Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
+
 **Actualización posterior del 09/12:** los dos pedidos del pescador ahora se entregan en el tablón; el Bardo del bosque espera a entregar la primera misión. Contactos concretos, grupos de anuncios/historial, todas las misiones en HUD y nueva acusación/huida del Profeta están detallados en [FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md](FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md). Las descripciones siguientes conservan el antecedente de implementación y ceden ante ese cambio.
 
 09/12/2026. Cambios autorizados en el chat, sobre la aventura principal de Salbruma. No se reconstruyen clases, combate, misiones ni modelos aprobados. No hay assets o paquetes externos nuevos.

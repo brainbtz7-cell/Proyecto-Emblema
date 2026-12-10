@@ -242,3 +242,20 @@ func solicitar_contacto(encargo: Encargo) -> bool:
 
 func consulta_pendiente(encargo: Encargo) -> bool:
 	return _consultas.has(encargo.id) and puede_aceptar(encargo)
+
+## No confunde el objetivo (lo que contamos) con la próxima acción narrativa.
+func siguiente_paso(encargo: Encargo) -> String:
+	if consulta_pendiente(encargo):return "Hablá con %s."%encargo.contacto_previo
+	if estado_de(encargo)==Estado.CUMPLIDO:return encargo.texto_de_entrega()
+	return encargo.indicacion_para(avance_de(encargo))
+
+func region_de(encargo: Encargo) -> String:
+	if encargo.de_la_voz:return "La Voz"
+	var cadena := cadena_de(encargo)
+	return cadena.nombre if cadena!=null else "Salbruma"
+
+## En el HUD alcanza la acción inmediata; el diario conserva la explicación completa.
+func siguiente_paso_hud(encargo: Encargo) -> String:
+	var texto := siguiente_paso(encargo)
+	var frases := texto.split(". ")
+	return frases[0]+"." if frases.size()>1 else texto

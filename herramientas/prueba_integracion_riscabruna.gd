@@ -18,6 +18,10 @@ func correr() -> void:
 	verificar(ciudad.etapas.size()==2,"aventura construye dos distritos nuevos")
 	verificar(not ciudad.acceso._zona.disponible and not ciudad.acceso_gruta._zona.disponible,"accesos conservan las entregas de Albor")
 	progresion_completa()
+	verificar(not ciudad.etapas[0].get_node("PasoOeste")._zona.disponible,"M7 todavía cierra el distrito alto")
+	ciudad.get_node("Reconstruccion").escenas.assign(["aviso","llegada","plan","convocar","cierre"])
+	ciudad.get_node("Reconstruccion").apertura_historica=true
+	ciudad.get_node("Reconstruccion")._actualizar()
 	await fisica()
 	for distrito: Node3D in ciudad.etapas:
 		verificar(distrito.edificios.size()==14,"catorce edificios individuales: "+str(distrito.name))
@@ -27,7 +31,7 @@ func correr() -> void:
 	var vecinos := 0
 	for vecino: Node in get_nodes_in_group("personajes_con_nombre"):
 		if not vecino.has_method("publicaciones") and ciudad.is_ancestor_of(vecino) and (ciudad.etapas[0].contiene(vecino.global_position) or ciudad.etapas[1].contiene(vecino.global_position)):vecinos+=1
-	verificar(vecinos==7,"siete habitantes originales conservan identidad y función")
+	verificar(vecinos==8,"siete habitantes originales y constructor único conservan identidad y función")
 	verificar(ciudad.get_node("PlazaDeTalleres/Herreria").get_child_count()==0,"sin geometría ni colisiones de la herrería anterior")
 	var nombres := ["BordesClausurados","TerrazasRotas","FrenteProfundo","BocaDeMina","GaleriasDeRescate","CamaraDelRemanente","VetaHerida","NidalHerido"]
 	for i in nombres.size():

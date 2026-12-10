@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_relevo"
+titulo = "Pan para el relevo"
+objetivo = "Raciones distribuidas"
+cantidad = 3
+entregar_a = "la tabernera de Riscabruna"
+oferta = "Prepará el relevo con la tabernera. Llevá las raciones ya preparadas al registro, a cuidados y al punto de trabajo."
+indicacion = "Prepará el relevo con la tabernera. Llevá las raciones ya preparadas al registro, a cuidados y al punto de trabajo."
+clave_de_conteo = &"obra_relevo"
+peso_experiencia = 0.5
+cierre = "La cuadrilla reconoce el trabajo realizado. Consultá el tablón para ver la siguiente tarea."
+requisitos = Array[StringName]([&"riscabruna_almacenes"])
+contacto_previo = "la tabernera de Riscabruna"
+detalle_previo = "Prepará el relevo con la tabernera. Llevá las raciones ya preparadas al registro, a cuidados y al punto de trabajo."
+indicaciones_por_paso = PackedStringArray("Repartí raciones en registro, cuidados y cobertizo.", "Llevá las dos raciones pendientes.", "Llevá la última ración señalada.")

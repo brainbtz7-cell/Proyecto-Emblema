@@ -185,6 +185,10 @@ func _hablar_vecino(_quien: Jugador) -> void:
 
 
 func _hablar_lider(_quien: Jugador) -> void:
+	if Encargos.estado_de(ROSTRO)==Encargos.Estado.COMPLETADO:
+		await Interfaz.dialogo.decir(_lider.nombre,"Recibimos las pruebas y reconocimos el engaño. La confianza con Junco necesita hechos; voy a responder por mi pueblo, no a esconderme detrás de otra acusación.")
+		Interfaz.dialogo.cerrar()
+		return
 	await _ofrecer(_lider.nombre, ROSTRO, "", "Gracias. Albor y Puerto Junco pueden volver a comerciar.")
 
 

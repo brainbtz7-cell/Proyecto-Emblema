@@ -10,7 +10,9 @@ indicacion = "Examiná el anclaje roto y las marcas de excavación en la Veta, y
 clave_de_conteo = &"prueba_del_nidal"
 cantidad = 3
 entregar_a = "el jefe de Riscabruna"
-requisitos = Array[StringName]([&"riscabruna_remanente"])
+requisitos = Array[StringName]([&"riscabruna_remanente",&"riscabruna_cobros"])
 
 contacto_previo = "el jefe de Riscabruna"
 detalle_previo = "Seguí los indicios de la Veta y el Nidal. Necesitamos completar las tres pruebas antes de sacar conclusiones."
+
+peso_experiencia = 0.5

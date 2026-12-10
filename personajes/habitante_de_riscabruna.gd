@@ -17,5 +17,5 @@ func _al_hablar(jugador: Jugador) -> void:
 		return
 	if Interfaz.ocupada(): return
 	if girar_al_hablar: _mirar_a(jugador.global_position)
-	await Interfaz.dialogo.decir(nombre,conversacion)
+	await Interfaz.dialogo.decir(nombre,reaccion_actual() if not reaccion_actual().is_empty() else conversacion)
 	Interfaz.dialogo.cerrar()

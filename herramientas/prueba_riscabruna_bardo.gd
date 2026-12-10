@@ -120,6 +120,10 @@ func correr() -> void:
 	await cruzar(acceso,acceso.global_position+Vector3(5,.15,0),ciudad.etapas[0])
 	verificar(gestor.estado_de(MONTANA)==3,"llegada constata el objetivo existente")
 	verificar(not bardo.visible and not bardo.get_node("Interactuable").disponible,"el Bardo permanece en el HUD al cruzar")
+	# Este ensayo mide pasos y canciones; prepara la apertura histórica de la ciudad.
+	ciudad.get_node("Reconstruccion").apertura_historica=true
+	ciudad.get_node("Reconstruccion").escenas.assign(["aviso","llegada","plan","convocar","cierre"])
+	ciudad.get_node("Reconstruccion")._actualizar()
 	var paso := ciudad.etapas[0].get_node("PasoOeste") as Node3D
 	await cruzar(paso,paso.global_position-Vector3(0,-.15,3),ciudad.etapas[1])
 	paso = ciudad.etapas[1].get_node("PasoEste") as Node3D

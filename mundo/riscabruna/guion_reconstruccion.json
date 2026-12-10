@@ -1,0 +1,49 @@
+{
+  "estado": "Guion provisional basado en la dirección y escenas aprobadas; editable sin cambiar objetivos ni premios.",
+  "llegada": [
+    [
+      "La Voz",
+      "Acércate. Todavía le duele lo que otros han empezado a aceptar."
+    ],
+    [
+      "constructor",
+      "Veo sus marcas de trabajo y las familias esperando. Tengo un plano, pero no sé cómo pedirles otra vez que confíen."
+    ],
+    [
+      "Portavoz",
+      "Empecemos por mirar los daños juntos. Después veremos a quién llamar."
+    ]
+  ],
+  "plan": [
+    [
+      "constructor",
+      "Examinamos la cuerda, el borde y los anclajes. Voy a presentar una alternativa al jefe y contrastar lo que necesita cada oficio."
+    ],
+    [
+      "La Voz",
+      "No le pidas que cargue con todos. Ayúdalo a llamarlos."
+    ]
+  ],
+  "convocar": [
+    [
+      "constructor",
+      "El almacén, cuidados y el taller ya tienen una tarea. Mientras reunís protección y minerales, voy a trabajar con los oficios. Las raciones y los relevos también sostienen esta obra."
+    ]
+  ],
+  "cierre": [
+    [
+      "constructor",
+      "Los registros, los rescates y el nidal nos obligan a responder. «Yo hago una gran obra». — Nehemías 6:3. Y esta obra no termina escondiendo lo que hicimos mal."
+    ],
+    [
+      "La Voz",
+      "Ahora sabe que levantar a un pueblo también es aprender a caminar con otros."
+    ]
+  ],
+  "aviso": [
+    [
+      "La Voz",
+      "En el registro hay alguien que mira los daños sin animarse todavía a actuar. Acercate al Maestro de obras y escuchalo."
+    ]
+  ]
+}

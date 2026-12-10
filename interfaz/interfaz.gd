@@ -19,6 +19,8 @@ const BOTONES_MANDO := {
 }
 const NOMBRES_TECLAS := {KEY_ESCAPE: "Esc", KEY_SPACE: "Espacio", KEY_ENTER: "Enter"}
 
+var _narrativos_hud: PanelContainer
+var _narrativos_texto: Label
 var _companeros_hud: PanelContainer
 var _cancion_hud: Label
 var inventario: InventarioDeExploracion
@@ -559,12 +561,32 @@ func _crear_companeros_hud() -> void:
 	_cancion_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(_cancion_hud)
 	_companeros_hud.hide()
+	_narrativos_hud = PanelContainer.new()
+	_narrativos_hud.name = "CompaniaNarrativaHUD"
+	_narrativos_hud.theme = preload("res://interfaz/tema.tres")
+	_narrativos_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_narrativos_hud)
+	_narrativos_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_narrativos_hud.offset_left = -232
+	_narrativos_hud.offset_right = -20
+	_narrativos_hud.offset_top = 330
+	_narrativos_texto = Label.new()
+	_narrativos_texto.add_theme_font_size_override("font_size",14)
+	_narrativos_hud.add_child(_narrativos_texto)
+	_narrativos_hud.hide()
 
 func _actualizar_companeros_hud() -> void:
 	if _companeros_hud==null:return
 	_companeros_hud.hide()
+	_narrativos_hud.hide()
 	if not _explorando and not combate.visible:return
 	if _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible:return
+	for vecino: Node in get_tree().get_nodes_in_group("companeros_narrativos"):
+		if not vecino.get("unido"):continue
+		_narrativos_texto.text = vecino.nombre+" · Tab\nCompañero de viaje"
+		var hay_bardo := get_tree().get_nodes_in_group("acompanantes").any(func(c: Node) -> bool:return c.get("unido")==true)
+		_narrativos_hud.position.y = (maxf(244,_notificacion.position.y+_notificacion.size.y+12) if _notificacion.visible else 244)+(82 if hay_bardo else 0)
+		_narrativos_hud.show()
 	for companero: Node in get_tree().get_nodes_in_group("acompanantes"):
 		if not companero.get("unido"):continue
 		_companeros_hud.position.y = maxf(244,_notificacion.position.y+_notificacion.size.y+12) if _notificacion.visible else 244

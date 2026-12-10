@@ -15,3 +15,5 @@ requisitos = Array[StringName]([&"riscabruna_ecos"])
 contacto_previo = "el remanente caprino"
 detalle_previo = "Escuchá lo que ocurrió y examiná las pruebas antes de decidir cómo responder."
 oculto_hasta_iniciar = true
+
+peso_experiencia = 0.5

@@ -25,6 +25,9 @@ func _ready() -> void:
 	$Bardo.apariciones = apariciones
 	$Bardo.add_child(apariciones)
 	super._ready()
+	var reacciones := preload("res://mundo/salbruma/reacciones_de_los_pueblos.gd").new()
+	reacciones.name = "ReaccionesDeLosPueblos"
+	add_child(reacciones)
 
 func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 	var version := int(nodos.get("Geografia",{}).get("revision",0))

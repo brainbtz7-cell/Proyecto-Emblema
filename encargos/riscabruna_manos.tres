@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_manos"
+titulo = "Manos que sostienen"
+objetivo = "Trabajos coordinados"
+cantidad = 3
+entregar_a = "el artesano de Riscabruna"
+oferta = "Ayudá al artesano a distribuir cuero, lino y lana en los tres puestos señalados. El constructor coordina a los oficios."
+indicacion = "Ayudá al artesano a distribuir cuero, lino y lana en los tres puestos señalados. El constructor coordina a los oficios."
+clave_de_conteo = &"obra_manos"
+peso_experiencia = 0.5
+cierre = "La cuadrilla reconoce el trabajo realizado. Consultá el tablón para ver la siguiente tarea."
+requisitos = Array[StringName]([&"riscabruna_almacenes"])
+contacto_previo = "el artesano de Riscabruna"
+detalle_previo = "Ayudá al artesano a distribuir cuero, lino y lana en los tres puestos señalados. El constructor coordina a los oficios."
+indicaciones_por_paso = PackedStringArray("Coordiná cuero en herrería, lino en depósito y lana en artesano.", "Completá los dos trabajos señalados.", "Terminá el último trabajo señalado.")

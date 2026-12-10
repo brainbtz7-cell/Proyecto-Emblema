@@ -141,7 +141,7 @@ func _agregar_encargo(encargo: Encargo) -> void:
 	match estado:
 		Encargos.Estado.ACTIVO:
 			resumen.text = "%s  ·  %d/%d" % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad]
-			nota = encargo.indicacion_para(Encargos.avance_de(encargo))
+			nota = Encargos.siguiente_paso(encargo)
 		Encargos.Estado.CUMPLIDO:
 			resumen.text = "Objetivo cumplido  ·  "+encargo.texto_de_entrega()
 			resumen.theme_type_variation = &"Confirmado"
@@ -253,6 +253,13 @@ func _actualizar_companeros() -> void:
 			boton.pressed.connect(_cambiar_cancion.bind(companero,id))
 			_companeros.add_child(boton)
 			_companeros.add_child(_rotulo(companero.canciones.descripcion_de(id),&"Secundario"))
+	for companero: Node in get_tree().get_nodes_in_group("companeros_narrativos"):
+		if not companero.get("unido"):continue
+		encontrados=true
+		_companeros.add_child(_rotulo(companero.nombre,&"Enfasis"))
+		_companeros.add_child(_rotulo("Ayudó a reconstruir Riscabruna y ahora comparte tu camino.",&"Secundario"))
+	for obra: Node in get_tree().get_nodes_in_group("companeros_narrativos"):
+		if obra.respaldo>=0:_companeros.add_child(_rotulo("Riscabruna: respaldaste públicamente el reclamo." if obra.respaldo==0 else "Riscabruna: pediste aplazar el reclamo. El constructor se queda con su pueblo.",&"Secundario"))
 	if not encontrados:_companeros.add_child(_rotulo("Todavía no se unió ningún compañero.",&"Secundario"))
 
 func _cambiar_cancion(companero: Node,id: StringName) -> void:

@@ -81,6 +81,9 @@ func _ready() -> void:
 		distrito.add_child(tablero)
 
 	_conectar_canteras()
+	var reconstruccion := preload("res://mundo/riscabruna/reconstruccion_de_la_ciudad.gd").new()
+	reconstruccion.name = "Reconstruccion"
+	add_child(reconstruccion)
 
 func _trasladar_habitantes() -> void:
 	var edificios: Dictionary = etapas[0].edificios

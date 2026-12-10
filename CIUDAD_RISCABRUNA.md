@@ -1,5 +1,7 @@
 # Riscabruna · Ciudad integrada en la aventura
 
+**Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
+
 09/12/2026. Por pedido del creador: construir la ciudad sobre el plano aceptado, revisando cada edificio en lugar de distribuir solo las tres fachadas de muestra. Arquitectura romana adaptada, acabado 3D actual y cuatro revoques coherentes.
 
 ## Abrir y recorrer

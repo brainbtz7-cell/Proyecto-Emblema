@@ -11,8 +11,10 @@ indicacion = "Atravesá Canteras hasta Frente profundo. La entrada a Galerías e
 clave_de_conteo = &"obrero_de_galerias"
 cantidad = 3
 entregar_a = "el jefe de Riscabruna"
-requisitos = Array[StringName]([&"riscabruna_cazadores",&"riscabruna_minerales"])
+requisitos = Array[StringName]([&"riscabruna_union"])
 recompensas_consumibles = Array[Resource]([ExtResource("curativo")])
 
 contacto_previo = "el jefe de Riscabruna"
 detalle_previo = "Son tres obreros atrapados. Seguí las marcas de trabajo desde Frente profundo hacia las Galerías y ayudalos a salir."
+
+peso_experiencia = 0.5

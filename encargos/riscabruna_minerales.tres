@@ -13,3 +13,5 @@ mostrar_objetos_en_inventario = true
 entregar_a = "el jefe de Riscabruna"
 requisitos = Array[StringName]([&"riscabruna_mandamas"])
 recompensa_monedas = 10
+
+peso_experiencia = 0.5

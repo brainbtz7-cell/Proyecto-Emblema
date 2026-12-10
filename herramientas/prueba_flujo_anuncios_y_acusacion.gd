@@ -93,7 +93,7 @@ func correr() -> void:
 		if defensa.get_node("ObjetivoPendiente").visible:senales+=1
 	verificar(senales==3,"tres defensas pendientes con exclamación amarilla")
 	var seguimiento: Control = interfaz.get_node("Seguimiento")
-	verificar(gestor.en_curso().size()==2 and seguimiento.get_node("Columna/OtrosEncargosActivos").get_child_count()==1,"las dos misiones activas se muestran en HUD")
+	verificar(gestor.en_curso().size()==2 and seguimiento.get_node("Columna/OtrosEncargosActivos").get_children().filter(func(n: Node) -> bool:return n is VBoxContainer).size()==1,"las dos misiones activas se muestran en HUD")
 	var defensa: Node3D = get_nodes_in_group("defensas_de_junco")[0]
 	defensa._levantar(jugador)
 	verificar(not defensa.get_node("ObjetivoPendiente").visible and gestor.avance_de(DEFENSAS)==1,"levantar valla retira solo su marcador")

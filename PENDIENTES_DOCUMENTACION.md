@@ -1,5 +1,7 @@
 # Proyecto Emblema — pendientes contrastados con el juego
 
+**Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
+
 Actualizado: 2026-12-02 (reconocimiento y ramal del Bastión; otras filas conservan sus auditorías indicadas). Implementación revisada: Godot 4.7.2, rama codex/revision-github-2026-11-22, carpeta EmblemaGodot-Revision.
 
 Este es el tablero de continuidad. “Definido” significa que hay diseño suficiente para implementar; “parcial” significa que existe una versión incompleta o provisional; “decisión” requiere definición del creador. Un pendiente documentado no autoriza a inventar sus cifras, recompensas, identidades o arte. No significa que todo este tablero se vaya a implementar en una sola entrega.

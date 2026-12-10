@@ -114,6 +114,8 @@ func correr() -> void:
 	var despues: int = jugador.consumibles.cantidad(id_curativo)
 	jugador._recuperar_recompensas_de_encargos()
 	verificar(jugador.consumibles.cantidad(id_curativo)==despues,"curativo de encargo no se duplica")
+	# Fixture de las tareas urbanas: el recorrido nuevo se prueba en prueba_coherencia_regional.
+	preparar_obra_urbana(["almacenes","relevo","manos","union"])
 	var entrada := ciudad.get_node("FrenteProfundo/HaciaGalerias")
 	verificar(gestor.puede_aceptar(ECOS) and not entrada._zona.disponible,"Galerías espera aceptar el rescate")
 	gestor.aceptar(ECOS)
@@ -156,3 +158,12 @@ func correr() -> void:
 	verificar(gestor.estado_de(ECOS)==gestor.Estado.COMPLETADO and jugador.consumibles.cantidad(id_curativo)==despues+1,"entrega del rescate concede un curativo único")
 	print("ENCARGOS_RISCABRUNA: ",total," comprobaciones, ",fallos," fallos")
 	quit(1 if fallos else 0)
+
+func preparar_obra_urbana(ids: Array[String]) -> void:
+	var datos: Dictionary=gestor.a_diccionario()
+	for id: String in ids:
+		var e: Encargo=load("res://encargos/riscabruna_%s.tres"%id)
+		if not gestor.iniciada(e):datos.encargos.append({"id":str(e.id),"estado":3,"avance":e.cantidad})
+	gestor.desde_diccionario(datos)
+	var obra: Node3D=current_scene.get_node("Riscabruna/Reconstruccion")
+	obra.escenas.assign(["aviso","llegada","plan","convocar","cierre"])

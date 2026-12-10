@@ -1,5 +1,7 @@
 # Cierre jugable de Salbruma
 
+**Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
+
 ## Estado al 07/12/2026
 
 El creador confirmó la ficha del Desgarracarnes, la secuencia de los siete encargos y las pruebas del Nidal anteriores a la cumbre. La vía pacífica está integrada hasta la entrega de la verdad y el anuncio de la tercera dorada. Se probó la caza real de cinco Desgarracarnes. Comercio del remanente y defensor físico esperan sus definiciones. ENCARGOS_RISCABRUNA.md distingue el auxilio provisional, las interacciones reales y los estados preparados de ensayo.

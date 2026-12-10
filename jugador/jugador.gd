@@ -321,7 +321,7 @@ func _al_cambiar_progreso() -> void:
 
 func _al_hito_de_experiencia(encargo: Encargo, estado: int) -> void:
 	if estado == Encargos.Estado.COMPLETADO:
-		progreso.por_encargo(encargo.nivel_objetivo_de_zona, encargo.titulo)
+		progreso.por_encargo(encargo.nivel_objetivo_de_zona, encargo.titulo, encargo.peso_experiencia)
 		_recibir_recompensas_de_encargo(encargo,true)
 
 func _recibir_recompensas_de_encargo(encargo: Encargo, avisar: bool) -> bool:

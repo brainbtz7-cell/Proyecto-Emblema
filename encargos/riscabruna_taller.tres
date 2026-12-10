@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_taller"
+titulo = "El taller sigue abierto"
+objetivo = "Herramientas recuperadas"
+cantidad = 3
+entregar_a = "el artesano de Riscabruna"
+oferta = "Recuperá las tres herramientas de la carga en las rampas y el patio de anclajes. El constructor delega el trabajo mientras el jefe prepara la reunión."
+indicacion = "Recuperá las tres herramientas de la carga en las rampas y el patio de anclajes. El constructor delega el trabajo mientras el jefe prepara la reunión."
+clave_de_conteo = &"obra_taller"
+peso_experiencia = 0.5
+cierre = "La cuadrilla reconoce el trabajo realizado. Consultá el tablón para ver la siguiente tarea."
+requisitos = Array[StringName]([&"riscabruna_nidal"])
+contacto_previo = "el artesano de Riscabruna"
+detalle_previo = "Recuperá las tres herramientas de la carga en las rampas y el patio de anclajes. El constructor delega el trabajo mientras el jefe prepara la reunión."
+indicaciones_por_paso = PackedStringArray("Recuperá herramientas de almacén, rampa y anclajes.", "Recuperá las dos cargas señaladas.", "Recuperá el último paquete señalado.")

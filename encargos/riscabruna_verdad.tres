@@ -10,9 +10,11 @@ indicacion = "Volvé a hablar con el jefe de Riscabruna para presentar las tres 
 clave_de_conteo = &"verdad_de_la_mina"
 cantidad = 1
 entregar_a = "el jefe de Riscabruna"
-requisitos = Array[StringName]([&"riscabruna_nidal"])
+requisitos = Array[StringName]([&"riscabruna_ecos",&"riscabruna_regreso",&"riscabruna_remanente",&"riscabruna_cobros",&"riscabruna_nidal",&"riscabruna_taller"])
 cierre = "La expansión de la mina invadió el nidal. El jefe acepta la responsabilidad, detiene las represalias y se compromete a guiar el ascenso."
 
 contacto_previo = "el jefe de Riscabruna"
 detalle_previo = "Presentá las pruebas reunidas para resolver la crisis minera."
 cierre_en_conversacion = true
+
+peso_experiencia = 0.5

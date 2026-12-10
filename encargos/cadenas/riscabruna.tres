@@ -3,4 +3,4 @@
 [resource]
 script = ExtResource("script")
 nombre = "Riscabruna"
-encargos = Array[StringName]([&"riscabruna_mandamas",&"riscabruna_cazadores",&"riscabruna_minerales",&"riscabruna_ecos",&"riscabruna_remanente",&"riscabruna_nidal",&"riscabruna_verdad"])
+encargos = Array[StringName]([&"riscabruna_mandamas",&"riscabruna_almacenes",&"riscabruna_cazadores",&"riscabruna_minerales",&"riscabruna_relevo",&"riscabruna_manos",&"riscabruna_union",&"riscabruna_ecos",&"riscabruna_regreso",&"riscabruna_remanente",&"riscabruna_cobros",&"riscabruna_nidal",&"riscabruna_taller",&"riscabruna_verdad"])

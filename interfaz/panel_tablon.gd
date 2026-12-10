@@ -4,6 +4,7 @@ signal cerrar
 var tablon: Node3D
 var lista: ItemList
 var detalle: Label
+var _detalle_scroll: ScrollContainer
 var accion: Button
 var _grupo_pendientes: Button
 var _grupo_completados: Button
@@ -44,6 +45,8 @@ func _ready() -> void:
 	columna.add_child(lista)
 	lista.item_selected.connect(_seleccionar)
 	var scroll := ScrollContainer.new()
+	_detalle_scroll=scroll
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(820,190)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columna.add_child(scroll)
@@ -95,6 +98,7 @@ func actualizar() -> void:
 	_describir()
 
 func _seleccionar(indice: int) -> void:
+	_detalle_scroll.scroll_vertical=0
 	_seleccion = indice
 	_describir()
 
@@ -106,17 +110,17 @@ func _describir() -> void:
 		return
 	var encargo := _publicaciones[_seleccion]
 	var estado: int = Encargos.estado_de(encargo)
-	detalle.text = encargo.titulo+"\n\n"+encargo.oferta+"\n\nSolicitante: "+encargo.entregar_a+"\nEntrega: "+("tablón del pueblo" if encargo.entrega_en_tablon else encargo.entregar_a)
+	detalle.text = encargo.titulo+"\n\nSolicitante: "+encargo.entregar_a+"\nEntrega: "+("tablón del pueblo" if encargo.entrega_en_tablon else encargo.entregar_a)
 	if estado==Encargos.Estado.DISPONIBLE:
 		var previo := not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo
-		detalle.text += "\n\n"+("Antes de partir, hablá con %s."%encargo.contacto_previo if previo else encargo.indicacion)
+		detalle.text += "\n\n"+("Antes de partir, hablá con %s."%encargo.contacto_previo if previo else encargo.indicacion)+"\n\n"+encargo.oferta
 		accion.text = "Hablar con %s"%encargo.contacto_previo if previo else "Aceptar encargo"
 		accion.disabled = encargo.inicio_en_evento or Encargos.consulta_pendiente(encargo)
 	elif estado==Encargos.Estado.COMPLETADO:
-		detalle.text += "\n\nEntregado. "+encargo.cierre
+		detalle.text += "\n\nEntregado. "+encargo.cierre+"\n\n"+encargo.oferta
 		accion.text = "Entregado"
 	else:
-		detalle.text += "\n\n%s · %d/%d\n%s"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad,encargo.indicacion_para(Encargos.avance_de(encargo))]
+		detalle.text += "\n\n%s · %d/%d\n%s"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad,Encargos.siguiente_paso(encargo)]+"\n\n"+encargo.oferta
 		accion.text = "Entregar en el tablón" if estado==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"]) else encargo.texto_de_entrega() if estado==Encargos.Estado.CUMPLIDO else "En curso"
 		accion.disabled = not (estado==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"]))
 
@@ -132,5 +136,6 @@ func _activar() -> void:
 
 func mostrar_grupo(completados: bool) -> void:
 	_mostrar_completados = completados
+	_detalle_scroll.scroll_vertical=0
 	_seleccion = 0
 	actualizar()

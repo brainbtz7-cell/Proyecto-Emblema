@@ -1,6 +1,6 @@
 class_name Seguimiento
 extends PanelContainer
-## Deja a la vista el siguiente paso. El diario muestra todos los encargos.
+## Todos los encargos activos permanecen visibles, con prioridad de la región actual.
 ##
 ## Estilo minimalista: el nombre del lugar no vive acá (aparece en un cartel al
 ## entrar) y la indicación se ve unos segundos cada vez que cambia. Si no queda
@@ -64,12 +64,14 @@ func establecer_ubicacion(nombre: String, primer_paso: String) -> void:
 func _actualizar() -> void:
 	var abiertos := Encargos.en_curso()
 	var elegido: Encargo
-	for encargo in abiertos:
-		if Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO:
+	var ordenados: Array[Encargo] = abiertos.duplicate()
+	ordenados.sort_custom(func(a: Encargo,b: Encargo) -> bool:return _prioridad(a)<_prioridad(b))
+	for encargo in ordenados:
+		if _prioridad(encargo)==0 and Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO:
 			elegido = encargo
 			break
 		# Las misiones de La Voz son de largo plazo: el encargo local va primero.
-		if elegido == null or (elegido.de_la_voz and not encargo.de_la_voz):
+		if elegido == null:
 			elegido = encargo
 	_titulo.visible = elegido != null
 	_objetivo.visible = elegido != null
@@ -77,8 +79,17 @@ func _actualizar() -> void:
 	for hijo in _adicionales.get_children():
 		_adicionales.remove_child(hijo)
 		hijo.queue_free()
-	for encargo: Encargo in abiertos:
+	var grupo := ""
+	for encargo: Encargo in ordenados:
 		if encargo==elegido:continue
+		var region := Encargos.region_de(encargo)
+		if region!=grupo:
+			var cabecera := Label.new()
+			cabecera.text = region
+			cabecera.add_theme_font_size_override("font_size",13)
+			cabecera.theme_type_variation = &"Secundario"
+			_adicionales.add_child(cabecera)
+			grupo=region
 		_agregar_fila(encargo)
 	_otros.text = "+%d en el diario" % (abiertos.size() - 1)
 	theme_type_variation = &"PanelSeguimientoDeLaVoz" if elegido and elegido.de_la_voz else &"PanelSeguimiento"
@@ -95,7 +106,7 @@ func _actualizar() -> void:
 		_progreso.value = Encargos.avance_de(elegido)
 		_progreso.theme_type_variation = &"ProgresoDeLaVoz" if elegido.de_la_voz else &"ProgressBar"
 		_progreso.visible = not cumplido
-		indicacion = "" if cumplido else elegido.indicacion_para(Encargos.avance_de(elegido))
+		indicacion = "" if cumplido else Encargos.siguiente_paso_hud(elegido)
 	else:
 		_objetivo.text = ""
 		_progreso.hide()
@@ -151,6 +162,11 @@ func _agregar_fila(encargo: Encargo) -> void:
 	var objetivo := Label.new()
 	objetivo.add_theme_font_size_override("font_size",14)
 	objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	objetivo.text = encargo.texto_de_entrega() if Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO else "%s · %d/%d"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad]
+	objetivo.text = encargo.texto_de_entrega() if Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO else "%s · %d/%d\n%s"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad,Encargos.siguiente_paso_hud(encargo)]
 	fila.add_child(objetivo)
 	_adicionales.add_child(fila)
+
+func _prioridad(encargo: Encargo) -> int:
+	if encargo.de_la_voz:return 2
+	var region := Encargos.region_de(encargo).to_lower().replace("puerto ","")
+	return 0 if _ubicacion.text.to_lower().contains(region) else 1

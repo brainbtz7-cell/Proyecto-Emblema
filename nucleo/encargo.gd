@@ -9,6 +9,8 @@ extends Resource
 @export var id: StringName
 ## Salbruma apunta al nivel 3. Al alcanzarlo, sus encargos pasan de 6 % a 1 %.
 @export var nivel_objetivo_de_zona := 3
+## Peso de EXP: permite ampliar una cadena sin duplicar su presupuesto de progresión.
+@export_range(0,2,.05) var peso_experiencia := 1.0
 ## El avance representa objetos llevados y entregados, no derrotas ni pasos narrativos.
 @export var mostrar_objetos_en_inventario := false
 ## Nombre con el que aparece en pantalla.

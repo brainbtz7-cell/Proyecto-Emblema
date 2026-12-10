@@ -1,0 +1,121 @@
+[
+  [
+    "almacenes",
+    "deposito",
+    "A01",
+    "Registro del almacén",
+    "El constructor compara la carga con su plano: hay materiales, pero todavía no están distribuidos entre los oficios."
+  ],
+  [
+    "almacenes",
+    "cuidados",
+    "A04",
+    "Necesidades de cuidados",
+    "El puesto necesita telas y una vía libre para recibir a los obreros. El constructor reserva un lugar para ellos."
+  ],
+  [
+    "almacenes",
+    "herreria",
+    "A06",
+    "Necesidades de taller",
+    "El herrero señala qué refuerzos puede preparar con los minerales. El constructor marca los puntos de uso en su plano."
+  ],
+  [
+    "relevo",
+    "registro",
+    "A02",
+    "Raciones del registro",
+    "La tabernera ya separó estas raciones. Entregás el paquete al primer relevo; la cuadrilla puede comer sin abandonar su puesto."
+  ],
+  [
+    "relevo",
+    "cuidados",
+    "A04",
+    "Raciones de cuidados",
+    "Las raciones llegan al puesto de cuidados. Quienes esperan a sus familias ya no tienen que abandonar el lugar para buscar comida."
+  ],
+  [
+    "relevo",
+    "obra",
+    "A13",
+    "Raciones de la cuadrilla",
+    "La cuadrilla recibe su parte. El constructor dispone relevos para que nadie trabaje exhausto."
+  ],
+  [
+    "manos",
+    "cuero",
+    "A06",
+    "Sujeciones de cuero",
+    "El artesano entrega las sujeciones al taller. El constructor reparte las tareas: cada oficio sostiene una parte del paso."
+  ],
+  [
+    "manos",
+    "lino",
+    "A08",
+    "Paños de lino",
+    "Los paños preparados quedan en el depósito, listos para cuidados. La gente de cuidados ya sabe dónde encontrarlos."
+  ],
+  [
+    "manos",
+    "lana",
+    "A07",
+    "Protecciones de lana",
+    "El artesano termina las protecciones de la cuadrilla. Los vecinos se suman al trabajo, no a una escolta de combate."
+  ],
+  [
+    "regreso",
+    "cuidados",
+    "A04",
+    "Recepción de cuidados",
+    "Los obreros ya rescatados son atendidos. El constructor coordina el traslado y escucha a quienes los esperaban."
+  ],
+  [
+    "regreso",
+    "familias",
+    "B06",
+    "Reencuentro de las familias",
+    "Las familias reciben a los obreros. Hablan de las herramientas y las raciones que deberán afrontar mientras no puedan trabajar."
+  ],
+  [
+    "regreso",
+    "registro",
+    "B13",
+    "Registro de regreso",
+    "El constructor pide dejar constancia de los regresos y de la ayuda necesaria. Abrir una calle no resolvió todas las heridas."
+  ],
+  [
+    "cobros",
+    "herramientas",
+    "B02",
+    "Registro de herramientas",
+    "El registro incluye herramientas que las familias no pudieron usar durante la paralización. Llevás el documento a la reunión para pedir una revisión."
+  ],
+  [
+    "cobros",
+    "raciones",
+    "B13",
+    "Registro de raciones",
+    "Las cuentas de raciones no distinguen a quienes siguieron atrapados. El constructor pide revisarlas con las familias presentes."
+  ],
+  [
+    "taller",
+    "carga",
+    "B11",
+    "Herramientas de la carga",
+    "Recuperás las herramientas que quedaron en la carga. El almacén registra la devolución."
+  ],
+  [
+    "taller",
+    "rampa",
+    "B14",
+    "Herramientas de la rampa",
+    "Recuperás el segundo paquete sin cerrar la rampa. Los vecinos pueden continuar trabajando."
+  ],
+  [
+    "taller",
+    "anclajes",
+    "B05",
+    "Herramientas de anclajes",
+    "Entregás el último paquete al patio. El constructor confía el taller a los oficios mientras prepara la presentación de pruebas."
+  ]
+]

@@ -1,5 +1,14 @@
 # Estado del frente Godot
 
+## Coherencia y Riscabruna de catorce encargos · cierre 10/12/2026
+
+Por autorización del creador, integrados los seis frentes: reacciones por hitos en Junco/Albor y oficios caprinos; siguiente paso compartido y HUD de todos los activos agrupado por región; presentación común de diálogo/La Voz; medición de desgaste de seis variantes; Riscabruna con catorce encargos, apertura tras M7, cuadrilla, familias, constructor protagonista y decisión pública con compañía narrativa. Los siete recursos históricos, premios y vías mineras se conservan. Figura/nombre por oficio y guion nuevos provisionales, sin kit de combate inventado. Consulta adicional sobre ruptura por hostilidad pendiente; condición desactivada.
+
+Partidas antiguas conservan accesos, entregas, EXP y premios. Los encargos nuevos no se completan retroactivamente; cada entrega local pesa media recompensa de EXP para mantener el presupuesto de los siete anteriores. Guía COHERENCIA_Y_RISCABRUNA_14.md, escenas/puestos en JSON editable y diez capturas de aventura. Sin depurador/editor visible, modelos aprobados reemplazados, assets externos, Documento Maestro o remoto alterados. La cumbre/Serrabeak/Tableta siguen fuera de este pase.
+
+Comprobaciones finales: recorrido urbano 125/125; decisión pública/invitación/Escape 6/6; migración y puestos 52/52; integración de ciudad 81/81; caza/rescates mineros 58/58; tablones/acusación/huida 40/40. Total: 362 comprobaciones sin fallos. Investigación completa de Albor, movimiento/cámara/agua y encargo base completados; ENCARGO_V2_FINAL true. Importación y menú habituales sin errores de scripts/recursos. Diez capturas reales fuera de pantalla y medición de 69.599 combates registradas. Las cifras de desgaste no son pruebas manuales de todas las configuraciones.
+
+
 ## Flujo de encargos y acusación del Profeta · 09/12/2026
 
 Aplicadas las nueve correcciones del creador: Poción de curación con ID/efecto intactos; pescador orienta al tablón y ambos pedidos se aceptan/entregan allí, con premios únicos. Bardo del bosque espera la primera entrega efectiva. Contactos específicos, tablón con exclamación solo por ofertas aún sin tomar, señales amarillas de acopios pendientes, grupos de pendientes/historial y todos los activos en HUD.

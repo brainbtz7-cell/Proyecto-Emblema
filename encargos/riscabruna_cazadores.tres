@@ -14,3 +14,5 @@ mostrar_objetos_en_inventario = true
 entregar_a = "la vecina de Riscabruna"
 requisitos = Array[StringName]([&"riscabruna_mandamas"])
 recompensas_consumibles = Array[Resource]([ExtResource("curativo")])
+
+peso_experiencia = 0.5

@@ -17,6 +17,9 @@ extends StaticBody3D
 ## Texto de orientación para personajes cuyos pedidos se gestionan completamente en el tablón.
 @export_multiline var orientacion_al_tablon := ""
 
+## Reacciones por hitos, de mayor a menor prioridad. Datos de presentación, sin premios.
+@export var reacciones: Array[Dictionary] = []
+
 var _accion_base := ""
 var _altura_del_globo := 0.0
 var _tiempo := 0.0
@@ -67,8 +70,9 @@ func _actualizar() -> void:
 		mostrar_conversacion(true)
 		return
 	var encargo := _encargo_actual()
-	_zona.disponible = visible and encargo != null
+	_zona.disponible = visible and (encargo != null or not reaccion_actual().is_empty())
 	mostrar_marca(encargo)
+	if encargo==null and not reaccion_actual().is_empty():mostrar_conversacion(true)
 	var estado: int = Encargos.estado_de(encargo) if encargo != null else Encargos.Estado.BLOQUEADO
 	_zona.accion = "Entregar · " + nombre if estado == Encargos.Estado.CUMPLIDO else (_accion_base + " · " + nombre if _accion_base == "Hablar" else _accion_base)
 
@@ -92,11 +96,15 @@ func establecer_presencia(presente: bool) -> void:
 func _al_hablar(jugador: Jugador) -> void:
 	if not orientacion_al_tablon.is_empty():
 		if girar_al_hablar:_mirar_a(jugador.global_position)
-		await Interfaz.dialogo.decir(nombre,orientacion_al_tablon)
+		await Interfaz.dialogo.decir(nombre,reaccion_actual() if not reaccion_actual().is_empty() else orientacion_al_tablon)
 		Interfaz.dialogo.cerrar()
 		return
 	var encargo := _encargo_actual()
 	if encargo == null:
+		if not reaccion_actual().is_empty():
+			if girar_al_hablar:_mirar_a(jugador.global_position)
+			await Interfaz.dialogo.decir(nombre,reaccion_actual())
+			Interfaz.dialogo.cerrar()
 		return
 	if girar_al_hablar:
 		_mirar_a(jugador.global_position)
@@ -110,11 +118,11 @@ func _al_hablar(jugador: Jugador) -> void:
 		return
 	match Encargos.estado_de(encargo):
 		Encargos.Estado.DISPONIBLE:
-			var eleccion: int = await dialogo.preguntar(nombre, encargo.texto_de_oferta(), ["Aceptar", "Ahora no"], 1)
+			var eleccion: int = await dialogo.preguntar(nombre, oferta_con_reaccion(encargo), ["Aceptar", "Ahora no"], 1)
 			if eleccion == 0:
 				Encargos.aceptar(encargo)
 		Encargos.Estado.ACTIVO:
-			await dialogo.decir("", "%s: %d de %d." % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad])
+			await dialogo.decir(nombre, "%s: %d de %d.\n%s" % [encargo.objetivo, Encargos.avance_de(encargo), encargo.cantidad,Encargos.siguiente_paso(encargo)])
 		Encargos.Estado.CUMPLIDO:
 			await _entregar_con_aviso(encargo)
 	dialogo.cerrar()
@@ -150,10 +158,21 @@ func _entregar_con_aviso(encargo: Encargo) -> void:
 	var aviso := "Encargo completado: %s." % encargo.titulo
 	if not encargo.cierre.is_empty():
 		aviso += "\n" + encargo.cierre
-	if not nuevas.is_empty():aviso += "\nNuevos encargos: " + "; ".join(nuevas) + ". Consultá el diario con Tab."
+	if not nuevas.is_empty():aviso += "\nNuevos encargos: " + "; ".join(nuevas) + ". Consultá el tablón del pueblo."
 	elif cadena!=null and not Encargos.cadena_completa(cadena):
 		var disponibles := Encargos.ofertas_de(cadena)
 		if not disponibles.is_empty():
-			aviso += "\nTodavía hay encargos disponibles en %s. Consultá el diario con Tab para saber con quién hablar."%cadena.nombre
+			aviso += "\nTodavía hay encargos disponibles en %s. Consultá el tablón para saber con quién hablar."%cadena.nombre
 		else:aviso += "\nEntregá también los encargos en curso del pueblo para habilitar la siguiente tanda."
 	await Interfaz.dialogo.decir("", aviso)
+
+func reaccion_actual() -> String:
+	for reaccion: Dictionary in reacciones:
+		var recurso := load("res://encargos/%s.tres"%str(reaccion.get("encargo",""))) as Encargo
+		if recurso!=null and Encargos.estado_de(recurso)>=int(reaccion.get("estado",Encargos.Estado.COMPLETADO)):
+			return str(reaccion.get("texto",""))
+	return ""
+
+func oferta_con_reaccion(encargo: Encargo) -> String:
+	var reaccion := reaccion_actual()
+	return (reaccion+"\n\n" if not reaccion.is_empty() else "")+encargo.texto_de_oferta()

@@ -34,8 +34,8 @@ func por_combate(nivel_rival: int, repetible: bool, anomalo: bool, clave: String
 		cantidad *= reglas.anomalo
 	return sumar(cantidad, "Victoria")
 
-func por_encargo(nivel_objetivo: int, titulo: String) -> float:
-	return sumar(reglas.encargo_atrasado if nivel >= nivel_objetivo else reglas.encargo_vigente, titulo)
+func por_encargo(nivel_objetivo: int, titulo: String, peso := 1.0) -> float:
+	return sumar((reglas.encargo_atrasado if nivel >= nivel_objetivo else reglas.encargo_vigente)*maxf(0,peso), titulo)
 
 func a_diccionario() -> Dictionary:
 	return {"nivel":nivel, "porcentaje":porcentaje, "victorias":victorias.duplicate()}

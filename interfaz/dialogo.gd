@@ -27,6 +27,10 @@ var cerrado_en := -100000
 
 ## Retratos de viñeta reemplazables por personaje; las demás conversaciones conservan su caja.
 @export var retratos: Dictionary[String,Texture2D] = {"Bardo":preload("res://interfaz/retrato_bardo.tres"),"Bardo viajero":preload("res://interfaz/retrato_bardo.tres"),"Profeta":preload("res://interfaz/retrato_profeta.tres")}
+## Entrada breve de viñeta; nunca avanza el texto o elige respuestas automáticamente.
+@export_range(0,.5,.01) var entrada_de_vineta := .12
+var _banda: Label
+var _entrada: Tween
 var _retrato: TextureRect
 var _escribiendo := false
 var _letras := 0.0
@@ -50,6 +54,12 @@ func _ready() -> void:
 	_retrato.hide()
 	$Caja/Columna.add_child(_retrato)
 	$Caja/Columna.move_child(_retrato,0)
+	_banda = Label.new()
+	_banda.name = "ContextoDeVineta"
+	_banda.add_theme_font_size_override("font_size",14)
+	_banda.theme_type_variation = &"Secundario"
+	$Caja/Columna.add_child(_banda)
+	$Caja/Columna.move_child(_banda,0)
 	visible = false
 	_seguir.pressed.connect(_seguir_dialogo)
 	Interfaz.dispositivo_cambiado.connect(_actualizar_pie)
@@ -151,6 +161,12 @@ func _mostrar(quien: String, texto: String) -> void:
 	_nombre.text = quien
 	_nombre.visible = quien != ""
 	var de_la_voz := quien == NOMBRE_DE_LA_VOZ
+	_banda.text = "Solo vos escuchás esta voz" if de_la_voz else "Conversación" if quien in ["Bardo","Bardo viajero","Maestro de obras"] else ""
+	_banda.visible = not _banda.text.is_empty()
+	if _entrada and _entrada.is_valid():_entrada.kill()
+	_texto.modulate.a = .5 if entrada_de_vineta>0 else 1.0
+	_entrada = create_tween()
+	_entrada.tween_property(_texto,"modulate:a",1.0,entrada_de_vineta)
 	_caja.theme_type_variation = &"PanelDialogoDeLaVoz" if de_la_voz else &"PanelContainer"
 	_nombre.theme_type_variation = &"NombreDeLaVoz" if de_la_voz else &"Nombre"
 	_texto.theme_type_variation = &"TextoDeLaVoz" if de_la_voz else &"Label"

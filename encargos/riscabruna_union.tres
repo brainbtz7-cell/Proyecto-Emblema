@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="script"]
+[resource]
+script = ExtResource("script")
+id = &"riscabruna_union"
+titulo = "Volver a unir la ciudad"
+objetivo = "Maniobra de reapertura"
+cantidad = 3
+entregar_a = "el Maestro de obras"
+oferta = "Revisá la cuerda guía y los apoyos del pasaje. Después acompañá al constructor y a la cuadrilla en la maniobra. No hace falta saltar ni esperar un temporizador."
+indicacion = "Revisá la cuerda guía y los apoyos del pasaje. Después acompañá al constructor y a la cuadrilla en la maniobra. No hace falta saltar ni esperar un temporizador."
+clave_de_conteo = &"obra_union"
+peso_experiencia = 0.5
+cierre = "La cuadrilla reconoce el trabajo realizado. Consultá el tablón para ver la siguiente tarea."
+requisitos = Array[StringName]([&"riscabruna_almacenes",&"riscabruna_cazadores",&"riscabruna_minerales",&"riscabruna_relevo",&"riscabruna_manos"])
+contacto_previo = "el Maestro de obras"
+detalle_previo = "Revisá la cuerda guía y los apoyos del pasaje. Después acompañá al constructor y a la cuadrilla en la maniobra. No hace falta saltar ni esperar un temporizador."
+indicaciones_por_paso = PackedStringArray("Revisá los dos apoyos junto al pasaje del distrito alto.", "Revisá el apoyo pendiente.", "Hablá con el Maestro de obras junto al pasaje.")

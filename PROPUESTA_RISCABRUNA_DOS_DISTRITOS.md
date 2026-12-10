@@ -1,5 +1,7 @@
 # Riscabruna · Dos distritos y catorce misiones
 
+**Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
+
 Propuesta de diseño 0.2 · 09/12/2026 · Dirección narrativa aceptada por el creador; detalles abiertos para revisión. No implementada. Se conserva el estilo gráfico actual; la muestra animé/cómic fue descartada para la aventura.
 
 Plano espacial 0.1 preparado por pedido posterior: [plano general, dos ampliaciones y guía de circulación](PLANO_RISCABRUNA.md). Propone 28 edificios y diez interiores; sus medidas y posiciones todavía se revisan antes de construir la ciudad.
