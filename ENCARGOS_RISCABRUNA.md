@@ -1,5 +1,7 @@
 # Crisis minera de Riscabruna
 
+**Remanente · 10/12/2026:** agresión jugable con defensor provisional confirmado, advertencia anterior a la decisión, pérdida persistente de compañía del Maestro y continuidad de la vía hostil. [Guía vigente](REMANENTE_Y_MAESTRO.md). Los pendientes del defensor indicados en los antecedentes inferiores quedan sustituidos por esta integración; comercio nuevo y arte propio siguen pendientes.
+
 **Actualización posterior · 10/12/2026:** Riscabruna ya integra catorce encargos, M7 y el constructor/La Voz; el HUD, reacciones y presentación también se ajustaron. Estado vigente, migración, datos editables y límites en [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Los apartados siguientes conservan sus auditorías históricas; las indicaciones de siete encargos o distritos siempre abiertos ceden ante esta integración. Cumbre/Serrabeak/Tableta y capacidades propias del constructor siguen pendientes.
 
 **Estado vigente · 09/12/2026:** ciudad nueva integrada en dos distritos con los siete encargos existentes y sus recompensas. Guía de ubicaciones y guardado: [CIUDAD_RISCABRUNA.md](CIUDAD_RISCABRUNA.md). Las descripciones de cuatro sectores de abajo son antecedentes; sus rutas de nodos persisten para conservar identidades, pero ya no construyen la ciudad anterior. El guion de catorce encargos y el cierre entre mitades por M7 siguen pendientes.

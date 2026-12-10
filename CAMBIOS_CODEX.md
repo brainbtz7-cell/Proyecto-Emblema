@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Agresión al remanente y Maestro de obras · 10/12/2026
+
+Confirmados nombre por oficio y ruptura por agredir al remanente. Integrados aviso previo del Maestro, confirmación con No atacar/Escape como alternativa segura, defensor real con ficha provisional aprobada (N2, 14 PV, F10, Ag8, armadura 1, d4), retirada/reintento y victoria única en la arena habitual. El vínculo se rompe solo al confirmar, se conserva al guardar/cargar y no se restaura con el respaldo público posterior. La vía hostil mantiene pruebas, entrega y continuidad; cancela título/permiso pacíficos. Se conserva la invitación en la vía pacífica. Guía REMANENTE_Y_MAESTRO.md; cifras y textos editables. Sin depurador/editor visible, assets externos, Maestro o remotos alterados.
+41 comprobaciones de agresión, cancelación segura, retirada, combate/victoria, continuidad y dos cargas reales, más 6 de decisión pública/invitación pacífica: todas sin fallos. Movimiento/cámara/agua y encargo base completos; ENCARGO_V2_FINAL true. Tres capturas de juego revisadas, sin depurador visible.
+
+
 ## Coherencia y Riscabruna de catorce encargos · cierre 10/12/2026
 
 Por autorización del creador, integrados los seis frentes: reacciones por hitos en Junco/Albor y oficios caprinos; siguiente paso compartido y HUD de todos los activos agrupado por región; presentación común de diálogo/La Voz; medición de desgaste de seis variantes; Riscabruna con catorce encargos, apertura tras M7, cuadrilla, familias, constructor protagonista y decisión pública con compañía narrativa. Los siete recursos históricos, premios y vías mineras se conservan. Figura/nombre por oficio y guion nuevos provisionales, sin kit de combate inventado. Consulta adicional sobre ruptura por hostilidad pendiente; condición desactivada.

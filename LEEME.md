@@ -1,8 +1,10 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Remanente y Maestro · 10/12/2026:** el Maestro de obras advierte antes de confirmar la agresión. No atacar/Escape conservan el vínculo; confirmar inicia el combate real y bloquea su compañía durante este acto, incluso si nos retiramos después. El nombre por oficio queda aprobado por ahora. Guía [REMANENTE_Y_MAESTRO.md](REMANENTE_Y_MAESTRO.md).
+
 **Coherencia y Riscabruna · cierre 10/12/2026:** Continuar conserva la partida. Pueblos con reacciones por hitos; todos los encargos activos en HUD, agrupados y con acción inmediata. Riscabruna tiene catorce encargos y reapertura del distrito alto tras el séptimo; Maestro de obras, oficios, familias, decisión pública y posible compañía en HUD/Tab. Guía [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Las partidas antiguas mantienen accesos y rescates; no se regalan entregas nuevas.
 
-**Qué es provisional en este pase:** nombre por oficio/figura reutilizada del constructor, textos y puesta en escena; compañía sin capacidad de combate definida. Reparto de EXP editable: catorce medias entregas conservan el presupuesto de siete. La condición extra de ruptura por violencia está desactivada hasta resolver la consulta. Guion y puestos editables sin rehacer las misiones; no se modifica el Maestro.
+**Qué es provisional en este pase:** nombre por oficio/figura reutilizada del constructor, textos y puesta en escena; compañía sin capacidad de combate definida. Reparto de EXP editable: catorce medias entregas conservan el presupuesto de siete. La ruptura por violencia ya está confirmada e integrada; ver REMANENTE_Y_MAESTRO.md. Guion y puestos editables sin rehacer las misiones; no se modifica el Maestro.
 
 **Flujo de encargos y acusación · 09/12/2026:** Poción de curación; pedidos del pescador aceptados/entregados íntegramente en el tablón, con su explicación inicial. Bardo del bosque tras entregar Pesca bajo asedio. Contactos nombrados, exclamaciones solo para anuncios nuevos y acopios pendientes, grupos separados de anuncios/historial y todas las misiones activas en el HUD. Al volver con la nota del sicario, Profeta con retrato y multitud, huida automática física a la salida de Albor y control de vuelta en el sendero. Conserva la partida. Guía [FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md](FLUJO_ENCARGOS_Y_ACUSACION_ALBOR.md).
 

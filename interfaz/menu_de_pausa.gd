@@ -259,8 +259,9 @@ func _actualizar_companeros() -> void:
 		_companeros.add_child(_rotulo(companero.nombre,&"Enfasis"))
 		_companeros.add_child(_rotulo("Ayudó a reconstruir Riscabruna y ahora comparte tu camino.",&"Secundario"))
 	for obra: Node in get_tree().get_nodes_in_group("companeros_narrativos"):
+		if obra.vinculo_roto:_companeros.add_child(_rotulo("Agrediste al remanente. El Maestro de obras no viajará con vos durante este acto.",&"Secundario"))
 		if obra.respaldo>=0:_companeros.add_child(_rotulo("Riscabruna: respaldaste públicamente el reclamo." if obra.respaldo==0 else "Riscabruna: pediste aplazar el reclamo. El constructor se queda con su pueblo.",&"Secundario"))
-	if not encontrados:_companeros.add_child(_rotulo("Todavía no se unió ningún compañero.",&"Secundario"))
+	if not encontrados:_companeros.add_child(_rotulo("No hay compañeros viajando con vos.",&"Secundario"))
 
 func _cambiar_cancion(companero: Node,id: StringName) -> void:
 	if is_instance_valid(companero) and companero.equipar_cancion(id):_actualizar_companeros()

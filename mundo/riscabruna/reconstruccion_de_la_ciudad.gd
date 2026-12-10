@@ -11,8 +11,9 @@ const IDS := ["mandamas","almacenes","cazadores","minerales","relevo","manos","u
 ## Puestos: encargo, identidad, solar, nombre y texto; las posiciones se calculan desde el edificio.
 @export_file("*.json") var archivo_de_puestos := "res://mundo/riscabruna/puestos_de_obra.json"
 var guion: Dictionary = {}
-## La decisión pública determina el vínculo; la condición de violencia se confirma por separado.
-@export var violencia_rompe_vinculo := false
+## Regla aprobada: agredir al remanente rompe la posibilidad de compañía durante este acto.
+@export var violencia_rompe_vinculo := true
+var vinculo_roto := false
 var unido := false
 var respaldo := -1
 var apertura_historica := false
@@ -64,6 +65,7 @@ func _ready() -> void:
 			{"encargo":"riscabruna_union","texto":"El paso está abierto. Las cuadrillas pueden cruzar y las familias vuelven a encontrarse. El jefe atiende ahora en la plaza del distrito alto."},
 			{"encargo":"riscabruna_minerales","texto":"El taller recibió los refuerzos. El constructor y los oficios ya preparan los apoyos del pasaje."}])
 		vecino.call("_actualizar")
+	ciudad.get_node("CrisisMinera").cambiado.connect(_actualizar)
 	Encargos.cambiado.connect(_actualizar)
 	_iniciar.call_deferred()
 
@@ -87,6 +89,8 @@ func abierta() -> bool:
 
 func _actualizar() -> void:
 	if not _listo:return
+	if violencia_rompe_vinculo and ciudad.get_node("CrisisMinera").hostil:vinculo_roto=true
+	if vinculo_roto:unido=false
 	var requisito := CadenaDeEncargos.new()
 	requisito.nombre = "Reapertura del paso"
 	requisito.encargos = [&"riscabruna_union"]
@@ -155,6 +159,10 @@ func _colocar_constructor() -> void:
 				p=sector.get_node("InspeccionDelDerrumbe").global_position+Vector3(2,0,2)
 				puesto=nombre_sector
 				break
+	var refugio: Node3D=ciudad.get_node("CamaraDelRemanente")
+	if Encargos.iniciada(ficha("remanente")) and refugio.contiene(jugador.global_position):
+		p=refugio.to_global(Vector3(4,1.25,5.5))
+		puesto="refugio_del_remanente"
 	if _puesto!=puesto:
 		constructor.global_position=p
 		constructor.get_node("Modelo").rotation.y=PI
@@ -233,7 +241,7 @@ func puede_resolver_maniobra() -> bool:
 func puede_decidir_respaldo() -> bool:
 	return Encargos.estado_de(ficha("cobros"))==Encargos.Estado.ACTIVO and Encargos.avance_de(ficha("cobros"))==2
 func puede_invitar() -> bool:
-	return entregada("verdad") and respaldo==0 and not unido and not (violencia_rompe_vinculo and ciudad.get_node("CrisisMinera").hostil)
+	return entregada("verdad") and respaldo==0 and not unido and not vinculo_roto and not (violencia_rompe_vinculo and ciudad.get_node("CrisisMinera").hostil)
 
 func resolver_maniobra() -> void:
 	if _ocupado or not puede_resolver_maniobra() or Interfaz.ocupada():return
@@ -292,13 +300,14 @@ func _escena(id: String) -> void:
 		if is_inside_tree():await invitar()
 
 func a_diccionario() -> Dictionary:
-	return {"version":1,"escenas":escenas.duplicate(),"respaldo":respaldo,"unido":unido,"apertura_historica":apertura_historica}
+	return {"version":1,"escenas":escenas.duplicate(),"respaldo":respaldo,"unido":unido,"vinculo_roto":vinculo_roto,"apertura_historica":apertura_historica}
 func desde_diccionario(datos: Dictionary) -> void:
 	escenas.clear()
 	for id: Variant in datos.get("escenas",[]):
 		if id in ["aviso","llegada","plan","convocar","cierre"] and not escenas.has(str(id)):escenas.append(str(id))
 	respaldo=clampi(int(datos.get("respaldo",-1)),-1,1)
-	unido=datos.get("unido",false)==true and respaldo==0
+	vinculo_roto=datos.get("vinculo_roto",false)==true
+	unido=datos.get("unido",false)==true and respaldo==0 and not vinculo_roto
 	apertura_historica=datos.get("apertura_historica",false)==true
 	_actualizar.call_deferred()
 

@@ -14,6 +14,12 @@ var defensor_vencido := false
 var pruebas: Array[String] = []
 var titulo := ""
 var guia_preparado := false
+## Aviso editable, siempre anterior a la confirmación que compromete la agresión.
+@export_multiline var advertencia_del_maestro := "Si atacás al remanente, no voy a acompañarte. Ni un respaldo posterior al reclamo podrá reparar esa decisión durante este acto. Todavía podés elegir no atacar."
+## La alternativa segura de esta confirmación no cambia ningún estado narrativo.
+@export_multiline var confirmacion_de_agresion := "Confirmar el ataque rompe definitivamente la posibilidad de viajar con el Maestro de obras durante este acto. También cierra el diálogo y el permiso comercial del remanente. ¿Querés hacerlo?"
+var _agresion_en_curso := false
+var _defensor: CriaturaDePrueba
 var _actualizando := false
 var _anunciando := false
 
@@ -21,6 +27,7 @@ func _ready() -> void:
 	add_to_group("persistentes")
 	Encargos.cambiado.connect(_actualizar)
 	_actualizar()
+	_crear_defensor.call_deferred()
 
 func examinar(clave: String,descripcion: String) -> void:
 	if Interfaz.ocupada():return
@@ -107,3 +114,33 @@ func desde_diccionario(datos: Dictionary) -> void:
 	titulo = ""
 	_actualizar()
 	_actualizar.call_deferred()
+
+## Única entrada jugable a la agresión; no compromete nada al leer el aviso o cancelar.
+func solicitar_agresion(jugador: Jugador) -> bool:
+	if _agresion_en_curso or Interfaz.ocupada() or not Encargos.iniciada(REMANENTE) or defensor_vencido:return false
+	_agresion_en_curso=true
+	if not hostil:
+		await Interfaz.dialogo.decir("Maestro de obras",advertencia_del_maestro)
+		var opcion: int=await Interfaz.dialogo.preguntar("Atacar al remanente",confirmacion_de_agresion,["No atacar","Confirmar ataque"],0)
+		Interfaz.dialogo.cerrar()
+		if opcion!=1:
+			_agresion_en_curso=false
+			return false
+		declarar_hostilidad()
+	while is_inside_tree() and Interfaz.ocupada():await get_tree().process_frame
+	if not is_inside_tree() or not is_instance_valid(jugador):return false
+	if not is_instance_valid(_defensor):_crear_defensor()
+	var victoria: bool=await _defensor.entrar_en_combate(jugador)
+	if not is_inside_tree():return false
+	if victoria:registrar_victoria()
+	_agresion_en_curso=false
+	return victoria
+
+func _crear_defensor() -> void:
+	if is_instance_valid(_defensor) or defensor_vencido:return
+	var refugio := get_parent().get_node("CamaraDelRemanente") as Node3D
+	_defensor=preload("res://personajes/defensor_del_remanente.tscn").instantiate() as CriaturaDePrueba
+	_defensor.position=Vector3(2,1.25,4)
+	refugio.add_child(_defensor)
+	# La figura y colisión del representante sirven en exploración; esta copia alimenta la arena.
+	_defensor.set_physics_process(false)

@@ -19,6 +19,9 @@ func _al_hablar(jugador: Jugador) -> void:
 		await obra.resolver_maniobra()
 	elif obra.puede_decidir_respaldo():
 		await obra.decidir_respaldo()
+	elif obra.vinculo_roto and obra.entregada("verdad"):
+		await Interfaz.dialogo.decir(nombre,"Te advertí lo que significaba atacar al remanente. La reconstrucción sigue, pero no voy a acompañarte durante este acto.")
+		Interfaz.dialogo.cerrar()
 	elif obra.puede_invitar():
 		await obra.invitar()
 	else:

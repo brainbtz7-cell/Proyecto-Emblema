@@ -44,6 +44,7 @@ func correr() -> void:
 	await hablar(remanente)
 	await elegir(0)
 	await hablar(remanente)
+	await elegir(0)
 	await cerrar_dialogo()
 	verificar(crisis.escuchado and not crisis.hostil,"el diálogo registra que escuchamos al remanente")
 	guardado.ruta = ruta_temprana
@@ -84,12 +85,12 @@ func correr() -> void:
 	ciudad = current_scene.get_node("Riscabruna")
 	crisis = ciudad.get_node("CrisisMinera")
 	verificar(crisis.pruebas.size()==3 and crisis.titulo=="Pacificador" and crisis.guia_preparado,"carga conserva pruebas, título y guía preparado")
-	# Contrato de la vía hostil. El defensor físico necesita su ficha confirmada.
+	# Contrato histórico preparado. El ataque con confirmación y combate real se prueba en prueba_agresion_al_remanente.
 	crisis.declarar_hostilidad()
 	verificar(crisis.hostil and crisis.titulo.is_empty() and not crisis.comercio_habilitado(),"hostilidad retira título y permiso comercial")
 	var aviso: Dictionary = crisis.a_diccionario()
 	crisis.desde_diccionario(aviso)
-	verificar(crisis.hostil and not ciudad.get_node("CamaraDelRemanente/Remanente/Interactuable").disponible,"la carga conserva el cierre del diálogo del remanente")
+	verificar(crisis.hostil and ciudad.get_node("CamaraDelRemanente/Remanente/Interactuable").disponible and ciudad.get_node("CamaraDelRemanente/Remanente/Interactuable").accion.contains("defensor"),"la carga permite combatir sin restaurar la conversación pacífica")
 	verificar(crisis.pruebas.size()==3,"la vía hostil conserva las pruebas físicas para continuar")
 	guardado.ruta = ruta_temprana
 	verificar(guardado.cargar(),"cargar el archivo anterior a las pruebas")

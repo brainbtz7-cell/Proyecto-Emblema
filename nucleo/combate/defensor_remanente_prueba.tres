@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FichaRival" format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "Defensor del remanente"
+disposicion = "hostile"
+permite_retirada = true
+nivel = 2
+salud = 14
+fuerza = 10
+agilidad = 8
+armadura = 1
+id_proteccion = "proteccion_remanente"
+nombre_proteccion = "Protección del defensor"
+dado_dano = 4
+dano_fijo = 0
+id_arma = "golpe_remanente"
+arma = "Golpe"
+patron = Array[String](["guardia","golpe","golpe"])
