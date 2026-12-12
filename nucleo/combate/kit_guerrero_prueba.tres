@@ -2,4 +2,5 @@
 [ext_resource type="Script" path="res://nucleo/combate/kit_guerrero.gd" id="1"]
 [resource]
 script = ExtResource("1")
-dano_fijo_barbaro = 3
+dano_fijo_especialista = 3
+dano_fijo_barbaro = 5

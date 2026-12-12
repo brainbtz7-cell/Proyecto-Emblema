@@ -1,5 +1,19 @@
 # Estado del frente Godot
 
+## Domador, cacería especial y refuerzo del Guerrero · 12/12/2026
+
+Revisadas las cinco clases contra Maestro v66/Progresión v16 e implementación. Cuatro clases y siete variantes en Nueva partida; Domador integrado con látigo original, Marca inmediata, Rastreado, HUD abstracto, primera cacería de clase, Vínculo/Acoso y persistencia. Salud 15 +7,5 exactos por nivel, entero inferior al mostrar. Las clases anteriores conservan sus cifras de Salud y su identidad. Ruta restante y decisiones abiertas en [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md).
+
+El creador confirmó Diario y mejora de clase sin EXP extra; después reemplazó las siete bajas por un único ejemplar especial. Primer desafío: Uscita de cornamenta adicional, N1/15 PV/Ag13, en el claro de Bajíos X −2, Z 35. Neutral, retirada/reintento, aparición por descubrimiento/N2, sin respawn después de vencerlo y sin tratarlo como Anómalo. Una victoria sirve también al encargo del pescador activo. Otros especiales/órdenes pendientes de definir premio. Fichas, guardado y contratos reutilizan el motor del juego; no se cambia la malla existente ni se descarga arte.
+
+Refuerzo explícito de Guerrero: daño fijo Especialista 1→3 y Bárbaro 3→5 (+2 por impacto). 2.800 duelos medidos: comunes dentro del objetivo en todas las muestras; Serrabeak mediana 9/8 respectivamente, sin cambiar el jefe. La tabla anterior de balance queda histórica para esos estilos. Domador: núcleo medido en 2.200 duelos con/sin Vínculo; ampliación al nuevo especial detenida, sin conclusión a partir de datos parciales.
+
+442 comprobaciones aprobadas; selección real de las siete variantes, cacería/retirada/continuar, avistamiento con colisión, acceso sin salto y Acoso dentro de la acción. Movimiento/cámara/agua y encargo inicial completos; QA-03 histórico conserva avisos de salida. Informe [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md). Sin cambios a project.godot, la escena grande, Documento Maestro, partida personal o remoto.
+
+**Restricción operativa del creador:** tiene otros procesos en vivo. Pedir permiso antes de abrir juego/editor/depurador o cualquier instancia gráfica (incluidas capturas fuera de pantalla), y antes de simulaciones numerosas, importaciones costosas u otras pruebas pesadas. No inferir permiso por usar `--headless`. La instancia gráfica y la medición que seguían corriendo se detuvieron. Las pruebas ligeras permanecen sin ventanas. Regla persistida en AGENTS.md/TRASPASO.md.
+
+Próximo bloque: definir premios/órdenes de los siguientes especiales y completar el tramo temprano de las variantes existentes; después Cazador, Bombardero e Ilusionista. No dar por diseñados sus núcleos ni lanzar otra tanda de balance sin permiso.
+
 ## Balance y progresión del Acto 1 · 12/12/2026
 
 Ajustados recursos de prueba: Bárbaro daño fijo 1→3, Duelista 7→4, Asesino 7→2 y aura de Asedio 2→1 por carga. Especialista/Muro, mecánicas de clases, aura automática, atributos/PV y ciclos de Serrabeak conservados. El daño del Guerrero por estilo queda exportado y al cambiar de estilo se restablece correctamente. No se cambiaron fuentes de premios, EXP, objetivos/requisitos ni modelos.

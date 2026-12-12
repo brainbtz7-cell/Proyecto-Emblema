@@ -1,5 +1,9 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Restricción expresa del creador · 12/12/2026:** el creador trabaja con otros procesos en vivo. Pruebas livianas únicamente `--headless`, con perfiles temporales. Antes de abrir juego/editor/depurador o cualquier instancia gráfica, incluso fuera de pantalla, pedir permiso y esperar aprobación. Pedir permiso también para simulaciones numerosas, importaciones costosas u otras pruebas pesadas que puedan interferir. Ver AGENTS.md; esta regla prevalece sobre las instrucciones gráficas históricas que siguen.
+
+**Clases · 12/12/2026:** incorporado Domador con primera cacería de un Uscita especial y Vínculo; +2 de daño fijo para ambos estilos de Guerrero. Guías [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md) y [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md). Cazador/Mago necesitan definición; las otras cacerías esperan premios. 442 comprobaciones finales aprobadas; no se declara revisión visual nueva. La tabla del balance anterior queda histórica para Guerrero.
+
 **Actualización Codex · 12/12/2026:** balance provisional de las seis variantes y auditoría de encargos/EXP/conjunto cerrados en [BALANCE_Y_PROGRESION_ACTO_1.md](BALANCE_Y_PROGRESION_ACTO_1.md). Recursos de combate calibrados; no se cambiaron fuentes de premios ni reglas de progresión. La tabla antigua de Serrabeak queda sustituida por el banco con elecciones válidas y pasivas reales. Mantener las pruebas aisladas y sin depurador visible.
 
 **Actualización Codex · 10/12/2026:** cierre jugable de Salbruma integrado y salida de Albor con guardia. Estado vigente y advertencias de balance en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md) y [ESTADO_Y_PROXIMOS_PASOS.md](ESTADO_Y_PROXIMOS_PASOS.md). Los datos operativos/anatomía/diseño de noviembre que siguen son antecedentes y ceden ante las decisiones posteriores del creador.

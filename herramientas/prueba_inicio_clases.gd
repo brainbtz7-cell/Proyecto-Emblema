@@ -56,12 +56,13 @@ func correr() -> void:
 		{"clase":1,"subclase":1,"nombre":"Clérigo","id":"asedio","arma":"scepter_shield","insignia":"aura_asedio","pv":30},
 		{"clase":2,"subclase":0,"nombre":"Pícaro","id":"duelista","arma":"shortsword_dagger","insignia":"parry","pv":24},
 		{"clase":2,"subclase":1,"nombre":"Pícaro","id":"asesino","arma":"dual_daggers","insignia":"camuflaje","pv":24},
+		{"clase":3,"subclase":0,"nombre":"Explorador","id":"domador","arma":"whip","insignia":"marca_rastreo","pv":22},
 	]:
 		await menu()
 		await elegir(configuracion.clase,configuracion.subclase)
 		var panel: SeleccionDeClase=current_scene._seleccion
 		verificar(panel.visible and current_scene.scene_file_path==MENU,"Nueva partida espera elegir clase y subclase")
-		verificar(panel.clases.item_count==3 and panel.subclases.item_count==2,"solo enumera las combinaciones jugables")
+		verificar(panel.clases.item_count==CatalogoDeClases.CLASES.size() and panel.subclases.item_count==CatalogoDeClases.CLASES[configuracion.nombre].size(),"solo enumera las combinaciones jugables")
 		verificar(root.get_visible_rect().encloses(current_scene.get_node("Inicio").get_global_rect()),"selección cabe dentro de la ventana")
 		verificar(not panel.descripcion.text.is_empty(),"la subclase informa su arma y enfoque")
 		panel.aceptar.pressed.emit()

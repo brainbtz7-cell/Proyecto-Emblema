@@ -49,6 +49,7 @@ class Combatiente extends RefCounted:
 	var asedio: CombateAsedio
 	var duelista: CombateDuelista
 	var asesino: CombateAsesino
+	var domador: CombateDomador
 	var reducciones_defensa: Dictionary = {}
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
@@ -61,6 +62,7 @@ class Combatiente extends RefCounted:
 			asedio.maximo=maxi(1,int(datos.level))
 		if CombateDuelista.corresponde(self):duelista=CombateDuelista.new()
 		if CombateAsesino.corresponde(self):asesino=CombateAsesino.new()
+		if CombateDomador.corresponde(self):domador=CombateDomador.new()
 		postura = int(datos.level) >= 2 and datos.get("postura", "") == "escorpion"
 
 	func atributo(nombre: String) -> int:
@@ -277,6 +279,13 @@ func usar(casilla: int) -> bool:
 		_resolver_ataque(jugador,rival,false,{"habilidad_asesino":str(opcion.id),"evento":str(opcion.label)})
 		cambiado.emit()
 		return true
+	if jugador.domador!=null:
+		fase=Fase.RESOLVIENDO
+		_siguiente_jugador=false
+		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
+		_resolver_ataque(jugador,rival,false,{"marca_domador":true,"evento":str(opcion.label)})
+		cambiado.emit()
+		return true
 	if jugador.asedio!=null:
 		fase=Fase.RESOLVIENDO
 		_siguiente_jugador=false
@@ -325,6 +334,8 @@ func usar(casilla: int) -> bool:
 func estados(actor: Combatiente) -> String:
 	var lista := PackedStringArray()
 	if actor.asesino!=null:lista.append(actor.asesino.resumen())
+	if actor.domador!=null:lista.append(actor.domador.resumen(actor))
+	if actor==rival and jugador.domador!=null and jugador.domador.restante(jugador)>0:lista.append("Rastreado · %d turnos"%jugador.domador.restante(jugador))
 	if actor.duelista!=null:lista.append(actor.duelista.resumen())
 	if actor.asedio!=null:lista.append(actor.asedio.resumen())
 	if actor==rival and jugador.asedio!=null and jugador.asedio.vulnerable_hasta>0:lista.append("Vulnerable al aura")
@@ -570,6 +581,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		var estados_aplicados:=atacante.asesino.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_asesino","")))
 		historial.back()["efectos_estado"]=estados_aplicados
 		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
+	if atacante==jugador and atacante.domador!=null and efecto.get("marca_domador",false):atacante.domador.despues_marca(self,impacto,dano)
 	if encuentro!=null and defensor==rival and encuentro.no_interrumpible():
 		rival.acciones_anuladas=0
 		rival.concentrado=encuentro.accion_siguiente()==int(encuentro.reglas.periodo)
@@ -660,8 +672,8 @@ func puede_elegir_coste(casilla: int) -> bool:
 		if jugador.asedio.puede(jugador,alternativa):return true
 	return false
 
-func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magico: bool) -> Dictionary:
-	if atacante==jugador:dano=roundi(dano*factor_de_ritmo())
+func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magico: bool, aplicar_ritmo := true) -> Dictionary:
+	if atacante==jugador and aplicar_ritmo:dano=roundi(dano*factor_de_ritmo())
 	var absorbido:=defensor.asedio.absorber(dano) if defensor.asedio!=null else 0
 	var real:=maxi(0,dano-absorbido)
 	var efectivo:=mini(defensor.pv,real)

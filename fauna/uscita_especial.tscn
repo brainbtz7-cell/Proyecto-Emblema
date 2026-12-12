@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="PackedScene" path="res://fauna/uscita.tscn" id="base"]
+[ext_resource type="Resource" path="res://nucleo/combate/uscita_especial_prueba.tres" id="ficha"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/pruebas/uscita_especial.tscn" id="visual"]
+[node name="UscitaEspecial" instance=ExtResource("base")]
+nombre_de_combate = "Uscita especial"
+ficha_de_combate = ExtResource("ficha")
+modelo_visual = ExtResource("visual")
+radio_de_paseo = 2.0
+encuentro_unico = true
+caceria_de_clase = &"uscita_especial_bajios"

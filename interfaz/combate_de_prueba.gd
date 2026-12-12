@@ -64,6 +64,7 @@ var _costes: PopupPanel
 var _opciones_coste: VBoxContainer
 var _guardia_duelo: Button
 var _gestos_duelista: GestosDuelista
+var _gestos_domador: GestosDomador
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -129,6 +130,8 @@ func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Bu
 	return boton
 
 func _construir_hud() -> void:
+	_gestos_domador=GestosDomador.new()
+	add_child(_gestos_domador)
 	_gestos_duelista=GestosDuelista.new()
 	add_child(_gestos_duelista)
 	_magia=GestosAsedio.new()
@@ -349,6 +352,10 @@ func _actualizar() -> void:
 	_postura.visible = motor.jugador.postura
 	_postura.text = "Postura Escorpión · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion("escorpion")
+	if motor.jugador.domador!=null:
+		_postura.visible=true
+		_postura.text=motor.jugador.domador.resumen(motor.jugador)
+		_postura.tooltip_text=motor.jugador.domador.kit.descripcion("vinculo_persecucion")
 	if motor.jugador.asedio!=null:
 		_postura.visible=true
 		_postura.text=motor.jugador.asedio.resumen()
@@ -397,7 +404,7 @@ func _actualizar() -> void:
 	_retirada.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
-		_habilidades[i].visible = motor.jugador.asedio==null or not opcion.is_empty()
+		_habilidades[i].visible = (motor.jugador.asedio==null and motor.jugador.domador==null) or not opcion.is_empty()
 		var estado := ""
 		if motor.jugador.preparados.has(i + 1):
 			estado = " · Lista"
@@ -481,7 +488,7 @@ func _preparar(casilla: int, coste_confirmado := false) -> void:
 		if opcion.id=="camuflaje":_animador.pulso(_postura,Color("a3c7bb"))
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -522,7 +529,7 @@ func _accion(accion: String) -> void:
 	if not aceptada:
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -575,7 +582,7 @@ func _empezar_respuesta() -> void:
 		_actualizar()
 		return
 	_actualizar()
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null:
 		await _mostrar_eventos_muro(golpes_antes)
 	elif motor.historial.size() > golpes_antes:
 		var golpe: Dictionary = motor.historial.back()
@@ -594,7 +601,10 @@ func _mostrar_eventos_muro(desde: int) -> void:
 	for i in range(desde,motor.historial.size()):
 		var golpe: Dictionary = motor.historial[i]
 		if golpe.get("propio",false):
-			if motor.jugador.duelista!=null or motor.jugador.asesino!=null:
+			if motor.jugador.domador!=null:
+				if golpe.get("tipo","")=="companero":await _gestos_domador.acosar(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
+				else:await _gestos_domador.atacar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
+			elif motor.jugador.duelista!=null or motor.jugador.asesino!=null:
 				if golpe.get("tipo","")=="proteccion":
 					arena.arma_propia.colocar(ArmaDelGuerrero.Postura.GUARDIA,.17)
 					await get_tree().create_timer(.17).timeout
@@ -810,6 +820,8 @@ func _registrar_victoria() -> void:
 	if _victoria_registrada or not is_instance_valid(_jugador_explorando):
 		return
 	_victoria_registrada = true
+	if not _usando_legado and motor!=null:
+		_jugador_explorando.registrar_victoria_de_caceria(str(motor.rival.datos.species),str(_premio.get("caceria_de_clase","")))
 	if _usando_legado:
 		_jugador_explorando.pv_actuales = _legado._vida_protagonista
 	elif motor != null:

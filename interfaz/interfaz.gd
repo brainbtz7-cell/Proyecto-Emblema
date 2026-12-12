@@ -430,6 +430,7 @@ func _crear_hud_nuevo() -> void:
 	tablon.cerrar.connect(_cerrar_tablon)
 	_crear_vida_hud()
 	_crear_companeros_hud()
+	add_child(load("res://interfaz/companero_del_domador_hud.gd").new())
 
 func _actualizar_experiencia() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D

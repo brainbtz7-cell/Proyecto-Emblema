@@ -37,14 +37,19 @@ func actualizar(jugador: Node3D) -> void:
 	if not jugador.estilo_de_pelea is EstiloConHitos:return
 	var estilo: EstiloConHitos = jugador.estilo_de_pelea
 	_rotulo("%s · %s · Nivel %d\nInsignia permanente: %s." % [estilo.clase,estilo.nombre_estilo(),jugador.nivel_de_prueba,estilo.kit.nombres()[estilo.kit.insignia()]])
+	if estilo is EstiloDelExplorador:
+		_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
+		_rotulo(estilo.cacerias.resumen(jugador.nivel_de_prueba))
+		if estilo.cacerias.vinculo:_rotulo(estilo.kit.descripcion("vinculo_persecucion"))
+		_rotulo("Las mejoras del Explorador se obtienen mediante cacerías. Más órdenes y cacerías siguen en desarrollo.")
 	if estilo.kit.insignia_automatica():_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
-	if estilo.kit.activas().is_empty():_rotulo("Núcleo en prueba. Técnicas de niveles 2 y 4 pendientes de diseño.\n" + estilo.kit.descripcion(estilo.kit.insignia()))
+	if estilo.kit.activas().is_empty() and not estilo is EstiloDelExplorador:_rotulo("Núcleo en prueba. Técnicas de niveles 2 y 4 pendientes de diseño.\n" + estilo.kit.descripcion(estilo.kit.insignia()))
 	for hito: int in estilo.kit.activas():
 		var elegida := str(estilo.elecciones.get(str(hito),""))
 		_rotulo("Nivel %d · %s" % [hito,estilo.kit.nombres()[elegida] if not elegida.is_empty() else "Elegí una técnica" if jugador.nivel_de_prueba >= hito else "Bloqueado"])
 		for id: String in estilo.kit.activas()[hito]:
 			_opcion(id,hito,estilo.kit.descripcion(id),jugador.nivel_de_prueba < hito or not elegida.is_empty())
-	_rotulo("Nivel 3 · " + ("Pasivas pendientes de diseño" if estilo.kit.pasivas().is_empty() else estilo.kit.nombres()[estilo.pasiva] if not estilo.pasiva.is_empty() else "Elegí una pasiva"))
+	if not estilo is EstiloDelExplorador:_rotulo("Nivel 3 · " + ("Pasivas pendientes de diseño" if estilo.kit.pasivas().is_empty() else estilo.kit.nombres()[estilo.pasiva] if not estilo.pasiva.is_empty() else "Elegí una pasiva"))
 	for id: String in estilo.kit.pasivas():
 		_opcion(id,3,estilo.kit.descripcion(id),jugador.nivel_de_prueba < 3 or not estilo.pasiva.is_empty())
 	_rotulo("Nivel 4 · +1 a un atributo" + (" · " + estilo.atributo_nivel_4.capitalize() if not estilo.atributo_nivel_4.is_empty() else ""))

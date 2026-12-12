@@ -3,8 +3,8 @@ extends Resource
 ## Contrato de progresión y equipo para clases con elecciones por hitos.
 ## Salud de nivel 1, fijada por la documentación.
 @export var vida_inicial := 20
-## Salud adicional por nivel.
-@export var vida_por_nivel := 10
+## Salud adicional exacta por nivel; Explorador y Mago conservan medias unidades.
+@export var vida_por_nivel := 10.0
 ## Defensa del escudo equipado.
 @export var defensa_escudo := 1
 ## Atributos de ensayo editables.

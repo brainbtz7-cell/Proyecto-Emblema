@@ -48,6 +48,8 @@ extends CharacterBody3D
 
 ## Los jefes pueden dar su experiencia mediante un encargo, sin premio doble.
 @export var experiencia_incluida_en_hito := false
+## Identidad de cacería de clase. Vacía en fauna común; no la convierte en Anómalo.
+@export var caceria_de_clase: StringName
 var clave_de_experiencia := ""
 
 var _hogar := Vector3.ZERO
@@ -65,6 +67,7 @@ var _patas: Array[Node] = []
 
 
 func _ready() -> void:
+	add_to_group("criaturas_de_caza")
 	if modelo_visual:
 		var anterior := _modelo
 		remove_child(anterior)
@@ -169,6 +172,7 @@ func entrar_en_combate(jugador: Jugador, encadenado := false) -> bool:
 	if _en_combate or Interfaz.ocupada(encadenado):
 		return false
 	_en_combate = true
+	jugador.avistar_fauna(nombre_de_combate)
 	velocity = Vector3.ZERO
 	var rival := jugador.global_position - global_position
 	_modelo.global_rotation.y = atan2(-rival.x, -rival.z)
@@ -183,6 +187,7 @@ func entrar_en_combate(jugador: Jugador, encadenado := false) -> bool:
 			"repetible": not encuentro_unico and (get_parent() is Manada or nivel_hostil == 0) and not (Encargos.hace_falta(objeto_de_encargo) or Encargos.hace_falta(derrota_que_cuenta)),
 			"anomalo": anomala, "clave": clave_de_experiencia if not clave_de_experiencia.is_empty() else str(get_path()),
 			"incluido_en_hito": experiencia_incluida_en_hito,
+			"caceria_de_clase":str(caceria_de_clase),
 		}
 	)
 	var victoria: bool = await Interfaz.combate.terminado

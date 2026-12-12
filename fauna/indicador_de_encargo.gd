@@ -38,4 +38,10 @@ func _actualizar() -> void:
 
 func _process(_delta: float) -> void:
 	# No revela animales escondidos por una misión ni aparece en la presentación del combate.
-	visible = not criatura._en_combate and not Interfaz.combate.visible and _necesaria
+	var caceria := false
+	if criatura.caceria_de_clase!=&"":
+		var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
+		if jugador!=null and jugador.estilo_de_pelea is EstiloDelExplorador:
+			var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
+			caceria=c.disponible(jugador.nivel_de_prueba) and not c.vinculo and criatura.caceria_de_clase==c.kit.clave_primera_caceria
+	visible = not criatura._en_combate and not Interfaz.combate.visible and (_necesaria or caceria)

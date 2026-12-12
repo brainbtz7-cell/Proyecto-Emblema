@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="KitDomador" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/kit_domador.gd" id="1"]
+[resource]
+script = ExtResource("1")
+vida_inicial = 15
+vida_por_nivel = 7.5
+defensa_escudo = 0
+atributos = {"fuerza": 9, "agilidad": 13, "arcana": 7, "resonancia": 8, "elocuencia": 8}

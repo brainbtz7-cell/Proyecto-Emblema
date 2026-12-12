@@ -112,6 +112,10 @@ func _ready() -> void:
 	_actualizar_arma_visible()
 	if modelo.has_method("mostrar_equipo"):modelo.mostrar_equipo(equipo)
 	_recuperar_recompensas_de_encargos.call_deferred()
+	_conectar_cacerias()
+	var observador: Node=load("res://jugador/observador_de_fauna.gd").new()
+	observador.name="AvistamientoDeFauna"
+	add_child(observador)
 
 
 func _physics_process(delta: float) -> void:
@@ -246,6 +250,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 	progreso.restaurar(progreso_guardado if progreso_guardado is Dictionary else {}, nivel_de_prueba)
 	var estilo_guardado: Variant = datos.get("equipo_guerrero", {})
 	estilo_de_pelea = CatalogoDeClases.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
+	_conectar_cacerias()
 	var pv_guardados: Variant = datos.get("pv")
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
 		pv_actuales = clampi(int(pv_guardados), 0, salud_maxima())
@@ -359,6 +364,27 @@ func configurar_duelo(datos: Dictionary) -> void:
 	estilo_de_pelea.aplicar_al_duelo(datos, nivel_de_prueba)
 	datos.player.armor = equipo.para_combate()
 	datos.player.hpInitial = clampi(pv_actuales, 0, salud_maxima())
+
+func _conectar_cacerias() -> void:
+	if not estilo_de_pelea is EstiloDelExplorador:return
+	var cacerias: CaceriasDelExplorador=estilo_de_pelea.cacerias
+	if not cacerias.cambiado.is_connected(_al_cambiar_cacerias):cacerias.cambiado.connect(_al_cambiar_cacerias)
+	if not cacerias.vinculo_obtenido.is_connected(_al_obtener_vinculo):cacerias.vinculo_obtenido.connect(_al_obtener_vinculo)
+
+func avistar_fauna(nombre: String) -> void:
+	if not estilo_de_pelea is EstiloDelExplorador:return
+	var id := CaceriasDelExplorador.identificar(nombre)
+	if estilo_de_pelea.cacerias.avistar(id) and id=="uscita":
+		Interfaz.mostrar_aviso_contextual("Rastros de Salbruma",estilo_de_pelea.cacerias.resumen(nivel_de_prueba)+"\nTab → Diario")
+
+func registrar_victoria_de_caceria(nombre: String,objetivo := "") -> void:
+	if not estilo_de_pelea is EstiloDelExplorador:return
+	estilo_de_pelea.cacerias.registrar_victoria(CaceriasDelExplorador.identificar(nombre),nivel_de_prueba,objetivo)
+
+func _al_cambiar_cacerias() -> void:Guardado.solicitar_guardado()
+
+func _al_obtener_vinculo() -> void:
+	Interfaz.mostrar_aviso_contextual("Vínculo de Persecución aprendido","El compañero responderá a una Marca de Rastreo acertada en la próxima pelea.\nI → Habilidades")
 
 func recuperar_vida(cantidad := -1) -> int:
 	if Interfaz.combate.visible or Interfaz.en_secuencia:

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre = "Uscita especial"
+disposicion = "neutral"
+nivel = 1
+salud = 15
+fuerza = 6
+agilidad = 13
+arcana = 2
+resonancia = 5
+elocuencia = 2
+atributo_ofensivo = "agilidad"
+defensa_base = 10
+acierto_base_minimo_jugador = 0.8
+precision = 1
+armadura = 0
+dado_dano = 3
+dano_fijo = 0
+id_arma = "hooves"
+arma = "Pezuñas"
+patron = Array[String](["golpe"])
+permite_retirada = true

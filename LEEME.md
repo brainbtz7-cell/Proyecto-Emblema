@@ -1,5 +1,9 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Domador y Guerrero · 12/12/2026:** Nueva partida incorpora Explorador → Domador. Avistar Uscita abre una cacería en Tab → Diario: vencer un ejemplar especial de cornamenta ampliada en el claro al sur del sendero central de Bajíos enseña Vínculo. Marca de Rastreo provoca Acoso en la misma acción; compañero abstracto provisional, sin turno/PV propios ni EXP extra por cacería. Otras especies aún sin premio definido. Guerrero recibe +2 de daño fijo por golpe en ambos estilos. Guía [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md); orden y decisiones pendientes en [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md).
+
+**Qué es provisional:** atributos/arma/CD/daño del Domador, ficha del Uscita especial, cornamenta, látigo e icono originales y cifras reforzadas del Guerrero; editables en los recursos de prueba. La especie del compañero no se fijó. Pruebas gráficas o pesadas requieren permiso previo: el creador tiene otros procesos en vivo.
+
 **Remanente y Maestro · 10/12/2026:** el Maestro de obras advierte antes de confirmar la agresión. No atacar/Escape conservan el vínculo; confirmar inicia el combate real y bloquea su compañía durante este acto, incluso si nos retiramos después. El nombre por oficio queda aprobado por ahora. Guía [REMANENTE_Y_MAESTRO.md](REMANENTE_Y_MAESTRO.md).
 
 **Coherencia y Riscabruna · cierre 10/12/2026:** Continuar conserva la partida. Pueblos con reacciones por hitos; todos los encargos activos en HUD, agrupados y con acción inmediata. Riscabruna tiene catorce encargos y reapertura del distrito alto tras el séptimo; Maestro de obras, oficios, familias, decisión pública y posible compañía en HUD/Tab. Guía [COHERENCIA_Y_RISCABRUNA_14.md](COHERENCIA_Y_RISCABRUNA_14.md). Las partidas antiguas mantienen accesos y rescates; no se regalan entregas nuevas.

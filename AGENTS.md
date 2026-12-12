@@ -3,6 +3,14 @@
 Este proyecto es **Proyecto Emblema**, un RPG en Godot 4.7. Lo trabajan dos
 personas con ayuda de varias IA a la vez. Estas reglas valen para todas.
 
+## Restricción expresa del creador · 12/12/2026
+
+- Las verificaciones automáticas deben ejecutarse exclusivamente con `--headless`, sin ventanas.
+- No abrir juego, editor, depurador ni otra instancia gráfica durante el trabajo. Esto incluye capturas o pruebas fuera de pantalla: tampoco están permitidas.
+- Antes de necesitar una ejecución gráfica, pedir permiso y esperar su respuesta. Una aprobación expresa puede habilitarla; no inferir una excepción por necesitar capturas o revisar un modelo.
+- El creador ejecuta otros procesos en vivo. Antes de iniciar simulaciones numerosas, importaciones costosas u otras verificaciones pesadas, pedir permiso también: `--headless` por sí solo no evita la interferencia de CPU/GPU.
+- Usar perfiles temporales para no leer ni modificar la partida habitual.
+
 ## Antes de empezar
 
 1. Leer `TRASPASO.md` (estado, arquitectura, trampas conocidas) y `LEEME.md`.
@@ -46,7 +54,7 @@ personas con ayuda de varias IA a la vez. Estas reglas valen para todas.
 
     G=/Applications/Godot.app/Contents/MacOS/Godot
     "$G" --headless --path . --import 2>&1 | grep -c -E "ERROR|WARNING"   # debe dar 0
-    "$G" --path . -s herramientas/captura.gd -- <carpeta_salida> prueba   # movimiento
-    "$G" --path . -s herramientas/captura.gd -- <carpeta_salida> encargo  # encargos
+    "$G" --headless --path . -s herramientas/captura.gd -- <carpeta_salida> prueba   # movimiento, sin capturas
+    "$G" --headless --path . -s herramientas/captura.gd -- <carpeta_salida> encargo  # encargos, sin capturas
 
 Los modos y lo que imprime cada uno están en `TRASPASO.md`.

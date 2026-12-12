@@ -29,6 +29,9 @@ func _ready() -> void:
 	var reacciones := preload("res://mundo/salbruma/reacciones_de_los_pueblos.gd").new()
 	reacciones.name = "ReaccionesDeLosPueblos"
 	add_child(reacciones)
+	var caceria: Node3D=load("res://mundo/salbruma/caceria_de_clase.gd").new()
+	caceria.name="CaceriaDeClase"
+	add_child(caceria)
 
 func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 	var version := int(nodos.get("Geografia",{}).get("revision",0))

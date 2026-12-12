@@ -12,7 +12,7 @@ func armas_del_estilo() -> Dictionary: return {_arma:_estilo}
 func nombre_de_arma(_id: String) -> String: return kit.arma().displayName
 func nombre_de_rol(_id: String) -> String: return nombre_estilo()
 func nombre_tecnica(id: String) -> String: return str(kit.nombres().get(id,"Pendiente de elegir"))
-func salud_maxima(nivel: int) -> int: return kit.vida_inicial + kit.vida_por_nivel * (nivel-1)
+func salud_maxima(nivel: int) -> int: return floori(kit.vida_inicial + kit.vida_por_nivel * (maxi(1,nivel)-1))
 func posturas_disponibles(_nivel: int) -> Array[String]: return []
 func postura_equipada(_nivel: int) -> String: return ""
 func equipar_postura(_id: String, _nivel: int) -> bool: return false

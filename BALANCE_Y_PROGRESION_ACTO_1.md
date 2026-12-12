@@ -1,5 +1,7 @@
 # Balance y progresión del Acto 1 · 12/12/2026
 
+**Actualización posterior del mismo día:** el creador pidió reforzar el daño de ambos Guerreros. Los recursos vigentes usan Especialista 3 y Bárbaro 5; las cifras/tablas siguientes describen el pase anterior. Nuevas mediciones e integración de Domador en [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md).
+
 Pase autorizado sobre las seis variantes jugables actuales. Se ajustan cifras provisionales, sin cambiar las reglas de sus habilidades, los jefes, las misiones, el arte ni los premios. Las nuevas actividades de exploración quedan para otro pase.
 
 ## Ajustes editables

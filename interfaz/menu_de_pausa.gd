@@ -97,6 +97,12 @@ func _actualizar_diario() -> void:
 		return
 	var desplazamiento := _interior.scroll_vertical
 	_vaciar(_lista)
+	var protagonista := get_tree().get_first_node_in_group("protagonista") as Node3D
+	if protagonista!=null and protagonista.estilo_de_pelea is EstiloDelExplorador:
+		var explorador: EstiloDelExplorador=protagonista.estilo_de_pelea
+		_lista.add_child(_rotulo("Cacerías de clase · Explorador",&"Enfasis"))
+		_lista.add_child(_rotulo(explorador.cacerias.resumen(protagonista.nivel_de_prueba),&"Confirmado" if explorador.cacerias.vinculo else &"Secundario"))
+		_lista.add_child(_rotulo("Las victorias cuentan también para los encargos activos. La recompensa de clase se aprende automáticamente; no entrega EXP adicional.",&"Secundario"))
 	var previa: CadenaDeEncargos
 	for cadena: CadenaDeEncargos in Encargos.catalogo.cadenas:
 		var habilitada := previa==null or Encargos.cadena_completa(previa)

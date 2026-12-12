@@ -15,8 +15,13 @@ static func estilo(id: String,nivel: int,tecnica: String,pasiva: String) -> Esti
 	return e
 
 static func crear(id: String,nivel: int,rival: FichaRival,semilla: int,piezas := 1,tecnica := "",pasiva := "",historico := false) -> MotorDeCombate:
-	var datos := REGLAS.leer()
 	var e := estilo(id,nivel,tecnica,pasiva)
+	return crear_para_estilo(e,nivel,rival,semilla,piezas,historico)
+
+## Permite medir un núcleo nuevo antes de ofrecerlo en Nueva partida.
+static func crear_para_estilo(e: EstiloDelGuerrero,nivel: int,rival: FichaRival,semilla: int,piezas := 1,historico := false) -> MotorDeCombate:
+	var datos := REGLAS.leer()
+	var id: String=e.estilo
 	e.aplicar_al_duelo(datos,nivel)
 	datos.player.hpInitial=datos.player.hpMax
 	var equipo := EquipoJugador.new()
