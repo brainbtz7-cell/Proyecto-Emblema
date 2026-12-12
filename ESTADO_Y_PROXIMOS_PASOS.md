@@ -1,5 +1,12 @@
 # Estado del frente Godot
 
+## Salto sin efecto sonoro · 12/12/2026
+
+Por pedido del creador, retiradas las llamadas de audio del salto y doble salto en `jugador/figura.gd`, compartidas por el protagonista actual. Animación, impulsos, aterrizaje, pasos y ambiente conservados. Documentado en LEEME. Compilación/menú habitual y recorrido de movimiento/cámara/agua correctos; salto simple 1,57 m y doble salto 2,91 m, con apoyo final. Ensayo base de encargos `ENCARGO_V2_FINAL: true`; conserva el aviso histórico QA-03 de cuatro instancias ObjectDB al cerrar, sin errores de scripts/recursos. Evidencia en `Codex/SaltoSinSonido20261212`; perfiles temporales, sin debugger visible ni partida personal modificada.
+
+Próximo frente recomendado, todavía sin iniciar: balance y progresión completa de Salbruma, atendiendo las diferencias actuales de Serrabeak entre Bárbaro, Muro, Asedio y Pícaros. Después puede proponerse exploración opcional que aproveche los Estribos, acordando su contenido y premios antes de incorporarlos.
+
+
 ## Cierre del Acto 1 y salida de Albor · 10/12/2026
 
 Integrados Nidal–ascenso–meseta, tres pasos físicos asistidos y jefe caprino temporal; Serrabeak en el combate habitual con piedad en la cuarta inmovilización, resolución letal, retirada/derrota/reintento, premios únicos y sin respawn. Tableta con testigos, consulta opcional del Profeta, manifestación pública, Estribos permanentes, entrega dorada, cierre explícito y regreso con fundido. El Bardo no se recluta por ser testigo; la rama hostil no recupera al Maestro. Nueva aventura sin doble salto hasta Estribos; guardados históricos compatibles.

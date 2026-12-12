@@ -301,8 +301,8 @@ Cómo está hecho:
 ## Sonido
 
 Efectos provisionales sintetizados por código: pasos (pasto, arena, roca,
-agua), salto, doble salto, aterrizaje, Ficha Anómala y ambiente de olas y
-viento. Están en `sonido/` y se regeneran con
+agua), aterrizaje, Ficha Anómala y ambiente de olas y viento.
+El salto y el doble salto no reproducen un efecto sonoro (12/12/2026). Están en `sonido/` y se regeneran con
 `python3 herramientas/generar_sonidos.py`. Se reproducen con `nucleo/sonido.gd`
 (`Sonido.efecto(&"nombre")`, sin autoload). Volúmenes en
 `Sonido.volumen_efectos` y el recurso **nucleo/ambiente_salbruma.tres**.

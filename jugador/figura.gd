@@ -146,13 +146,11 @@ func animar(delta: float, velocidad: Vector3, velocidad_maxima: float, en_el_sue
 
 func al_saltar() -> void:
 	scale = Vector3(0.8, 1.25, 0.8)
-	Sonido.efecto(&"salto")
 
 
 func al_doble_salto() -> void:
 	scale = Vector3(0.85, 1.2, 0.85)
 	_avance_de_la_vuelta = 0.0
-	Sonido.efecto(&"doble_salto")
 
 
 func al_aterrizar() -> void:
