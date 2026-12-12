@@ -101,7 +101,13 @@ func _actualizar_diario() -> void:
 	if protagonista!=null and protagonista.estilo_de_pelea is EstiloDelExplorador:
 		var explorador: EstiloDelExplorador=protagonista.estilo_de_pelea
 		_lista.add_child(_rotulo("Cacerías de clase · Explorador",&"Enfasis"))
-		_lista.add_child(_rotulo(explorador.cacerias.resumen(protagonista.nivel_de_prueba),&"Confirmado" if explorador.cacerias.vinculo else &"Secundario"))
+		for completadas in [false,true]:
+			var fichas: Array[Resource]=[]
+			for ficha: Resource in explorador.kit.definiciones_de_caceria:
+				if explorador.cacerias.completada(str(ficha.clave))!=completadas:continue
+				if str(ficha.especie) in explorador.cacerias.avistadas or ficha.clave==explorador.kit.clave_primera_caceria:fichas.append(ficha)
+			if not fichas.is_empty():_lista.add_child(_rotulo("Completadas" if completadas else "Descubiertas y pendientes",&"Etiqueta"))
+			for ficha: Resource in fichas:_lista.add_child(_rotulo(explorador.cacerias.resumen_de(ficha,protagonista.nivel_de_prueba),&"Confirmado" if completadas else &"Secundario"))
 		_lista.add_child(_rotulo("Las victorias cuentan también para los encargos activos. La recompensa de clase se aprende automáticamente; no entrega EXP adicional.",&"Secundario"))
 	var previa: CadenaDeEncargos
 	for cadena: CadenaDeEncargos in Encargos.catalogo.cadenas:

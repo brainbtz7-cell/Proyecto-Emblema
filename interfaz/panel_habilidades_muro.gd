@@ -41,7 +41,13 @@ func actualizar(jugador: Node3D) -> void:
 		_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
 		_rotulo(estilo.cacerias.resumen(jugador.nivel_de_prueba))
 		if estilo.cacerias.vinculo:_rotulo(estilo.kit.descripcion("vinculo_persecucion"))
-		_rotulo("Las mejoras del Explorador se obtienen mediante cacerías. Más órdenes y cacerías siguen en desarrollo.")
+		_rotulo("Las órdenes aprendidas por cacería se equipan automáticamente; requieren Rastreado. Veneno queda para una cacería futura.")
+		var aprendidas: Array[String]=estilo.cacerias.ordenes_aprendidas(jugador.nivel_de_prueba)
+		for ficha: Resource in estilo.kit.definiciones_de_caceria:
+			var id: String=str(ficha.recompensa)
+			if id=="vinculo_persecucion":continue
+			_rotulo("%s · %s"%[estilo.kit.nombres()[id],"Aprendida y equipada" if id in aprendidas else "Cacería: "+str(ficha.titulo)])
+			if id in aprendidas:_rotulo(estilo.kit.descripcion(id))
 	if estilo.kit.insignia_automatica():_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
 	if estilo.kit.activas().is_empty() and not estilo is EstiloDelExplorador:_rotulo("Núcleo en prueba. Técnicas de niveles 2 y 4 pendientes de diseño.\n" + estilo.kit.descripcion(estilo.kit.insignia()))
 	for hito: int in estilo.kit.activas():

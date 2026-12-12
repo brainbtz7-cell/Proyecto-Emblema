@@ -1,5 +1,7 @@
 # Clases restantes · revisión del 12/12/2026
 
+**Ampliación posterior aprobada:** Domador incorpora los tres especiales y órdenes de Impacto, Ceguera y Desgarro; mejora N4 de Rastreado. Veneno espera una especie futura, por decisión del creador. Ver estado de verificación y valores en [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md). El siguiente bloque del plan es Duelista N2–4 y Guerrero N4.
+
 Fuentes: Documento Maestro v66, 9.10–9.11, y Progresión y Clases v16, secciones 1–14, de los archivos entregados por el creador. Sus reglas se contrastaron con el juego y las decisiones posteriores de esta conversación. No se modifican esos documentos. El crecimiento se completa primero hasta N4; no se necesita diseñar N5–10 para probar Salbruma.
 
 ## Qué existe y qué falta
@@ -10,7 +12,7 @@ Fuentes: Documento Maestro v66, 9.10–9.11, y Progresión y Clases v16, seccion
 | Clérigo / Muro y Asedio | N1–4, selección, equipo, animaciones, persistencia y motor compartido | Balance de elecciones defensivas, futuros enemigos/estados y N5+. |
 | Pícaro / Asesino | Kit N1–4 posterior al documento, aprobado por el creador e integrado | N5+ y arte final. No hay que volver a inventar su insignia. |
 | Pícaro / Duelista | Parry, Lecturas y dos Guardias | Cuatro activas N2, dos pasivas N3, cuatro activas N4 y mejoras de Parry. Contrarréplica ya tiene dirección documentada, pero no asignación de nivel. |
-| Explorador / Domador | Núcleo y primera cacería integrados en este pase | Especie/modelo definitivo del compañero; órdenes y recompensas de otras especies y mejoras hasta N4. |
+| Explorador / Domador | Núcleo, cuatro cacerías, tres órdenes y mejora N4 implementados | Verificación física de los nuevos puntos con permiso; especie/modelo del compañero, Veneno y cacerías futuras. |
 | Explorador / Cazador | Arco, Agilidad y progresión por cacerías definidos como dirección | Insignia, núcleo, técnicas y premios de las cacerías. No tiene una ficha jugable cerrada. |
 | Mago / Bombardero e Ilusionista | Arcana, Salud y reglas generales documentadas | Armas concretas, ambas insignias, núcleos y abanicos N2–4. No existen kits aprobados que puedan trasladarse directamente. |
 

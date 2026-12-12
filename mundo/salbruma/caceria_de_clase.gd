@@ -1,31 +1,42 @@
 extends Node3D
 ## Punto único de clase; su derrota vive en el guardado del Explorador, no en el respawn de fauna.
-## Coordenada regional fija, al sur del sendero central y lejos de los dos secretos.
-@export var sitio := Vector2(-2,35)
-## Escena sustituible para futuras cacerías con otros rasgos y fichas.
-@export var ejemplar: PackedScene=preload("res://fauna/uscita_especial.tscn")
-var criatura: CriaturaDePrueba
+## Frecuencia de actualización de los cuatro puntos, sin recorrerlos en cada cuadro.
+@export var intervalo := .5
+var ejemplares: Dictionary[String,CriaturaDePrueba]={}
+var criatura: CriaturaDePrueba:
+	get:return ejemplares.get("uscita_especial_bajios") if is_instance_valid(ejemplares.get("uscita_especial_bajios")) else null
 var _espera := .2
 
 func _process(delta: float) -> void:
 	_espera-=delta
 	if _espera>0:return
-	_espera=.5
+	_espera=intervalo
+	for clave: String in ejemplares.keys():
+		if not is_instance_valid(ejemplares[clave]):ejemplares.erase(clave)
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
-	var activa := false
-	if jugador!=null and jugador.estilo_de_pelea is EstiloDelExplorador:
-		var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
-		activa=c.disponible(jugador.nivel_de_prueba) and not c.vinculo
-	if not activa:
-		if is_instance_valid(criatura) and not criatura._en_combate:
-			criatura.queue_free()
+	if jugador==null or not jugador.estilo_de_pelea is EstiloDelExplorador:
+		for animal: CriaturaDePrueba in ejemplares.values():
+			if is_instance_valid(animal) and not animal._en_combate:animal.queue_free()
 		return
-	if is_instance_valid(criatura):return
-	var suelo := get_parent().get_node("Terreno") as Terreno
-	position=Vector3(sitio.x,suelo.altura_en(sitio.x,sitio.y),sitio.y)
-	criatura=ejemplar.instantiate() as CriaturaDePrueba
-	criatura.name="EjemplarEspecial"
-	criatura.clave_de_experiencia="caceria:uscita_especial_bajios"
-	add_child(criatura)
-	criatura.position=Vector3.UP*.1
-	criatura.get_node("Interactuable").accion="Desafiar al Uscita especial"
+	var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
+	for ficha: Resource in c.kit.definiciones_de_caceria:
+		var clave: String=str(ficha.clave)
+		var animal: CriaturaDePrueba=ejemplares.get(clave)
+		if not c.pendiente(clave,jugador.nivel_de_prueba):
+			if is_instance_valid(animal) and not animal._en_combate:animal.queue_free()
+			continue
+		if is_instance_valid(animal):continue
+		var region := get_parent().get_node_or_null(ficha.region) as Node3D
+		if region==null:continue
+		var suelo := region.get_node_or_null("Terreno") as Terreno
+		if suelo==null:continue
+		var punto: Vector3=region.to_global(Vector3(ficha.sitio.x,0,ficha.sitio.y))
+		punto.y=suelo.altura_en(punto.x,punto.z)+.1
+		animal=load(ficha.escena).instantiate() as CriaturaDePrueba
+		animal.name=clave.to_pascal_case()
+		animal.clave_de_experiencia="caceria:"+clave
+		# CriaturaDePrueba fija su hogar en _ready; situarla antes de entrar al árbol.
+		animal.position=to_local(punto)
+		add_child(animal)
+		animal.get_node("Interactuable").accion="Desafiar al "+animal.nombre_de_combate
+		ejemplares[clave]=animal

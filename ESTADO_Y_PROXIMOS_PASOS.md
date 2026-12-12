@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Tres órdenes y catálogo reutilizable del Domador · 12/12/2026
+
+Confirmados por el creador: Escarión especial enseña Impacto/Tambaleo, Krabchio Ceguera y Desgarracarnes Sangrado. Requieren Rastreado; una principal con látigo y respuesta, sin segundo turno/PV propios. Tambaleo confirma Aturdimiento con un látigo posterior acertado, máximo una acción anulada por pelea, respetando inmunidades y preparaciones no interrumpibles. Veneno queda para una especie futura.
+
+Implementados cuatro recursos de cacería editables, gestor único de puntos, tres escenas/fichas especiales con accesorios de geometría original, recibos v2/v3 compatibles, desbloqueo por especie/nível/Vínculo y órdenes en casillas estables. Diario agrupa pendientes/completadas; I muestra órdenes y HUD su cantidad. N4 de ensayo amplía Rastreado a tres turnos. No se cambian EXP, clases anteriores, daño del Guerrero, fauna común, encuentros narrativos ni mapa/transiciones.
+
+103 comprobaciones ligeras aprobadas: órdenes 38, núcleo previo 29 y motor 36, sin errores ni advertencias. Prueba integrada de colocación/colisión/recorrido/combates/guardar preparada, **pendiente de permiso para cargar la aventura**. No se ejecuta importación costosa, simulación masiva ni prueba gráfica. Guía [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md). Siguiente bloque de diseño: Duelista hasta N4 y Guerrero N4; [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md).
+
 ## Domador, cacería especial y refuerzo del Guerrero · 12/12/2026
 
 Revisadas las cinco clases contra Maestro v66/Progresión v16 e implementación. Cuatro clases y siete variantes en Nueva partida; Domador integrado con látigo original, Marca inmediata, Rastreado, HUD abstracto, primera cacería de clase, Vínculo/Acoso y persistencia. Salud 15 +7,5 exactos por nivel, entero inferior al mostrar. Las clases anteriores conservan sus cifras de Salud y su identidad. Ruta restante y decisiones abiertas en [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md).

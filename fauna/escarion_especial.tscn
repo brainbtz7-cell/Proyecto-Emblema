@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="PackedScene" path="res://fauna/escarion.tscn" id="base"]
+[ext_resource type="Resource" path="res://nucleo/combate/escarion_especial_prueba.tres" id="ficha"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/pruebas/escarion_especial.tscn" id="visual"]
+[node name="EscarionEspecial" instance=ExtResource("base")]
+nombre_de_combate = "Escarión especial"
+ficha_de_combate = ExtResource("ficha")
+modelo_visual = ExtResource("visual")
+radio_de_paseo = 1.2
+nivel_hostil = 0
+encuentro_unico = true
+caceria_de_clase = &"escarion_especial_marismas"

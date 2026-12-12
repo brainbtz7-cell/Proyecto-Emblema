@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre = "Escarión especial"
+nivel = 2
+salud = 23
+fuerza = 13
+agilidad = 7
+precision = 1
+armadura = 2
+dado_dano = 4
+arma = "Cuerpo y cola"
+patron = Array[String](["guardia","golpe","carga","embestida"])
+permite_retirada = true

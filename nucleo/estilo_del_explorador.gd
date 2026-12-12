@@ -24,3 +24,7 @@ func aplicar_al_duelo(datos: Dictionary,nivel := 2) -> void:
 	datos.player["vinculo_persecucion"]=cacerias.vinculo
 	if cacerias.vinculo:
 		datos.player.passives.append({"id":"vinculo_persecucion","label":kit.nombres()["vinculo_persecucion"],"descripcion":kit.descripcion("vinculo_persecucion")})
+	var aprendidas := cacerias.ordenes_aprendidas(nivel)
+	for i in KitDomador.ORDENES.size():
+		var id: String=KitDomador.ORDENES[i]
+		if id in aprendidas:datos.player.abilities.append(kit.habilidad(id,i+2))

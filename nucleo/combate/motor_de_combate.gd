@@ -258,6 +258,7 @@ func puede_usar(casilla: int) -> bool:
 	if encuentro!=null and _ofensiva(opcion) and encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return false
 	if jugador.muro != null:return jugador.muro.puede(jugador,opcion)
 	if jugador.asedio!=null:return jugador.asedio.puede(jugador,opcion)
+	if jugador.domador!=null:return jugador.domador.puede(jugador,opcion)
 	if opcion.actionType == "preparation":
 		return puede_preparar(casilla)
 	if opcion.actionType == "posture":
@@ -283,7 +284,7 @@ func usar(casilla: int) -> bool:
 		fase=Fase.RESOLVIENDO
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
-		_resolver_ataque(jugador,rival,false,{"marca_domador":true,"evento":str(opcion.label)})
+		_resolver_ataque(jugador,rival,false,{"habilidad_domador":str(opcion.id),"factor":float(jugador.domador.kit.factores_ordenes.get(str(opcion.id),1.0)),"evento":str(opcion.label)})
 		cambiado.emit()
 		return true
 	if jugador.asedio!=null:
@@ -336,6 +337,7 @@ func estados(actor: Combatiente) -> String:
 	if actor.asesino!=null:lista.append(actor.asesino.resumen())
 	if actor.domador!=null:lista.append(actor.domador.resumen(actor))
 	if actor==rival and jugador.domador!=null and jugador.domador.restante(jugador)>0:lista.append("Rastreado · %d turnos"%jugador.domador.restante(jugador))
+	if actor==rival and jugador.domador!=null and jugador.domador.tambaleo_activo(jugador):lista.append("Tambaleo · próximo látigo puede aturdir")
 	if actor.duelista!=null:lista.append(actor.duelista.resumen())
 	if actor.asedio!=null:lista.append(actor.asedio.resumen())
 	if actor==rival and jugador.asedio!=null and jugador.asedio.vulnerable_hasta>0:lista.append("Vulnerable al aura")
@@ -581,7 +583,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		var estados_aplicados:=atacante.asesino.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_asesino","")))
 		historial.back()["efectos_estado"]=estados_aplicados
 		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
-	if atacante==jugador and atacante.domador!=null and efecto.get("marca_domador",false):atacante.domador.despues_marca(self,impacto,dano)
+	if atacante==jugador and atacante.domador!=null:atacante.domador.despues_ataque(self,impacto,dano,str(efecto.get("habilidad_domador","")))
 	if encuentro!=null and defensor==rival and encuentro.no_interrumpible():
 		rival.acciones_anuladas=0
 		rival.concentrado=encuentro.accion_siguiente()==int(encuentro.reglas.periodo)

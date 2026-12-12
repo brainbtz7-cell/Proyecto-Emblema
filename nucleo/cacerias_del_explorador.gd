@@ -3,6 +3,7 @@ extends RefCounted
 ## Progreso de clase separado de los encargos regionales; no otorga EXP adicional.
 signal cambiado
 signal vinculo_obtenido
+signal recompensa_obtenida(id: String)
 const ESPECIES := {"uscita":"Uscita","escarion":"Escarión","krabchio":"Krabchio","desgarracarnes":"Desgarracarnes"}
 var kit: KitDomador=preload("res://nucleo/combate/kit_domador_prueba.tres")
 var avistadas: Array[String]=[]
@@ -23,25 +24,55 @@ func avistar(id: String) -> bool:
 	return true
 
 func disponible(nivel: int) -> bool:
-	return nivel>=kit.nivel_primera_caceria and "uscita" in avistadas
+	return habilitada(str(kit.clave_primera_caceria),nivel)
+
+func definicion(clave: String) -> Resource:
+	for ficha: Resource in kit.definiciones_de_caceria:
+		if str(ficha.clave)==clave:return ficha
+	return null
+
+func completada(clave: String) -> bool:return clave in objetivos_vencidos
+
+func habilitada(clave: String,nivel: int) -> bool:
+	var ficha := definicion(clave)
+	return ficha!=null and nivel>=int(ficha.nivel_minimo) and str(ficha.especie) in avistadas and (ficha.requisito==&"" or completada(str(ficha.requisito)))
+
+func pendiente(clave: String,nivel: int) -> bool:return habilitada(clave,nivel) and not completada(clave)
+
+func ordenes_aprendidas(nivel: int) -> Array[String]:
+	var ordenes: Array[String]=[]
+	for ficha: Resource in kit.definiciones_de_caceria:
+		var clave: String=str(ficha.clave)
+		if completada(clave) and habilitada(clave,nivel) and str(ficha.recompensa).begins_with("orden_"):ordenes.append(str(ficha.recompensa))
+	return ordenes
 
 ## El presentador llama una vez por victoria confirmada, con su protección contra duplicados.
 func registrar_victoria(id: String,nivel: int,objetivo := "") -> bool:
 	# Un ejemplar especial, según la corrección del creador; las bajas comunes no progresan.
-	if id!="uscita" or objetivo!=str(kit.clave_primera_caceria) or vinculo or not disponible(nivel):return false
+	var ficha := definicion(objetivo)
+	if ficha==null or str(ficha.especie)!=id or not pendiente(objetivo,nivel):return false
 	objetivos_vencidos.append(objetivo)
 	cambiado.emit()
-	vinculo_obtenido.emit()
+	if str(ficha.recompensa)=="vinculo_persecucion":vinculo_obtenido.emit()
+	recompensa_obtenida.emit(str(ficha.recompensa))
 	return true
 
 func resumen(nivel: int) -> String:
-	if vinculo:return "Rastros de Salbruma · Completada\nVínculo de Persecución aprendido."
-	if not "uscita" in avistadas:return "Rastros de Salbruma · Encontrá Uscita en los Bajíos."
-	if nivel<kit.nivel_primera_caceria:return "Rastros de Salbruma · Se habilita en nivel %d."%kit.nivel_primera_caceria
-	return "Rastros de Salbruma · Derrotá al Uscita especial (0/1).\n%s\nPremio: Vínculo de Persecución. No requiere entrega."%kit.lugar_primera_caceria
+	var lineas := PackedStringArray()
+	for ficha: Resource in kit.definiciones_de_caceria:
+		if str(ficha.especie) in avistadas or ficha.clave==kit.clave_primera_caceria:lineas.append(resumen_de(ficha,nivel))
+	return "\n\n".join(lineas)
+
+func resumen_de(ficha: Resource,nivel: int) -> String:
+	var recompensa: String=str(kit.nombres().get(str(ficha.recompensa),ficha.recompensa))
+	if completada(str(ficha.clave)):return "%s · Completada\n%s aprendido."%[ficha.titulo,recompensa]
+	if not str(ficha.especie) in avistadas:return "%s · Encontrá %s."%[ficha.titulo,ESPECIES[ficha.especie]]
+	if nivel<int(ficha.nivel_minimo):return "%s · Se habilita en nivel %d."%[ficha.titulo,ficha.nivel_minimo]
+	if ficha.requisito!=&"" and not completada(str(ficha.requisito)):return "%s · Primero completá %s."%[ficha.titulo,definicion(str(ficha.requisito)).titulo]
+	return "%s · Derrotá al %s especial (0/1).\n%s\nPremio: %s. No requiere entrega."%[ficha.titulo,ESPECIES[ficha.especie],ficha.lugar,recompensa]
 
 func a_diccionario() -> Dictionary:
-	return {"version":2,"avistadas":avistadas.duplicate(),"objetivos_vencidos":objetivos_vencidos.duplicate()}
+	return {"version":3,"avistadas":avistadas.duplicate(),"objetivos_vencidos":objetivos_vencidos.duplicate()}
 
 func restaurar(datos: Dictionary) -> void:
 	avistadas.clear()
@@ -51,6 +82,12 @@ func restaurar(datos: Dictionary) -> void:
 			if id is String and ESPECIES.has(id) and not id in avistadas:avistadas.append(id)
 	objetivos_vencidos.clear()
 	var vencidos: Variant=datos.get("objetivos_vencidos",[])
-	if vencidos is Array and "uscita" in avistadas:
-		if str(kit.clave_primera_caceria) in vencidos:objetivos_vencidos.append(str(kit.clave_primera_caceria))
+	if vencidos is Array:
+		# Resolver requisitos sin depender del orden editable de las fichas.
+		for paso in kit.definiciones_de_caceria.size():
+			var antes := objetivos_vencidos.size()
+			for ficha: Resource in kit.definiciones_de_caceria:
+				var clave: String=str(ficha.clave)
+				if not completada(clave) and clave in vencidos and str(ficha.especie) in avistadas and (ficha.requisito==&"" or completada(str(ficha.requisito))):objetivos_vencidos.append(clave)
+			if antes==objetivos_vencidos.size():break
 	cambiado.emit()

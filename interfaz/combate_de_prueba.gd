@@ -416,6 +416,7 @@ func _actualizar() -> void:
 		if int(opcion.get("coste_minimo",0))>0:
 			_habilidades[i].text+=" · %s C"%(str(opcion.coste_minimo) if opcion.coste_minimo==opcion.coste_maximo else "%d–%d"%[opcion.coste_minimo,opcion.coste_maximo])
 		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
+		if motor.jugador.domador!=null and str(opcion.get("id","")) in KitDomador.ORDENES and motor.jugador.domador.restante(motor.jugador)<=0:_habilidades[i].text+=" · Requiere Rastreado"
 		if motor.jugador.asedio!=null and int(opcion.get("coste_maximo",0))>int(opcion.get("coste_minimo",0)):_habilidades[i].disabled=_ocupado or not motor.puede_elegir_coste(i+1)
 		var tipo: String = str(opcion.get("actionType", ""))
 		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else

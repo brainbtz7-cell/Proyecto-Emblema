@@ -43,5 +43,5 @@ func _process(_delta: float) -> void:
 		var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
 		if jugador!=null and jugador.estilo_de_pelea is EstiloDelExplorador:
 			var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
-			caceria=c.disponible(jugador.nivel_de_prueba) and not c.vinculo and criatura.caceria_de_clase==c.kit.clave_primera_caceria
+			caceria=c.pendiente(str(criatura.caceria_de_clase),jugador.nivel_de_prueba)
 	visible = not criatura._en_combate and not Interfaz.combate.visible and (_necesaria or caceria)

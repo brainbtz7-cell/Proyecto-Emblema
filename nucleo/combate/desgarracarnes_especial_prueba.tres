@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre = "Desgarracarnes especial"
+nivel = 2
+salud = 20
+fuerza = 13
+agilidad = 13
+precision = 1
+armadura = 1
+id_proteccion = "plumaje_desgarracarnes"
+nombre_proteccion = "Plumaje"
+dado_dano = 4
+id_arma = "garras_desgarracarnes"
+arma = "Garras"
+patron = Array[String](["golpe","carga","embestida"])
+permite_retirada = true

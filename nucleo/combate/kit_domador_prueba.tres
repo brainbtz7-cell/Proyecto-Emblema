@@ -1,8 +1,13 @@
-[gd_resource type="Resource" script_class="KitDomador" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="KitDomador" load_steps=6 format=3]
 [ext_resource type="Script" path="res://nucleo/combate/kit_domador.gd" id="1"]
+[ext_resource type="Resource" path="res://nucleo/cacerias/uscita.tres" id="uscita"]
+[ext_resource type="Resource" path="res://nucleo/cacerias/escarion.tres" id="escarion"]
+[ext_resource type="Resource" path="res://nucleo/cacerias/krabchio.tres" id="krabchio"]
+[ext_resource type="Resource" path="res://nucleo/cacerias/desgarracarnes.tres" id="desgarracarnes"]
 [resource]
 script = ExtResource("1")
 vida_inicial = 15
 vida_por_nivel = 7.5
 defensa_escudo = 0
 atributos = {"fuerza": 9, "agilidad": 13, "arcana": 7, "resonancia": 8, "elocuencia": 8}
+definiciones_de_caceria = Array[Resource]([ExtResource("uscita"),ExtResource("escarion"),ExtResource("krabchio"),ExtResource("desgarracarnes")])

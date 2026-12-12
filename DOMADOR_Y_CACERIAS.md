@@ -1,5 +1,34 @@
 # Domador, cacerías especiales y daño del Guerrero · 12/12/2026
 
+## Ampliación aprobada: tres órdenes y mejora N4 · 12/12/2026
+
+El creador confirmó Escarión → Tambaleo, Krabchio → Ceguera y Desgarracarnes → Sangrado. Las tres órdenes requieren Rastreado y Vínculo; látigo y respuesta son una sola principal, sin respuesta adicional al básico. Veneno queda expresamente reservado para una especie futura. La especie/modelo del compañero sigue pendiente.
+
+| Cacería | Requisitos | Lugar fijo | Recompensa |
+| --- | --- | --- | --- |
+| Rastros de Salbruma | N2, avistar Uscita | Bajíos, X −2 / Z 35 | Vínculo de Persecución |
+| La fuerza del caparazón | N2, Vínculo y avistar Escarión | Orilla firme al norte de Marismas, X −81 / Z −64 | Orden de Impacto |
+| Entre arena y pinzas | N2, Vínculo y avistar Krabchio | Sector oriental del Cayo, X 25 / Z −99 | Orden Cegadora |
+| El instinto de las garras | N3, Vínculo y avistar Desgarracarnes | Canteras, Terrazas activas y rotas; X −10 / Z 6 locales | Orden de Desgarro |
+
+Se puede cazar Escarión o Krabchio en cualquier orden. Solo avistar no entrega habilidades; subir de nivel no vence un desafío. Las órdenes se equipan automáticamente en casillas estables 2/3/4 tras aprenderlas; Marca conserva la 1. I → Habilidades explica cada una y el Diario separa pendientes/completadas. El HUD indica cuántas órdenes se aprendieron.
+
+**Cifras provisionales editables:** Impacto y Cegadora hacen un látigo de 0,75 básicos; Desgarro, 1 básico. Acoso conserva 50 % de ese golpe ya ajustado por nivel. CD 3/2/2 respectivamente. Sangrado: 1 PV durante dos activaciones, renovable sin sumar duraciones. Ceguera afecta el siguiente intento rival con Desventaja y no le quita el turno.
+
+Impacto aplica Tambaleo durante su turno y el siguiente propio. El siguiente látigo acertado puede confirmar Aturdimiento, pero nunca el Acoso de la misma acción. Si el seguimiento falla no aturde; la ventana vence. Máximo una acción rival anulada por pelea, sin acumular aturdimientos; respeta inmunidades y preparaciones/cargas no interrumpibles de Serrabeak. Tras alcanzar ese límite, Impacto conserva su daño sin volver a prometer un aturdimiento.
+
+La mejora automática N4 de ensayo amplía Rastreado de dos a tres turnos propios. No ocupa otra activa ni cambia el daño básico. El punto de atributo N4 existente se mantiene. Las tres cacerías completan este tramo del Domador; no se implementa Veneno, N5+ o un compañero con turno propio.
+
+Especiales: Escarión 23 PV/F13/Ag7; Krabchio 18 PV/F13/Ag8; Desgarracarnes 20 PV/F13/Ag13. Conservan el nivel de su especie (N2), dado/armadura originales y añaden precisión +1; neutrales, retirada permitida, únicos y sin fichas Anómalas. Placas elevadas, cresta y plumaje dorsal son accesorios originales sobre las figuras actuales, sin editar los GLB. No se agregan animales comunes ni se eliminan los siete Krabchio del encargo regional.
+
+### Configuración y compatibilidad
+
+`nucleo/cacerias/*.tres` guarda ID, especie, nivel, requisito, premio, lugar, región y posición local. `nucleo/definicion_de_caceria.gd` es el contrato editable; las escenas son rutas, para no cargar modelos en pruebas del motor. `kit_domador_prueba.tres` reúne las cuatro fichas. **No renombrar IDs persistentes** para recolocar un ejemplar: editar su región/posición/escena.
+
+El gestor de puntos reutiliza la misma lógica para los cuatro. Solo crea pendientes habilitados; mantiene a un rival en combate hasta terminar el retorno y no repone vencidos. El guardado conserva avistamientos/recibos v2 del Uscita y añade v3 sin regalar otras recompensas. Restaurar no depende del orden del catálogo y no repite avisos o EXP.
+
+Verificación ligera actual: **103 comprobaciones sin fallos** (38 órdenes/datos/compatibilidad, 29 núcleo anterior y 36 motor compartido), sin modelos, mundo ni ventanas. La prueba física de los cuatro puntos, sus combates y carga está preparada en `prueba_cacerias_domador_integradas.gd`; requiere permiso previo porque carga la aventura. Balance masivo y revisión gráfica pendientes; no se lanzan automáticamente. Los datos y comprobaciones históricas que siguen corresponden a la primera incorporación.
+
 ## Alcance y decisiones
 
 Comparados Maestro v66 y Progresión y Clases v16 con el juego y las decisiones posteriores. El camino de incorporación y los diseños abiertos están en [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md). Se incorpora primero Domador, cuyo núcleo y primera recompensa están documentados. Cazador y las variantes de Mago aún necesitan definir sus núcleos; Duelista espera sus abanicos.

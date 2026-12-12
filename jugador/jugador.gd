@@ -370,12 +370,14 @@ func _conectar_cacerias() -> void:
 	var cacerias: CaceriasDelExplorador=estilo_de_pelea.cacerias
 	if not cacerias.cambiado.is_connected(_al_cambiar_cacerias):cacerias.cambiado.connect(_al_cambiar_cacerias)
 	if not cacerias.vinculo_obtenido.is_connected(_al_obtener_vinculo):cacerias.vinculo_obtenido.connect(_al_obtener_vinculo)
+	if not cacerias.recompensa_obtenida.is_connected(_al_obtener_orden):cacerias.recompensa_obtenida.connect(_al_obtener_orden)
 
 func avistar_fauna(nombre: String) -> void:
 	if not estilo_de_pelea is EstiloDelExplorador:return
 	var id := CaceriasDelExplorador.identificar(nombre)
-	if estilo_de_pelea.cacerias.avistar(id) and id=="uscita":
-		Interfaz.mostrar_aviso_contextual("Rastros de Salbruma",estilo_de_pelea.cacerias.resumen(nivel_de_prueba)+"\nTab → Diario")
+	if estilo_de_pelea.cacerias.avistar(id):
+		for ficha: Resource in estilo_de_pelea.kit.definiciones_de_caceria:
+			if str(ficha.especie)==id:Interfaz.mostrar_aviso_contextual(str(ficha.titulo),estilo_de_pelea.cacerias.resumen_de(ficha,nivel_de_prueba)+"\nTab → Diario")
 
 func registrar_victoria_de_caceria(nombre: String,objetivo := "") -> void:
 	if not estilo_de_pelea is EstiloDelExplorador:return
@@ -385,6 +387,10 @@ func _al_cambiar_cacerias() -> void:Guardado.solicitar_guardado()
 
 func _al_obtener_vinculo() -> void:
 	Interfaz.mostrar_aviso_contextual("Vínculo de Persecución aprendido","El compañero responderá a una Marca de Rastreo acertada en la próxima pelea.\nI → Habilidades")
+
+func _al_obtener_orden(id: String) -> void:
+	if id=="vinculo_persecucion":return
+	Interfaz.mostrar_aviso_contextual(str(estilo_de_pelea.kit.nombres().get(id,id))+" aprendida","Disponible en la próxima pelea contra un rival Rastreado.\nI → Habilidades")
 
 func recuperar_vida(cantidad := -1) -> int:
 	if Interfaz.combate.visible or Interfaz.en_secuencia:

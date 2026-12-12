@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/desgarracarnes.tscn" id="base"]
+[ext_resource type="Script" path="res://fauna/rasgo_de_caceria.gd" id="rasgo"]
+[node name="Modelo" instance=ExtResource("base")]
+[node name="RasgoDeCaceria" type="Node" parent="."]
+script = ExtResource("rasgo")
+tipo = "plumaje"

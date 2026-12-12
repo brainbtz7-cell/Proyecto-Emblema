@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/definicion_de_caceria.gd" id="1"]
+[resource]
+script = ExtResource("1")
+clave = &"uscita_especial_bajios"
+especie = "uscita"
+titulo = "Rastros de Salbruma"
+recompensa = "vinculo_persecucion"
+lugar = "Claro al sur del sendero central de los Bajíos, antes de Junco."
+sitio = Vector2(-2,35)
+escena = "res://fauna/uscita_especial.tscn"

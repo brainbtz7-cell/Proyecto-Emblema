@@ -1,5 +1,9 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Órdenes del Domador · 12/12/2026:** tras Vínculo, avistar Escarión o Krabchio abre sus desafíos especiales; Desgarracarnes requiere N3 y se busca en Canteras. Sus victorias enseñan Impacto/Tambaleo, Ceguera y Desgarro/Sangrado respectivamente. Requieren Rastreado y se ejecutan con el látigo en una sola principal. I explica las órdenes, Tab separa cacerías pendientes/completadas. N4 amplía Rastreado a tres turnos. Veneno queda para una futura especie, sin elegir el modelo del compañero. Guía y ubicación de cada objetivo en [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md).
+
+**Provisional:** títulos/ubicaciones, rasgos de ensayo de los especiales, cifras de sus fichas, coeficientes/CD de las órdenes y mejora N4; todos editables. 103 controles ligeros aprobados; verificación física preparada, pendiente de permiso para cargar la aventura. Sin pruebas gráficas ni simulaciones masivas ejecutadas en este pase.
+
 **Domador y Guerrero · 12/12/2026:** Nueva partida incorpora Explorador → Domador. Avistar Uscita abre una cacería en Tab → Diario: vencer un ejemplar especial de cornamenta ampliada en el claro al sur del sendero central de Bajíos enseña Vínculo. Marca de Rastreo provoca Acoso en la misma acción; compañero abstracto provisional, sin turno/PV propios ni EXP extra por cacería. Otras especies aún sin premio definido. Guerrero recibe +2 de daño fijo por golpe en ambos estilos. Guía [DOMADOR_Y_CACERIAS.md](DOMADOR_Y_CACERIAS.md); orden y decisiones pendientes en [PLAN_CLASES_RESTANTES.md](PLAN_CLASES_RESTANTES.md).
 
 **Qué es provisional:** atributos/arma/CD/daño del Domador, ficha del Uscita especial, cornamenta, látigo e icono originales y cifras reforzadas del Guerrero; editables en los recursos de prueba. La especie del compañero no se fijó. Pruebas gráficas o pesadas requieren permiso previo: el creador tiene otros procesos en vivo.

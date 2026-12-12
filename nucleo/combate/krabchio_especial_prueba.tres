@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nombre = "Krabchio especial"
+nivel = 2
+salud = 18
+fuerza = 13
+agilidad = 8
+precision = 1
+armadura = 1
+dado_dano = 3
+arma = "Pinza trituradora"
+patron = Array[String](["guardia","golpe","golpe"])
+permite_retirada = true

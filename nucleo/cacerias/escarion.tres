@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/definicion_de_caceria.gd" id="1"]
+[resource]
+script = ExtResource("1")
+clave = &"escarion_especial_marismas"
+especie = "escarion"
+titulo = "La fuerza del caparazón"
+requisito = &"uscita_especial_bajios"
+recompensa = "orden_impacto"
+lugar = "Orilla firme al norte de las Marismas, junto al camino hacia los Faros. Buscá sus placas elevadas."
+sitio = Vector2(-81,-64)
+escena = "res://fauna/escarion_especial.tscn"
