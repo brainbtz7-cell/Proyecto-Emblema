@@ -21,6 +21,8 @@ func crear(estilo: String, tecnica: String, dados: Array[int] = []) -> MotorDeCo
 	equipo.entrenar(estilo)
 	equipo.elegir_tecnica(tecnica)
 	equipo.aplicar_al_duelo(datos)
+	# Arma neutra para aislar los bonos; el balance equipado se mide en otro banco.
+	datos.player.weapon.flatDamage = 1
 	datos.player.attributes.agilidad = 20
 	datos.enemy.hpMax = 200
 	datos.enemy.hpInitial = 200

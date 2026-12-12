@@ -118,8 +118,11 @@ func correr() -> void:
 	await scene_changed
 	await cuadros(45)
 	enlazar()
-	await drenar(1)
-	await esperar(func() -> bool:return cierre.finalizado,"visión completa tras reanudar")
+	# La carga puede reconstruir viñetas entre pausas; seguir respondiendo hasta el cierre.
+	var limite_vision := Time.get_ticks_msec()+20000
+	while not cierre.finalizado and Time.get_ticks_msec()<limite_vision:
+		await drenar(1)
+	verificar(cierre.finalizado,"visión completa tras reanudar")
 	await drenar(1)
 	await cuadros(30)
 	verificar(jugador.doble_salto and jugador.llaves.tiene("estribos_del_risco"),"Estribos únicos habilitan capacidad permanente")

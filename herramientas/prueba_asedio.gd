@@ -34,7 +34,7 @@ func correr() -> void:
 	verificar(m.jugador.datos.hpMax==20 and m.jugador.datos.weapon.id=="scepter_shield" and m.jugador.datos.offensiveAttribute=="resonancia","vida de Clérigo y cetro mágico por Resonancia")
 	verificar(m.jugador.datos.abilities.is_empty() and not m.usar(1),"aura automática no ocupa una activa ni admite gastar una principal")
 	verificar(m.jugador.asedio.aura and m.historial.is_empty() and m.fase==MotorDeCombate.Fase.JUGADOR,"aura inicia activa sin daño o turno de preparación")
-	verificar(m.atacar() and m.historial.size()==2 and m.historial.back().dano==2,"primer turno permite básico y un único pulso de aura")
+	verificar(m.atacar() and m.historial.size()==2 and m.historial.back().dano==1,"primer turno permite básico y un único pulso de aura calibrada")
 	verificar(m.historial[0].dano==5,"básico N1 máximo es d4 más Resonancia, sin fijo elevado")
 	ronda(m)
 	verificar(m.jugador.asedio.cargas==1 and not m.puede_usar(1),"tope de cargas y aura no reactivable")
@@ -72,7 +72,7 @@ func correr() -> void:
 	verificar(not m.rival.desventaja_siguiente,"Desventaja se consume en el ataque rival")
 	m=crear(3,"descarga_asedio","aura_intensificada")
 	m.cubrirse()
-	verificar(m.historial.back().dano==3,"pasiva de daño añade uno al aura completa")
+	verificar(m.historial.back().dano==2,"pasiva de daño añade uno al aura completa")
 	m=crear(3,"descarga_asedio","vampirismo_resonante")
 	m.jugador.pv=10
 	m.rival.pv=2
@@ -91,7 +91,7 @@ func correr() -> void:
 	verificar(m.jugador.asedio.cargas==0 and m.jugador.asedio.vulnerable_hasta==2,"Detonación de cuatro deja Vulnerable para el próximo pulso")
 	ronda(m)
 	m.cubrirse()
-	verificar(m.historial.back().tipo=="aura" and m.historial.back().dano==3 and m.jugador.asedio.vulnerable_hasta==0,"Vulnerable potencia el pulso siguiente antes de vencer")
+	verificar(m.historial.back().tipo=="aura" and m.historial.back().dano==2 and m.jugador.asedio.vulnerable_hasta==0,"Vulnerable potencia el pulso siguiente antes de vencer")
 	m=crear(4,"descarga_asedio","","bastion_resonante")
 	m.jugador.asedio.cargas=3
 	m.seleccionar_coste(3,3)

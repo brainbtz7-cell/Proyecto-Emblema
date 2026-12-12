@@ -1,5 +1,7 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Actualización Codex · 12/12/2026:** balance provisional de las seis variantes y auditoría de encargos/EXP/conjunto cerrados en [BALANCE_Y_PROGRESION_ACTO_1.md](BALANCE_Y_PROGRESION_ACTO_1.md). Recursos de combate calibrados; no se cambiaron fuentes de premios ni reglas de progresión. La tabla antigua de Serrabeak queda sustituida por el banco con elecciones válidas y pasivas reales. Mantener las pruebas aisladas y sin depurador visible.
+
 **Actualización Codex · 10/12/2026:** cierre jugable de Salbruma integrado y salida de Albor con guardia. Estado vigente y advertencias de balance en [CUMBRE_SERRABEAK_Y_TABLETA.md](CUMBRE_SERRABEAK_Y_TABLETA.md) y [ESTADO_Y_PROXIMOS_PASOS.md](ESTADO_Y_PROXIMOS_PASOS.md). Los datos operativos/anatomía/diseño de noviembre que siguen son antecedentes y ceden ante las decisiones posteriores del creador.
 
 Estado actualizado al 19 de noviembre de 2026. Este documento es para quien continúe el

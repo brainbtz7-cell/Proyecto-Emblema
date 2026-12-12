@@ -179,8 +179,9 @@ func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 	datos.player.variant = ESTILOS[_estilo]
 	datos.player.weapon.id = _arma
 	datos.player.weapon.displayName = ArmaDelGuerrero.ARMAS[_arma]
-	# Se conservan las magnitudes de prueba existentes hasta contar con balance por arma.
+	# La calibración por estilo vive en el recurso de prueba compartido.
 	var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
+	datos.player.weapon.flatDamage = kit.dano_fijo_barbaro if _estilo == "barbaro" else kit.dano_fijo_especialista
 	var insignia := "barbarian_signature" if _estilo == "barbaro" else "specialist_signature"
 	datos.player.passives = []
 	if nivel >= 3 and not pasiva_elegida().is_empty():

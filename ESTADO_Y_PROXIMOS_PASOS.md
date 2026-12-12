@@ -1,10 +1,22 @@
 # Estado del frente Godot
 
+## Balance y progresión del Acto 1 · 12/12/2026
+
+Ajustados recursos de prueba: Bárbaro daño fijo 1→3, Duelista 7→4, Asesino 7→2 y aura de Asedio 2→1 por carga. Especialista/Muro, mecánicas de clases, aura automática, atributos/PV y ciclos de Serrabeak conservados. El daño del Guerrero por estilo queda exportado y al cambiar de estilo se restablece correctamente. No se cambiaron fuentes de premios, EXP, objetivos/requisitos ni modelos.
+
+Banco reproducible con elecciones válidas, pasivas y equipo real: 60 casos comunes finales (6.000 combates) con todas las victorias y al menos 95 % dentro del objetivo en cada caso; percentil 90 ≤3 turnos contra inferiores y ≤5 contra iguales. Serrabeak: medianas ofensivas 12/11/11/9/11/9 para Especialista/Bárbaro/Muro/Asedio/Duelista/Asesino. Cuarenta y tres combinaciones/planes adicionales conservan diferencias defensivas (8–15 de mediana); no se declara balance definitivo. Sustituida la herramienta antigua, que omitía pasivas e ignoraba una selección inválida del Asesino.
+
+Auditoría de contratos: 380 controles de cadenas, entregas/recibos, primer conjunto, EXP y carga. Conjunto completo obtenible antes de la emboscada, N3 al cerrar Albor, sin caza extra ni EXP duplicada. Objetivos y desenlace del jefe preparados para aislar los contratos; no es una partida manual completa. Treinta cadenas de emboscada por cada variante completadas sin curativos de inventario, conservando vida entre rivales. Informe y límites: [BALANCE_Y_PROGRESION_ACTO_1.md](BALANCE_Y_PROGRESION_ACTO_1.md). Evidencia fuera del repositorio en `Codex/BalanceActo120261212`; perfiles temporales y sin depurador visible.
+
+Próximo paso propuesto: probar estas cifras jugando y revisar las elecciones defensivas que alcanzan el límite de Serrabeak. Después, acordar hallazgos opcionales que aprovechen los Estribos y sus premios, antes de agregar contenido. Arte definitivo de criaturas, otras clases, economía/forja y Zona 2 siguen fuera de este pase.
+
+Cierre verificado: 872 comprobaciones sin fallos; importación/menú desde el lanzador correctos, movimiento/cámara/agua y encargo inicial completo. Registros finales sin errores de scripts/recursos; QA-03 histórico no se da por resuelto. La herramienta de prueba del cierre mantiene las respuestas de diálogo tras reanudar la visión; no cambia el flujo narrativo del juego. Sin partida personal, depurador visible, assets externos, Documento Maestro o remoto modificados.
+
 ## Salto sin efecto sonoro · 12/12/2026
 
 Por pedido del creador, retiradas las llamadas de audio del salto y doble salto en `jugador/figura.gd`, compartidas por el protagonista actual. Animación, impulsos, aterrizaje, pasos y ambiente conservados. Documentado en LEEME. Compilación/menú habitual y recorrido de movimiento/cámara/agua correctos; salto simple 1,57 m y doble salto 2,91 m, con apoyo final. Ensayo base de encargos `ENCARGO_V2_FINAL: true`; conserva el aviso histórico QA-03 de cuatro instancias ObjectDB al cerrar, sin errores de scripts/recursos. Evidencia en `Codex/SaltoSinSonido20261212`; perfiles temporales, sin debugger visible ni partida personal modificada.
 
-Próximo frente recomendado, todavía sin iniciar: balance y progresión completa de Salbruma, atendiendo las diferencias actuales de Serrabeak entre Bárbaro, Muro, Asedio y Pícaros. Después puede proponerse exploración opcional que aproveche los Estribos, acordando su contenido y premios antes de incorporarlos.
+El frente de balance propuesto aquí fue abordado en la actualización superior del 12/12. La exploración opcional con Estribos continúa propuesta, sin contenido o premios nuevos inferidos.
 
 
 ## Cierre del Acto 1 y salida de Albor · 10/12/2026

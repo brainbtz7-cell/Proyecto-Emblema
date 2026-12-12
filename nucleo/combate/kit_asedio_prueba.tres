@@ -3,3 +3,4 @@
 [resource]
 script = ExtResource("1")
 atributos = {"fuerza":8,"agilidad":9,"arcana":7,"resonancia":13,"elocuencia":8}
+aura_por_carga = 1

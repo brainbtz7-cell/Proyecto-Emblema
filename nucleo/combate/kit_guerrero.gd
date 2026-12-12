@@ -3,6 +3,10 @@ extends Resource
 ## Magnitudes de prueba del kit de nivel 2, ajustables desde el Inspector.
 ## Los refuerzos sin alternativa defensiva atacan al activarse.
 @export var unir_refuerzos_ofensivos := true
+## Daño fijo del Especialista, antes del modificador de Fuerza.
+@export var dano_fijo_especialista := 1
+## Daño fijo del Bárbaro, compartido por sus armas de ensayo.
+@export var dano_fijo_barbaro := 1
 @export var curacion := 6
 @export var penetracion := 1
 @export var bono_punta := 2

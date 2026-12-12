@@ -6,3 +6,4 @@ vida_inicial = 16
 vida_por_nivel = 8
 defensa_escudo = 0
 atributos = {"fuerza": 10, "agilidad": 13, "arcana": 7, "resonancia": 7, "elocuencia": 8}
+dano_fijo = 2

@@ -43,6 +43,8 @@ El guardia bloquea físicamente el ancho del sendero mientras faltan encargos de
 
 ## Valores editables y balance provisional
 
+**Actualización 12/12/2026:** las mediciones de esta sección son históricas y quedan reemplazadas por [BALANCE_Y_PROGRESION_ACTO_1.md](BALANCE_Y_PROGRESION_ACTO_1.md). Se corrigió el banco (elección inválida del Asesino, pasivas omitidas) y se calibraron recursos de las clases, conservando la ficha y mecánica del jefe. En la referencia vigente, las seis medianas ofensivas están entre 9 y 12 rondas; las alternativas más defensivas siguen requiriendo revisión al jugar.
+
 `nucleo/combate/serrabeak_prueba.tres`: nivel 3, 75 PV, Fuerza 12, Agilidad 5, defensa base 11, armadura 1, d4 + 1 antes del modificador de Fuerza, precisión 0. Piso de acierto base propio de este jefe: 90 %. Hostigamiento ×0,45; carga ×1,5. Jefe excluido del ajuste de ritmo de enemigos comunes.
 
 Medición con dados aleatorios reales, 100 semillas por variante y estrategia: **1.200 enfrentamientos**. Personajes N3 con cuatro piezas de +1 Defensa, sin Bardo; configuraciones ofensivas elegidas en la herramienta. Las cifras son del banco de simulación, no una prueba manual de cada combinación.
