@@ -53,14 +53,14 @@ func habilidad(id: String, slot: int) -> Dictionary:
 
 func descripcion(id: String) -> String:
 	match id:
-		"aura_asedio":return "Aura permanente: se activa sola al entrar en combate, sin gastar acción ni casilla activa. Al final de tu turno inflige %d de daño por carga conservada, sin tirada. Ganás una carga al inicio de cada turno propio; máximo igual a tu nivel. Las cargas impares suman Ataque y las pares Defensa."%aura_por_carga
+		"aura_asedio":return "Aura permanente: se activa sola al entrar en combate, sin gastar acción ni casilla activa. Al cierre de la ronda, después de ambas acciones, inflige %d de daño por carga conservada, sin tirada. Los pasivos se ordenan por Iniciativa del causante y una baja cancela los pendientes. Ganás una carga al inicio de cada turno propio; máximo igual a tu nivel. Las cargas impares suman Ataque y las pares Defensa."%aura_por_carga
 		"descarga_asedio":return "2 cargas. Descarga mágica de %d de daño, con tirada de Ataque. CD %d turnos."%[dano_descarga,cd_tecnica_inicial]
 		"guardia_carga":return "1 carga. Ventaja defensiva hasta tu próximo turno. Si falla un ataque rival, recuperás una carga. CD %d turnos."%cd_tecnica_inicial
 		"transfusion_arcana":return "1 carga. Recupera %d %% de tu Salud máxima; no se gasta con Salud completa. CD %d turnos."%[roundi(curacion_inicial*100),cd_curacion_inicial]
 		"sello_debilitante":return "1 carga. El próximo ataque rival tiene Desventaja. CD %d turnos."%cd_tecnica_inicial
 		"aura_intensificada":return "El aura completa inflige +%d de daño mientras conserve al menos una carga."%aura_pasiva
 		"vampirismo_resonante":return "Recupera %d %% del daño mágico efectivo que causás, incluido el aura. Se acumulan las fracciones hasta recuperar un PV."%roundi(robo_de_vida*100)
-		"detonacion_asedio":return "2–4 cargas a elección. %d de daño mágico por carga, con tirada. Con 4 cargas aplica Vulnerable hasta finalizar tu próximo turno y potencia el aura. CD 3 turnos."%detonacion_por_carga
+		"detonacion_asedio":return "2–4 cargas a elección. %d de daño mágico por carga, con tirada. Con 4 cargas aplica Vulnerable hasta el cierre de tu próxima ronda, incluido su pulso de aura. CD 3 turnos."%detonacion_por_carga
 		"bastion_resonante":return "2–3 cargas a elección. Barrera de %d PV por carga hasta tu próximo turno. Con 3 añade Ventaja defensiva. Absorber por completo un ataque recupera una carga. CD 3 turnos."%barrera_por_carga
 		"transfusion_profunda":return "2–4 cargas a elección. Cura %d %% de tu Salud máxima por carga. Con 4 elimina un estado negativo. CD 4 turnos."%roundi(curacion_profunda_por_carga*100)
 		"sello_ruina":return "2–3 cargas a elección. Reduce en 1 la Defensa rival durante 2 turnos; con 3 dura 3. Su próximo ataque tiene Desventaja. No acumula consigo mismo. CD 4 turnos."

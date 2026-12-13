@@ -1,5 +1,7 @@
 # Guerrero · Postura Buey y técnicas N4 · 13/12/2026
 
+**Temporización vigente · 13/12/2026:** Sangrado pasa al cierre de ronda tras ambas acciones; respuesta de Buey permanece inmediata y los pasivos no generan otro contraataque. Una baja cancela pendientes. Sin cambios de cifras. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
+
 Fuente: Progresión y Clases v16, secciones 10.1/10.4. Prevalecen las decisiones posteriores: posturas equipadas como modo global, sin casillas activas; refuerzos exclusivamente ofensivos ejecutan el básico al activarse. La solicitud de seguir con las clases incluye completar este tramo documentado tras Duelista. No se modifican el documento fuente, las misiones, mapas, modelos, equipo existente o EXP.
 
 **I → Posturas:** Escorpión desde N2, Buey desde N4. La selección fija el modo inicial de cada pelea. En combate, el botón bajo la ubicación cambia gratis una vez por turno propio entre las posturas desbloqueadas. Cambiar reinicia Cólera/Maestría; el segundo turno consecutivo las activa. El cambio de combate no reemplaza la postura inicial del inventario. Nunca hay que gastar una principal para encenderla ni equipar Buey en una casilla.

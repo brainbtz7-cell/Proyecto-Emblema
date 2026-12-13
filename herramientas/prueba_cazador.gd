@@ -107,6 +107,8 @@ func correr() -> void:
 	m=crear(true,3);dados(m,[20,1]);m.usar(4)
 	verificar(m.rival.sangrado_restante==2 and m.rival.sangrado_dano==1,"Desgarradora aplica Sangrado al acertar")
 	var pv:=m.rival.pv;m.avanzar()
+	verificar(m.rival.pv==pv and m.rival.sangrado_restante==2,"Sangrado no se adelanta al empezar el rival")
+	m.responder()
 	verificar(m.rival.pv==pv-1 and m.rival.sangrado_restante==1,"Sangrado activa una vez sin crítico ni ritmo")
 	m=crear(true,3);m.rival.datos["inmunidades"]=["sangrado"];dados(m,[20,1]);m.usar(4)
 	verificar(m.rival.sangrado_restante==0 and m.historial.back().dano>0,"inmunidad impide Sangrado pero conserva impacto")

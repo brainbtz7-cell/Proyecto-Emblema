@@ -28,7 +28,9 @@ Presencia: energía base 0,18 y amplitud máxima 0,85; pulsos de 1,8 s separados
 
 Ejecutados exclusivamente `--headless` con APPDATA temporal en `Codex/MenuCueva20261213/perfil_unitario`; registros en esa carpeta. **No renderizado, capturas, editor/depurador, importaciones costosas o aventura.** La revisión de composición, iluminación y fluidez en pantalla queda pendiente de permiso; el resultado no se da por aprobado visualmente a partir de las pruebas.
 
-## Combate · decisión todavía pendiente
+## Combate · consulta histórica, resuelta el 13/12/2026
+
+**Actualización posterior:** el creador aprobó cerrar después de ambas acciones, ordenar por Iniciativa del causante y cancelar pendientes ante una baja. Ya implementado y verificado mediante 515 controles ligeros; detalle vigente en [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md). Los párrafos siguientes registran la consulta anterior, no el estado actual. Esa aprobación tampoco autoriza ejecuciones gráficas o pesadas.
 
 El pedido original también solicita instancias y todos los daños pasivos al final, después de los directos y ordenados por Iniciativa. Se inspeccionó el motor: Sangrado/Veneno hoy ocurren al inicio del afectado y el aura tras la acción de Asedio. **No se cambiaron esas reglas en este pase.**
 

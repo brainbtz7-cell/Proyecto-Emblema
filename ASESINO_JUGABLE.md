@@ -1,5 +1,7 @@
 # Pícaro Asesino jugable · 08/12/2026
 
+**Temporización vigente · 13/12/2026:** Sangrado/Veneno se ejecutan después de ambas acciones y consumen duración por cierres de ronda, por Iniciativa del causante. Una baja cancela pendientes; ya no dañan al inicio del afectado. Camuflaje y las principales conservan sus costes. Sustituye el momento histórico descrito debajo; guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
+
 Kit N1–4 aprobado por el creador tras revisar PROPUESTA_ASESINO_N1_A_N4.md, revisión 0.2. La corrección explícita es que Camuflaje no cueste una principal ni un turno de espera. Los números son de ensayo, editables; los documentos fuente originales permanecen intactos.
 
 ## Cómo probar

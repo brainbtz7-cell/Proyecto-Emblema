@@ -1,5 +1,7 @@
 # Domador, cacerías especiales y daño del Guerrero · 12/12/2026
 
+**Temporización vigente · 13/12/2026:** Sangrado de Desgarro daña y consume duración al cierre de ronda, después de ambas acciones y por Iniciativa del causante. Acoso sigue inmediato dentro de la orden. Una baja cancela pendientes. Cifras intactas; sustituye menciones históricas a activaciones del afectado. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
+
 **Catálogo compartido · 13/12/2026:** Cazador aprobado e integrado con premios propios; ver CAZADOR_Y_CACERIAS.md. Ambas variantes usan la misma lógica de cacerías/gestor físico, sin convertir Vínculo en Pulso. Recibos nuevos v4 distinguen variante; v2/v3 conservan Domador. Este cambio no modifica cifras/órdenes del Domador. Núcleo 29 y órdenes 38 controles ligeros aprobados; su revisión física sigue pendiente de permiso. Las menciones históricas de abajo a Cazador por definir o abanicos Duelista pendientes quedan sustituidas por las guías vigentes.
 
 ## Ampliación aprobada: tres órdenes y mejora N4 · 12/12/2026

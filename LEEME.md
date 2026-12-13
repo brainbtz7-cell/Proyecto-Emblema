@@ -1,5 +1,9 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Combate · 13/12/2026:** después de las acciones de ambos combatientes se muestran los daños pasivos, ordenados por Iniciativa de quien los causa. Aura, Sangrado y Veneno ya no se adelantan a ese cierre; una baja cancela lo pendiente. Las respuestas inmediatas siguen formando parte del ataque y el regreso tras ganar espera los efectos finales. Funciona en el combate habitual sin reiniciar la partida. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
+
+**Qué queda por revisar:** 515 controles breves aprobados sin ventanas ni partida personal. La nueva temporización no se probó visualmente ni mediante balance masivo; se necesita permiso antes de esas ejecuciones. Las cifras de ensayo siguen editables. Este bloque sustituye las menciones inferiores a pasivos todavía pendientes de aprobación.
+
 **Menú · 13/12/2026:** el acceso habitual abre ahora un fondo animado de la **cueva sumergida de La Voz**, de frente desde fuera, con resplandor tenue desde dentro. Opciones a un lado y respuesta suave al mouse/foco; conserva Continuar, Nueva partida y clases. No carga Salbruma para mostrar el fondo. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md).
 
 **Qué es provisional:** geometría, composición, colores y pulsos originales del decorado, editables en `interfaz/menu/ajustes_cueva.tres`; no es arte final aprobado. 45 comprobaciones breves sin ventanas/renderizado; revisión visual pendiente de permiso. La temporización de pasivos del combate sigue igual hasta confirmar el cierre y las bajas con el creador.

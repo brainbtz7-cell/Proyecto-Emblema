@@ -58,7 +58,7 @@ func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String) -> void:
 					rival.sangrado_dano=maxi(rival.sangrado_dano if rival.sangrado_restante>0 else 0,kit.sangrado)
 					rival.sangrado_restante=maxi(rival.sangrado_restante,kit.duracion_sangrado)
 			if estado!="tambaleo" or aturdimientos<kit.maximos_aturdimientos:estados.append(estado.capitalize())
-	motor.historial.append({"propio":true,"dano":aplicacion.dano,"resultado":"Acoso","evento":"Acoso","tipo":"companero","basico":false,"orden_domador":id,"efectos_estado":estados})
+	motor.historial.append({"propio":true,"dano":aplicacion.dano,"resultado":"Acoso","evento":"Acoso","tipo":"companero","basico":false,"orden_domador":id,"efectos_estado":estados,"instancia":"respuesta","ronda":motor.ronda,"pv_jugador":actor.pv,"pv_rival":rival.pv})
 	motor.ultimo_mensaje+=" · Acoso: %d de daño"%int(aplicacion.dano)
 	if not estados.is_empty():motor.ultimo_mensaje+=" · "+", ".join(estados)
 

@@ -44,5 +44,5 @@ func descripcion(id: String) -> String:
 		"pulso_cazador":return "Pasiva aprendida cazando al Uscita especial. El disparo que consume En la mira aumenta su daño un %d %%. No ocupa una casilla ni agrega otro golpe."%roundi(bonus_pulso*100)
 		"flecha_perforante":return "Disparo inmediato de %.2f B; ignora hasta %d puntos de armadura. No requiere En la mira, pero aprovecha su precisión y Pulso si están disponibles. CD %d."%[float(factores[id]),penetracion,enfriamientos[id]]
 		"disparo_repliegue":return "Disparo inmediato de %.2f B. Acierte o no, obtiene Ventaja defensiva frente al próximo intento rival, hasta tu siguiente turno. No requiere En la mira. CD %d."%[float(factores[id]),enfriamientos[id]]
-		"flecha_desgarradora":return "Disparo inmediato de %.2f B; al acertar aplica Sangrado de %d PV durante %d activaciones rivales. Renovable, sin acumular; respeta inmunidades. No requiere En la mira. CD %d."%[float(factores[id]),sangrado,duracion_sangrado,enfriamientos[id]]
+		"flecha_desgarradora":return "Disparo inmediato de %.2f B; al acertar aplica Sangrado de %d PV durante %d cierres de ronda. Renovable, sin acumular; respeta inmunidades. No requiere En la mira. CD %d."%[float(factores[id]),sangrado,duracion_sangrado,enfriamientos[id]]
 	return ""

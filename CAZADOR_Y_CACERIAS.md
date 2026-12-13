@@ -1,5 +1,7 @@
 # Explorador · Cazador · 13/12/2026
 
+**Temporización vigente · 13/12/2026:** Sangrado de Desgarradora daña y consume duración al cierre de ronda, después de ambas acciones y por Iniciativa del causante. Una baja cancela pendientes. Cifras y premios intactos; sustituye menciones históricas a activaciones del rival. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
+
 ## Alcance aprobado e integración
 
 El creador aprobó Disparo de Acecho, En la mira, Pulso y las tres flechas de cacería de la propuesta de esta conversación. Se integran en la aventura habitual y en **Nueva partida → Explorador → Cazador**; cuatro clases, ocho variantes. La clase y variante elegidas permanecen fijas. Continuar conserva el personaje existente: no lo convierte en Cazador ni le concede premios nuevos.

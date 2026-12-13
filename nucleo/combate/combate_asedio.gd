@@ -55,11 +55,13 @@ func activar(motor, opcion: Dictionary) -> void:
 			recuperar_al_fallar=true
 			motor.ultimo_mensaje="Guardia de Carga · Ventaja defensiva"
 		"transfusion_arcana","transfusion_profunda":
+			var antes_j: int=motor.jugador.pv
+			var antes_r: int=motor.rival.pv
 			var fraccion:=kit.curacion_inicial if opcion.id=="transfusion_arcana" else kit.curacion_profunda_por_carga*gasto
 			var curado:=curar(actor,roundi(int(actor.datos.hpMax)*fraccion))
 			var limpio:=""
 			if opcion.id=="transfusion_profunda" and gasto==4:limpio=limpiar_estado(actor)
-			motor.historial.append({"propio":true,"dano":0,"curacion":curado,"resultado":"Curación","evento":str(opcion.label),"tipo":"curacion"})
+			motor.historial.append({"propio":true,"dano":0,"curacion":curado,"resultado":"Curación","evento":str(opcion.label),"tipo":"curacion","instancia":"directos","ronda":motor.ronda,"pv_jugador_antes":antes_j,"pv_rival_antes":antes_r,"pv_jugador":motor.jugador.pv,"pv_rival":motor.rival.pv})
 			motor.ultimo_mensaje="%s · +%d PV%s"%[opcion.label,curado," · "+limpio if not limpio.is_empty() else ""]
 		"sello_debilitante":
 			motor.rival.desventaja_siguiente=true
@@ -85,14 +87,14 @@ func al_iniciar_turno(motor) -> void:
 		motor.rival.reducciones_defensa.erase("sello_ruina")
 		ruina_vence_en=0
 
-func al_terminar_accion(motor) -> void:
+func al_cerrar_ronda(motor,actor,rival) -> void:
 	if motor.terminado():return
 	if aura and cargas>0:
 		var dano:=cargas*kit.aura_por_carga
-		if tiene_pasiva(motor.jugador,"aura_intensificada"):dano+=kit.aura_pasiva
+		if tiene_pasiva(actor,"aura_intensificada"):dano+=kit.aura_pasiva
 		if vulnerable_hasta>0:dano=roundi(dano*(1+kit.vulnerabilidad))
-		motor.infligir_directo(motor.jugador,motor.rival,dano,"Aura de Asedio")
-	if vulnerable_hasta>0 and motor.jugador.turno>=vulnerable_hasta:vulnerable_hasta=0
+		motor.infligir_aura(actor,rival,dano)
+	if vulnerable_hasta>0 and actor.turno>=vulnerable_hasta:vulnerable_hasta=0
 
 func absorber(dano: int) -> int:
 	var absorbido:=mini(barrera,dano)

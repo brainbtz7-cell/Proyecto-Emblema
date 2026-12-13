@@ -109,8 +109,9 @@ func _correr() -> void:
 	comprobar(m.rival.sangrado_restante == 2 and not m.rival.herida, "Maestría transforma herida en Sangrado")
 	var pv := m.rival.pv
 	m.avanzar()
-	comprobar(m.rival.pv == pv - 1 and m.rival.sangrado_restante == 1, "Sangrado al inicio de activación")
+	comprobar(m.rival.pv == pv and m.rival.sangrado_restante == 2, "Sangrado espera la acción rival")
 	m.responder()
+	comprobar(m.rival.pv == pv - 1 and m.rival.sangrado_restante == 1, "Sangrado al cierre de ronda")
 	m.avanzar()
 	m.usar(2)
 	comprobar(m.jugador.postura and m.jugador.turnos_en_postura == 3, "no puede apagar la postura durante la pelea")
@@ -138,7 +139,9 @@ func _correr() -> void:
 	m.rival.pv = 1
 	m.cubrirse()
 	m.avanzar()
-	comprobar(m.fase == MotorDeCombate.Fase.VICTORIA and not m.responder(), "Sangrado letal termina antes del ataque rival")
+	comprobar(m.fase == MotorDeCombate.Fase.RIVAL, "Sangrado letal espera el cierre")
+	m.responder()
+	comprobar(m.fase == MotorDeCombate.Fase.VICTORIA and not m.responder(), "Sangrado letal termina tras las acciones directas")
 	var perfil_n1 := reglas.leer()
 	var principiante := EstiloDelGuerrero.new()
 	principiante.aplicar_al_duelo(perfil_n1, 1)

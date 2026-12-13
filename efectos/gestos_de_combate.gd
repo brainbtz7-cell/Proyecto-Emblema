@@ -263,6 +263,12 @@ func _reaccion(blanco: Node3D, direccion: Vector3, dano: int, defendido: bool, f
 	await reaccion.finished
 
 
+func dano_pasivo(blanco: Node3D,dano: int,nombre: String,tipo: String) -> void:
+	var color:=Color("89c795") if tipo=="veneno" else Color("d99591") if tipo=="sangrado" else Color("8fc7df")
+	# Sin desplazamiento, arma ni partículas de impacto: es un estado, no otro ataque.
+	_mostrar_impacto(blanco.global_position+Vector3.UP*.65,"%s −%d"%[nombre,dano],color,false)
+	await get_tree().create_timer(.32).timeout
+
 func caer(modelo: Node3D) -> void:
 	if modelo.has_method("animar_caida"):
 		await modelo.animar_caida(.30)

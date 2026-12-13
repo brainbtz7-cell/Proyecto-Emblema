@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Cierre de ronda y pasivos · 13/12/2026
+
+El creador confirmó cierre tras ambas acciones, pasivos por Iniciativa del causante y cancelación al producirse la primera baja. Implementado en el motor compartido: Aura/Sangrado/Veneno al cierre, respuestas inmediatas conservadas, duración por cierres y sin principal adicional. HUD con efectos/PV secuenciales y retorno automático que espera la presentación final. Sin alterar cifras de kits, guardados, misiones o jefes. Sustituye el estado de decisiones pendientes del bloque de menú inferior.
+
+515 comprobaciones breves aprobadas, sin errores/advertencias finales, con perfil temporal y sin ventanas, renderizado, aventura o pruebas pesadas. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md). Revisión visual del menú/combate y nuevo balance medido pendientes de permiso; no inferir autorización de esta aprobación de reglas. Después puede continuarse el diseño de Mago, cuyo núcleo sigue abierto.
+
 ## Menú de la cueva · 13/12/2026
 
 El creador sustituyó la propuesta de costa por la cueva sumergida de La Voz: exterior frontal y relampagueo tenue interior. Primera versión original integrada en el menú habitual mediante diorama 3D independiente: túnel/roca, reflejos lentos, sedimento y luz local irregular, cámara frontal con paralaje suave. Controles al costado, foco/cursor animados, parámetros editables y coste acotado (648 px, 30 fps, sin sombras/aventura). Se conservan navegación, ocho variantes y partidas; no se añade un prólogo ni se cambia el canon.

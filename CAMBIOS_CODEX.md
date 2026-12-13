@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Cierre de ronda y pasivos · 13/12/2026
+
+Aplicada la aprobación del creador: ambos actúan antes de Aura/Sangrado/Veneno; orden por Iniciativa del causante y primera baja cancela lo restante. Centralizado en el motor de aventura, sin duplicar reglas por clase. Respuestas inmediatas y acciones diferidas de Muro conservadas. Eventos de cierre con objetivo/PV por efecto, ayudas actualizadas y retorno automático protegido hasta terminar la presentación. No se cambian magnitudes, mapas, modelos, misiones, guardados o Documento Maestro.
+
+515 controles ligeros aprobados sin errores/advertencias finales, incluidos cierre, presentador/retorno y regresiones de clases/jefe. Perfil temporal, sin gráficos, aventura, importación costosa o simulación masiva. Guía CIERRE_DE_RONDA_Y_PASIVOS.md; revisión visual y balance nuevo pendientes de permiso. La consulta del bloque histórico del menú quedó respondida por esta aprobación.
+
 ## Menú · Cueva de La Voz · 13/12/2026
 
 Aplicada la dirección del creador: cueva sumergida vista de frente desde fuera con resplandor tenue sobrenatural en el interior. Diorama original independiente, roca/túnel/agua/sedimento, pulsos editables, actualización acotada y suspendida sin foco. Menú lateral con paralaje leve y respuesta de botones; navegación, ocho variantes, guardados y mundo intactos. Sin assets externos, audio nuevo o cambio de canon.

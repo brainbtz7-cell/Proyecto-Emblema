@@ -115,7 +115,8 @@ func _correr() -> void:
 	verificar(not m.jugador.piel_activada and m.jugador.defensa() == defensa, "reinicio limpia Piel")
 	m.jugador.pv = 18
 	m.jugador.sangrado_restante = 1
-	siguiente(m)
+	m.cubrirse();m.avanzar()
+	dados(m,[1,1]);m.responder();m.avanzar()
 	verificar(m.jugador.piel_activada, "daño de Sangrado también puede activar Piel")
 
 	m = crear("especialista","presion_de_palanca")

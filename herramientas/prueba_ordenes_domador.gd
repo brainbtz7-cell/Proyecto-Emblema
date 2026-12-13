@@ -97,7 +97,7 @@ func correr() -> void:
 	verificar(m.rival.sangrado_restante==2 and m.rival.sangrado_dano==1,"Desgarro aplica el Sangrado editable")
 	var pv := m.rival.pv
 	ronda(m)
-	verificar(m.rival.pv==pv-1 and m.rival.sangrado_restante==1,"Sangrado se ejecuta al iniciar la activación rival")
+	verificar(m.rival.pv==pv-1 and m.rival.sangrado_restante==1,"Sangrado se ejecuta al cerrar la ronda")
 	for prueba in [{"casilla":2,"inmunidad":"tambaleo"},{"casilla":3,"inmunidad":"ceguera"},{"casilla":4,"inmunidad":"sangrado"}]:
 		m=crear()
 		m.rival.datos["inmunidades"]=[prueba.inmunidad]

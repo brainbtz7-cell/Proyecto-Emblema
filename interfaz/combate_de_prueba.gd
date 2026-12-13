@@ -396,10 +396,7 @@ func _actualizar() -> void:
 	_estado_propio.visible = not _estado_propio.text.is_empty()
 	_estado_rival.visible = not _estado_rival.text.is_empty()
 	_resultado.text = motor.ultimo_mensaje
-	_pv_propio.text = "Nivel %d · PV %d / %d" % [motor.jugador.datos.level, motor.jugador.pv, motor.jugador.datos.hpMax]
-	_pv_rival.text = "%s · Nivel %d\nPV %d / %d" % [motor.rival.datos.species, motor.rival.datos.level, motor.rival.pv, motor.rival.datos.hpMax]
-	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax))
-	_animador.poner_vida(_barra_rival, motor.rival.pv, int(motor.rival.datos.hpMax))
+	_mostrar_pv(motor.jugador.pv,motor.rival.pv)
 	if _ultimo_resultado != motor.ultimo_mensaje:
 		_ultimo_resultado = motor.ultimo_mensaje
 		_animador.pulso(_resultado, piel.pergamino)
@@ -509,7 +506,7 @@ func _preparar(casilla: int, coste_confirmado := false) -> void:
 		if opcion.id=="camuflaje":_animador.pulso(_postura,Color("a3c7bb"))
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null or _hay_pasivos(cantidad):
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -550,7 +547,7 @@ func _accion(accion: String) -> void:
 	if not aceptada:
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null or _hay_pasivos(cantidad):
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -603,7 +600,7 @@ func _empezar_respuesta() -> void:
 		_actualizar()
 		return
 	_actualizar()
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null or motor.historial.size()>golpes_antes+1:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null or motor.historial.size()>golpes_antes+1 or _hay_pasivos(golpes_antes):
 		await _mostrar_eventos_muro(golpes_antes)
 	elif motor.historial.size() > golpes_antes:
 		var golpe: Dictionary = motor.historial.back()
@@ -619,8 +616,15 @@ func _empezar_respuesta() -> void:
 
 func _mostrar_eventos_muro(desde: int) -> void:
 	_postura_preparada()
+	if desde<motor.historial.size():
+		var primero: Dictionary=motor.historial[desde]
+		if primero.has("pv_jugador_antes"):_mostrar_pv(int(primero.pv_jugador_antes),int(primero.pv_rival_antes),true)
 	for i in range(desde,motor.historial.size()):
 		var golpe: Dictionary = motor.historial[i]
+		if golpe.get("instancia","")=="pasivos":
+			await _mostrar_pasivo(golpe)
+			continue
+		_titulo.text="Respuesta inmediata" if golpe.get("instancia","")=="respuesta" else "Daños directos"
 		if golpe.get("propio",false):
 			if motor.jugador.cazador!=null:
 				await _gestos_cazador.disparar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
@@ -635,14 +639,40 @@ func _mostrar_eventos_muro(desde: int) -> void:
 			elif motor.jugador.asedio!=null:
 				await _magia.lanzar(arena.escenario,arena.modelo_propio,arena.modelo_rival,golpe,_gestos,arena.arma_propia)
 			elif golpe.get("evento","")=="Respuesta de Buey" and arena.arma_propia!=null:
-				await _gestos.estocada(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),false,false,_actualizar)
+				await _gestos.estocada(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),false,false,_mostrar_pv_evento.bind(golpe))
+			elif motor.jugador.datos.get("class","")=="Guerrero" and arena.arma_propia!=null and not arena.arma_propia.pesada():
+				await _gestos.estocada(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),bool(golpe.get("insignia",false)),bool(golpe.get("palanca",false)),_mostrar_pv_evento.bind(golpe))
 			elif arena.arma_propia != null and golpe.get("evento","") != "Escudo":
-				var contacto := func() -> void: _gestos.impacto_del_arma(arena.modelo_propio,arena.modelo_rival,int(golpe.dano))
+				var contacto := func() -> void:
+					_mostrar_pv_evento(golpe)
+					_gestos.impacto_del_arma(arena.modelo_propio,arena.modelo_rival,int(golpe.dano))
 				await _gestos.corte(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,false,true,contacto)
 			else:await _gestos.golpear(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),false,func() -> void: pass)
 		else:await _gestos.golpear(arena.modelo_rival,arena.modelo_propio,int(golpe.dano),motor.jugador.guardia>0 or golpe.get("parry_exitoso",false),func() -> void: pass)
+		_mostrar_pv_evento(golpe)
 	if motor.jugador.duelista!=null or motor.jugador.asesino!=null:_postura_preparada()
 	_actualizar()
+
+func _hay_pasivos(desde: int) -> bool:
+	for i in range(desde,motor.historial.size()):
+		if motor.historial[i].get("instancia","")=="pasivos":return true
+	return false
+
+func _mostrar_pv(propia: int,enemiga: int,inmediato := false) -> void:
+	_pv_propio.text="Nivel %d · PV %d / %d"%[motor.jugador.datos.level,propia,motor.jugador.datos.hpMax]
+	_pv_rival.text="%s · Nivel %d\nPV %d / %d"%[motor.rival.datos.species,motor.rival.datos.level,enemiga,motor.rival.datos.hpMax]
+	_animador.poner_vida(_barra_propia,propia,int(motor.jugador.datos.hpMax),inmediato)
+	_animador.poner_vida(_barra_rival,enemiga,int(motor.rival.datos.hpMax),inmediato)
+
+func _mostrar_pv_evento(golpe: Dictionary) -> void:
+	if golpe.has("pv_jugador"):_mostrar_pv(int(golpe.pv_jugador),int(golpe.pv_rival))
+
+func _mostrar_pasivo(golpe: Dictionary) -> void:
+	_titulo.text="Cierre de ronda %d · Daños pasivos"%int(golpe.ronda)
+	_resultado.text="%s · %d de daño"%[golpe.evento,golpe.dano]
+	_mostrar_pv_evento(golpe)
+	var blanco:=arena.modelo_propio if golpe.objetivo=="jugador" else arena.modelo_rival
+	await _gestos.dano_pasivo(blanco,int(golpe.dano),str(golpe.evento),str(golpe.tipo))
 
 func _cambiar_guardia_duelo() -> void:
 	if _ocupado or motor==null or _ficha.visible or _costes.visible:return
@@ -749,6 +779,8 @@ func _programar_retorno() -> void:
 	while _ocupado and visible and encuentro == _encuentro:
 		await get_tree().process_frame
 	await get_tree().create_timer(pausa_de_victoria).timeout
+	while _ocupado and visible and encuentro==_encuentro:
+		await get_tree().process_frame
 	if encuentro != _encuentro or not visible or _cerrando:
 		return
 	if _usando_legado:

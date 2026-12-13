@@ -176,6 +176,9 @@ var kit: KitGuerrero = preload("res://nucleo/combate/kit_guerrero_prueba.tres")
 var _muro_rival_primero := false
 var _accion_diferida := ""
 var encuentro: EncuentroCiclico
+var ronda := 1
+var _actuo_jugador := false
+var _actuo_rival := false
 
 func _init(configuracion: ReglasDeCombate, definicion: Dictionary, dados := Callable()) -> void:
 	reglas = configuracion
@@ -188,6 +191,9 @@ func reiniciar() -> void:
 	rival = Combatiente.new(datos.enemy, reglas)
 	_configurar_acierto_inicial()
 	historial.clear()
+	ronda=1
+	_actuo_jugador=false
+	_actuo_rival=false
 	var perfil: Dictionary = rival.datos.get("encuentro_ciclico",{})
 	encuentro = EncuentroCiclico.new(perfil) if not perfil.is_empty() else null
 	var primero := jugador.iniciativa() > rival.iniciativa()
@@ -202,6 +208,53 @@ func reiniciar() -> void:
 
 func terminado() -> bool:
 	return fase in [Fase.VICTORIA, Fase.DERROTA]
+
+## Una preparación o respuesta no cuenta como otra principal. Una baja cancela el cierre.
+func _cerrar_accion(propia: bool) -> void:
+	if terminado():return
+	if not historial.is_empty() and not historial.back().has("ronda"):
+		var evento: Dictionary=historial.back()
+		evento["ronda"]=ronda
+		evento["pv_jugador"]=jugador.pv
+		evento["pv_rival"]=rival.pv
+	if propia:_actuo_jugador=true
+	else:_actuo_rival=true
+	if not _actuo_jugador or not _actuo_rival:return
+	_resolver_pasivos()
+	_actuo_jugador=false
+	_actuo_rival=false
+	ronda+=1
+
+func _resolver_pasivos() -> void:
+	var jugador_primero:=jugador.iniciativa()>rival.iniciativa() or (jugador.iniciativa()==rival.iniciativa() and reglas.empate_iniciativa_para_jugador)
+	var fuentes: Array=[jugador,rival] if jugador_primero else [rival,jugador]
+	for fuente: Combatiente in fuentes:
+		if terminado():return
+		var objetivo:=rival if fuente==jugador else jugador
+		if fuente.asedio!=null:fuente.asedio.al_cerrar_ronda(self,fuente,objetivo)
+		if terminado():return
+		# En el duelo actual, Sangrado y Veneno son causados por el adversario del afectado.
+		if objetivo.sangrado_restante>0:
+			objetivo.sangrado_restante-=1
+			_infligir_estado(fuente,objetivo,objetivo.sangrado_dano if objetivo.sangrado_dano>0 else kit.sangrado,"Sangrado","sangrado")
+		if terminado():return
+		if objetivo.veneno_restante>0:
+			objetivo.veneno_restante-=1
+			_infligir_estado(fuente,objetivo,objetivo.veneno_dano,"Veneno","veneno")
+
+func _infligir_estado(fuente: Combatiente,objetivo: Combatiente,dano: int,nombre: String,tipo: String) -> void:
+	var antes_j:=jugador.pv
+	var antes_r:=rival.pv
+	# Como antes, los estados persistentes no tiran dados, mitigan ni disparan contraataques.
+	var efectivo:=mini(objetivo.pv,maxi(0,dano))
+	objetivo.pv=maxi(0,objetivo.pv-maxi(0,dano))
+	_activar_piel(objetivo)
+	_registrar_pasivo(fuente,objetivo,maxi(0,dano),efectivo,nombre,tipo,antes_j,antes_r)
+
+func _registrar_pasivo(fuente: Combatiente,objetivo: Combatiente,dano: int,efectivo: int,nombre: String,tipo: String,antes_j: int,antes_r: int) -> void:
+	historial.append({"propio":fuente==jugador,"objetivo":"jugador" if objetivo==jugador else "rival","fuente_iniciativa":fuente.iniciativa(),"dano":dano,"efectivo":efectivo,"resultado":"Efecto","basico":false,"evento":nombre,"tipo":tipo,"instancia":"pasivos","ronda":ronda,"pv_jugador_antes":antes_j,"pv_rival_antes":antes_r,"pv_jugador":jugador.pv,"pv_rival":rival.pv})
+	ultimo_mensaje="Cierre de ronda %d · %s: %d de daño"%[ronda,nombre,dano]
+	_comprobar_final()
 
 func _iniciar_turno(propio: bool) -> void:
 	var limite := int(datos.rules.get("limiteTurnosPropios", 0))
@@ -225,19 +278,6 @@ func _iniciar_turno(propio: bool) -> void:
 		actor.muro.respuesta = respuesta_previa
 	if propio and not _muro_rival_primero and jugador.muro != null and jugador.muro.reduccion_defensa_hasta <= jugador.turno:
 		rival.debilidad_defensa = 0
-	if actor.sangrado_restante > 0:
-		actor.sangrado_restante -= 1
-		var dano_sangrado:=actor.sangrado_dano if actor.sangrado_dano>0 else kit.sangrado
-		actor.pv = maxi(0, actor.pv - dano_sangrado)
-		_activar_piel(actor)
-		ultimo_mensaje = "Sangrado · %d de daño" % dano_sangrado
-		_comprobar_final()
-	if actor.veneno_restante>0 and not terminado():
-		actor.veneno_restante-=1
-		actor.pv=maxi(0,actor.pv-actor.veneno_dano)
-		_activar_piel(actor)
-		ultimo_mensaje="Veneno · %d de daño"%actor.veneno_dano
-		_comprobar_final()
 
 func puede_preparar(casilla: int) -> bool:
 	if fase != Fase.JUGADOR or jugador.preparaciones_usadas >= int(datos.rules.preparationLimitPerOwnTurn):
@@ -303,6 +343,7 @@ func usar(casilla: int) -> bool:
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
 		_resolver_ataque(jugador,rival,false,{"habilidad_cazador":str(opcion.id),"evento":str(opcion.label)})
+		_cerrar_accion(true)
 		cambiado.emit()
 		return true
 	if jugador.duelista!=null:
@@ -316,6 +357,7 @@ func usar(casilla: int) -> bool:
 			historial.append({"propio":true,"dano":0,"resultado":"Efecto","evento":str(opcion.label),"tipo":"proteccion"})
 		else:
 			_resolver_ataque(jugador,rival,false,{"habilidad_duelista":str(opcion.id),"factor":jugador.duelista.factor(str(opcion.id)),"evento":str(opcion.label)})
+		_cerrar_accion(true)
 		cambiado.emit()
 		return true
 	if jugador.asesino!=null:
@@ -324,6 +366,7 @@ func usar(casilla: int) -> bool:
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
 		_resolver_ataque(jugador,rival,false,{"habilidad_asesino":str(opcion.id),"evento":str(opcion.label)})
+		_cerrar_accion(true)
 		cambiado.emit()
 		return true
 	if jugador.domador!=null:
@@ -331,6 +374,7 @@ func usar(casilla: int) -> bool:
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
 		_resolver_ataque(jugador,rival,false,{"habilidad_domador":str(opcion.id),"factor":float(jugador.domador.kit.factores_ordenes.get(str(opcion.id),1.0)),"evento":str(opcion.label)})
+		_cerrar_accion(true)
 		cambiado.emit()
 		return true
 	if jugador.asedio!=null:
@@ -338,12 +382,13 @@ func usar(casilla: int) -> bool:
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
 		jugador.asedio.activar(self,opcion)
-		jugador.asedio.al_terminar_accion(self)
+		_cerrar_accion(true)
 		cambiado.emit()
 		return true
 	if jugador.muro != null:
 		if opcion.id != "represalia" and _diferir_muro(str(casilla)):return true
 		_ejecutar_muro(casilla)
+		_cerrar_accion(true)
 		cambiado.emit()
 		return true
 	if opcion.actionType == "preparation":
@@ -374,6 +419,7 @@ func usar(casilla: int) -> bool:
 			_resolver_ataque(jugador, rival, false)
 			if int(historial.back().dano) > 0:
 				rival.desventaja_siguiente = true
+	_cerrar_accion(true)
 	cambiado.emit()
 	return true
 
@@ -423,7 +469,7 @@ func estados(actor: Combatiente) -> String:
 		lista.append("Herida")
 	if actor.sangrado_restante > 0:
 		lista.append("Sangrado %d" % actor.sangrado_restante)
-	if actor.veneno_restante>0:lista.append("Veneno %d · %d PV/activación"%[actor.veneno_restante,actor.veneno_dano])
+	if actor.veneno_restante>0:lista.append("Veneno %d · %d PV/cierre"%[actor.veneno_restante,actor.veneno_dano])
 	if actor.ventaja_siguiente:
 		lista.append("Ventaja en el próximo básico")
 	if actor.concentrado:
@@ -441,7 +487,7 @@ func atacar() -> bool:
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = false
 	_resolver_ataque(jugador, rival)
-	if jugador.asedio!=null:jugador.asedio.al_terminar_accion(self)
+	_cerrar_accion(true)
 	cambiado.emit()
 	return true
 
@@ -454,7 +500,7 @@ func cubrirse() -> bool:
 	if jugador.asesino!=null:jugador.asesino.camuflado=false
 	_siguiente_jugador = false
 	ultimo_mensaje = "Guardia · Defensa reforzada"
-	if jugador.asedio!=null:jugador.asedio.al_terminar_accion(self)
+	_cerrar_accion(true)
 	cambiado.emit()
 	return true
 
@@ -469,6 +515,7 @@ func responder() -> bool:
 		rival.concentrado = false
 		ultimo_mensaje = "El rival pierde su acción"
 		_finalizar_respuesta_muro()
+		_cerrar_accion(false)
 		cambiado.emit()
 		return true
 	match intencion_rival():
@@ -486,6 +533,7 @@ func responder() -> bool:
 			rival.ventaja_ataque = ventaja
 			rival.concentrado = false
 	_finalizar_respuesta_muro()
+	_cerrar_accion(false)
 	cambiado.emit()
 	return true
 
@@ -568,6 +616,14 @@ func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := tru
 	return {"ventaja":ventaja,"desventaja":desventaja,"penetracion":penetracion,"ataque":atacante.ataque()+bono_ataque,"defensa":defensor.defensa()-quitar_guardia-penetracion,"bono_dano":bono_dano}
 
 func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true, efecto := {}) -> void:
+	var antes_j:=jugador.pv
+	var antes_r:=rival.pv
+	var con_insignia:=false
+	var con_palanca:=false
+	for casilla: int in atacante.preparados:
+		var id:=str(atacante.habilidad(casilla).get("id",""))
+		con_insignia=con_insignia or id=="specialist_signature"
+		con_palanca=con_palanca or id=="punta_palanca"
 	var ajustes := _ajustes_ataque(atacante,defensor,basico,efecto)
 	ajustes.ataque += int(efecto.get("bono_ataque",0))
 	atacante.desventaja_siguiente = false
@@ -655,7 +711,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 				atacante.cadena_aciertos = 0
 	var resultado := "Crítico" if critico else ("Impacto" if impacto else "Fallo")
 	historial.append({"ofensivo": ofensivo, "defensivo": defensivo, "ataque": ataque, "defensa": defensa,
-		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion,"propio":atacante==jugador,"evento":efecto.get("evento",""),"tipo":"magico" if magico else "fisico"})
+		"dano": dano, "resultado": resultado, "basico": basico, "penetracion": penetracion,"propio":atacante==jugador,"evento":efecto.get("evento",""),"tipo":"magico" if magico else "fisico","instancia":"respuesta" if efecto.get("es_respuesta",false) else "directos","ronda":ronda,"insignia":con_insignia,"palanca":con_palanca,"pv_jugador_antes":antes_j,"pv_rival_antes":antes_r,"pv_jugador":jugador.pv,"pv_rival":rival.pv})
 	ultimo_mensaje = resultado + (" · %d de daño" % dano if impacto else "") + (" · Barrera absorbió %d"%absorbido if absorbido>0 else "")
 	if atacante.asesino!=null:
 		var estados_aplicados:=atacante.asesino.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_asesino","")))
@@ -781,7 +837,7 @@ func puede_elegir_coste(casilla: int) -> bool:
 		if jugador.asedio.puede(jugador,alternativa):return true
 	return false
 
-func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magico: bool, aplicar_ritmo := true) -> Dictionary:
+func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magico: bool, aplicar_ritmo := true, permitir_respuesta := true) -> Dictionary:
 	if atacante==jugador and aplicar_ritmo:dano=roundi(dano*factor_de_ritmo())
 	if dano>0 and defensor.postura_actual=="buey":
 		if defensor.datos.get("variant")=="Bárbaro" and defensor.turnos_en_postura>=2:dano=maxi(0,roundi(dano*(1.0-kit.resistencia_buey)))
@@ -789,7 +845,7 @@ func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magi
 			if defensor.turnos_en_postura>=2 and defensor.buey_ultimo_turno_rival!=atacante.turno:
 				defensor.buey_ultimo_turno_rival=atacante.turno
 				dano=maxi(0,dano-kit.mitigacion_maestria)
-				defensor.respuesta_buey=true
+				defensor.respuesta_buey=permitir_respuesta
 			elif defensor.turnos_en_postura<2 and not defensor.buey_base_consumida:
 				defensor.buey_base_consumida=true
 				dano=maxi(0,dano-kit.mitigacion_buey)
@@ -805,12 +861,12 @@ func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magi
 func factor_de_ritmo() -> float:
 	return reglas.ritmo.factor_dano(int(jugador.datos.level),int(rival.datos.level),bool(rival.datos.get("es_jefe",false))) if bool(datos.rules.get("ajustar_ritmo",false)) else 1.0
 
-func infligir_directo(atacante: Combatiente, defensor: Combatiente, dano: int, evento: String) -> void:
+func infligir_aura(atacante: Combatiente, defensor: Combatiente, dano: int) -> void:
 	if terminado():return
-	var aplicacion:=_aplicar_dano(atacante,defensor,dano,true)
-	historial.append({"propio":atacante==jugador,"dano":aplicacion.dano,"resultado":"Impacto","basico":false,"evento":evento,"tipo":"aura","efectivo":aplicacion.efectivo})
-	ultimo_mensaje=evento+" · %d de daño"%int(aplicacion.dano)
-	_comprobar_final()
+	var antes_j:=jugador.pv
+	var antes_r:=rival.pv
+	var aplicacion:=_aplicar_dano(atacante,defensor,dano,true,true,false)
+	_registrar_pasivo(atacante,defensor,int(aplicacion.dano),int(aplicacion.efectivo),"Aura de Asedio","aura",antes_j,antes_r)
 
 func _diferir_muro(accion: String) -> bool:
 	if not _muro_rival_primero:return false
@@ -846,6 +902,7 @@ func _finalizar_respuesta_muro() -> void:
 			ultimo_mensaje="Paso despejado"
 		else:_ejecutar_muro(int(accion))
 		_siguiente_jugador = true
+		_actuo_jugador=true
 	jugador.muro.despues_rival(self)
 
 func _peso_d20(cara: int,ventaja: int,desventaja: int) -> float:
@@ -880,7 +937,7 @@ func despejar_obstaculo() -> bool:
 	fase=Fase.RESOLVIENDO
 	_siguiente_jugador=false
 	ultimo_mensaje="Paso despejado · Podés volver a alcanzar al rival"
-	if jugador.asedio!=null:jugador.asedio.al_terminar_accion(self)
+	_cerrar_accion(true)
 	cambiado.emit()
 	return true
 
@@ -916,6 +973,7 @@ func _responder_ciclo() -> bool:
 	# Las respuestas automáticas de Muro ocurren antes de ofrecer la elección del anclaje.
 	_finalizar_respuesta_muro()
 	encuentro.despues_rival()
+	_cerrar_accion(false)
 	if paso==periodo and not terminado():ultimo_mensaje+=" · El guía acciona el mecanismo: inmovilizada"
 	cambiado.emit()
 	return true

@@ -54,11 +54,11 @@ func descripcion(id: String) -> String:
 	var factor:=float(factores.get(id,1.0))
 	match id:
 		"camuflaje":return "Preparación gratuita: no ataca ni pasa el turno. Elegí básico o técnica este mismo turno: Ventaja y +%d %% de B (+%d %% desde N4), con Ataque +%d desde N2. El intento consume el bonus incluso al fallar; cubrirse lo descarta. Ventaja defensiva al próximo ataque rival, hasta tu siguiente turno. CD %d."%[roundi(bonus_camuflaje*100),roundi(bonus_camuflaje_n4*100),precision_camuflaje_n2,cd_camuflaje]
-		"filo_envenenado":return "Ataque de %.2f B. Al acertar, Veneno: %d PV durante %d activaciones rivales; renovar no acumula. CD %d."%[factor,veneno,duracion_veneno,enfriamientos[id]]
-		"corte_arterial":return "Ataque de %.2f B. Al acertar, Sangrado: %d PV durante %d activaciones. CD %d."%[factor,sangrado,duracion_sangrado,enfriamientos[id]]
+		"filo_envenenado":return "Ataque de %.2f B. Al acertar, Veneno: %d PV durante %d cierres de ronda; renovar no acumula. CD %d."%[factor,veneno,duracion_veneno,enfriamientos[id]]
+		"corte_arterial":return "Ataque de %.2f B. Al acertar, Sangrado: %d PV durante %d cierres de ronda. CD %d."%[factor,sangrado,duracion_sangrado,enfriamientos[id]]
 		"polvo_cegador":return "Ataque de %.2f B. Al acertar, Ceguera: próximo intento rival con Desventaja, sin quitar su turno. CD %d."%[factor,enfriamientos[id]]
 		"punalada_oportuna":return "Ataque de %.2f B; +%.2f B si consume Camuflaje o ya hay Veneno, Sangrado o Ceguera. La condición se aplica una vez. CD %d."%[factor,bonus_oportuna,enfriamientos[id]]
-		"heridas_profundas":return "El ataque acertado desde Camuflaje aplica Sangrado. Tu Sangrado causa %d PV durante %d activaciones, sin duplicarlo por daga ni acumular efectos."%[sangrado_profundo,duracion_sangrado]
+		"heridas_profundas":return "El ataque acertado desde Camuflaje aplica Sangrado. Tu Sangrado causa %d PV durante %d cierres de ronda, sin duplicarlo por daga ni acumular efectos."%[sangrado_profundo,duracion_sangrado]
 		"paciencia_letal":return "El ataque que consume Camuflaje añade %.2f B de daño directo. No fuerza crítico ni mejora los ticks de estados."%bonus_paciencia
 		"doble_incision":return "Ataque de %.2f B y Sangrado al acertar. Si consume Camuflaje, también Veneno. Una tirada, un impacto mecánico. CD %d."%[factor,enfriamientos[id]]
 		"eviscerar":return "Ataque de %.2f B; +%.2f B si el rival ya tiene Veneno o Sangrado. No duplica el bonus por tener ambos. CD %d."%[factor,bonus_eviscerar,enfriamientos[id]]

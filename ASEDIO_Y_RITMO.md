@@ -1,5 +1,7 @@
 # Asedio y ritmo de los combates
 
+**Temporización vigente · 13/12/2026:** el aura sigue automática, pero ahora pulsa después de ambas acciones de la ronda, por Iniciativa del causante y solo mientras ambos siguen vivos. Usa las cargas conservadas al cierre. Vulnerable alcanza el cierre de la próxima ronda propia. Esto sustituye las menciones históricas a pulso tras cada principal propia; cifras intactas y balance anterior sin revalidar. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
+
 ## Corrección vigente · 09/12/2026
 
 Por devolución del creador, Aura de Asedio pasa a ser automática, como una postura permanente: activa desde que se crea el encuentro, sin acción de activación, preparación, botón o casilla activa. Se muestra debajo del turno/ubicación. Si el rival actúa primero, el aura ya está activa, pero no se regalan cargas ni pulsos: la primera carga llega al primer turno propio. Cada principal propia termina con un pulso según las cargas conservadas, salvo que ya haya victoria/derrota. No hay daño ni turno extra al entrar. Se conserva el sistema de gastos, regeneración y Vulnerable. El inventario explica su activación automática; guardados existentes de Asedio reciben la corrección sin reiniciar personaje.
