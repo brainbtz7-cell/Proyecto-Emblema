@@ -33,6 +33,7 @@ const ARMAS := {
 	"shortsword_dagger": "Espada corta y daga",
 	"dual_daggers": "Dos dagas",
 	"whip": "Látigo",
+	"bow": "Arco",
 }
 const ALCANCE_VISUAL := 2.02
 
@@ -56,6 +57,7 @@ var _escudo_alzado := false
 var _cetro_alzado := false
 var _daga: Node3D
 var latigo: LatigoDelDomador
+var arco: Node3D
 
 func _ready() -> void:
 	if doble() and _daga==null:_daga=get_node_or_null("DagaIzquierda") as Node3D
@@ -93,6 +95,7 @@ func reposo() -> Postura:
 	return Postura.PESADA if pesada() else Postura.REPOSO
 
 func alcance() -> float:
+	if id=="bow":return 1.30
 	if id=="whip":return 1.9
 	if id=="scepter_shield":return 1.48
 	if id=="dual_daggers":return .48
@@ -108,6 +111,17 @@ func _process(_delta: float) -> void:
 	_aplicar()
 
 func colocar(pose: Postura, segundos := 0.0) -> void:
+	if id=="bow":
+		var mano_arco:=Vector3(-.26,.24,-.36)
+		var mano_cuerda:=Vector3(.23,.16,-.16)
+		if pose==Postura.CARGA:
+			mano_arco=Vector3(-.06,.43,-.67);mano_cuerda=Vector3(-.06,.43,-.22)
+		elif pose==Postura.ESTOCADA:
+			mano_arco=Vector3(-.06,.43,-.67);mano_cuerda=Vector3(-.06,.43,-.48)
+		elif pose==Postura.GUARDIA:
+			mano_arco=Vector3(-.25,.38,-.47);mano_cuerda=Vector3(.23,.36,-.29)
+		_colocar_agarres(mano_cuerda,mano_arco,Vector3.ZERO,segundos)
+		return
 	if id=="whip":
 		var agarre := Vector3(.36,.14,-.23)
 		if pose==Postura.CARGA:agarre=Vector3(.46,.45,.08)
@@ -165,6 +179,11 @@ func _aplicar() -> void:
 	_apuntar_brazo(derecha, _mano_derecha, punto_derecho+ajuste)
 	_apuntar_brazo(izquierda, _mano_izquierda, punto_izquierdo+ajuste)
 	position = punto_derecho+ajuste
+	if id=="bow":
+		position=punto_izquierdo+ajuste
+		quaternion=Quaternion.IDENTITY
+		if is_instance_valid(arco):arco.punto_de_tiro=punto_derecho-punto_izquierdo
+		return
 	if id=="whip":
 		quaternion=Quaternion(Vector3.UP,Vector3(.10,.98,-.16).normalized())
 		return
@@ -201,6 +220,11 @@ func eje_de_agarre(sufijo: String) -> Vector3:
 	return _escudo.global_basis.y.normalized() if con_escudo() and sufijo == "Izquierdo" and is_instance_valid(_escudo) else global_basis.y.normalized()
 
 func _construir() -> void:
+	if id=="bow":
+		arco=load("res://efectos/arco_del_cazador.gd").new()
+		arco.name="ArcoDeMadera"
+		add_child(arco)
+		return
 	if id=="whip":
 		latigo=LatigoDelDomador.new()
 		latigo.name="Latigo"

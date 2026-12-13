@@ -1,0 +1,136 @@
+extends SceneTree
+## Pruebas de reglas y recibos, sin escena de aventura o modelos.
+const REGLAS := preload("res://nucleo/combate/reglas_especialista.tres")
+var comprobaciones := 0
+var fallos := 0
+func _initialize() -> void:correr.call_deferred()
+func verificar(valor: bool,texto: String) -> void:
+	comprobaciones+=1
+	if not valor:fallos+=1
+	print("CAZADOR: ",texto," = ",valor)
+func aprendido() -> EstiloDelExplorador:
+	var e:=EstiloDelExplorador.new("cazador")
+	for ficha: Resource in e.kit.definiciones_de_caceria:
+		e.cacerias.avistar(str(ficha.especie));e.cacerias.registrar_victoria(str(ficha.especie),3,str(ficha.clave))
+	return e
+func crear(premios := false, nivel := 2, ritmo := false) -> MotorDeCombate:
+	var e:=aprendido() if premios else EstiloDelExplorador.new("cazador")
+	var datos:=REGLAS.leer()
+	e.aplicar_al_duelo(datos,nivel)
+	datos.player.hpInitial=datos.player.hpMax
+	datos.enemy.hpInitial=500;datos.enemy.hpMax=500
+	datos.enemy.attributes.agilidad=1
+	datos.rules.ajustar_ritmo=ritmo
+	return MotorDeCombate.new(REGLAS,datos)
+func dados(m: MotorDeCombate,valores: Array[int]) -> void:
+	m.tirar=func(_caras: int) -> int:return valores.pop_front() if not valores.is_empty() else 1
+func ronda(m: MotorDeCombate) -> void:
+	m.avanzar();dados(m,[1,20]);m.responder();m.avanzar()
+func marcar(m: MotorDeCombate) -> void:
+	dados(m,[20,1]);m.usar(1);ronda(m)
+func correr() -> void:
+	var e:=EstiloDelExplorador.new("cazador")
+	verificar(e.clase=="Explorador" and e.estilo=="cazador" and e.arma=="bow","clase, variante y arma propias")
+	verificar([e.salud_maxima(1),e.salud_maxima(2),e.salud_maxima(3),e.salud_maxima(4)]==[15,22,30,37],"Salud documental con medias unidades")
+	verificar(not e.entrenar("domador") and not e.equipar("whip") and not e.equipar_postura("buey",4),"variante fija, sin látigo o posturas")
+	verificar(not e.elegir_activa("flecha_perforante",2,4) and not e.elegir_pasiva("pulso_cazador",3),"subir de nivel no regala recompensas")
+	verificar(e.elegir_atributo("agilidad",4) and not e.elegir_atributo("fuerza",4),"atributo común N4 conserva una elección")
+	var c:=e.cacerias
+	verificar(c.kit==e.kit and not c.disponible(2),"gestor usa el catálogo de esta variante")
+	c.avistar("escarion");c.avistar("krabchio");c.avistar("desgarracarnes")
+	verificar(not c.habilitada("escarion_especial_marismas",2) and not c.habilitada("krabchio_especial_cayo",2),"cacerías posteriores requieren Uscita")
+	c.avistar("uscita")
+	verificar(not c.disponible(1) and c.disponible(2),"primera cacería desde N2 y tras avistar")
+	for i in 7:c.registrar_victoria("uscita",2)
+	verificar(c.objetivos_vencidos.is_empty(),"siete bajas comunes no completan el especial")
+	verificar(not c.registrar_victoria("uscita",2,"otro_ejemplar") and not c.registrar_victoria("escarion",2,"uscita_especial_bajios"),"exige especie y ejemplar correctos")
+	var avisos: Array[String]=[]
+	c.recompensa_obtenida.connect(func(id: String) -> void:avisos.append(id))
+	verificar(c.registrar_victoria("uscita",2,"uscita_especial_bajios") and not c.vinculo and avisos==["pulso_cazador"],"Uscita enseña Pulso, sin compañero")
+	verificar(not c.registrar_victoria("uscita",2,"uscita_especial_bajios") and avisos.size()==1,"premio y aviso únicos")
+	verificar(c.registrar_victoria("krabchio",2,"krabchio_especial_cayo") and c.registrar_victoria("escarion",2,"escarion_especial_marismas"),"Krabchio y Escarión en cualquier orden")
+	verificar(not c.registrar_victoria("desgarracarnes",2,"desgarracarnes_especial_canteras") and c.registrar_victoria("desgarracarnes",3,"desgarracarnes_especial_canteras"),"Desgarracarnes requiere N3")
+	verificar(c.recompensas_aprendidas(3).size()==4 and c.ordenes_aprendidas(3).is_empty(),"cuatro premios, ninguna orden de Domador")
+	var copia: EstiloDelExplorador=CatalogoDeClases.restaurar(JSON.parse_string(JSON.stringify(e.a_diccionario())))
+	verificar(copia.estilo=="cazador" and copia.atributo_nivel_4=="agilidad" and copia.cacerias.objetivos_vencidos.size()==4,"JSON restaura variante, atributo y premios")
+	copia.cacerias.restaurar({"version":3,"avistadas":["uscita"],"objetivos_vencidos":["uscita_especial_bajios"]})
+	verificar(copia.cacerias.objetivos_vencidos.is_empty(),"recibo histórico Domador no se convierte en Pulso")
+	var domador:=EstiloDelExplorador.new()
+	domador.cacerias.restaurar(e.cacerias.a_diccionario())
+	verificar(not domador.cacerias.vinculo,"recibo Cazador tampoco concede Vínculo")
+	copia.cacerias.restaurar({"version":4,"variante":"Cazador","avistadas":["escarion"],"objetivos_vencidos":["escarion_especial_marismas"]})
+	verificar(copia.cacerias.objetivos_vencidos.is_empty(),"carga rechaza una recompensa sin su requisito")
+	var datos:=REGLAS.leer();e.aplicar_al_duelo(datos,2)
+	verificar(datos.player.abilities.size()==3 and datos.player.abilities[0].id=="disparo_acecho" and datos.player.abilities[1].id=="flecha_perforante" and datos.player.abilities[2].id=="disparo_repliegue","N2 equipa técnicas habilitadas en casillas estables")
+	e.aplicar_al_duelo(datos,3)
+	verificar(datos.player.abilities.size()==4 and datos.player.abilities[3].id=="flecha_desgarradora" and datos.player.passives.size()==1,"N3 lleva todas las flechas y Pulso sin casilla")
+	verificar(not datos.player.vinculo_persecucion and datos.player.weapon.id=="bow","no hereda compañero o arma Domador")
+	var m:=crear()
+	verificar(m.jugador.cazador!=null and m.jugador.domador==null and m.probabilidad_acierto()>79,"estado propio y piso de acierto Uscita")
+	var base:=m.probabilidad_acierto()
+	verificar(m.probabilidad_acierto(1)>base,"pronóstico de Acecho incluye +2 Ataque")
+	dados(m,[10,1,4]);m.usar(1)
+	verificar(m.historial.size()==1 and m.historial.back().dano==9 and m.jugador.cazador.restante(m.jugador)==2,"Acecho golpea y deja marca dentro de una principal")
+	verificar(not m.atacar() and not m.usar(1) and m.fase==MotorDeCombate.Fase.RESOLVIENDO,"sin acción extra o turno de preparación")
+	ronda(m)
+	verificar(m.jugador.cazador.restante(m.jugador)==1 and m.probabilidad_acierto()>base and not m.puede_usar(1),"marca mejora el siguiente disparo y CD sigue vigente")
+	dados(m,[10,1,4]);m.atacar()
+	verificar(m.historial.back().dano==9 and m.jugador.cazador.restante(m.jugador)==0,"sin Pulso la marca da precisión y se consume")
+	m=crear();marcar(m);m.cubrirse();ronda(m)
+	verificar(m.jugador.cazador.restante(m.jugador)==0,"marca vence después del siguiente turno aunque no dispare")
+	verificar(not m.puede_usar(1),"Acecho espera dos turnos completos")
+	m.cubrirse();ronda(m)
+	verificar(m.puede_usar(1),"Acecho vuelve en el cuarto turno")
+	m=crear();dados(m,[1,20]);m.usar(1)
+	verificar(m.historial.back().dano==0 and m.jugador.cazador.restante(m.jugador)==0,"Acecho fallido no marca")
+	m=crear(true);marcar(m);dados(m,[20,1]);m.atacar()
+	verificar(m.historial.back().dano==14 and m.historial.back().resultado=="Crítico" and m.jugador.cazador.restante(m.jugador)==0,"Pulso aumenta 25 por ciento sin segundo golpe")
+	m=crear(true);marcar(m);dados(m,[1,20]);m.atacar()
+	verificar(m.jugador.cazador.restante(m.jugador)==0 and m.historial.back().dano==0,"fallar también consume Pulso y marca")
+	m=crear(true,3);marcar(m);dados(m,[20,1]);m.usar(3)
+	verificar(m.historial.back().dano==10,"Repliegue marcado usa 0,75 por 1,25; no suma un cuarto de básico")
+	m=crear(true,2,true);marcar(m);dados(m,[20,1]);m.atacar()
+	verificar(m.historial.back().dano==28,"Pulso aplica el factor común de nivel una sola vez")
+	for casilla in [2,3,4]:
+		m=crear(true,3);dados(m,[20,1]);m.usar(casilla)
+		verificar(m.historial.size()==1 and m.historial.back().dano>0 and not m.atacar(),"flecha %d se usa sin En la mira, una principal"%casilla)
+	m=crear(true);m.rival.equipar({"id":"coraza","slot":"torso","defense":3})
+	verificar(m.probabilidad_acierto(2)>m.probabilidad_acierto(),"pronóstico refleja penetración de armadura")
+	dados(m,[10,1,4]);m.usar(2)
+	verificar(m.historial.back().penetracion==2 and m.rival.armadura()==3,"Perforante ignora hasta dos, sin destruir armadura")
+	m=crear(true);dados(m,[1,20]);m.usar(3)
+	verificar(m.jugador.cazador.protegido and m.jugador.ventaja_defensa==1,"Repliegue protege incluso al fallar")
+	m.avanzar();dados(m,[2,1,20]);m.responder()
+	verificar(m.historial.back().defensivo==20 and not m.jugador.cazador.protegido and m.jugador.ventaja_defensa==0,"próximo ataque usa Ventaja real y la consume al intentar")
+	m=crear(true);m.rival.datos.patron=["guardia"];dados(m,[20,1]);m.usar(3);ronda(m)
+	verificar(not m.jugador.cazador.protegido and m.jugador.ventaja_defensa==0,"protección sin usar vence al siguiente turno propio")
+	m=crear(true,3);dados(m,[20,1]);m.usar(4)
+	verificar(m.rival.sangrado_restante==2 and m.rival.sangrado_dano==1,"Desgarradora aplica Sangrado al acertar")
+	var pv:=m.rival.pv;m.avanzar()
+	verificar(m.rival.pv==pv-1 and m.rival.sangrado_restante==1,"Sangrado activa una vez sin crítico ni ritmo")
+	m=crear(true,3);m.rival.datos["inmunidades"]=["sangrado"];dados(m,[20,1]);m.usar(4)
+	verificar(m.rival.sangrado_restante==0 and m.historial.back().dano>0,"inmunidad impide Sangrado pero conserva impacto")
+	m=crear(true,3);dados(m,[1,20]);m.usar(4)
+	verificar(m.rival.sangrado_restante==0,"Desgarradora fallida no aplica estado")
+	m=crear(true,3);m.rival.sangrado_restante=2;m.rival.sangrado_dano=1;dados(m,[20,1]);m.usar(4)
+	verificar(m.rival.sangrado_restante==2 and m.rival.sangrado_dano==1,"renovar Sangrado no apila duración o daño")
+	m=crear(true);m.rival.pv=1;var victorias: Array[int]=[]
+	m.victoria.connect(func() -> void:victorias.append(1));dados(m,[20,1]);m.usar(1)
+	verificar(m.fase==MotorDeCombate.Fase.VICTORIA and m.historial.size()==1 and victorias.size()==1,"remate una sola victoria y ningún ataque adicional")
+	m.reiniciar()
+	verificar(m.jugador.cazador.restante(m.jugador)==0 and not m.jugador.cazador.protegido and m.jugador.cazador.pulso(m.jugador),"otra pelea limpia estados y conserva el aprendizaje")
+	verificar(not e.a_diccionario().has("mira_hasta") and not e.a_diccionario().has("protegido"),"no guarda estados transitorios como progreso")
+	m=crear(true,3)
+	m.encuentro=EncuentroCiclico.new({"periodo":3,"rondas_maximas":15,"oportunidades_de_piedad":[4],"magia_ignora_obstaculo":true})
+	m.encuentro.obstaculo=true
+	verificar(not m.puede_atacar() and not m.usar(1) and m.probabilidad_acierto(1)==0,"arco físico respeta el obstáculo del jefe")
+	m.encuentro.inmovilizado=true;dados(m,[2,20,4]);m.usar(1)
+	verificar(m.historial.back().resultado=="Impacto" and not m.encuentro.inmovilizado,"ventana del mecanismo garantiza impacto sin crítico automático")
+	m=crear(true);m.jugador.ventaja_defensa=2;dados(m,[1,20]);m.usar(3);m.avanzar();dados(m,[1,1,20]);m.responder()
+	verificar(m.jugador.ventaja_defensa==2,"Repliegue no elimina otras fuentes de Ventaja defensiva")
+	m=crear();m.jugador.cazador.kit=m.jugador.cazador.kit.duplicate()
+	m.jugador.cazador.kit.precision_acecho=5
+	var ajustes: Dictionary=m._ajustes_ataque(m.jugador,m.rival,false,{"habilidad_cazador":"disparo_acecho"})
+	verificar(ajustes.ataque==m.jugador.ataque()+5,"precisión editable entra en las reglas reales")
+	print("CAZADOR_FINAL: ",comprobaciones," comprobaciones; ",fallos," fallos")
+	quit(1 if fallos>0 else 0)

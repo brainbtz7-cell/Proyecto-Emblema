@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Cazador, arco y cacerías · 13/12/2026
+
+Por aprobación del creador, integrado Explorador → Cazador en Nueva partida y aventura: Disparo de Acecho, En la mira y recompensas de Uscita/Escarión/Krabchio/Desgarracarnes. Kit/cifras editables, arco y flecha originales con agarres y animación propios; ayudas/porcentajes/Diario/HUD/inventario compartidos. Catálogo base del Explorador evita duplicar lógica; v4 conserva variante y migra recibos históricos del Domador sin convertir sus premios. Cuatro fichas propias reutilizan escenas/puntos de especiales existentes. Corregido acceso a `source` opcional de bonos permanentes en ficha.
+
+280 controles ligeros aprobados sin fallos ni errores/advertencias. Controles reales y secuencia mínima sin renderizado; no aventura, GLB pesado, importación, gráficos o simulación masiva. Recorrido integrado Cazador preparado mediante el mismo ensayo del Domador, no ejecutado por requerir permiso. Guía CAZADOR_Y_CACERIAS.md; cambios conservan misiones, terreno, personajes, partida personal y remoto. Siguiente diseño: Mago.
+
 ## Duelista hasta N4 y Guerrero N4 · 13/12/2026
 
 Kit Duelista provisional aprobado: elecciones N2/N3/N4, Contrarréplica conjunta con Parry y condición previa, Guardias/Lecturas persistentes solo en combate, ayudas y nombres editables. Guerrero suma Buey global y selector de combate, técnicas N4 documentadas por estilo, atributo y persistencia compatibles. Inventario/HUD reutilizados, sin escenas o modelos nuevos. Las posturas no ocupan activas y los refuerzos ofensivos golpean en la misma principal.

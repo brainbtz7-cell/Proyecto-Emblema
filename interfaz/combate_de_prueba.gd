@@ -65,6 +65,7 @@ var _opciones_coste: VBoxContainer
 var _guardia_duelo: Button
 var _gestos_duelista: GestosDuelista
 var _gestos_domador: GestosDomador
+var _gestos_cazador: Node
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -130,6 +131,8 @@ func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Bu
 	return boton
 
 func _construir_hud() -> void:
+	_gestos_cazador=load("res://efectos/gestos_cazador.gd").new()
+	add_child(_gestos_cazador)
 	_gestos_domador=GestosDomador.new()
 	add_child(_gestos_domador)
 	_gestos_duelista=GestosDuelista.new()
@@ -356,6 +359,10 @@ func _actualizar() -> void:
 		_postura.visible=true
 		_postura.text=motor.jugador.domador.resumen(motor.jugador)
 		_postura.tooltip_text=motor.jugador.domador.kit.descripcion("vinculo_persecucion")
+	if motor.jugador.cazador!=null:
+		_postura.visible=true
+		_postura.text=motor.jugador.cazador.resumen(motor.jugador)
+		_postura.tooltip_text=motor.jugador.cazador.kit.descripcion("disparo_acecho")
 	if motor.jugador.asedio!=null:
 		_postura.visible=true
 		_postura.text=motor.jugador.asedio.resumen()
@@ -400,6 +407,7 @@ func _actualizar() -> void:
 	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
 	if not is_equal_approx(motor.factor_de_ritmo(),1.0):_atacar.tooltip_text+="\nDaño ante este rival ×%.2f"%motor.factor_de_ritmo()
 	if motor.jugador.duelista!=null:_atacar.tooltip_text+="\nBásico en esta Guardia: %d %% del daño."%roundi(motor.jugador.duelista.factor_basico()*100)
+	if motor.jugador.cazador!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.cazador.factor(motor.jugador,"")
 	if motor.jugador.asesino!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.asesino.factor(motor.jugador,motor.rival,"")
 	if motor.jugador.muro != null:
 		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
@@ -408,7 +416,7 @@ func _actualizar() -> void:
 	_retirada.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
-		_habilidades[i].visible = (motor.jugador.asedio==null and motor.jugador.domador==null) or not opcion.is_empty()
+		_habilidades[i].visible = (motor.jugador.asedio==null and motor.jugador.domador==null and motor.jugador.cazador==null) or not opcion.is_empty()
 		var estado := ""
 		if motor.jugador.preparados.has(i + 1):
 			estado = " · Lista"
@@ -433,6 +441,7 @@ func _actualizar() -> void:
 		if probabilidad >= 0:
 			_habilidades[i].tooltip_text += "\n%s: %.1f %%" % ["Acierto del primer impacto" if opcion.get("id") == "furia_encadenada" else "Probabilidad de acierto",probabilidad]
 			if motor.jugador.asesino!=null:_habilidades[i].tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.asesino.factor(motor.jugador,motor.rival,str(opcion.id))
+			if motor.jugador.cazador!=null:_habilidades[i].tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.cazador.factor(motor.jugador,str(opcion.id))
 		if not is_equal_approx(motor.factor_de_ritmo(),1.0) and (probabilidad>=0 or opcion.get("id")=="aura_asedio"):_habilidades[i].tooltip_text+="\nDaño ante este rival ×%.2f"%motor.factor_de_ritmo()
 		var lista := motor.jugador.preparados.has(i + 1)
 		if lista and not _preparadas_antes[i]:
@@ -457,6 +466,9 @@ func _postura_preparada() -> void:
 	var insignia := _preparacion_activa("specialist_signature")
 	var palanca := _preparacion_activa("punta_palanca")
 	var pose := lanza.reposo()
+	if motor.jugador.cazador!=null:
+		lanza.colocar(p.GUARDIA if motor.jugador.guardia>0 or motor.jugador.cazador.protegido else lanza.reposo(),.17)
+		return
 	if motor.jugador.asesino!=null:
 		lanza.colocar(p.INSIGNIA if motor.jugador.asesino.camuflado else p.GUARDIA if motor.jugador.guardia>0 else lanza.reposo(),.17)
 		return
@@ -497,7 +509,7 @@ func _preparar(casilla: int, coste_confirmado := false) -> void:
 		if opcion.id=="camuflaje":_animador.pulso(_postura,Color("a3c7bb"))
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -538,7 +550,7 @@ func _accion(accion: String) -> void:
 	if not aceptada:
 		return
 	_ocupado = true
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null:
 		await _mostrar_eventos_muro(cantidad)
 		await _terminar_accion()
 		return
@@ -591,7 +603,7 @@ func _empezar_respuesta() -> void:
 		_actualizar()
 		return
 	_actualizar()
-	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.historial.size()>golpes_antes+1:
+	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null or motor.historial.size()>golpes_antes+1:
 		await _mostrar_eventos_muro(golpes_antes)
 	elif motor.historial.size() > golpes_antes:
 		var golpe: Dictionary = motor.historial.back()
@@ -610,7 +622,9 @@ func _mostrar_eventos_muro(desde: int) -> void:
 	for i in range(desde,motor.historial.size()):
 		var golpe: Dictionary = motor.historial[i]
 		if golpe.get("propio",false):
-			if motor.jugador.domador!=null:
+			if motor.jugador.cazador!=null:
+				await _gestos_cazador.disparar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
+			elif motor.jugador.domador!=null:
 				if golpe.get("tipo","")=="companero":await _gestos_domador.acosar(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
 				else:await _gestos_domador.atacar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
 			elif motor.jugador.duelista!=null or motor.jugador.asesino!=null:
@@ -763,7 +777,7 @@ func _refrescar_ficha() -> void:
 			texto += "%s: %d\n" % [atributo.capitalize(), actor.atributo(atributo)]
 			for bono: Dictionary in actor.datos.get("permanentBonuses", []):
 				if bono.attribute == atributo:
-					texto += "  %s: %+d\n" % [bono.source, bono.amount]
+					texto += "  %s: %+d\n" % [bono.get("source",bono.get("id","Bono permanente")), bono.amount]
 		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
 		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
 		texto += "Iniciativa: %d\n"%actor.iniciativa()

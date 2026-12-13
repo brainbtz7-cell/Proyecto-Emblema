@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Cazador integrado · 13/12/2026
+
+El creador aprobó e indicó implementar el kit propuesto: arco/Agilidad, Disparo de Acecho inmediato +2 Ataque, En la mira para el próximo intento (+1 Ataque); Uscita enseña Pulso (+25 %), Escarión Perforante, Krabchio Repliegue y Desgarracarnes Sangrado. Incorporado a Nueva partida → Explorador → Cazador y a la aventura normal; ocho variantes. Técnicas disponibles sin marca, una principal por turno, premios de cuatro especiales únicos sin EXP de clase. Valores/nombres editables, inventario/Diario/HUD y arco original con animación propia. No se modifican cuerpo aprobado, mapas, fichas especiales, misiones o cifras de las clases previas.
+
+Catálogo/recibos del Explorador reutilizables: v4 distingue variante, v2/v3 conservan Domador. Las recompensas no se convierten entre variantes ni se regalan por subir nivel. 280 controles ligeros aprobados sin errores/advertencias, con perfiles temporales: reglas/JSON, selección y controles reales, agarres mínimos y secuencia sin renderizado, más regresiones. **Sin cargar aventura, abrir gráficos/depurador, importar o simular masivamente.** Prueba integrada de cuatro desafíos preparada pero no ejecutada; prueba física del Domador y recorridos anteriores siguen pendientes de permiso.
+
+Guía [CAZADOR_Y_CACERIAS.md](CAZADOR_Y_CACERIAS.md). Balance y aspecto real todavía por probar, sin afirmar aprobación visual o duración medida. Siguiente: diseñar Bombardero e Ilusionista, sin inventar armas/insignias pendientes ni N5+.
+
 ## Duelista N2–4 y Guerrero N4 · 13/12/2026
 
 El creador aprobó cuatro alternativas Duelista en N2, dos pasivas N3 y cuatro alternativas N4. Contrarréplica se activa junto con Parry en una principal, tras un Parry exitoso previo; ventana de dos turnos, una respuesta por turno enemigo, daño completo en cerrada y sin gastar Lecturas. Integrado mediante las elecciones/guardado existentes y ayudas con acierto real. Nueva partida muestra Duelista sin el rótulo de núcleo incompleto; las partidas anteriores dejan los nuevos hitos pendientes. Nombres y cifras de ensayo expuestos.

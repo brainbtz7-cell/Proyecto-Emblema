@@ -16,6 +16,7 @@ const CLASES := {
 	},
 	"Explorador": {
 		"domador":{"nombre":"Domador de bestias","descripcion":"Látigo y Agilidad. Marca de Rastreo golpea y señala al rival. Desde N2, descubrir y vencer a un Uscita especial desbloquea Acoso del compañero dentro de tu acción. Primera cacería jugable; otras órdenes y su diseño visual siguen en desarrollo."},
+		"cazador":{"nombre":"Cazador","descripcion":"Arco y Agilidad. Disparo de Acecho golpea y prepara En la mira para la siguiente flecha. Las cacerías especiales enseñan Pulso del cazador, penetración, repliegue defensivo y Sangrado. Progreso en Tab → Diario; técnicas aprendidas en I → Habilidades."},
 	},
 }
 
@@ -26,7 +27,7 @@ static func crear(clase: String, subclase: String) -> EstiloDelGuerrero:
 	if not valida(clase,subclase):return null
 	if clase=="Clérigo":return EstiloDelClerigo.new(subclase)
 	if clase=="Pícaro":return EstiloDelPicaro.new(subclase)
-	if clase=="Explorador":return EstiloDelExplorador.new()
+	if clase=="Explorador":return EstiloDelExplorador.new(subclase)
 	return EstiloDelGuerrero.new(subclase)
 
 static func restaurar(datos: Dictionary) -> EstiloDelGuerrero:

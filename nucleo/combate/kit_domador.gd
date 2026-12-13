@@ -1,5 +1,5 @@
 class_name KitDomador
-extends KitDeClase
+extends "res://nucleo/combate/kit_explorador.gd"
 ## Núcleo y tres órdenes aprobadas; Veneno queda para una cacería futura.
 ## Precisión del látigo; la respuesta depende de que este golpe acierte.
 @export var precision := 4
@@ -27,19 +27,7 @@ extends KitDeClase
 @export var duracion_tambaleo := 2
 ## Límite aprobado de acciones rivales anuladas por Tambaleo en cada pelea.
 @export var maximos_aturdimientos := 1
-## Objetivos, requisitos y premios; cambiar estas fichas no carga sus modelos en el combate.
-@export var definiciones_de_caceria: Array[Resource]=[]
-var clave_primera_caceria: StringName:
-	get:return primera_caceria().clave if primera_caceria()!=null else &""
-var nivel_primera_caceria: int:
-	get:return primera_caceria().nivel_minimo if primera_caceria()!=null else 2
-var lugar_primera_caceria: String:
-	get:return primera_caceria().lugar if primera_caceria()!=null else ""
-
-func primera_caceria() -> Resource:
-	for ficha: Resource in definiciones_de_caceria:
-		if str(ficha.recompensa)=="vinculo_persecucion":return ficha
-	return null
+func tecnicas_caceria() -> Array:return ORDENES
 
 func nombre_variante() -> String:return "Domador de bestias"
 func atributo_ofensivo() -> String:return "agilidad"

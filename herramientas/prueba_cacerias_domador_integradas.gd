@@ -1,13 +1,14 @@
 extends "res://herramientas/prueba_domador_integrado.gd"
 ## Prepara avistamientos y N3 de Canteras; ejecuta puntos físicos, cuatro duelos y carga reales.
+func variante_prueba() -> String:return "domador"
 func correr() -> void:
 	Sonido.silencio=true
 	guardado=root.get_node("Guardado")
 	guardado.automatico=false
 	guardado.reiniciar_progreso()
 	guardado.clase_inicial="Explorador"
-	guardado.subclase_inicial="domador"
-	guardado.ruta="res://.godot/ordenes_integradas_%d.json"%OS.get_process_id()
+	guardado.subclase_inicial=variante_prueba()
+	guardado.ruta="res://.godot/cacerias_%s_%d.json"%[variante_prueba(),OS.get_process_id()]
 	gestor=root.get_node("Encargos")
 	interfaz=root.get_node("Interfaz")
 	change_scene_to_file("res://mundo/salbruma/salbruma.tscn")
@@ -58,17 +59,17 @@ func correr() -> void:
 		var esperadas := c.objetivos_vencidos.size()
 		combate._registrar_victoria()
 		verificar(c.objetivos_vencidos.size()==esperadas,"notificación repetida no duplica la recompensa")
-	verificar(c.objetivos_vencidos.size()==4 and c.ordenes_aprendidas(3).size()==3,"cuatro desafíos enseñan Vínculo y tres órdenes")
+	verificar(c.objetivos_vencidos.size()==4 and c.recompensas_aprendidas(3).size()==4,"cuatro desafíos enseñan una pasiva y tres técnicas de la variante")
 	var datos: Dictionary=load("res://nucleo/combate/reglas_especialista.tres").leer()
 	jugador.configurar_duelo(datos)
-	verificar(datos.player.abilities.size()==4,"configuración real lleva Marca y las tres órdenes")
+	verificar(datos.player.abilities.size()==4,"configuración real lleva insignia y tres técnicas")
 	var progreso: Dictionary=jugador.progreso.a_diccionario()
 	verificar(guardado.guardar() and guardado.cargar(),"guardar y continuar con todas las cacerías")
 	await scene_changed
 	await cuadros(60)
 	enlazar()
 	c=jugador.estilo_de_pelea.cacerias
-	verificar(c.objetivos_vencidos.size()==4 and c.ordenes_aprendidas(3).size()==3,"se conservan todos los premios, sin inventar elecciones")
+	verificar(c.objetivos_vencidos.size()==4 and c.recompensas_aprendidas(3).size()==4,"se conservan todos los premios, sin inventar elecciones")
 	verificar(jugador.progreso.a_diccionario()==progreso,"cargar premios no concede EXP adicional")
 	verificar(mundo.get_node("CaceriaDeClase").ejemplares.is_empty(),"los cuatro vencidos no reaparecen al cargar")
 	interfaz._pausa.show()
@@ -80,5 +81,5 @@ func correr() -> void:
 	interfaz._pausa.hide()
 	for ruta: String in [guardado.ruta,guardado.ruta+".bak",guardado.ruta+".tmp"]:
 		if FileAccess.file_exists(ruta):DirAccess.remove_absolute(ruta)
-	print("CACERIAS_DOMADOR_INTEGRADAS_FINAL: ",fallos==0," · ",total," comprobaciones")
+	print("CACERIAS_",variante_prueba().to_upper(),"_INTEGRADAS_FINAL: ",fallos==0," · ",total," comprobaciones")
 	quit(0 if fallos==0 else 1)

@@ -1,12 +1,13 @@
 class_name EstiloDelExplorador
 extends EstiloConHitos
-## Solo Domador tiene núcleo documentado. No ofrece Cazador con reglas inventadas.
-var cacerias := CaceriasDelExplorador.new()
+## Variantes fijas; cada una interpreta las mismas cacerías con sus propios premios.
+var cacerias: CaceriasDelExplorador
 
-func _init() -> void:
-	_estilo="domador"
-	kit=load("res://nucleo/combate/kit_domador_prueba.tres")
-	_arma="whip"
+func _init(variante := "domador") -> void:
+	_estilo="cazador" if variante=="cazador" else "domador"
+	kit=load("res://nucleo/combate/kit_cazador_prueba.tres" if _estilo=="cazador" else "res://nucleo/combate/kit_domador_prueba.tres")
+	_arma=kit.arma().id
+	cacerias=CaceriasDelExplorador.new(kit)
 
 func nombre_clase() -> String:return "Explorador"
 func a_diccionario() -> Dictionary:
@@ -17,14 +18,16 @@ func a_diccionario() -> Dictionary:
 func restaurar(datos: Dictionary) -> void:
 	super.restaurar(datos)
 	var progreso: Variant=datos.get("cacerias",{}) if datos.get("clase","")==nombre_clase() else {}
+	if datos.get("estilo",_estilo)!=_estilo:progreso={}
 	cacerias.restaurar(progreso if progreso is Dictionary else {})
 
 func aplicar_al_duelo(datos: Dictionary,nivel := 2) -> void:
 	super.aplicar_al_duelo(datos,nivel)
 	datos.player["vinculo_persecucion"]=cacerias.vinculo
-	if cacerias.vinculo:
-		datos.player.passives.append({"id":"vinculo_persecucion","label":kit.nombres()["vinculo_persecucion"],"descripcion":kit.descripcion("vinculo_persecucion")})
-	var aprendidas := cacerias.ordenes_aprendidas(nivel)
-	for i in KitDomador.ORDENES.size():
-		var id: String=KitDomador.ORDENES[i]
+	var aprendidas := cacerias.recompensas_aprendidas(nivel)
+	for id: String in kit.pasivas_caceria():
+		if id in aprendidas:datos.player.passives.append({"id":id,"label":kit.nombres()[id],"descripcion":kit.descripcion(id)})
+	var tecnicas: Array=kit.tecnicas_caceria()
+	for i in tecnicas.size():
+		var id: String=tecnicas[i]
 		if id in aprendidas:datos.player.abilities.append(kit.habilidad(id,i+2))

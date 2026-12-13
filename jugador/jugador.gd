@@ -390,7 +390,8 @@ func _al_obtener_vinculo() -> void:
 
 func _al_obtener_orden(id: String) -> void:
 	if id=="vinculo_persecucion":return
-	Interfaz.mostrar_aviso_contextual(str(estilo_de_pelea.kit.nombres().get(id,id))+" aprendida","Disponible en la próxima pelea contra un rival Rastreado.\nI → Habilidades")
+	var detalle: String="Pasiva disponible en la próxima pelea; potencia el disparo que consume En la mira." if id=="pulso_cazador" else "Disponible y equipada en la próxima pelea, sin requerir En la mira." if estilo_de_pelea.estilo=="cazador" else "Disponible en la próxima pelea contra un rival Rastreado."
+	Interfaz.mostrar_aviso_contextual("Aprendiste "+str(estilo_de_pelea.kit.nombres().get(id,id)),detalle+"\nI → Habilidades")
 
 func recuperar_vida(cantidad := -1) -> int:
 	if Interfaz.combate.visible or Interfaz.en_secuencia:

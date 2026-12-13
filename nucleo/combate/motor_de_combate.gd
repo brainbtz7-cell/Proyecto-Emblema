@@ -59,6 +59,7 @@ class Combatiente extends RefCounted:
 	var duelista: CombateDuelista
 	var asesino: CombateAsesino
 	var domador: CombateDomador
+	var cazador: RefCounted
 	var reducciones_defensa: Dictionary = {}
 
 	func _init(definicion: Dictionary, convenciones: ReglasDeCombate) -> void:
@@ -72,6 +73,7 @@ class Combatiente extends RefCounted:
 		if CombateDuelista.corresponde(self):duelista=CombateDuelista.new(datos)
 		if CombateAsesino.corresponde(self):asesino=CombateAsesino.new()
 		if CombateDomador.corresponde(self):domador=CombateDomador.new()
+		if datos.get("class","")=="Explorador" and datos.get("variant","")=="Cazador":cazador=load("res://nucleo/combate/combate_cazador.gd").new()
 		var id_postura:=str(datos.get("postura",""))
 		if datos.get("class","")=="Guerrero" and id_postura in EstiloDelGuerrero.POSTURAS and int(datos.level)>=int(EstiloDelGuerrero.POSTURAS[id_postura].nivel):postura_actual=id_postura
 		postura = postura_actual=="escorpion"
@@ -156,6 +158,7 @@ class Combatiente extends RefCounted:
 		if muro != null:muro.iniciar_turno(self)
 		if asedio!=null:asedio.iniciar_turno(self)
 		if duelista!=null:duelista.iniciar_turno()
+		if cazador!=null:cazador.iniciar_turno(self)
 		if asesino!=null:asesino.iniciar_turno(self)
 		if not reglas.guardar_preparaciones:
 			preparados.clear()
@@ -295,6 +298,13 @@ func usar(casilla: int) -> bool:
 	if not puede_usar(casilla):
 		return false
 	var opcion := jugador.habilidad(casilla)
+	if jugador.cazador!=null:
+		fase=Fase.RESOLVIENDO
+		_siguiente_jugador=false
+		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
+		_resolver_ataque(jugador,rival,false,{"habilidad_cazador":str(opcion.id),"evento":str(opcion.label)})
+		cambiado.emit()
+		return true
 	if jugador.duelista!=null:
 		fase=Fase.RESOLVIENDO
 		_siguiente_jugador=false
@@ -372,6 +382,10 @@ func estados(actor: Combatiente) -> String:
 	var lista := PackedStringArray()
 	if actor.asesino!=null:lista.append(actor.asesino.resumen())
 	if actor.domador!=null:lista.append(actor.domador.resumen(actor))
+	if actor.cazador!=null:
+		lista.append(actor.cazador.resumen(actor))
+		if actor.cazador.protegido:lista.append("Repliegue · Ventaja defensiva")
+	if actor==rival and jugador.cazador!=null and jugador.cazador.restante(jugador)>0:lista.append("En la mira · próximo intento del Cazador")
 	if actor==rival and jugador.domador!=null and jugador.domador.restante(jugador)>0:lista.append("Rastreado · %d turnos"%jugador.domador.restante(jugador))
 	if actor==rival and jugador.domador!=null and jugador.domador.tambaleo_activo(jugador):lista.append("Tambaleo · próximo látigo puede aturdir")
 	if actor.duelista!=null:lista.append(actor.duelista.resumen())
@@ -545,6 +559,10 @@ func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := tru
 		bono_ataque+=int(tecnica.attackBonus)
 		penetracion+=int(tecnica.penetration)
 		if tecnica.ignorar_desventaja:desventaja=0
+	if atacante.cazador!=null:
+		var disparo: Dictionary=atacante.cazador.ajustes(atacante,str(extra.get("habilidad_cazador","")))
+		bono_ataque+=int(disparo.ataque)
+		penetracion+=int(disparo.penetracion)
 	penetracion = mini(penetracion,defensor.armadura())
 	var quitar_guardia := defensor.guardia if basico and (atacante.preparado("breakGuard")+int(extra.get("breakGuard",0)))>0 else 0
 	return {"ventaja":ventaja,"desventaja":desventaja,"penetracion":penetracion,"ataque":atacante.ataque()+bono_ataque,"defensa":defensor.defensa()-quitar_guardia-penetracion,"bono_dano":bono_dano}
@@ -599,6 +617,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		var factor: float = float(efecto.get("factor",1.0)) * (atacante.muro.ajustes_basico(atacante,basico) if atacante.muro != null else 1.0)
 		if basico and atacante.duelista!=null:factor*=atacante.duelista.factor_basico()
 		if atacante.asesino!=null:factor*=atacante.asesino.factor(atacante,defensor,str(efecto.get("habilidad_asesino","")))
+		if atacante.cazador!=null:factor*=atacante.cazador.factor(atacante,str(efecto.get("habilidad_cazador","")))
 		dano = maxi(1,roundi(dano*factor))
 		if efecto.has("dano_fijo"):dano = int(efecto.dano_fijo)
 		var aplicacion:=_aplicar_dano(atacante,defensor,dano,magico)
@@ -643,6 +662,10 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		historial.back()["efectos_estado"]=estados_aplicados
 		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
 	if atacante==jugador and atacante.domador!=null:atacante.domador.despues_ataque(self,impacto,dano,str(efecto.get("habilidad_domador","")))
+	if atacante.cazador!=null:
+		var efectos_disparo: Array[String]=atacante.cazador.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_cazador","")))
+		historial.back()["efectos_estado"]=efectos_disparo
+		if not efectos_disparo.is_empty():ultimo_mensaje+=" · "+", ".join(efectos_disparo)
 	if impacto and atacante.duelista!=null and efecto.get("habilidad_duelista","")=="finta_apertura":
 		defensor.reducciones_defensa["finta_duelista"]=atacante.duelista.kit.reduccion_finta
 		atacante.duelista.finta_hasta=atacante.turno+1
@@ -654,6 +677,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		defensor.respuesta_buey=false
 		if not terminado() and not efecto.get("es_respuesta",false):_resolver_ataque(defensor,atacante,false,{"evento":"Respuesta de Buey","es_respuesta":true,"factor":kit.factor_respuesta_buey,"impacto_asegurado":kit.respuesta_buey_certera})
 	if defensor.asesino!=null:defensor.asesino.consumir_proteccion(defensor)
+	if defensor.cazador!=null:defensor.cazador.recibir(defensor)
 	if defensor.duelista!=null and defensor.duelista.recibir(not impacto,ofensivo):
 		ultimo_mensaje="Parry exitoso · Lecturas %d/%d"%[defensor.duelista.lecturas,defensor.duelista.kit.maximo_lecturas]
 		historial.back()["parry_exitoso"]=true
@@ -678,6 +702,7 @@ func probabilidad_acierto(casilla := 0, coste_previo := -1) -> float:
 		basico = tipo == "preparation"
 		if basico and not jugador.preparados.has(casilla):extra = opcion.get("nextBasic",{})
 		if jugador.duelista!=null:extra={"habilidad_duelista":str(opcion.id)}
+		if jugador.cazador!=null:extra={"habilidad_cazador":str(opcion.id)}
 	if encuentro!=null:
 		if encuentro.inmovilizado:return 100.0
 		if encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return 0.0

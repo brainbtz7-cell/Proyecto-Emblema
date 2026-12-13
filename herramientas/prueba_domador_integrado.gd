@@ -48,7 +48,7 @@ func correr() -> void:
 	var seleccion: SeleccionDeClase=current_scene._seleccion
 	seleccion.clases.select(3)
 	seleccion.clases.item_selected.emit(3)
-	verificar(seleccion.clase_elegida()=="Explorador" and seleccion.subclases.item_count==1,"selector ofrece solo Domador, sin Cazador o Mago ficticios")
+	verificar(seleccion.clase_elegida()=="Explorador" and seleccion.subclases.item_count==2 and seleccion.subclase_elegida()=="domador","selector conserva Domador y agrega el Cazador aprobado")
 	seleccion.aceptar.pressed.emit()
 	await scene_changed
 	await cuadros(45)

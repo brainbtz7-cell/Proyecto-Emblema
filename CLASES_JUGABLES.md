@@ -1,5 +1,7 @@
 # Clases jugables
 
+**Cazador integrado · 13/12:** cuatro clases y **ocho variantes**. Nueva partida → Explorador → Cazador usa arco y la misma aventura; Acecho/En la mira, Pulso y tres flechas obtenidas mediante especiales. Catálogo de cacerías/guardado/HUD comunes, cifras editables y sin cambio de clase de partidas existentes. Guía [CAZADOR_Y_CACERIAS.md](CAZADOR_Y_CACERIAS.md). 280 controles ligeros aprobados; prueba completa y balance pendientes de permiso. Las menciones históricas a Cazador por definir y siete variantes quedan sustituidas.
+
 **Vigente 13/12:** cuatro clases y siete variantes en el menú. Duelista ya ofrece abanicos N2–4 aprobados, pasivas y Contrarréplica/Parry en I → Habilidades; sustituye las menciones históricas a elecciones inexistentes. Guerrero agrega Buey global y técnicas N4. Domador tiene cuatro especiales y tres órdenes, con revisión física pendiente. Guías DUELISTA_JUGABLE.md/GUERRERO_NIVEL_4.md/DOMADOR_Y_CACERIAS.md. No se implementaron Cazador ni Mago sin acordar sus reglas.
 
 **Actualización 09/12:** aura de Asedio automática, básico reducido y vara larga. Sicario/Profeta usan el motor/arena actuales para las seis elecciones de clase/subclase. Se conservan sus misiones y guardados; detalles en ASEDIO_Y_RITMO.md. Las menciones a encuentros históricos de los bloques anteriores son antecedentes sustituidos.

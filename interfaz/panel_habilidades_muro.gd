@@ -43,13 +43,12 @@ func actualizar(jugador: Node3D) -> void:
 	if estilo is EstiloDelExplorador:
 		_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
 		_rotulo(estilo.cacerias.resumen(jugador.nivel_de_prueba))
-		if estilo.cacerias.vinculo:_rotulo(estilo.kit.descripcion("vinculo_persecucion"))
-		_rotulo("Las órdenes aprendidas por cacería se equipan automáticamente; requieren Rastreado. Veneno queda para una cacería futura.")
-		var aprendidas: Array[String]=estilo.cacerias.ordenes_aprendidas(jugador.nivel_de_prueba)
+		_rotulo("Las flechas aprendidas se equipan automáticamente. Se pueden usar sin En la mira y aprovechan sus bonos si está disponible." if estilo.estilo=="cazador" else "Las órdenes aprendidas por cacería se equipan automáticamente; requieren Rastreado. Veneno queda para una cacería futura.")
+		var aprendidas: Array[String]=estilo.cacerias.recompensas_aprendidas(jugador.nivel_de_prueba)
 		for ficha: Resource in estilo.kit.definiciones_de_caceria:
 			var id: String=str(ficha.recompensa)
-			if id=="vinculo_persecucion":continue
-			_rotulo("%s · %s"%[estilo.kit.nombres()[id],"Aprendida y equipada" if id in aprendidas else "Cacería: "+str(ficha.titulo)])
+			var estado: String=("Pasiva aprendida" if id in estilo.kit.pasivas_caceria() else "Aprendida y equipada") if id in aprendidas else "Cacería: "+str(ficha.titulo)
+			_rotulo("%s · %s"%[estilo.kit.nombres()[id],estado])
 			if id in aprendidas:_rotulo(estilo.kit.descripcion(id))
 	if estilo.kit.insignia_automatica():_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))
 	if estilo.kit.activas().is_empty() and not estilo is EstiloDelExplorador:_rotulo("Núcleo en prueba. Técnicas de niveles 2 y 4 pendientes de diseño.\n" + estilo.kit.descripcion(estilo.kit.insignia()))

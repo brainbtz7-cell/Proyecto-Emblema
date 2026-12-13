@@ -1,5 +1,7 @@
 # Domador, cacerías especiales y daño del Guerrero · 12/12/2026
 
+**Catálogo compartido · 13/12/2026:** Cazador aprobado e integrado con premios propios; ver CAZADOR_Y_CACERIAS.md. Ambas variantes usan la misma lógica de cacerías/gestor físico, sin convertir Vínculo en Pulso. Recibos nuevos v4 distinguen variante; v2/v3 conservan Domador. Este cambio no modifica cifras/órdenes del Domador. Núcleo 29 y órdenes 38 controles ligeros aprobados; su revisión física sigue pendiente de permiso. Las menciones históricas de abajo a Cazador por definir o abanicos Duelista pendientes quedan sustituidas por las guías vigentes.
+
 ## Ampliación aprobada: tres órdenes y mejora N4 · 12/12/2026
 
 El creador confirmó Escarión → Tambaleo, Krabchio → Ceguera y Desgarracarnes → Sangrado. Las tres órdenes requieren Rastreado y Vínculo; látigo y respuesta son una sola principal, sin respuesta adicional al básico. Veneno queda expresamente reservado para una especie futura. La especie/modelo del compañero sigue pendiente.

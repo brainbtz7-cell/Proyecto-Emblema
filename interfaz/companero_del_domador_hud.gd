@@ -35,7 +35,10 @@ func _process(_delta: float) -> void:
 	visible=jugador!=null and jugador.estilo_de_pelea is EstiloDelExplorador and (interfaz._explorando or interfaz.combate.visible) and not interfaz._en_menu_principal and not interfaz.mapa_abierto and not interfaz._pausa.visible and not interfaz.dialogo.abierto
 	if not visible:return
 	var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
-	texto.text="Compañero\n"+("Vínculo activo · %d órdenes"%c.ordenes_aprendidas(jugador.nivel_de_prueba).size() if c.vinculo else "Uscita especial · 0/1" if c.disponible(jugador.nivel_de_prueba) else "Buscá rastros · Tab")
+	if jugador.estilo_de_pelea.estilo=="cazador":
+		var aprendidas: Array[String]=c.recompensas_aprendidas(jugador.nivel_de_prueba)
+		texto.text="Cazador\n"+("Pulso · %d flechas"%(aprendidas.size()-1) if "pulso_cazador" in aprendidas else "Uscita especial · 0/1" if c.disponible(jugador.nivel_de_prueba) else "Buscá rastros · Tab")
+	else:texto.text="Compañero\n"+("Vínculo activo · %d órdenes"%c.ordenes_aprendidas(jugador.nivel_de_prueba).size() if c.vinculo else "Uscita especial · 0/1" if c.disponible(jugador.nivel_de_prueba) else "Buscá rastros · Tab")
 	var alto := maxf(244,interfaz._notificacion.position.y+interfaz._notificacion.size.y+12) if interfaz._notificacion.visible else 244.0
 	for panel: PanelContainer in [interfaz._companeros_hud,interfaz._narrativos_hud]:
 		if panel.visible:alto=maxf(alto,panel.position.y+panel.size.y+12)
