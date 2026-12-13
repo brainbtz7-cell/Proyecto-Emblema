@@ -30,6 +30,9 @@ func correr() -> void:
 	verificar(interfaz.inventario.secciones.current_tab==6,"abre Habilidades del núcleo propio")
 	jugador.nivel_de_prueba=4
 	var panel: PanelHabilidadesMuro=interfaz.inventario.habilidades_muro
+	panel.actualizar(jugador);panel._elegir("contrarreplica",2);panel._confirmar()
+	panel._elegir("ojo_entrenado",3);panel._confirmar()
+	panel._elegir("corte_precision",4);panel._confirmar()
 	panel.actualizar(jugador);panel._elegir("agilidad",0);panel._confirmar()
 	verificar(jugador.estilo_de_pelea.atributo_nivel_4=="agilidad","atributo N4 usa la confirmación compartida")
 	jugador.pv_actuales=35
@@ -39,7 +42,8 @@ func correr() -> void:
 	for i in 25:await physics_frame
 	jugador=current_scene.get_node("Jugador")
 	verificar(jugador.estilo_de_pelea is EstiloDelPicaro and jugador.pv_actuales==35 and jugador.estilo_de_pelea.atributo_nivel_4=="agilidad","conserva clase, vida y elección al continuar")
-	verificar(not interfaz._texto_experiencia.text.contains("Elegí pasiva"),"no anuncia una elección de pasiva inexistente")
+	verificar(jugador.estilo_de_pelea.elecciones=={"2":"contrarreplica","4":"corte_precision"} and jugador.estilo_de_pelea.pasiva=="ojo_entrenado","continuar conserva las técnicas y pasiva confirmadas")
+	verificar(not interfaz._texto_experiencia.text.contains("Elegí pasiva"),"no anuncia elegir una pasiva ya aprendida")
 	var enemigo: Node3D=load("res://fauna/uscita.tscn").instantiate()
 	var ficha:=FichaRival.new();ficha.nombre="Rival para comprobar Parry";ficha.nivel=4;ficha.salud=80;ficha.agilidad=1;ficha.fuerza=1
 	ficha.patron=["golpe"]

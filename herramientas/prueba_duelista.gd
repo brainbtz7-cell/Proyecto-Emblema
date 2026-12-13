@@ -25,7 +25,7 @@ func correr() -> void:
 	verificar(e.posturas_disponibles(4).is_empty() and not e.equipar_postura("escorpion",4),"sin Posturas de Guerrero")
 	verificar(not e.entrenar("especialista") and not e.equipar("war_spear"),"la clase no cambia ni admite lanza")
 	verificar(not e.elegir_activa("descarga_asedio",2,4) and not e.elegir_pasiva("linea_inmovil",4),"no inventa habilidades de otras clases")
-	verificar(not e.tiene_pasiva_pendiente(3),"no pide elegir una pasiva sin diseño")
+	verificar(e.tiene_pasiva_pendiente(3),"ofrece las pasivas aprobadas desde N3")
 	verificar(e.elegir_atributo("agilidad",4) and not e.elegir_atributo("fuerza",4),"atributo común N4, una elección")
 	var restaurado:=CatalogoDeClases.restaurar(e.a_diccionario())
 	verificar(restaurado is EstiloDelPicaro and restaurado.atributo_nivel_4=="agilidad","restaura tipo propio y atributo")

@@ -1,5 +1,13 @@
 # Estado del frente Godot
 
+## Duelista N2–4 y Guerrero N4 · 13/12/2026
+
+El creador aprobó cuatro alternativas Duelista en N2, dos pasivas N3 y cuatro alternativas N4. Contrarréplica se activa junto con Parry en una principal, tras un Parry exitoso previo; ventana de dos turnos, una respuesta por turno enemigo, daño completo en cerrada y sin gastar Lecturas. Integrado mediante las elecciones/guardado existentes y ayudas con acierto real. Nueva partida muestra Duelista sin el rótulo de núcleo incompleto; las partidas anteriores dejan los nuevos hitos pendientes. Nombres y cifras de ensayo expuestos.
+
+Guerrero N4 documentado: Buey global desde N4, selector en I y cambio gratuito en combate sin casilla; Cólera/Maestría desde el segundo turno consecutivo. Tres técnicas N4 por estilo y atributo de clase en I → Habilidades; estilos aprendidos conservan sus elecciones. Martillo único, Derribo con inmunidades/carga de jefe, Cambio/Réplica condicionados, Compás/Fijar/Quebranto con ataque inmediato. Se conservan daño fijo 3/5, pasivas N3 y Escorpión; sin inventar mejoras de insignia aún abiertas.
+
+435 controles breves aprobados sin errores/advertencias: reglas, elecciones, JSON, HUD y botones reales con actor mínimo, más regresiones de todas las variantes. **Sin aventura, importación costosa, banco estadístico, gráficos o depurador.** La prueba de aventura Duelista quedó actualizada pero no ejecutada; la comprobación física del Domador también sigue pendiente de permiso. No se afirma balance medido ni aprobación visual nueva. Guías [DUELISTA_JUGABLE.md](DUELISTA_JUGABLE.md), [GUERRERO_NIVEL_4.md](GUERRERO_NIVEL_4.md). Siguiente: acordar núcleo y premios de Cazador; después Bombardero/Ilusionista. No implementarlos con reglas inventadas.
+
 ## Tres órdenes y catálogo reutilizable del Domador · 12/12/2026
 
 Confirmados por el creador: Escarión especial enseña Impacto/Tambaleo, Krabchio Ceguera y Desgarracarnes Sangrado. Requieren Rastreado; una principal con látigo y respuesta, sin segundo turno/PV propios. Tambaleo confirma Aturdimiento con un látigo posterior acertado, máximo una acción anulada por pelea, respetando inmunidades y preparaciones no interrumpibles. Veneno queda para una especie futura.

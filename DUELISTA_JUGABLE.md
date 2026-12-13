@@ -1,4 +1,28 @@
-# Pícaro Duelista · Núcleo jugable
+# Pícaro Duelista · Elecciones hasta N4
+
+## Versión vigente · 13/12/2026
+
+El creador aprobó el abanico provisional y la activación conjunta de Contrarréplica con Parry. Sustituye los pendientes N2–4 de los apartados históricos de abajo. Nueva partida → Pícaro → **Duelista**, ya sin «Núcleo en prueba». **I → Habilidades** permite elegir y confirmar una técnica N2, una pasiva N3, una técnica N4 y el +1 a atributo de N4. No se gastan ni ocupan casillas las Guardias. Continuar conserva la clase y las elecciones; los guardados antiguos dejan los nuevos hitos pendientes, sin regalar técnicas.
+
+| Hito | Alternativas de ensayo |
+| --- | --- |
+| N2, una | Contrarréplica; Estocada precisa; Finta de apertura; Corte a contrapié |
+| N3, una | Ojo entrenado; Guardia estudiada |
+| N4, una | Punto débil; Contratiempo; Corte de precisión; Remate de apertura |
+
+**Contrarréplica:** solo se habilita en el turno propio inmediatamente posterior a un Parry exitoso. Una principal activa Parry y una ventana que incluye ese turno y el siguiente. Un nuevo Parry exitoso dentro de la ventana permite una respuesta por turno enemigo. No renueva Parry automáticamente: hay que elegirlo de nuevo en el segundo turno si se busca otra respuesta. Golpe con tirada propia, daño completo incluso en cerrada, sin gastar Lecturas ni obtener otra principal. CD2: activada en T2, vuelve en T5 si también se cumple el requisito. No responde por un 1 automático bajo la convención actual ni contra un rival muerto. Parry por sí solo sigue sin contraataque.
+
+**Técnicas ofensivas:** una tirada, golpe inmediato y una principal. Solo el básico ordinario conserva el factor 0,75 de cerrada; técnicas y respuestas usan el golpe completo indicado en su ayuda. Finta requiere acertar y reduce Defensa hasta el próximo turno propio, sin acumularse ni borrar otras reducciones. Contratiempo activa Parry y Desventaja al siguiente intento rival; no quita su acción.
+
+**Magnitudes provisionales editables** en `nucleo/combate/kit_duelista_prueba.tres`, mediante las propiedades de `kit_duelista.gd`: Estocada +2 Ataque / 1 B; Finta 0,75 B y −1 Defensa; Contrapié 1 B +0,25 B por cambio de Guardia ese turno. Ojo +1 Ataque con al menos dos Lecturas; Guardia estudiada +1 Defensa en cerrada con alguna Lectura. Punto débil 1,25 B +0,25 B con tres Lecturas; Corte de precisión 1 B, penetración 1 e ignora la Desventaja del intento; Remate 1 B +0,50 B en apertura. CD2 para ofensivas N2 y CD3 para N4. Nombres también expuestos en el Inspector. B usa una sola vez el factor común de nivel.
+
+Se conserva la calibración posterior del arma: **d6 +4 fijo + modificador de Agilidad**, precisión +4; vida 16/+8, Parry +4, Lecturas hasta tres. Las tablas antiguas con fijo +7 son antecedentes, no validación del balance nuevo. No se alteraron el piso de Uscita, las fichas rivales o Serrabeak. Las mejoras automáticas adicionales de Parry y N5+ aún requieren diseño.
+
+**Verificación de esta entrega:** 57 comprobaciones nuevas de reglas, 34 del núcleo y 15 de controles compartidos con Guerrero; regresiones enumeradas en GUERRERO_NIVEL_4.md. Pasaron sin errores/advertencias, con perfil temporal y sin ventanas. La prueba de aventura `prueba_duelista_integrado.gd` quedó actualizada para aprender/cargar las elecciones, pero **no se ejecutó** en este pase: cargar la aventura, importar o simular masivamente requiere permiso. No se afirma revisión visual ni balance estadístico nuevo. Registros en `Codex/DuelistaN420261213`.
+
+## Antecedentes · núcleo del 08/12
+
+Los apartados siguientes conservan lo medido y pendiente en esa fecha; ceden ante la versión vigente y las decisiones posteriores.
 
 ## Alcance · 08/12/2026
 

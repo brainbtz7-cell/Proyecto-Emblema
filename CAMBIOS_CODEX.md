@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Duelista hasta N4 y Guerrero N4 · 13/12/2026
+
+Kit Duelista provisional aprobado: elecciones N2/N3/N4, Contrarréplica conjunta con Parry y condición previa, Guardias/Lecturas persistentes solo en combate, ayudas y nombres editables. Guerrero suma Buey global y selector de combate, técnicas N4 documentadas por estilo, atributo y persistencia compatibles. Inventario/HUD reutilizados, sin escenas o modelos nuevos. Las posturas no ocupan activas y los refuerzos ofensivos golpean en la misma principal.
+
+435 controles breves sin fallos ni errores/advertencias finales: nuevas reglas, paneles reales con actor mínimo, guardado JSON y regresiones de Guerrero/Pícaro/Clérigo/Domador. Sin cargar aventura, importar, simular masivamente o abrir gráficos/depurador. Prueba integrada de Duelista actualizada y pendiente de permiso, junto con cacerías físicas del Domador. Balance nuevo no declarado medido. Guías DUELISTA_JUGABLE.md y GUERRERO_NIVEL_4.md; siguiente diseño Cazador. Recursos/documentación originales, partida habitual y remoto conservados.
+
 ## Salto sin efecto sonoro · 12/12/2026
 
 Por pedido del creador, retiradas las llamadas de audio del salto y doble salto en `jugador/figura.gd`, compartidas por el protagonista actual. Animación, impulsos, aterrizaje, pasos y ambiente conservados. Documentado en LEEME. Compilación/menú habitual y recorrido de movimiento/cámara/agua correctos; salto simple 1,57 m y doble salto 2,91 m, con apoyo final. Ensayo base de encargos `ENCARGO_V2_FINAL: true`; conserva el aviso histórico QA-03 de cuatro instancias ObjectDB al cerrar, sin errores de scripts/recursos. Evidencia en `Codex/SaltoSinSonido20261212`; perfiles temporales, sin debugger visible ni partida personal modificada.

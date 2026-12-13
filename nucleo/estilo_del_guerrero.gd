@@ -17,6 +17,8 @@ var _aprendidos: Array[String] = ["especialista"]
 var _confirmados: Array[String] = []
 var _tecnica_heredada := ""
 var _postura := "escorpion"
+var _tecnicas_n4 := {"especialista":"","barbaro":""}
+var _atributo_n4 := ""
 
 func _init(estilo_inicial := "especialista") -> void:
 	if ESTILOS.has(estilo_inicial):
@@ -25,7 +27,7 @@ func _init(estilo_inicial := "especialista") -> void:
 		_aprendidos=[_estilo]
 
 ## Registro separado de las técnicas. Agregar aquí posturas al implementar sus efectos.
-const POSTURAS := {"escorpion": {"nombre": "Postura Escorpión", "nivel": 2}}
+const POSTURAS := {"escorpion": {"nombre": "Postura Escorpión", "nivel": 2},"buey":{"nombre":"Postura Buey","nivel":4}}
 
 func posturas_disponibles(nivel: int) -> Array[String]:
 	var disponibles: Array[String] = []
@@ -90,8 +92,18 @@ func entrenar(estilo_nuevo: String) -> bool:
 		_arma = INICIALES[_estilo]
 	return true
 
+func tecnica_n4() -> String:return str(_tecnicas_n4[_estilo])
+func atributo_n4() -> String:return _atributo_n4
+func elegir_tecnica_n4(id: String, nivel: int) -> bool:
+	if nivel<4 or not tecnica_n4().is_empty() or id not in KitGuerrero.ALTERNATIVAS_N4[_estilo]:return false
+	_tecnicas_n4[_estilo]=id
+	return true
+func elegir_atributo_n4(id: String, nivel: int) -> bool:
+	if nivel<4 or not _atributo_n4.is_empty() or id not in ["fuerza","agilidad","arcana","resonancia","elocuencia"]:return false
+	_atributo_n4=id
+	return true
 func a_diccionario() -> Dictionary:
-	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "postura": _postura, "tecnicas": _tecnicas.duplicate(), "pasivas": _pasivas.duplicate(),"aprendidos":_aprendidos.duplicate(),"confirmados":_confirmados.duplicate(),"tecnica_heredada":_tecnica_heredada}
+	return {"clase": CLASE, "estilo": _estilo, "arma": _arma, "postura": _postura, "tecnicas": _tecnicas.duplicate(), "pasivas": _pasivas.duplicate(),"aprendidos":_aprendidos.duplicate(),"confirmados":_confirmados.duplicate(),"tecnica_heredada":_tecnica_heredada,"tecnicas_n4":_tecnicas_n4.duplicate(),"atributo_n4":_atributo_n4}
 
 func restaurar(datos: Dictionary) -> void:
 	_estilo = "especialista"
@@ -101,6 +113,8 @@ func restaurar(datos: Dictionary) -> void:
 	_aprendidos = ["especialista"]
 	_confirmados = []
 	_tecnica_heredada = ""
+	_tecnicas_n4={"especialista":"","barbaro":""}
+	_atributo_n4=""
 	_postura = str(datos.get("postura", "escorpion"))
 	if not POSTURAS.has(_postura): _postura = "escorpion"
 	if datos.get("clase", CLASE) != CLASE:
@@ -148,6 +162,12 @@ func restaurar(datos: Dictionary) -> void:
 			var id: Variant = pasivas.get(estilo_id, "")
 			if id is String and id in PasivasGuerrero.ALTERNATIVAS[estilo_id]:
 				_pasivas[estilo_id] = id
+	var nivel_cuatro: Variant=datos.get("tecnicas_n4",{})
+	if nivel_cuatro is Dictionary:
+		for estilo_id: String in _tecnicas_n4:
+			var id: String=str(nivel_cuatro.get(estilo_id,""))
+			if id in KitGuerrero.ALTERNATIVAS_N4[estilo_id]:_tecnicas_n4[estilo_id]=id
+	elegir_atributo_n4(str(datos.get("atributo_n4","")),4)
 
 
 ## Una elección por estilo; sustituirla se reserva al sistema de respec.
@@ -191,3 +211,10 @@ func aplicar_al_duelo(datos: Dictionary, nivel := 2) -> void:
 	datos.player["postura"] = postura_equipada(nivel)
 	if nivel >= 2 and (tecnica_confirmada(_estilo) or _tecnica_heredada == _estilo):
 		datos.player.abilities.append(kit.habilidad(_tecnicas[_estilo], 2))
+	if nivel>=4 and not tecnica_n4().is_empty():datos.player.abilities.append(kit.habilidad(tecnica_n4(),3))
+	# Aplicar dos veces sobre la misma definición no duplica el atributo elegido.
+	var bonos: Array=datos.player.get("permanentBonuses",[])
+	for i in range(bonos.size()-1,-1,-1):
+		if bonos[i].get("id","")=="atributo_guerrero_n4":bonos.remove_at(i)
+	if nivel>=4 and not _atributo_n4.is_empty():bonos.append({"id":"atributo_guerrero_n4","attribute":_atributo_n4,"amount":1})
+	datos.player["permanentBonuses"]=bonos

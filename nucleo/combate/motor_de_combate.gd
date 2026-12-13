@@ -26,6 +26,15 @@ class Combatiente extends RefCounted:
 	var desventaja_siguiente := false
 	var ceguera_siguiente := false
 	var postura := false
+	var postura_actual := ""
+	var buey_base_consumida := false
+	var buey_ultimo_turno_rival := -1
+	var respuesta_buey := false
+	var bono_martillo := 0
+	var unicos_usados: Dictionary = {}
+	var ultimo_dano_rival_en := -2
+	var sin_guardia_hasta := 0
+	var quebranto_hasta := 0
 	var turnos_en_postura := 0
 	var cambio_postura := false
 	var herida := false
@@ -60,10 +69,12 @@ class Combatiente extends RefCounted:
 		if CombateAsedio.corresponde(self):
 			asedio=CombateAsedio.new()
 			asedio.maximo=maxi(1,int(datos.level))
-		if CombateDuelista.corresponde(self):duelista=CombateDuelista.new()
+		if CombateDuelista.corresponde(self):duelista=CombateDuelista.new(datos)
 		if CombateAsesino.corresponde(self):asesino=CombateAsesino.new()
 		if CombateDomador.corresponde(self):domador=CombateDomador.new()
-		postura = int(datos.level) >= 2 and datos.get("postura", "") == "escorpion"
+		var id_postura:=str(datos.get("postura",""))
+		if datos.get("class","")=="Guerrero" and id_postura in EstiloDelGuerrero.POSTURAS and int(datos.level)>=int(EstiloDelGuerrero.POSTURAS[id_postura].nivel):postura_actual=id_postura
+		postura = postura_actual=="escorpion"
 
 	func atributo(nombre: String) -> int:
 		var valor := int(datos.attributes.get(nombre, 0))
@@ -97,7 +108,9 @@ class Combatiente extends RefCounted:
 	func defensa() -> int:
 		var reduccion:=0
 		for valor: int in reducciones_defensa.values():reduccion+=valor
-		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia + defensa_pasiva() + int(datos.get("defensa_escudo",0)) - debilidad_defensa - reduccion + (muro.defensa(self) if muro != null else 0) + (asedio.bono_defensa() if asedio!=null else 0) + (duelista.bono_defensa() if duelista!=null else 0)
+		var kit_guerrero: KitGuerrero=preload("res://nucleo/combate/kit_guerrero_prueba.tres")
+		var defensa_buey:=kit_guerrero.defensa_buey if postura_actual=="buey" and datos.get("variant")=="Bárbaro" else 0
+		return int(datos.defenseBase) + entrenamiento() + armadura() + guardia + defensa_pasiva() + bono_martillo + defensa_buey + int(datos.get("defensa_escudo",0)) - debilidad_defensa - reduccion + (muro.defensa(self) if muro != null else 0) + (asedio.bono_defensa() if asedio!=null else 0) + (duelista.bono_defensa() if duelista!=null else 0)
 
 	func tiene_pasiva(id: String) -> bool:
 		if int(datos.level) < 3 or datos.get("variant") not in ["Bárbaro","Especialista"]:
@@ -134,9 +147,10 @@ class Combatiente extends RefCounted:
 	func iniciar_turno() -> void:
 		turno += 1
 		guardia = 0
+		bono_martillo=0
 		guardia_de_asta = false
 		cambio_postura = false
-		if postura:
+		if not postura_actual.is_empty():
 			turnos_en_postura += 1
 		preparaciones_usadas = 0
 		if muro != null:muro.iniciar_turno(self)
@@ -198,6 +212,9 @@ func _iniciar_turno(propio: bool) -> void:
 	var guardia_previa := actor.guardia
 	var respuesta_previa := actor.muro.respuesta if actor.muro != null else 0.0
 	actor.iniciar_turno()
+	if not propio and rival.turno>rival.quebranto_hasta:rival.reducciones_defensa.erase("quebranto_asta")
+	if propio and jugador.duelista!=null and jugador.duelista.finta_hasta<=jugador.turno:
+		rival.reducciones_defensa.erase("finta_duelista")
 	if propio and jugador.asedio!=null:jugador.asedio.al_iniciar_turno(self)
 	# Muro decide antes de la iniciativa rival; su acción ordinaria sigue ocurriendo después.
 	if propio and _muro_rival_primero:
@@ -227,6 +244,9 @@ func puede_preparar(casilla: int) -> bool:
 		return false
 	if jugador.espera(casilla) > 0 or jugador.preparados.has(casilla):
 		return false
+	if jugador.unicos_usados.has(opcion.id):return false
+	if opcion.id=="cambio_presa" and not jugador.cambio_postura:return false
+	if opcion.id=="replica_salvaje" and jugador.ultimo_dano_rival_en!=jugador.turno-1:return false
 	if jugador.asesino!=null:return not jugador.asesino.camuflado
 	return reglas.combinar_preparaciones or jugador.preparados.is_empty()
 
@@ -242,6 +262,8 @@ func preparar(casilla: int) -> bool:
 		cambiado.emit()
 		return true
 	jugador.preparados[casilla] = opcion.get("nextBasic", {}).duplicate()
+	if opcion.get("unico_por_combate",false):jugador.unicos_usados[opcion.id]=true
+	if opcion.id=="martillo_manada":jugador.bono_martillo=kit.defensa_martillo
 	if opcion.id == "furia_encadenada":
 		jugador.cadena_activa = true
 		jugador.cadena_aciertos = 0
@@ -259,10 +281,11 @@ func puede_usar(casilla: int) -> bool:
 	if jugador.muro != null:return jugador.muro.puede(jugador,opcion)
 	if jugador.asedio!=null:return jugador.asedio.puede(jugador,opcion)
 	if jugador.domador!=null:return jugador.domador.puede(jugador,opcion)
+	if jugador.duelista!=null:return jugador.duelista.puede(str(opcion.id))
 	if opcion.actionType == "preparation":
 		return puede_preparar(casilla)
 	if opcion.actionType == "posture":
-		return false # Las posturas se equipan fuera de la pelea, nunca son acciones.
+		return false # Las posturas son modos equipados; su cambio gratuito usa un control separado.
 	if opcion.actionType == "heal":
 		return jugador.pv < int(jugador.datos.hpMax)
 	return true
@@ -272,6 +295,19 @@ func usar(casilla: int) -> bool:
 	if not puede_usar(casilla):
 		return false
 	var opcion := jugador.habilidad(casilla)
+	if jugador.duelista!=null:
+		fase=Fase.RESOLVIENDO
+		_siguiente_jugador=false
+		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
+		if opcion.actionType=="defend":
+			jugador.duelista.preparar(str(opcion.id))
+			if opcion.id=="contratiempo":rival.desventaja_siguiente=true
+			ultimo_mensaje=str(opcion.label)+" · Parry activo"
+			historial.append({"propio":true,"dano":0,"resultado":"Efecto","evento":str(opcion.label),"tipo":"proteccion"})
+		else:
+			_resolver_ataque(jugador,rival,false,{"habilidad_duelista":str(opcion.id),"factor":jugador.duelista.factor(str(opcion.id)),"evento":str(opcion.label)})
+		cambiado.emit()
+		return true
 	if jugador.asesino!=null:
 		if opcion.id=="camuflaje":return preparar(casilla)
 		fase=Fase.RESOLVIENDO
@@ -348,6 +384,11 @@ func estados(actor: Combatiente) -> String:
 	if actor.postura:
 		var estado := "Cólera" if actor.datos.get("variant") == "Bárbaro" else "Maestría"
 		lista.append("Escorpión" + (" · " + estado if actor.turnos_en_postura >= 2 else ""))
+	if actor.postura_actual=="buey":lista.append("Buey"+(" · "+("Cólera" if actor.datos.get("variant")=="Bárbaro" else "Maestría") if actor.turnos_en_postura>=2 else ""))
+	if actor.bono_martillo>0:lista.append("Martillo · Defensa +%d"%actor.bono_martillo)
+	if actor.preparado("critical")>0:lista.append("Siguiente básico · crítico y Derribo")
+	if actor==rival and rival.turno<=rival.sin_guardia_hasta and rival.sin_guardia_hasta>0:lista.append("No puede cubrirse el próximo turno")
+	if actor.reducciones_defensa.has("quebranto_asta"):lista.append("Quebranto · Defensa −%d"%actor.reducciones_defensa["quebranto_asta"])
 	if actor.cadena_activa:
 		lista.append("Furia · %d/2" % actor.cadena_aciertos)
 	if actor.tiene_pasiva("furia_ascendente"):
@@ -441,6 +482,8 @@ func intencion_rival() -> String:
 		return "Atacar"
 	var indice := rival.turno if fase == Fase.JUGADOR else maxi(0, rival.turno - 1)
 	var id: String = str(patron[indice % patron.size()])
+	var proximo_turno:=rival.turno+1 if fase==Fase.JUGADOR else rival.turno
+	if id=="guardia" and proximo_turno<=rival.sin_guardia_hasta:id="golpe"
 	return str({"guardia":"Cubrirse", "carga":"Preparar embestida", "embestida":"Embestir"}.get(id, "Atacar"))
 
 func avanzar() -> bool:
@@ -494,14 +537,20 @@ func _ajustes_ataque(atacante: Combatiente, defensor: Combatiente, basico := tru
 			penetracion += atacante.pasivas.penetracion_presion
 		if atacante.tiene_pasiva("linea_inmovil") and atacante.linea_lista:
 			bono_ataque += atacante.pasivas.ataque_linea
+		if atacante.preparado("ignoreDisadvantage")+int(extra.get("ignoreDisadvantage",0))>0:desventaja=0
 	if atacante.asesino!=null and atacante.asesino.camuflado:
 		ventaja+=1
+	if atacante.duelista!=null:
+		var tecnica:=atacante.duelista.ajustes(str(extra.get("habilidad_duelista","")))
+		bono_ataque+=int(tecnica.attackBonus)
+		penetracion+=int(tecnica.penetration)
+		if tecnica.ignorar_desventaja:desventaja=0
 	penetracion = mini(penetracion,defensor.armadura())
 	var quitar_guardia := defensor.guardia if basico and (atacante.preparado("breakGuard")+int(extra.get("breakGuard",0)))>0 else 0
 	return {"ventaja":ventaja,"desventaja":desventaja,"penetracion":penetracion,"ataque":atacante.ataque()+bono_ataque,"defensa":defensor.defensa()-quitar_guardia-penetracion,"bono_dano":bono_dano}
 
 func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := true, efecto := {}) -> void:
-	var ajustes := _ajustes_ataque(atacante,defensor,basico)
+	var ajustes := _ajustes_ataque(atacante,defensor,basico,efecto)
 	ajustes.ataque += int(efecto.get("bono_ataque",0))
 	atacante.desventaja_siguiente = false
 	atacante.ceguera_siguiente = false
@@ -522,13 +571,18 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 	var ataque := ofensivo + int(ajustes.ataque)
 	var defensa := defensivo + int(ajustes.defensa) + defensa_magica
 	var garantizado := encuentro!=null and atacante==jugador and encuentro.inmovilizado
-	var critico := reglas.veinte_critico and ofensivo == 20
+	var critico_preparado:=basico and atacante.preparado("critical")>0
+	var critico := (reglas.veinte_critico and ofensivo == 20) or critico_preparado
 	var impacto := ataque > defensa if reglas.empate_para_defensor else ataque >= defensa
 	if critico:
 		impacto = true
 	if reglas.uno_falla and ofensivo == 1:
 		impacto = false
 		critico = false
+	if critico_preparado:
+		impacto=true
+		critico=true
+	if efecto.get("impacto_asegurado",false):impacto=true
 	if encuentro!=null and atacante==jugador and encuentro.obstruye(magico):
 		impacto=false
 		critico=false
@@ -558,6 +612,11 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 				defensor.herida = false
 				defensor.sangrado_restante = kit.duracion_sangrado
 				defensor.sangrado_dano=0
+		if basico and atacante.preparado("denyGuard")>0:defensor.sin_guardia_hasta=defensor.turno+1
+		if basico and atacante.preparado("quebranto")>0:
+			defensor.reducciones_defensa["quebranto_asta"]=kit.reduccion_quebranto
+			defensor.quebranto_hasta=defensor.turno+kit.duracion_quebranto
+		if basico and atacante.preparado("derribo")>0 and not "derribo" in defensor.datos.get("inmunidades",[]) and not "aturdimiento" in defensor.datos.get("inmunidades",[]) and not (encuentro!=null and defensor==rival and encuentro.no_interrumpible()):defensor.acciones_anuladas=maxi(1,defensor.acciones_anuladas)
 	else:
 		if defensor.guardia_de_asta:
 			defensor.ventaja_siguiente = true
@@ -584,14 +643,22 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		historial.back()["efectos_estado"]=estados_aplicados
 		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
 	if atacante==jugador and atacante.domador!=null:atacante.domador.despues_ataque(self,impacto,dano,str(efecto.get("habilidad_domador","")))
+	if impacto and atacante.duelista!=null and efecto.get("habilidad_duelista","")=="finta_apertura":
+		defensor.reducciones_defensa["finta_duelista"]=atacante.duelista.kit.reduccion_finta
+		atacante.duelista.finta_hasta=atacante.turno+1
 	if encuentro!=null and defensor==rival and encuentro.no_interrumpible():
 		rival.acciones_anuladas=0
 		rival.concentrado=encuentro.accion_siguiente()==int(encuentro.reglas.periodo)
 	_comprobar_final()
+	if defensor.respuesta_buey:
+		defensor.respuesta_buey=false
+		if not terminado() and not efecto.get("es_respuesta",false):_resolver_ataque(defensor,atacante,false,{"evento":"Respuesta de Buey","es_respuesta":true,"factor":kit.factor_respuesta_buey,"impacto_asegurado":kit.respuesta_buey_certera})
 	if defensor.asesino!=null:defensor.asesino.consumir_proteccion(defensor)
 	if defensor.duelista!=null and defensor.duelista.recibir(not impacto,ofensivo):
 		ultimo_mensaje="Parry exitoso · Lecturas %d/%d"%[defensor.duelista.lecturas,defensor.duelista.kit.maximo_lecturas]
 		historial.back()["parry_exitoso"]=true
+		if not terminado() and not efecto.get("es_respuesta",false) and defensor.duelista.responder(atacante.turno):
+			_resolver_ataque(defensor,atacante,false,{"evento":"Contrarréplica","es_respuesta":true})
 	if defensor.asedio!=null:defensor.asedio.recibir(impacto)
 	if defensor.muro != null:
 		if magico:defensor.muro.defensa_magica = 0
@@ -610,9 +677,11 @@ func probabilidad_acierto(casilla := 0, coste_previo := -1) -> float:
 		if tipo in ["heal","defend","posture"]:return -1
 		basico = tipo == "preparation"
 		if basico and not jugador.preparados.has(casilla):extra = opcion.get("nextBasic",{})
+		if jugador.duelista!=null:extra={"habilidad_duelista":str(opcion.id)}
 	if encuentro!=null:
 		if encuentro.inmovilizado:return 100.0
 		if encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return 0.0
+	if basico and jugador.preparado("critical")+int(extra.get("critical",0))>0:return 100.0
 	var ajustes := _ajustes_ataque(jugador,rival,basico,extra)
 	if jugador.asedio!=null and casilla>0:
 		var gasto:=coste_previo if coste_previo>=0 else jugador.asedio.coste(jugador.habilidad(casilla))
@@ -657,6 +726,19 @@ func cambiar_guardia_duelo(destino: String) -> bool:
 	cambiado.emit()
 	return true
 
+func cambiar_postura(destino: String) -> bool:
+	if fase!=Fase.JUGADOR or jugador.datos.get("class","")!="Guerrero" or jugador.cambio_postura or destino==jugador.postura_actual:return false
+	if not EstiloDelGuerrero.POSTURAS.has(destino) or int(jugador.datos.level)<int(EstiloDelGuerrero.POSTURAS[destino].nivel):return false
+	jugador.postura_actual=destino
+	jugador.postura=destino=="escorpion"
+	jugador.turnos_en_postura=1
+	jugador.cambio_postura=true
+	jugador.buey_base_consumida=false
+	jugador.buey_ultimo_turno_rival=-1
+	ultimo_mensaje=estados(jugador)
+	cambiado.emit()
+	return true
+
 func seleccionar_coste(casilla: int, coste: int) -> bool:
 	if fase!=Fase.JUGADOR or jugador.asedio==null:return false
 	var opcion:=jugador.habilidad(casilla)
@@ -676,10 +758,21 @@ func puede_elegir_coste(casilla: int) -> bool:
 
 func _aplicar_dano(atacante: Combatiente, defensor: Combatiente, dano: int, magico: bool, aplicar_ritmo := true) -> Dictionary:
 	if atacante==jugador and aplicar_ritmo:dano=roundi(dano*factor_de_ritmo())
+	if dano>0 and defensor.postura_actual=="buey":
+		if defensor.datos.get("variant")=="Bárbaro" and defensor.turnos_en_postura>=2:dano=maxi(0,roundi(dano*(1.0-kit.resistencia_buey)))
+		elif defensor.datos.get("variant")=="Especialista":
+			if defensor.turnos_en_postura>=2 and defensor.buey_ultimo_turno_rival!=atacante.turno:
+				defensor.buey_ultimo_turno_rival=atacante.turno
+				dano=maxi(0,dano-kit.mitigacion_maestria)
+				defensor.respuesta_buey=true
+			elif defensor.turnos_en_postura<2 and not defensor.buey_base_consumida:
+				defensor.buey_base_consumida=true
+				dano=maxi(0,dano-kit.mitigacion_buey)
 	var absorbido:=defensor.asedio.absorber(dano) if defensor.asedio!=null else 0
 	var real:=maxi(0,dano-absorbido)
 	var efectivo:=mini(defensor.pv,real)
 	defensor.pv=maxi(0,defensor.pv-real)
+	if real>0:defensor.ultimo_dano_rival_en=defensor.turno
 	_activar_piel(defensor)
 	if magico and atacante.asedio!=null:atacante.asedio.robar_vida(atacante,efectivo)
 	return {"dano":real,"efectivo":efectivo,"absorbido":absorbido}

@@ -8,6 +8,7 @@ var _aviso: Label
 var _pendiente := ""
 var _hito := 0
 var _cancelar_boton: Button
+var _estilo_guerrero := ""
 
 func _ready() -> void:
 	_lista = VBoxContainer.new()
@@ -34,7 +35,9 @@ func actualizar(jugador: Node3D) -> void:
 	for hijo in _lista.get_children():
 		_lista.remove_child(hijo)
 		hijo.queue_free()
-	if not jugador.estilo_de_pelea is EstiloConHitos:return
+	if not jugador.estilo_de_pelea is EstiloConHitos:
+		_actualizar_guerrero(jugador)
+		return
 	var estilo: EstiloConHitos = jugador.estilo_de_pelea
 	_rotulo("%s · %s · Nivel %d\nInsignia permanente: %s." % [estilo.clase,estilo.nombre_estilo(),jugador.nivel_de_prueba,estilo.kit.nombres()[estilo.kit.insignia()]])
 	if estilo is EstiloDelExplorador:
@@ -68,6 +71,31 @@ func actualizar(jugador: Node3D) -> void:
 		boton.pressed.connect(_elegir.bind(id,0))
 		fila.add_child(boton)
 
+func _actualizar_guerrero(jugador: Node3D) -> void:
+	var estilo: EstiloDelGuerrero=jugador.estilo_de_pelea
+	_estilo_guerrero=estilo.estilo
+	var kit: KitGuerrero=preload("res://nucleo/combate/kit_guerrero_prueba.tres")
+	_rotulo("Guerrero · %s · Nivel %d\nLas técnicas N2 se eligen con el instructor; las pasivas N3 conservan su pestaña. Buey se equipa en Posturas desde N4."%[estilo.nombre_estilo(),jugador.nivel_de_prueba])
+	_rotulo("Nivel 4 · "+(estilo.nombre_tecnica(estilo.tecnica_n4()) if not estilo.tecnica_n4().is_empty() else "Elegí una técnica" if jugador.nivel_de_prueba>=4 else "Bloqueado"))
+	for id: String in KitGuerrero.ALTERNATIVAS_N4[estilo.estilo]:
+		_opcion_guerrero(id,4,estilo.nombre_tecnica(id),kit.descripcion(id),jugador.nivel_de_prueba<4 or not estilo.tecnica_n4().is_empty())
+	_rotulo("Nivel 4 · +1 a un atributo para la clase"+(" · "+estilo.atributo_n4().capitalize() if not estilo.atributo_n4().is_empty() else ""))
+	for id: String in ["fuerza","agilidad","arcana","resonancia","elocuencia"]:
+		_opcion_guerrero(id,0,id.capitalize(),"+1 a "+id.capitalize(),jugador.nivel_de_prueba<4 or not estilo.atributo_n4().is_empty())
+
+func _opcion_guerrero(id: String,hito: int,nombre: String,descripcion: String,bloqueada: bool) -> void:
+	var boton:=preload("res://interfaz/boton_con_ayuda.gd").new()
+	boton.text=nombre
+	boton.tooltip_text=descripcion
+	boton.disabled=bloqueada
+	boton.pressed.connect(func() -> void:
+		_pendiente=id
+		_hito=hito
+		_aviso.text=descripcion+"\n¿Confirmás esta elección? No se sustituye en esta versión."
+		_confirmacion.show()
+		_cancelar_boton.grab_focus())
+	_lista.add_child(boton)
+
 func _rotulo(texto: String) -> void:
 	var rotulo := Label.new()
 	rotulo.text = texto
@@ -98,6 +126,17 @@ func _cancelar() -> void:
 
 func _confirmar() -> void:
 	if not is_visible_in_tree() or not is_instance_valid(_jugador) or _pendiente.is_empty() or get_node("/root/Interfaz").combate.visible:return
+	if not _jugador.estilo_de_pelea is EstiloConHitos:
+		var guerrero: EstiloDelGuerrero=_jugador.estilo_de_pelea
+		if guerrero.estilo!=_estilo_guerrero:
+			actualizar(_jugador)
+			return
+		var aceptada:=guerrero.elegir_tecnica_n4(_pendiente,_jugador.nivel_de_prueba) if _hito==4 else guerrero.elegir_atributo_n4(_pendiente,_jugador.nivel_de_prueba)
+		if aceptada:
+			get_node("/root/Guardado").solicitar_guardado()
+			aprendida.emit()
+		else:actualizar(_jugador)
+		return
 	var estilo: EstiloConHitos = _jugador.estilo_de_pelea
 	var elegida := estilo.elegir_pasiva(_pendiente,_jugador.nivel_de_prueba) if _hito == 3 else estilo.elegir_atributo(_pendiente,_jugador.nivel_de_prueba) if _hito == 0 else estilo.elegir_activa(_pendiente,_hito,_jugador.nivel_de_prueba)
 	if elegida:

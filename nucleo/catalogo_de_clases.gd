@@ -11,7 +11,7 @@ const CLASES := {
 		"asedio":{"nombre":"Asedio","descripcion":"Vara y escudo. Aura automática desde el inicio de la pelea; acumula cargas y decide entre conservar sus bonos o gastarlas en magia, barreras y curación."},
 	},
 	"Pícaro": {
-		"duelista":{"nombre":"Duelista · Núcleo en prueba","descripcion":"Espada corta y daga. Parry permite aprender del rival; sus Lecturas mejoran la Guardia cerrada o la de apertura. Núcleo jugable: habilidades y pasivas de niveles 2–4 todavía pendientes de diseño."},
+		"duelista":{"nombre":"Duelista","descripcion":"Espada corta y daga. Parry y Lecturas, Guardias gratuitas y Contrarréplica condicional. Elegí técnicas y pasiva hasta nivel 4 en I → Habilidades."},
 		"asesino":{"nombre":"Asesino","descripcion":"Dos dagas y Agilidad. Camuflaje gratuito antes del ataque, artimañas, Veneno, Sangrado y Ceguera. Elegí técnicas y pasiva en I → Habilidades; kit implementado hasta nivel 4."},
 	},
 	"Explorador": {

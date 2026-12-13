@@ -204,7 +204,7 @@ func actualizar(jugador: Node3D) -> void:
 	var con_hitos := estilo is EstiloConHitos
 	secciones.set_tab_hidden(2,con_hitos)
 	secciones.set_tab_hidden(5,con_hitos)
-	secciones.set_tab_hidden(6,not con_hitos)
+	secciones.set_tab_hidden(6,false)
 	ayuda_armas.text = "Clase fija: %s · %s" % [estilo.clase,(estilo.nombre_de_arma(estilo.arma)+". Técnicas en Habilidades.") if con_hitos else "Aprendé estilos y elegí sus técnicas con un instructor."]
 	posturas.clear()
 	for id: String in estilo.posturas_disponibles(jugador.nivel_de_prueba):
@@ -212,7 +212,7 @@ func actualizar(jugador: Node3D) -> void:
 		posturas.set_item_metadata(posturas.item_count - 1, id)
 		if id == estilo.postura_equipada(jugador.nivel_de_prueba): posturas.select(posturas.item_count - 1)
 	posturas.disabled = posturas.item_count < 2
-	descripcion_postura.text = preload("res://nucleo/combate/kit_guerrero_prueba.tres").descripcion("escorpion") if posturas.item_count > 0 else "Las posturas se desbloquean a partir del nivel 2."
+	descripcion_postura.text = preload("res://nucleo/combate/kit_guerrero_prueba.tres").descripcion(estilo.postura_equipada(jugador.nivel_de_prueba)) if posturas.item_count > 0 else "Las posturas se desbloquean a partir del nivel 2."
 	var contenido := "[b]%s · Nivel %d · Defensa por armadura +%d[/b]\nEstilo: %s · Arma: %s\n" % [estilo.clase,jugador.nivel_de_prueba, equipo.defensa_total(), estilo.nombre_estilo(), estilo.nombre_de_arma(estilo.arma)]
 	contenido += "[b]Objetos de misión[/b]"
 	var hay_objetos := false
@@ -226,8 +226,8 @@ func actualizar(jugador: Node3D) -> void:
 	contenido += "\nFichas Anómalas: %d" % FaunaAnomala.fichas
 	texto.text = contenido
 	_actualizar_seleccion()
-	if con_hitos:habilidades_muro.actualizar(jugador)
-	else:pasivas.actualizar(jugador)
+	habilidades_muro.actualizar(jugador)
+	if not con_hitos:pasivas.actualizar(jugador)
 	secciones.set_tab_title(2,"Pasivas · Elegir" if estilo.tiene_pasiva_pendiente(jugador.nivel_de_prueba) else "Pasivas")
 	_actualizar_armas()
 	consumibles.actualizar(jugador)
