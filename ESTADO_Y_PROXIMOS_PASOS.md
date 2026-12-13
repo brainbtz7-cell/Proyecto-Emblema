@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Menú de la cueva · 13/12/2026
+
+El creador sustituyó la propuesta de costa por la cueva sumergida de La Voz: exterior frontal y relampagueo tenue interior. Primera versión original integrada en el menú habitual mediante diorama 3D independiente: túnel/roca, reflejos lentos, sedimento y luz local irregular, cámara frontal con paralaje suave. Controles al costado, foco/cursor animados, parámetros editables y coste acotado (648 px, 30 fps, sin sombras/aventura). Se conservan navegación, ocho variantes y partidas; no se añade un prólogo ni se cambia el canon.
+
+45 comprobaciones ligeras aprobadas sin errores/advertencias, sin renderizar, capturar, abrir juego/editor/depurador o cargar aventura. Apariencia en pantalla todavía no revisada. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md). El pedido paralelo de instancias de combate **sigue pendiente de definir cierre de ronda frente a turno individual y resolución de bajas/pasivos**. No se interpreta el cambio de fondo como aprobación de las reglas propuestas; motor/daños permanecen iguales. Siguiente: resolver esas decisiones antes de modificar la temporización. Pruebas gráficas o pesadas siguen requiriendo permiso.
+
 ## Cazador integrado · 13/12/2026
 
 El creador aprobó e indicó implementar el kit propuesto: arco/Agilidad, Disparo de Acecho inmediato +2 Ataque, En la mira para el próximo intento (+1 Ataque); Uscita enseña Pulso (+25 %), Escarión Perforante, Krabchio Repliegue y Desgarracarnes Sangrado. Incorporado a Nueva partida → Explorador → Cazador y a la aventura normal; ocho variantes. Técnicas disponibles sin marca, una principal por turno, premios de cuatro especiales únicos sin EXP de clase. Valores/nombres editables, inventario/Diario/HUD y arco original con animación propia. No se modifican cuerpo aprobado, mapas, fichas especiales, misiones o cifras de las clases previas.

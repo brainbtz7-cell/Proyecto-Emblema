@@ -1,0 +1,35 @@
+# Menú · Cueva sumergida de La Voz · 13/12/2026
+
+## Dirección del creador
+
+Sustituye la propuesta anterior de costa/Junco: el fondo debe centrarse en la cueva sumergida del encuentro con La Voz, vista **desde fuera y de frente**, con relampagueo interior tenue que sugiera una presencia sobrenatural. Maestro v66, 9.2, vincula la cueva con la visión del origen Klaimyr. Este fondo no implementa ese prólogo ni modifica el encuentro narrativo, la Gruta, el Bastión o la Tableta.
+
+Primera versión original en 3D, todavía sin aprobación visual: macizo rocoso y boca irregular, túnel oscuro con profundidad, fondo submarino, sedimento suspendido y reflejos suaves de agua sobre la roca. Un punto de luz azulada y un halo local dentro del túnel producen pulsos irregulares, de subida/bajada continua. No hay destello blanco de pantalla ni se representa físicamente a La Voz. No se añaden personajes, símbolos o historia por inferencia.
+
+## Menú habitual e interacción
+
+El lanzador habitual abre `interfaz/menu_principal.tscn` como antes. Su script crea el decorado bajo los controles, sin cargar la aventura. Las opciones se acomodan a la izquierda para dejar libre la entrada de la cueva; en ventana estrecha se centran. Un velo oscuro mantiene legibilidad. El mouse genera un paralaje leve y suavizado, manteniendo la cámara frontal; botones con respuesta de color al cursor y al foco de teclado/mando.
+
+Continuar, Nueva partida, confirmación de reemplazo, las ocho variantes, Controles, Volver y Salir conservan sus funciones. El fondo ignora clics, no tiene física/interactuables y no modifica el guardado. No añade sonido de agua. Al abrir la aventura se libera su mundo visual.
+
+## Ajustes y coste acotado
+
+`interfaz/menu/ajustes_cueva.tres`, con propiedades de `ajustes_cueva.gd`, expone semilla, colores de agua/roca/presencia, energía base, amplitud/duración/intervalo de pulsos, deriva, paralaje, cantidad de partículas, animación y límite de resolución/frecuencia.
+
+Valores iniciales de estudio: fondo de hasta 648 píxeles de alto, actualización a 30 cuadros por segundo; 36 partículas de malla sin física, geometría pequeña y luces sin sombras. Al perder foco la ventana se suspende la actualización del fondo. La interfaz conserva su resolución; no se toca Pixelado ni la configuración gráfica del mundo.
+
+Presencia: energía base 0,18 y amplitud máxima 0,85; pulsos de 1,8 s separados por intervalos locales de 5–10 s. Su efecto está dentro de la cueva, sin reaccionar a botones como si fuera un evento de La Voz. Colores, intensidad y composición son provisionales para revisar; no constituyen arte final aprobado.
+
+`fondo_cueva.gd` construye el diorama y la cámara en un SubViewport independiente, presentado como textura de fondo. `cueva_menu.gdshader` aporta vetas/reflejos, `resplandor_menu.gdshader` el halo y `velo_menu.gdshader` la legibilidad. Son fuentes originales; sin imágenes externas, paquetes, vídeos, GLB pesados o cambios en escenas grandes/`project.godot`.
+
+## Verificación y límites
+
+**45 controles ligeros aprobados, sin errores/advertencias finales:** `prueba_menu_cueva.gd` (25) comprueba creación, cámara exterior/frontal, localización/energía del pulso, límites de resolución, geometría sin física, partículas, paralaje, navegación, clases, ventana pequeña, parámetros globales conservados y liberación. `prueba_cazador_presentacion.gd` (20) confirma el selector y las ayudas existentes con un actor mínimo.
+
+Ejecutados exclusivamente `--headless` con APPDATA temporal en `Codex/MenuCueva20261213/perfil_unitario`; registros en esa carpeta. **No renderizado, capturas, editor/depurador, importaciones costosas o aventura.** La revisión de composición, iluminación y fluidez en pantalla queda pendiente de permiso; el resultado no se da por aprobado visualmente a partir de las pruebas.
+
+## Combate · decisión todavía pendiente
+
+El pedido original también solicita instancias y todos los daños pasivos al final, después de los directos y ordenados por Iniciativa. Se inspeccionó el motor: Sangrado/Veneno hoy ocurren al inicio del afectado y el aura tras la acción de Asedio. **No se cambiaron esas reglas en este pase.**
+
+Falta confirmar si el cierre ocurre tras ambas acciones de una ronda o al terminar cada turno individual; si se ordena por Iniciativa del causante y las respuestas del compañero/Parry/contraataques siguen inmediatas; y si una baja cancela daños pendientes o se resuelven todos. Las propuestas de cierre de ronda, prioridad del jugador en empate y cancelación al morir siguen sin aprobarse. La elección del fondo de cueva no responde esas decisiones ni autoriza pruebas gráficas/pesadas. Próximo frente: resolverlas y centralizar aura/Sangrado/Veneno con eventos legibles, conservando jefes y progresión.

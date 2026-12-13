@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Menú · Cueva de La Voz · 13/12/2026
+
+Aplicada la dirección del creador: cueva sumergida vista de frente desde fuera con resplandor tenue sobrenatural en el interior. Diorama original independiente, roca/túnel/agua/sedimento, pulsos editables, actualización acotada y suspendida sin foco. Menú lateral con paralaje leve y respuesta de botones; navegación, ocho variantes, guardados y mundo intactos. Sin assets externos, audio nuevo o cambio de canon.
+
+45 controles breves aprobados sin errores/advertencias finales, con perfiles temporales y sin ventanas/renderizado/aventura. Revisión visual pendiente de permiso. El pedido de instancias de combate se auditó pero sus preguntas de cierre/orden/bajas aún no fueron respondidas: no se modifica el motor ni el momento de los daños. Guía MENU_CUEVA_LA_VOZ.md y estado vivo actualizado.
+
 ## Cazador, arco y cacerías · 13/12/2026
 
 Por aprobación del creador, integrado Explorador → Cazador en Nueva partida y aventura: Disparo de Acecho, En la mira y recompensas de Uscita/Escarión/Krabchio/Desgarracarnes. Kit/cifras editables, arco y flecha originales con agarres y animación propios; ayudas/porcentajes/Diario/HUD/inventario compartidos. Catálogo base del Explorador evita duplicar lógica; v4 conserva variante y migra recibos históricos del Domador sin convertir sus premios. Cuatro fichas propias reutilizan escenas/puntos de especiales existentes. Corregido acceso a `source` opcional de bonos permanentes en ficha.

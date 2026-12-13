@@ -1,5 +1,9 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Menú · 13/12/2026:** el acceso habitual abre ahora un fondo animado de la **cueva sumergida de La Voz**, de frente desde fuera, con resplandor tenue desde dentro. Opciones a un lado y respuesta suave al mouse/foco; conserva Continuar, Nueva partida y clases. No carga Salbruma para mostrar el fondo. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md).
+
+**Qué es provisional:** geometría, composición, colores y pulsos originales del decorado, editables en `interfaz/menu/ajustes_cueva.tres`; no es arte final aprobado. 45 comprobaciones breves sin ventanas/renderizado; revisión visual pendiente de permiso. La temporización de pasivos del combate sigue igual hasta confirmar el cierre y las bajas con el creador.
+
 **Cazador · 13/12/2026:** en el lanzador habitual, elegir **Nueva partida → Explorador → Cazador**. Arco visible, Disparo de Acecho, En la mira y cuatro cacerías especiales: Pulso, Perforante, Repliegue y Desgarradora. Las técnicas se aprenden/equipan al vencer sus ejemplares; **Tab → Diario** indica los lugares y **I → Habilidades** explica los premios. Continuar conserva la clase anterior. Guía y cifras editables en [CAZADOR_Y_CACERIAS.md](CAZADOR_Y_CACERIAS.md).
 
 **Qué es provisional:** números del arco/atributos/bonos/CD y apariencia original del arco/flecha, expuestos en recursos/scripts. 280 controles breves sin fallos, sin ventanas, renderizado o partida personal. Prueba completa de aventura, revisión visual y balance estadístico pendientes de permiso; no se ejecutan pruebas pesadas por inferir autorización de «integrar». Este bloque sustituye las menciones históricas a Cazador sin definir o menú con siete variantes. Mago y mejoras futuras siguen pendientes.
