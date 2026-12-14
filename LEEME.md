@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Compañero del Domador · propuesta visual · 14/12/2026:** disponible [lámina A · Rastreador de ribera](arte_diseno/companero_domador/propuesta_a_20261214/LEEME.md), con estilo de las referencias aprobadas y vistas/rostro para revisar antes del 3D. Especie/nombre/detalles provisionales, pendientes de aprobación. Imagen/prompt conservados fuera de importación; el juego y las reglas siguen iguales. No se abrió el debugger.
+
 **Presencia del título · 14/12/2026:** texto algo más visible y de trazo ligeramente reforzado, con partes ocultas por las rocas y fondo igual de oscuro. Opacidad/refuerzo editables en ajustes de cueva. 82 controles y medidas de tres formatos sin errores/advertencias finales, sin ventanas/debugger; valoración visual pendiente. Luego se diseñará el acompañante del Domador con el formato de las imágenes aprobadas; todavía no se definió su especie.
 
 **Título en el fondo · 14/12/2026:** «Proyecto Emblema» aparece grande y tenue detrás del macizo de la cueva, con partes de las letras ocultas por su contorno irregular. Conserva la atmósfera oscura y las opciones de solo palabras. Texto/fuente/posición/tamaño/opacidad editables en ajustes de cueva; encuadre adaptado a varios formatos. 82 controles y medidas sin errores/advertencias finales, sin ventanas/debugger/renderizado; valoración visual pendiente. Guía MENU_CUEVA_LA_VOZ.md. Resuelve el título pendiente de los antecedentes inferiores.

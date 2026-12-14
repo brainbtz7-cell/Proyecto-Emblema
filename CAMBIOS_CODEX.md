@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Lámina propuesta para el compañero del Domador · 14/12/2026
+
+Pedido explícito de diseño previo al 3D: revisados núcleo/documentación del Domador y referencias aprobadas de fauna/habitantes. Generada con la herramienta integrada una lámina original de «Rastreador de ribera» (descriptor provisional): cuadrúpedo felino costero, rostro corto/angular y atento, patas anchas, cola fuerte y pelaje pizarra/arena. Vista principal, rostro y referencias de frente/perfil/espalda. Copia íntegra, prompt exacto y procedencia/hash en `arte_diseno/companero_domador/propuesta_a_20261214`; `.gdignore` existente evita importación al juego.
+
+Propuesta revisable, no especie/nombre canónico, diseño aprobado o adaptación 3D. No cambia acompañante abstracto, reglas, progreso o escenas. Imagen inspeccionada y copia contrastada por hash; no juego/editor/debugger, pruebas del motor, descargas o assets externos. Próximo paso: feedback y refinado de lámina. Sin publicación remota.
+
 ## Mayor presencia de Proyecto Emblema · 14/12/2026
 
 Pedido aplicado exclusivamente al título: opacidad 0,28→0,38 y refuerzo leve de trazo 0,15, editable mediante FontVariation; encuadre calculado con su fuente efectiva. Color apagado, colocación y máscara de roca conservados; letras parcialmente ocultas, sin aclarar fondo ni añadir halo o cambiar iluminación/cadencia/audio.
