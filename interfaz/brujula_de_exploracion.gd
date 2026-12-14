@@ -12,11 +12,12 @@ var terreno: Node3D
 var _tiempo := 0.0
 var _muestras: Array[Dictionary] = []
 const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const FUENTE := preload("res://interfaz/fuentes/inter_regular.ttf")
+var _fuente: Font
 const DORADO := Color("dbc18b")
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fuente=get_theme_font("font","Label")
 
 func _process(delta: float) -> void:
 	if not visible:
@@ -139,7 +140,7 @@ func _draw() -> void:
 			var punto_caleta := _punto(hacia_caleta.limit_length(radio_mundo - 4))
 			if not TRAZADO.en_refugio(origen):
 				draw_circle(punto_caleta,5,Color("e2a25d"))
-				draw_string(FUENTE,punto_caleta+Vector2(-19,-9),"Klaimyr" if en_junco else "Junco",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("ffdfae"))
+				draw_string(_fuente,punto_caleta+Vector2(-24,-9),"Klaimyr" if en_junco else "Junco",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("ffdfae"))
 		var modelo := jugador.get_node_or_null("Modelo") as Node3D
 		var giro := modelo.global_rotation.y if modelo else jugador.global_rotation.y
 		var punta := Vector2(-sin(giro), -cos(giro))
@@ -151,4 +152,4 @@ func _draw() -> void:
 		var direccion := Vector2(sin(i * TAU / 16), -cos(i * TAU / 16))
 		draw_line(centro + direccion * (radio + 7), centro + direccion * (radio + (12 if i % 4 == 0 else 9)), DORADO, 1)
 	for par: Array in [["N",Vector2(-5,-radio-14)],["S",Vector2(-4,radio+23)],["O",Vector2(-radio-21,5)],["E",Vector2(radio+14,5)]]:
-		draw_string(FUENTE, centro + par[1], par[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, DORADO)
+		draw_string(_fuente, centro + par[1], par[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, DORADO)

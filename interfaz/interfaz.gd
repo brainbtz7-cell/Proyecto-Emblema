@@ -1,4 +1,7 @@
 extends CanvasLayer
+## Tipografía del HUD independiente de los temas de diálogo, comercio y menús.
+@export var tipografia_hud: Resource=preload("res://interfaz/menu/tipografia_hud.tres")
+var _tema_hud: Theme
 ## Mantiene un solo panel activo y actualiza los atajos según el dispositivo.
 
 signal solicitar_mapa
@@ -93,6 +96,8 @@ var _animacion_del_lugar: Tween
 
 
 func _ready() -> void:
+	_tema_hud=tipografia_hud.crear_tema(preload("res://interfaz/tema.tres"))
+	for control: Control in [_seguimiento,_notificacion,_aviso,_atajos,_estado_guardado,_lugar]:control.theme=_tema_hud
 	_crear_hud_nuevo()
 	dialogo.visibility_changed.connect(_actualizar_hud)
 	combate.visibility_changed.connect(_actualizar_hud)
@@ -106,10 +111,13 @@ func _ready() -> void:
 	Guardado.resultado.connect(_mostrar_resultado_guardado)
 	_estado_guardado.minimum_size_changed.connect(ajustar_alto.bind(_estado_guardado, MARGEN_DEL_GUARDADO).call_deferred)
 	_notificacion.minimum_size_changed.connect(ajustar_alto.bind(_notificacion).call_deferred)
-	# Marcos, iconos y fuente son pixel art: se amplían sin suavizado.
+	# Conserva el filtrado de los marcos; la fuente dinámica mantiene su suavizado propio.
 	for hijo in get_children():
 		if hijo is CanvasItem:
 			hijo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	for control: Control in [_seguimiento,_notificacion,_aviso,_atajos,_estado_guardado,_lugar,_panel_experiencia,_panel_vida,_companeros_hud,_narrativos_hud]:tipografia_hud.asegurar_legibilidad(control)
+	brujula.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	_rotulos.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	_mapa.icon = preload("res://interfaz/iconos/mapa.svg")
 	_diario.icon = preload("res://interfaz/iconos/diario.svg")
 	_boton_pausa.icon = preload("res://interfaz/iconos/pausa.svg")
@@ -387,6 +395,7 @@ func _crear_hud_nuevo() -> void:
 	_atajos.move_child(_boton_inventario, 0)
 	_boton_inventario.pressed.connect(_abrir_inventario)
 	brujula = BrujulaDeExploracion.new()
+	brujula.theme=_tema_hud
 	add_child(brujula)
 	brujula.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	brujula.offset_left = -232
@@ -394,12 +403,12 @@ func _crear_hud_nuevo() -> void:
 	brujula.offset_top = 16
 	brujula.offset_bottom = 228
 	_panel_experiencia = PanelContainer.new()
-	_panel_experiencia.theme = preload("res://interfaz/tema.tres")
+	_panel_experiencia.theme = _tema_hud
 	_panel_experiencia.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel_experiencia)
 	_panel_experiencia.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_panel_experiencia.offset_left = -175
-	_panel_experiencia.offset_right = 175
+	_panel_experiencia.offset_left = -185
+	_panel_experiencia.offset_right = 185
 	_panel_experiencia.offset_top = 4
 	_panel_experiencia.offset_bottom = 38
 	var columna := VBoxContainer.new()
@@ -408,14 +417,18 @@ func _crear_hud_nuevo() -> void:
 	_panel_experiencia.add_child(columna)
 	_texto_experiencia = Label.new()
 	_texto_experiencia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_texto_experiencia.add_theme_font_override("font", preload("res://interfaz/fuentes/inter_regular.ttf"))
-	_texto_experiencia.add_theme_font_size_override("font_size", 12)
+	_texto_experiencia.add_theme_font_size_override("font_size",tipografia_hud.secundario)
+	_texto_experiencia.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_texto_experiencia.custom_minimum_size.x=330
 	columna.add_child(_texto_experiencia)
 	_barra_experiencia = ProgressBar.new()
 	_barra_experiencia.show_percentage = false
 	_barra_experiencia.custom_minimum_size = Vector2(330, 7)
 	_barra_experiencia.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	columna.add_child(_barra_experiencia)
+	_panel_experiencia.minimum_size_changed.connect(ajustar_alto.bind(_panel_experiencia).call_deferred)
+	_panel_experiencia.resized.connect(_acomodar_cartel_bajo_experiencia.call_deferred)
+	_panel_experiencia.visibility_changed.connect(_acomodar_cartel_bajo_experiencia.call_deferred)
 	inventario = InventarioDeExploracion.new()
 	inventario.theme = preload("res://interfaz/tema.tres")
 	add_child(inventario)
@@ -431,6 +444,12 @@ func _crear_hud_nuevo() -> void:
 	_crear_vida_hud()
 	_crear_companeros_hud()
 	add_child(load("res://interfaz/companero_del_domador_hud.gd").new())
+
+func _acomodar_cartel_bajo_experiencia() -> void:
+	var arriba:=40.0
+	if _panel_experiencia.visible:arriba=maxf(arriba,_panel_experiencia.position.y+_panel_experiencia.size.y+8)
+	_lugar.offset_top=arriba
+	_lugar.offset_bottom=arriba+60
 
 func _actualizar_experiencia() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
@@ -492,7 +511,7 @@ func _cerrar_comercio() -> void:
 
 func _crear_vida_hud() -> void:
 	_panel_vida = PanelContainer.new()
-	_panel_vida.theme = preload("res://interfaz/tema.tres")
+	_panel_vida.theme = _tema_hud
 	_panel_vida.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel_vida)
 	_panel_vida.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
@@ -503,7 +522,7 @@ func _crear_vida_hud() -> void:
 	var columna := VBoxContainer.new()
 	_panel_vida.add_child(columna)
 	_texto_vida = Label.new()
-	_texto_vida.add_theme_font_size_override("font_size", 18)
+	_texto_vida.add_theme_font_size_override("font_size", 22)
 	columna.add_child(_texto_vida)
 	_barra_vida = ProgressBar.new()
 	_barra_vida.show_percentage = false
@@ -512,6 +531,7 @@ func _crear_vida_hud() -> void:
 	relleno.bg_color = Color("b76c50")
 	_barra_vida.add_theme_stylebox_override("fill", relleno)
 	columna.add_child(_barra_vida)
+	_panel_vida.minimum_size_changed.connect(ajustar_alto.bind(_panel_vida,24.0).call_deferred)
 	inventario.move_to_front()
 
 func _actualizar_vida_hud() -> void:
@@ -539,7 +559,7 @@ func mostrar_aviso_contextual(titulo: String, detalle: String) -> void:
 func _crear_companeros_hud() -> void:
 	_companeros_hud = PanelContainer.new()
 	_companeros_hud.name = "CompanerosHUD"
-	_companeros_hud.theme = preload("res://interfaz/tema.tres")
+	_companeros_hud.theme = _tema_hud
 	_companeros_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_companeros_hud)
 	_companeros_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -558,13 +578,15 @@ func _crear_companeros_hud() -> void:
 	rostro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(rostro)
 	_cancion_hud = Label.new()
-	_cancion_hud.add_theme_font_size_override("font_size",14)
+	_cancion_hud.add_theme_font_size_override("font_size",tipografia_hud.secundario)
+	_cancion_hud.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_cancion_hud.custom_minimum_size.x=110
 	_cancion_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fila.add_child(_cancion_hud)
 	_companeros_hud.hide()
 	_narrativos_hud = PanelContainer.new()
 	_narrativos_hud.name = "CompaniaNarrativaHUD"
-	_narrativos_hud.theme = preload("res://interfaz/tema.tres")
+	_narrativos_hud.theme = _tema_hud
 	_narrativos_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_narrativos_hud)
 	_narrativos_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -572,7 +594,9 @@ func _crear_companeros_hud() -> void:
 	_narrativos_hud.offset_right = -20
 	_narrativos_hud.offset_top = 330
 	_narrativos_texto = Label.new()
-	_narrativos_texto.add_theme_font_size_override("font_size",14)
+	_narrativos_texto.add_theme_font_size_override("font_size",tipografia_hud.secundario)
+	_narrativos_texto.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_narrativos_texto.custom_minimum_size.x=180
 	_narrativos_hud.add_child(_narrativos_texto)
 	_narrativos_hud.hide()
 

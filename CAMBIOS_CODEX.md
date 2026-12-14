@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## HUD y combate con la fuente de portada; título retirado · 14/12/2026
+
+Pedido aplicado: título oculto en las opciones iniciales, que conservan posición baja y presentación sin recuadros; su futura composición detrás de la cueva queda pendiente. Fondo aprobado intacto. Nueva configuración editable tipografia_hud.tres: Cormorant con trazo reforzado y mínimos 18/20, PV propios 22. Adaptados vida/EXP, encargos/avisos/atajos, cartel de lugar, acompañantes/sigilo, brújula y nombres sobre personajes. EXP multilineal y cartel de lugar recolocado debajo; vida conserva margen inferior.
+
+Piel de combate usa la misma familia; habilidades completas envuelven en botones más anchos y la franja inferior/resumen se acomodan a su alto. Inspección rival con espacio propio junto al texto, ficha enriquecida y adaptador antiguo heredan la fuente. Sin cambios a reglas, nombres, disponibilidad, tiempos, números de combate, progreso o guardado. HUD/combate conservan paneles; mapa grande/diálogos/comercio/tablón intactos.
+
+82 controles de menú + 6 del presentador de cierre sin fallos/errores/advertencias finales, más medidas de las ocho variantes y cuatro nombres/avisos largos completos a 1280 × 720, con escenario/modelos ausentes. Perfil temporal/audio Dummy; sin ventanas/debugger/capturas/importaciones/aventura o pruebas pesadas. Registros en `Codex/TipografiaHudCombate20261214`. Guía TIPOGRAFIA_DE_INTERFAZ.md; revisión visual pendiente. Sin publicación remota o partida personal alterada.
+
 ## Menú inicial de palabras y tipografía en partida · 14/12/2026
 
 Pedido explícito sobre captura: retirados panel de Inicio, división y fondos/bordes de opciones; hover/foco/deshabilitado se leen por color sin recuadro. Título reducido a 34 y opciones a 22, conjunto bajado para que el título termine sobre el eje horizontal central; parámetro editable y encaje conservado para selector/confirmación. Portada/fondo aprobados intactos.

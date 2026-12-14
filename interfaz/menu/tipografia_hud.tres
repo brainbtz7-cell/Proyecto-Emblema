@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://interfaz/menu/tipografia_menu.gd" id="1"]
+[resource]
+script = ExtResource("1")
+texto = 20
+opciones = 20
+titulo = 32
+secundario = 18
+separacion_lineas = 2
+solo_palabras = false
+refuerzo = 0.25

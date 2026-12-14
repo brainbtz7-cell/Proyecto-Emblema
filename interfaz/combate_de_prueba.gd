@@ -66,6 +66,9 @@ var _guardia_duelo: Button
 var _gestos_duelista: GestosDuelista
 var _gestos_domador: GestosDomador
 var _gestos_cazador: Node
+var _acciones_hud: HBoxContainer
+var _banda_hud: Panel
+var _resumen_hud: Control
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -106,17 +109,20 @@ func _caja(padre: Node, posicion: Vector2, tamano: Vector2, ancla: Vector2) -> V
 
 func _etiqueta(padre: Node, texto: String, fuente := 17) -> Label:
 	var etiqueta := Label.new()
+	etiqueta.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	etiqueta.text = texto
-	etiqueta.add_theme_font_size_override("font_size", fuente)
+	etiqueta.add_theme_font_size_override("font_size",maxi(piel.tipografia.secundario,fuente))
 	padre.add_child(etiqueta)
 	return etiqueta
 
 func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Button:
 	var boton := preload("res://interfaz/boton_con_ayuda.gd").new()
+	boton.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	boton.text = texto
 	boton.custom_minimum_size = tamano
 	padre.add_child(boton)
-	boton.add_theme_font_size_override("font_size", 14)
+	boton.add_theme_font_size_override("font_size",piel.tipografia.opciones)
+	boton.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	for estado in ["normal", "hover", "pressed", "disabled"]:
 		var fondo := boton.get_theme_stylebox(estado).duplicate() as StyleBox
 		fondo.content_margin_left = 6
@@ -148,6 +154,7 @@ func _construir_hud() -> void:
 	_controles.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_controles.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var banda := Panel.new()
+	_banda_hud=banda
 	_controles.add_child(banda)
 	banda.anchor_top = 1
 	banda.anchor_bottom = 1
@@ -164,7 +171,9 @@ func _construir_hud() -> void:
 	_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_postura.custom_minimum_size.x = 240
 	_guardia_duelo=Button.new()
-	_guardia_duelo.add_theme_font_size_override("font_size",13)
+	_guardia_duelo.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	_guardia_duelo.add_theme_font_size_override("font_size",piel.tipografia.secundario)
+	_guardia_duelo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_guardia_duelo.pressed.connect(_cambiar_guardia_duelo)
 	turno.add_child(_guardia_duelo)
 	_guardia_duelo.hide()
@@ -178,28 +187,27 @@ func _construir_hud() -> void:
 	_cancion.custom_minimum_size.x = 240
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
 	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
-	_pv_rival = _etiqueta(enemigo, "", 13)
+	var cabecera_rival:=HBoxContainer.new()
+	enemigo.add_child(cabecera_rival)
+	_pv_rival = _etiqueta(cabecera_rival, "", 18)
 	_pv_rival.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_pv_rival.custom_minimum_size.x=200
+	_pv_rival.custom_minimum_size.x=160
+	_pv_rival.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var inspeccion := _boton(cabecera_rival, "i", _abrir_ficha.bind(false), Vector2(24, 28))
+	inspeccion.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+	inspeccion.tooltip_text = "Inspeccionar rival · clic derecho o I"
 	_barra_rival = ProgressBar.new()
 	_barra_rival.show_percentage = false
 	_barra_rival.custom_minimum_size.y = 8
 	enemigo.add_child(_barra_rival)
 	_estado_rival = _etiqueta(enemigo, "", 11)
 	_estado_rival.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var inspeccion := _boton(_controles, "i", _abrir_ficha.bind(false), Vector2(24, 22))
-	inspeccion.anchor_left = 1
-	inspeccion.anchor_right = 1
-	inspeccion.offset_left = -57
-	inspeccion.offset_right = -33
-	inspeccion.offset_top = 28
-	inspeccion.offset_bottom = 50
-	inspeccion.tooltip_text = "Inspeccionar rival · clic derecho o I"
 	var jugador := _caja(_controles, Vector2(18, -132), Vector2(250, 112), Vector2(0, 1))
 	# Más estados hacen crecer la tarjeta hacia arriba, sin salir del borde inferior.
 	(jugador.get_parent() as Control).grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_identidad = _etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
 	_pv_propio = _etiqueta(jugador, "", 14)
+	_pv_propio.add_theme_font_size_override("font_size",22)
 	_barra_propia = ProgressBar.new()
 	_barra_propia.show_percentage = false
 	_barra_propia.custom_minimum_size.y = 9
@@ -207,13 +215,14 @@ func _construir_hud() -> void:
 	_estado_propio = _etiqueta(jugador, "", 11)
 	_estado_propio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var acciones := HBoxContainer.new()
+	_acciones_hud=acciones
 	_controles.add_child(acciones)
 	acciones.anchor_left = .5
 	acciones.anchor_right = .5
 	acciones.anchor_top = 1
 	acciones.anchor_bottom = 1
-	acciones.offset_left = -250
-	acciones.offset_right = 292
+	acciones.offset_left = -290
+	acciones.offset_right = 316
 	acciones.offset_top = -118
 	acciones.offset_bottom = -18
 	acciones.add_theme_constant_override("separation", 8)
@@ -227,8 +236,8 @@ func _construir_hud() -> void:
 	casillas.add_theme_constant_override("v_separation", 8)
 	acciones.add_child(casillas)
 	for i in 4:
-		var boton := _boton(casillas, "", _preparar.bind(i + 1), Vector2(154, 40))
-		boton.add_theme_font_size_override("font_size", 12)
+		var boton := _boton(casillas, "", _preparar.bind(i + 1), Vector2(180, 64))
+		boton.add_theme_font_size_override("font_size",piel.tipografia.secundario)
 		_habilidades.append(boton)
 		if i == 0:
 			boton.add_theme_stylebox_override("normal", piel.estilo(piel.arcilla))
@@ -254,7 +263,10 @@ func _construir_hud() -> void:
 	_retirada.offset_bottom = -84
 	_retirada.tooltip_text = "Abandonar el encuentro conservando los PV restantes, sin EXP ni avance de encargos."
 	var resumen := _caja(_controles, Vector2(-260, -196), Vector2(520, 36), Vector2(.5, 1))
+	_resumen_hud=resumen.get_parent()
+	_resumen_hud.grow_vertical=Control.GROW_DIRECTION_BEGIN
 	_resultado = _etiqueta(resumen, "", 15)
+	_resultado.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_resultado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var finales := HBoxContainer.new()
 	_controles.add_child(finales)
@@ -275,10 +287,22 @@ func _construir_hud() -> void:
 	for i in 3:
 		_boton(pestanas, ["Estadísticas", "Equipo", "Pasivas"][i], _cambiar_pestana.bind(i), Vector2(120, 35))
 	_texto_ficha = RichTextLabel.new()
+	_texto_ficha.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	_texto_ficha.custom_minimum_size = Vector2(480, 350)
 	_texto_ficha.bbcode_enabled = true
 	contenido.add_child(_texto_ficha)
 	_boton(contenido, "Cerrar", _ficha.hide, Vector2(100, 38))
+	acciones.minimum_size_changed.connect(_ajustar_frente_de_acciones.call_deferred)
+	_ajustar_frente_de_acciones.call_deferred()
+
+func _ajustar_frente_de_acciones() -> void:
+	# Los nombres y avisos completos hacen crecer la franja hacia arriba, sin salir de pantalla.
+	var alto:=maxf(144,_acciones_hud.get_combined_minimum_size().y)
+	_acciones_hud.offset_top=-alto-18
+	_acciones_hud.offset_bottom=-18
+	_banda_hud.offset_top=-alto-44
+	_resumen_hud.offset_top=-alto-92
+	_resumen_hud.offset_bottom=-alto-48
 
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
 		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null, premio: Dictionary = {}) -> void:
@@ -300,6 +324,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 		# Otros encuentros mantienen sus valores provisionales hasta definir sus fichas v2.
 		if _legado == null:
 			_legado = load("res://interfaz/combate_legacy.tscn").instantiate()
+			_legado.theme=theme
 			add_child(_legado)
 			_legado.terminado.connect(_cerrar_legado)
 			_legado.victoria_confirmada.connect(_al_ganar_legado)

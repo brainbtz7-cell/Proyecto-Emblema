@@ -14,6 +14,8 @@ extends Resource
 @export_range(.05, .7) var cambio_pv := .28
 @export_range(4, 20) var cuadros_animacion := 10
 @export var animaciones := true
+## Fuente de portada con trazo reforzado y tamaños aptos para los datos del combate.
+@export var tipografia: Resource=preload("res://interfaz/menu/tipografia_hud.tres")
 
 func estilo(color: Color, presionado := false) -> EstiloPixelado:
 	var caja := EstiloPixelado.new()
@@ -30,11 +32,7 @@ func estilo(color: Color, presionado := false) -> EstiloPixelado:
 	return caja
 
 func tema(base: Theme) -> Theme:
-	var resultado := base.duplicate() as Theme
-	# El HUD compacto de la arena conserva la fuente de sus etiquetas pequeñas.
-	resultado.default_font = preload("res://interfaz/fuentes/inter_regular.ttf")
-	resultado.default_font_size = 17
-	resultado.set_font("font", "Button", preload("res://interfaz/fuentes/inter_semibold.ttf"))
+	var resultado: Theme=tipografia.crear_tema(base)
 	resultado.set_stylebox("panel", "PanelContainer", estilo(panel))
 	resultado.set_stylebox("panel", "PopupPanel", estilo(panel))
 	resultado.set_stylebox("normal", "Button", estilo(boton))

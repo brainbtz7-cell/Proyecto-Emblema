@@ -1,14 +1,11 @@
 class_name RotulosDePersonajes
 extends Control
-## Nombres de los personajes cercanos, dibujados con la fuente pixel sobre sus
-## cabezas. Reemplazan a los rótulos 3D, que en el mundo pixelado se veían como
-## garabatos de lejos y enormes de cerca.
+## Nombres cercanos sobre las cabezas, con la misma familia del HUD.
 ##
 ## Cada DadorDeEncargos se anota en el grupo "personajes_con_nombre"; los que no
 ## deben mostrar nombre (una víctima, una nota) tienen mostrar_nombre en false.
 
-const PIXEL := preload("res://interfaz/fuentes/pixelify_sans.ttf")
-## Tamaño de letra: la fuente pixel es nítida en múltiplos de 20.
+var _fuente: Font
 const TAMANO := 20
 const COLOR := Color(0.97, 0.93, 0.83)
 const CONTORNO := Color(0.03, 0.05, 0.06, 0.85)
@@ -22,6 +19,7 @@ const CONTORNO := Color(0.03, 0.05, 0.06, 0.85)
 
 
 func _ready() -> void:
+	_fuente=preload("res://interfaz/menu/tipografia_hud.tres").fuente_de_lectura()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
@@ -55,12 +53,12 @@ func _draw() -> void:
 		if camara.is_position_behind(punto):
 			continue
 		var texto: String = cuerpo.get(&"nombre")
-		var medida := PIXEL.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO)
+		var medida := _fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO)
 		var base := (camara.unproject_position(punto) - Vector2(medida.x * 0.5, 0.0)).round()
 		var caja := Rect2(base - Vector2(4, medida.y), medida + Vector2(8, 4))
 		if ocupados.any(func(otra: Rect2) -> bool: return otra.intersects(caja)):
 			continue
 		ocupados.append(caja)
 		var alfa := clampf(inverse_lerp(distancia_maxima, distancia_plena, par[0]), 0.0, 1.0)
-		draw_string_outline(PIXEL, base, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO, 4, Color(CONTORNO, CONTORNO.a * alfa))
-		draw_string(PIXEL, base, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO, Color(COLOR, alfa))
+		draw_string_outline(_fuente, base, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO, 2, Color(CONTORNO, CONTORNO.a * alfa))
+		draw_string(_fuente, base, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO, Color(COLOR, alfa))

@@ -86,7 +86,7 @@ func _actualizar() -> void:
 		if region!=grupo:
 			var cabecera := Label.new()
 			cabecera.text = region
-			cabecera.add_theme_font_size_override("font_size",13)
+			cabecera.add_theme_font_size_override("font_size",18)
 			cabecera.theme_type_variation = &"Secundario"
 			_adicionales.add_child(cabecera)
 			grupo=region
@@ -114,6 +114,7 @@ func _actualizar() -> void:
 		if _primer_paso.is_empty() and Encargos.estado_de(LOMOS) == Encargos.Estado.DISPONIBLE:
 			indicacion = "El pescador puede orientarte. Consultá el tablón de la plaza de Junco para aceptar y entregar sus pedidos."
 	_mostrar_indicacion(indicacion)
+	preload("res://interfaz/menu/tipografia_hud.tres").asegurar_legibilidad(self)
 	_ajustar_alto.call_deferred()
 
 
@@ -155,12 +156,12 @@ func _agregar_fila(encargo: Encargo) -> void:
 	fila.add_child(HSeparator.new())
 	var titulo := Label.new()
 	titulo.text = encargo.titulo
-	titulo.add_theme_font_size_override("font_size",16)
+	titulo.add_theme_font_size_override("font_size",20)
 	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	titulo.theme_type_variation = &"EnfasisDeLaVoz" if encargo.de_la_voz else &"Enfasis"
 	fila.add_child(titulo)
 	var objetivo := Label.new()
-	objetivo.add_theme_font_size_override("font_size",14)
+	objetivo.add_theme_font_size_override("font_size",18)
 	objetivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objetivo.text = encargo.texto_de_entrega() if Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO else "%s · %d/%d\n%s"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad,Encargos.siguiente_paso_hud(encargo)]
 	fila.add_child(objetivo)

@@ -6,7 +6,7 @@ var interfaz: CanvasLayer
 func _ready() -> void:
 	name="CompaneroDelDomadorHUD"
 	interfaz=get_parent() as CanvasLayer
-	theme=preload("res://interfaz/tema.tres")
+	theme=preload("res://interfaz/menu/tipografia_hud.tres").crear_tema(preload("res://interfaz/tema.tres"))
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	offset_left=-232
@@ -23,7 +23,8 @@ func _ready() -> void:
 	icono.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	fila.add_child(icono)
 	texto=Label.new()
-	texto.add_theme_font_size_override("font_size",14)
+	texto.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	texto.add_theme_font_size_override("font_size",18)
 	texto.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	texto.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	texto.mouse_filter=Control.MOUSE_FILTER_IGNORE

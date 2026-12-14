@@ -7,7 +7,7 @@ var _barra: ProgressBar
 func _ready() -> void:
 	layer = 3
 	_panel = PanelContainer.new()
-	_panel.theme = preload("res://interfaz/tema.tres")
+	_panel.theme = preload("res://interfaz/menu/tipografia_hud.tres").crear_tema(preload("res://interfaz/tema.tres"))
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.custom_minimum_size.x = 310
 	add_child(_panel)
@@ -19,9 +19,10 @@ func _ready() -> void:
 	var columna := VBoxContainer.new()
 	_panel.add_child(columna)
 	_texto = Label.new()
+	_texto.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	_texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_texto.add_theme_font_size_override("font_size",16)
+	_texto.add_theme_font_size_override("font_size",18)
 	columna.add_child(_texto)
 	_barra = ProgressBar.new()
 	_barra.max_value = 1
