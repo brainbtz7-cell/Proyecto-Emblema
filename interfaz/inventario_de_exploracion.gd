@@ -1,5 +1,7 @@
 class_name InventarioDeExploracion
 extends Control
+## Tipografía compartida con pausa y diario, independiente del HUD.
+@export var tipografia: Resource=preload("res://interfaz/menu/tipografia_partida.tres")
 ## Equipo persistente; las piezas se reciben por el mismo inventario desde botín, comercio o recetas.
 signal cerrar
 var texto: RichTextLabel
@@ -29,14 +31,22 @@ var detalle_arma: Label
 var _arma_elegida := ""
 
 func _ready() -> void:
+	theme=tipografia.crear_tema(theme if theme!=null else preload("res://interfaz/tema.tres"))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var velo := ColorRect.new()
 	velo.color = Color(.025, .055, .065, .82)
 	add_child(velo)
 	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var marco:=ScrollContainer.new()
+	marco.name="InventarioDesplazable"
+	marco.follow_focus=true
+	add_child(marco)
+	marco.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	marco.offset_left=16;marco.offset_top=16;marco.offset_right=-16;marco.offset_bottom=-16
 	var centro := CenterContainer.new()
-	add_child(centro)
-	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	centro.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	centro.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	marco.add_child(centro)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(880, 560)
 	centro.add_child(panel)
@@ -122,7 +132,7 @@ func _ready() -> void:
 	derecha.add_child(pista_ranura)
 	texto = RichTextLabel.new()
 	texto.bbcode_enabled = true
-	texto.custom_minimum_size = Vector2(840, 92)
+	texto.custom_minimum_size = Vector2(840, 124)
 	texto.add_theme_font_size_override("normal_font_size",16)
 	equipo.add_child(texto)
 	var arsenal := VBoxContainer.new()
@@ -177,6 +187,7 @@ func _ready() -> void:
 	cerrar_boton.text = "Cerrar · I / Esc"
 	cerrar_boton.pressed.connect(func() -> void: cerrar.emit())
 	columna.add_child(cerrar_boton)
+	tipografia.asegurar_legibilidad(self)
 	hide()
 
 func actualizar(jugador: Node3D) -> void:
@@ -232,6 +243,7 @@ func actualizar(jugador: Node3D) -> void:
 	_actualizar_armas()
 	consumibles.actualizar(jugador)
 	objetos_clave.actualizar(jugador)
+	tipografia.asegurar_legibilidad(self)
 
 func _equipar_postura(indice: int) -> void:
 	if _jugador.estilo_de_pelea.equipar_postura(str(posturas.get_item_metadata(indice)), _jugador.nivel_de_prueba):

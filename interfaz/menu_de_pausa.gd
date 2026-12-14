@@ -1,5 +1,7 @@
 class_name MenuDePausa
 extends Control
+## Fuente de portada con tamaños de lectura; conserva los paneles de partida.
+@export var tipografia: Resource=preload("res://interfaz/menu/tipografia_partida.tres")
 
 signal volver
 signal reiniciar
@@ -32,6 +34,7 @@ var pagina := PARTIDA
 
 
 func _ready() -> void:
+	theme=tipografia.crear_tema(theme)
 	_crear_companeros()
 	$Caja/Columna/Cabecera/Volver.pressed.connect(volver.emit)
 	_boton_diario.pressed.connect(mostrar_pagina.bind(DIARIO))

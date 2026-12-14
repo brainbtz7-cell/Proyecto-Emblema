@@ -421,11 +421,11 @@ func _crear_hud_nuevo() -> void:
 	add_child(inventario)
 	inventario.cerrar.connect(_cerrar_inventario)
 	comercio = PanelComercio.new()
-	comercio.theme = inventario.theme
+	comercio.theme = preload("res://interfaz/tema.tres")
 	add_child(comercio)
 	comercio.cerrar.connect(_cerrar_comercio)
 	tablon = preload("res://interfaz/panel_tablon.gd").new()
-	tablon.theme = inventario.theme
+	tablon.theme = preload("res://interfaz/tema.tres")
 	add_child(tablon)
 	tablon.cerrar.connect(_cerrar_tablon)
 	_crear_vida_hud()

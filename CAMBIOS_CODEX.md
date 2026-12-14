@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## Menú inicial de palabras y tipografía en partida · 14/12/2026
+
+Pedido explícito sobre captura: retirados panel de Inicio, división y fondos/bordes de opciones; hover/foco/deshabilitado se leen por color sin recuadro. Título reducido a 34 y opciones a 22, conjunto bajado para que el título termine sobre el eje horizontal central; parámetro editable y encaje conservado para selector/confirmación. Portada/fondo aprobados intactos.
+
+Extendida Cormorant a pausa, diario y las siete pestañas del inventario mediante configuración separada que conserva paneles de lectura. FontVariation para negritas, fuente coherente en listas/desplegables/pestañas, mínimos de 20 para antiguos textos pequeños del inventario incluso regenerados, texto enriquecido más alto y desplazamiento exterior si no cabe. Temas duplicados localmente; comercio/tablón dejan de compartir por referencia el del inventario para conservar su aspecto, igual que HUD/combate. Sin cambios a mecánicas, progreso, fuentes externas o escenas grandes.
+
+82 controles existentes y mediciones de interfaces sin errores/advertencias finales: título Y 318–360 en 1280 × 720, opciones sin recuadros, selector accesible, cuatro páginas de pausa y siete pestañas del inventario con datos mínimos/retrato vacío. Evidencia en `Codex/MenuSinRecuadros20261214/prueba_menu.log` y `mediciones.log`. Perfil temporal/audio Dummy; sin ventanas/debugger/capturas/aventura/importaciones/pruebas pesadas. Revisión visual pendiente; sin publicación remota o partida personal alterada.
+
 ## Tipografía de portada en menú y selección · 14/12/2026
 
 Pedido del creador, alcance confirmado: menú inicial y selección de personaje. Reutilizada Cormorant Garamond en tema local duplicado, con tamaños jerarquizados para títulos, opciones, listas desplegables y descripciones. También confirmación/controles abiertos desde el menú. Configuración editable en `interfaz/menu/tipografia_menu.tres`; portada conserva tamaños y botón sin marco. Selector desplazable con foco seguido para evitar botones fuera de la pantalla pequeña. Sin cambios al tema compartido, pausa/inventario/diario/HUD, fondo aprobado o lógica de clases/guardado.

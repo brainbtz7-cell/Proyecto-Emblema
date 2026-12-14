@@ -2,6 +2,8 @@ extends Control
 
 ## Tipografía exclusiva del menú inicial, su selector y sus controles.
 @export var tipografia: Resource=preload("res://interfaz/menu/tipografia_menu.tres")
+## Borde inferior del título respecto del alto de pantalla, en las opciones iniciales.
+@export_range(.35,.65,.01) var eje_titulo := .50
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
 var _selector_clase: OptionButton
@@ -28,6 +30,9 @@ var _transicion_entrada := false
 
 func _ready() -> void:
 	theme=tipografia.crear_tema(theme)
+	_inicio.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	$Inicio/Columna/Division.hide()
+	for boton: Button in _acciones.get_children():boton.custom_minimum_size.y=36
 	_crear_fondo()
 	Interfaz.establecer_en_menu_principal(true)
 	tree_exiting.connect(Interfaz.establecer_en_menu_principal.bind(false))
@@ -97,6 +102,7 @@ func _abrir_menu() -> void:
 	_comenzar.hide()
 	_velo_lectura.show()
 	_inicio.show()
+	_acomodar_menu()
 	if _continuar.disabled:_nueva.grab_focus()
 	else:_continuar.grab_focus()
 	Interfaz.animar_entrada(_inicio)
@@ -119,16 +125,19 @@ func _crear_fondo() -> void:
 func _acomodar_menu() -> void:
 	if _zona_seleccion!=null and _seleccion.visible:
 		# Desplaza solo la selección cuando el texto no cabe; conserva el título visible.
-		var alto_fijo: float=$Inicio/Columna/Titulo.get_combined_minimum_size().y+$Inicio/Columna/Division.get_combined_minimum_size().y
-		alto_fijo+=_inicio.get_theme_stylebox("panel").get_minimum_size().y+$Inicio/Columna.get_theme_constant("separation")*2
+		var alto_fijo: float=$Inicio/Columna/Titulo.get_combined_minimum_size().y
+		alto_fijo+=_inicio.get_theme_stylebox("panel").get_minimum_size().y+$Inicio/Columna.get_theme_constant("separation")
 		_zona_seleccion.custom_minimum_size=Vector2(420,minf(_seleccion.get_combined_minimum_size().y,maxf(80,size.y-32-alto_fijo)))
 	var margen:=maxf(20,size.x*.045)
 	var minimo:=_inicio.get_combined_minimum_size()
 	var ancho:=minf(maxf(460,minimo.x),maxf(1,size.x-margen*2))
-	var alto:=maxf(350,minimo.y)
+	var alto:=maxf(1,minimo.y)
 	_inicio.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_inicio.size=Vector2(ancho,alto)
 	_inicio.position=Vector2(margen,maxf(16,(size.y-alto)*.5)) if size.x>=950 else Vector2(maxf(10,(size.x-ancho)*.5),maxf(10,(size.y-alto)*.5))
+	if not _seleccion.visible and not _confirmacion.visible:
+		var alto_titulo: float=$Inicio/Columna/Titulo.get_combined_minimum_size().y
+		_inicio.position.y=clampf(size.y*eje_titulo-alto_titulo,16,maxf(16,size.y-alto-16))
 	if _comenzar!=null:
 		var ancho_entrada:=minf(480,maxf(1,size.x-32))
 		_comenzar.size=Vector2(ancho_entrada,76)
