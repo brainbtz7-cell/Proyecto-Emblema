@@ -1,0 +1,1518 @@
+{
+  "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation.zip",
+  "sha256_zip": "e543e1b5ee11c4e944ffa1b42a65f7c78d5f7e539efec74e09c505d7edc8b5cf",
+  "version_fbx": 7400,
+  "entradas": [
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation.fbx",
+      "bytes": 44267212
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation.png",
+      "bytes": 18642974
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation_metallic.png",
+      "bytes": 45143
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation_normal.png",
+      "bytes": 14759630
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation_roughness.png",
+      "bytes": 3101422
+    }
+  ],
+  "texturas": [
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation.png",
+      "ancho": 4096,
+      "alto": 4096
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation_metallic.png",
+      "ancho": 4096,
+      "alto": 4096
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation_normal.png",
+      "ancho": 4096,
+      "alto": 4096
+    },
+    {
+      "archivo": "Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation_roughness.png",
+      "ancho": 4096,
+      "alto": 4096
+    }
+  ],
+  "globales": {
+    "UpAxis": [
+      1
+    ],
+    "UpAxisSign": [
+      1
+    ],
+    "FrontAxis": [
+      2
+    ],
+    "FrontAxisSign": [
+      1
+    ],
+    "CoordAxis": [
+      0
+    ],
+    "CoordAxisSign": [
+      1
+    ],
+    "OriginalUpAxis": [
+      -1
+    ],
+    "OriginalUpAxisSign": [
+      1
+    ],
+    "UnitScaleFactor": [
+      1.0
+    ],
+    "OriginalUnitScaleFactor": [
+      1.0
+    ],
+    "AmbientColor": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "DefaultCamera": [
+      "Producer Perspective"
+    ],
+    "TimeMode": [
+      3
+    ],
+    "TimeSpanStart": [
+      0
+    ],
+    "TimeSpanStop": [
+      46186158000
+    ],
+    "CustomFrameRate": [
+      60.0
+    ]
+  },
+  "animaciones": [
+    {
+      "id": 431815100,
+      "nombre": "Running::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 0.6333333333333333,
+      "duracion_segundos": 0.6333333333333333,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": 0.0023400248028337955,
+          "ultimo": 0.0023400457575917244,
+          "min": -0.00781644880771637,
+          "max": 0.015540623106062412,
+          "delta": 2.0954757928848267e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.07780450582504272,
+          "ultimo": -0.07780452072620392,
+          "min": -0.10933206975460052,
+          "max": -0.01984451711177826,
+          "delta": -1.4901161193847656e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.9952079653739929,
+          "ultimo": 0.9952081441879272,
+          "min": 0.9734987020492554,
+          "max": 1.0591533184051514,
+          "delta": 1.7881393432617188e-07
+        }
+      ]
+    },
+    {
+      "id": 13686659,
+      "nombre": "Walking::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 1.0333333333333334,
+      "duracion_segundos": 1.0333333333333334,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": 0.0009963230695575476,
+          "ultimo": 0.0009963416960090399,
+          "min": -0.01146705448627472,
+          "max": 0.05810999125242233,
+          "delta": 1.862645149230957e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.07689515501260757,
+          "ultimo": -0.07689516991376877,
+          "min": -0.1223636269569397,
+          "max": -0.06349912285804749,
+          "delta": -1.4901161193847656e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 1.076602816581726,
+          "ultimo": 1.076602578163147,
+          "min": 1.0000981092453003,
+          "max": 1.0848274230957031,
+          "delta": -2.384185791015625e-07
+        }
+      ]
+    },
+    {
+      "id": 30110193,
+      "nombre": "Attack::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 2.7999999999783487,
+      "duracion_segundos": 2.7999999999783487,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": -0.02322426438331604,
+          "ultimo": -0.024766843765974045,
+          "min": -0.20372562110424042,
+          "max": 0.10805556923151016,
+          "delta": -0.0015425793826580048
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.05639118701219559,
+          "ultimo": -0.056092292070388794,
+          "min": -0.5069456100463867,
+          "max": -0.0014599859714508057,
+          "delta": 0.0002988949418067932
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.7956505417823792,
+          "ultimo": 0.7953264713287354,
+          "min": 0.5915368795394897,
+          "max": 0.9344751238822937,
+          "delta": -0.00032407045364379883
+        }
+      ]
+    },
+    {
+      "id": 253297364,
+      "nombre": "Axe_Breathe_and_Look_Around::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 11.266666666666667,
+      "duracion_segundos": 11.266666666666667,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": -0.0009787724120542407,
+          "ultimo": -0.0007808625232428312,
+          "min": -0.07758193463087082,
+          "max": 0.07506617903709412,
+          "delta": 0.00019790988881140947
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.060430899262428284,
+          "ultimo": -0.06057091802358627,
+          "min": -0.10720719397068024,
+          "max": -0.021412737667560577,
+          "delta": -0.0001400187611579895
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.8546424508094788,
+          "ultimo": 0.8549321889877319,
+          "min": 0.8254103660583496,
+          "max": 0.8616260290145874,
+          "delta": 0.00028973817825317383
+        }
+      ]
+    },
+    {
+      "id": 297562615,
+      "nombre": "Axe_Spin_Attack::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 2.5,
+      "duracion_segundos": 2.5,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": -0.0009339986718259752,
+          "ultimo": -0.000933987321332097,
+          "min": -0.009404921904206276,
+          "max": 0.20341922342777252,
+          "delta": 1.1350493878126144e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.06049823388457298,
+          "ultimo": -0.06049824506044388,
+          "min": -0.4123888611793518,
+          "max": -0.023300006985664368,
+          "delta": -1.1175870895385742e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.8684583902359009,
+          "ultimo": 0.8684583306312561,
+          "min": 0.7961447238922119,
+          "max": 1.0267918109893799,
+          "delta": -5.960464477539063e-08
+        }
+      ]
+    },
+    {
+      "id": 553428606,
+      "nombre": "Axe_Stance::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 6.1,
+      "duracion_segundos": 6.1,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": 0.39209631085395813,
+          "ultimo": 0.31253352761268616,
+          "min": 0.22164902091026306,
+          "max": 0.4099058508872986,
+          "delta": -0.07956278324127197
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": 0.9590194225311279,
+          "ultimo": 0.2447943091392517,
+          "min": 0.18919211626052856,
+          "max": 0.9650067090988159,
+          "delta": -0.7142251133918762
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.48132777214050293,
+          "ultimo": 1.0509353876113892,
+          "min": 0.48132777214050293,
+          "max": 1.1172075271606445,
+          "delta": 0.5696076154708862
+        }
+      ]
+    },
+    {
+      "id": 109894729,
+      "nombre": "Cautious_Crouch_Walk_Forward::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 1.1333333333333333,
+      "duracion_segundos": 1.1333333333333333,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": 0.010333370417356491,
+          "ultimo": 0.01073508057743311,
+          "min": 0.007603894453495741,
+          "max": 0.07524602860212326,
+          "delta": 0.0004017101600766182
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.1894305944442749,
+          "ultimo": -2.298295021057129,
+          "min": -2.298295021057129,
+          "max": -0.1894305944442749,
+          "delta": -2.108864426612854
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.8567091822624207,
+          "ultimo": 0.857466459274292,
+          "min": 0.7811893224716187,
+          "max": 0.8606433868408203,
+          "delta": 0.0007572770118713379
+        }
+      ]
+    },
+    {
+      "id": 772709886,
+      "nombre": "Charged_Slash::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 2.2,
+      "duracion_segundos": 2.2,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": 0.016900528222322464,
+          "ultimo": 0.017669059336185455,
+          "min": -0.161279559135437,
+          "max": 0.018443960696458817,
+          "delta": 0.0007685311138629913
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.08180053532123566,
+          "ultimo": -0.08247107267379761,
+          "min": -0.2564859986305237,
+          "max": -0.08180053532123566,
+          "delta": -0.0006705373525619507
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.8532806634902954,
+          "ultimo": 0.8512092232704163,
+          "min": 0.7920312285423279,
+          "max": 0.9674085974693298,
+          "delta": -0.0020714402198791504
+        }
+      ]
+    },
+    {
+      "id": 842095500,
+      "nombre": "Charged_Upward_Slash::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 3.1666666666666665,
+      "duracion_segundos": 3.1666666666666665,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": -0.0009340012329630554,
+          "ultimo": -0.000933969859033823,
+          "min": -0.06327825039625168,
+          "max": 0.19190232455730438,
+          "delta": 3.137392923235893e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.06049817427992821,
+          "ultimo": -0.0604981891810894,
+          "min": -0.843133270740509,
+          "max": 0.017157897353172302,
+          "delta": -1.4901161193847656e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.8901024460792542,
+          "ultimo": 0.8901026248931885,
+          "min": 0.8841345310211182,
+          "max": 0.9805572032928467,
+          "delta": 1.7881393432617188e-07
+        }
+      ]
+    },
+    {
+      "id": 984713874,
+      "nombre": "Dead::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 2.966666666666667,
+      "duracion_segundos": 2.966666666666667,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": -0.023224223405122757,
+          "ultimo": 0.15435023605823517,
+          "min": -0.023224223405122757,
+          "max": 0.17730839550495148,
+          "delta": 0.17757445946335793
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.05639123171567917,
+          "ultimo": -0.8460537791252136,
+          "min": -0.8460537791252136,
+          "max": 0.28001782298088074,
+          "delta": -0.7896625474095345
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.788372278213501,
+          "ultimo": 0.14176535606384277,
+          "min": 0.14022564888000488,
+          "max": 0.9873695373535156,
+          "delta": -0.6466069221496582
+        }
+      ]
+    },
+    {
+      "id": 238452184,
+      "nombre": "Double_Blade_Spin::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 5.666666666666667,
+      "duracion_segundos": 5.666666666666667,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": -0.0055280886590480804,
+          "ultimo": 0.846660315990448,
+          "min": -0.0055280886590480804,
+          "max": 0.9319404363632202,
+          "delta": 0.8521884046494961
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.06280335783958435,
+          "ultimo": -2.275735378265381,
+          "min": -2.322923183441162,
+          "max": -0.06280335783958435,
+          "delta": -2.2129320204257965
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 1.0331610441207886,
+          "ultimo": 0.43750083446502686,
+          "min": 0.43676745891571045,
+          "max": 1.3835463523864746,
+          "delta": -0.5956602096557617
+        }
+      ]
+    },
+    {
+      "id": 117780514,
+      "nombre": "Draw_and_Shoot_from_Back::AnimStack",
+      "inicio_segundos": 0.0,
+      "fin_segundos": 7.833333333333333,
+      "duracion_segundos": 7.833333333333333,
+      "curvas": 261,
+      "fps_muestreo": {
+        "60.0": 261
+      },
+      "raiz_traslacion": [
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|X"
+          ],
+          "primero": 0.004947228357195854,
+          "ultimo": 0.00494723953306675,
+          "min": -0.013037758879363537,
+          "max": 0.09050261974334717,
+          "delta": 1.1175870895385742e-08
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Y"
+          ],
+          "primero": -0.05345875024795532,
+          "ultimo": -0.05345875024795532,
+          "min": -0.07487375289201736,
+          "max": -0.0004583597183227539,
+          "delta": 0.0
+        },
+        {
+          "modelo": "mixamorig:Hips::Model",
+          "eje": [
+            "d|Z"
+          ],
+          "primero": 0.9757815003395081,
+          "ultimo": 0.9757816791534424,
+          "min": 0.9746086001396179,
+          "max": 0.9759419560432434,
+          "delta": 1.7881393432617188e-07
+        }
+      ]
+    }
+  ],
+  "modelos": [
+    {
+      "id": 930776867,
+      "nombre": "Armature::Model",
+      "tipo": "Null",
+      "transformacion": {
+        "Lcl Translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Lcl Rotation": [
+          -90.00000250447816,
+          -0.0,
+          0.0
+        ],
+        "Lcl Scaling": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 224579762,
+      "nombre": "output_unwrapped::Model",
+      "tipo": "Mesh",
+      "transformacion": {
+        "Lcl Translation": [
+          7.152557373046875e-07,
+          7.779920565553766e-07,
+          -4.768371127283899e-06
+        ],
+        "Lcl Rotation": [
+          -90.00000250447816,
+          -1.3660378543581001e-06,
+          0.0
+        ],
+        "Lcl Scaling": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 452506788,
+      "nombre": "mixamorig:Hips::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          4.7497451305389404e-08,
+          -0.11869275569915771,
+          1.0449538230895996
+        ],
+        "Lcl Rotation": [
+          82.87455108683494,
+          -0.0,
+          0.0
+        ],
+        "Lcl Scaling": [
+          1.0,
+          0.9999999403953552,
+          0.9999999403953552
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 58414165,
+      "nombre": "mixamorig:Spine::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -3.552713678800501e-15,
+          0.12759044766426086,
+          7.450580596923828e-09
+        ],
+        "Lcl Rotation": [
+          -2.8823532766803095,
+          0.0,
+          0.0
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 852543343,
+      "nombre": "mixamorig:Spine1::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          0.0,
+          0.13659588992595673,
+          2.2351741790771484e-08
+        ],
+        "Lcl Rotation": [
+          1.0354096139016835,
+          -0.0,
+          0.0
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.000000238418579,
+          1.000000238418579
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 938287109,
+      "nombre": "mixamorig:Spine2::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          0.0,
+          0.15220656991004944,
+          -1.862645149230957e-08
+        ],
+        "Lcl Rotation": [
+          4.886506016202944,
+          1.296659865594607e-12,
+          1.6554437690844104e-12
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0000001192092896,
+          1.0000001192092896
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 994744015,
+      "nombre": "mixamorig:Neck::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          2.393128538624679e-15,
+          0.11106166988611221,
+          0.0
+        ],
+        "Lcl Rotation": [
+          11.680573730790082,
+          -1.4329612125317799e-12,
+          -1.5389750752525257e-12
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 774177903,
+      "nombre": "mixamorig:Head::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -5.148372132530044e-21,
+          0.11974187940359116,
+          7.450580596923828e-09
+        ],
+        "Lcl Rotation": [
+          3.4269362120364737,
+          -7.266235276815535,
+          -6.757240188356076
+        ],
+        "Lcl Scaling": [
+          0.9999999403953552,
+          1.000000238418579,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 782908260,
+      "nombre": "mixamorig:HeadTop_End::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -6.612390279769897e-08,
+          0.19009579718112946,
+          -4.866160452365875e-08
+        ],
+        "Lcl Rotation": [
+          -2.4012383800826078e-05,
+          5.282727285958732e-06,
+          1.1899468566187592e-05
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0000001192092896,
+          0.9999999403953552
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 307787098,
+      "nombre": "headfront::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          0.02213124930858612,
+          0.03822687640786171,
+          0.19638869166374207
+        ],
+        "Lcl Rotation": [
+          -79.83186573613433,
+          -172.39110597167044,
+          6.368427827871692
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0000001192092896,
+          1.000000238418579
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 586104857,
+      "nombre": "mixamorig:LeftShoulder::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          0.11077944189310074,
+          0.07498062402009964,
+          -0.05017528682947159
+        ],
+        "Lcl Rotation": [
+          9.43916946124859,
+          -93.0888735943464,
+          -106.5322568244406
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 270897961,
+      "nombre": "mixamorig:LeftArm::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -1.7456969203522021e-09,
+          0.12759029865264893,
+          -2.2873237526255252e-07
+        ],
+        "Lcl Rotation": [
+          3.6982341006337305,
+          117.22967861194705,
+          1.7701571820254616
+        ],
+        "Lcl Scaling": [
+          0.9999997615814209,
+          0.9999995231628418,
+          0.9999998211860657
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 403254270,
+      "nombre": "mixamorig:LeftForeArm::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          3.6833807826042175e-07,
+          0.26422226428985596,
+          7.916241884231567e-09
+        ],
+        "Lcl Rotation": [
+          1.8249622997605266,
+          15.751700301613367,
+          12.217036424996747
+        ],
+        "Lcl Scaling": [
+          1.0000003576278687,
+          1.0000003576278687,
+          1.0000001192092896
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 555572709,
+      "nombre": "mixamorig:LeftHand::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          1.862645149230957e-09,
+          0.2474573403596878,
+          1.1175870895385742e-08
+        ],
+        "Lcl Rotation": [
+          4.654081082049757,
+          -5.558818184793401,
+          -6.981319058230331
+        ],
+        "Lcl Scaling": [
+          0.9999996423721313,
+          0.9999999403953552,
+          1.0000001192092896
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 68303036,
+      "nombre": "mixamorig:LeftHandMiddle4::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -7.450580596923828e-08,
+          0.2429734468460083,
+          2.1979212760925293e-07
+        ],
+        "Lcl Rotation": [
+          -0.0001283184297021561,
+          -126.64110555233434,
+          -4.53630596042639e-05
+        ],
+        "Lcl Scaling": [
+          0.9999995827674866,
+          1.0,
+          0.9999998807907104
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 621856899,
+      "nombre": "mixamorig:RightShoulder::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -0.11077943444252014,
+          0.07498062402009964,
+          -0.05017528682947159
+        ],
+        "Lcl Rotation": [
+          9.43916946124859,
+          93.0888735943464,
+          106.5322568244406
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 834870862,
+      "nombre": "mixamorig:RightArm::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          3.385405733524749e-09,
+          0.12759029865264893,
+          -2.417696691736637e-07
+        ],
+        "Lcl Rotation": [
+          3.6982341006337305,
+          -117.22967861194705,
+          -1.7701571820254616
+        ],
+        "Lcl Scaling": [
+          0.9999997615814209,
+          0.9999995231628418,
+          0.9999998211860657
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 100885087,
+      "nombre": "mixamorig:RightForeArm::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -3.7229619920253754e-07,
+          0.26422229409217834,
+          2.514570951461792e-08
+        ],
+        "Lcl Rotation": [
+          1.824964007307819,
+          -15.751698594066074,
+          -12.217035571223102
+        ],
+        "Lcl Scaling": [
+          1.0000003576278687,
+          1.0000003576278687,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 688792569,
+      "nombre": "mixamorig:RightHand::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -9.499490261077881e-08,
+          0.24745726585388184,
+          -1.1920928955078125e-07
+        ],
+        "Lcl Rotation": [
+          4.654101572617266,
+          5.558848493757843,
+          6.981376687951452
+        ],
+        "Lcl Scaling": [
+          0.9999997615814209,
+          0.9999998211860657,
+          1.000000238418579
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 887843965,
+      "nombre": "mixamorig:RightHandMiddle4::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          4.842877388000488e-08,
+          0.2418040782213211,
+          7.450580596923828e-09
+        ],
+        "Lcl Rotation": [
+          -3.628764024596045e-05,
+          126.64110555233434,
+          -7.440905173551252e-05
+        ],
+        "Lcl Scaling": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 557698080,
+      "nombre": "mixamorig:LeftUpLeg::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          0.1740819662809372,
+          -0.07851703464984894,
+          -0.009815223515033722
+        ],
+        "Lcl Rotation": [
+          -169.14250407787227,
+          -1.3775902452099804,
+          1.0012539722965652
+        ],
+        "Lcl Scaling": [
+          1.0,
+          0.9999999403953552,
+          1.0000066757202148
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 853207273,
+      "nombre": "mixamorig:LeftLeg::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -6.984919309616089e-10,
+          0.3648488223552704,
+          4.656612873077393e-10
+        ],
+        "Lcl Rotation": [
+          3.0522738690782405,
+          -1.164119512890402,
+          1.243058143562355
+        ],
+        "Lcl Scaling": [
+          0.9999998807907104,
+          0.9999998211860657,
+          0.9999997615814209
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 422106861,
+      "nombre": "mixamorig:LeftFoot::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -1.6432636584795546e-08,
+          0.5339248776435852,
+          -5.228368848975151e-09
+        ],
+        "Lcl Rotation": [
+          -66.1913564164044,
+          10.823487442791032,
+          -64.74069936877456
+        ],
+        "Lcl Scaling": [
+          1.000000238418579,
+          1.0,
+          1.0000001192092896
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 220303035,
+      "nombre": "mixamorig:LeftToeBase::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -1.1952627687605855e-07,
+          0.1659710854291916,
+          6.706851962690052e-08
+        ],
+        "Lcl Rotation": [
+          25.58600303653636,
+          107.58969305136362,
+          0.00011369091195859014
+        ],
+        "Lcl Scaling": [
+          1.000000238418579,
+          1.0000004768371582,
+          1.000000238418579
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 174587422,
+      "nombre": "mixamorig:LeftToe_End::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          2.2351896333816512e-08,
+          0.12247830629348755,
+          2.579115232492768e-08
+        ],
+        "Lcl Rotation": [
+          75.1202509824978,
+          -9.401128722666202,
+          173.33181426567793
+        ],
+        "Lcl Scaling": [
+          0.9999999403953552,
+          0.9999996423721313,
+          1.0000001192092896
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 631276370,
+      "nombre": "mixamorig:RightUpLeg::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          -0.174081951379776,
+          -0.07851703464984894,
+          -0.009815223515033722
+        ],
+        "Lcl Rotation": [
+          -169.14250407787227,
+          1.3775902452099804,
+          -1.0012539722965652
+        ],
+        "Lcl Scaling": [
+          1.0,
+          0.9999999403953552,
+          1.0000066757202148
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 719011728,
+      "nombre": "mixamorig:RightLeg::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          6.984919309616089e-10,
+          0.3648488223552704,
+          -1.862645149230957e-09
+        ],
+        "Lcl Rotation": [
+          3.0522738690782405,
+          1.164118125508227,
+          -1.243056649458474
+        ],
+        "Lcl Scaling": [
+          0.9999998807907104,
+          0.9999998211860657,
+          0.9999997615814209
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 33764539,
+      "nombre": "mixamorig:RightFoot::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          1.3784047681042466e-08,
+          0.5339248776435852,
+          -2.567007051368364e-09
+        ],
+        "Lcl Rotation": [
+          -67.69976954365586,
+          -9.264688010032382,
+          61.56501657455547
+        ],
+        "Lcl Scaling": [
+          1.0000001192092896,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 709686726,
+      "nombre": "mixamorig:RightToeBase::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          7.835885895701722e-08,
+          0.1715860813856125,
+          6.381310413416941e-08
+        ],
+        "Lcl Rotation": [
+          24.69148560433835,
+          -111.95509234616138,
+          -4.092501883994301e-05
+        ],
+        "Lcl Scaling": [
+          1.0000001192092896,
+          1.0000001192092896,
+          1.000000238418579
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 228172447,
+      "nombre": "mixamorig:RightToe_End::Model",
+      "tipo": "LimbNode",
+      "transformacion": {
+        "Lcl Translation": [
+          3.7252799955922455e-08,
+          0.12755298614501953,
+          -1.0154124652217433e-08
+        ],
+        "Lcl Rotation": [
+          17.47913027479046,
+          10.47814539439237,
+          135.18076812819623
+        ],
+        "Lcl Scaling": [
+          1.0000001192092896,
+          1.0,
+          1.0
+        ],
+        "DefaultAttributeIndex": [
+          0
+        ],
+        "InheritType": [
+          1
+        ]
+      }
+    }
+  ],
+  "geometrias": [
+    {
+      "nombre": "output_unwrapped::Geometry",
+      "vertices": 9918,
+      "poligonos": 9920
+    }
+  ],
+  "tipos_objetos": {
+    "NodeAttribute": 29,
+    "Geometry": 1,
+    "Model": 30,
+    "Pose": 1,
+    "Deformer": 29,
+    "Material": 1,
+    "Texture": 4,
+    "Video": 4,
+    "AnimationStack": 12,
+    "AnimationLayer": 12,
+    "AnimationCurveNode": 1044,
+    "AnimationCurve": 3132
+  }
+}
