@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Menú · burbujas y luz perceptibles · 13/12/2026
+
+Corregida animación demasiado sutil por devolución del creador: 14 burbujas con contorno ascienden desde el inicio; luz interior se enciende/apaga realmente, atenuando también el brillo pintado, primer pulso tras 0,4 s. Conservados imagen aprobada, centro, oscuridad global y parámetros editables. 37 controles ligeros sin fallos ni errores/advertencias.
+
+El creador permitió expresamente una revisión gráfica puntual: menú observado a 1280 × 720/30 FPS con perfil temporal, burbujas y foco encendido/apagado comprobados. Registro limpio y ventana propia cerrada al terminar. No aventura, importación nueva, pruebas pesadas o partida personal. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md). Resultado pendiente de valoración estética del creador; permiso gráfico no permanente. Sustituye la falta de revisión visual de los bloques históricos siguientes.
+
 ## Menú con imagen aprobada · 13/12/2026
 
 Tras rechazar el diorama, el creador aprobó la segunda imagen y su animación: cueva centrada, oscura, profunda y sin superficie. Integrada copia exacta a resolución original en el menú habitual, con distorsión mínima, 24 motas lentas y pulso interior localizado. Sustituye el render 3D del fondo por imagen/efectos 2D; no cambia navegación, clases o aventura. Ajustes editables y pausa sin foco/oculto, 30 Hz.

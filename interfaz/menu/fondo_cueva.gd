@@ -10,7 +10,18 @@ class Sedimento extends Node2D:
 		for i in puntos.size():
 			draw_circle(puntos[i],radios[i],Color(.48,.65,.68,opacidades[i]),true,-1,true)
 
+class Burbujas extends Node2D:
+	var puntos: Array[Vector2]=[]
+	var radios: Array[float]=[]
+	var opacidades: Array[float]=[]
+	func _draw() -> void:
+		for i in puntos.size():
+			var ancho:=maxf(.7,radios[i]*.15)
+			draw_circle(puntos[i],radios[i],Color(.43,.65,.71,opacidades[i]),false,ancho,true)
+			draw_arc(puntos[i],radios[i]*.72,-2.7,-1.4,8,Color(.72,.85,.88,opacidades[i]*.85),ancho*.8,true)
+
 var sedimento: Sedimento
+var burbujas: Burbujas
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0
@@ -19,6 +30,7 @@ var _inicio_pulso := -100.0
 var _acumulado := 0.0
 var _azar := RandomNumberGenerator.new()
 var _particulas: Array[Vector4]=[]
+var _burbujas: Array[Vector4]=[]
 
 func _ready() -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -34,6 +46,7 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("radio_luz",ajustes.radio_luz)
 	material_agua.set_shader_parameter("color_luz",ajustes.presencia)
 	material_agua.set_shader_parameter("intensidad_luz",ajustes.luz_destello)
+	material_agua.set_shader_parameter("apagado_luz",ajustes.apagado_luz)
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
 	_azar.seed=ajustes.semilla
 	sedimento=Sedimento.new()
@@ -41,7 +54,12 @@ func _ready() -> void:
 	add_child(sedimento)
 	for i in ajustes.particulas:
 		_particulas.append(Vector4(_azar.randf(),_azar.randf(),_azar.randf_range(.65,1.3),_azar.randf_range(0,TAU)))
-	_proximo_pulso=_azar.randf_range(ajustes.intervalo_pulsos.x,ajustes.intervalo_pulsos.y)
+	burbujas=Burbujas.new()
+	burbujas.name="BurbujasAscendentes"
+	add_child(burbujas)
+	for i in ajustes.burbujas:
+		_burbujas.append(Vector4(_azar.randf_range(.12,.96),float(i)/ajustes.burbujas,_azar.randf_range(.7,1.3),_azar.randf_range(0,TAU)))
+	_proximo_pulso=ajustes.espera_inicial
 	resized.connect(_dimensionar)
 	_dimensionar()
 
@@ -53,6 +71,7 @@ func _dimensionar() -> void:
 	var recorte:=Vector2(minf(1,aspecto_pantalla/aspecto_imagen),minf(1,aspecto_imagen/aspecto_pantalla))
 	material_agua.set_shader_parameter("recorte",recorte)
 	_actualizar_sedimento()
+	_actualizar_burbujas()
 
 func _process(delta: float) -> void:
 	_actualizar_animacion(delta,get_window().has_focus())
@@ -79,6 +98,7 @@ func avanzar_animacion(delta: float) -> void:
 	material_agua.set_shader_parameter("pulso",pulso)
 	material_agua.set_shader_parameter("tiempo",tiempo)
 	_actualizar_sedimento()
+	_actualizar_burbujas()
 
 func _actualizar_sedimento() -> void:
 	if sedimento==null:return
@@ -93,3 +113,18 @@ func _actualizar_sedimento() -> void:
 		sedimento.radios.append(base.z*escala)
 		sedimento.opacidades.append(ajustes.opacidad_sedimento*base.z*borde)
 	sedimento.queue_redraw()
+
+func _actualizar_burbujas() -> void:
+	if burbujas==null:return
+	burbujas.puntos.clear()
+	burbujas.radios.clear()
+	burbujas.opacidades.clear()
+	var escala:=maxf(.5,size.y/720.0)
+	for base in _burbujas:
+		var y:=fposmod(base.y-tiempo*ajustes.velocidad_burbujas*base.z,1.16)-.08
+		var x:=base.x+sin(tiempo*.8+base.w)*.008
+		var borde:=smoothstep(-.04,.06,y)*(1-smoothstep(.94,1.04,y))
+		burbujas.puntos.append(Vector2(x,y)*size)
+		burbujas.radios.append(lerpf(ajustes.radio_burbujas.x,ajustes.radio_burbujas.y,(base.z-.7)/.6)*escala)
+		burbujas.opacidades.append(ajustes.opacidad_burbujas*base.z*borde)
+	burbujas.queue_redraw()

@@ -1,6 +1,18 @@
 # Menú · Cueva sumergida de La Voz · 13/12/2026
 
-## Versión vigente · ilustración aprobada y animación
+## Versión vigente · burbujas y encendido visible
+
+El creador indicó que el primer movimiento no se apreciaba y pidió burbujas ascendentes y luz interior que se encienda/apague. Las motas anteriores tenían radios inferiores a un píxel en 720p; el pulso añadía apenas 0,016 de luz en un área muy pequeña después de 7–13 s. No se encontró un fallo de ejecución: los efectos eran demasiado discretos.
+
+Se conservan la ilustración intacta, el encuadre y la distorsión mínima. Se suman **14 burbujas** transparentes con contorno y reflejo corto, radio de 2,5–5,5 píxeles a 720p, velocidades individuales y vaivén lateral. Ascienden desde que se abre el menú, desaparecen suavemente en los bordes y reaparecen abajo sin física. Las 24 motas siguen como segunda capa de profundidad.
+
+La luz comienza su primer encendido tras **0,4 s**, sube y baja durante **4,2 s** y repite con separaciones de **6–9 s** entre comienzos. Aporte máximo 0,055, radio local de 0,055 × 0,065 UV; al apagarse se atenúa hasta el 90 % del brillo pintado, en un foco pequeño independiente. Así no queda siempre encendido el punto de la imagen original. No cambia la iluminación global ni aparece un portal. Cantidad/radio/velocidad/opacidad de burbujas y los parámetros de luz son editables en el recurso existente.
+
+**37 controles ligeros aprobados**, sin errores/advertencias: imagen idéntica, subida/tamaño/opacidad de burbujas, pulso/espera/apagado, pausa y navegación real. Evidencia en `Codex/MenuBurbujas20261213/prueba_menu.log`; perfil temporal. Sin nuevas importaciones o simulaciones numerosas.
+
+**Revisión gráfica puntual autorizada expresamente por el creador en esta conversación.** Se abrió solo el menú a 1280 × 720 y máximo 30 FPS, con perfil temporal; se observaron posiciones ascendentes diferentes de las burbujas y el foco interior apagado/encendido en capturas consecutivas. Registro visual sin errores/advertencias de Godot. Se cerró la ventana propia al terminar y se confirmó que ya no estaba abierta. No se cargó aventura ni se tocó la partida personal. Esto verifica la ejecución visual; la valoración estética final queda para el creador. El permiso fue para esta revisión puntual y no reemplaza la restricción permanente de consultar antes de futuras ejecuciones gráficas/pesadas.
+
+## Antecedente · primera animación de la ilustración
 
 El creador rechazó la calidad del diorama, pidió resolver primero la imagen y aprobó la segunda propuesta: **cueva centrada, más oscura, profunda y aislada; sin superficie visible ni rayos desde arriba**. Después autorizó animarla conservando esa composición. Esta versión sustituye el decorado 3D descrito como antecedente abajo.
 

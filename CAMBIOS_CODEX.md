@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Burbujas ascendentes y encendido de la cueva · 13/12/2026
+
+Por devolución del creador, reforzado movimiento antes casi imperceptible. Catorce burbujas transparentes con contorno/reflejo, subida y vaivén propios, sin física. Luz local con primer pulso a 0,4 s, duración 4,2 s e intervalos 6–9 s; apaga también el brillo pintado, no solo la luz añadida. Imagen original, centro, oscuridad global, navegación y aventura intactos. Todo ajustable en el recurso del menú.
+
+37 controles ligeros sin fallos, errores o advertencias. Con permiso expreso puntual se abrió únicamente el menú a 1280 × 720/30 FPS con perfil temporal: comprobados movimiento ascendente y estados apagado/encendido. Registro gráfico limpio y ventana propia cerrada al terminar. Sin nuevas importaciones, partida personal, aventura o pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; permiso no permanente y valoración estética pendiente del creador.
+
 ## Imagen aprobada de cueva y animación del menú · 13/12/2026
 
 El creador rechazó el diorama y aprobó la segunda imagen: cueva centrada, menos luminosa y sin superficie por estar profunda/aislada. Copia original PNG incorporada al menú con procedencia/prompt, sin retoque destructivo. Sustituida construcción 3D por imagen a resolución original y efectos 2D: distorsión mínima, 24 motas y pulso tenue localizado; recorte proporcional centrado. Ajustes exportados, actualización a 30 Hz y pausa sin foco/oculto. Flujo, clases, guardados y mundo intactos.
