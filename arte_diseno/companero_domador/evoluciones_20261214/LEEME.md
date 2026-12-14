@@ -1,5 +1,7 @@
 # Evoluciones del compañero del Domador · propuesta visual · 14/12/2026
 
+**Actualización de dirección:** el creador valoró favorablemente v2 («Está mucho mejor») y pidió perspectivas para pasarla a 3D, una imagen por etapa. Ya disponibles [cuatro láminas independientes de modelado](../perspectivas_20261214/LEEME.md). La dirección evolutiva se utiliza como referencia; no se fijan con ello medidas técnicas, bonos o funcionamiento del juego. El estado histórico de revisión descrito debajo corresponde a la propuesta antes de esta respuesta.
+
 El creador respondió favorablemente al diseño base y pidió diagramar evoluciones, proponiendo los niveles 4, 7 y 10 para revisarlas después. Luego corrigió la primera comparación: quiere una transformación mayor y gradual hacia una especie de tigre dientes de sable. **La versión vigente es v2**, que conserva la identidad de la [propuesta A](../propuesta_a_20261214/LEEME.md) como punto de partida. Las evoluciones están **pendientes de revisión**; «Rastreador de ribera» sigue siendo un descriptor provisional.
 
 ![Comparativa vigente: transformación hacia dientes de sable](companero_domador_evoluciones_sable_v2.png)

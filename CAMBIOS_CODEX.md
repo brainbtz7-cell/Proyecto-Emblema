@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Perspectivas independientes de las cuatro etapas del compañero · 14/12/2026
+
+El creador valora v2 y solicita perspectivas para modelado, aclarando una imagen por nivel. Generadas por separado con la herramienta integrada cuatro láminas PNG 1536 × 1024: base/N4/N7/N10, cada una con frente, perfil lateral, espalda y tres cuartos de su propia etapa. Preservadas identidad, paleta y jerarquía de colmillos; no se mezclan niveles en una entrega. Copias íntegras, prompts exactos, procedencia y hashes en `arte_diseno/companero_domador/perspectivas_20261214`; ZIP de cuatro PNG en Codex/Entregas, fuera del repositorio para evitar duplicación.
+
+Imágenes inspeccionadas, dimensiones leídas y copias contrastadas por hash. Referencias de modelado con intención ortográfica, sin reclamar medidas exactas o escala común entre archivos. Originales intactos y arte fuera de importación; no juego/editor/debugger, pruebas del motor, modelos, integración o cambios de reglas/progreso. Nombre, magnitudes de crecimiento y bonos siguen abiertos. Sin publicación remota.
+
 ## Diagrama de evoluciones del compañero hacia dientes de sable · 14/12/2026
 
 El creador acepta la dirección base y pide diagramar evolución visual en N4/N7/N10 para revisar. Generada v1 de crecimiento/gorguera; su corrección pide transformar más la criatura hacia un tigre dientes de sable. V2 vigente presenta primeros caninos en N4, transición clara en N7 y gran felino con colmillos largos en N10, cambiando también orejas, rostro, rayado, pecho y antebrazos. Ojos ámbar, máscara facial, paleta y base reconocible conservados. Ambas copias íntegras, prompts exactos y procedencia/hashes bajo `arte_diseno/companero_domador/evoluciones_20261214`; base intacta y estado de su aprobación actualizado.
