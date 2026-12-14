@@ -1,6 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+#include "res://interfaz/menu/coordenadas_cueva.gdshaderinc"
+
 uniform float tiempo = 0.0;
 uniform float pulso : hint_range(0.0,1.0) = 0.0;
 uniform float pulso_medio = 0.0;
@@ -32,11 +34,8 @@ uniform float apagado_luz : hint_range(0.0,1.0) = 0.9;
 
 void fragment() {
 	vec2 uv = (UV - 0.5) * recorte + 0.5;
-	// La distorsión se desvanece en el contorno para no descubrir bordes de la imagen.
-	vec2 margen = smoothstep(vec2(0.0),vec2(0.04),uv) * (vec2(1.0)-smoothstep(vec2(0.96),vec2(1.0),uv));
 	float corriente=tiempo*velocidad_agua;
-	vec2 onda=vec2(sin(uv.y*13.0+corriente)+0.35*sin(uv.x*9.0-uv.y*7.0-corriente*0.63),sin(uv.x*11.0-corriente*0.71)+0.35*sin(uv.y*8.0+uv.x*5.0+corriente*0.47))/1.35;
-	uv = clamp(uv+onda*distorsion*margen.x*margen.y,vec2(0.0),vec2(1.0));
+	uv=coordenadas_cueva(uv,tiempo,velocidad_agua,distorsion);
 	vec4 imagen = texture(TEXTURE,uv);
 	vec3 entorno=texture(textura_alrededores,uv).rgb;
 	// Son pesos de profundidad, no colores: no deben convertirse de sRGB a lineal.

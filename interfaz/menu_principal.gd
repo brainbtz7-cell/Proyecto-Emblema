@@ -2,7 +2,7 @@ extends Control
 
 ## Tipografía exclusiva del menú inicial, su selector y sus controles.
 @export var tipografia: Resource=preload("res://interfaz/menu/tipografia_menu.tres")
-## Inicio de las opciones respecto del alto de pantalla; título reservado para otra composición.
+## Inicio de las opciones respecto del alto de pantalla; el título pertenece al fondo.
 @export_range(.35,.65,.01) var eje_opciones := .52
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"

@@ -23,6 +23,7 @@ class Burbujas extends Node2D:
 var sedimento: Sedimento
 var burbujas: Burbujas
 var algas: Node2D
+var titulo: Label
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0
@@ -83,6 +84,10 @@ func _ready() -> void:
 	_azar.seed=ajustes.semilla
 	if ajustes.semilla_luz==0:_azar_luz.randomize()
 	else:_azar_luz.seed=ajustes.semilla_luz
+	titulo=load("res://interfaz/menu/titulo_de_cueva.gd").new()
+	titulo.name="TituloTrasLasRocas"
+	add_child(titulo)
+	titulo.configurar(ajustes)
 	algas=load("res://interfaz/menu/algas_cueva.gd").new()
 	algas.name="AlgasDeLaCueva"
 	algas.configurar(ajustes,texture.get_width()/float(texture.get_height()))
@@ -114,6 +119,7 @@ func _dimensionar() -> void:
 	var recorte:=Vector2(minf(1,aspecto_pantalla/aspecto_imagen),minf(1,aspecto_imagen/aspecto_pantalla))
 	_recorte=recorte/maxf(1,ajustes.acercamiento)
 	material_agua.set_shader_parameter("recorte",_recorte)
+	titulo.encuadrar(size,_recorte,texture.get_size())
 	_actualizar_sedimento()
 	_actualizar_burbujas()
 	algas.actualizar(tiempo,size,_recorte,maxf(pulso,pulso_medio))
@@ -149,6 +155,7 @@ func avanzar_animacion(delta: float) -> void:
 	material_agua.set_shader_parameter("pulso_medio",pulso_medio)
 	material_agua.set_shader_parameter("pulso_boca",pulso_boca)
 	material_agua.set_shader_parameter("tiempo",tiempo)
+	titulo.actualizar(tiempo,maxf(pulso,pulso_medio))
 	_actualizar_sedimento()
 	_actualizar_burbujas()
 	algas.actualizar(tiempo,size,_recorte,maxf(pulso,pulso_medio))

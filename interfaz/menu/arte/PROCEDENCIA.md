@@ -1,5 +1,9 @@
 # Cueva profunda · imagen aprobada para el menú
 
+## Título ambiental · 14/12/2026
+
+«Proyecto Emblema» se compone como texto dinámico con Cormorant Garamond ya incluida y su licencia existente en `interfaz/fuentes`. No hay nueva generación o edición de imágenes, fuente descargada o modificación destructiva de las ilustraciones. La misma máscara SVG del macizo oculta parcialmente las letras mediante un shader; no incorpora símbolos o elementos narrativos. Configuración y límites en MENU_CUEVA_LA_VOZ.md; resultado visual pendiente de revisión.
+
 ## Mapa de planos de roca · 14/12/2026
 
 `planos_roca_cueva.svg`: recurso vectorial original de datos, 1672 × 941, trazado sobre el encuadre compartido por v2/v3. Rojo = túnel profundo; verde = pared intermedia; azul = boca/macizo cercano. Los canales se mezclan en los bordes mediante trazos de opacidad graduada y se normalizan en el shader. No se interpretan como colores de iluminación ni llevan conversión sRGB; tampoco se muestran directamente.

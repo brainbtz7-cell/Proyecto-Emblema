@@ -2,7 +2,7 @@
 
 ## Dirección vigente
 
-Cormorant Garamond existente en el proyecto para portada, menú, pausa, inventario, diario, HUD y combate. El título se oculta en las opciones iniciales; queda pendiente su futura composición detrás de la cueva, sin añadirla todavía. Las opciones conservan posición baja, solo palabras y respuesta cromática al foco/cursor. Fondo aprobado intacto.
+Cormorant Garamond existente en el proyecto para portada, menú, pausa, inventario, diario, HUD y combate. El título no forma parte de las opciones: ahora aparece grande y tenue dentro de la composición de fondo, parcialmente oculto por la máscara natural de roca. Las opciones conservan posición baja, solo palabras y respuesta cromática al foco/cursor. Ilustración aprobada intacta; título como capa de texto independiente y editable. Detalle en MENU_CUEVA_LA_VOZ.md.
 
 Los paneles del HUD/combate se conservan. El cambio no modifica reglas, probabilidades, daño, turnos, efectos, experiencia, guardado o condiciones de las habilidades.
 

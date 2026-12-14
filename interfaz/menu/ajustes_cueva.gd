@@ -5,6 +5,20 @@ extends Resource
 @export_range(10,60,1) var cuadros_por_segundo := 30
 ## Acercamiento centrado del fondo; luz y contorno usan el mismo encuadre.
 @export_range(1,1.5,.01) var acercamiento := 1.24
+## Título ambiental independiente de las opciones; la roca lo oculta mediante su contorno.
+@export var titulo_habilitado := true
+@export var texto_titulo := "Proyecto Emblema"
+@export var fuente_titulo: Font=preload("res://interfaz/fuentes/cormorant_garamond.ttf")
+## Centro del texto en la ilustración original, antes de acercamiento y recorte.
+@export var centro_titulo := Vector2(.51,.215)
+@export_range(80,240,1) var tamano_titulo := 168
+## Fracción del ancho visible que puede ocupar el texto en pantallas estrechas.
+@export_range(.6,.95,.01) var ancho_maximo_titulo := .88
+## Limita la altura en formatos panorámicos para conservar el nombre dentro del encuadre.
+@export_range(.15,.4,.01) var alto_maximo_titulo := .28
+@export_range(0,.1,.005) var margen_superior_titulo := .025
+@export var color_titulo := Color("b6b8a6")
+@export_range(.05,.5,.01) var opacidad_titulo := .28
 ## Luminosidad de los contornos de roca, sin alterar la imagen original.
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.

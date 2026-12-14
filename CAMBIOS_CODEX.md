@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Proyecto Emblema detrás de la cueva · 14/12/2026
+
+Pedido aplicado: título editorial grande en Cormorant, tono marfil apagado, baja opacidad y leve respuesta al pulso existente. Nueva capa Label con máscara inversa del macizo: rocas parcialmente ocultan letras sin modificar el PNG ni iluminar el exterior. Comparte zoom/recorte/coordenadas de agua; fórmula extraída a include común sin alterarla. Escala y posición se adaptan para conservar el título dentro del encuadre en formatos estrechos y panorámicos. Configuración editable, sin ratón/foco y liberada con fondo; algas/partículas permanecen delante.
+
+82 controles del menú y medidas sin render de 1280 × 720, 640 × 480 y 2560 × 1080, áreas visibles/cubiertas por máscara, reloj/pausa/clics/liberación, sin errores/advertencias finales. Registros `Codex/TituloTrasCueva20261214/prueba_menu.log` y `mediciones.log`; perfil temporal/audio Dummy y sin ventanas/debugger/capturas/aventura/importaciones/pruebas pesadas. No añade imagen, paquete, vista secundaria o canon; luz lenta/audio/UI/progreso conservados. Revisión de render y apreciación visual pendientes del creador. Sin publicación remota o partida personal alterada.
+
 ## HUD y combate con la fuente de portada; título retirado · 14/12/2026
 
 Pedido aplicado: título oculto en las opciones iniciales, que conservan posición baja y presentación sin recuadros; su futura composición detrás de la cueva queda pendiente. Fondo aprobado intacto. Nueva configuración editable tipografia_hud.tres: Cormorant con trazo reforzado y mínimos 18/20, PV propios 22. Adaptados vida/EXP, encargos/avisos/atajos, cartel de lugar, acompañantes/sigilo, brújula y nombres sobre personajes. EXP multilineal y cartel de lugar recolocado debajo; vida conserva margen inferior.
