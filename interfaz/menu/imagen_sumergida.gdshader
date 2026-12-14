@@ -3,16 +3,16 @@ render_mode unshaded;
 
 uniform float tiempo = 0.0;
 uniform float pulso : hint_range(0.0,1.0) = 0.0;
-uniform float luz_ambiente = 0.24;
-uniform float vineta = 0.48;
+uniform float luz_ambiente = 0.36;
+uniform float vineta = 0.40;
 uniform vec2 ocultar_primer_plano = vec2(0.64,0.84);
-uniform float intensidad_reflejos = 2.5;
+uniform float intensidad_reflejos = 3.8;
 uniform float distorsion : hint_range(0.0,0.002) = 0.00055;
 uniform vec2 recorte = vec2(1.0);
 uniform vec2 centro_luz = vec2(0.510,0.578);
-uniform vec2 radio_luz = vec2(0.10,0.11);
+uniform vec2 radio_luz = vec2(0.17,0.20);
 uniform vec4 color_luz : source_color = vec4(0.66,0.85,1.0,1.0);
-uniform float intensidad_luz = 0.30;
+uniform float intensidad_luz = 0.48;
 uniform float apagado_luz : hint_range(0.0,1.0) = 0.9;
 
 void fragment() {

@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Más lectura y mayor iluminación interior · 13/12/2026
+
+Ajuste pedido: ambiente 0,24→0,36 y viñeta 0,48→0,40; destello 0,30→0,48, radio 0,10 × 0,11→0,17 × 0,20 y reflejos 2,5→3,8. Más lectura entre destellos y de las paredes iluminadas. Imagen/encuadre, piso oculto, burbujas, tiempos, portada y aventura intactos. 50 controles breves sin fallos/errores/advertencias, perfil temporal, sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; ajuste todavía sin revisión visual.
+
 ## Siluetas abisales, encuadre distante y piso oculto · 13/12/2026
 
 Aplicados los pedidos de misterio/nocturnidad y vista algo más alejada; corrección posterior elimina lectura del piso incluso durante el fogonazo. Nueva ilustración v3 desde la aprobada, sin sustituir el original; prompt/procedencia registrados. Ambiente 0,24, viñeta 0,48, franja final de oscuridad y burbujas a 0,24. Efecto difuso aceptado conservado, radio acotado al túnel distante. Portada sin marco, opciones, clases y aventura intactas.

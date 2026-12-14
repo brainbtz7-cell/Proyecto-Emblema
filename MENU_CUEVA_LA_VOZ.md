@@ -2,6 +2,8 @@
 
 ## Versión vigente · noche abisal y encuadre distante, sin suelo visible
 
+**Ajuste posterior del creador:** un poco menos de oscuridad y más cueva visible al centellear. Ambiente 0,24 → **0,36**, viñeta 0,48 → **0,40**, destello 0,30 → **0,48**, radio 0,10 × 0,11 → **0,17 × 0,20** y reflejos 2,5 → **3,8**. Se conservan imagen/encuadre, fuente oculta, temporización y máscara final que mantiene oculto el piso. Todos los valores siguen editables. Sustituye las cifras del relato del pase anterior que sigue. 50 controles breves aprobados, sin errores/advertencias, sin ventanas; registro actual en `Codex/CuevaLuzAjustada20261213/prueba_menu.log`, perfil temporal. Sin nuevas imágenes/importaciones, aventura o pruebas pesadas; percepción final pendiente de revisión visual.
+
 El creador pidió alejar algo la vista, leer la cueva principalmente como silueta y ocultar totalmente el piso: misterio, un poco de miedo y profundidad indeterminada. Integrada `interfaz/menu/arte/cueva_abisal_siluetas_v3.png`, nueva edición desde la referencia aprobada y una propuesta intermedia distante. La retirada del punto de vista se resuelve en la ilustración; no es una cámara 3D ni una reducción del rectángulo con bordes vacíos. Procedencia y prompt en [interfaz/menu/arte/PROCEDENCIA.md](interfaz/menu/arte/PROCEDENCIA.md). Original aprobado conservado para poder comparar/revertir.
 
 La nueva imagen ya oculta el suelo y reduce las rocas a contornos oscuros. El ambiente adicional del shader pasa de 0,48 a **0,24** y la viñeta de 0,32 a **0,48**. Se desvanece el primer plano entre Y 0,64–0,84 de la imagen **después** de componer la iluminación: ni siquiera el destello interior revela un suelo en el borde inferior. No hay superficie, horizonte o iluminación de día añadidos.

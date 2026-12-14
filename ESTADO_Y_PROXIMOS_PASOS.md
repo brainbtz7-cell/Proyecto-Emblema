@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Ajuste de iluminación · 13/12/2026:** por devolución del creador, ambiente algo más legible (0,36/viñeta 0,40) y fogonazo más amplio/intenso (0,48, radio 0,17 × 0,20, reflejos 3,8). Piso oculto, imagen distante y portada conservados. 50 controles ligeros aprobados sin errores/advertencias, perfil temporal y sin ventanas/importación/aventura. Guía MENU_CUEVA_LA_VOZ.md; valoración visual pendiente. Sustituye las cifras anteriores del bloque siguiente.
+
 ## Cueva abisal distante y sin piso · 13/12/2026
 
 Nuevos pedidos incorporados: vista más alejada, siluetas/nocturnidad y suelo indescifrable. Nueva imagen v3 de ensayo, conservando el original aprobado. Ambiente 0,24 y viñeta 0,48; primer plano se pierde en oscuridad incluso durante destellos. Efecto difuso aceptado conservado, radio ajustado al túnel distante; burbujas menos luminosas. Acceso sin marco/navegación intactos.

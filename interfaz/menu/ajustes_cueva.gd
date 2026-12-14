@@ -4,19 +4,19 @@ extends Resource
 ## Frecuencia máxima de actualización de la animación. La imagen conserva su resolución.
 @export_range(10,60,1) var cuadros_por_segundo := 30
 ## Luminosidad ambiente de la ilustración, sin alterar su archivo original.
-@export_range(.05,1,.01) var luz_ambiente := .24
+@export_range(.05,1,.01) var luz_ambiente := .36
 ## Oscurecimiento adicional en los bordes.
-@export_range(0,.7,.01) var vineta := .48
+@export_range(0,.7,.01) var vineta := .40
 ## Franja de imagen que se pierde en oscuridad, también durante los destellos.
 @export var ocultar_primer_plano := Vector2(.64,.84)
 ## Tinte del fogonazo difuso cuya fuente queda oculta dentro de la cueva.
 @export var presencia := Color("a9d9ff")
 ## Luz localizada durante la descarga, sin destello blanco de pantalla completa.
-@export_range(0,.8,.01) var luz_destello := .30
+@export_range(0,.8,.01) var luz_destello := .48
 ## Posición normalizada del brillo ya presente en la imagen aprobada.
 @export var centro_luz := Vector2(.510,.578)
 ## Alcance elíptico de la luz en coordenadas de imagen.
-@export var radio_luz := Vector2(.10,.11)
+@export var radio_luz := Vector2(.17,.20)
 ## Fracción del brillo pintado que se apaga entre pulsos; solo afecta el foco interior.
 @export_range(0,1,.01) var apagado_luz := .90
 ## Espera breve para que el primer encendido se perciba al abrir el menú.
@@ -26,7 +26,7 @@ extends Resource
 ## Duración total de cada descarga con dos centelleos y una cola breve.
 @export var duracion_pulso := 1.2
 ## Refuerzo de la luz sobre el relieve de las paredes, sin filamento visible.
-@export_range(0,6,.1) var intensidad_reflejos := 2.5
+@export_range(0,6,.1) var intensidad_reflejos := 3.8
 ## Desplazamiento máximo relativo del agua sobre la imagen, sin movimiento de cámara.
 @export_range(0,.002,.0001) var distorsion := .00055
 ## Cantidad acotada de motas lentas; sin simulación de física.
