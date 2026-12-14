@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Encendido y apagado más pausados · 14/12/2026
+
+Pedido aplicado: duración por destello 1,4–2,6→2,8–4,6 s y separación interna 0,4–1→0,7–1,5 s. Sin cambiar brillo, irregularidad, planos, audio, arte/contorno, escala o portada. 67 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; sensación de velocidad pendiente de revisión visual.
+
 ## Cueva un poco más grande · 14/12/2026
 
 Pedido aplicado con acercamiento centrado editable 1,14 (+14 % lineal aproximado). Transformación compartida por arte, máscara, tres planos y visibilidad de partículas; proporciones conservadas. Sin modificar imagen, luz/cadencia, audio, botón o aventura. 67 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; tamaño percibido pendiente de revisión visual.

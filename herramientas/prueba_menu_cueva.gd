@@ -101,7 +101,7 @@ func correr() -> void:
 		pausas[snappedf(pausa,.001)]=true
 		limites_correctos=limites_correctos and pausa>=fondo.ajustes.pausa_grupos.x-.001 and pausa<=fondo.ajustes.pausa_grupos.y+.001 and fondo._repeticiones_cantidad<=2
 		for destello: Dictionary in fondo._destellos:
-			limites_correctos=limites_correctos and float(destello.duracion)>=1.4 and float(destello.duracion)<=2.6
+			limites_correctos=limites_correctos and float(destello.duracion)>=2.8 and float(destello.duracion)<=4.6
 			duraciones[snappedf(float(destello.duracion),.001)]=true
 			intensidades[snappedf(float(destello.intensidad),.001)]=true
 	verificar(cantidades.has(1) and cantidades.has(2),"aparecen grupos simples y dobles en lugar del doble fogonazo fijo")

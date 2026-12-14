@@ -46,9 +46,9 @@ extends Resource
 ## Pausa oscura desde el final de un grupo hasta el comienzo del próximo, en segundos.
 @export var pausa_grupos := Vector2(2.0,7.0)
 ## Duración variable de cada destello, en segundos.
-@export var duracion_destellos := Vector2(1.4,2.6)
+@export var duracion_destellos := Vector2(2.8,4.6)
 ## Oscuridad entre destellos de un mismo grupo, en segundos.
-@export var separacion_destellos := Vector2(.4,1.0)
+@export var separacion_destellos := Vector2(.7,1.5)
 ## Intensidad relativa variable, sin superar la luz máxima configurada.
 @export var intensidad_destellos := Vector2(.65,1.0)
 ## Cero da una secuencia distinta al abrir; otro valor permite reproducirla al revisar.
