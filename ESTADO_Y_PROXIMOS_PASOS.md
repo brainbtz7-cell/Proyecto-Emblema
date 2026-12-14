@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Menú con imagen aprobada · 13/12/2026
+
+Tras rechazar el diorama, el creador aprobó la segunda imagen y su animación: cueva centrada, oscura, profunda y sin superficie. Integrada copia exacta a resolución original en el menú habitual, con distorsión mínima, 24 motas lentas y pulso interior localizado. Sustituye el render 3D del fondo por imagen/efectos 2D; no cambia navegación, clases o aventura. Ajustes editables y pausa sin foco/oculto, 30 Hz.
+
+53 controles ligeros aprobados sin errores/advertencias finales; importación aislada de un solo PNG, perfil temporal, sin ventanas/depurador, aventura o pruebas pesadas. Guía vigente [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md). La imagen está aprobada, el menú animado aún no revisado visualmente; ese ensayo necesita permiso. Las referencias inferiores al diorama describen la versión sustituida. Pasivos ya integrados según el bloque siguiente.
+
 ## Cierre de ronda y pasivos · 13/12/2026
 
 El creador confirmó cierre tras ambas acciones, pasivos por Iniciativa del causante y cancelación al producirse la primera baja. Implementado en el motor compartido: Aura/Sangrado/Veneno al cierre, respuestas inmediatas conservadas, duración por cierres y sin principal adicional. HUD con efectos/PV secuenciales y retorno automático que espera la presentación final. Sin alterar cifras de kits, guardados, misiones o jefes. Sustituye el estado de decisiones pendientes del bloque de menú inferior.

@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Imagen aprobada de cueva y animación del menú · 13/12/2026
+
+El creador rechazó el diorama y aprobó la segunda imagen: cueva centrada, menos luminosa y sin superficie por estar profunda/aislada. Copia original PNG incorporada al menú con procedencia/prompt, sin retoque destructivo. Sustituida construcción 3D por imagen a resolución original y efectos 2D: distorsión mínima, 24 motas y pulso tenue localizado; recorte proporcional centrado. Ajustes exportados, actualización a 30 Hz y pausa sin foco/oculto. Flujo, clases, guardados y mundo intactos.
+
+53 controles ligeros aprobados sin errores/advertencias finales, con perfil temporal. Un solo PNG importado en proyecto mínimo aislado; no importación global, ventanas/depurador, aventura, capturas o pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md. Imagen aprobada por el creador, animación todavía sin revisión visual. Sin modificación del combate ni publicación remota.
+
 ## Cierre de ronda y pasivos · 13/12/2026
 
 Aplicada la aprobación del creador: ambos actúan antes de Aura/Sangrado/Veneno; orden por Iniciativa del causante y primera baja cancela lo restante. Centralizado en el motor de aventura, sin duplicar reglas por clase. Respuestas inmediatas y acciones diferidas de Muro conservadas. Eventos de cierre con objetivo/PV por efecto, ayudas actualizadas y retorno automático protegido hasta terminar la presentación. No se cambian magnitudes, mapas, modelos, misiones, guardados o Documento Maestro.

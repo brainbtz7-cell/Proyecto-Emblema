@@ -1,5 +1,21 @@
 # Menú · Cueva sumergida de La Voz · 13/12/2026
 
+## Versión vigente · ilustración aprobada y animación
+
+El creador rechazó la calidad del diorama, pidió resolver primero la imagen y aprobó la segunda propuesta: **cueva centrada, más oscura, profunda y aislada; sin superficie visible ni rayos desde arriba**. Después autorizó animarla conservando esa composición. Esta versión sustituye el decorado 3D descrito como antecedente abajo.
+
+El menú habitual usa ahora `interfaz/menu/arte/cueva_profunda_aprobada.png`, copia exacta de la imagen aprobada, 1672 × 941, importada sin pérdida ni reducción de tamaño. Fuente y prompt de revisión: [interfaz/menu/arte/PROCEDENCIA.md](interfaz/menu/arte/PROCEDENCIA.md). No se regeneró la imagen para integrarla.
+
+`fondo_cueva.gd` presenta la ilustración y 24 motas de sedimento dibujadas en 2D. `imagen_sumergida.gdshader` desplaza la muestra de imagen menos de un píxel por eje en su resolución original y añade un pulso localizado en el pequeño brillo interior, sin iluminar toda la pantalla. No hay cámara móvil, superficie, rayos, portal, sonido nuevo ni personajes añadidos. El encuadre mantiene el centro y las proporciones; al cambiar de formato se recorta simétricamente, sin estirar la cueva.
+
+El recurso `interfaz/menu/ajustes_cueva.tres` conserva el punto único de configuración. Su script expone amplitud/radio/centro/color del pulso, intervalos de 7–13 s, duración de 3,2 s, distorsión de 0,00055 UV, partículas/opacidad/velocidad, semilla y activación. Aporte luminoso máximo de ensayo: 0,016, dentro de un radio elíptico de 0,028 × 0,035 UV alrededor de (0,510; 0,578). Son ajustes técnicos revisables, no un cambio del arte aprobado.
+
+Animación actualizada como máximo a 30 Hz, detenida cuando el menú está oculto, sin foco o con `animado = false`. Usa un único shader de imagen y dibujos pequeños, sin SubViewport, luces, física ni render 3D del diorama. Se conserva la resolución original de la imagen, en lugar del límite histórico de 648 píxeles. El velo de lectura y los controles siguen separados del fondo: Continúa/Nueva partida, ocho variantes, confirmación, Controles y Volver conservan el flujo habitual. La aventura y sus parámetros gráficos no se modifican.
+
+**53 comprobaciones ligeras aprobadas**, sin errores/advertencias finales: 33 del menú/imagen/recorte/animación/foco/navegación y 20 del selector/presentación mínima del Cazador. Registros en `Codex/MenuImagenAprobada20261213`; APPDATA temporal. Se importó únicamente el PNG en un proyecto mínimo aislado, sin importar el proyecto de aventura. No se abrieron ventanas ni depurador, no se cargó Salbruma ni se ejecutaron pruebas pesadas o capturas. La imagen está aprobada; **el resultado animado dentro del juego todavía requiere revisión visual**. No afirmar que fue renderizado a partir de estos controles sin ventanas.
+
+## Antecedente · primera versión sustituida
+
 ## Dirección del creador
 
 Sustituye la propuesta anterior de costa/Junco: el fondo debe centrarse en la cueva sumergida del encuentro con La Voz, vista **desde fuera y de frente**, con relampagueo interior tenue que sugiera una presencia sobrenatural. Maestro v66, 9.2, vincula la cueva con la visión del origen Klaimyr. Este fondo no implementa ese prólogo ni modifica el encuentro narrativo, la Gruta, el Bastión o la Tableta.
