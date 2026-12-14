@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Planos de profundidad y luz sobre las rocas · 14/12/2026
+
+Pedido aprobado: mantener atmósfera oscura y mejorar profundidad/revelado sin abrir debugger. Añadido mapa SVG original de datos RGB para túnel, pared y boca, con mezclas suaves sobre contornos trazados. Ambiente relativo por plano 0,32/0,65/1 y reflejos ponderados por superficie, reemplazando halos superpuestos. Pared/boca aparecen 0,45/0,95 s después del fondo con distinta distribución lateral. Solo durante esos reflejos se recupera relieve de la imagen v2 en las paredes; vacío interior menos velado. Parámetros editables. Exterior tenue, piso oculto, encuadre, cadencia lenta/irregular, algas, audio y navegación conservados.
+
+82 controles breves sin fallos/errores/advertencias finales; un SVG importado en proyecto mínimo aislado, perfil temporal/audio Dummy y sin ventanas/debugger/capturas/sonido físico/aventura/pruebas pesadas. Evidencia `Codex/PlanosCueva20261214`; render/contraste estético pendientes de revisión autorizada. Sin cambios de canon, partida personal, publicación remota o nuevas imágenes rasterizadas.
+
 ## Recuperación del exterior de la cueva · 14/12/2026
 
 El creador informa que los alrededores siguen invisibles. Causa: la imagen v3 ya tiene el exterior casi negro; aumentar su multiplicador no recupera detalle. Añadida copia íntegra de la versión v2 del mismo encuadre como capa exterior independiente, con exposición 0,14 y gamma 0,72 editables. Comparte recorte/distorsión y máscara rocosa; su suelo se desvanece por separado antes del primer plano. Cueva v3, luz lenta/irregular, algas, audio y navegación conservados.

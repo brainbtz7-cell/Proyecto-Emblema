@@ -2,6 +2,14 @@
 
 ## Versión vigente · noche abisal y encuadre distante, sin suelo visible
 
+**Planos de roca y revelado · 14/12/2026:** por aprobación del creador, nuevo mapa vectorial de datos `arte/planos_roca_cueva.svg`, trazado sobre el mismo encuadre: R identifica túnel profundo, G pared intermedia y B boca/macizo cercano. Bordes mezclados, coordenadas compartidas con textura/contorno/agua; no es un color visible ni geometría 3D. La luz se reparte por esos pesos normalizados en lugar de superponer tres halos completos.
+
+Ambiente relativo por plano `(0,32; 0,65; 1)`: fondo menos legible, entrada con su silueta actual y exposición global conservada. El reflejo profundo aparece primero; pared a **0,45 s**, boca a **0,95 s**, con atenuación 0,65/0,30 y sesgo espacial distinto en cada pared. Son retardos artísticos, no velocidad física de la luz. Pausa del grupo espera la última cola; duración de destellos 2,8–4,6 s e irregularidad conservadas.
+
+En pared/boca, durante el reflejo se recupera parte del relieve real de v2 (`recuperacion_relieve = 0,55`), manteniendo sombras en el vacío interior. Reduce el velo aditivo sobre píxeles oscuros. Exterior tenue independiente y piso oculto después de toda iluminación; escala, algas, partículas, audio, portada y aventura conservados. Mapa y cifras editables en ajustes, pendientes de valoración estética.
+
+**82 comprobaciones breves aprobadas**, sin errores/advertencias finales: separación espacial de canales, mezcla en bordes, ambiente relativo, orden temporal y cola final, además de navegación/pausa/recursos existentes. Solo un SVG importado en proyecto mínimo aislado; perfil temporal/audio Dummy, sin ventanas, debugger, capturas, sonido físico, aventura o pruebas pesadas. Evidencia en `Codex/PlanosCueva20261214`. No valida el render del shader ni el contraste final en pantalla; revisión visual pendiente. Sustituye el revelado por halos y retardos inferiores.
+
 **Exterior recuperado de otra versión · 14/12/2026:** el aumento escalar anterior no resolvió la devolución del creador. La v3 contiene píxeles exteriores casi negros (por ejemplo RGB 0/3/8 frente a 0/19/25 en v2), por lo que se incorpora `arte/alrededores_cueva_v2.png`, copia íntegra de la versión anterior del mismo encuadre. Solo se utiliza fuera de la máscara rocosa, con las mismas coordenadas de recorte/agua. La cueva sigue usando v3 y su propia iluminación; el exterior no recibe los destellos.
 
 `textura_alrededores`, `gamma_alrededores = 0,72` y `luz_fondo = 0,14` permiten recuperar sombras con detalle sin levantar el negro puro. `ocultar_suelo_alrededores = (0,56; 0,64)` desvanece el suelo de v2 antes del primer plano; se conserva además la ocultación final Y 0,64–0,84. No cambia escala, cadencia, algas, audio o portada. Procedencia registrada, sin nueva generación de imágenes.

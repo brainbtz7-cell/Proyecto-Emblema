@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <title>Planos de roca: rojo fondo, verde pared, azul boca; datos sin color de luz</title>
+  <defs>
+    <path id="macizo" d="M350 594 L386 548 L422 530 L453 500 L470 455 L494 418 L531 394 L571 388 L592 369 L627 357 L655 329 L675 294 L708 279 L742 276 L765 253 L804 241 L830 224 L856 218 L879 191 L911 208 L931 226 L953 240 L998 250 L1018 279 L1044 298 L1076 306 L1111 313 L1135 332 L1183 343 L1219 339 L1254 349 L1284 367 L1278 402 L1294 427 L1314 445 L1325 471 L1291 499 L1272 539 L1248 570 L1211 596 L1194 629 L1166 668 L1148 724 L1109 770 L489 770 L458 704 L432 673 L419 639 L381 621 Z"/>
+    <path id="pared" d="M612 485 L634 443 L680 423 L700 399 L745 386 L778 358 L825 343 L871 347 L908 336 L951 350 L978 371 L1024 390 L1041 425 L1082 447 L1104 493 L1093 540 L1110 578 L1080 625 L1060 658 L1012 682 L966 696 L728 710 L682 675 L655 636 L627 594 L636 549 Z"/>
+    <path id="fondo" d="M730 533 L752 495 L782 480 L815 462 L855 466 L890 454 L929 463 L956 491 L981 514 L994 554 L981 585 L986 613 L952 646 L915 654 L872 670 L816 657 L777 665 L744 637 L724 604 L735 570 Z"/>
+  </defs>
+  <rect width="1672" height="941" fill="black"/>
+  <use href="#macizo" fill="blue"/>
+  <g fill="none" stroke="lime" stroke-linejoin="round">
+    <use href="#pared" stroke-width="64" opacity=".08"/>
+    <use href="#pared" stroke-width="48" opacity=".16"/>
+    <use href="#pared" stroke-width="32" opacity=".28"/>
+    <use href="#pared" stroke-width="16" opacity=".58"/>
+  </g>
+  <use href="#pared" fill="lime"/>
+  <g fill="none" stroke="red" stroke-linejoin="round">
+    <use href="#fondo" stroke-width="64" opacity=".08"/>
+    <use href="#fondo" stroke-width="48" opacity=".16"/>
+    <use href="#fondo" stroke-width="32" opacity=".28"/>
+    <use href="#fondo" stroke-width="16" opacity=".58"/>
+  </g>
+  <use href="#fondo" fill="red"/>
+</svg>

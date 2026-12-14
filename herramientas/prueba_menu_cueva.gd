@@ -56,6 +56,19 @@ func correr() -> void:
 	var imagen_exterior: Image=fondo.ajustes.textura_alrededores.get_image()
 	verificar(imagen_exterior.get_size()==imagen.get_size() and imagen_exterior.get_pixel(1320,270).g>imagen.get_pixel(1320,270).g*3 and fondo.material_agua.get_shader_parameter("textura_alrededores")==fondo.ajustes.textura_alrededores,"la capa exterior conserva detalle que ya no existe en la imagen nocturna")
 	verificar(fondo.material_agua.get_shader_parameter("gamma_alrededores")==fondo.ajustes.gamma_alrededores and fondo.ajustes.gamma_alrededores<1 and fondo.material_agua.get_shader_parameter("ocultar_suelo_alrededores")==Vector2(.56,.64),"sombras del exterior recuperables y su piso oculto por separado")
+	var mapa_planos: Image=fondo.ajustes.planos_roca.get_image()
+	var fondo_roca: Color=mapa_planos.get_pixel(852,544)
+	var pared_roca: Color=mapa_planos.get_pixel(675,500)
+	var boca_roca: Color=mapa_planos.get_pixel(885,250)
+	verificar(mapa_planos.get_size()==imagen.get_size() and fondo_roca.r>.95 and pared_roca.g>.95 and boca_roca.b>.95 and mapa_planos.get_pixel(80,80).get_luminance()<.01,"los planos trazados separan túnel, pared y entrada sin clasificar el agua exterior")
+	var transicion_planos:=false
+	for x in range(680,810):
+		var muestra:=mapa_planos.get_pixel(x,520)
+		transicion_planos=transicion_planos or (muestra.r>.05 and muestra.g>.05)
+	verificar(transicion_planos and fondo.material_agua.get_shader_parameter("planos_roca")==fondo.ajustes.planos_roca,"los planos se mezclan en el borde de las rocas y comparten coordenadas con el fondo")
+	var ambiente: Vector3=fondo.ajustes.ambiente_planos
+	verificar(ambiente.x<ambiente.y and ambiente.y<ambiente.z and ambiente.z<=1 and fondo.material_agua.get_shader_parameter("ambiente_planos")==ambiente,"en reposo el túnel pierde detalle frente a la silueta cercana, sin subir la luz global")
+	verificar(fondo.ajustes.recuperacion_relieve>0 and fondo.ajustes.recuperacion_relieve<1 and fondo.material_agua.get_shader_parameter("recuperacion_relieve")==fondo.ajustes.recuperacion_relieve,"el relieve recuperado para los reflejos tiene una intensidad propia acotada")
 	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
 	verificar(fondo.ajustes.luz_destello>.30 and fondo.ajustes.radio_luz.x>.10 and fondo.ajustes.radio_luz.x<.25,"el destello revela una zona mayor de las paredes sin iluminar toda la pantalla")
 	verificar(fondo.material_agua.get_shader_parameter("apagado_luz")>=.85 and fondo._proximo_pulso<=1,"foco pintado se apaga entre descargas, con primer destello próximo")
@@ -100,6 +113,11 @@ func correr() -> void:
 	verificar(separaciones_oscuras and is_zero_approx(fondo._intensidad_descarga(fin_grupo+.01)),"oscuridad real entre destellos y al terminar cada grupo")
 	verificar(fondo.material_agua.get_shader_parameter("intensidad_reflejos")==fondo.ajustes.intensidad_reflejos,"el fogonazo ilumina el relieve con una intensidad editable")
 	verificar(fondo.material_agua.get_shader_parameter("pulso_medio")==fondo.pulso_medio and fondo.material_agua.get_shader_parameter("pulso_boca")==fondo.pulso_boca and fondo.pulso_boca<fondo.pulso,"la luz revela el fondo antes que la boca, sin mover la cámara")
+	var demora_pared: float=fondo.ajustes.retardo_medio
+	var demora_boca: float=fondo.ajustes.retardo_boca
+	verificar(demora_pared>=.4 and demora_boca>demora_pared and fondo._intensidad_descarga(.2)>0 and is_zero_approx(fondo._intensidad_descarga(.2-demora_pared)) and is_zero_approx(fondo._intensidad_descarga(.2-demora_boca)),"el primer encendido todavía no alcanza las paredes cercanas")
+	var edad_pared: float=(demora_pared+demora_boca)*.5
+	verificar(fondo._intensidad_descarga(edad_pared-demora_pared)>0 and is_zero_approx(fondo._intensidad_descarga(edad_pared-demora_boca)) and fondo._duracion_grupo>=float(fondo._destellos[-1].inicio)+float(fondo._destellos[-1].duracion)+demora_boca-.001,"la pared aparece antes que la boca y la pausa espera el último reflejo")
 	verificar(fondo.pulso<=1 and fondo.material_agua.get_shader_parameter("intensidad_luz")==fondo.ajustes.luz_destello,"amplitud acotada por el recurso editable")
 	fondo.avanzar_animacion(fin_grupo)
 	verificar(is_zero_approx(fondo.pulso) and is_zero_approx(fondo.pulso_medio) and is_zero_approx(fondo.pulso_boca),"los tres planos vuelven a oscuridad antes de la pausa")

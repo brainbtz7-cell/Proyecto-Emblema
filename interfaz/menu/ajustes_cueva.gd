@@ -17,6 +17,12 @@ extends Resource
 @export var ocultar_suelo_alrededores := Vector2(.56,.64)
 ## Contorno irregular trazado sobre la roca de la ilustración; reemplazable al cambiar el fondo.
 @export var mascara_cueva: Texture2D=preload("res://interfaz/menu/arte/mascara_contorno_cueva.svg")
+## Canales de datos R/G/B: túnel profundo, pared intermedia y boca, trazados sobre la roca.
+@export var planos_roca: Texture2D=preload("res://interfaz/menu/arte/planos_roca_cueva.svg")
+## Luz ambiental relativa por plano; el fondo pierde detalle y la entrada conserva su silueta.
+@export var ambiente_planos := Vector3(.32,.65,1.0)
+## Detalle de la versión anterior recuperado únicamente al iluminar las paredes, no el vacío.
+@export_range(0,1,.05) var recuperacion_relieve := .55
 ## Detalles de roca que permanecen apenas legibles, sin aclarar el vacío exterior.
 @export var umbral_silueta := Vector2(.003,.012)
 ## Oscurecimiento adicional en los bordes.
@@ -26,8 +32,8 @@ extends Resource
 ## Colores y resonancia compartidos, preparados para reconocer la presencia en otras escenas.
 @export var identidad: Resource=preload("res://efectos/voz/identidad_de_la_voz.tres")
 ## Demora con que la luz revela la pared intermedia y la boca, en segundos.
-@export var retardo_medio := .12
-@export var retardo_boca := .28
+@export var retardo_medio := .45
+@export var retardo_boca := .95
 ## Fuerza de los reflejos en cada plano, relativa a la fuente profunda.
 @export_range(0,1,.05) var fuerza_medio := .65
 @export_range(0,1,.05) var fuerza_boca := .30

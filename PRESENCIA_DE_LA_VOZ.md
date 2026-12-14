@@ -8,6 +8,8 @@ Se conserva la imagen v3, su contorno irregular, el entorno negro, el piso ocult
 
 ## Luz y profundidad
 
+Actualización vigente de planos: mapa RGB de datos trazado sobre las rocas, con túnel/pared/boca y transiciones mezcladas. El ambiente pierde detalle hacia el fondo, mientras los reflejos se distribuyen por superficie: pared a 0,45 s y boca a 0,95 s, más débiles y con sesgos laterales distintos. Detalle de v2 recuperado solo sobre roca durante el reflejo; exterior tenue/piso oculto conservados. No representa propagación física ni revela una entidad. 82 controles breves sin fallos, sin ventanas/debugger; render/contraste pendientes. Detalle vigente en MENU_CUEVA_LA_VOZ.md; sustituye halos y retardos del antecedente inferior.
+
 Actualización ambiental posterior: acercamiento 1,24, tres grupos pequeños de algas originales con puntas flexibles/raíces ancladas, corriente óptica muy leve e insinuación mínima del exterior. El piso y los destellos siguen limitados, sin cambiar la identidad de luz/sonido. Detalle vigente y 74 controles ligeros en MENU_CUEVA_LA_VOZ.md; aspecto del movimiento pendiente de revisión visual. La escala 1,14 del antecedente siguiente quedó sustituida.
 
 Actualización de encuadre: acercamiento centrado 1,14 para que la cueva ocupe aproximadamente 14 % más de pantalla. Contorno, planos y partículas mantienen la alineación, sin cambiar su luz, cadencia o sonido. Verificación actual de menú: 67 controles breves, perfil temporal/audio Dummy y sin ventanas; tamaño percibido pendiente de revisión visual.

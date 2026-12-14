@@ -1,5 +1,11 @@
 # Cueva profunda · imagen aprobada para el menú
 
+## Mapa de planos de roca · 14/12/2026
+
+`planos_roca_cueva.svg`: recurso vectorial original de datos, 1672 × 941, trazado sobre el encuadre compartido por v2/v3. Rojo = túnel profundo; verde = pared intermedia; azul = boca/macizo cercano. Los canales se mezclan en los bordes mediante trazos de opacidad graduada y se normalizan en el shader. No se interpretan como colores de iluminación ni llevan conversión sRGB; tampoco se muestran directamente.
+
+Usado para profundidad ambiental y distribución de reflejos, dentro del contorno/suelo ya existentes. No es una imagen generada, paquete descargado o modificación destructiva del arte; las ilustraciones aprobadas permanecen intactas. Trazado reemplazable al cambiar el fondo, resultado estético pendiente de revisión.
+
 ## Exterior recuperado de v2 · 14/12/2026
 
 `alrededores_cueva_v2.png`: copia íntegra de `exec-11645d66-f6db-4095-9a83-907b16d0aa4c.png`, generada previamente con la herramienta integrada para esta conversación. Resolución 1672 × 941; SHA-256 `6bd387fa5b76721c9a8bd9be28f45efb17f6f3f22bf33fd59b7a8525410a5f65`. No hay nueva generación, descarga ni retoque del PNG. La v2 tiene el mismo encuadre distante que v3, pero conserva detalles exteriores que esta última oscureció.
