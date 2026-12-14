@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Cueva un poco más grande · 14/12/2026
+
+Pedido aplicado con acercamiento centrado editable 1,14 (+14 % lineal aproximado). Transformación compartida por arte, máscara, tres planos y visibilidad de partículas; proporciones conservadas. Sin modificar imagen, luz/cadencia, audio, botón o aventura. 67 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; tamaño percibido pendiente de revisión visual.
+
 ## Presencia de La Voz en la entrada · 14/12/2026
 
 Propuesta de temor reverente aprobada: núcleo marfil/reflejo frío, tres planos de luz con retardo/atenuación y pausa que espera la cola final; resonancia original de 3,2 s, sin bucle, ocasional y a −34 dB, con al menos 14 s entre apariciones. Respeta silencio/volumen ambiente/foco, desactivable y liberada con menú. Colores/sonido en identidad reutilizable, preparada para futuro uso en visiones/Tableta sin modificar esos encuentros. Arte, contorno, piso oscuro y navegación conservados; sin canon nuevo.

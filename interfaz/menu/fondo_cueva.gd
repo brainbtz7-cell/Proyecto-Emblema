@@ -100,8 +100,8 @@ func _dimensionar() -> void:
 	var aspecto_imagen:=texture.get_width()/float(texture.get_height())
 	var aspecto_pantalla:=size.x/maxf(1,size.y)
 	var recorte:=Vector2(minf(1,aspecto_pantalla/aspecto_imagen),minf(1,aspecto_imagen/aspecto_pantalla))
-	_recorte=recorte
-	material_agua.set_shader_parameter("recorte",recorte)
+	_recorte=recorte/maxf(1,ajustes.acercamiento)
+	material_agua.set_shader_parameter("recorte",_recorte)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
 

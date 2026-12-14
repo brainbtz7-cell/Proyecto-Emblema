@@ -8,6 +8,8 @@ Se conserva la imagen v3, su contorno irregular, el entorno negro, el piso ocult
 
 ## Luz y profundidad
 
+Actualización de encuadre: acercamiento centrado 1,14 para que la cueva ocupe aproximadamente 14 % más de pantalla. Contorno, planos y partículas mantienen la alineación, sin cambiar su luz, cadencia o sonido. Verificación actual de menú: 67 controles breves, perfil temporal/audio Dummy y sin ventanas; tamaño percibido pendiente de revisión visual.
+
 - Núcleo marfil tenue y reflejo azul frío, sin dibujar un rayo ni un objeto luminoso.
 - Tres planos de iluminación simulados sobre la ilustración: fondo primero, pared intermedia 0,12 s después y boca 0,28 s después. Los reflejos se debilitan hacia fuera: 0,65 y 0,30 relativos a la fuente profunda.
 - El final del grupo incluye ese último reflejo antes de comenzar la pausa oscura; el siguiente grupo no corta la cola del anterior.

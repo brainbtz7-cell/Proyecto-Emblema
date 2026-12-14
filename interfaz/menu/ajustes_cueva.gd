@@ -3,6 +3,8 @@ extends Resource
 @export var semilla := 13122026
 ## Frecuencia máxima de actualización de la animación. La imagen conserva su resolución.
 @export_range(10,60,1) var cuadros_por_segundo := 30
+## Acercamiento centrado del fondo; luz y contorno usan el mismo encuadre.
+@export_range(1,1.5,.01) var acercamiento := 1.14
 ## Luminosidad de los contornos de roca, sin alterar la imagen original.
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.

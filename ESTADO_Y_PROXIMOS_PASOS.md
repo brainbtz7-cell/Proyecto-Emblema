@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Cueva mayor · 14/12/2026:** acercamiento centrado editable 1,14; imagen/contorno/planos/partículas comparten encuadre, sin regenerar arte o tocar luz/cadencia/audio/portada. 67 controles sin errores/advertencias, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; percepción de escala pendiente de valoración visual.
+
 **Esencia de La Voz · 14/12/2026:** propuesta aprobada aplicada al menú: núcleo marfil/reflejos fríos, iluminación escalonada fondo–pared–boca y resonancia original rara/discreta con silencios amplios. Identidad compartible preparada para visiones/Tableta, sin alterar esas escenas ni el canon. Arte, contorno, piso oscuro y flujo conservados. 66 controles breves sin errores/advertencias; perfil temporal/audio Dummy, WAV aislado, sin ventanas/sonido físico/aventura/pruebas pesadas. Guía [PRESENCIA_DE_LA_VOZ.md](PRESENCIA_DE_LA_VOZ.md). Revisión audiovisual real pendiente de permiso/valoración.
 
 **Contorno de roca sin óvalo · 14/12/2026:** reemplazada máscara elíptica por SVG trazado sobre las rocas de la imagen v3, con borde suavizado. Compartido por shader y partículas, alineado con recorte/distorsión. Textura reemplazable en ajustes; sin modificar luz/velocidad, imagen, piso o portada. 57 controles breves sin errores/advertencias; importación aislada de un SVG, perfil temporal y sin ventanas/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md. Valoración visual pendiente; radios/óvalo inferiores históricos.
