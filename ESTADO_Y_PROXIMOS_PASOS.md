@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Klaimyr · terminación en punta · 14/12/2026:** el creador corrige la aleta: solicita punta simple, sin aleta terminal. Cinco vistas v3 de cola corta en [índice de referencias](arte_diseno/klaimyr_cola_corta_20261214/LEEME.md), con prompts/procedencia y ZIP actualizado en Codex/Entregas. Sustituye la terminación acuática de v1; originales intactos, revisión visual del creador pendiente. Sin integración 3D, motor/debugger/pruebas.
+
 **Klaimyr · colas más cortas · 14/12/2026:** cinco referencias adjuntas editadas por separado, conservando aleta e identidad visual. Copias PNG 1024 × 1536, prompts y procedencia en [índice de referencias](arte_diseno/klaimyr_cola_corta_20261214/LEEME.md); ZIP de cinco PNG en Codex/Entregas. Originales intactos; pendiente valoración del creador. Sin cambios al juego/modelos, motor/debugger o pruebas.
 
 **Perspectivas v2 · colas más cortas · 14/12/2026:** pedido aplicado a base/N4/N7/N10 y a sus cuatro vistas, manteniendo cuerpo/rostro/colmillos/paleta. Cuatro PNG v2 independientes y prompts/hashes en el índice de `arte_diseno/companero_domador/perspectivas_20261214`; ZIP `Companero_Domador_Perspectivas_20261214_v2_cola_corta.zip` en Codex/Entregas. V1 y comparativas preservadas como antecedentes; usar v2 para la cola al modelar. Arte inspeccionado y copias/dimensiones verificadas, sin motor/debugger/pruebas/importación o cambios jugables. Siguiente paso: revisión del creador/modelado externo; DOMADOR_Y_CACERIAS.md.

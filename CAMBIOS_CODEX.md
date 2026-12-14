@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Klaimyr · terminación en punta · 14/12/2026:** el creador corrige la aleta: solicita punta simple, sin aleta terminal. Cinco vistas v3 de cola corta en [índice de referencias](arte_diseno/klaimyr_cola_corta_20261214/LEEME.md), con prompts/procedencia y ZIP actualizado en Codex/Entregas. Sustituye la terminación acuática de v1; originales intactos, revisión visual del creador pendiente. Sin integración 3D, motor/debugger/pruebas.
+
 **Klaimyr · colas más cortas · 14/12/2026:** cinco referencias adjuntas editadas por separado, conservando aleta e identidad visual. Copias PNG 1024 × 1536, prompts y procedencia en [índice de referencias](arte_diseno/klaimyr_cola_corta_20261214/LEEME.md); ZIP de cinco PNG en Codex/Entregas. Originales intactos; pendiente valoración del creador. Sin cambios al juego/modelos, motor/debugger o pruebas.
 
 ## Cola algo más corta en las cuatro fases · 14/12/2026

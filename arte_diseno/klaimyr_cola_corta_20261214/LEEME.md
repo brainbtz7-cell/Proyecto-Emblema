@@ -1,4 +1,19 @@
 # Klaimyr: cinco referencias con cola más corta
+
+## Revisión vigente: cola en punta (v3)
+Pedido posterior del creador: retirar por completo la aleta terminal y sustituirla por una punta escalada, fina y gradual. Cinco imágenes independientes editadas con image_gen integrado, una fuente v1 local por vista. Longitud compacta y resto del personaje preservados visualmente; sin integración al juego. V1 con aleta queda como antecedente. La variante de aleta reducida fue interrumpida al recibirse esta corrección y no se entrega.
+
+| Vista | Archivo v3 |
+| --- | --- |
+| patas_escalonadas | [Imagen](<klaimyr_patas_escalonadas_cola_en_punta_v3.png>) |
+| perfil_derecho | [Imagen](<klaimyr_perfil_derecho_cola_en_punta_v3.png>) |
+| perfil_izquierdo | [Imagen](<klaimyr_perfil_izquierdo_cola_en_punta_v3.png>) |
+| hocico_corto | [Imagen](<klaimyr_hocico_corto_cola_en_punta_v3.png>) |
+| frontal | [Imagen](<klaimyr_frontal_cola_en_punta_v3.png>) |
+
+ZIP vigente: `C:/Users/Emi/Desktop/Emblema/Codex/Entregas/Klaimyr_Cola_En_Punta_20261214_v3.zip`. Prompts exactos `PROMPT_*_punta_v3.txt`; procedencia/dimensiones/hashes en `PROCEDENCIA_PUNTA_V3.json`. Referencias ilustradas pendientes de valoración. Sin debugger ni pruebas del motor.
+
+## Antecedente v1 con aleta
 Fecha: 14/12/2026. Edición solicitada para facilitar el futuro modelado/animación; sin cambios al juego.
 
 Cinco imágenes independientes de 1024 × 1536. Herramienta integrada image_gen, modo de edición con una referencia local por archivo. Prompts exactos en esta carpeta. Se conserva visualmente la identidad, pose, paleta y aleta acuática; reducción aproximada del 30 % de longitud y 10 % de aleta como guía de generación, no medición técnica de malla. Referencias ilustradas, pendientes de valoración del creador.
