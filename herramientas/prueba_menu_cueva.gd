@@ -46,7 +46,7 @@ func correr() -> void:
 	verificar(fondo.find_children("*","Node3D",true,false).is_empty() and fondo.find_children("*","SubViewport",true,false).is_empty() and get_nodes_in_group("protagonista").is_empty(),"sin diorama, física, render 3D o aventura cargada")
 	verificar(fondo.material_agua.get_shader_parameter("centro_luz")==Vector2(.510,.578),"el pulso queda localizado en el brillo interior de la imagen")
 	verificar(fondo.ajustes.luz_ambiente>.36 and fondo.ajustes.luz_ambiente<.5 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"silueta de roca apenas más clara, manteniendo la noche")
-	verificar(fondo.ajustes.luz_fondo<.1 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"agua exterior más oscura con iluminación separada de la cueva")
+	verificar(fondo.ajustes.luz_fondo<=.001 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"exterior casi completamente negro, separado de la cueva")
 	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
 	verificar(fondo.ajustes.luz_destello>.30 and fondo.ajustes.radio_luz.x>.10 and fondo.ajustes.radio_luz.x<.25,"el destello revela una zona mayor de las paredes sin iluminar toda la pantalla")
 	verificar(fondo.material_agua.get_shader_parameter("apagado_luz")>=.85 and fondo._proximo_pulso<=1,"foco pintado se apaga entre descargas, con primer destello próximo")
@@ -57,7 +57,8 @@ func correr() -> void:
 	var burbuja_inicial: Vector2=fondo.burbujas.puntos[8]
 	verificar(fondo.burbujas.puntos.size()==14 and fondo.burbujas.radios[8]>=3.75,"burbujas con contorno y tamaño visible, separadas de las motas")
 	fondo.avanzar_animacion(.05)
-	verificar(fondo.burbujas.puntos[8].y<burbuja_inicial.y and fondo.burbujas.opacidades[8]>.15,"las burbujas ascienden desde el primer cuadro con opacidad perceptible")
+	verificar(fondo.burbujas.puntos[8].y<burbuja_inicial.y and fondo.burbujas.opacidades.max()>.03,"las burbujas ascienden y las que están dentro de la cueva siguen visibles")
+	verificar(is_zero_approx(fondo._visibilidad_cueva(Vector2(.02,.1))) and fondo._visibilidad_cueva(Vector2(.51,.54))>.9 and is_zero_approx(fondo._visibilidad_cueva(Vector2(.5,.95))),"exterior y piso ocultos también para las partículas, interior visible")
 	var recorte: Vector2=fondo.material_agua.get_shader_parameter("recorte")
 	verificar(recorte.x>.99 and recorte.y>.99,"16:9 conserva casi toda la imagen sin deformarla")
 	verificar(fondo.ajustes.cuadros_por_segundo==30,"animación limitada a 30 actualizaciones por segundo")
@@ -90,7 +91,7 @@ func correr() -> void:
 		pausas[snappedf(pausa,.001)]=true
 		limites_correctos=limites_correctos and pausa>=fondo.ajustes.pausa_grupos.x-.001 and pausa<=fondo.ajustes.pausa_grupos.y+.001 and fondo._repeticiones_cantidad<=2
 		for destello: Dictionary in fondo._destellos:
-			limites_correctos=limites_correctos and float(destello.duracion)>=.55 and float(destello.duracion)<=1.15
+			limites_correctos=limites_correctos and float(destello.duracion)>=1.4 and float(destello.duracion)<=2.6
 			duraciones[snappedf(float(destello.duracion),.001)]=true
 			intensidades[snappedf(float(destello.intensidad),.001)]=true
 	verificar(cantidades.has(1) and cantidades.has(2),"aparecen grupos simples y dobles en lugar del doble fogonazo fijo")

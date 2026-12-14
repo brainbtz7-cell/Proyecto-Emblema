@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Solo cueva visible y destellos más lentos · 14/12/2026
+
+Pedido aplicado: exterior 0,001 y región ceñida radio 0,32 × 0,29. La ocultación afecta el resultado final del destello y las partículas, con recorte/piso compartidos; así el entorno no reaparece por esas capas. Duración 1,4–2,6 s/separación 0,4–1 s, aleatoriedad e iluminación interior conservadas. Imagen, encuadre, botón y aventura intactos. 55 controles breves sin errores/advertencias, perfil temporal, sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; aspecto pendiente de valoración.
+
 ## Destellos lentos, cueva más clara y exterior oscuro · 13/12/2026
 
 Pedido aplicado: destellos 0,55–1,15 s y subida/caída más suaves, separación 0,22–0,65 s, conservando grupos/pesas/pausas aleatorios. Más luz interior (0,60/reflejos 4,6). Separados el ambiente de los contornos de roca (0,44) y el exterior (0,06) con región suave y umbral de textura editables, sin borde añadido. Imagen, encuadre, piso oculto, burbujas, botón y aventura intactos. 54 controles breves sin errores/advertencias, perfil temporal, sin ventanas/importaciones/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; percepción visual pendiente.

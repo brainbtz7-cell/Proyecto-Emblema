@@ -35,6 +35,7 @@ var _ultima_cantidad := 0
 var _repeticiones_cantidad := 0
 var _particulas: Array[Vector4]=[]
 var _burbujas: Array[Vector4]=[]
+var _recorte := Vector2.ONE
 
 func _ready() -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -83,6 +84,7 @@ func _dimensionar() -> void:
 	var aspecto_imagen:=texture.get_width()/float(texture.get_height())
 	var aspecto_pantalla:=size.x/maxf(1,size.y)
 	var recorte:=Vector2(minf(1,aspecto_pantalla/aspecto_imagen),minf(1,aspecto_imagen/aspecto_pantalla))
+	_recorte=recorte
 	material_agua.set_shader_parameter("recorte",recorte)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
@@ -154,7 +156,7 @@ func _actualizar_sedimento() -> void:
 		var borde:=smoothstep(0,.08,uv.y)*(1-smoothstep(.92,1,uv.y))
 		sedimento.puntos.append(uv*size)
 		sedimento.radios.append(base.z*escala)
-		sedimento.opacidades.append(ajustes.opacidad_sedimento*base.z*borde)
+		sedimento.opacidades.append(ajustes.opacidad_sedimento*base.z*borde*_visibilidad_cueva(uv))
 	sedimento.queue_redraw()
 
 func _actualizar_burbujas() -> void:
@@ -169,5 +171,12 @@ func _actualizar_burbujas() -> void:
 		var borde:=smoothstep(-.04,.06,y)*(1-smoothstep(.94,1.04,y))
 		burbujas.puntos.append(Vector2(x,y)*size)
 		burbujas.radios.append(lerpf(ajustes.radio_burbujas.x,ajustes.radio_burbujas.y,(base.z-.7)/.6)*escala)
-		burbujas.opacidades.append(ajustes.opacidad_burbujas*base.z*borde)
+		burbujas.opacidades.append(ajustes.opacidad_burbujas*base.z*borde*_visibilidad_cueva(Vector2(x,y)))
 	burbujas.queue_redraw()
+
+func _visibilidad_cueva(uv_pantalla: Vector2) -> float:
+	# Misma región que la imagen: las partículas tampoco revelan agua o piso fuera de ella.
+	var uv: Vector2=(uv_pantalla-Vector2(.5,.5))*_recorte+Vector2(.5,.5)
+	var radio: Vector2=ajustes.radio_silueta.max(Vector2(.001,.001))
+	var distancia: float=((uv-ajustes.centro_silueta)/radio).length()
+	return (1-smoothstep(.85,1.02,distancia))*(1-smoothstep(ajustes.ocultar_primer_plano.x,ajustes.ocultar_primer_plano.y,uv.y))

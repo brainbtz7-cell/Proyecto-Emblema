@@ -6,10 +6,10 @@ extends Resource
 ## Luminosidad de los contornos de roca, sin alterar la imagen original.
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.
-@export_range(0,.3,.01) var luz_fondo := .06
+@export_range(0,.3,.001) var luz_fondo := .001
 ## Región de la ilustración que contiene la cueva, en coordenadas normalizadas.
 @export var centro_silueta := Vector2(.51,.47)
-@export var radio_silueta := Vector2(.38,.35)
+@export var radio_silueta := Vector2(.32,.29)
 ## Detalles de roca que permanecen apenas legibles, sin aclarar el vacío exterior.
 @export var umbral_silueta := Vector2(.003,.012)
 ## Oscurecimiento adicional en los bordes.
@@ -33,9 +33,9 @@ extends Resource
 ## Pausa oscura desde el final de un grupo hasta el comienzo del próximo, en segundos.
 @export var pausa_grupos := Vector2(2.0,7.0)
 ## Duración variable de cada destello, en segundos.
-@export var duracion_destellos := Vector2(.55,1.15)
+@export var duracion_destellos := Vector2(1.4,2.6)
 ## Oscuridad entre destellos de un mismo grupo, en segundos.
-@export var separacion_destellos := Vector2(.22,.65)
+@export var separacion_destellos := Vector2(.4,1.0)
 ## Intensidad relativa variable, sin superar la luz máxima configurada.
 @export var intensidad_destellos := Vector2(.65,1.0)
 ## Cero da una secuencia distinta al abrir; otro valor permite reproducirla al revisar.
