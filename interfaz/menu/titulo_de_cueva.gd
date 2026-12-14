@@ -10,7 +10,10 @@ func configurar(configuracion: Resource) -> void:
 	focus_mode=Control.FOCUS_NONE
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	add_theme_font_override("font",ajustes.fuente_titulo)
+	var lectura:=FontVariation.new()
+	lectura.base_font=ajustes.fuente_titulo
+	lectura.variation_embolden=ajustes.refuerzo_titulo
+	add_theme_font_override("font",lectura)
 	add_theme_color_override("font_color",ajustes.color_titulo)
 	add_theme_color_override("font_shadow_color",Color.TRANSPARENT)
 	add_theme_constant_override("outline_size",0)
@@ -25,7 +28,7 @@ func configurar(configuracion: Resource) -> void:
 func encuadrar(tamano: Vector2,recorte: Vector2,imagen: Vector2) -> void:
 	visible=ajustes.titulo_habilitado and tamano.x>0 and tamano.y>0
 	if not visible:return
-	var fuente: Font=ajustes.fuente_titulo
+	var fuente:=get_theme_font("font")
 	var ancho_base:=fuente.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,ajustes.tamano_titulo).x
 	var alto_base:=fuente.get_height(ajustes.tamano_titulo)+get_theme_constant("line_spacing")
 	# En pantallas estrechas reduce la letra antes de cortar los extremos del nombre.

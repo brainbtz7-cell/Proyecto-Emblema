@@ -9,7 +9,7 @@ uniform vec2 tamano_etiqueta = vec2(1.0);
 uniform float tiempo = 0.0;
 uniform float velocidad_agua = 0.12;
 uniform float distorsion = 0.0007;
-uniform float opacidad = 0.28;
+uniform float opacidad = 0.38;
 uniform float pulso = 0.0;
 varying vec2 pixel_local;
 

@@ -18,7 +18,9 @@ extends Resource
 @export_range(.15,.4,.01) var alto_maximo_titulo := .28
 @export_range(0,.1,.005) var margen_superior_titulo := .025
 @export var color_titulo := Color("b6b8a6")
-@export_range(.05,.5,.01) var opacidad_titulo := .28
+@export_range(.05,.5,.01) var opacidad_titulo := .38
+## Refuerzo leve de los trazos finos; conserva la familia y el color apagado del título.
+@export_range(0,.6,.05) var refuerzo_titulo := .15
 ## Luminosidad de los contornos de roca, sin alterar la imagen original.
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.

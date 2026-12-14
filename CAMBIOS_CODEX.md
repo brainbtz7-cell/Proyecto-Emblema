@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Mayor presencia de Proyecto Emblema · 14/12/2026
+
+Pedido aplicado exclusivamente al título: opacidad 0,28→0,38 y refuerzo leve de trazo 0,15, editable mediante FontVariation; encuadre calculado con su fuente efectiva. Color apagado, colocación y máscara de roca conservados; letras parcialmente ocultas, sin aclarar fondo ni añadir halo o cambiar iluminación/cadencia/audio.
+
+82 controles existentes y medidas de encaje/ocultación en tres formatos sin fallos/errores/advertencias finales, perfil temporal/audio Dummy, sin ventanas/debugger/render/aventura/importaciones/pruebas pesadas. Registros en `Codex/TituloMayorPresencia20261214`; valoración visual pendiente. Registrado siguiente frente pedido: acompañante del Domador en formato de láminas aprobadas, sin asignar especie o diseño todavía. Sin publicación remota o partida personal alterada.
+
 ## Proyecto Emblema detrás de la cueva · 14/12/2026
 
 Pedido aplicado: título editorial grande en Cormorant, tono marfil apagado, baja opacidad y leve respuesta al pulso existente. Nueva capa Label con máscara inversa del macizo: rocas parcialmente ocultan letras sin modificar el PNG ni iluminar el exterior. Comparte zoom/recorte/coordenadas de agua; fórmula extraída a include común sin alterarla. Escala y posición se adaptan para conservar el título dentro del encuadre en formatos estrechos y panorámicos. Configuración editable, sin ratón/foco y liberada con fondo; algas/partículas permanecen delante.
