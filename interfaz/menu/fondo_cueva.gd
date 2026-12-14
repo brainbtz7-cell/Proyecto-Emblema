@@ -25,6 +25,13 @@ var burbujas: Burbujas
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0
+var pulso_medio := 0.0
+var pulso_boca := 0.0
+var resonancia: AudioStreamPlayer
+var _duracion_grupo := 0.0
+var _grupo_sonoro := false
+var _grupo_ya_sono := false
+var _ultima_resonancia := -100.0
 var _proximo_pulso := 0.0
 var _inicio_pulso := -100.0
 var _acumulado := 0.0
@@ -50,7 +57,10 @@ func _ready() -> void:
 	material=material_agua
 	material_agua.set_shader_parameter("centro_luz",ajustes.centro_luz)
 	material_agua.set_shader_parameter("radio_luz",ajustes.radio_luz)
-	material_agua.set_shader_parameter("color_luz",ajustes.presencia)
+	material_agua.set_shader_parameter("color_luz",ajustes.identidad.color_reflejo)
+	material_agua.set_shader_parameter("color_nucleo",ajustes.identidad.color_nucleo)
+	material_agua.set_shader_parameter("fuerza_medio",ajustes.fuerza_medio)
+	material_agua.set_shader_parameter("fuerza_boca",ajustes.fuerza_boca)
 	material_agua.set_shader_parameter("intensidad_luz",ajustes.luz_destello)
 	material_agua.set_shader_parameter("apagado_luz",ajustes.apagado_luz)
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
@@ -76,6 +86,11 @@ func _ready() -> void:
 	for i in ajustes.burbujas:
 		_burbujas.append(Vector4(_azar.randf_range(.12,.96),float(i)/ajustes.burbujas,_azar.randf_range(.7,1.3),_azar.randf_range(0,TAU)))
 	_proximo_pulso=ajustes.espera_inicial
+	resonancia=AudioStreamPlayer.new()
+	resonancia.name="ResonanciaDeLaPresencia"
+	resonancia.stream=ajustes.identidad.resonancia
+	resonancia.max_polyphony=1
+	add_child(resonancia)
 	resized.connect(_dimensionar)
 	_dimensionar()
 
@@ -94,6 +109,8 @@ func _process(delta: float) -> void:
 	_actualizar_animacion(delta,get_window().has_focus())
 
 func _actualizar_animacion(delta: float,con_foco: bool) -> void:
+	resonancia.stream_paused=not con_foco or not is_visible_in_tree() or not ajustes.animado
+	if Sonido.silencio or not ajustes.resonancia_habilitada:resonancia.stop()
 	if not is_visible_in_tree() or not ajustes.animado or not con_foco:
 		_acumulado=0
 		return
@@ -109,12 +126,26 @@ func avanzar_animacion(delta: float) -> void:
 		_inicio_pulso=tiempo
 		var duracion:=_preparar_grupo()
 		_proximo_pulso=tiempo+duracion+_azar_luz.randf_range(ajustes.pausa_grupos.x,ajustes.pausa_grupos.y)
+		_grupo_sonoro=_azar_luz.randf()<ajustes.probabilidad_resonancia
+		_grupo_ya_sono=false
 	var edad:=tiempo-_inicio_pulso
 	pulso=_intensidad_descarga(edad)
+	pulso_medio=_intensidad_descarga(edad-ajustes.retardo_medio)
+	pulso_boca=_intensidad_descarga(edad-ajustes.retardo_boca)
 	material_agua.set_shader_parameter("pulso",pulso)
+	material_agua.set_shader_parameter("pulso_medio",pulso_medio)
+	material_agua.set_shader_parameter("pulso_boca",pulso_boca)
 	material_agua.set_shader_parameter("tiempo",tiempo)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
+	if pulso>.45 and _grupo_sonoro and not _grupo_ya_sono:_resonar()
+
+func _resonar() -> void:
+	if Sonido.silencio or not ajustes.resonancia_habilitada or tiempo-_ultima_resonancia<ajustes.silencio_resonancia:return
+	_grupo_ya_sono=true
+	_ultima_resonancia=tiempo
+	resonancia.volume_db=clampf(ajustes.identidad.volumen_db+Sonido.volumen_ambiente,-60,-18)
+	resonancia.play()
 
 func _intensidad_descarga(edad: float) -> float:
 	var intensidad:=0.0
@@ -144,7 +175,8 @@ func _preparar_grupo() -> float:
 		_destellos.append({"inicio":inicio,"duracion":duracion,"intensidad":intensidad})
 		inicio+=duracion
 		if i<cantidad-1:inicio+=maxf(.05,_azar_luz.randf_range(ajustes.separacion_destellos.x,ajustes.separacion_destellos.y))
-	return inicio
+	_duracion_grupo=inicio+maxf(ajustes.retardo_medio,ajustes.retardo_boca)
+	return _duracion_grupo
 
 func _actualizar_sedimento() -> void:
 	if sedimento==null:return

@@ -9,6 +9,8 @@ func verificar(valor: bool,texto: String) -> void:
 	print("MENU_CUEVA: ",texto," = ",valor)
 
 func correr() -> void:
+	var silencio_previo:=Sonido.silencio
+	Sonido.silencio=true
 	var guardado:=root.get_node("Guardado")
 	guardado.automatico=false
 	var pixelado:=root.get_node("Pixelado")
@@ -45,6 +47,10 @@ func correr() -> void:
 	verificar(fondo.mouse_filter==Control.MOUSE_FILTER_IGNORE and menu.get_node("Fondo/VeloDeLectura").mouse_filter==Control.MOUSE_FILTER_IGNORE,"el fondo no tapa clics en botones")
 	verificar(fondo.find_children("*","Node3D",true,false).is_empty() and fondo.find_children("*","SubViewport",true,false).is_empty() and get_nodes_in_group("protagonista").is_empty(),"sin diorama, física, render 3D o aventura cargada")
 	verificar(fondo.material_agua.get_shader_parameter("centro_luz")==Vector2(.510,.578),"el pulso queda localizado en el brillo interior de la imagen")
+	verificar(fondo.material_agua.get_shader_parameter("color_nucleo")==fondo.ajustes.identidad.color_nucleo and fondo.ajustes.identidad.color_nucleo.r>fondo.ajustes.identidad.color_nucleo.b,"núcleo marfil y reflejo frío definidos en una identidad reutilizable")
+	verificar(fondo.resonancia.stream.get_length()>3 and fondo.resonancia.stream.loop_mode==AudioStreamWAV.LOOP_DISABLED and not fondo.resonancia.playing,"resonancia original breve, sin bucle ni reproducción al abrir")
+	var datos_audio: PackedByteArray=fondo.resonancia.stream.data
+	verificar(abs(datos_audio.decode_s16(0))<=1 and abs(datos_audio.decode_s16(datos_audio.size()-2))<=1,"resonancia comienza y termina en silencio sin un corte brusco de la cola")
 	verificar(fondo.ajustes.luz_ambiente>.36 and fondo.ajustes.luz_ambiente<.5 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"silueta de roca apenas más clara, manteniendo la noche")
 	verificar(fondo.ajustes.luz_fondo<=.001 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"exterior casi completamente negro, separado de la cueva")
 	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
@@ -70,16 +76,17 @@ func correr() -> void:
 	var primero: Dictionary=fondo._destellos[0]
 	fondo.avanzar_animacion(float(primero.duracion)*.35)
 	verificar(fondo.pulso>=.65 and fondo.material_agua.get_shader_parameter("pulso")==fondo.pulso,"el destello elegido llega al pico después de una subida más lenta")
-	var fin_grupo: float=fondo._destellos.back().inicio+fondo._destellos.back().duracion
+	var fin_grupo: float=fondo._duracion_grupo
 	var separaciones_oscuras:=true
 	for i in range(1,fondo._destellos.size()):
 		var fin_previo: float=fondo._destellos[i-1].inicio+fondo._destellos[i-1].duracion
 		separaciones_oscuras=separaciones_oscuras and is_zero_approx(fondo._intensidad_descarga((fin_previo+float(fondo._destellos[i].inicio))*.5))
 	verificar(separaciones_oscuras and is_zero_approx(fondo._intensidad_descarga(fin_grupo+.01)),"oscuridad real entre destellos y al terminar cada grupo")
 	verificar(fondo.material_agua.get_shader_parameter("intensidad_reflejos")==fondo.ajustes.intensidad_reflejos,"el fogonazo ilumina el relieve con una intensidad editable")
+	verificar(fondo.material_agua.get_shader_parameter("pulso_medio")==fondo.pulso_medio and fondo.material_agua.get_shader_parameter("pulso_boca")==fondo.pulso_boca and fondo.pulso_boca<fondo.pulso,"la luz revela el fondo antes que la boca, sin mover la cámara")
 	verificar(fondo.pulso<=1 and fondo.material_agua.get_shader_parameter("intensidad_luz")==fondo.ajustes.luz_destello,"amplitud acotada por el recurso editable")
 	fondo.avanzar_animacion(fin_grupo)
-	verificar(is_zero_approx(fondo.pulso),"el relámpago termina y la cueva vuelve a la oscuridad")
+	verificar(is_zero_approx(fondo.pulso) and is_zero_approx(fondo.pulso_medio) and is_zero_approx(fondo.pulso_boca),"los tres planos vuelven a oscuridad antes de la pausa")
 	var cantidades: Dictionary={}
 	var pausas: Dictionary={}
 	var duraciones: Dictionary={}
@@ -88,7 +95,7 @@ func correr() -> void:
 	for i in 12:
 		fondo.avanzar_animacion(fondo._proximo_pulso-fondo.tiempo+.001)
 		cantidades[fondo._destellos.size()]=true
-		fin_grupo=float(fondo._destellos.back().inicio)+float(fondo._destellos.back().duracion)
+		fin_grupo=fondo._duracion_grupo
 		var pausa: float=fondo._proximo_pulso-fondo._inicio_pulso-fin_grupo
 		pausas[snappedf(pausa,.001)]=true
 		limites_correctos=limites_correctos and pausa>=fondo.ajustes.pausa_grupos.x-.001 and pausa<=fondo.ajustes.pausa_grupos.y+.001 and fondo._repeticiones_cantidad<=2
@@ -99,16 +106,29 @@ func correr() -> void:
 	verificar(cantidades.has(1) and cantidades.has(2),"aparecen grupos simples y dobles en lugar del doble fogonazo fijo")
 	verificar(pausas.size()>1 and duraciones.size()>1 and intensidades.size()>1,"pausa, duración e intensidad cambian entre destellos")
 	verificar(limites_correctos,"destellos más largos, pausas dentro del rango y sin largas repeticiones")
+	fondo._resonar()
+	verificar(not fondo.resonancia.playing and fondo._ultima_resonancia<0,"la resonancia respeta el silencio general durante la prueba")
+	Sonido.silencio=false
+	fondo._resonar()
+	var ultima_resonancia: float=fondo._ultima_resonancia
+	verificar(fondo.resonancia.playing and fondo.resonancia.volume_db<=-30,"resonancia habilitada a volumen muy discreto y sin cambiar el sistema")
+	fondo._resonar()
+	verificar(fondo._ultima_resonancia==ultima_resonancia,"no reinicia la resonancia durante su pausa mínima")
 	verificar(fondo.sedimento.puntos!=posiciones,"partículas se desplazan lentamente sin física")
 	var tiempo_previo: float=fondo.tiempo
 	var burbujas_previas: Array=fondo.burbujas.puntos.duplicate()
 	fondo._actualizar_animacion(.5,false)
 	verificar(fondo.tiempo==tiempo_previo,"perder foco detiene la animación sin acumular un salto")
+	verificar(fondo.resonancia.stream_paused,"perder foco pausa también el sonido")
 	verificar(fondo.burbujas.puntos==burbujas_previas,"perder foco pausa también las burbujas")
 	fondo.ajustes=fondo.ajustes.duplicate()
 	fondo.ajustes.animado=false;fondo._actualizar_animacion(.5,true)
 	verificar(fondo.tiempo==tiempo_previo,"recurso permite dejar la ilustración fija")
 	fondo.ajustes.animado=true
+	fondo.ajustes.resonancia_habilitada=false
+	fondo._actualizar_animacion(0,true)
+	verificar(not fondo.resonancia.playing,"la resonancia se puede desactivar desde el recurso")
+	Sonido.silencio=true
 	fondo.hide();fondo._actualizar_animacion(.5,true)
 	verificar(fondo.tiempo==tiempo_previo,"ocultar el fondo también detiene la animación")
 	fondo.show()
@@ -151,6 +171,7 @@ func correr() -> void:
 	menu._acomodar_menu()
 	verificar(menu._comenzar.position.x>=0 and menu._comenzar.position.x+menu._comenzar.size.x<=640,"botón sin marco permanece dentro de la ventana pequeña")
 	menu.free()
+	Sonido.silencio=silencio_previo
 	await process_frame
 	verificar(root.find_children("CuevaDeLaVoz","TextureRect",true,false).is_empty(),"salir del menú libera el fondo y las partículas")
 	print("MENU_CUEVA_FINAL: ",comprobaciones," comprobaciones; ",fallos," fallos")

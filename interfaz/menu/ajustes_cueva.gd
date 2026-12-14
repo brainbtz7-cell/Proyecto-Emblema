@@ -15,8 +15,20 @@ extends Resource
 @export_range(0,.7,.01) var vineta := .40
 ## Franja de imagen que se pierde en oscuridad, también durante los destellos.
 @export var ocultar_primer_plano := Vector2(.64,.84)
-## Tinte del fogonazo difuso cuya fuente queda oculta dentro de la cueva.
-@export var presencia := Color("a9d9ff")
+## Colores y resonancia compartidos, preparados para reconocer la presencia en otras escenas.
+@export var identidad: Resource=preload("res://efectos/voz/identidad_de_la_voz.tres")
+## Demora con que la luz revela la pared intermedia y la boca, en segundos.
+@export var retardo_medio := .12
+@export var retardo_boca := .28
+## Fuerza de los reflejos en cada plano, relativa a la fuente profunda.
+@export_range(0,1,.05) var fuerza_medio := .65
+@export_range(0,1,.05) var fuerza_boca := .30
+## Sonido discreto ligado solo a algunos grupos; no es un ambiente continuo.
+@export var resonancia_habilitada := true
+## Probabilidad de que un grupo tenga resonancia, respetando la pausa mínima.
+@export_range(0,1,.05) var probabilidad_resonancia := .40
+## Silencio mínimo entre resonancias, en segundos.
+@export_range(5,60,1) var silencio_resonancia := 14.0
 ## Luz localizada durante la descarga, sin destello blanco de pantalla completa.
 @export_range(0,.8,.01) var luz_destello := .60
 ## Posición normalizada del brillo ya presente en la imagen aprobada.

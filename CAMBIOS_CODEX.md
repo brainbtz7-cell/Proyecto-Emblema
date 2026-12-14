@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Presencia de La Voz en la entrada · 14/12/2026
+
+Propuesta de temor reverente aprobada: núcleo marfil/reflejo frío, tres planos de luz con retardo/atenuación y pausa que espera la cola final; resonancia original de 3,2 s, sin bucle, ocasional y a −34 dB, con al menos 14 s entre apariciones. Respeta silencio/volumen ambiente/foco, desactivable y liberada con menú. Colores/sonido en identidad reutilizable, preparada para futuro uso en visiones/Tableta sin modificar esos encuentros. Arte, contorno, piso oscuro y navegación conservados; sin canon nuevo.
+
+66 controles ligeros sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura o pruebas pesadas; solo WAV importado en proyecto mínimo aislado. Fuente sonora original reproducible incluida. Guía PRESENCIA_DE_LA_VOZ.md; aspecto/sonido reales pendientes de revisión autorizada y valoración. Sin publicación remota o partida personal alterada.
+
 ## Contorno rocoso en lugar de recorte ovalado · 14/12/2026
 
 Por devolución del creador, reemplazada región elíptica por máscara SVG original trazada sobre la roca v3, con borde suavizado; compartida por iluminación final y partículas y alineada con recorte/distorsión. Textura editable/reemplazable, parámetros elípticos retirados. Arte base, luz, tiempos, piso oculto, portada y aventura conservados. 57 controles breves sin errores/advertencias, una máscara SVG importada en proyecto mínimo aislado, perfil temporal, sin ventanas/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; apariencia pendiente de valoración.
