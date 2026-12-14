@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Colas ajustadas · 14/12/2026:** [perspectivas v2](arte_diseno/companero_domador/perspectivas_20261214/LEEME.md) con cola algo más corta en las cuatro fases y vistas. Una imagen independiente por etapa; ZIP actualizado `Companero_Domador_Perspectivas_20261214_v2_cola_corta.zip` en Codex/Entregas. Originales conservados, resto del diseño preservado visualmente; sin cambios al juego o debugger.
+
 **Perspectivas del compañero · 14/12/2026:** [cuatro imágenes independientes](arte_diseno/companero_domador/perspectivas_20261214/LEEME.md), una para base/N4/N7/N10, listas como referencia de modelado. Cada PNG incluye frente, perfil, espalda y tres cuartos de esa etapa. Prompts/hashes preservados y ZIP de las cuatro en Codex/Entregas. Sin cambios jugables, importaciones o debugger; el creador continuará la producción 3D externamente.
 
 **Evolución visual del compañero · 14/12/2026:** dirección base aceptada y [lámina v2 de cuatro etapas](arte_diseno/companero_domador/evoluciones_20261214/LEEME.md) preparada: base, N4, N7 y N10, con transformación gradual hacia tigre dientes de sable por pedido del creador. Colmillos, rostro, orejas, rayas y proporciones cambian conservando identidad/paleta. Etapas e hitos pendientes de revisión; todavía sin bonos, cambios jugables o 3D. V1, v2 y prompts fuera de importación, sin abrir debugger ni motor.

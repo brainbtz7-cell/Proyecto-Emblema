@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Cola algo más corta en las cuatro fases · 14/12/2026
+
+Pedido aplicado mediante edición localizada con la herramienta integrada, una imagen por etapa: base/N4/N7/N10, cuatro vistas por archivo. Cola más corta y compacta, preservando inserción/material/marcas y la progresión hacia dientes de sable. Cuerpo, rostro, colmillos, collar, paleta y maquetación conservados visualmente. Guía de prompt aproximada (20 % longitud, 10 % volumen), sin convertirla en medida técnica o dato de balance.
+
+Cuatro PNG v2 de 1536 × 1024, prompts exactos y procedencia/hashes guardados en `arte_diseno/companero_domador/perspectivas_20261214`; ZIP v2 de cuatro imágenes en Codex/Entregas. Originales v1, comparativas y ZIP anterior intactos; índice actualizado para evitar confusión al modelar. Arte inspeccionado, copias contrastadas y dimensiones leídas; sin motor/editor/debugger/pruebas/importación o cambios jugables. Sin publicación remota.
+
 ## Perspectivas independientes de las cuatro etapas del compañero · 14/12/2026
 
 El creador valora v2 y solicita perspectivas para modelado, aclarando una imagen por nivel. Generadas por separado con la herramienta integrada cuatro láminas PNG 1536 × 1024: base/N4/N7/N10, cada una con frente, perfil lateral, espalda y tres cuartos de su propia etapa. Preservadas identidad, paleta y jerarquía de colmillos; no se mezclan niveles en una entrega. Copias íntegras, prompts exactos, procedencia y hashes en `arte_diseno/companero_domador/perspectivas_20261214`; ZIP de cuatro PNG en Codex/Entregas, fuera del repositorio para evitar duplicación.
