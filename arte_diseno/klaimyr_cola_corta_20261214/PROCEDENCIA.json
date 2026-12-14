@@ -1,0 +1,47 @@
+[
+  {
+    "archivo": "klaimyr_patas_escalonadas_cola_corta_v1.png",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-ec2837a2-3849-4196-960e-2d7f7c44f03a.png",
+    "sha256": "9B7FBC8DDE4C90CE1ECC01EEDABA8A6451C1391DD3BB0ECCDC9FB9EC3D543B39",
+    "ancho": 1024,
+    "alto": 1536,
+    "herramienta": "image_gen integrada",
+    "modo": "edicion con referenced_image_paths"
+  },
+  {
+    "archivo": "klaimyr_perfil_derecho_cola_corta_v1.png",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-2782676c-285e-48a2-9c36-ec1f26da77cd.png",
+    "sha256": "A9A39040C9AC2107EE7F449B1AA7830E063098D4230B68D4078BDA5C283FFB21",
+    "ancho": 1024,
+    "alto": 1536,
+    "herramienta": "image_gen integrada",
+    "modo": "edicion con referenced_image_paths"
+  },
+  {
+    "archivo": "klaimyr_perfil_izquierdo_cola_corta_v1.png",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-7db94a17-493b-4c8d-a72a-4488a5fd5bcd.png",
+    "sha256": "BC502867A14D5F733223C71BDF3984D9E78FC6B6B2F6C7DFE38957B1C9ECE198",
+    "ancho": 1024,
+    "alto": 1536,
+    "herramienta": "image_gen integrada",
+    "modo": "edicion con referenced_image_paths"
+  },
+  {
+    "archivo": "klaimyr_hocico_corto_cola_corta_v1.png",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-9b76abb4-92b2-43b5-9c57-8eb85ae8329b.png",
+    "sha256": "1D59729302D474B61042E5B5888102AB79ECE61A90AF7D1B831D2FF5A1B95D97",
+    "ancho": 1024,
+    "alto": 1536,
+    "herramienta": "image_gen integrada",
+    "modo": "edicion con referenced_image_paths"
+  },
+  {
+    "archivo": "klaimyr_frontal_cola_corta_v1.png",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-0315e39c-2243-4bf4-b8c5-a6252f04a9ba.png",
+    "sha256": "B289B816428C42ED78185CE24E7F30EF6B32A6A82484485360E04C41AB6D1B10",
+    "ancho": 1024,
+    "alto": 1536,
+    "herramienta": "image_gen integrada",
+    "modo": "edicion con referenced_image_paths"
+  }
+]

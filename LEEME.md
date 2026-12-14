@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Klaimyr · colas más cortas · 14/12/2026:** cinco referencias adjuntas editadas por separado, conservando aleta e identidad visual. Copias PNG 1024 × 1536, prompts y procedencia en [índice de referencias](arte_diseno/klaimyr_cola_corta_20261214/LEEME.md); ZIP de cinco PNG en Codex/Entregas. Originales intactos; pendiente valoración del creador. Sin cambios al juego/modelos, motor/debugger o pruebas.
+
 **Colas ajustadas · 14/12/2026:** [perspectivas v2](arte_diseno/companero_domador/perspectivas_20261214/LEEME.md) con cola algo más corta en las cuatro fases y vistas. Una imagen independiente por etapa; ZIP actualizado `Companero_Domador_Perspectivas_20261214_v2_cola_corta.zip` en Codex/Entregas. Originales conservados, resto del diseño preservado visualmente; sin cambios al juego o debugger.
 
 **Perspectivas del compañero · 14/12/2026:** [cuatro imágenes independientes](arte_diseno/companero_domador/perspectivas_20261214/LEEME.md), una para base/N4/N7/N10, listas como referencia de modelado. Cada PNG incluye frente, perfil, espalda y tres cuartos de esa etapa. Prompts/hashes preservados y ZIP de las cuatro en Codex/Entregas. Sin cambios jugables, importaciones o debugger; el creador continuará la producción 3D externamente.

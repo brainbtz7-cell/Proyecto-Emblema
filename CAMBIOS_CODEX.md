@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Klaimyr · colas más cortas · 14/12/2026:** cinco referencias adjuntas editadas por separado, conservando aleta e identidad visual. Copias PNG 1024 × 1536, prompts y procedencia en [índice de referencias](arte_diseno/klaimyr_cola_corta_20261214/LEEME.md); ZIP de cinco PNG en Codex/Entregas. Originales intactos; pendiente valoración del creador. Sin cambios al juego/modelos, motor/debugger o pruebas.
+
 ## Cola algo más corta en las cuatro fases · 14/12/2026
 
 Pedido aplicado mediante edición localizada con la herramienta integrada, una imagen por etapa: base/N4/N7/N10, cuatro vistas por archivo. Cola más corta y compacta, preservando inserción/material/marcas y la progresión hacia dientes de sable. Cuerpo, rostro, colmillos, collar, paleta y maquetación conservados visualmente. Guía de prompt aproximada (20 % longitud, 10 % volumen), sin convertirla en medida técnica o dato de balance.
