@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Portada oscura y relámpago · 13/12/2026
+
+Nuevo pedido aplicado: cueva con ambiente al 48 %, bordes oscuros y descarga ramificada en el túnel, dos fogonazos/cola con pausas de oscuridad. Se mantienen burbujas e imagen original intacta. Entrada con solo «Comenzar aventura», sin marco, y apertura posterior del menú habitual; Escape regresa. No se borran/inician partidas al pulsar ese acceso. Parámetros de dramatismo editables.
+
+67 controles ligeros aprobados sin errores/advertencias. Portada vista gráficamente con el permiso actual para este trabajo, perfil temporal y 1280 × 720/30 FPS; registro limpio y ventana confirmada cerrada. No se observó un ciclo completo del nuevo rayo, cuya secuencia pasa los controles; valoración estética pendiente del creador. Sin aventura, importaciones o pruebas pesadas. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md). Las cifras/presentación de los bloques siguientes son antecedentes; el permiso gráfico no es permanente.
+
 ## Menú · burbujas y luz perceptibles · 13/12/2026
 
 Corregida animación demasiado sutil por devolución del creador: 14 burbujas con contorno ascienden desde el inicio; luz interior se enciende/apaga realmente, atenuando también el brillo pintado, primer pulso tras 0,4 s. Conservados imagen aprobada, centro, oscuridad global y parámetros editables. 37 controles ligeros sin fallos ni errores/advertencias.

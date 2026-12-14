@@ -3,22 +3,28 @@ extends Resource
 @export var semilla := 13122026
 ## Frecuencia máxima de actualización de la animación. La imagen conserva su resolución.
 @export_range(10,60,1) var cuadros_por_segundo := 30
-## Tinte del pequeño resplandor interior.
-@export var presencia := Color("7ba6bd")
-## Aporte máximo de luz local sobre la ilustración; sin destello global.
-@export_range(0,.12,.001) var luz_destello := .055
+## Luminosidad ambiente de la ilustración, sin alterar su archivo original.
+@export_range(.1,1,.01) var luz_ambiente := .48
+## Oscurecimiento adicional en los bordes.
+@export_range(0,.7,.01) var vineta := .32
+## Tinte del relámpago dentro de la cueva.
+@export var presencia := Color("a9d9ff")
+## Luz localizada durante la descarga, sin destello blanco de pantalla completa.
+@export_range(0,.8,.01) var luz_destello := .30
 ## Posición normalizada del brillo ya presente en la imagen aprobada.
 @export var centro_luz := Vector2(.510,.578)
 ## Alcance elíptico de la luz en coordenadas de imagen.
-@export var radio_luz := Vector2(.055,.065)
+@export var radio_luz := Vector2(.13,.14)
 ## Fracción del brillo pintado que se apaga entre pulsos; solo afecta el foco interior.
 @export_range(0,1,.01) var apagado_luz := .90
 ## Espera breve para que el primer encendido se perciba al abrir el menú.
-@export_range(0,5,.1) var espera_inicial := .4
-## Intervalo irregular entre pulsos.
-@export var intervalo_pulsos := Vector2(6.0,9.0)
-## Duración de la subida y bajada suave del resplandor.
-@export var duracion_pulso := 4.2
+@export_range(0,5,.1) var espera_inicial := .8
+## Intervalo irregular entre descargas, con oscuridad entre ellas.
+@export var intervalo_pulsos := Vector2(5.0,9.0)
+## Duración total de cada descarga con dos centelleos y una cola breve.
+@export var duracion_pulso := 1.2
+## Intensidad del filamento ramificado visible en el interior.
+@export_range(0,1,.01) var intensidad_rayo := .80
 ## Desplazamiento máximo relativo del agua sobre la imagen, sin movimiento de cámara.
 @export_range(0,.002,.0001) var distorsion := .00055
 ## Cantidad acotada de motas lentas; sin simulación de física.

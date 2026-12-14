@@ -1,6 +1,20 @@
 # Menú · Cueva sumergida de La Voz · 13/12/2026
 
-## Versión vigente · burbujas y encendido visible
+## Versión vigente · portada oscura y relámpago interior
+
+Por nuevo pedido del creador, la entrada muestra **solo la cueva y «Comenzar aventura»**. Botón centrado abajo, letras Cormorant Garamond ya disponibles en el proyecto, sin fondo ni marco en ninguno de sus estados. Foco de teclado/mando y respuesta de color al cursor conservados. No se muestran título, panel de opciones o velo lateral hasta pulsar el botón.
+
+Al pulsarlo, el texto se desvanece durante 0,22 s y aparece el menú habitual con Continuar, Nueva partida, selección de clases y Controles. El botón no borra ni inicia una partida por sí solo. Escape desde las opciones vuelve a la portada; desde Controles, selector o confirmación mantiene primero el retroceso habitual. La transición impide dobles activaciones.
+
+La ilustración original sigue intacta. El shader reduce su luminosidad ambiente al **48 %**, oscurece los bordes y mantiene el foco interior apagado durante las pausas. El pulso lento se sustituye por un **relámpago ramificado dentro del túnel**, con dos fogonazos rápidos y una cola tenue. Cada descarga dura 1,2 s; los comienzos se separan 5–9 s, con primera descarga después de 0,8 s. La inclinación del filamento varía entre descargas. Se iluminan localmente el fondo y las rocas cercanas, sin destello blanco a pantalla completa, superficie o sonido añadido. Burbujas y sedimento continúan ascendiendo.
+
+En `ajustes_cueva.tres` se pueden editar luz ambiente, viñeta, color, intensidad/radio del halo, intensidad del rayo, espera, duración e intervalo, además del movimiento existente. Aporte luminoso local 0,30, radio 0,13 × 0,14 UV e intensidad del filamento 0,80 son valores técnicos de ensayo solicitados para mayor dramatismo; sustituyen las cifras tenues del antecedente inferior.
+
+**67 controles ligeros aprobados**, sin errores/advertencias: menú/portada 47 y selector/presentación mínima 20. Incluyen botón sin marco en todos los estados, foco, ocultación inicial, transición, regreso, ventanas pequeñas, temporización de fogonazos y pausas oscuras. Perfil temporal y registros en `Codex/PortadaRelampago20261213`. Sin importaciones o simulaciones numerosas.
+
+Con el permiso gráfico del creador para este trabajo se abrió únicamente el menú, 1280 × 720/30 FPS y perfil temporal: comprobada la portada más oscura, sin panel y con el único texto de entrada. El registro de ejecución gráfica no muestra errores/advertencias de shader o scripts. La ventana dejó de estar abierta durante la revisión y se confirmó el cierre; no se relanzó. No se afirma haber observado todo el ciclo del nuevo rayo en pantalla: su secuencia está comprobada por reglas, y la valoración estética del relámpago queda para el creador. No se cargó aventura ni se usó la partida personal. El permiso de esta revisión no se considera permanente para otros trabajos o pruebas pesadas.
+
+## Antecedente · burbujas y encendido visible
 
 El creador indicó que el primer movimiento no se apreciaba y pidió burbujas ascendentes y luz interior que se encienda/apague. Las motas anteriores tenían radios inferiores a un píxel en 720p; el pulso añadía apenas 0,016 de luz en un área muy pequeña después de 7–13 s. No se encontró un fallo de ejecución: los efectos eran demasiado discretos.
 

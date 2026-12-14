@@ -25,6 +25,7 @@ var burbujas: Burbujas
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0
+var descarga := 0
 var _proximo_pulso := 0.0
 var _inicio_pulso := -100.0
 var _acumulado := 0.0
@@ -48,6 +49,9 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("intensidad_luz",ajustes.luz_destello)
 	material_agua.set_shader_parameter("apagado_luz",ajustes.apagado_luz)
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
+	material_agua.set_shader_parameter("luz_ambiente",ajustes.luz_ambiente)
+	material_agua.set_shader_parameter("vineta",ajustes.vineta)
+	material_agua.set_shader_parameter("intensidad_rayo",ajustes.intensidad_rayo)
 	_azar.seed=ajustes.semilla
 	sedimento=Sedimento.new()
 	sedimento.name="SedimentoSuspendido"
@@ -90,15 +94,24 @@ func avanzar_animacion(delta: float) -> void:
 	tiempo+=maxf(0,delta)
 	if tiempo>=_proximo_pulso:
 		_inicio_pulso=tiempo
+		descarga+=1
 		_proximo_pulso=tiempo+maxf(ajustes.duracion_pulso+1.0,_azar.randf_range(ajustes.intervalo_pulsos.x,ajustes.intervalo_pulsos.y))
 	var edad:=tiempo-_inicio_pulso
-	var t:=clampf(edad/maxf(.1,ajustes.duracion_pulso),0,1)
-	var envolvente:=pow(sin(t*PI),2.0) if edad>=0 and edad<ajustes.duracion_pulso else 0.0
-	pulso=envolvente*(.8+.2*pow(sin(t*PI*2),2.0))
+	pulso=_intensidad_descarga(edad)
 	material_agua.set_shader_parameter("pulso",pulso)
+	material_agua.set_shader_parameter("descarga",float(descarga))
 	material_agua.set_shader_parameter("tiempo",tiempo)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
+
+func _intensidad_descarga(edad: float) -> float:
+	if edad<0 or edad>=ajustes.duracion_pulso:return 0.0
+	var t:=edad/maxf(.1,ajustes.duracion_pulso)
+	# Dos fogonazos rápidos separados por sombra; la cola se desvanece sin estrobo continuo.
+	var primero:=smoothstep(0,.025,t)*(1-smoothstep(.07,.17,t))
+	var segundo:=smoothstep(.22,.245,t)*(1-smoothstep(.30,.44,t))
+	var cola:=smoothstep(.45,.48,t)*(1-smoothstep(.49,1,t))*.14
+	return clampf(maxf(primero,segundo*.72)+cola,0,1)
 
 func _actualizar_sedimento() -> void:
 	if sedimento==null:return

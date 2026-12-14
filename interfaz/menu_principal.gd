@@ -5,6 +5,10 @@ var _selector_clase: OptionButton
 var _seleccion: SeleccionDeClase
 var _fondo_cueva: TextureRect
 var _respuestas: Dictionary = {}
+var _comenzar: Button
+var _velo_lectura: ColorRect
+var _en_portada := true
+var _transicion_entrada := false
 
 @onready var _inicio: PanelContainer = $Inicio
 @onready var _acciones: VBoxContainer = $Inicio/Columna/Acciones
@@ -30,6 +34,7 @@ func _ready() -> void:
 	_selector_clase=_seleccion.clases
 	_seleccion.comenzar.connect(_confirmar_seleccion)
 	_seleccion.volver.connect(_cancelar_borrado)
+	_crear_portada()
 	_conectar_respuestas(self)
 	resized.connect(_acomodar_menu)
 	_acomodar_menu.call_deferred()
@@ -39,11 +44,50 @@ func _ready() -> void:
 	$Inicio/Columna/Confirmacion/Confirmar.pressed.connect(_empezar_de_nuevo)
 	_volver.pressed.connect(_mostrar_controles.bind(false))
 	_continuar.disabled = not _hay_partida()
-	if _continuar.disabled:
-		_nueva.grab_focus()
-	else:
-		_continuar.grab_focus()
+	_mostrar_portada()
+
+func _crear_portada() -> void:
+	_comenzar=Button.new()
+	_comenzar.name="ComenzarAventura"
+	_comenzar.text="Comenzar aventura"
+	_comenzar.add_theme_font_override("font",preload("res://interfaz/fuentes/cormorant_garamond.ttf"))
+	_comenzar.add_theme_font_size_override("font_size",42)
+	_comenzar.add_theme_color_override("font_color",Color("dedccc"))
+	_comenzar.add_theme_color_override("font_hover_color",Color("fff1c9"))
+	_comenzar.add_theme_color_override("font_focus_color",Color("fff1c9"))
+	_comenzar.add_theme_color_override("font_pressed_color",Color("b5d7e5"))
+	_comenzar.add_theme_color_override("font_shadow_color",Color(0,0,0,.85))
+	_comenzar.add_theme_constant_override("shadow_offset_y",2)
+	for estado: String in ["normal","hover","pressed","disabled","focus"]:
+		_comenzar.add_theme_stylebox_override(estado,StyleBoxEmpty.new())
+	add_child(_comenzar)
+	_comenzar.pressed.connect(_abrir_menu)
+
+func _mostrar_portada() -> void:
+	_en_portada=true
+	_inicio.hide()
+	_controles.hide()
+	_velo_lectura.hide()
+	_comenzar.disabled=false
+	_comenzar.self_modulate=Color.WHITE
+	_comenzar.show()
+	_comenzar.grab_focus()
+
+func _abrir_menu() -> void:
+	if not _en_portada or _transicion_entrada:return
+	_transicion_entrada=true
+	_comenzar.disabled=true
+	var salida:=create_tween()
+	salida.tween_property(_comenzar,"self_modulate:a",0.0,.22)
+	await salida.finished
+	_en_portada=false
+	_comenzar.hide()
+	_velo_lectura.show()
+	_inicio.show()
+	if _continuar.disabled:_nueva.grab_focus()
+	else:_continuar.grab_focus()
 	Interfaz.animar_entrada(_inicio)
+	_transicion_entrada=false
 
 func _crear_fondo() -> void:
 	_fondo_cueva=load("res://interfaz/menu/fondo_cueva.gd").new()
@@ -57,6 +101,7 @@ func _crear_fondo() -> void:
 	material.shader=preload("res://interfaz/menu/velo_menu.gdshader")
 	velo.material=material
 	$Fondo.add_child(velo)
+	_velo_lectura=velo
 
 func _acomodar_menu() -> void:
 	var margen:=maxf(20,size.x*.045)
@@ -66,6 +111,11 @@ func _acomodar_menu() -> void:
 	_inicio.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_inicio.size=Vector2(ancho,alto)
 	_inicio.position=Vector2(margen,maxf(16,(size.y-alto)*.5)) if size.x>=950 else Vector2(maxf(10,(size.x-ancho)*.5),maxf(10,(size.y-alto)*.5))
+	if _comenzar!=null:
+		var ancho_entrada:=minf(480,maxf(1,size.x-32))
+		_comenzar.size=Vector2(ancho_entrada,76)
+		_comenzar.position=Vector2((size.x-ancho_entrada)*.5,maxf(0,size.y*.82-38))
+		_comenzar.add_theme_font_size_override("font_size",42 if size.x>=700 else 34)
 
 func _conectar_respuestas(nodo: Node) -> void:
 	for hijo in nodo.get_children():
@@ -83,6 +133,7 @@ func _realzar(boton: Button) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if _en_portada or _transicion_entrada:return
 	if not (evento.is_action_pressed(&"ui_cancel") or evento.is_action_pressed(&"pausar")):
 		return
 	if _controles.visible:
@@ -92,7 +143,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 	elif _seleccion.visible:
 		_cancelar_borrado()
 	else:
-		return
+		_mostrar_portada()
 	get_viewport().set_input_as_handled()
 
 

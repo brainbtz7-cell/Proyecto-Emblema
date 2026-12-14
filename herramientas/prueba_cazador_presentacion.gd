@@ -29,6 +29,7 @@ func correr() -> void:
 	var interfaz:=root.get_node("Interfaz")
 	var menu: Control=load("res://interfaz/menu_principal.tscn").instantiate()
 	root.add_child(menu)
+	await menu._abrir_menu()
 	menu._pedir_partida_nueva()
 	var seleccion: SeleccionDeClase=menu._seleccion
 	seleccion.clases.select(3);seleccion.clases.item_selected.emit(3)

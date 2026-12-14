@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Portada oscura y relámpago interior · 13/12/2026
+
+Pedido aplicado: ambiente más oscuro (0,48 y viñeta), rayo ramificado en el túnel con doble fogonazo/cola y pausas de oscuridad, parámetros editables. Imagen original y burbujas conservadas. Solo «Comenzar aventura» sin marco en la entrada; opciones anteriores después de pulsar y Escape de regreso. Serif existente, foco de teclado/mando, transición sin doble activación. Sin cambios a partidas, clases o aventura.
+
+67 controles ligeros aprobados, sin errores/advertencias. Revisión gráfica de portada con el permiso actual para este trabajo, perfil temporal y 1280 × 720/30 FPS, registro limpio; ventana confirmada cerrada y sin relanzar. No observado ciclo completo del nuevo rayo en pantalla; temporización comprobada por reglas y valoración estética pendiente. Sin importaciones, aventura o pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; permiso gráfico no permanente para otros trabajos.
+
 ## Burbujas ascendentes y encendido de la cueva · 13/12/2026
 
 Por devolución del creador, reforzado movimiento antes casi imperceptible. Catorce burbujas transparentes con contorno/reflejo, subida y vaivén propios, sin física. Luz local con primer pulso a 0,4 s, duración 4,2 s e intervalos 6–9 s; apaga también el brillo pintado, no solo la luz añadida. Imagen original, centro, oscuridad global, navegación y aventura intactos. Todo ajustable en el recurso del menú.
