@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Intermitencia irregular de la cueva · 13/12/2026
+
+Por pedido del creador, sustituido doble fogonazo fijo por grupos aleatorios de 1/2/3 destellos, duración/intensidad/separación variables y pausas oscuras de 2–7 s. Límite de repeticiones de cantidad sin alternancia fija, semilla de luz independiente y variable al abrir (reproducible opcionalmente). Pesos/rangos exportados; foco congela la secuencia. Luz máxima/ambiente, arte, encuadre, suelo oculto, burbujas, portada y aventura conservados. 53 controles breves sin fallos ni errores/advertencias, con perfil temporal; sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; pendiente de valoración visual.
+
 ## Más lectura y mayor iluminación interior · 13/12/2026
 
 Ajuste pedido: ambiente 0,24→0,36 y viñeta 0,48→0,40; destello 0,30→0,48, radio 0,10 × 0,11→0,17 × 0,20 y reflejos 2,5→3,8. Más lectura entre destellos y de las paredes iluminadas. Imagen/encuadre, piso oculto, burbujas, tiempos, portada y aventura intactos. 50 controles breves sin fallos/errores/advertencias, perfil temporal, sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; ajuste todavía sin revisión visual.

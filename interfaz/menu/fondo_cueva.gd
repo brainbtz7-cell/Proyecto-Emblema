@@ -29,6 +29,10 @@ var _proximo_pulso := 0.0
 var _inicio_pulso := -100.0
 var _acumulado := 0.0
 var _azar := RandomNumberGenerator.new()
+var _azar_luz := RandomNumberGenerator.new()
+var _destellos: Array[Dictionary]=[]
+var _ultima_cantidad := 0
+var _repeticiones_cantidad := 0
 var _particulas: Array[Vector4]=[]
 var _burbujas: Array[Vector4]=[]
 
@@ -53,6 +57,8 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("ocultar_primer_plano",ajustes.ocultar_primer_plano)
 	material_agua.set_shader_parameter("intensidad_reflejos",ajustes.intensidad_reflejos)
 	_azar.seed=ajustes.semilla
+	if ajustes.semilla_luz==0:_azar_luz.randomize()
+	else:_azar_luz.seed=ajustes.semilla_luz
 	sedimento=Sedimento.new()
 	sedimento.name="SedimentoSuspendido"
 	add_child(sedimento)
@@ -94,7 +100,8 @@ func avanzar_animacion(delta: float) -> void:
 	tiempo+=maxf(0,delta)
 	if tiempo>=_proximo_pulso:
 		_inicio_pulso=tiempo
-		_proximo_pulso=tiempo+maxf(ajustes.duracion_pulso+1.0,_azar.randf_range(ajustes.intervalo_pulsos.x,ajustes.intervalo_pulsos.y))
+		var duracion:=_preparar_grupo()
+		_proximo_pulso=tiempo+duracion+_azar_luz.randf_range(ajustes.pausa_grupos.x,ajustes.pausa_grupos.y)
 	var edad:=tiempo-_inicio_pulso
 	pulso=_intensidad_descarga(edad)
 	material_agua.set_shader_parameter("pulso",pulso)
@@ -103,13 +110,34 @@ func avanzar_animacion(delta: float) -> void:
 	_actualizar_burbujas()
 
 func _intensidad_descarga(edad: float) -> float:
-	if edad<0 or edad>=ajustes.duracion_pulso:return 0.0
-	var t:=edad/maxf(.1,ajustes.duracion_pulso)
-	# Dos fogonazos rápidos separados por sombra; la cola se desvanece sin estrobo continuo.
-	var primero:=smoothstep(0,.025,t)*(1-smoothstep(.07,.17,t))
-	var segundo:=smoothstep(.22,.245,t)*(1-smoothstep(.30,.44,t))
-	var cola:=smoothstep(.45,.48,t)*(1-smoothstep(.49,1,t))*.14
-	return clampf(maxf(primero,segundo*.72)+cola,0,1)
+	var intensidad:=0.0
+	for destello in _destellos:
+		var t: float=(edad-float(destello.inicio))/maxf(.01,float(destello.duracion))
+		if t<0 or t>=1:continue
+		var envolvente:=smoothstep(0,.14,t)*(1-smoothstep(.25,1,t))
+		intensidad=maxf(intensidad,envolvente*float(destello.intensidad))
+	return clampf(intensidad,0,1)
+
+func _preparar_grupo() -> float:
+	var pesos: Vector3=ajustes.pesos_destellos.max(Vector3.ZERO)
+	var sorteo:=_azar_luz.randf()*maxf(.001,pesos.x+pesos.y+pesos.z)
+	var cantidad:=1 if sorteo<pesos.x else 2 if sorteo<pesos.x+pesos.y else 3
+	# Evita largas repeticiones sin convertir la secuencia en una alternancia fija.
+	if cantidad==_ultima_cantidad and _repeticiones_cantidad>=2 and pesos.x+pesos.y+pesos.z>pesos[cantidad-1]:
+		pesos[cantidad-1]=0
+		sorteo=_azar_luz.randf()*(pesos.x+pesos.y+pesos.z)
+		cantidad=1 if sorteo<pesos.x else 2 if sorteo<pesos.x+pesos.y else 3
+	_repeticiones_cantidad=_repeticiones_cantidad+1 if cantidad==_ultima_cantidad else 1
+	_ultima_cantidad=cantidad
+	_destellos.clear()
+	var inicio:=0.0
+	for i in cantidad:
+		var duracion:=maxf(.05,_azar_luz.randf_range(ajustes.duracion_destellos.x,ajustes.duracion_destellos.y))
+		var intensidad:=clampf(_azar_luz.randf_range(ajustes.intensidad_destellos.x,ajustes.intensidad_destellos.y),0,1)
+		_destellos.append({"inicio":inicio,"duracion":duracion,"intensidad":intensidad})
+		inicio+=duracion
+		if i<cantidad-1:inicio+=maxf(.05,_azar_luz.randf_range(ajustes.separacion_destellos.x,ajustes.separacion_destellos.y))
+	return inicio
 
 func _actualizar_sedimento() -> void:
 	if sedimento==null:return

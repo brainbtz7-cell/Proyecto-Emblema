@@ -25,6 +25,7 @@ func correr() -> void:
 		quit(1)
 		return
 	fondo.set_process(false)
+	fondo._azar_luz.seed=86137
 	verificar(menu._en_portada and not menu._inicio.visible and not menu._controles.visible,"la portada muestra la cueva sin el panel del menú")
 	verificar(menu._comenzar.visible and menu._comenzar.text=="Comenzar aventura" and menu._comenzar.has_focus(),"único acceso con texto exacto y foco de teclado")
 	var sin_marco:=true
@@ -62,13 +63,37 @@ func correr() -> void:
 	fondo.avanzar_animacion(.1)
 	verificar(is_zero_approx(fondo.pulso),"la cueva comienza oscura antes del relámpago")
 	fondo.avanzar_animacion(fondo._proximo_pulso+.01)
-	fondo.avanzar_animacion(fondo.ajustes.duracion_pulso*.05)
-	verificar(fondo.pulso>.9 and fondo.material_agua.get_shader_parameter("pulso")==fondo.pulso,"primer relámpago alcanza un pico rápido")
-	verificar(fondo._intensidad_descarga(fondo.ajustes.duracion_pulso*.19)==0 and fondo._intensidad_descarga(fondo.ajustes.duracion_pulso*.27)>.6,"sombra intermedia y segundo fogonazo, sin pulso sinusoidal lento")
+	var primero: Dictionary=fondo._destellos[0]
+	fondo.avanzar_animacion(float(primero.duracion)*.2)
+	verificar(fondo.pulso>=.65 and fondo.material_agua.get_shader_parameter("pulso")==fondo.pulso,"el destello elegido sube rápido con su propia intensidad")
+	var fin_grupo: float=fondo._destellos.back().inicio+fondo._destellos.back().duracion
+	var separaciones_oscuras:=true
+	for i in range(1,fondo._destellos.size()):
+		var fin_previo: float=fondo._destellos[i-1].inicio+fondo._destellos[i-1].duracion
+		separaciones_oscuras=separaciones_oscuras and is_zero_approx(fondo._intensidad_descarga((fin_previo+float(fondo._destellos[i].inicio))*.5))
+	verificar(separaciones_oscuras and is_zero_approx(fondo._intensidad_descarga(fin_grupo+.01)),"oscuridad real entre destellos y al terminar cada grupo")
 	verificar(fondo.material_agua.get_shader_parameter("intensidad_reflejos")==fondo.ajustes.intensidad_reflejos,"el fogonazo ilumina el relieve con una intensidad editable")
 	verificar(fondo.pulso<=1 and fondo.material_agua.get_shader_parameter("intensidad_luz")==fondo.ajustes.luz_destello,"amplitud acotada por el recurso editable")
-	fondo.avanzar_animacion(fondo.ajustes.duracion_pulso)
+	fondo.avanzar_animacion(fin_grupo)
 	verificar(is_zero_approx(fondo.pulso),"el relámpago termina y la cueva vuelve a la oscuridad")
+	var cantidades: Dictionary={}
+	var pausas: Dictionary={}
+	var duraciones: Dictionary={}
+	var intensidades: Dictionary={}
+	var limites_correctos:=true
+	for i in 12:
+		fondo.avanzar_animacion(fondo._proximo_pulso-fondo.tiempo+.001)
+		cantidades[fondo._destellos.size()]=true
+		fin_grupo=float(fondo._destellos.back().inicio)+float(fondo._destellos.back().duracion)
+		var pausa: float=fondo._proximo_pulso-fondo._inicio_pulso-fin_grupo
+		pausas[snappedf(pausa,.001)]=true
+		limites_correctos=limites_correctos and pausa>=fondo.ajustes.pausa_grupos.x-.001 and pausa<=fondo.ajustes.pausa_grupos.y+.001 and fondo._repeticiones_cantidad<=2
+		for destello: Dictionary in fondo._destellos:
+			duraciones[snappedf(float(destello.duracion),.001)]=true
+			intensidades[snappedf(float(destello.intensidad),.001)]=true
+	verificar(cantidades.has(1) and cantidades.has(2),"aparecen grupos simples y dobles en lugar del doble fogonazo fijo")
+	verificar(pausas.size()>1 and duraciones.size()>1 and intensidades.size()>1,"pausa, duración e intensidad cambian entre destellos")
+	verificar(limites_correctos,"pausas dentro del rango y sin largas repeticiones de una misma cantidad")
 	verificar(fondo.sedimento.puntos!=posiciones,"partículas se desplazan lentamente sin física")
 	var tiempo_previo: float=fondo.tiempo
 	var burbujas_previas: Array=fondo.burbujas.puntos.duplicate()

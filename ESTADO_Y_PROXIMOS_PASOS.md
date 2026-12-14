@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Luz intermitente · 13/12/2026:** pedido aplicado: grupos aleatorios de uno/dos/ocasionalmente tres destellos, duraciones/intensidades/separaciones variables y pausas oscuras de 2–7 s. Sustituye el doble fogonazo fijo; semilla local aleatoria al abrir, reproducible si se configura. Pesos/rangos editables; techo de luz, piso oculto y portada intactos. 53 controles ligeros aprobados, perfil temporal y sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; cadencia visual pendiente de valoración.
+
 **Ajuste de iluminación · 13/12/2026:** por devolución del creador, ambiente algo más legible (0,36/viñeta 0,40) y fogonazo más amplio/intenso (0,48, radio 0,17 × 0,20, reflejos 3,8). Piso oculto, imagen distante y portada conservados. 50 controles ligeros aprobados sin errores/advertencias, perfil temporal y sin ventanas/importación/aventura. Guía MENU_CUEVA_LA_VOZ.md; valoración visual pendiente. Sustituye las cifras anteriores del bloque siguiente.
 
 ## Cueva abisal distante y sin piso · 13/12/2026

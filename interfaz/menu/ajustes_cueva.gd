@@ -1,5 +1,5 @@
 extends Resource
-## Azar local de las partículas y los pulsos; no modifica el de la aventura.
+## Semilla de las partículas; no modifica el azar de la luz ni el de la aventura.
 @export var semilla := 13122026
 ## Frecuencia máxima de actualización de la animación. La imagen conserva su resolución.
 @export_range(10,60,1) var cuadros_por_segundo := 30
@@ -21,10 +21,18 @@ extends Resource
 @export_range(0,1,.01) var apagado_luz := .90
 ## Espera breve para que el primer encendido se perciba al abrir el menú.
 @export_range(0,5,.1) var espera_inicial := .8
-## Intervalo irregular entre descargas, con oscuridad entre ellas.
-@export var intervalo_pulsos := Vector2(5.0,9.0)
-## Duración total de cada descarga con dos centelleos y una cola breve.
-@export var duracion_pulso := 1.2
+## Pesos relativos para grupos de uno, dos o tres destellos.
+@export var pesos_destellos := Vector3(.40,.50,.10)
+## Pausa oscura desde el final de un grupo hasta el comienzo del próximo, en segundos.
+@export var pausa_grupos := Vector2(2.0,7.0)
+## Duración variable de cada destello, en segundos.
+@export var duracion_destellos := Vector2(.16,.38)
+## Oscuridad entre destellos de un mismo grupo, en segundos.
+@export var separacion_destellos := Vector2(.12,.42)
+## Intensidad relativa variable, sin superar la luz máxima configurada.
+@export var intensidad_destellos := Vector2(.65,1.0)
+## Cero da una secuencia distinta al abrir; otro valor permite reproducirla al revisar.
+@export var semilla_luz := 0
 ## Refuerzo de la luz sobre el relieve de las paredes, sin filamento visible.
 @export_range(0,6,.1) var intensidad_reflejos := 3.8
 ## Desplazamiento máximo relativo del agua sobre la imagen, sin movimiento de cámara.
