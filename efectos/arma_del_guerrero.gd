@@ -58,6 +58,7 @@ var _cetro_alzado := false
 var _daga: Node3D
 var latigo: LatigoDelDomador
 var arco: Node3D
+var _figura: FiguraKlaimyr
 
 func _ready() -> void:
 	if doble() and _daga==null:_daga=get_node_or_null("DagaIzquierda") as Node3D
@@ -70,6 +71,7 @@ func _ready() -> void:
 		colocar(reposo())
 
 func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
+	_figura = figura
 	id = arma
 	if figura.has_method("ajuste_de_agarres"):desplazamiento_visual = figura.call("ajuste_de_agarres")
 	var torso: Node3D = figura.get_node("Inclinacion/Giro/Torso")
@@ -174,6 +176,8 @@ func _colocar_agarres(posterior: Vector3, delantero: Vector3, filo: Vector3, seg
 	_postura.tween_property(self, "_filo", filo, segundos)
 
 func _aplicar() -> void:
+	if is_instance_valid(_figura) and _figura.has_method("arma_desde_animacion"):
+		if _figura.call("arma_desde_animacion",self):return
 	var ajuste := desplazamiento_visual
 	if not ajuste.is_zero_approx():ajuste.z -= margen_en_alto*smoothstep(.45,.70,maxf(punto_derecho.y,punto_izquierdo.y))
 	_apuntar_brazo(derecha, _mano_derecha, punto_derecho+ajuste)

@@ -48,11 +48,14 @@ func _ready() -> void:
 	# Una copia reconstruye sus montajes sobre su propio rig, sin señales al jugador original.
 	var anterior := esqueleto.get_node_or_null("EquipoVisible")
 	if anterior != null:anterior.free()
-	equipo_visible = EquipoVisiblePortavoz.new()
+	equipo_visible = _crear_equipo_visible()
 	equipo_visible.name = "EquipoVisible"
 	equipo_visible.esqueleto = esqueleto
 	esqueleto.add_child(equipo_visible)
 	equipo_visible.aplicar(armaduras_visibles)
+
+func _crear_equipo_visible() -> EquipoVisiblePortavoz:
+	return EquipoVisiblePortavoz.new()
 
 func mostrar_equipo(equipo: EquipoJugador) -> void:
 	var nuevas: Array[PiezaArmadura] = []

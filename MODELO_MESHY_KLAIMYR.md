@@ -1,6 +1,39 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Integración vigente · 14/12/2026
+El creador autorizó importar el paquete y abrir el debugger si hacía falta. El nuevo protagonista está activo mediante `jugador/modelos/portavoz_klaimyr.tscn`, que ahora usa `portavoz_meshy.tscn`. La escena y el GLB anteriores se conservan. No se cambian escenas grandes, project.godot, estadísticas, física, cámara, progreso, clases o formato de guardado.
+
+### Recursos y animación
+- `personajes/modelos/klaimyr/meshy/guardian.glb`: cuerpo original, con sus colores/UV y animaciones. Material PBR con color y normales originales a 4K; metallic/roughness se empaquetan juntos al convertir.
+- Huesos renombrados a español con correspondencia registrada; una raíz y seis segmentos de cola añadidos: 35 huesos finales. La cola conserva su geometría corta; sólo se ajustaron pesos de esa región. Exportación con hasta cuatro influencias por vértice.
+- Doce clips originales preservados. Importación a 60 FPS (`guardian.glb.import`). Marcha/carrera seleccionadas por el estado real del controlador, con ritmo y mezcla editables. El avance horizontal neto se neutraliza en el espacio del esqueleto, incluso cuando la raíz tiene ejes rotados.
+- El paquete no tiene un reposo neutral. Se genera una animación provisional con el reposo del rig, ambos pies en el suelo y respiración suave. No se usa permanentemente la guardia de hacha para todas las clases.
+- Hacha usa `Attack` como corte descendente; mandoble usa `Charged_Slash`. Duración/instante de contacto editables. El arma sigue la mano del clip y se ajusta la segunda mano; el callback de impacto mecánico sigue ejecutándose una sola vez.
+- `Dead` está disponible para la caída del protagonista. No se asignan indiscriminadamente los otros siete clips: guardias/giro de hacha, marcha agachada, corte ascendente, doble hoja y secuencia de arco quedan conservados para adaptaciones específicas.
+- Lanza/tridente, maza/escudo, cetro/escudo, dos hojas, látigo y arco mantienen sus presentaciones existentes y el ajuste de brazos al equipo. Salto y natación conservan la mecánica y una presentación procedural provisional donde falta clip.
+- Bibliotecas de animación y rig independientes por copia: el inventario o la arena no cambian la pose del personaje de exploración.
+
+### Equipo visible
+Cuatro apariencias originales de prueba en `objetos/modelos/armaduras/meshy/`: torso con protección de hombros, arnés abierto de cabeza, brazales y protección de cola. Se construyen sobre la superficie y pesos del nuevo cuerpo mediante `herramientas/blender/equipo_meshy.py`; el traslado directo de prendas del rig anterior no daba un ajuste correcto y no se usa en la entrega.
+
+Se conservan los mismos objetos, ranuras, propiedad, fuentes de recompensa y aportes a Defensa. `EquipoVisibleMeshy` elige la apariencia adecuada sin duplicar inventario. El modelo no introduce colisiones nuevas; cápsula de juego comprobada: radio 0,3 y altura 1,5.
+
+### Ajustes para continuar
+- `jugador/modelos/animaciones_meshy.tres` / `PerfilAnimacionesMeshy`: clips, mezclas, velocidades de referencia, respiración, duración/contacto de cortes, separación de palmas y amplitud de cola.
+- `portavoz_meshy.tscn`: altura del montaje de armas, centro de agarre, separación del torso y límite de extensión de brazos. Son parámetros visuales, no daño/alcance.
+- `herramientas/blender/preparar_portavoz_meshy.py`: conversión reproducible desde el ZIP/FBX del creador o una copia .blend. Acepta `--fuente=...`, `--trabajo=...` y `--destino=...`. No instala paquetes ni descarga contenido. Las medidas de prendas/cola en los generadores están expresadas en metros sobre el modelo de 1,9 m de alto; son medidas de ajuste provisional, no reglas de raza.
+- Para volver al modelo anterior: cambiar la referencia compartida en `portavoz_klaimyr.tscn` a `portavoz_jugable.tscn`.
+
+### Verificación y límites
+`herramientas/prueba_portavoz_meshy.gd`: 53 controles aprobados. Modelo principal, doce clips/reposo, material, cápsula, cuatro prendas y dimensiones de torso, marcha/carrera sin avance duplicado, diez combinaciones de armas y sus poses relevantes (incluidas estocadas profundas y alzado), ocultación/reaparición en nado, impacto único y retorno de ambos cortes, copias independientes, retrato de inventario congelado y arena principal. Tolerancia de contacto de palmas: 1,5 cm; altura del montaje recalibrada a 1,18 m, sin mover el esqueleto/cápsula. Procedencia y hashes de la integración en `arte_fuente/meshy_guardian_20261214/integracion.json`.
+
+Prueba sin ventanas y revisión visual breve en escena aislada con OpenGL Compatibility; no recorrido completo del Acto 1 o de cada combinación de habilidades. Capturas y registros en `Codex/Revisiones/Meshy_20261214/`; capturas finales de reposo en `ReposoFinal` y de armas/cortes en `CapturasFinal`. Los ensayos se cerraron al terminar, con audio Dummy y APPDATA/LOCALAPPDATA dirigidos a un perfil temporal. Ninguna partida habitual se leyó/modificó. Los registros incluyen un aviso del host sobre el almacén de certificados de Windows; no hay errores de scripts/materiales del proyecto en las ejecuciones finales.
+
+**Pendiente real:** el rig del paquete no trae dedos independientes. El contacto de las palmas está ajustado, pero cerrar cada dedo alrededor del mango requiere rig adicional. También faltan clips propios de salto/nado/defensa/reacción/estocadas y adaptación específica de los clips de arco/doble hoja. Las cuatro prendas nuevas son apariencias originales provisionales; sus diseños se pueden refinar. El ZIP y las referencias originales quedan intactos; sin push remoto.
+
+## Auditoría inicial (antecedente)
+
 ## Decisión del creador
 Usar el modelo incluido como nuevo protagonista, no limitarse a retargetear sus animaciones al modelo anterior. Confirmación recibida durante la revisión del paquete. Esta decisión sustituye el modelo visual, sin modificar raza, clase, estadísticas, cámara, colisiones, progresión o reglas de combate.
 
@@ -49,5 +82,5 @@ El modelo actual usa `jugador/modelos/portavoz_jugable.tscn` y `FiguraPortavoz`.
 7. Saltar/nadar/reacción al daño/defensa/reposo neutral/estocadas no cuentan con clips independientes identificados. Mantener un recurso visual provisional explícito cuando falte animación; no desactivar esas acciones jugables ni sustituirlas por un ataque inadecuado.
 8. Cuando el adaptador y el recurso estén verificados, activar el nuevo protagonista a través de la escena compartida por exploración/combate/inventario, conservando el modelo anterior para volver atrás.
 
-## Estado de esta entrega
-Auditoría completada y nuevo modelo confirmado por el creador. Importación y reemplazo jugable pendientes de autorización para la operación puntual de importación; no se abrió debugger, editor, juego ni se hicieron pruebas pesadas. No se importó el ZIP automáticamente dentro de una carpeta de assets para evitar que un editor abierto dispare una importación involuntaria. Sin cambios a archivos de juego o publicación remota.
+## Estado de la auditoría inicial (histórico)
+Al terminar la auditoría estática, la importación y el reemplazo estaban pendientes de autorización. El creador los autorizó después; el estado vigente es la integración documentada al comienzo de este archivo. El ZIP original permanece intacto; sin publicación remota.

@@ -66,6 +66,9 @@ func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
 ## El mandoble cruza el frente en un arco. El hacha cae por encima del hombro.
 func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, alternado: bool,
 		intenso: bool, al_impactar: Callable) -> void:
+	if atacante.has_method("puede_animar_corte") and atacante.call("puede_animar_corte",arma.id):
+		await atacante.call("ejecutar_corte_animado",arma,blanco,intenso,al_impactar)
+		return
 	var hacha := arma.id in ["war_axe","mace_shield"]
 	var lado := -1.0 if alternado else 1.0
 	var origen := atacante.position

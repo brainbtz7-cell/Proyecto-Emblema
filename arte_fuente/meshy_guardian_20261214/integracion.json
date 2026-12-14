@@ -1,0 +1,313 @@
+{
+  "fuente_blend": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Meshy_20261214\\guardian_importado.blend",
+  "cambios_huesos": {
+    "mixamorig:Hips": "Pelvis",
+    "mixamorig:Spine": "Columna",
+    "mixamorig:Spine1": "ColumnaAlta",
+    "mixamorig:Spine2": "Torax",
+    "mixamorig:Neck": "Cuello",
+    "mixamorig:Head": "Cabeza",
+    "mixamorig:HeadTop_End": "Corona",
+    "headfront": "Frente",
+    "mixamorig:LeftShoulder": "ClaviculaIzquierdo",
+    "mixamorig:LeftArm": "BrazoIzquierdo",
+    "mixamorig:LeftForeArm": "AntebrazoIzquierdo",
+    "mixamorig:LeftHand": "ManoIzquierdo",
+    "mixamorig:LeftHandMiddle4": "PuntaManoIzquierdo",
+    "mixamorig:RightShoulder": "ClaviculaDerecho",
+    "mixamorig:RightArm": "BrazoDerecho",
+    "mixamorig:RightForeArm": "AntebrazoDerecho",
+    "mixamorig:RightHand": "ManoDerecho",
+    "mixamorig:RightHandMiddle4": "PuntaManoDerecho",
+    "mixamorig:LeftUpLeg": "MusloIzquierdo",
+    "mixamorig:LeftLeg": "PiernaIzquierdo",
+    "mixamorig:LeftFoot": "PieIzquierdo",
+    "mixamorig:LeftToeBase": "DedosPieIzquierdo",
+    "mixamorig:LeftToe_End": "PuntaPieIzquierdo",
+    "mixamorig:RightUpLeg": "MusloDerecho",
+    "mixamorig:RightLeg": "PiernaDerecho",
+    "mixamorig:RightFoot": "PieDerecho",
+    "mixamorig:RightToeBase": "DedosPieDerecho",
+    "mixamorig:RightToe_End": "PuntaPieDerecho"
+  },
+  "huesos": [
+    "Raiz",
+    "Pelvis",
+    "Columna",
+    "ColumnaAlta",
+    "Torax",
+    "Cuello",
+    "Cabeza",
+    "Corona",
+    "Frente",
+    "ClaviculaIzquierdo",
+    "BrazoIzquierdo",
+    "AntebrazoIzquierdo",
+    "ManoIzquierdo",
+    "PuntaManoIzquierdo",
+    "ClaviculaDerecho",
+    "BrazoDerecho",
+    "AntebrazoDerecho",
+    "ManoDerecho",
+    "PuntaManoDerecho",
+    "MusloIzquierdo",
+    "PiernaIzquierdo",
+    "PieIzquierdo",
+    "DedosPieIzquierdo",
+    "PuntaPieIzquierdo",
+    "MusloDerecho",
+    "PiernaDerecho",
+    "PieDerecho",
+    "DedosPieDerecho",
+    "PuntaPieDerecho",
+    "Cola0",
+    "Cola1",
+    "Cola2",
+    "Cola3",
+    "Cola4",
+    "Cola5"
+  ],
+  "cadena_cola": [
+    [
+      0.0,
+      0.10999999940395355,
+      0.9100000262260437
+    ],
+    [
+      0.0,
+      0.1430540382862091,
+      0.758664071559906
+    ],
+    [
+      0.0,
+      0.17610807716846466,
+      0.758664071559906
+    ],
+    [
+      0.0,
+      0.2091621309518814,
+      0.7958126068115234
+    ],
+    [
+      0.0,
+      0.24221616983413696,
+      0.7242929935455322
+    ],
+    [
+      0.0,
+      0.2752701938152313,
+      0.6607760190963745
+    ],
+    [
+      0.0,
+      0.30832424759864807,
+      0.6634566783905029
+    ]
+  ],
+  "acciones": [
+    {
+      "nombre": "Attack",
+      "cuadros": [
+        1.0,
+        169.0
+      ]
+    },
+    {
+      "nombre": "Axe_Breathe_and_Look_Around",
+      "cuadros": [
+        1.0,
+        677.0
+      ]
+    },
+    {
+      "nombre": "Axe_Spin_Attack",
+      "cuadros": [
+        1.0,
+        151.0
+      ]
+    },
+    {
+      "nombre": "Axe_Stance",
+      "cuadros": [
+        1.0,
+        367.0
+      ]
+    },
+    {
+      "nombre": "Cautious_Crouch_Walk_Forward",
+      "cuadros": [
+        1.0,
+        69.0
+      ]
+    },
+    {
+      "nombre": "Charged_Slash",
+      "cuadros": [
+        1.0,
+        133.0
+      ]
+    },
+    {
+      "nombre": "Charged_Upward_Slash",
+      "cuadros": [
+        1.0,
+        191.0
+      ]
+    },
+    {
+      "nombre": "Dead",
+      "cuadros": [
+        1.0,
+        179.0
+      ]
+    },
+    {
+      "nombre": "Double_Blade_Spin",
+      "cuadros": [
+        1.0,
+        341.0
+      ]
+    },
+    {
+      "nombre": "Draw_and_Shoot_from_Back",
+      "cuadros": [
+        1.0,
+        471.0
+      ]
+    },
+    {
+      "nombre": "Running",
+      "cuadros": [
+        1.0,
+        39.0
+      ]
+    },
+    {
+      "nombre": "Walking",
+      "cuadros": [
+        1.0,
+        63.0
+      ]
+    }
+  ],
+  "equipo": [
+    {
+      "pieza": "tutorial_piece",
+      "vertices": 1142,
+      "bounds": [
+        [
+          -0.38584595918655396,
+          0.3977522850036621
+        ],
+        [
+          -0.2752661108970642,
+          0.13634349405765533
+        ],
+        [
+          1.0384260416030884,
+          1.6353962421417236
+        ]
+      ]
+    },
+    {
+      "pieza": "casco_sencillo",
+      "vertices": 418,
+      "bounds": [
+        [
+          -0.15900887548923492,
+          0.16633155941963196
+        ],
+        [
+          -0.2546476721763611,
+          0.13671445846557617
+        ],
+        [
+          1.618865728378296,
+          1.806321144104004
+        ]
+      ]
+    },
+    {
+      "pieza": "brazales_sencillos",
+      "vertices": 500,
+      "bounds": [
+        [
+          -0.7129067182540894,
+          0.7136127352714539
+        ],
+        [
+          -0.12144985049962997,
+          0.07131854444742203
+        ],
+        [
+          1.3755247592926025,
+          1.587847113609314
+        ]
+      ]
+    },
+    {
+      "pieza": "protector_cola",
+      "vertices": 100,
+      "bounds": [
+        [
+          -0.04522928595542908,
+          0.05409969016909599
+        ],
+        [
+          0.21067102253437042,
+          0.27034085988998413
+        ],
+        [
+          0.700090229511261,
+          0.8095992803573608
+        ]
+      ]
+    }
+  ],
+  "sha256_glb": "179ab13bd678590cb93578b4ef1133e4d1f8a3605f323840d852d8f6845f7799",
+  "origen_zip": "C:\\Users\\Emi\\Desktop\\Emblema\\Meshy_AI_Emberclaw_Guardian_20261214_animated_mixamo_60fps_All_animation.zip",
+  "sha256_zip": "E543E1B5EE11C4E944FFA1B42A65F7C78D5F7E539EFEC74E09C505D7EDC8B5CF",
+  "archivos_entregados": [
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\personajes\\modelos\\klaimyr\\meshy\\guardian_texture_0_metallic-texture_0_roughness.png",
+      "bytes": 5969103,
+      "sha256": "86D214D31CE7443F419F1C05FFCA303BDA9D8ECDBA47C31817E54C042FC63A0B"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\personajes\\modelos\\klaimyr\\meshy\\guardian_texture_0_normal.png",
+      "bytes": 14759630,
+      "sha256": "27853C1EAF6929C5CA1C46C9A753AEEFA8C5F7E2AC86472F60ACBD18A2C60C9E"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\personajes\\modelos\\klaimyr\\meshy\\guardian_texture_0.png",
+      "bytes": 18642974,
+      "sha256": "AF8931591A131E9511C61734AD8F020A147D9B6249E0E3049439968224796093"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\personajes\\modelos\\klaimyr\\meshy\\guardian.glb",
+      "bytes": 41578128,
+      "sha256": "179AB13BD678590CB93578B4EF1133E4D1F8A3605F323840D852D8F6845F7799"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy\\brazales_sencillos.glb",
+      "bytes": 148360,
+      "sha256": "03BE133048801B9FE21B499EFF1018F383CE0D4F602D70627966C7655F7DE510"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy\\casco_sencillo.glb",
+      "bytes": 126628,
+      "sha256": "A4110951B5A7941020A05FB42D1E039751AC703A3C49E07DBE462BCE2BD93F8C"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy\\protector_cola.glb",
+      "bytes": 35008,
+      "sha256": "28977CEAF95AFF83A7BF57AB5F685D8BA7B2E4AEE5AB142DD86D676394C01F69"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy\\tutorial_piece.glb",
+      "bytes": 324800,
+      "sha256": "9F35777F7E8B9D6A98C620E98213FCB87F115E2405C8813D587660C5FAF8F795"
+    }
+  ],
+  "validacion": "53 controles, 0 fallos; prueba_final.log; revision visual autorizada; no partida habitual"
+}
