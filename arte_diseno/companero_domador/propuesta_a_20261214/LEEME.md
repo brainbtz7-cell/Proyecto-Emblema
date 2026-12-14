@@ -1,6 +1,6 @@
 # Compañero del Domador · Propuesta A · 14/12/2026
 
-**Estado: propuesta visual solicitada, pendiente de aprobación.** «Rastreador de ribera» es un descriptor de trabajo, no una especie o nombre canónico. No es un modelo 3D ni una incorporación al juego.
+**Estado actualizado · 14/12/2026: dirección visual base aceptada para continuar.** El creador indicó «Puede ser ese diseño. Me gusta» y pidió explorar evoluciones en niveles 4, 7 y 10. Comparativa pendiente de revisión en [evoluciones](../evoluciones_20261214/LEEME.md). «Rastreador de ribera» sigue siendo un descriptor de trabajo, no una especie o nombre definitivo. No es un modelo 3D ni una incorporación al juego.
 
 ![Lámina de propuesta A](companero_domador_rastreador_ribera_v1.png)
 
@@ -21,4 +21,4 @@ No se agregan poderes ni se cambian las reglas: el compañero conserva la funci�
 - Prompt completo exacto: [PROMPT.txt](PROMPT.txt).
 - Referencias de estilo/presentación: `Emblema_Imagenes/01_Fauna_Toon/Gacela costera estilizada en cuatro vistas.png`, `Desgarracarnes en estilo toon 3D.png` de la misma carpeta, y `Emblema_Imagenes/04_Personajes_y_Habitantes/Pescador albatros costero estilizado.png`. Inspeccionadas antes de generar; no se modificaron.
 
-Se conserva bajo `arte_diseno`, excluido de importación por su `.gdignore`. Imagen revisada directamente, copia contrastada por hash; no se abrió juego/editor/debugger ni se ejecutaron pruebas o importaciones. Siguiente paso: comentarios del creador y refinado de la lámina antes de autorizar su adaptación 3D.
+Se conserva bajo `arte_diseno`, excluido de importación por su `.gdignore`. Imagen revisada directamente, copia contrastada por hash; no se abrió juego/editor/debugger ni se ejecutaron pruebas o importaciones. Siguiente paso vigente: revisar las etapas evolutivas propuestas antes de preparar la adaptación 3D.

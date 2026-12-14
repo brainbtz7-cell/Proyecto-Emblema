@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Evolución visual del compañero · 14/12/2026:** dirección base aceptada y [lámina v2 de cuatro etapas](arte_diseno/companero_domador/evoluciones_20261214/LEEME.md) preparada: base, N4, N7 y N10, con transformación gradual hacia tigre dientes de sable por pedido del creador. Colmillos, rostro, orejas, rayas y proporciones cambian conservando identidad/paleta. Etapas e hitos pendientes de revisión; todavía sin bonos, cambios jugables o 3D. V1, v2 y prompts fuera de importación, sin abrir debugger ni motor.
+
 **Compañero del Domador · propuesta visual · 14/12/2026:** disponible [lámina A · Rastreador de ribera](arte_diseno/companero_domador/propuesta_a_20261214/LEEME.md), con estilo de las referencias aprobadas y vistas/rostro para revisar antes del 3D. Especie/nombre/detalles provisionales, pendientes de aprobación. Imagen/prompt conservados fuera de importación; el juego y las reglas siguen iguales. No se abrió el debugger.
 
 **Presencia del título · 14/12/2026:** texto algo más visible y de trazo ligeramente reforzado, con partes ocultas por las rocas y fondo igual de oscuro. Opacidad/refuerzo editables en ajustes de cueva. 82 controles y medidas de tres formatos sin errores/advertencias finales, sin ventanas/debugger; valoración visual pendiente. Luego se diseñará el acompañante del Domador con el formato de las imágenes aprobadas; todavía no se definió su especie.

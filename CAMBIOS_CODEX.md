@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Diagrama de evoluciones del compañero hacia dientes de sable · 14/12/2026
+
+El creador acepta la dirección base y pide diagramar evolución visual en N4/N7/N10 para revisar. Generada v1 de crecimiento/gorguera; su corrección pide transformar más la criatura hacia un tigre dientes de sable. V2 vigente presenta primeros caninos en N4, transición clara en N7 y gran felino con colmillos largos en N10, cambiando también orejas, rostro, rayado, pecho y antebrazos. Ojos ámbar, máscara facial, paleta y base reconocible conservados. Ambas copias íntegras, prompts exactos y procedencia/hashes bajo `arte_diseno/companero_domador/evoluciones_20261214`; base intacta y estado de su aprobación actualizado.
+
+Etapas/hitos todavía en revisión; porcentajes del prompt solo guías visuales, sin valor de balance o escala técnica. No se agrega nivel propio del animal, bonos, habilidades posteriores, modelos o evolución al juego. Arte inspeccionado y hash contrastado, excluido de importación; sin juego/editor/debugger/pruebas/importaciones. Próximo paso: comentarios sobre las cuatro formas antes del 3D. Sin publicación remota.
+
 ## Lámina propuesta para el compañero del Domador · 14/12/2026
 
 Pedido explícito de diseño previo al 3D: revisados núcleo/documentación del Domador y referencias aprobadas de fauna/habitantes. Generada con la herramienta integrada una lámina original de «Rastreador de ribera» (descriptor provisional): cuadrúpedo felino costero, rostro corto/angular y atento, patas anchas, cola fuerte y pelaje pizarra/arena. Vista principal, rostro y referencias de frente/perfil/espalda. Copia íntegra, prompt exacto y procedencia/hash en `arte_diseno/companero_domador/propuesta_a_20261214`; `.gdignore` existente evita importación al juego.
