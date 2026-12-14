@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Recuperación del exterior de la cueva · 14/12/2026
+
+El creador informa que los alrededores siguen invisibles. Causa: la imagen v3 ya tiene el exterior casi negro; aumentar su multiplicador no recupera detalle. Añadida copia íntegra de la versión v2 del mismo encuadre como capa exterior independiente, con exposición 0,14 y gamma 0,72 editables. Comparte recorte/distorsión y máscara rocosa; su suelo se desvanece por separado antes del primer plano. Cueva v3, luz lenta/irregular, algas, audio y navegación conservados.
+
+76 controles breves aprobados sin errores/advertencias, perfil temporal/audio Dummy e importación aislada de un PNG. Registros en `Codex/AlrededoresRecuperados20261214`. Sin ventanas, sonido físico, aventura o pruebas pesadas; contraste final pendiente de valoración en pantalla. Procedencia actualizada, sin nueva generación o assets externos. Sustituye el ajuste escalar insuficiente del antecedente siguiente.
+
 ## Alrededores un poco más visibles · 14/12/2026
 
 Pedido aplicado: residual exterior 0,025→0,06. Cueva sigue como foco, piso oculto; sin cambios a escala, contorno, algas/agua, luz lenta, audio o portada. 74 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; contraste real pendiente de valoración.

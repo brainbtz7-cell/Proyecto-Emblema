@@ -8,7 +8,10 @@ uniform float pulso_boca = 0.0;
 uniform float fuerza_medio = 0.65;
 uniform float fuerza_boca = 0.30;
 uniform float luz_ambiente = 0.44;
-uniform float luz_fondo = 0.06;
+uniform float luz_fondo = 0.14;
+uniform sampler2D textura_alrededores : source_color, filter_linear, repeat_disable;
+uniform float gamma_alrededores = 0.72;
+uniform vec2 ocultar_suelo_alrededores = vec2(0.56,0.64);
 uniform sampler2D mascara_cueva : filter_linear, repeat_disable;
 uniform vec2 umbral_silueta = vec2(0.003,0.012);
 uniform float vineta = 0.40;
@@ -45,7 +48,7 @@ void fragment() {
 	// La máscara sigue salientes y entrantes de roca, sin un recorte circular o elíptico.
 	float region=texture(mascara_cueva,uv).r;
 	float contorno=region*smoothstep(umbral_silueta.x,umbral_silueta.y,dot(imagen.rgb,vec3(0.2126,0.7152,0.0722)));
-	color*=mix(luz_fondo,luz_ambiente,contorno)*(1.0-borde*vineta);
+	color*=mix(0.001,luz_ambiente,contorno)*(1.0-borde*vineta);
 	if (luz>0.001) {
 		// La luz revela el relieve ya pintado; la fuente queda oculta, sin dibujar una descarga.
 		float relieve=smoothstep(0.015,0.13,dot(imagen.rgb,vec3(0.2126,0.7152,0.0722)));
@@ -55,7 +58,10 @@ void fragment() {
 		color+=mix(color_luz.rgb,color_nucleo.rgb,nucleo)*luz*mix(0.07,0.22,relieve);
 	}
 	// El primer plano permanece indescifrable incluso cuando se ilumina el interior.
-	vec3 exterior=imagen.rgb*luz_fondo*(1.0-borde*vineta);
+	// Recupera detalle real de otra versión del mismo encuadre, sin aclarar la cueva central.
+	vec3 entorno=texture(textura_alrededores,uv).rgb;
+	float sin_suelo=1.0-smoothstep(ocultar_suelo_alrededores.x,ocultar_suelo_alrededores.y,uv.y);
+	vec3 exterior=pow(max(entorno,vec3(0.0)),vec3(gamma_alrededores))*luz_fondo*(1.0-borde*vineta)*sin_suelo;
 	color=(color*region+exterior*(1.0-region))*(1.0-smoothstep(ocultar_primer_plano.x,ocultar_primer_plano.y,uv.y));
 	COLOR = vec4(color,imagen.a);
 }

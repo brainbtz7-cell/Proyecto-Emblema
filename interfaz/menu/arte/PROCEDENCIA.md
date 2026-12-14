@@ -1,5 +1,11 @@
 # Cueva profunda · imagen aprobada para el menú
 
+## Exterior recuperado de v2 · 14/12/2026
+
+`alrededores_cueva_v2.png`: copia íntegra de `exec-11645d66-f6db-4095-9a83-907b16d0aa4c.png`, generada previamente con la herramienta integrada para esta conversación. Resolución 1672 × 941; SHA-256 `6bd387fa5b76721c9a8bd9be28f45efb17f6f3f22bf33fd59b7a8525410a5f65`. No hay nueva generación, descarga ni retoque del PNG. La v2 tiene el mismo encuadre distante que v3, pero conserva detalles exteriores que esta última oscureció.
+
+Se utiliza exclusivamente fuera de la máscara de la cueva, con recuperación de sombras e intensidad propias en el shader. Su suelo queda oculto mediante una franja independiente. V3 sigue siendo la imagen central y la imagen aprobada original permanece intacta. Incorporación pendiente de valoración visual; esta decisión sustituye la nota histórica inferior sobre v2 no incorporada.
+
 ## Algas originales de ensayo · 14/12/2026
 
 `algas_cueva_v1.png`: imagen generada con la herramienta integrada, fondo transparente RGBA, 1024 × 1536. Origen `exec-0ac0f7f7-5002-425c-bae4-80750e74a869.png`; SHA-256 `b0e6f5d0543346224f2fdce3ae95fb93d1198cbb0077f4da1c7b73edb24484c4`. Copiada íntegra y usada en tres grupos recolocables. El shader aplica iluminación nocturna, balanceo y tratamiento del borde alfa sin modificar el PNG. No es un asset descargado/comprado; todavía pendiente de valoración estética.
@@ -19,7 +25,7 @@ Prompt usado:
 - Herramienta integrada de generación/edición de imágenes; sin paquetes externos.
 - Origen final: `exec-d1a29341-c49a-44c2-82a8-804d3b6ea7fa.png`, carpeta de imágenes generadas de esta conversación.
 - Resolución: 1672 × 941; SHA-256: `13f5efa796252728ecca49dac7339c2055ebeff5e62cbf63e77d4c6bb5b8fa0a`.
-- Referencia de la edición: propuesta intermedia `exec-11645d66-f6db-4095-9a83-907b16d0aa4c.png`, generada desde la imagen aprobada con retirada del encuadre de aproximadamente 25 %. Esa propuesta aún mostraba suelo y no se incorporó al juego.
+- Referencia de la edición: propuesta intermedia `exec-11645d66-f6db-4095-9a83-907b16d0aa4c.png`, generada desde la imagen aprobada con retirada del encuadre de aproximadamente 25 %. Inicialmente no se incorporó porque mostraba suelo; ahora se reutiliza únicamente su exterior, con suelo oculto, según el bloque vigente superior.
 
 Prompt final de edición usado:
 

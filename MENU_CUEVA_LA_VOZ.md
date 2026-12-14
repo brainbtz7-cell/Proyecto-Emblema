@@ -2,6 +2,12 @@
 
 ## Versión vigente · noche abisal y encuadre distante, sin suelo visible
 
+**Exterior recuperado de otra versión · 14/12/2026:** el aumento escalar anterior no resolvió la devolución del creador. La v3 contiene píxeles exteriores casi negros (por ejemplo RGB 0/3/8 frente a 0/19/25 en v2), por lo que se incorpora `arte/alrededores_cueva_v2.png`, copia íntegra de la versión anterior del mismo encuadre. Solo se utiliza fuera de la máscara rocosa, con las mismas coordenadas de recorte/agua. La cueva sigue usando v3 y su propia iluminación; el exterior no recibe los destellos.
+
+`textura_alrededores`, `gamma_alrededores = 0,72` y `luz_fondo = 0,14` permiten recuperar sombras con detalle sin levantar el negro puro. `ocultar_suelo_alrededores = (0,56; 0,64)` desvanece el suelo de v2 antes del primer plano; se conserva además la ocultación final Y 0,64–0,84. No cambia escala, cadencia, algas, audio o portada. Procedencia registrada, sin nueva generación de imágenes.
+
+76 comprobaciones breves aprobadas sin errores/advertencias; un PNG importado en proyecto mínimo aislado, perfil temporal/audio Dummy y sin ventanas, sonido físico, aventura o pruebas pesadas. Registros: `Codex/AlrededoresRecuperados20261214/importacion_exterior.log` y `prueba_menu.log`. Verificación visual del contraste pendiente; los controles no sustituyen esa valoración. Sustituye el ajuste insuficiente siguiente.
+
 **Alrededores apenas más visibles · 14/12/2026:** ajuste solicitado del exterior residual de 0,025 a **0,06** para insinuar más las rocas y el entorno, todavía muy por debajo de la luz de la cueva. Piso oculto, contorno, algas/agua, escala, luz lenta/irregular y audio conservados. 74 controles breves sin errores/advertencias, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/importaciones; registro en `Codex/CuevaAlrededores20261214/prueba_menu.log`. Contraste real pendiente de valoración visual; sustituye el residual 0,025 del antecedente siguiente.
 
 **Algas, corriente sutil y algo de exterior · 14/12/2026:** añadidos tres grupos pequeños de algas originales RGBA junto a las rocas, con alturas/reflejo/fases distintas. Sus raíces quedan ancladas a la ilustración y sus puntas se balancean suavemente; comparten máscara/piso y el encuadre para evitar un rectángulo visible, deformaciones o deslizamiento. `algas_cueva.gd` y `alga_sumergida.gdshader` mantienen esta capa separada del fondo. Arte/procedencia/prompt en `interfaz/menu/arte/PROCEDENCIA.md`; es un recurso de ensayo, todavía sin aprobación estética.

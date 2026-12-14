@@ -52,7 +52,10 @@ func correr() -> void:
 	var datos_audio: PackedByteArray=fondo.resonancia.stream.data
 	verificar(abs(datos_audio.decode_s16(0))<=1 and abs(datos_audio.decode_s16(datos_audio.size()-2))<=1,"resonancia comienza y termina en silencio sin un corte brusco de la cola")
 	verificar(fondo.ajustes.luz_ambiente>.36 and fondo.ajustes.luz_ambiente<.5 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"silueta de roca apenas más clara, manteniendo la noche")
-	verificar(fondo.ajustes.luz_fondo>.025 and fondo.ajustes.luz_fondo<.1 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"los alrededores se insinúan un poco más sin competir con la cueva")
+	verificar(fondo.ajustes.luz_fondo>.1 and fondo.ajustes.luz_fondo<.2 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"los alrededores tienen exposición propia sin aclarar la cueva")
+	var imagen_exterior: Image=fondo.ajustes.textura_alrededores.get_image()
+	verificar(imagen_exterior.get_size()==imagen.get_size() and imagen_exterior.get_pixel(1320,270).g>imagen.get_pixel(1320,270).g*3 and fondo.material_agua.get_shader_parameter("textura_alrededores")==fondo.ajustes.textura_alrededores,"la capa exterior conserva detalle que ya no existe en la imagen nocturna")
+	verificar(fondo.material_agua.get_shader_parameter("gamma_alrededores")==fondo.ajustes.gamma_alrededores and fondo.ajustes.gamma_alrededores<1 and fondo.material_agua.get_shader_parameter("ocultar_suelo_alrededores")==Vector2(.56,.64),"sombras del exterior recuperables y su piso oculto por separado")
 	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
 	verificar(fondo.ajustes.luz_destello>.30 and fondo.ajustes.radio_luz.x>.10 and fondo.ajustes.radio_luz.x<.25,"el destello revela una zona mayor de las paredes sin iluminar toda la pantalla")
 	verificar(fondo.material_agua.get_shader_parameter("apagado_luz")>=.85 and fondo._proximo_pulso<=1,"foco pintado se apaga entre descargas, con primer destello próximo")
