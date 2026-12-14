@@ -32,11 +32,20 @@ func correr() -> void:
 		sin_marco=sin_marco and menu._comenzar.get_theme_stylebox(estado) is StyleBoxEmpty
 	verificar(sin_marco and not menu._velo_lectura.visible,"sin marco incluso al enfocar y sin velo lateral sobre la portada")
 	verificar(FileAccess.get_sha256("res://interfaz/menu/arte/cueva_profunda_aprobada.png")=="0cedb25939133c57cea8a9890c2cd9d0a4c0bc31dd8aa7d60f6ac5e596df5c8a","la ilustración es exactamente la segunda imagen aprobada, sin retoque destructivo")
+	verificar(fondo.texture.resource_path=="res://interfaz/menu/arte/cueva_abisal_siluetas_v3.png" and FileAccess.get_sha256(fondo.texture.resource_path)=="13f5efa796252728ecca49dac7339c2055ebeff5e62cbf63e77d4c6bb5b8fa0a","la portada usa la nueva vista distante y nocturna; conserva la anterior")
+	var imagen:=fondo.texture.get_image()
+	var brillo_primer_plano:=0.0
+	for y in range(roundi(imagen.get_height()*.75),imagen.get_height(),32):
+		for x in range(0,imagen.get_width(),32):
+			var pixel:=imagen.get_pixel(x,y)
+			brillo_primer_plano=maxf(brillo_primer_plano,maxf(pixel.r,maxf(pixel.g,pixel.b)))
+	verificar(brillo_primer_plano<.04,"el cuarto inferior de la nueva imagen es casi negro, sin suelo iluminado")
 	verificar(fondo.texture.get_width()==1672 and fondo.texture.get_height()==941,"textura importada a resolución original, sin pixelado grueso")
 	verificar(fondo.mouse_filter==Control.MOUSE_FILTER_IGNORE and menu.get_node("Fondo/VeloDeLectura").mouse_filter==Control.MOUSE_FILTER_IGNORE,"el fondo no tapa clics en botones")
 	verificar(fondo.find_children("*","Node3D",true,false).is_empty() and fondo.find_children("*","SubViewport",true,false).is_empty() and get_nodes_in_group("protagonista").is_empty(),"sin diorama, física, render 3D o aventura cargada")
 	verificar(fondo.material_agua.get_shader_parameter("centro_luz")==Vector2(.510,.578),"el pulso queda localizado en el brillo interior de la imagen")
-	verificar(fondo.ajustes.luz_ambiente<.5 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"ambiente más oscuro independiente del relámpago")
+	verificar(fondo.ajustes.luz_ambiente<=.25 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"ambiente nocturno más oscuro e independiente de los destellos")
+	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
 	verificar(fondo.ajustes.luz_destello>=.25 and fondo.ajustes.radio_luz.x<.15,"descarga intensa confinada al fondo de la cueva")
 	verificar(fondo.material_agua.get_shader_parameter("apagado_luz")>=.85 and fondo._proximo_pulso<=1,"foco pintado se apaga entre descargas, con primer destello próximo")
 	verificar(fondo.sedimento.puntos.size()==24 and fondo.sedimento.puntos.size()==fondo.ajustes.particulas,"sedimento discreto y acotado")
@@ -46,7 +55,7 @@ func correr() -> void:
 	var burbuja_inicial: Vector2=fondo.burbujas.puntos[8]
 	verificar(fondo.burbujas.puntos.size()==14 and fondo.burbujas.radios[8]>=3.75,"burbujas con contorno y tamaño visible, separadas de las motas")
 	fondo.avanzar_animacion(.05)
-	verificar(fondo.burbujas.puntos[8].y<burbuja_inicial.y and fondo.burbujas.opacidades[8]>.2,"las burbujas ascienden desde el primer cuadro con opacidad perceptible")
+	verificar(fondo.burbujas.puntos[8].y<burbuja_inicial.y and fondo.burbujas.opacidades[8]>.15,"las burbujas ascienden desde el primer cuadro con opacidad perceptible")
 	var recorte: Vector2=fondo.material_agua.get_shader_parameter("recorte")
 	verificar(recorte.x>.99 and recorte.y>.99,"16:9 conserva casi toda la imagen sin deformarla")
 	verificar(fondo.ajustes.cuadros_por_segundo==30,"animación limitada a 30 actualizaciones por segundo")

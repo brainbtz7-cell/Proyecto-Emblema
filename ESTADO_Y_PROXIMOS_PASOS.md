@@ -1,5 +1,11 @@
 # Estado del frente Godot
 
+## Cueva abisal distante y sin piso · 13/12/2026
+
+Nuevos pedidos incorporados: vista más alejada, siluetas/nocturnidad y suelo indescifrable. Nueva imagen v3 de ensayo, conservando el original aprobado. Ambiente 0,24 y viñeta 0,48; primer plano se pierde en oscuridad incluso durante destellos. Efecto difuso aceptado conservado, radio ajustado al túnel distante; burbujas menos luminosas. Acceso sin marco/navegación intactos.
+
+50 controles breves aprobados sin errores/advertencias; un único PNG importado en proyecto mínimo, perfil temporal, sin ventanas/aventura o pruebas pesadas. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md) y procedencia/prompts del arte. Imagen mostrada como propuesta; resultado integrado aún pendiente de valoración visual, sin inferir aprobación de esta nueva composición. Antecedentes inferiores conservados.
+
 ## Corrección de luz interior · 13/12/2026
 
 El creador rechazó el rayo dibujado: pide únicamente su efecto luminoso. Eliminados filamento/ramas y su lógica. Sustituidos por fogonazos difusos con fuente oculta que aclaran la textura de las paredes, sin figura eléctrica visible. Parámetro de reflejos editable; portada, oscuridad, burbujas y tiempos conservados. 47 controles breves aprobados sin errores/advertencias, con perfil temporal y sin ventanas. No aventura, importación o pruebas pesadas. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md). Efecto corregido pendiente de revisión visual; el rayo literal de los bloques siguientes queda rechazado.

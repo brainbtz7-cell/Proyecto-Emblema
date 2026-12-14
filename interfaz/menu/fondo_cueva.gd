@@ -38,7 +38,7 @@ func _ready() -> void:
 	expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	stretch_mode=TextureRect.STRETCH_SCALE
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
-	texture=preload("res://interfaz/menu/arte/cueva_profunda_aprobada.png")
+	texture=preload("res://interfaz/menu/arte/cueva_abisal_siluetas_v3.png")
 	material_agua=ShaderMaterial.new()
 	material_agua.shader=preload("res://interfaz/menu/imagen_sumergida.gdshader")
 	material=material_agua
@@ -50,6 +50,7 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
 	material_agua.set_shader_parameter("luz_ambiente",ajustes.luz_ambiente)
 	material_agua.set_shader_parameter("vineta",ajustes.vineta)
+	material_agua.set_shader_parameter("ocultar_primer_plano",ajustes.ocultar_primer_plano)
 	material_agua.set_shader_parameter("intensidad_reflejos",ajustes.intensidad_reflejos)
 	_azar.seed=ajustes.semilla
 	sedimento=Sedimento.new()

@@ -1,6 +1,16 @@
 # Menú · Cueva sumergida de La Voz · 13/12/2026
 
-## Versión vigente · descarga de luz, sin rayo visible
+## Versión vigente · noche abisal y encuadre distante, sin suelo visible
+
+El creador pidió alejar algo la vista, leer la cueva principalmente como silueta y ocultar totalmente el piso: misterio, un poco de miedo y profundidad indeterminada. Integrada `interfaz/menu/arte/cueva_abisal_siluetas_v3.png`, nueva edición desde la referencia aprobada y una propuesta intermedia distante. La retirada del punto de vista se resuelve en la ilustración; no es una cámara 3D ni una reducción del rectángulo con bordes vacíos. Procedencia y prompt en [interfaz/menu/arte/PROCEDENCIA.md](interfaz/menu/arte/PROCEDENCIA.md). Original aprobado conservado para poder comparar/revertir.
+
+La nueva imagen ya oculta el suelo y reduce las rocas a contornos oscuros. El ambiente adicional del shader pasa de 0,48 a **0,24** y la viñeta de 0,32 a **0,48**. Se desvanece el primer plano entre Y 0,64–0,84 de la imagen **después** de componer la iluminación: ni siquiera el destello interior revela un suelo en el borde inferior. No hay superficie, horizonte o iluminación de día añadidos.
+
+El efecto luminoso difuso aceptado se conserva, sin filamento visible y con la misma temporización/intensidad/reflejos. Solo se ajusta su radio a 0,10 × 0,11 para mantenerlo dentro del túnel del encuadre más alejado. Burbujas conservadas con opacidad 0,24 para que no dominen el fondo oscuro. «Comenzar aventura», sus letras y las opciones posteriores conservan legibilidad y funcionamiento.
+
+Oscuridad, viñeta, franja de ocultación, radio de luz y opacidad son editables en el recurso existente. **50 controles ligeros aprobados** sin errores/advertencias: nueva imagen activa, original intacto, muestreo casi negro del cuarto inferior, franja oscura, controles/animación/navegación. Se importó solo el PNG en un proyecto mínimo aislado; registros/perfil temporal en `Codex/CuevaAbisal20261213`. No aventura, importación global, ventanas, depurador o pruebas pesadas. La imagen se mostró como propuesta; el resultado integrado animado todavía necesita valoración visual del creador. Las revisiones gráficas de los antecedentes corresponden a versiones anteriores.
+
+## Antecedente · descarga de luz, sin rayo visible
 
 El creador aclaró que busca el **efecto luminoso de un relámpago**, no su forma dibujada. Retirados completamente filamento, ramas y su parámetro de intensidad. La fuente queda oculta dentro del túnel: los fogonazos aclaran la textura existente de las paredes y agregan luz ambiental difusa, con caída irregular y suave. No aparece una línea eléctrica o un objeto luminoso nuevo. Se conserva la oscuridad entre destellos, las burbujas y el único acceso «Comenzar aventura» sin marco.
 

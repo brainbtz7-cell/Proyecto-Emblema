@@ -1,5 +1,22 @@
 # Cueva profunda · imagen aprobada para el menú
 
+## Vista vigente de ensayo · siluetas abisales v3
+
+`cueva_abisal_siluetas_v3.png` responde a los pedidos posteriores: encuadre más alejado, oscuridad nocturna, contornos apenas legibles y ausencia de suelo reconocible. Es una nueva versión para revisar, no una aprobación estética inferida. La imagen aprobada original descrita debajo permanece intacta.
+
+- Herramienta integrada de generación/edición de imágenes; sin paquetes externos.
+- Origen final: `exec-d1a29341-c49a-44c2-82a8-804d3b6ea7fa.png`, carpeta de imágenes generadas de esta conversación.
+- Resolución: 1672 × 941; SHA-256: `13f5efa796252728ecca49dac7339c2055ebeff5e62cbf63e77d4c6bb5b8fa0a`.
+- Referencia de la edición: propuesta intermedia `exec-11645d66-f6db-4095-9a83-907b16d0aa4c.png`, generada desde la imagen aprobada con retirada del encuadre de aproximadamente 25 %. Esa propuesta aún mostraba suelo y no se incorporó al juego.
+
+Prompt final de edición usado:
+
+> Edit this exact distant underwater cave artwork. Critical correction from the art director: it is STILL FAR TOO BRIGHT and the FLOOR MUST NOT BE VISIBLE AT ALL. Keep the pulled-back centered frontal cave composition and professional dimensional painted quality, but create genuinely nocturnal, near-black abyssal darkness. The viewer cannot tell whether the foreground is a bottomless void or water continuing into the depths. Entire bottom third: nearly featureless blue-black darkness; absolutely NO visible sand, floor plane, seabed texture, path, ripples, stones, shoreline, horizontal ground line, reflective floor, or pool. All of that must disappear into the darkness organically, with no rectangular vignette boundary or blur smudge. Cave rocks themselves should be mostly BLACK SILHOUETTES, with only a few extremely faint cold desaturated contour slivers around the distant arch to make its outline just readable. Greatly suppress the illuminated rock faces and all exterior surface texture. Near-black empty deep water fills the surrounding space. No glow from above or outer lighting, no overhead surface, no sky, no rays, no horizon. Keep just a VERY SMALL, exceptionally dim diffuse hint of hidden light deep inside the cave around normalized (0.51,0.58), leaving the rest of the tunnel inscrutable and black. No visible lightning bolt, no glowing ball or portal, no brightly lit cave interior. Atmosphere: mysterious, ominous, intimidating oceanic depth, a little frightening, night-black isolation, uncertainty about what lies below, subtle monumental silhouette. Do not add monsters, people, eyes, symbols, UI, words or buttons. This is a background only, wide 16:9. Preserve the distant framing, do not zoom in. Prioritize the explicitly requested dark silhouettes and total concealment of the floor over showing off detailed scenery.
+
+El recurso visual se importa sin pérdida o reducción de resolución. Los ajustes de oscuridad y la ocultación adicional del primer plano se aplican por separado, sin retocar destructivamente el PNG.
+
+## Antecedente · imagen aprobada original
+
 `cueva_profunda_aprobada.png` es la segunda propuesta generada con la herramienta integrada de imágenes en esta conversación. El creador respondió «Muchísimo mejor» y luego aprobó animarla e incorporarla al menú.
 
 - Resolución original: 1672 × 941 píxeles.

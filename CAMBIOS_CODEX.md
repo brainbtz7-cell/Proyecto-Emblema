@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Siluetas abisales, encuadre distante y piso oculto · 13/12/2026
+
+Aplicados los pedidos de misterio/nocturnidad y vista algo más alejada; corrección posterior elimina lectura del piso incluso durante el fogonazo. Nueva ilustración v3 desde la aprobada, sin sustituir el original; prompt/procedencia registrados. Ambiente 0,24, viñeta 0,48, franja final de oscuridad y burbujas a 0,24. Efecto difuso aceptado conservado, radio acotado al túnel distante. Portada sin marco, opciones, clases y aventura intactas.
+
+50 controles breves sin fallos ni errores/advertencias. Un PNG importado en proyecto mínimo aislado, perfil temporal, sin ventanas/depurador, aventura, importación global o pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md. Imagen mostrada como propuesta y resultado integrado todavía pendiente de valoración visual; no se infiere aprobación estética.
+
 ## Descarga difusa, sin rayo dibujado · 13/12/2026
 
 El creador aclaró que desea solo el efecto luminoso. Eliminados filamento, ramas y su parámetro/lógica de variación. Fogonazos difusos desde una fuente oculta, aclarando la textura de las paredes y con aporte atmosférico suave e irregular. Intensidad de reflejos editable. Imagen original, oscuridad, burbujas, acceso sin marco y temporización conservados.
