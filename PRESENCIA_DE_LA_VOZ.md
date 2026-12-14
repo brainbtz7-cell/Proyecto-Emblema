@@ -8,6 +8,8 @@ Se conserva la imagen v3, su contorno irregular, el entorno negro, el piso ocult
 
 ## Luz y profundidad
 
+Actualización ambiental posterior: acercamiento 1,24, tres grupos pequeños de algas originales con puntas flexibles/raíces ancladas, corriente óptica muy leve e insinuación mínima del exterior. El piso y los destellos siguen limitados, sin cambiar la identidad de luz/sonido. Detalle vigente y 74 controles ligeros en MENU_CUEVA_LA_VOZ.md; aspecto del movimiento pendiente de revisión visual. La escala 1,14 del antecedente siguiente quedó sustituida.
+
 Actualización de encuadre: acercamiento centrado 1,14 para que la cueva ocupe aproximadamente 14 % más de pantalla. Contorno, planos y partículas mantienen la alineación, sin cambiar su luz, cadencia o sonido. Verificación actual de menú: 67 controles breves, perfil temporal/audio Dummy y sin ventanas; tamaño percibido pendiente de revisión visual.
 
 - Núcleo marfil tenue y reflejo azul frío, sin dibujar un rayo ni un objeto luminoso.

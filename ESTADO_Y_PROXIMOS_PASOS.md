@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Algas y corriente · 14/12/2026:** pedido aplicado: tres grupos RGBA originales con balanceo de puntas/raíces ancladas, refracción muy leve con corrientes lentas combinadas, acercamiento 1,24 (+8,8 % sobre el último) y exterior residual 0,025 para insinuar muy poco el fondo. Máscara natural y piso oculto, luz lenta/irregular y sonido conservados. Parámetros/colocaciones editables. 74 controles breves sin errores/advertencias; PNG importado aisladamente, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md y procedencia del arte. Calidad de movimiento/contraste pendiente de valoración visual; sustituye escala y fondo absoluto inferiores.
+
 **Menor velocidad de luz · 14/12/2026:** duraciones 2,8–4,6 s y separación interna 0,7–1,5 s por pedido del creador. Brillo/irregularidad, planos, audio, contorno y escala conservados. 67 controles breves sin errores/advertencias, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/importaciones. Guía MENU_CUEVA_LA_VOZ.md; valoración visual pendiente. Tiempos anteriores inferiores históricos.
 
 **Cueva mayor · 14/12/2026:** acercamiento centrado editable 1,14; imagen/contorno/planos/partículas comparten encuadre, sin regenerar arte o tocar luz/cadencia/audio/portada. 67 controles sin errores/advertencias, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; percepción de escala pendiente de valoración visual.

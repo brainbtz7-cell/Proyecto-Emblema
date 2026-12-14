@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Algas, corriente tenue y cueva algo mayor · 14/12/2026
+
+Pedido aplicado: tres grupos de algas RGBA originales con balanceo de puntas y raíces ancladas, variación de escala/reflejo/fase y máscara/piso compartidos. Corrientes ópticas lentas combinadas y reflejos suavemente variables, amplitud 0,0007 UV. Acercamiento 1,24 (+8,8 % sobre anterior), exterior residual 0,025 estático para insinuar muy poco el entorno sin revelar el piso. Arte base, contorno, luz lenta/irregular, audio, botón y aventura conservados. Procedencia/prompt de algas incluidos.
+
+74 controles breves sin errores/advertencias finales, un PNG importado en proyecto mínimo aislado, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; calidad visual de movimiento/contraste pendiente de valoración del creador. Sin publicación remota o partida personal alterada.
+
 ## Encendido y apagado más pausados · 14/12/2026
 
 Pedido aplicado: duración por destello 1,4–2,6→2,8–4,6 s y separación interna 0,4–1→0,7–1,5 s. Sin cambiar brillo, irregularidad, planos, audio, arte/contorno, escala o portada. 67 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; sensación de velocidad pendiente de revisión visual.

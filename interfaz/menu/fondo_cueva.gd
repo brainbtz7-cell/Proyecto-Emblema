@@ -22,6 +22,7 @@ class Burbujas extends Node2D:
 
 var sedimento: Sedimento
 var burbujas: Burbujas
+var algas: Node2D
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0
@@ -64,6 +65,7 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("intensidad_luz",ajustes.luz_destello)
 	material_agua.set_shader_parameter("apagado_luz",ajustes.apagado_luz)
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
+	material_agua.set_shader_parameter("velocidad_agua",ajustes.velocidad_agua)
 	material_agua.set_shader_parameter("luz_ambiente",ajustes.luz_ambiente)
 	material_agua.set_shader_parameter("luz_fondo",ajustes.luz_fondo)
 	material_agua.set_shader_parameter("mascara_cueva",ajustes.mascara_cueva)
@@ -75,6 +77,10 @@ func _ready() -> void:
 	_azar.seed=ajustes.semilla
 	if ajustes.semilla_luz==0:_azar_luz.randomize()
 	else:_azar_luz.seed=ajustes.semilla_luz
+	algas=load("res://interfaz/menu/algas_cueva.gd").new()
+	algas.name="AlgasDeLaCueva"
+	algas.configurar(ajustes,texture.get_width()/float(texture.get_height()))
+	add_child(algas)
 	sedimento=Sedimento.new()
 	sedimento.name="SedimentoSuspendido"
 	add_child(sedimento)
@@ -104,6 +110,7 @@ func _dimensionar() -> void:
 	material_agua.set_shader_parameter("recorte",_recorte)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
+	algas.actualizar(tiempo,size,_recorte,maxf(pulso,pulso_medio))
 
 func _process(delta: float) -> void:
 	_actualizar_animacion(delta,get_window().has_focus())
@@ -138,6 +145,7 @@ func avanzar_animacion(delta: float) -> void:
 	material_agua.set_shader_parameter("tiempo",tiempo)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
+	algas.actualizar(tiempo,size,_recorte,maxf(pulso,pulso_medio))
 	if pulso>.45 and _grupo_sonoro and not _grupo_ya_sono:_resonar()
 
 func _resonar() -> void:

@@ -1,5 +1,13 @@
 # Cueva profunda · imagen aprobada para el menú
 
+## Algas originales de ensayo · 14/12/2026
+
+`algas_cueva_v1.png`: imagen generada con la herramienta integrada, fondo transparente RGBA, 1024 × 1536. Origen `exec-0ac0f7f7-5002-425c-bae4-80750e74a869.png`; SHA-256 `b0e6f5d0543346224f2fdce3ae95fb93d1198cbb0077f4da1c7b73edb24484c4`. Copiada íntegra y usada en tres grupos recolocables. El shader aplica iluminación nocturna, balanceo y tratamiento del borde alfa sin modificar el PNG. No es un asset descargado/comprado; todavía pendiente de valoración estética.
+
+Prompt usado:
+
+> Use case: stylized-concept, transparent game-environment foliage asset. Create ONE isolated small cluster of underwater coastal algae for compositing onto the rocks of a very dark submerged cave menu. Genuine transparent alpha background, no ground plane and no surrounding scene. Premium refined fantasy environment illustration with believable dimensional form and slightly painterly 3D material shading, not pixel art, not a cartoon icon. Cluster has around six slender flexible ribbon-like fronds of varied length, a few shorter curled blades, subtle waviness and tapering translucent tips, all emerging from one compact natural holdfast at bottom center. Muted desaturated blue-green and dark olive tones; soft cool diffuse underwater shading without sunlight, hard glints, neon glow or luminescence. Very restrained low-key lighting but enough material detail to remain usable when darkened in-engine. Main fronds curve gently in slightly different directions; silhouette delicate and irregular, not symmetric and not a terrestrial fern, grass tuft or bush. Vertical composition with the entire plant visible, wide empty transparent padding on every edge and especially above the tips, holdfast inside bottom margin. No rocks, sand, pot, water surface, bubbles, fish, symbols, text, logo, cast shadow, checkerboard or opaque background. Deliver a single clean high-quality RGBA cutout. This is original temporary algae art, not a copy of a commercial asset.
+
 ## Máscara de contorno · 14/12/2026
 
 `mascara_contorno_cueva.svg` es un recurso vectorial original de visibilidad trazado en coordenadas de la ilustración v3. No es una nueva imagen generada ni un paquete externo: blanco conserva la cueva, negro oculta el entorno y las franjas grises suavizan el borde. El trazado sigue rocas/salientes y reemplaza el recorte ovalado rechazado. Su `<path id="cueva">` se puede editar al modificar la composición. Ilustraciones anteriores intactas; sin nueva aprobación estética inferida.

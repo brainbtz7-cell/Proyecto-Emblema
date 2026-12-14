@@ -4,11 +4,11 @@ extends Resource
 ## Frecuencia máxima de actualización de la animación. La imagen conserva su resolución.
 @export_range(10,60,1) var cuadros_por_segundo := 30
 ## Acercamiento centrado del fondo; luz y contorno usan el mismo encuadre.
-@export_range(1,1.5,.01) var acercamiento := 1.14
+@export_range(1,1.5,.01) var acercamiento := 1.24
 ## Luminosidad de los contornos de roca, sin alterar la imagen original.
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.
-@export_range(0,.3,.001) var luz_fondo := .001
+@export_range(0,.3,.001) var luz_fondo := .025
 ## Contorno irregular trazado sobre la roca de la ilustración; reemplazable al cambiar el fondo.
 @export var mascara_cueva: Texture2D=preload("res://interfaz/menu/arte/mascara_contorno_cueva.svg")
 ## Detalles de roca que permanecen apenas legibles, sin aclarar el vacío exterior.
@@ -56,7 +56,18 @@ extends Resource
 ## Refuerzo de la luz sobre el relieve de las paredes, sin filamento visible.
 @export_range(0,6,.1) var intensidad_reflejos := 4.6
 ## Desplazamiento máximo relativo del agua sobre la imagen, sin movimiento de cámara.
-@export_range(0,.002,.0001) var distorsion := .00055
+@export_range(0,.002,.0001) var distorsion := .0007
+## Velocidad baja de las corrientes ópticas; no representa una superficie de agua.
+@export_range(.01,.3,.01) var velocidad_agua := .12
+## Algas originales que se pueden desactivar o recolocar sin modificar la ilustración.
+@export var algas_habilitadas := true
+@export var textura_algas: Texture2D=preload("res://interfaz/menu/arte/algas_cueva_v1.png")
+## X/Y de la raíz, altura relativa a la imagen y reflejo horizontal (0 o 1).
+@export var grupos_algas: Array[Vector4]=[Vector4(.32,.59,.075,0),Vector4(.39,.47,.055,1),Vector4(.70,.59,.11,1)]
+## Amplitud del balanceo en coordenadas de textura; la raíz permanece fija.
+@export_range(0,.04,.001) var vaiven_algas := .018
+## Visibilidad tenue de las algas entre destellos.
+@export_range(0,.15,.005) var luz_algas := .045
 ## Cantidad acotada de motas lentas; sin simulación de física.
 @export_range(0,48,1) var particulas := 24
 ## Distancia relativa recorrida por segundo por el sedimento.
