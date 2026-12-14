@@ -36,6 +36,7 @@ var _repeticiones_cantidad := 0
 var _particulas: Array[Vector4]=[]
 var _burbujas: Array[Vector4]=[]
 var _recorte := Vector2.ONE
+var _imagen_mascara: Image
 
 func _ready() -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -55,8 +56,8 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
 	material_agua.set_shader_parameter("luz_ambiente",ajustes.luz_ambiente)
 	material_agua.set_shader_parameter("luz_fondo",ajustes.luz_fondo)
-	material_agua.set_shader_parameter("centro_silueta",ajustes.centro_silueta)
-	material_agua.set_shader_parameter("radio_silueta",ajustes.radio_silueta)
+	material_agua.set_shader_parameter("mascara_cueva",ajustes.mascara_cueva)
+	_imagen_mascara=ajustes.mascara_cueva.get_image()
 	material_agua.set_shader_parameter("umbral_silueta",ajustes.umbral_silueta)
 	material_agua.set_shader_parameter("vineta",ajustes.vineta)
 	material_agua.set_shader_parameter("ocultar_primer_plano",ajustes.ocultar_primer_plano)
@@ -177,6 +178,8 @@ func _actualizar_burbujas() -> void:
 func _visibilidad_cueva(uv_pantalla: Vector2) -> float:
 	# Misma región que la imagen: las partículas tampoco revelan agua o piso fuera de ella.
 	var uv: Vector2=(uv_pantalla-Vector2(.5,.5))*_recorte+Vector2(.5,.5)
-	var radio: Vector2=ajustes.radio_silueta.max(Vector2(.001,.001))
-	var distancia: float=((uv-ajustes.centro_silueta)/radio).length()
-	return (1-smoothstep(.85,1.02,distancia))*(1-smoothstep(ajustes.ocultar_primer_plano.x,ajustes.ocultar_primer_plano.y,uv.y))
+	if uv.x<0 or uv.x>1 or uv.y<0 or uv.y>1:return 0.0
+	var x:=mini(_imagen_mascara.get_width()-1,int(uv.x*_imagen_mascara.get_width()))
+	var y:=mini(_imagen_mascara.get_height()-1,int(uv.y*_imagen_mascara.get_height()))
+	var contorno:=_imagen_mascara.get_pixel(x,y).r
+	return contorno*(1-smoothstep(ajustes.ocultar_primer_plano.x,ajustes.ocultar_primer_plano.y,uv.y))

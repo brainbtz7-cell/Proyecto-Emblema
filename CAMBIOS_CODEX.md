@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Contorno rocoso en lugar de recorte ovalado · 14/12/2026
+
+Por devolución del creador, reemplazada región elíptica por máscara SVG original trazada sobre la roca v3, con borde suavizado; compartida por iluminación final y partículas y alineada con recorte/distorsión. Textura editable/reemplazable, parámetros elípticos retirados. Arte base, luz, tiempos, piso oculto, portada y aventura conservados. 57 controles breves sin errores/advertencias, una máscara SVG importada en proyecto mínimo aislado, perfil temporal, sin ventanas/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; apariencia pendiente de valoración.
+
 ## Solo cueva visible y destellos más lentos · 14/12/2026
 
 Pedido aplicado: exterior 0,001 y región ceñida radio 0,32 × 0,29. La ocultación afecta el resultado final del destello y las partículas, con recorte/piso compartidos; así el entorno no reaparece por esas capas. Duración 1,4–2,6 s/separación 0,4–1 s, aleatoriedad e iluminación interior conservadas. Imagen, encuadre, botón y aventura intactos. 55 controles breves sin errores/advertencias, perfil temporal, sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; aspecto pendiente de valoración.

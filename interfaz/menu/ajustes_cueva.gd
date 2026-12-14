@@ -7,9 +7,8 @@ extends Resource
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.
 @export_range(0,.3,.001) var luz_fondo := .001
-## Región de la ilustración que contiene la cueva, en coordenadas normalizadas.
-@export var centro_silueta := Vector2(.51,.47)
-@export var radio_silueta := Vector2(.32,.29)
+## Contorno irregular trazado sobre la roca de la ilustración; reemplazable al cambiar el fondo.
+@export var mascara_cueva: Texture2D=preload("res://interfaz/menu/arte/mascara_contorno_cueva.svg")
 ## Detalles de roca que permanecen apenas legibles, sin aclarar el vacío exterior.
 @export var umbral_silueta := Vector2(.003,.012)
 ## Oscurecimiento adicional en los bordes.

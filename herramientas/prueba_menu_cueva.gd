@@ -59,6 +59,8 @@ func correr() -> void:
 	fondo.avanzar_animacion(.05)
 	verificar(fondo.burbujas.puntos[8].y<burbuja_inicial.y and fondo.burbujas.opacidades.max()>.03,"las burbujas ascienden y las que están dentro de la cueva siguen visibles")
 	verificar(is_zero_approx(fondo._visibilidad_cueva(Vector2(.02,.1))) and fondo._visibilidad_cueva(Vector2(.51,.54))>.9 and is_zero_approx(fondo._visibilidad_cueva(Vector2(.5,.95))),"exterior y piso ocultos también para las partículas, interior visible")
+	verificar(fondo._imagen_mascara.get_size()==imagen.get_size() and fondo.material_agua.get_shader_parameter("mascara_cueva")==fondo.ajustes.mascara_cueva,"imagen y partículas comparten la máscara alineada con la ilustración")
+	verificar(is_zero_approx(fondo._visibilidad_cueva(Vector2(.31,.38))) and fondo._visibilidad_cueva(Vector2(.68,.40))>.9 and fondo._visibilidad_cueva(Vector2(.53,.25))>.9,"el recorte respeta salientes y entrantes de roca, en lugar de un óvalo")
 	var recorte: Vector2=fondo.material_agua.get_shader_parameter("recorte")
 	verificar(recorte.x>.99 and recorte.y>.99,"16:9 conserva casi toda la imagen sin deformarla")
 	verificar(fondo.ajustes.cuadros_por_segundo==30,"animación limitada a 30 actualizaciones por segundo")

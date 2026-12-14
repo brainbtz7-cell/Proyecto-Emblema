@@ -1,5 +1,9 @@
 # Cueva profunda · imagen aprobada para el menú
 
+## Máscara de contorno · 14/12/2026
+
+`mascara_contorno_cueva.svg` es un recurso vectorial original de visibilidad trazado en coordenadas de la ilustración v3. No es una nueva imagen generada ni un paquete externo: blanco conserva la cueva, negro oculta el entorno y las franjas grises suavizan el borde. El trazado sigue rocas/salientes y reemplaza el recorte ovalado rechazado. Su `<path id="cueva">` se puede editar al modificar la composición. Ilustraciones anteriores intactas; sin nueva aprobación estética inferida.
+
 ## Vista vigente de ensayo · siluetas abisales v3
 
 `cueva_abisal_siluetas_v3.png` responde a los pedidos posteriores: encuadre más alejado, oscuridad nocturna, contornos apenas legibles y ausencia de suelo reconocible. Es una nueva versión para revisar, no una aprobación estética inferida. La imagen aprobada original descrita debajo permanece intacta.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <title>Máscara del macizo de la cueva, trazada sobre la ilustración v3</title>
+  <defs>
+    <path id="cueva" d="M 350 594 L 386 548 L 422 530 L 453 500 L 470 455 L 494 418 L 531 394 L 571 388 L 592 369 L 627 357 L 655 329 L 675 294 L 708 279 L 742 276 L 765 253 L 804 241 L 830 224 L 856 218 L 879 191 L 911 208 L 931 226 L 953 240 L 998 250 L 1018 279 L 1044 298 L 1076 306 L 1111 313 L 1135 332 L 1183 343 L 1219 339 L 1254 349 L 1284 367 L 1278 402 L 1294 427 L 1314 445 L 1325 471 L 1291 499 L 1272 539 L 1248 570 L 1211 596 L 1194 629 L 1166 668 L 1148 724 L 1109 770 L 489 770 L 458 704 L 432 673 L 419 639 L 381 621 Z"/>
+  </defs>
+  <rect width="1672" height="941" fill="black"/>
+  <g stroke-linejoin="round">
+    <use href="#cueva" fill="white" stroke="#101010" stroke-width="28"/>
+    <use href="#cueva" fill="white" stroke="#242424" stroke-width="24"/>
+    <use href="#cueva" fill="white" stroke="#424242" stroke-width="20"/>
+    <use href="#cueva" fill="white" stroke="#696969" stroke-width="16"/>
+    <use href="#cueva" fill="white" stroke="#969696" stroke-width="12"/>
+    <use href="#cueva" fill="white" stroke="#c2c2c2" stroke-width="8"/>
+    <use href="#cueva" fill="white" stroke="#e5e5e5" stroke-width="4"/>
+    <use href="#cueva" fill="white"/>
+  </g>
+</svg>

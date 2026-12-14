@@ -5,8 +5,7 @@ uniform float tiempo = 0.0;
 uniform float pulso : hint_range(0.0,1.0) = 0.0;
 uniform float luz_ambiente = 0.44;
 uniform float luz_fondo = 0.001;
-uniform vec2 centro_silueta = vec2(0.51,0.47);
-uniform vec2 radio_silueta = vec2(0.32,0.29);
+uniform sampler2D mascara_cueva : filter_linear, repeat_disable;
 uniform vec2 umbral_silueta = vec2(0.003,0.012);
 uniform float vineta = 0.40;
 uniform vec2 ocultar_primer_plano = vec2(0.64,0.84);
@@ -33,8 +32,8 @@ void fragment() {
 	float foco = 1.0-smoothstep(0.05,1.0,length((uv-centro_luz)/vec2(0.014,0.018)));
 	vec3 color = imagen.rgb*(1.0-foco*apagado_luz*(1.0-pulso));
 	float borde=smoothstep(0.25,0.78,length((UV-0.5)*vec2(0.85,1.0)));
-	// La región limita el ajuste a la cueva y la textura selecciona sus contornos de roca.
-	float region=1.0-smoothstep(0.85,1.02,length((uv-centro_silueta)/max(radio_silueta,vec2(0.001))));
+	// La máscara sigue salientes y entrantes de roca, sin un recorte circular o elíptico.
+	float region=texture(mascara_cueva,uv).r;
 	float contorno=region*smoothstep(umbral_silueta.x,umbral_silueta.y,dot(imagen.rgb,vec3(0.2126,0.7152,0.0722)));
 	color*=mix(luz_fondo,luz_ambiente,contorno)*(1.0-borde*vineta);
 	if (pulso>0.001) {
