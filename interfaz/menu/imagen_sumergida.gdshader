@@ -3,16 +3,20 @@ render_mode unshaded;
 
 uniform float tiempo = 0.0;
 uniform float pulso : hint_range(0.0,1.0) = 0.0;
-uniform float luz_ambiente = 0.36;
+uniform float luz_ambiente = 0.44;
+uniform float luz_fondo = 0.06;
+uniform vec2 centro_silueta = vec2(0.51,0.47);
+uniform vec2 radio_silueta = vec2(0.38,0.35);
+uniform vec2 umbral_silueta = vec2(0.003,0.012);
 uniform float vineta = 0.40;
 uniform vec2 ocultar_primer_plano = vec2(0.64,0.84);
-uniform float intensidad_reflejos = 3.8;
+uniform float intensidad_reflejos = 4.6;
 uniform float distorsion : hint_range(0.0,0.002) = 0.00055;
 uniform vec2 recorte = vec2(1.0);
 uniform vec2 centro_luz = vec2(0.510,0.578);
 uniform vec2 radio_luz = vec2(0.17,0.20);
 uniform vec4 color_luz : source_color = vec4(0.66,0.85,1.0,1.0);
-uniform float intensidad_luz = 0.48;
+uniform float intensidad_luz = 0.60;
 uniform float apagado_luz : hint_range(0.0,1.0) = 0.9;
 
 void fragment() {
@@ -29,7 +33,10 @@ void fragment() {
 	float foco = 1.0-smoothstep(0.05,1.0,length((uv-centro_luz)/vec2(0.014,0.018)));
 	vec3 color = imagen.rgb*(1.0-foco*apagado_luz*(1.0-pulso));
 	float borde=smoothstep(0.25,0.78,length((UV-0.5)*vec2(0.85,1.0)));
-	color*=luz_ambiente*(1.0-borde*vineta);
+	// La región limita el ajuste a la cueva y la textura selecciona sus contornos de roca.
+	float region=1.0-smoothstep(0.88,1.08,length((uv-centro_silueta)/max(radio_silueta,vec2(0.001))));
+	float contorno=region*smoothstep(umbral_silueta.x,umbral_silueta.y,dot(imagen.rgb,vec3(0.2126,0.7152,0.0722)));
+	color*=mix(luz_fondo,luz_ambiente,contorno)*(1.0-borde*vineta);
 	if (pulso>0.001) {
 		// La luz revela el relieve ya pintado; la fuente queda oculta, sin dibujar una descarga.
 		float relieve=smoothstep(0.015,0.13,dot(imagen.rgb,vec3(0.2126,0.7152,0.0722)));

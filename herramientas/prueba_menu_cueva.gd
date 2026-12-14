@@ -45,7 +45,8 @@ func correr() -> void:
 	verificar(fondo.mouse_filter==Control.MOUSE_FILTER_IGNORE and menu.get_node("Fondo/VeloDeLectura").mouse_filter==Control.MOUSE_FILTER_IGNORE,"el fondo no tapa clics en botones")
 	verificar(fondo.find_children("*","Node3D",true,false).is_empty() and fondo.find_children("*","SubViewport",true,false).is_empty() and get_nodes_in_group("protagonista").is_empty(),"sin diorama, física, render 3D o aventura cargada")
 	verificar(fondo.material_agua.get_shader_parameter("centro_luz")==Vector2(.510,.578),"el pulso queda localizado en el brillo interior de la imagen")
-	verificar(fondo.ajustes.luz_ambiente>.24 and fondo.ajustes.luz_ambiente<.48 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"ambiente algo más legible, conservando la oscuridad nocturna")
+	verificar(fondo.ajustes.luz_ambiente>.36 and fondo.ajustes.luz_ambiente<.5 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"silueta de roca apenas más clara, manteniendo la noche")
+	verificar(fondo.ajustes.luz_fondo<.1 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"agua exterior más oscura con iluminación separada de la cueva")
 	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
 	verificar(fondo.ajustes.luz_destello>.30 and fondo.ajustes.radio_luz.x>.10 and fondo.ajustes.radio_luz.x<.25,"el destello revela una zona mayor de las paredes sin iluminar toda la pantalla")
 	verificar(fondo.material_agua.get_shader_parameter("apagado_luz")>=.85 and fondo._proximo_pulso<=1,"foco pintado se apaga entre descargas, con primer destello próximo")
@@ -64,8 +65,8 @@ func correr() -> void:
 	verificar(is_zero_approx(fondo.pulso),"la cueva comienza oscura antes del relámpago")
 	fondo.avanzar_animacion(fondo._proximo_pulso+.01)
 	var primero: Dictionary=fondo._destellos[0]
-	fondo.avanzar_animacion(float(primero.duracion)*.2)
-	verificar(fondo.pulso>=.65 and fondo.material_agua.get_shader_parameter("pulso")==fondo.pulso,"el destello elegido sube rápido con su propia intensidad")
+	fondo.avanzar_animacion(float(primero.duracion)*.35)
+	verificar(fondo.pulso>=.65 and fondo.material_agua.get_shader_parameter("pulso")==fondo.pulso,"el destello elegido llega al pico después de una subida más lenta")
 	var fin_grupo: float=fondo._destellos.back().inicio+fondo._destellos.back().duracion
 	var separaciones_oscuras:=true
 	for i in range(1,fondo._destellos.size()):
@@ -89,11 +90,12 @@ func correr() -> void:
 		pausas[snappedf(pausa,.001)]=true
 		limites_correctos=limites_correctos and pausa>=fondo.ajustes.pausa_grupos.x-.001 and pausa<=fondo.ajustes.pausa_grupos.y+.001 and fondo._repeticiones_cantidad<=2
 		for destello: Dictionary in fondo._destellos:
+			limites_correctos=limites_correctos and float(destello.duracion)>=.55 and float(destello.duracion)<=1.15
 			duraciones[snappedf(float(destello.duracion),.001)]=true
 			intensidades[snappedf(float(destello.intensidad),.001)]=true
 	verificar(cantidades.has(1) and cantidades.has(2),"aparecen grupos simples y dobles en lugar del doble fogonazo fijo")
 	verificar(pausas.size()>1 and duraciones.size()>1 and intensidades.size()>1,"pausa, duración e intensidad cambian entre destellos")
-	verificar(limites_correctos,"pausas dentro del rango y sin largas repeticiones de una misma cantidad")
+	verificar(limites_correctos,"destellos más largos, pausas dentro del rango y sin largas repeticiones")
 	verificar(fondo.sedimento.puntos!=posiciones,"partículas se desplazan lentamente sin física")
 	var tiempo_previo: float=fondo.tiempo
 	var burbujas_previas: Array=fondo.burbujas.puntos.duplicate()

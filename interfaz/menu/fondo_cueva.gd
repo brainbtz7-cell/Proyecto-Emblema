@@ -53,6 +53,10 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("apagado_luz",ajustes.apagado_luz)
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
 	material_agua.set_shader_parameter("luz_ambiente",ajustes.luz_ambiente)
+	material_agua.set_shader_parameter("luz_fondo",ajustes.luz_fondo)
+	material_agua.set_shader_parameter("centro_silueta",ajustes.centro_silueta)
+	material_agua.set_shader_parameter("radio_silueta",ajustes.radio_silueta)
+	material_agua.set_shader_parameter("umbral_silueta",ajustes.umbral_silueta)
 	material_agua.set_shader_parameter("vineta",ajustes.vineta)
 	material_agua.set_shader_parameter("ocultar_primer_plano",ajustes.ocultar_primer_plano)
 	material_agua.set_shader_parameter("intensidad_reflejos",ajustes.intensidad_reflejos)
@@ -114,7 +118,7 @@ func _intensidad_descarga(edad: float) -> float:
 	for destello in _destellos:
 		var t: float=(edad-float(destello.inicio))/maxf(.01,float(destello.duracion))
 		if t<0 or t>=1:continue
-		var envolvente:=smoothstep(0,.14,t)*(1-smoothstep(.25,1,t))
+		var envolvente:=smoothstep(0,.30,t)*(1-smoothstep(.40,1,t))
 		intensidad=maxf(intensidad,envolvente*float(destello.intensidad))
 	return clampf(intensidad,0,1)
 

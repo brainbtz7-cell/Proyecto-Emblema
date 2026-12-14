@@ -3,8 +3,15 @@ extends Resource
 @export var semilla := 13122026
 ## Frecuencia máxima de actualización de la animación. La imagen conserva su resolución.
 @export_range(10,60,1) var cuadros_por_segundo := 30
-## Luminosidad ambiente de la ilustración, sin alterar su archivo original.
-@export_range(.05,1,.01) var luz_ambiente := .36
+## Luminosidad de los contornos de roca, sin alterar la imagen original.
+@export_range(.05,1,.01) var luz_ambiente := .44
+## Luz del agua y espacio exterior, independiente de la silueta de la cueva.
+@export_range(0,.3,.01) var luz_fondo := .06
+## Región de la ilustración que contiene la cueva, en coordenadas normalizadas.
+@export var centro_silueta := Vector2(.51,.47)
+@export var radio_silueta := Vector2(.38,.35)
+## Detalles de roca que permanecen apenas legibles, sin aclarar el vacío exterior.
+@export var umbral_silueta := Vector2(.003,.012)
 ## Oscurecimiento adicional en los bordes.
 @export_range(0,.7,.01) var vineta := .40
 ## Franja de imagen que se pierde en oscuridad, también durante los destellos.
@@ -12,7 +19,7 @@ extends Resource
 ## Tinte del fogonazo difuso cuya fuente queda oculta dentro de la cueva.
 @export var presencia := Color("a9d9ff")
 ## Luz localizada durante la descarga, sin destello blanco de pantalla completa.
-@export_range(0,.8,.01) var luz_destello := .48
+@export_range(0,.8,.01) var luz_destello := .60
 ## Posición normalizada del brillo ya presente en la imagen aprobada.
 @export var centro_luz := Vector2(.510,.578)
 ## Alcance elíptico de la luz en coordenadas de imagen.
@@ -26,15 +33,15 @@ extends Resource
 ## Pausa oscura desde el final de un grupo hasta el comienzo del próximo, en segundos.
 @export var pausa_grupos := Vector2(2.0,7.0)
 ## Duración variable de cada destello, en segundos.
-@export var duracion_destellos := Vector2(.16,.38)
+@export var duracion_destellos := Vector2(.55,1.15)
 ## Oscuridad entre destellos de un mismo grupo, en segundos.
-@export var separacion_destellos := Vector2(.12,.42)
+@export var separacion_destellos := Vector2(.22,.65)
 ## Intensidad relativa variable, sin superar la luz máxima configurada.
 @export var intensidad_destellos := Vector2(.65,1.0)
 ## Cero da una secuencia distinta al abrir; otro valor permite reproducirla al revisar.
 @export var semilla_luz := 0
 ## Refuerzo de la luz sobre el relieve de las paredes, sin filamento visible.
-@export_range(0,6,.1) var intensidad_reflejos := 3.8
+@export_range(0,6,.1) var intensidad_reflejos := 4.6
 ## Desplazamiento máximo relativo del agua sobre la imagen, sin movimiento de cámara.
 @export_range(0,.002,.0001) var distorsion := .00055
 ## Cantidad acotada de motas lentas; sin simulación de física.

@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Destellos lentos, cueva más clara y exterior oscuro · 13/12/2026
+
+Pedido aplicado: destellos 0,55–1,15 s y subida/caída más suaves, separación 0,22–0,65 s, conservando grupos/pesas/pausas aleatorios. Más luz interior (0,60/reflejos 4,6). Separados el ambiente de los contornos de roca (0,44) y el exterior (0,06) con región suave y umbral de textura editables, sin borde añadido. Imagen, encuadre, piso oculto, burbujas, botón y aventura intactos. 54 controles breves sin errores/advertencias, perfil temporal, sin ventanas/importaciones/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; percepción visual pendiente.
+
 ## Intermitencia irregular de la cueva · 13/12/2026
 
 Por pedido del creador, sustituido doble fogonazo fijo por grupos aleatorios de 1/2/3 destellos, duración/intensidad/separación variables y pausas oscuras de 2–7 s. Límite de repeticiones de cantidad sin alternancia fija, semilla de luz independiente y variable al abrir (reproducible opcionalmente). Pesos/rangos exportados; foco congela la secuencia. Luz máxima/ambiente, arte, encuadre, suelo oculto, burbujas, portada y aventura conservados. 53 controles breves sin fallos ni errores/advertencias, con perfil temporal; sin ventanas/importación/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; pendiente de valoración visual.
