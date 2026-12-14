@@ -8,7 +8,7 @@ uniform float pulso_boca = 0.0;
 uniform float fuerza_medio = 0.65;
 uniform float fuerza_boca = 0.30;
 uniform float luz_ambiente = 0.44;
-uniform float luz_fondo = 0.025;
+uniform float luz_fondo = 0.06;
 uniform sampler2D mascara_cueva : filter_linear, repeat_disable;
 uniform vec2 umbral_silueta = vec2(0.003,0.012);
 uniform float vineta = 0.40;

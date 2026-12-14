@@ -1,5 +1,7 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Exterior tenue · 14/12/2026:** último ajuste pedido: luz_fondo 0,025→0,06 para insinuar algo más los alrededores. Piso oculto, cueva/algas/agua/escala, luz y audio intactos. 74 controles breves sin errores/advertencias, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/importaciones. Guía MENU_CUEVA_LA_VOZ.md; contraste pendiente de revisión visual. Residual previo inferior histórico.
+
 **Algas, agua y escala · 14/12/2026:** tres grupos de algas originales transparentes, raíces ancladas y puntas con balanceo; refracción óptica muy leve de varias corrientes lentas, sin superficie/sol. Acercamiento 1,24 (+8,8 % adicional), exterior residual 0,025 pero piso oculto/destellos confinados. Luz lenta/irregular, sonido y portada conservados. 74 controles breves sin errores/advertencias, PNG aislado/perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md y procedencia; aspecto real pendiente de valoración. Escala/fondo absoluto inferiores históricos.
 
 **Luz más pausada · 14/12/2026:** último pedido reduce otra vez velocidad: encendidos de 2,8–4,6 s, separación interna 0,7–1,5 s. Brillo/irregularidad/planos/audio/contorno/escala intactos. 67 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones. Guía MENU_CUEVA_LA_VOZ.md; percepción visual pendiente. Sustituye tiempos previos.

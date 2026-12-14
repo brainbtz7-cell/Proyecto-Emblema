@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## Alrededores un poco más visibles · 14/12/2026
+
+Pedido aplicado: residual exterior 0,025→0,06. Cueva sigue como foco, piso oculto; sin cambios a escala, contorno, algas/agua, luz lenta, audio o portada. 74 controles breves sin errores/advertencias, perfil temporal/audio Dummy, sin ventanas/sonido físico/aventura/importaciones/pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md; contraste real pendiente de valoración.
+
 ## Algas, corriente tenue y cueva algo mayor · 14/12/2026
 
 Pedido aplicado: tres grupos de algas RGBA originales con balanceo de puntas y raíces ancladas, variación de escala/reflejo/fase y máscara/piso compartidos. Corrientes ópticas lentas combinadas y reflejos suavemente variables, amplitud 0,0007 UV. Acercamiento 1,24 (+8,8 % sobre anterior), exterior residual 0,025 estático para insinuar muy poco el entorno sin revelar el piso. Arte base, contorno, luz lenta/irregular, audio, botón y aventura conservados. Procedencia/prompt de algas incluidos.

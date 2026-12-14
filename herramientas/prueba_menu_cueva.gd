@@ -52,7 +52,7 @@ func correr() -> void:
 	var datos_audio: PackedByteArray=fondo.resonancia.stream.data
 	verificar(abs(datos_audio.decode_s16(0))<=1 and abs(datos_audio.decode_s16(datos_audio.size()-2))<=1,"resonancia comienza y termina en silencio sin un corte brusco de la cola")
 	verificar(fondo.ajustes.luz_ambiente>.36 and fondo.ajustes.luz_ambiente<.5 and fondo.material_agua.get_shader_parameter("luz_ambiente")==fondo.ajustes.luz_ambiente,"silueta de roca apenas más clara, manteniendo la noche")
-	verificar(fondo.ajustes.luz_fondo>.001 and fondo.ajustes.luz_fondo<.03 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"el fondo exterior tiene una presencia mínima, separada de la cueva")
+	verificar(fondo.ajustes.luz_fondo>.025 and fondo.ajustes.luz_fondo<.1 and fondo.material_agua.get_shader_parameter("luz_fondo")==fondo.ajustes.luz_fondo,"los alrededores se insinúan un poco más sin competir con la cueva")
 	verificar(fondo.material_agua.get_shader_parameter("ocultar_primer_plano")==Vector2(.64,.84),"el primer plano sigue oculto también durante el destello")
 	verificar(fondo.ajustes.luz_destello>.30 and fondo.ajustes.radio_luz.x>.10 and fondo.ajustes.radio_luz.x<.25,"el destello revela una zona mayor de las paredes sin iluminar toda la pantalla")
 	verificar(fondo.material_agua.get_shader_parameter("apagado_luz")>=.85 and fondo._proximo_pulso<=1,"foco pintado se apaga entre descargas, con primer destello próximo")

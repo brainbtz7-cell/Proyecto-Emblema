@@ -2,6 +2,8 @@
 
 ## Versión vigente · noche abisal y encuadre distante, sin suelo visible
 
+**Alrededores apenas más visibles · 14/12/2026:** ajuste solicitado del exterior residual de 0,025 a **0,06** para insinuar más las rocas y el entorno, todavía muy por debajo de la luz de la cueva. Piso oculto, contorno, algas/agua, escala, luz lenta/irregular y audio conservados. 74 controles breves sin errores/advertencias, perfil temporal/audio Dummy y sin ventanas/sonido físico/aventura/importaciones; registro en `Codex/CuevaAlrededores20261214/prueba_menu.log`. Contraste real pendiente de valoración visual; sustituye el residual 0,025 del antecedente siguiente.
+
 **Algas, corriente sutil y algo de exterior · 14/12/2026:** añadidos tres grupos pequeños de algas originales RGBA junto a las rocas, con alturas/reflejo/fases distintas. Sus raíces quedan ancladas a la ilustración y sus puntas se balancean suavemente; comparten máscara/piso y el encuadre para evitar un rectángulo visible, deformaciones o deslizamiento. `algas_cueva.gd` y `alga_sumergida.gdshader` mantienen esta capa separada del fondo. Arte/procedencia/prompt en `interfaz/menu/arte/PROCEDENCIA.md`; es un recurso de ensayo, todavía sin aprobación estética.
 
 El agua usa varias corrientes ópticas lentas superpuestas, de amplitud máxima 0,0007 UV por eje (aproximadamente un píxel de la imagen original), más una variación tenue de los reflejos durante el destello. Sin superficie/oleaje ni luz de sol. `velocidad_agua = 0,12`; animación y algas usan el mismo reloj limitado a 30 Hz, pausado sin foco. Se conservan la estructura de roca y el patrón luminoso lento/irregular.

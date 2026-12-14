@@ -8,7 +8,7 @@ extends Resource
 ## Luminosidad de los contornos de roca, sin alterar la imagen original.
 @export_range(.05,1,.01) var luz_ambiente := .44
 ## Luz del agua y espacio exterior, independiente de la silueta de la cueva.
-@export_range(0,.3,.001) var luz_fondo := .025
+@export_range(0,.3,.001) var luz_fondo := .06
 ## Contorno irregular trazado sobre la roca de la ilustración; reemplazable al cambiar el fondo.
 @export var mascara_cueva: Texture2D=preload("res://interfaz/menu/arte/mascara_contorno_cueva.svg")
 ## Detalles de roca que permanecen apenas legibles, sin aclarar el vacío exterior.
