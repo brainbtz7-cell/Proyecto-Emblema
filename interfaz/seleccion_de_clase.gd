@@ -23,8 +23,8 @@ func _ready() -> void:
 	add_child(subclases)
 	descripcion=_rotulo("")
 	descripcion.custom_minimum_size=Vector2(420,72)
-	descripcion.add_theme_font_size_override("font_size",16)
-	_rotulo("La clase queda fija durante la aventura.").add_theme_font_size_override("font_size",16)
+	descripcion.theme_type_variation=&"Secundario"
+	_rotulo("La clase queda fija durante la aventura.").theme_type_variation=&"Secundario"
 	aceptar=Button.new()
 	aceptar.text="Empezar aventura"
 	aceptar.custom_minimum_size.y=40

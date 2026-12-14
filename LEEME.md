@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Tipografía del inicio · 14/12/2026:** las opciones de partida, selección de clase/subclase y controles del menú usan ahora la misma Cormorant Garamond de «Comenzar aventura», con títulos y textos de distintos tamaños. El selector permite desplazarse si la ventana es pequeña. Pausa, inventario, diario y HUD mantienen su tipografía. Fuente/tamaños editables en `interfaz/menu/tipografia_menu.tres`. 82 controles existentes y medidas de encaje aprobados sin ventanas/debugger; revisión visual pendiente. El creador valoró positivamente el último acabado de profundidad de la cueva, conservado en este cambio.
+
 **Combate · 13/12/2026:** después de las acciones de ambos combatientes se muestran los daños pasivos, ordenados por Iniciativa de quien los causa. Aura, Sangrado y Veneno ya no se adelantan a ese cierre; una baja cancela lo pendiente. Las respuestas inmediatas siguen formando parte del ataque y el regreso tras ganar espera los efectos finales. Funciona en el combate habitual sin reiniciar la partida. Guía [CIERRE_DE_RONDA_Y_PASIVOS.md](CIERRE_DE_RONDA_Y_PASIVOS.md).
 
 **Qué queda por revisar:** 515 controles breves aprobados sin ventanas ni partida personal. La nueva temporización no se probó visualmente ni mediante balance masivo; se necesita permiso antes de esas ejecuciones. Las cifras de ensayo siguen editables. Este bloque sustituye las menciones inferiores a pasivos todavía pendientes de aprobación.

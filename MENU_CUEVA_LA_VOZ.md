@@ -2,6 +2,12 @@
 
 ## Versión vigente · noche abisal y encuadre distante, sin suelo visible
 
+**Tipografía del menú · 14/12/2026:** el creador valoró favorablemente la profundidad y pidió extender la tipografía de la portada al menú. Alcance confirmado: menú inicial y selección de personaje, sin modificar pausa/inventario/diario/HUD. Cormorant Garamond existente aplicada a título, opciones, confirmaciones, clases/subclases, sus listas desplegables, descripciones y controles abiertos desde el menú. Tema duplicado localmente; el tema compartido de la aventura permanece intacto.
+
+`interfaz/menu/tipografia_menu.tres` permite ajustar fuente y tamaños: texto 24, opciones/listas 26, título 44, secundario 22 y separación de líneas 3. «Comenzar aventura» conserva sus tamaños 42/34 y ausencia de marco. Selector con desplazamiento vertical y seguimiento del foco cuando no cabe, título fijo. Sin fuentes nuevas, cambios al fondo o al flujo de partida.
+
+82 controles existentes aprobados sin fallos/errores/advertencias, más medición de fuente efectiva y geometría: ocho subclases dentro de 1280 × 720; selector dentro de 640 × 480 mediante desplazamiento. Perfil temporal/audio Dummy y registros en `Codex/TipografiaMenu20261214/prueba_menu.log` y `mediciones.log`. Sin ventanas/debugger/aventura/importaciones/pruebas pesadas. Valoración visual de la nueva tipografía pendiente del creador.
+
 **Planos de roca y revelado · 14/12/2026:** por aprobación del creador, nuevo mapa vectorial de datos `arte/planos_roca_cueva.svg`, trazado sobre el mismo encuadre: R identifica túnel profundo, G pared intermedia y B boca/macizo cercano. Bordes mezclados, coordenadas compartidas con textura/contorno/agua; no es un color visible ni geometría 3D. La luz se reparte por esos pesos normalizados en lugar de superponer tres halos completos.
 
 Ambiente relativo por plano `(0,32; 0,65; 1)`: fondo menos legible, entrada con su silueta actual y exposición global conservada. El reflejo profundo aparece primero; pared a **0,45 s**, boca a **0,95 s**, con atenuación 0,65/0,30 y sesgo espacial distinto en cada pared. Son retardos artísticos, no velocidad física de la luz. Pausa del grupo espera la última cola; duración de destellos 2,8–4,6 s e irregularidad conservadas.

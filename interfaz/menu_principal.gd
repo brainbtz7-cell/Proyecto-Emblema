@@ -1,8 +1,12 @@
 extends Control
 
+## Tipografía exclusiva del menú inicial, su selector y sus controles.
+@export var tipografia: Resource=preload("res://interfaz/menu/tipografia_menu.tres")
+
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
 var _selector_clase: OptionButton
 var _seleccion: SeleccionDeClase
+var _zona_seleccion: ScrollContainer
 var _fondo_cueva: TextureRect
 var _respuestas: Dictionary = {}
 var _comenzar: Button
@@ -23,14 +27,23 @@ var _transicion_entrada := false
 
 
 func _ready() -> void:
+	theme=tipografia.crear_tema(theme)
 	_crear_fondo()
 	Interfaz.establecer_en_menu_principal(true)
 	tree_exiting.connect(Interfaz.establecer_en_menu_principal.bind(false))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_continuar.pressed.connect(_cargar_partida)
 	_nueva.pressed.connect(_pedir_partida_nueva)
+	_zona_seleccion=ScrollContainer.new()
+	_zona_seleccion.name="SeleccionDesplazable"
+	_zona_seleccion.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_zona_seleccion.follow_focus=true
+	$Inicio/Columna.add_child(_zona_seleccion)
 	_seleccion=SeleccionDeClase.new()
-	$Inicio/Columna.add_child(_seleccion)
+	_seleccion.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_zona_seleccion.add_child(_seleccion)
+	_zona_seleccion.hide()
+	_seleccion.visibility_changed.connect(func() -> void:_zona_seleccion.visible=_seleccion.visible)
 	_selector_clase=_seleccion.clases
 	_seleccion.comenzar.connect(_confirmar_seleccion)
 	_seleccion.volver.connect(_cancelar_borrado)
@@ -50,7 +63,7 @@ func _crear_portada() -> void:
 	_comenzar=Button.new()
 	_comenzar.name="ComenzarAventura"
 	_comenzar.text="Comenzar aventura"
-	_comenzar.add_theme_font_override("font",preload("res://interfaz/fuentes/cormorant_garamond.ttf"))
+	_comenzar.add_theme_font_override("font",tipografia.fuente)
 	_comenzar.add_theme_font_size_override("font_size",42)
 	_comenzar.add_theme_color_override("font_color",Color("dedccc"))
 	_comenzar.add_theme_color_override("font_hover_color",Color("fff1c9"))
@@ -104,6 +117,11 @@ func _crear_fondo() -> void:
 	_velo_lectura=velo
 
 func _acomodar_menu() -> void:
+	if _zona_seleccion!=null and _seleccion.visible:
+		# Desplaza solo la selección cuando el texto no cabe; conserva el título visible.
+		var alto_fijo: float=$Inicio/Columna/Titulo.get_combined_minimum_size().y+$Inicio/Columna/Division.get_combined_minimum_size().y
+		alto_fijo+=_inicio.get_theme_stylebox("panel").get_minimum_size().y+$Inicio/Columna.get_theme_constant("separation")*2
+		_zona_seleccion.custom_minimum_size=Vector2(420,minf(_seleccion.get_combined_minimum_size().y,maxf(80,size.y-32-alto_fijo)))
 	var margen:=maxf(20,size.x*.045)
 	var minimo:=_inicio.get_combined_minimum_size()
 	var ancho:=minf(maxf(460,minimo.x),maxf(1,size.x-margen*2))

@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Tipografía de portada en menú y selección · 14/12/2026
+
+Pedido del creador, alcance confirmado: menú inicial y selección de personaje. Reutilizada Cormorant Garamond en tema local duplicado, con tamaños jerarquizados para títulos, opciones, listas desplegables y descripciones. También confirmación/controles abiertos desde el menú. Configuración editable en `interfaz/menu/tipografia_menu.tres`; portada conserva tamaños y botón sin marco. Selector desplazable con foco seguido para evitar botones fuera de la pantalla pequeña. Sin cambios al tema compartido, pausa/inventario/diario/HUD, fondo aprobado o lógica de clases/guardado.
+
+82 controles existentes sin fallos/errores/advertencias finales; medición de fuente efectiva (también PopupMenu), tema de aventura intacto, ocho subclases dentro de 1280 × 720 y selector dentro de 640 × 480. Registros `Codex/TipografiaMenu20261214/prueba_menu.log` y `mediciones.log`. Perfil temporal/audio Dummy, sin ventanas/debugger/aventura/importaciones/pruebas pesadas. Tipografía pendiente de valoración visual. Sin nuevas fuentes o publicación remota.
+
 ## Planos de profundidad y luz sobre las rocas · 14/12/2026
 
 Pedido aprobado: mantener atmósfera oscura y mejorar profundidad/revelado sin abrir debugger. Añadido mapa SVG original de datos RGB para túnel, pared y boca, con mezclas suaves sobre contornos trazados. Ambiente relativo por plano 0,32/0,65/1 y reflejos ponderados por superficie, reemplazando halos superpuestos. Pared/boca aparecen 0,45/0,95 s después del fondo con distinta distribución lateral. Solo durante esos reflejos se recupera relieve de la imagen v2 en las paredes; vacío interior menos velado. Parámetros editables. Exterior tenue, piso oculto, encuadre, cadencia lenta/irregular, algas, audio y navegación conservados.
