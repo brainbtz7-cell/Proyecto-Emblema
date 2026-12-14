@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+## Corrección de luz interior · 13/12/2026
+
+El creador rechazó el rayo dibujado: pide únicamente su efecto luminoso. Eliminados filamento/ramas y su lógica. Sustituidos por fogonazos difusos con fuente oculta que aclaran la textura de las paredes, sin figura eléctrica visible. Parámetro de reflejos editable; portada, oscuridad, burbujas y tiempos conservados. 47 controles breves aprobados sin errores/advertencias, con perfil temporal y sin ventanas. No aventura, importación o pruebas pesadas. Guía [MENU_CUEVA_LA_VOZ.md](MENU_CUEVA_LA_VOZ.md). Efecto corregido pendiente de revisión visual; el rayo literal de los bloques siguientes queda rechazado.
+
 ## Portada oscura y relámpago · 13/12/2026
 
 Nuevo pedido aplicado: cueva con ambiente al 48 %, bordes oscuros y descarga ramificada en el túnel, dos fogonazos/cola con pausas de oscuridad. Se mantienen burbujas e imagen original intacta. Entrada con solo «Comenzar aventura», sin marco, y apertura posterior del menú habitual; Escape regresa. No se borran/inician partidas al pulsar ese acceso. Parámetros de dramatismo editables.

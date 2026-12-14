@@ -1,5 +1,11 @@
 # Registro local de adaptación
 
+## Descarga difusa, sin rayo dibujado · 13/12/2026
+
+El creador aclaró que desea solo el efecto luminoso. Eliminados filamento, ramas y su parámetro/lógica de variación. Fogonazos difusos desde una fuente oculta, aclarando la textura de las paredes y con aporte atmosférico suave e irregular. Intensidad de reflejos editable. Imagen original, oscuridad, burbujas, acceso sin marco y temporización conservados.
+
+47 controles breves sin fallos ni errores/advertencias, con perfil temporal y sin ventanas, aventura, importaciones o pruebas pesadas. Guía MENU_CUEVA_LA_VOZ.md. Corrección todavía sin revisión visual; las capturas del pase anterior no validan este efecto nuevo. El rayo literal inferior queda registrado como versión rechazada.
+
 ## Portada oscura y relámpago interior · 13/12/2026
 
 Pedido aplicado: ambiente más oscuro (0,48 y viñeta), rayo ramificado en el túnel con doble fogonazo/cola y pausas de oscuridad, parámetros editables. Imagen original y burbujas conservadas. Solo «Comenzar aventura» sin marco en la entrada; opciones anteriores después de pulsar y Escape de regreso. Serif existente, foco de teclado/mando, transición sin doble activación. Sin cambios a partidas, clases o aventura.

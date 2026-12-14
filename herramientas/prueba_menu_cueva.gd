@@ -56,7 +56,7 @@ func correr() -> void:
 	fondo.avanzar_animacion(fondo.ajustes.duracion_pulso*.05)
 	verificar(fondo.pulso>.9 and fondo.material_agua.get_shader_parameter("pulso")==fondo.pulso,"primer relámpago alcanza un pico rápido")
 	verificar(fondo._intensidad_descarga(fondo.ajustes.duracion_pulso*.19)==0 and fondo._intensidad_descarga(fondo.ajustes.duracion_pulso*.27)>.6,"sombra intermedia y segundo fogonazo, sin pulso sinusoidal lento")
-	verificar(fondo.descarga==1 and fondo.material_agua.get_shader_parameter("descarga")==1.0,"cada descarga identifica su filamento ramificado")
+	verificar(fondo.material_agua.get_shader_parameter("intensidad_reflejos")==fondo.ajustes.intensidad_reflejos,"el fogonazo ilumina el relieve con una intensidad editable")
 	verificar(fondo.pulso<=1 and fondo.material_agua.get_shader_parameter("intensidad_luz")==fondo.ajustes.luz_destello,"amplitud acotada por el recurso editable")
 	fondo.avanzar_animacion(fondo.ajustes.duracion_pulso)
 	verificar(is_zero_approx(fondo.pulso),"el relámpago termina y la cueva vuelve a la oscuridad")

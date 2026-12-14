@@ -7,7 +7,7 @@ extends Resource
 @export_range(.1,1,.01) var luz_ambiente := .48
 ## Oscurecimiento adicional en los bordes.
 @export_range(0,.7,.01) var vineta := .32
-## Tinte del relámpago dentro de la cueva.
+## Tinte del fogonazo difuso cuya fuente queda oculta dentro de la cueva.
 @export var presencia := Color("a9d9ff")
 ## Luz localizada durante la descarga, sin destello blanco de pantalla completa.
 @export_range(0,.8,.01) var luz_destello := .30
@@ -23,8 +23,8 @@ extends Resource
 @export var intervalo_pulsos := Vector2(5.0,9.0)
 ## Duración total de cada descarga con dos centelleos y una cola breve.
 @export var duracion_pulso := 1.2
-## Intensidad del filamento ramificado visible en el interior.
-@export_range(0,1,.01) var intensidad_rayo := .80
+## Refuerzo de la luz sobre el relieve de las paredes, sin filamento visible.
+@export_range(0,6,.1) var intensidad_reflejos := 2.5
 ## Desplazamiento máximo relativo del agua sobre la imagen, sin movimiento de cámara.
 @export_range(0,.002,.0001) var distorsion := .00055
 ## Cantidad acotada de motas lentas; sin simulación de física.

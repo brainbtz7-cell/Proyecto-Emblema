@@ -1,6 +1,14 @@
 # Menú · Cueva sumergida de La Voz · 13/12/2026
 
-## Versión vigente · portada oscura y relámpago interior
+## Versión vigente · descarga de luz, sin rayo visible
+
+El creador aclaró que busca el **efecto luminoso de un relámpago**, no su forma dibujada. Retirados completamente filamento, ramas y su parámetro de intensidad. La fuente queda oculta dentro del túnel: los fogonazos aclaran la textura existente de las paredes y agregan luz ambiental difusa, con caída irregular y suave. No aparece una línea eléctrica o un objeto luminoso nuevo. Se conserva la oscuridad entre destellos, las burbujas y el único acceso «Comenzar aventura» sin marco.
+
+`intensidad_reflejos` (2,5 inicial, editable) controla cuánto responde la textura de roca; el aporte atmosférico varía con la luminosidad de la imagen para evitar un círculo uniforme sobrepuesto. Se mantienen luminosidad ambiente 0,48, doble fogonazo/cola de 1,2 s e intervalos de 5–9 s. La imagen original permanece intacta.
+
+47 controles breves aprobados sin errores/advertencias, con perfil temporal y sin ventanas. Registros en `Codex/PortadaLuzDifusa20261213/prueba_menu.log`. No se lanzó otra instancia gráfica ni se importaron recursos o cargó la aventura. Esta corrección del efecto todavía no se revisó en pantalla; las revisiones gráficas inferiores corresponden a versiones anteriores.
+
+## Antecedente sustituido · rayo literal rechazado
 
 Por nuevo pedido del creador, la entrada muestra **solo la cueva y «Comenzar aventura»**. Botón centrado abajo, letras Cormorant Garamond ya disponibles en el proyecto, sin fondo ni marco en ninguno de sus estados. Foco de teclado/mando y respuesta de color al cursor conservados. No se muestran título, panel de opciones o velo lateral hasta pulsar el botón.
 
