@@ -1,6 +1,8 @@
 # Armas de las clases implementadas: propuesta antes de generar
 
-Consulta: 15/12/2026. Estado: pendiente de elección y aprobación del creador. No se crearon imágenes ni modelos, ni se gastaron créditos en esta tarea. Saldo consultado: 1171 créditos; cuenta Pro, descargas sin límite según la herramienta conectada.
+Estado vigente · 15/12/2026: **el creador eligió y aprobó las once armas con T3 + Meshy 7 PBR 2K por 231 créditos**. Pidió revisar primero las láminas: ya están disponibles once PNG individuales en [la galería](arte_diseno/armas_clases_20261215/galeria.html) y su [índice con prompts](arte_diseno/armas_clases_20261215/LEEME.md). Son propuestas visuales, no modelos generados o integrados. **Esperar la aprobación visual antes de iniciar Meshy**; no volver a pedir aprobación del presupuesto ya elegido salvo que cambien alcance/costo o se proponga una repetición de pago.
+
+Presupuesto consultado antes de las láminas: 1171 créditos de saldo, cuenta Pro con descargas sin límite según la herramienta conectada. En este paso de imágenes no se llamó a creación de Meshy ni se gastaron créditos allí. Las imágenes se crearon con la herramienta integrada de esta conversación. Escudo v2 vigente: un solo panel; v1 archivada. No hay cambios al juego, guardado o equipo; no se abrió el motor/debugger ni se hicieron importaciones o pruebas pesadas.
 
 ## Alcance propuesto
 
@@ -37,8 +39,8 @@ También es posible dividir el trabajo con T3: Clérigos (maza, vara y escudo), 
 
 ## Secuencia propuesta
 
-1. El creador elige el lote y la combinación de geometría/textura, antes de gastar.
-2. Preparar láminas originales legibles con un arma por imagen y revisar su dirección visual antes del 3D. Usar la herramienta de imágenes de esta conversación; no presupuestar imágenes de Meshy adicionales sin consultarlo.
+1. Completado: el creador eligió once diseños con T3 + Meshy 7 PBR 2K, presupuesto de 231 créditos.
+2. Láminas entregadas, una por diseño; falta la revisión/aprobación visual del creador. No iniciar el 3D antes de esa revisión. Los prompts y originales de las imágenes están preservados; no se usó generación de imágenes de Meshy.
 3. Generar cada modelo una vez, conservar IDs, descargar GLB y originales, ajustar tamaño real, UV/material y puntos de agarre localmente. Registrar costos y procedencia.
 4. Activar un catálogo visual independiente de daño, precisión, estilo y equipamiento permitido; preservar las apariencias anteriores como respaldo.
 5. Verificar cambios con perfil temporal. No abrir una instancia gráfica sin autorización vigente; las pruebas de rutina pueden hacerse sin ventanas. El creador valora cada diseño en el juego antes de consolidarlo.
