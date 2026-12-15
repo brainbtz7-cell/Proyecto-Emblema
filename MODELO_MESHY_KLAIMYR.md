@@ -1,6 +1,18 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Recorrido del hacha sobre el suelo · 15/12/2026
+
+Resuelto el pendiente de penetración del remate. El ajuste se limita al hacha durante su corte nativo y recuperación. Se miden las esquinas de todas sus mallas rígidas (filo, cabeza, asta y pomo), se acota el descenso alrededor de la empuñadura y se conserva el agarre de ambas palmas. No se oculta, recorta ni achica el arma. La orientación horizontal mantiene continuidad al pasar la vertical; después se aproxima el conjunto al alcance de los brazos, sin deformar el mango. Si hace falta, una elevación común de ambos agarres conserva la separación del apoyo.
+
+La vuelta parte ahora de la pose visible final del clip: puntos de mano y orientación del filo se mezclan hacia el reposo bajo. Esto evita reconstruir de golpe la postura anterior. El cierre de dedos y el centro/eje de palma no cambian; ambos cortes siguen notificando un solo impacto. Duración, fracción de contacto, daño, turnos, regreso del personaje, mandoble y demás armas conservados. No se editaron GLB, texturas, clips fuente, escenas de aventura ni guardado.
+
+En `PerfilAnimacionesMeshy` son editables `proteger_recorrido_hacha`, `margen_suelo_hacha` (6 cm), `velocidad_rumbo_hacha` (540°/s) y `umbral_vertical_hacha` (0,35). La referencia es el plano de apoyo a la altura de los pies del personaje, no el Y=0 global; no es una nueva colisión contra rocas, muebles o relieves arbitrarios bajo cada punto de la hoja.
+
+Verificación: la prueba nueva reproduce primero un mínimo de −0,732 m sin corregir. Con el ajuste, todos los fotogramas muestreados del clip mantienen el arma completa sobre el plano de apoyo, con las palmas acopladas. Se revisa en dos alturas (0/0,85 m), dos orientaciones y ejecución normal/intensa completa, incluida la recuperación. En las ejecuciones medidas el mínimo queda aproximadamente a 14 cm; el margen de 6 cm es un mínimo, no una altura fija. **106 + 141 + 61 + 21 = 329 controles finales aprobados**, sin errores de script observados; persiste el mensaje de certificados de Windows.
+
+Revisión gráfica autorizada en continuidad del mismo chequeo, con captura de impacto, remate tardío y reposo. Archivos en `Codex/Revisiones/Hacha_Recorrido_20261215/Capturas/`, registros/perfil temporal en esa carpeta de revisión. Procesos terminados, partida habitual intacta. El pendiente inferior se conserva como antecedente resuelto. Sin Meshy, importaciones o publicación remota.
+
 ## Cierre real de dedos incorporado · 15/12/2026
 
 Sustituye la limitación de manos siempre abiertas descrita en los antecedentes inferiores. Se añadieron dos deformaciones reversibles a la malla original: `AgarreDerecho` y `AgarreIzquierdo`, con flexión de dedos y oposición del pulgar. Son formas de apertura/cierre colectivas, no nuevos huesos para animar cada falange por separado. La fuente conserva sus 9.918 vértices, UV, materiales/texturas, 35 huesos y doce acciones; se afectan 266/255 vértices de mano respectivamente. El `.blend` original está intacto; la copia modificada y el informe completo están en `Codex/Revisiones/DedosMeshy_20261215/`.

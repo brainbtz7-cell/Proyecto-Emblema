@@ -58,6 +58,14 @@ extends Resource
 @export var duracion_corte := 1.25
 @export_range(.1,.9,.01) var contacto_hacha := .43
 @export_range(.1,.9,.01) var contacto_mandoble := .38
+## Acota sólo el corte del hacha: su geometría no desciende bajo el plano de apoyo del personaje.
+@export var proteger_recorrido_hacha := true
+## Separación visual mínima del filo, pomo y asta respecto del suelo, en metros.
+@export_range(.01,.2,.01) var margen_suelo_hacha := .06
+## Velocidad máxima de orientación horizontal del remate, en grados por segundo.
+@export_range(90,900,30) var velocidad_rumbo_hacha := 540.0
+## Cerca de la vertical se mantiene el rumbo anterior: la proyección horizontal deja de ser estable.
+@export_range(.05,.6,.01) var umbral_vertical_hacha := .35
 ## Distancia entre las palmas sobre el mango al acompañar un corte del paquete.
 @export var separacion_manos_corte := .22
 ## Recuperación del cuerpo al volver de un ataque, independiente del daño.

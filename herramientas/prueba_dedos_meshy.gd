@@ -81,7 +81,8 @@ func correr() -> void:
 		var contacto := func() -> void:
 			impactos[0] += 1
 			var original := (figura.esqueleto.global_basis*figura._mano_del_clip.basis.x).normalized()
-			verificar(arma.global_basis.y.normalized().dot(original) > .98,"cierre conserva dirección del corte fuente: "+id)
+			var eje := arma.global_basis.y.normalized()
+			verificar(eje.dot(original) > .98 if id == "greatsword" else eje.y >= original.y-.001,"dirección del mandoble conservada y descenso del hacha acotado: "+id)
 			var mano := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("ManoDerecho"))
 			var ancho := (figura.esqueleto.global_basis*mano.basis.z).normalized()
 			verificar(absf(ancho.dot(arma.global_basis.y.normalized())) > .98 and malla.get_blend_shape_value(0) > .99,

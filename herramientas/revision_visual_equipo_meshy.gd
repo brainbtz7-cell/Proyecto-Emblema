@@ -29,6 +29,10 @@ func medir_extension() -> void:
 			if reposo > .001:
 				extension_maxima = maxf(extension_maxima,figura.esqueleto.get_bone_pose_position(indice).length()/reposo)
 
+func foto_del_remate(id: String) -> void:
+	await create_timer(figura.perfil.duracion_corte*.42).timeout
+	await foto(id+"_final_del_golpe",Vector3(3.8,1.6,-2.8))
+
 func correr() -> void:
 	root.get_node("Guardado").automatico = false
 	root.get_node("Guardado").ruta = "user://revision_visual_meshy.json"
@@ -129,7 +133,9 @@ func correr() -> void:
 			figura.animar(.016,Vector3.ZERO,5.5,true,Vector3.ZERO)
 			await create_timer(.35).timeout
 		if id in ["greatsword","war_axe"]:
-			var contacto := func() -> void:foto(id+"_corte_contacto",Vector3(2.7,1.9,-4.5))
+			var contacto := func() -> void:
+				foto(id+"_corte_contacto",Vector3(2.7,1.9,-4.5))
+				foto_del_remate(id)
 			await gestos.corte(arma,figura,blanco,false,false,contacto)
 			await create_timer(.35).timeout
 			await foto(id+"_retorno")

@@ -16,6 +16,11 @@ var _malla_manos: MeshInstance3D
 var _formas_manos: Dictionary[String,int] = {}
 var _cierres_manos: Dictionary[String,float] = {"Derecho":0.0,"Izquierdo":0.0}
 var _mano_del_clip := Transform3D.IDENTITY
+var _corte_hacha_en_curso := false
+var _direccion_remate_hacha := Vector3.FORWARD
+var _rumbo_hacha := Vector3.ZERO
+var _arma_extremos_hacha: ArmaDelGuerrero
+var _extremos_hacha: Array[Vector3] = []
 
 func _crear_equipo_visible() -> EquipoVisiblePortavoz:
 	return preload("res://jugador/equipo_visible_meshy.gd").new()
@@ -145,7 +150,9 @@ func _process(delta: float) -> void:
 			_reproducir(perfil.correr if correr else perfil.caminar,clampf(_rapidez_visual/maxf(.1,referencia),.2,1.8))
 		else:_reproducir(perfil.reposo,1.0)
 	animador.advance(delta*_velocidad_clip)
-	if _brazos_del_clip:_capturar_mano_del_clip()
+	if _brazos_del_clip:
+		_capturar_mano_del_clip()
+		if _corte_hacha_en_curso:_actualizar_rumbo_hacha((esqueleto.global_basis*_mano_del_clip.basis.x).normalized(),delta)
 	if nadando or not _en_suelo:
 		for sufijo: String in ["Derecho","Izquierdo"]:
 			var lado := 1.0 if sufijo == "Derecho" else -1.0
@@ -169,6 +176,9 @@ func _process(delta: float) -> void:
 		arma._aplicar()
 	if arma != null and not nadando and not _brazos_del_clip:
 		_aproximar_agarres(arma)
+		if _corte_hacha_en_curso:
+			_actualizar_rumbo_hacha(arma.global_basis.y.normalized(),delta)
+			_proteger_hacha_del_suelo(arma)
 	if _brazos_del_clip:
 		if arma != null:arma_desde_animacion(arma)
 	else:
@@ -304,7 +314,69 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 func _capturar_mano_del_clip() -> void:
 	_mano_del_clip = esqueleto.get_bone_global_pose(_huesos["ManoDerecho"])
 
-## Conserva la dirección del corte original y adapta las dos palmas al ancho real del mango.
+func _altura_extremos_hacha(base: Basis,pivote: Vector3) -> float:
+	var altura := INF
+	for punto in _extremos_hacha:altura = minf(altura,(pivote+base*punto).y)
+	return altura
+
+func _actualizar_rumbo_hacha(eje: Vector3,delta: float) -> void:
+	var horizontal := eje.slide(Vector3.UP)
+	if _rumbo_hacha.is_zero_approx():
+		_rumbo_hacha = horizontal.normalized() if horizontal.length() > perfil.umbral_vertical_hacha else _direccion_remate_hacha.normalized()
+	if horizontal.length() <= perfil.umbral_vertical_hacha:return
+	var giro := _rumbo_hacha.signed_angle_to(horizontal.normalized(),Vector3.UP)
+	var paso := deg_to_rad(perfil.velocidad_rumbo_hacha)*delta
+	_rumbo_hacha = _rumbo_hacha.rotated(Vector3.UP,clampf(giro,-paso,paso)).normalized()
+
+func _base_remate_hacha(original: Basis,eje: Vector3,horizontal: Vector3,inclinacion: float,giro: float) -> Basis:
+	var candidato := (horizontal*cos(inclinacion+giro)+Vector3.UP*sin(inclinacion+giro)).normalized()
+	return Basis(Quaternion(eje,candidato))*original
+
+## Corrige el arco alrededor de la empuñadura, midiendo toda la geometría rígida del arma.
+func _proteger_hacha_del_suelo(arma: ArmaDelGuerrero) -> void:
+	if not perfil.proteger_recorrido_hacha or arma.id != "war_axe":return
+	if not is_instance_valid(_arma_extremos_hacha) or _arma_extremos_hacha != arma:
+		_arma_extremos_hacha = arma
+		_extremos_hacha.clear()
+		for malla: MeshInstance3D in arma.find_children("*","MeshInstance3D",true,false):
+			if malla.mesh == null:continue
+			var local := arma.global_transform.affine_inverse()*malla.global_transform
+			for i in 8:_extremos_hacha.append(local*malla.get_aabb().get_endpoint(i))
+	if _extremos_hacha.is_empty():return
+	var original := arma.global_basis
+	var pivote := arma.global_position
+	var suelo := global_position.y+perfil.margen_suelo_hacha
+	var eje := original.y.normalized()
+	var horizontal := _rumbo_hacha if not _rumbo_hacha.is_zero_approx() else _direccion_remate_hacha.normalized()
+	var inclinacion := asin(clampf(eje.y,-1.0,1.0))
+	var segura := _base_remate_hacha(original,eje,horizontal,inclinacion,0.0)
+	if _altura_extremos_hacha(segura,pivote) < suelo:
+		var inicio := 0.0
+		var fin := PI*.5-inclinacion
+		segura = _base_remate_hacha(original,eje,horizontal,inclinacion,fin)
+		# Si incluso el pomo vertical queda bajo el apoyo, sube ambas manos lo imprescindible.
+		pivote.y += maxf(0.0,suelo-_altura_extremos_hacha(segura,pivote))
+		for paso in 12:
+			var medio := (inicio+fin)*.5
+			var candidata := _base_remate_hacha(original,eje,horizontal,inclinacion,medio)
+			if _altura_extremos_hacha(candidata,pivote) >= suelo:
+				fin = medio
+				segura = candidata
+			else:inicio = medio
+	var posterior := _brazo_derecho.get_node("Mano") as Node3D
+	var delantero := _brazo_izquierdo.get_node("Mano") as Node3D
+	var apoyo := delantero.global_position-posterior.global_position
+	var giro := segura*original.inverse()
+	arma.global_transform = Transform3D(segura,pivote)
+	posterior.global_position = pivote
+	delantero.global_position = pivote+giro*apoyo
+	_aproximar_agarres(arma)
+	var elevar := maxf(0.0,suelo-_altura_extremos_hacha(arma.global_basis,arma.global_position))
+	arma.global_position.y += elevar
+	posterior.global_position.y += elevar
+	delantero.global_position.y += elevar
+
+## Sigue el clip del cuerpo; adapta ambas palmas y acota el remate del hacha cuando hace falta.
 func arma_desde_animacion(arma: ArmaDelGuerrero) -> bool:
 	if not _brazos_del_clip or esqueleto == null:return false
 	var derecha := esqueleto.to_global(_mano_del_clip*centro_de_agarre("Derecho"))
@@ -316,6 +388,9 @@ func arma_desde_animacion(arma: ArmaDelGuerrero) -> bool:
 	arma.quaternion = Quaternion(Vector3.UP,eje.normalized())
 	(_brazo_derecho.get_node("Mano") as Node3D).global_position = derecha
 	(_brazo_izquierdo.get_node("Mano") as Node3D).global_position = izquierda
+	if _corte_hacha_en_curso:_proteger_hacha_del_suelo(arma)
+	derecha = (_brazo_derecho.get_node("Mano") as Node3D).global_position
+	izquierda = (_brazo_izquierdo.get_node("Mano") as Node3D).global_position
 	_resolver_agarre("Derecho",derecha,arma)
 	_resolver_agarre("Izquierdo",izquierda,arma)
 	return true
@@ -332,6 +407,10 @@ func ejecutar_corte_animado(arma: ArmaDelGuerrero,blanco: Node3D,intenso: bool,a
 	var nombre := perfil.corte_hacha if arma.id == "war_axe" else perfil.corte_mandoble
 	var duracion := perfil.duracion_corte*(1.08 if intenso else 1.0)
 	var contacto := perfil.contacto_hacha if arma.id == "war_axe" else perfil.contacto_mandoble
+	_corte_hacha_en_curso = arma.id == "war_axe"
+	_rumbo_hacha = Vector3.ZERO
+	_direccion_remate_hacha = global_position.direction_to(blanco.global_position).slide(Vector3.UP).normalized()
+	if _direccion_remate_hacha.is_zero_approx():_direccion_remate_hacha = -global_basis.z.normalized()
 	_clip_forzado = nombre
 	_brazos_del_clip = true
 	_reproducir(nombre,animador.get_animation(nombre).length/duracion,.10)
@@ -344,10 +423,12 @@ func ejecutar_corte_animado(arma: ArmaDelGuerrero,blanco: Node3D,intenso: bool,a
 	await get_tree().create_timer(duracion*(1-contacto)).timeout
 	_brazos_del_clip = false
 	_clip_forzado = &""
-	arma.colocar(arma.reposo(),perfil.regreso)
+	if _corte_hacha_en_curso:arma.recuperar_desde_pose_actual(perfil.regreso)
+	else:arma.colocar(arma.reposo(),perfil.regreso)
 	var regreso := create_tween()
 	regreso.tween_property(self,"position",origen,perfil.regreso)
 	await regreso.finished
+	_corte_hacha_en_curso = false
 
 func animar_caida(segundos: float) -> void:
 	if animador == null or not animador.has_animation(perfil.muerte):return

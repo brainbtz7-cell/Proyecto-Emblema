@@ -1,6 +1,8 @@
 # Estado del frente Godot
 
-**Pendiente visual confirmado en la revisión de dedos:** el hacha puede atravesar el suelo al final del descenso nativo. El agarre/cierre está corregido; falta ajustar esa trayectoria/altura de presentación, sin alterar las reglas del ataque. Detalle en MODELO_MESHY_KLAIMYR.md.
+**Hacha · pendiente resuelto · 15/12/2026:** recorrido y regreso corregidos manteniendo agarre/cierre. Geometría completa sobre el plano de apoyo del personaje y vuelta desde la pose visible, controles editables; sin alterar daño, temporización, mandoble, GLB o guardado. 329 controles aprobados y gráfica autorizada inspeccionada/cerrada, perfil aislado; aviso de certificados sin errores de script observados. [Guía vigente](MODELO_MESHY_KLAIMYR.md). Capturas en Codex/Revisiones/Hacha_Recorrido_20261215. Sin Meshy o importaciones.
+
+**Antecedente resuelto en el pase superior:** en la revisión de dedos se había observado que el hacha atravesaba el suelo al final del descenso nativo. Se conserva como registro del problema que motivó la corrección.
 
 **Cierre real de manos · 15/12/2026:** resuelto el pendiente de manos siempre abiertas con dos deformaciones de dedos/pulgar en el modelo, eje de palma correcto y giro de muñeca repartido al antebrazo. Reposo bajo y cortes fuente conservados; manos libres/nado se abren y copias no se afectan entre sí. 308 controles aprobados y banco gráfico autorizado inspeccionado/cerrado; importación de un GLB aislado, no global. Sin errores de script observados, aviso de certificados. [Guía vigente](MODELO_MESHY_KLAIMYR.md). Siguiente: revisar ajuste al recibir nuevas armas y clips por clase; rig independiente de falanges sigue siendo futuro. Sin Meshy/créditos ni partida habitual; reiniciar juego para ver el modelo nuevo.
 

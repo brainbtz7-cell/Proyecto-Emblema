@@ -276,6 +276,18 @@ func eje_de_agarre(sufijo: String) -> Vector3:
 	if doble() and sufijo=="Izquierdo" and is_instance_valid(_daga):return _daga.global_basis.y.normalized()
 	return _escudo.global_basis.y.normalized() if con_escudo() and sufijo == "Izquierdo" and is_instance_valid(_escudo) else global_basis.y.normalized()
 
+## Comienza la vuelta desde la pose visible del clip, conservando palmas y orientación del filo.
+func recuperar_desde_pose_actual(segundos: float) -> void:
+	var torso := get_parent() as Node3D
+	var posterior := torso.to_local((derecha.get_node("Mano") as Node3D).global_position)
+	var delantero := torso.to_local((izquierda.get_node("Mano") as Node3D).global_position)
+	var ajuste := desplazamiento_visual
+	if not ajuste.is_zero_approx():ajuste.z -= margen_en_alto*smoothstep(.45,.70,maxf(posterior.y,delantero.y)-ajuste.y)
+	punto_derecho = posterior-ajuste
+	punto_izquierdo = delantero-ajuste
+	_filo = torso.global_basis.orthonormalized().inverse()*global_basis.x.normalized()
+	colocar(reposo(),segundos)
+
 func _construir() -> void:
 	if id=="bow":
 		arco=load("res://efectos/arco_del_cazador.gd").new()

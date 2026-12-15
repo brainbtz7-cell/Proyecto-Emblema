@@ -2,6 +2,12 @@
 
 Chequeo de la implementación real de Godot 4.7.2. El creador generará los modelos 3D después; este pase no solicita generaciones, descargas, compras ni créditos Meshy. Las láminas aprobadas se conservan como referencia.
 
+## Recorrido del hacha corregido
+
+El pendiente del filo atravesando el suelo quedó resuelto para el plano de apoyo del personaje. El corte/recuperación del hacha acotan el descenso con la geometría completa del arma, estabilizan el rumbo al pasar la vertical y conservan ambas manos cerradas sobre el mango. El regreso empieza en la pose final visible, sin reconstruir instantáneamente el reposo. No cambia el daño, el impacto único ni su temporización; mandoble y otras armas conservados. Ajustes y alcance de la corrección en [MODELO_MESHY_KLAIMYR.md](MODELO_MESHY_KLAIMYR.md).
+
+La nueva regresión reproduce −0,732 m de penetración con el ajuste desactivado y comprueba el clip completo en dos alturas/dos orientaciones, más corte normal/intenso y recuperación en tiempo real. 21 controles nuevos; junto a modelo/presentación/dedos, **329 aprobados**, sin errores de script observados (permanece el aviso de certificados del entorno). Banco gráfico autorizado inspeccionado y cerrado; capturas en `Codex/Revisiones/Hacha_Recorrido_20261215/Capturas`. No se modificó el GLB, la partida habitual ni se hicieron importaciones/generaciones. La referencia de suelo es el plano de apoyo de los pies; no se afirma colisión del arma con todos los objetos o relieves del escenario.
+
 ## Dedos cerrados y eje de palma corregido · actualización posterior
 
 El creador pidió resolver el cierre real, no limitarse a colocar la palma. Se añadieron dos formas de cierre/apertura con flexión de dedos y oposición del pulgar en la malla fuente, sin cambiar topología, UV, texturas, rig corporal o acciones. Se corrigió el eje de agarre: Z es el ancho de la palma de este modelo y X su grosor. El giro excesivo de muñeca se reparte hacia el antebrazo conservando el agarre.
