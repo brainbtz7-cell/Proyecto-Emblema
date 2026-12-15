@@ -1,8 +1,10 @@
 # Perspectivas del compañero del Domador · 14/12/2026
 
+**Actualización · 15/12/2026:** para modelado usar las [referencias neutrales v3](../neutro_20261215/LEEME.md): ambos perfiles, frente y espalda, sin giro de cabeza o paso de patas. Esta carpeta conserva las versiones anteriores como antecedente de diseño y cola; sus vistas de tres cuartos no definen el reposo actual.
+
 El creador valoró favorablemente la evolución hacia dientes de sable y solicitó perspectivas para llevar cada etapa a 3D. Aclaró expresamente **una imagen por nivel**. Entrega: cuatro PNG independientes de 1536 × 1024, cada uno con frente, perfil, espalda y tres cuartos de una única etapa.
 
-**Versión vigente: v2 con cola más corta.** Por pedido posterior del creador se acorta la cola en las cuatro etapas y perspectivas, conservando su inserción, forma, pelaje y marcas. El prompt orienta una reducción moderada de longitud (aproximadamente 20 %) y menor volumen de pelaje (aproximadamente 10 %); son guías de dibujo, no medidas técnicas aprobadas. Cuerpo, rostro, colmillos, collar, paleta y maquetación se conservan visualmente. Usar las imágenes v2 siguientes para el modelado; v1 permanece como antecedente.
+**Antecedente: v2 con cola más corta.** Por pedido posterior del creador se acorta la cola en las cuatro etapas y perspectivas, conservando su inserción, forma, pelaje y marcas. El prompt orienta una reducción moderada de longitud (aproximadamente 20 %) y menor volumen de pelaje (aproximadamente 10 %); son guías de dibujo, no medidas técnicas aprobadas. Cuerpo, rostro, colmillos, collar, paleta y maquetación se conservan visualmente. Usar las imágenes v2 siguientes para el modelado; v1 permanece como antecedente.
 
 | Etapa | Imagen completa | Prompt exacto |
 | --- | --- | --- |

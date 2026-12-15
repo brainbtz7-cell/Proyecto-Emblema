@@ -1,6 +1,6 @@
 # Armas de las clases implementadas: propuesta antes de generar
 
-Estado vigente · 15/12/2026: **el creador eligió y aprobó las once armas con T3 + Meshy 7 PBR 2K por 231 créditos**. Pidió revisar primero las láminas: ya están disponibles once PNG individuales en [la galería](arte_diseno/armas_clases_20261215/galeria.html) y su [índice con prompts](arte_diseno/armas_clases_20261215/LEEME.md). Son propuestas visuales, no modelos generados o integrados. **Esperar la aprobación visual antes de iniciar Meshy**; no volver a pedir aprobación del presupuesto ya elegido salvo que cambien alcance/costo o se proponga una repetición de pago.
+Estado vigente · 15/12/2026: **el creador aprobó el kit completo de once diseños y sus láminas**, con T3 + Meshy 7 PBR 2K por 231 créditos. Confirmación recibida: «Sí, me gustan todos». La aprobación visual y de presupuesto ya están dadas; la producción 3D todavía no se inició mientras se atiende su pedido de referencias neutrales del acompañante. [Galería aprobada](arte_diseno/armas_clases_20261215/galeria.html) e [índice con prompts](arte_diseno/armas_clases_20261215/LEEME.md). No volver a pedir estas aprobaciones salvo cambios de alcance/costo o repeticiones de pago.
 
 Presupuesto consultado antes de las láminas: 1171 créditos de saldo, cuenta Pro con descargas sin límite según la herramienta conectada. En este paso de imágenes no se llamó a creación de Meshy ni se gastaron créditos allí. Las imágenes se crearon con la herramienta integrada de esta conversación. Escudo v2 vigente: un solo panel; v1 archivada. No hay cambios al juego, guardado o equipo; no se abrió el motor/debugger ni se hicieron importaciones o pruebas pesadas.
 
@@ -40,7 +40,7 @@ También es posible dividir el trabajo con T3: Clérigos (maza, vara y escudo), 
 ## Secuencia propuesta
 
 1. Completado: el creador eligió once diseños con T3 + Meshy 7 PBR 2K, presupuesto de 231 créditos.
-2. Láminas entregadas, una por diseño; falta la revisión/aprobación visual del creador. No iniciar el 3D antes de esa revisión. Los prompts y originales de las imágenes están preservados; no se usó generación de imágenes de Meshy.
+2. Completado: láminas entregadas y aprobadas por el creador, una por diseño. Prompts y originales preservados; no se usó generación de imágenes de Meshy.
 3. Generar cada modelo una vez, conservar IDs, descargar GLB y originales, ajustar tamaño real, UV/material y puntos de agarre localmente. Registrar costos y procedencia.
 4. Activar un catálogo visual independiente de daño, precisión, estilo y equipamiento permitido; preservar las apariencias anteriores como respaldo.
 5. Verificar cambios con perfil temporal. No abrir una instancia gráfica sin autorización vigente; las pruebas de rutina pueden hacerse sin ventanas. El creador valora cada diseño en el juego antes de consolidarlo.

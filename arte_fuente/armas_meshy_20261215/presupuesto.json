@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-15",
-  "estado": "LOTE_APROBADO_LAMINAS_PENDIENTES_DE_REVISION",
+  "estado": "LOTE_Y_DISENOS_APROBADOS",
   "creditos_gastados_en_esta_tarea": 0,
   "saldo_consultado": 1171,
   "modelos_smart": {
@@ -26,7 +26,8 @@
   "geometria_elegida": "meshy-t3-preview",
   "textura_elegida": "meshy-7 PBR 2K",
   "presupuesto_aprobado": 231,
-  "generacion_3d": "ESPERAR_APROBACION_VISUAL",
+  "generacion_3d": "AUTORIZADA_PENDIENTE_DE_INICIO",
   "creditos_meshy_gastados_en_laminas": 0,
-  "laminas": "arte_diseno/armas_clases_20261215/LEEME.md"
+  "laminas": "arte_diseno/armas_clases_20261215/LEEME.md",
+  "aprobacion_visual": "2026-12-15: Sí, me gustan todos."
 }

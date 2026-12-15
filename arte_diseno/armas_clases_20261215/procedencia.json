@@ -6,7 +6,7 @@
   "geometria_futura": "meshy-t3-preview",
   "textura_futura": "meshy-7, PBR 2K",
   "creditos_meshy_gastados_en_este_paso": 0,
-  "generacion_3d": "ESPERAR_APROBACION_VISUAL",
+  "generacion_3d": "AUTORIZADA_PENDIENTE_DE_INICIO",
   "archivos": [
     {
       "id": "01_lanza",
@@ -19,7 +19,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "aadd697b3ab11dc5b39a809ed6ac8f5a0608508a77f682d2d2a4ad360dfeecc4",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "02_tridente",
@@ -32,7 +32,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "f4dc01f5488314a03372ec99632c7f80d15f68d323930d73ddef6ebc2a766362",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "03_mandoble",
@@ -45,7 +45,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "839d18f0fd13162a9bfa26e754995512f74fe5ea129de35d156e7bead4f0c491",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "04_hacha",
@@ -58,7 +58,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "2f23cadf92f845f12323d85b0c6de316e6b4a1591cb2c6b70c1d56d088ae2459",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "05_maza",
@@ -71,7 +71,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "6c51bd8ed617412045068138a9a31795b6a5f7d7f6196765eb87704b8f27dbe8",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "06_vara",
@@ -84,7 +84,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "935b27479a505cc45b8641884d1c4066451d905d549c8138487a7504a7ebf1d1",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "07_escudo",
@@ -97,7 +97,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "eb9ac24a617b8ca24c38c38e6b86af55a7c2860c360dc73f06fce47bbe8ecef6",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "08_espada_corta",
@@ -110,7 +110,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "843088281c4fff2d0bb5abab0dc217bf27b19a5977a7667c445bb10cc27d6d41",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "09_daga",
@@ -123,7 +123,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "a6d884e6da7460920e108b1f5810aec2b668c5a958fb9ea09f4ff2cebbc7c354",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "10_mango_latigo",
@@ -136,7 +136,7 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "74a6a7d79f1fe3801aefb276e1852c75e5b2f02c7608bf791bc6fe07a2ec7d29",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     },
     {
       "id": "11_arco",
@@ -149,7 +149,8 @@
       "ancho": 1024,
       "alto": 1536,
       "sha256": "c502a2ca4d42405c7ec6dc8be2af67f351c77bec5a5f56a9352ee51d755865da",
-      "estado": "PENDIENTE_REVISION_DEL_CREADOR"
+      "estado": "APROBADO_POR_EL_CREADOR"
     }
-  ]
+  ],
+  "aprobacion_visual": "2026-12-15: Sí, me gustan todos."
 }

@@ -1,6 +1,6 @@
 # Láminas de armas · propuesta para revisar
 
-Once diseños individuales creados el 15/12/2026 con la herramienta de imágenes integrada. Kit completo T3 + Meshy 7 PBR 2K aprobado por el creador por 231 créditos; los diseños siguen pendientes de revisión. **No se crearon modelos 3D ni se gastaron créditos de Meshy en este paso.**
+Once diseños individuales creados el 15/12/2026 con la herramienta de imágenes integrada. Kit completo T3 + Meshy 7 PBR 2K aprobado por el creador por 231 créditos; los once diseños fueron aprobados por el creador el 15/12/2026. **No se crearon modelos 3D ni se gastaron créditos de Meshy en este paso.**
 
 Abrir [galeria.html](galeria.html) para comparar por clase y ampliar cada lámina. Son imágenes conceptuales; no están a escala entre sí ni fijan dimensiones o nuevas reglas de equipo.
 

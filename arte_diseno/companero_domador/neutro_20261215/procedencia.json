@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-12-15",
+  "version": "v3 · referencias neutrales",
+  "herramienta": "image_gen integrada; dos ediciones por etapa, sin CLI",
+  "vistas": [
+    "perfil izquierdo",
+    "perfil derecho",
+    "frente",
+    "espalda"
+  ],
+  "modelo_3d_generado": false,
+  "creditos_meshy_gastados": 0,
+  "archivos": [
+    {
+      "etapa": "BASE",
+      "clave": "base",
+      "archivo": "companero_base_neutro_v3.png",
+      "prompt": "PROMPT_base_neutro_v3.txt",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256": "6192396eb1d92545590dbf3cea2c46665a48e3a1227ae6a8d9f4b0dda5bfb94e",
+      "fuente_diseno": "arte_diseno/companero_domador/perspectivas_20261214/companero_base_cola_corta_v2.png",
+      "intermedio": "antecedentes/companero_base_primera_pasada.png",
+      "origen_intermedio": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-44b22b05-a1ac-49e9-95a9-1df9b6d87f12.png",
+      "origen_final": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-2ffefe31-1697-4ba1-a562-af9a1a670344.png",
+      "estado": "REGENERADO_PENDIENTE_VALORACION"
+    },
+    {
+      "etapa": "NIVEL 4",
+      "clave": "nivel_04",
+      "archivo": "companero_nivel_04_neutro_v3.png",
+      "prompt": "PROMPT_nivel_04_neutro_v3.txt",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256": "d8c3425c88c2ebfee18c9c9cff5480c14271057ffac094d207cbcebc858d40d1",
+      "fuente_diseno": "arte_diseno/companero_domador/perspectivas_20261214/companero_nivel_04_cola_corta_v2.png",
+      "intermedio": "antecedentes/companero_nivel_04_primera_pasada.png",
+      "origen_intermedio": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-1d663853-f13a-423b-83b9-6f3ce844dcdf.png",
+      "origen_final": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-9dc613b9-ff44-4705-bc21-d8012632b521.png",
+      "estado": "REGENERADO_PENDIENTE_VALORACION"
+    },
+    {
+      "etapa": "NIVEL 7",
+      "clave": "nivel_07",
+      "archivo": "companero_nivel_07_neutro_v3.png",
+      "prompt": "PROMPT_nivel_07_neutro_v3.txt",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256": "394387e590e3708c14e1d92528363198dd1b5a13a11bfc5c86c737a18ca61acc",
+      "fuente_diseno": "arte_diseno/companero_domador/perspectivas_20261214/companero_nivel_07_cola_corta_v2.png",
+      "intermedio": "antecedentes/companero_nivel_07_primera_pasada.png",
+      "origen_intermedio": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-0e27fd16-c0e3-4a6b-8ca7-6579fe6bce05.png",
+      "origen_final": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-8e7ba517-adfa-42d9-ad07-e13140f18c6e.png",
+      "estado": "REGENERADO_PENDIENTE_VALORACION"
+    },
+    {
+      "etapa": "NIVEL 10",
+      "clave": "nivel_10",
+      "archivo": "companero_nivel_10_neutro_v3.png",
+      "prompt": "PROMPT_nivel_10_neutro_v3.txt",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256": "e5ea1ef037e9a9aa730beba552df7fe3a8f8325554caa6d38700191eeca0591b",
+      "fuente_diseno": "arte_diseno/companero_domador/perspectivas_20261214/companero_nivel_10_cola_corta_v2.png",
+      "intermedio": "antecedentes/companero_nivel_10_primera_pasada.png",
+      "origen_intermedio": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-f4aa413f-3462-46e3-a80f-789cbee289fe.png",
+      "origen_final": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-0d99cad3-43a8-4b74-b95b-a387d24bccd6.png",
+      "estado": "REGENERADO_PENDIENTE_VALORACION"
+    }
+  ]
+}
