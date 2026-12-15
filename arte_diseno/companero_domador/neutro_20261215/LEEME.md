@@ -1,5 +1,7 @@
 # Acompañante del Domador · referencias neutrales v3
 
+**Entradas individuales disponibles · v4:** para cargar en Meshy usar los [cuatro PNG separados por etapa](../vistas_meshy_20261215_v4/LEEME.md), sin rótulos o collage. El creador eligió frente, izquierda, espalda y derecha después de verificar el límite de cuatro en la documentación oficial. Estas láminas v3 siguen como referencia de diseño neutral.
+
 15/12/2026. El creador solicita quitar la pose y los giros de cabeza que dificultan producir y animar el modelo. Se conserva una lámina por etapa: base, nivel 4, nivel 7 y nivel 10. Cada PNG contiene perfil izquierdo, perfil derecho, frente y espalda. **Usar estas referencias neutrales en lugar de las vistas v2 con tres cuartos.**
 
 | Etapa | Lámina completa | Prompts exactos |

@@ -1,0 +1,268 @@
+{
+  "fecha": "2026-12-15",
+  "version": "v4 · imágenes individuales",
+  "herramienta": "image_gen integrada, edición de las láminas neutrales v3",
+  "cantidad": 16,
+  "vistas_por_etapa": 4,
+  "etapas": [
+    "base",
+    "nivel_04",
+    "nivel_07",
+    "nivel_10"
+  ],
+  "seleccion_usuario": "Cuatro vistas documentadas: frente, izquierda, espalda y derecha",
+  "modelo_3d_generado": false,
+  "creditos_meshy_gastados": 0,
+  "fuentes": [
+    {
+      "titulo": "Meshy Multi-View Best Practices: Angles and Images",
+      "url": "https://help.meshy.ai/en/articles/16102789-meshy-multi-view-best-practices-angles-and-images"
+    },
+    {
+      "titulo": "Multi-Image to 3D API",
+      "url": "https://docs.meshy.ai/en/api/multi-image-to-3d"
+    }
+  ],
+  "archivos": [
+    {
+      "etapa": "base",
+      "titulo_etapa": "Base",
+      "vista": "Frente",
+      "archivo": "base/01_frente.png",
+      "prompt": "prompts/base_01_frente.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1624830,
+      "sha256": "502570a5c1d543639133369057fd20ef0f26092a27516065b4eb9f3f97d09c42",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_base_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-010c8251-c808-489c-b322-18e2e1f1eb2e.png"
+    },
+    {
+      "etapa": "base",
+      "titulo_etapa": "Base",
+      "vista": "Izquierda",
+      "archivo": "base/02_izquierda.png",
+      "prompt": "prompts/base_02_izquierda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1304783,
+      "sha256": "2b3973cb4de5c79fca15825a2405c4c9f81041e737f468516490f744a946bccf",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_base_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-6e885193-857e-4867-9ad3-205850741351.png"
+    },
+    {
+      "etapa": "base",
+      "titulo_etapa": "Base",
+      "vista": "Espalda",
+      "archivo": "base/03_espalda.png",
+      "prompt": "prompts/base_03_espalda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1191212,
+      "sha256": "d9acfb2801596fa2983b06595cd57c30fc39d53f9098c48b56a2483f3ac0a101",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_base_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e03979aa-bd2a-4b1f-a9d1-819f78709883.png"
+    },
+    {
+      "etapa": "base",
+      "titulo_etapa": "Base",
+      "vista": "Derecha",
+      "archivo": "base/04_derecha.png",
+      "prompt": "prompts/base_04_derecha.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1673993,
+      "sha256": "cb6d3ba1395d57bdbfaf84d523b0e4d467dc51559734a97064333631213b21d1",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_base_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-5647e1cd-5bdb-4214-a312-89e9497842b0.png"
+    },
+    {
+      "etapa": "nivel_04",
+      "titulo_etapa": "Nivel 4",
+      "vista": "Frente",
+      "archivo": "nivel_04/01_frente.png",
+      "prompt": "prompts/nivel_04_01_frente.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1240469,
+      "sha256": "6436810c6efcaf2eab47b495953c1897d21eb756a31827de417b3b2977207194",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_04_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-1b963d58-7117-4553-bc3d-f1f5919a3f63.png"
+    },
+    {
+      "etapa": "nivel_04",
+      "titulo_etapa": "Nivel 4",
+      "vista": "Izquierda",
+      "archivo": "nivel_04/02_izquierda.png",
+      "prompt": "prompts/nivel_04_02_izquierda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1237174,
+      "sha256": "2ffe8f6461f99289e7ac0333c560b2363a9856a5d56bd3a8a39335c1d4ae607a",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_04_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-52dcbf6b-3fd2-42a3-acc9-bb2a4b3a4e3f.png"
+    },
+    {
+      "etapa": "nivel_04",
+      "titulo_etapa": "Nivel 4",
+      "vista": "Espalda",
+      "archivo": "nivel_04/03_espalda.png",
+      "prompt": "prompts/nivel_04_03_espalda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1168853,
+      "sha256": "fc552e69ea86b5140a285e1f677c501648c7dc2e6647c7e1ad16e3a8886108ea",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_04_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-0fd00621-4358-4704-80f1-97cfae93f344.png"
+    },
+    {
+      "etapa": "nivel_04",
+      "titulo_etapa": "Nivel 4",
+      "vista": "Derecha",
+      "archivo": "nivel_04/04_derecha.png",
+      "prompt": "prompts/nivel_04_04_derecha.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1210362,
+      "sha256": "2e28ad0881b2c0dadbe616cd4d7a9015d0c4a5584f4ae1d05fcb6d50227f23f6",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_04_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-28f5ce58-35ee-4689-b832-4e0dfbc5c5fc.png"
+    },
+    {
+      "etapa": "nivel_07",
+      "titulo_etapa": "Nivel 7",
+      "vista": "Frente",
+      "archivo": "nivel_07/01_frente.png",
+      "prompt": "prompts/nivel_07_01_frente.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1287531,
+      "sha256": "fd6a244c2b771ff95daa416928db2adc9981319ff0b1b0e2b87e13039ab1c10e",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_07_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-6687a20c-0091-4808-971a-eb172b5290eb.png"
+    },
+    {
+      "etapa": "nivel_07",
+      "titulo_etapa": "Nivel 7",
+      "vista": "Izquierda",
+      "archivo": "nivel_07/02_izquierda.png",
+      "prompt": "prompts/nivel_07_02_izquierda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1285541,
+      "sha256": "66407dbee7add51acdf3a73cda93726270335cfdd3f87905c8d1b889ca3ca51b",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_07_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e914f4c3-8437-40e6-84ef-758619bbee1f.png"
+    },
+    {
+      "etapa": "nivel_07",
+      "titulo_etapa": "Nivel 7",
+      "vista": "Espalda",
+      "archivo": "nivel_07/03_espalda.png",
+      "prompt": "prompts/nivel_07_03_espalda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1247196,
+      "sha256": "8d07b0467c79995867721df6d167a0fd78141296137ce215bd411c2c89ee09b0",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_07_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-15b1e721-a4a2-4674-8b90-148d914cd892.png"
+    },
+    {
+      "etapa": "nivel_07",
+      "titulo_etapa": "Nivel 7",
+      "vista": "Derecha",
+      "archivo": "nivel_07/04_derecha.png",
+      "prompt": "prompts/nivel_07_04_derecha.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1239545,
+      "sha256": "a095865c94382a3ac46129d4659b26d6b267a21bfa13616e925d5c7a7cc593cc",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_07_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-88fcf7fc-ad4a-4452-a49c-9121d5cead92.png"
+    },
+    {
+      "etapa": "nivel_10",
+      "titulo_etapa": "Nivel 10",
+      "vista": "Frente",
+      "archivo": "nivel_10/01_frente.png",
+      "prompt": "prompts/nivel_10_01_frente.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1282285,
+      "sha256": "c8007e884fb2468b46a962015898b09485bc547aff06c22cd602b9079287911f",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_10_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-6d684a84-0b4b-4a4c-81fc-5c8f3119f980.png"
+    },
+    {
+      "etapa": "nivel_10",
+      "titulo_etapa": "Nivel 10",
+      "vista": "Izquierda",
+      "archivo": "nivel_10/02_izquierda.png",
+      "prompt": "prompts/nivel_10_02_izquierda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1234608,
+      "sha256": "8da03f09763a183ddbf77fdbe29ab0c0c36cf36c4b0dc39d1a4ed0a4450f99ff",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_10_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-4805e697-2234-4e6c-b60b-d4540948993d.png"
+    },
+    {
+      "etapa": "nivel_10",
+      "titulo_etapa": "Nivel 10",
+      "vista": "Espalda",
+      "archivo": "nivel_10/03_espalda.png",
+      "prompt": "prompts/nivel_10_03_espalda.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1196808,
+      "sha256": "24317dc06499038a3600398696ce903dd761b310804b692c658d5e7bb4934b47",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_10_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-8e74ded5-a1c8-42a6-9b23-10e643c9f402.png"
+    },
+    {
+      "etapa": "nivel_10",
+      "titulo_etapa": "Nivel 10",
+      "vista": "Derecha",
+      "archivo": "nivel_10/04_derecha.png",
+      "prompt": "prompts/nivel_10_04_derecha.txt",
+      "dimensiones": [
+        1254,
+        1254
+      ],
+      "bytes": 1245266,
+      "sha256": "62159ac8f9bf8f17dd850546ec7dbc3ea1500f6bd7bc558c21a2d29925949896",
+      "referencia": "arte_diseno/companero_domador/neutro_20261215/companero_nivel_10_neutro_v3.png",
+      "original_generador": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e4e7c11d-85f9-4146-9370-a11eb0384541.png"
+    }
+  ]
+}
