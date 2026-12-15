@@ -143,6 +143,10 @@ func _process(delta: float) -> void:
 	_polos_portado.clear()
 	if arma != null and _portado > .001 and not nadando and not _brazos_del_clip:
 		_portar_en_marcha(arma)
+	elif arma != null and not nadando and not _brazos_del_clip:
+		arma._aplicar()
+	if arma != null and not nadando and not _brazos_del_clip:
+		_aproximar_agarres(arma)
 	if _brazos_del_clip:
 		if arma != null:arma_desde_animacion(arma)
 	else:
@@ -186,9 +190,40 @@ func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
 		_polos_portado[sufijo] = hombro.direction_to(codo)
 	var eje := _torso.global_basis.orthonormalized()*perfil.eje_de_portado_largo
 	var separacion := perfil.separacion_portado_pesada if arma.pesada() else perfil.separacion_portado_asta
-	var colocadas := arma.portar(destino[0],destino[1],originales[0],originales[1],eje,separacion,perfil.elevacion_portado_largo,_portado)
+	var base := _torso.global_basis.orthonormalized()
+	var colocadas := arma.portar(destino[0],destino[1],originales[0],originales[1],eje,separacion,perfil.elevacion_portado_largo,_portado,base*perfil.eje_de_portado_corto,base*perfil.eje_de_portado_hoja)
 	_bases_portado["Derecho"] = colocadas[0].basis.orthonormalized()
 	_bases_portado["Izquierdo"] = colocadas[1].basis.orthonormalized()
+
+## Traslada el conjunto rígido, conservando ambas empuñaduras y la orientación del objeto.
+func _aproximar_agarres(arma: ArmaDelGuerrero) -> void:
+	var palmas: Array[Node3D] = []
+	var centros: Array[Vector3] = []
+	var radios: Array[float] = []
+	for sufijo: String in ["Derecho","Izquierdo"]:
+		var palma := _torso.get_node("Brazo"+sufijo+"/Mano") as Node3D
+		palmas.append(palma)
+		var brazo := _huesos["Brazo"+sufijo]
+		var codo := _huesos["Antebrazo"+sufijo]
+		var mano := _huesos["Mano"+sufijo]
+		var hombro := esqueleto.to_global(esqueleto.get_bone_global_pose(brazo).origin)
+		var base_local := esqueleto.global_basis.orthonormalized().inverse()*_base_de_agarre(sufijo,arma)
+		var centro := esqueleto.global_basis*(base_local*centro_agarre)
+		centros.append(hombro+centro-palma.global_position)
+		var largo := esqueleto.to_global(_reposos[brazo].origin).distance_to(esqueleto.to_global(_reposos[codo].origin))
+		largo += esqueleto.to_global(_reposos[codo].origin).distance_to(esqueleto.to_global(_reposos[mano].origin))
+		radios.append(largo*perfil.extension_de_agarres-.01)
+	# Proyección sobre los dos alcances: acerca el arma sin deformar su mango ni soltar una mano.
+	var traslado := Vector3.ZERO
+	var correcciones: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO]
+	for paso in 12:
+		for i in 2:
+			var propuesta := traslado+correcciones[i]
+			var dentro := centros[i]+(propuesta-centros[i]).limit_length(radios[i])
+			correcciones[i] = propuesta-dentro
+			traslado = dentro
+	arma.global_position += traslado
+	for palma in palmas:palma.global_position += traslado
 
 func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	if not _polos_portado.has(sufijo):

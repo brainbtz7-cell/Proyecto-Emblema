@@ -19,7 +19,13 @@ extends Resource
 ## Tiempo para bajar o recuperar las manos, sin cambiar velocidad ni reglas de combate.
 @export_range(.1,1,.01) var mezcla_de_portado := .28
 ## Inclinación de las armas de dos manos al llevarlas bajas, cerca del cuerpo.
-@export var eje_de_portado_largo := Vector3(-.35,.90,-.18)
+@export var eje_de_portado_largo := Vector3(.28,.94,-.16)
+## Orientación estable al llevar maza, vara o mango de látigo con el brazo bajo.
+@export var eje_de_portado_corto := Vector3(.10,.97,-.20)
+## Hojas de una mano hacia abajo al caminar, separadas del cuerpo.
+@export var eje_de_portado_hoja := Vector3(.10,-.97,-.20)
+## Límite anatómico visual: aproxima el equipo antes de resolver las muñecas.
+@export_range(1.0,1.3,.01) var extension_de_agarres := 1.08
 ## Levanta ligeramente el mango pesado respecto de la mano libre del clip de marcha.
 @export var elevacion_portado_largo := .20
 ## Separación entre manos en marcha para asta y para mango de arma pesada.

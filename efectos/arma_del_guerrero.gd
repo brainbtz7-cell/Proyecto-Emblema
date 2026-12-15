@@ -229,11 +229,13 @@ func _mano_neutra(brazo: Node3D) -> Vector3:
 	return mano.get_meta("agarre_neutro") as Vector3
 
 ## Conserva el acople entre palma y objeto al acompañar una animación de marcha.
-func portar(derecho: Transform3D,izquierdo: Transform3D,base_derecha: Transform3D,base_izquierda: Transform3D,eje_largo: Vector3,separacion_larga: float,elevacion_larga: float,mezcla: float) -> Array[Transform3D]:
+func portar(derecho: Transform3D,izquierdo: Transform3D,base_derecha: Transform3D,base_izquierda: Transform3D,eje_largo: Vector3,separacion_larga: float,elevacion_larga: float,mezcla: float,eje_corto := Vector3.UP,eje_hoja := Vector3.DOWN) -> Array[Transform3D]:
 	var anterior := global_transform
 	var secundaria: Node3D = _escudo if con_escudo() else _daga if doble() else null
 	var anterior_secundaria := secundaria.global_transform if is_instance_valid(secundaria) else Transform3D.IDENTITY
 	if id == "bow":
+		# El arco y el escudo permanecen verticales aunque rote la palma del clip sin equipo.
+		izquierdo.basis = base_izquierda.basis
 		global_transform = izquierdo*base_izquierda.affine_inverse()*anterior
 		# En marcha la cuerda permanece suelta: la mano libre no está disparando.
 		if is_instance_valid(arco):arco.punto_de_tiro = Vector3(0,0,.18)
@@ -248,9 +250,17 @@ func portar(derecho: Transform3D,izquierdo: Transform3D,base_derecha: Transform3
 		izquierdo = cambio*base_izquierda
 		izquierdo.origin = derecho.origin+eje*lerpf(base_derecha.origin.distance_to(base_izquierda.origin),separacion_larga,mezcla)
 	else:
-		var cambio := derecho*base_derecha.affine_inverse()
+		var hacia := eje_hoja if doble() or id == "mace_shield" else eje_corto
+		var eje := anterior.basis.y.normalized().slerp(hacia.normalized(),mezcla).normalized()
+		var giro := Basis(Quaternion(anterior.basis.y.normalized(),eje))
+		derecho.basis = giro*base_derecha.basis
+		var cambio := Transform3D(giro,derecho.origin-giro*base_derecha.origin)
 		global_transform = cambio*anterior
 	if is_instance_valid(secundaria):
+		if con_escudo():izquierdo.basis = base_izquierda.basis
+		else:
+			var eje := anterior_secundaria.basis.y.normalized().slerp(eje_hoja.normalized(),mezcla).normalized()
+			izquierdo.basis = Basis(Quaternion(anterior_secundaria.basis.y.normalized(),eje))*base_izquierda.basis
 		secundaria.global_transform = izquierdo*base_izquierda.affine_inverse()*anterior_secundaria
 	(derecha.get_node("Mano") as Node3D).global_position = derecho.origin
 	(izquierda.get_node("Mano") as Node3D).global_position = izquierdo.origin

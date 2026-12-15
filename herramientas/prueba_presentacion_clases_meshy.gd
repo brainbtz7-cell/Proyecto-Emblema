@@ -41,6 +41,15 @@ func contacto_fisico() -> float:
 		error = maxf(error,apoyo.slide(arma.global_basis.y.normalized()).length())
 	return error
 
+func extension_de_brazos() -> float:
+	var extension := 1.0
+	for sufijo: String in ["Derecho","Izquierdo"]:
+		for nombre: String in ["Antebrazo","Mano"]:
+			var indice := figura.esqueleto.find_bone(nombre+sufijo)
+			var largo := figura.esqueleto.get_bone_rest(indice).origin.length()
+			if largo > .001:extension = maxf(extension,figura.esqueleto.get_bone_pose_position(indice).length()/largo)
+	return extension
+
 func correr() -> void:
 	Sonido.silencio = true
 	root.get_node("Guardado").automatico = false
@@ -85,13 +94,20 @@ func correr() -> void:
 		figura.animar(.016,Vector3(0,0,-7.81),5.5,true,Vector3.ZERO,1.0)
 		var error := 0.0
 		var error_objeto := 0.0
+		var extension := 1.0
 		for paso in 60:
 			arma._process(1.0/60)
 			figura._process(1.0/60)
 			error = maxf(error,contacto())
 			error_objeto = maxf(error_objeto,contacto_fisico())
+			extension = maxf(extension,extension_de_brazos())
 		verificar(error < .015 and figura._clip == figura.perfil.correr,"agarres durante carrera girada: "+id)
 		verificar(error_objeto < .015,"palmas sobre el objeto físico en carrera: "+id+" error="+str(error_objeto))
+		verificar(extension < 1.10,"brazos sin alargamiento excesivo durante carrera: "+id)
+		if arma.con_escudo():
+			verificar(arma.get_node("EscudoGrande").global_basis.y.normalized().dot(Vector3.UP) > .9,
+				"escudo vertical durante la marcha: "+id)
+		if id == "bow":verificar(arma.global_basis.y.normalized().dot(Vector3.UP) > .9,"arco vertical durante la marcha")
 		arma.free()
 		arma = ArmaDelGuerrero.new()
 		arma.instalar(figura,id)
@@ -109,6 +125,13 @@ func correr() -> void:
 			figura._process(1.0/60)
 		verificar(contacto() < .015 and is_zero_approx(figura._portado),"recupera reposo tras aterrizar: "+id)
 		verificar(contacto_fisico() < .015,"objeto físico sigue en la palma al parar: "+id+" error="+str(contacto_fisico()))
+		var maximo_pose := 1.0
+		for pose: int in ArmaDelGuerrero.EMPUNADURAS.keys():
+			arma.colocar(pose)
+			figura._process(0.0)
+			maximo_pose = maxf(maximo_pose,extension_de_brazos())
+		verificar(maximo_pose < 1.10,"poses procedurales dentro del alcance anatómico: "+id+" extensión="+str(maximo_pose))
+		arma.colocar(arma.reposo())
 	figura.set_process(true)
 	var rival := Node3D.new()
 	mundo.add_child(rival)

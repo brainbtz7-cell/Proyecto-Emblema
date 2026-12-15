@@ -1,6 +1,10 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Revisión gráfica autorizada · 15/12/2026
+
+Con permiso expreso del creador se inspeccionó el modelo/equipo real en un banco gráfico aislado. Las poses procedurales ahora aproximan ambos agarres al cuerpo antes del IK: la muestra de estocada pasó de extensión 1,482 a 1,071 aprox. sin soltar el arma. Escudo/arco verticales al caminar; maza/hojas hacia abajo, vara/látigo hacia arriba; asta inclinada hacia fuera de la cresta. Ejes y margen anatómico (1,08) editables en `PerfilAnimacionesMeshy`. 106 + 127 controles finales aprobados, sin errores de script observados; aviso de certificados del anfitrión. [Informe, capturas y límites](AUDITORIA_PROTAGONISTA_20261215.md). No cambian mallas, física o reglas. Dedos, clips específicos y pies en desniveles siguen pendientes; no extrapolar el permiso a ventanas futuras.
+
 ## Auditoría de contacto real · 15/12/2026
 
 Se detectó y corrigió deriva de los nodos auxiliares de palma al correr: la prueba anterior seguía el proxy, pero la empuñadura física podía quedar separada. Se restablece su montaje neutral antes de cada pose y se conserva al reequipar. Nueva regresión mide objetos reales durante carrera girada, aire, parada y cambio de equipo; también se corrige acercamiento de Pícaro/Domador. 245 controles breves aprobados entre cuatro verificaciones, sin ventanas/perfil habitual ni errores de script observados; aviso de certificados del entorno documentado. [Informe rector y pendientes](AUDITORIA_PROTAGONISTA_20261215.md). No se modificaron cuerpo, prendas, clips fuente ni estadísticas. El creador preparará los modelos futuros; no se solicitó generación Meshy.

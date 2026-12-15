@@ -2,6 +2,27 @@
 
 Chequeo de la implementación real de Godot 4.7.2. El creador generará los modelos 3D después; este pase no solicita generaciones, descargas, compras ni créditos Meshy. Las láminas aprobadas se conservan como referencia.
 
+## Revisión gráfica posterior autorizada
+
+El creador autorizó expresamente usar el debugger en vivo para continuar este chequeo. Se ejecutó el motor con ventana y Vulkan/Forward+ sobre el modelo real, con perfil temporal, audio Dummy y límite de 60 FPS. No se abrió la partida habitual ni se modificó la regla general de pedir permiso para futuras revisiones gráficas. La herramienta de control de ventanas no pudo inicializarse; la observación se hizo mediante capturas del propio motor durante las ejecuciones gráficas, sin afirmar una inspección del panel Debugger del editor.
+
+El banco `herramientas/revision_visual_equipo_meshy.gd` muestra suelo/sombras, las diez combinaciones en reposo y guardia, una estocada baja y muestras de marcha de lanza, Muro y arco desde delante/detrás. Usa una sola figura, termina automáticamente y no carga la aventura. Admite `--salida=<carpeta>` y `--arma=<identificador>` tras `--`; no forma parte del arranque normal ni autoriza por sí mismo a ejecutar ventanas. Capturas y registros en `Codex/Revisiones/Auditoria_Visual_20261215/`.
+
+### Ajustes confirmados e incorporados
+
+- **Extensión de brazos:** la estocada baja observada llegaba a multiplicar las longitudes locales de antebrazo/mano por 1,482. El equipo ahora se aproxima mediante una traslación común de ambos agarres dentro del alcance anatómico, sin deformar el mango ni separar una palma. La muestra gráfica posterior y todas las poses procedurales del control ampliado se mantienen en aproximadamente 1,071 o menos. `extension_de_agarres=1.08`, editable en el perfil, incluye un pequeño margen técnico; no equivale a eliminar todo estiramiento. El límite antiguo de 1,5 permanece como respaldo del solucionador y no se declara revisado en todos los fotogramas de los cortes nativos.
+- **Escudo y arco en marcha:** el giro de la palma del clip sin equipo podía llevarlos casi horizontales. Ahora conservan una orientación vertical y acompañan la posición de la mano; el ajuste de muñeca sigue resolviendo el contacto.
+- **Armas de una mano:** maza/hojas se transportan hacia abajo para liberar el hombro; la vara y el mango de látigo mantienen eje hacia arriba. Las bases de agarre siguen al objeto; no se fuerza una rotación de muñeca heredada del clip sin equipo.
+- **Armas largas:** eje de transporte inclinado hacia el exterior del cuerpo, evitando el cruce hacia la cresta que mostraba el eje anterior. Las dos manos conservan apoyo sobre el mango. Ejes y separación siguen siendo editables.
+
+No se alteran cuerpo, mallas de prendas, texturas, cápsula, cámara de aventura, alcance mecánico, daño ni turnos. Tampoco se agregan clips o modelos externos. El cambio anatómico queda en `FiguraPortavozMeshy`; las figuras anteriores no reciben esa proyección.
+
+Verificación final del pase: **106 controles** de `prueba_portavoz_meshy.gd` y **127 controles** de `prueba_presentacion_clases_meshy.gd`, ambos con cero fallos. La segunda incorpora carrera sin extensión excesiva, escudo/arco verticales y límite anatómico en las veinte poses procedurales para cada combinación. Sin errores de script observados; persiste el mensaje del almacén de certificados de Windows. Además se inspeccionaron capturas antes/después y una nueva muestra final de Muro con maza hacia abajo. Las ejecuciones terminaron y no se dejó un proceso de revisión abierto.
+
+### Lo que sigue pendiente
+
+Los dedos siguen sin cerrarse sobre el mango: requiere completar el rig/pesos, no otro desplazamiento de la palma. Las muestras no revelan una nueva rotura grande de peto/hombros, pero no certifican ausencia de toda intersección en todas las animaciones. El banco de marcha usa suelo plano: pendientes, escaleras y apoyo individual del pie todavía necesitan revisión en la aventura. Varias acciones siguen siendo procedurales y no se han sustituido por animaciones específicas de cada arma. Se conservan los límites del apartado siguiente que no fueron resueltos expresamente aquí.
+
 ## Problemas reproducidos y corregidos
 
 ### Las manos podían seguir un punto equivocado
@@ -51,14 +72,14 @@ Las ocho opciones están en el catálogo jugable y conservan clase, variante y a
 
 1. **Clips específicos de arma sobre este rig.** Fuera de los dos cortes pesados y locomoción, buena parte de las acciones mantiene una presentación procedural. Priorizar lanza/tridente, maza/escudo y daga/espada; después tiro de arco y látigo. No asignar el mismo corte a todas las armas. Aprovechar los clips originales sólo tras ajustar su orientación, contacto y recuperación.
 2. **Dedos y deformación del agarre.** El rig fuente no articula todos los dedos. Las palmas pueden tocar la empuñadura sin que las garras se cierren alrededor. Necesita rig/pesos y poses de mano, no sólo mover el arma.
-3. **Revisión visual de prendas y extensión de brazos en movimiento.** El límite de extensión de IK del modelo sigue en 1,5; permite llegar a los objetivos actuales, pero puede alargar demasiado el brazo en poses exigentes. Conviene adaptar objetivos/poses al cuerpo y reducirlo después de revisar el resultado, sin volver a separar las manos. Verificar hombros, brazales, cola y rodillas en ataques, carrera y nado. No se declara resuelta toda superposición de superficies sin verla.
+3. **Revisión visual de prendas en más movimientos.** El alargamiento excesivo de las poses procedurales quedó corregido mediante aproximación anatómica en la revisión posterior superior. El límite 1,5 sigue como respaldo, especialmente para clips nativos todavía sin auditoría completa de deformaciones. Continuar verificando hombros, brazales, cola y rodillas en ataques, carrera y nado; no se declara resuelta toda superposición de superficies.
 4. **Pies y acciones sin clip específico.** La marcha/carrera usan clips nativos, pero el adaptador Meshy no aplica la corrección individual de suelo del modelo anterior. Revisar visualmente pendientes/escalones, deslizamiento al frenar y apoyo durante ataques. Salto, natación, defensa y reacción a impactos aún tienen componentes provisionales.
 5. **Sustituir armas temporales al recibir los modelos.** El juego conserva geometría procedural; las once láminas aprobadas todavía no son once modelos integrados. Ajustar origen, escala, ejes y empuñaduras de cada entrega sobre el protagonista; conservar los dos agarres del asta, el maneral del escudo y la salida mágica. Cuerda, flecha y correa flexible siguen necesitando animación propia.
 6. **Compañero del Domador.** Sus cuatro fases base/N4/N7/N10 tienen referencias separadas para Meshy. El efecto abstracto y el HUD actuales no constituyen su modelo animado ni un sistema de evolución visual integrado. Esperar las entregas 3D para montarlo y revisar transiciones.
 
 Estos pendientes distinguen trabajo artístico/de animación de reglas ya integradas. No se agregaron habilidades, cifras de balance ni hitos de progresión nuevos. La prioridad siguiente recomendada es ajustar poses y clips de armas al protagonista actual, antes de multiplicar apariencias.
 
-## Verificación realizada y límites
+## Verificación inicial sin ventanas y límites
 
 Cuatro verificaciones breves, secuenciales, exclusivamente `--headless`, audio Dummy y perfil temporal en `Codex/Revisiones/Auditoria_Protagonista_20261215/PerfilPrueba`:
 
@@ -73,7 +94,7 @@ Total: **245 controles aprobados**. La nueva prueba reprodujo primero el fallo d
 
 Sin errores de script observados en estos controles. El entorno imprime al iniciar `Failed to read the root certificate store` desde Windows; es un error del almacén de certificados del anfitrión, no una verificación limpia de todo el registro. Los procesos finalizaron con código 0 tras las correcciones.
 
-No se abrió debugger, editor, juego ni capturas fuera de pantalla. No se ejecutaron importación global, recorrido completo del mapa, simulaciones numerosas de balance ni pruebas pesadas. La comprobación visual de deformaciones/intersecciones, calidad de animación y todos los materiales de la aventura queda pendiente de una revisión autorizada. El perfil de partida habitual no se utilizó.
+En ese primer pase no se abrió debugger, editor, juego ni capturas fuera de pantalla. No se ejecutaron importación global, recorrido completo del mapa, simulaciones numerosas de balance ni pruebas pesadas. La revisión gráfica autorizada posterior se detalla al principio de este documento; no abarca todos los materiales o movimientos de la aventura. El perfil de partida habitual no se utilizó.
 
 ## Archivos del pase
 
