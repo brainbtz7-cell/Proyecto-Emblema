@@ -10,6 +10,18 @@ extends Node
 @export var regreso_de_lanza := .29
 
 
+## Destino visual en el espacio del actor, sin mover su cuerpo de exploración.
+static func posicion_de_contacto(actor: Node3D, rival: Node3D, alcance: float) -> Vector3:
+	var destino := (actor.get_parent() as Node3D).to_local(rival.global_position)
+	var hacia := destino-actor.position
+	hacia.y = 0
+	var recorrido := maxf(0.0,hacia.length()-alcance)
+	if is_zero_approx(recorrido):return actor.position
+	var contacto := actor.position+hacia.normalized()*recorrido
+	contacto.y = lerpf(actor.position.y,destino.y,.65)
+	return contacto
+
+
 func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
 		dano: int, insignia: bool, palanca: bool, al_impactar: Callable, rapida := false, ensayo := false) -> void:
 	var p := ArmaDelGuerrero.Postura

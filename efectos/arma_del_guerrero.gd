@@ -66,8 +66,8 @@ func _ready() -> void:
 		var torso := get_parent()
 		derecha = torso.get_node("BrazoDerecho")
 		izquierda = torso.get_node("BrazoIzquierdo")
-		_mano_derecha = derecha.get_node("Mano").position
-		_mano_izquierda = izquierda.get_node("Mano").position
+		_mano_derecha = _mano_neutra(derecha)
+		_mano_izquierda = _mano_neutra(izquierda)
 		colocar(reposo())
 
 func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
@@ -78,8 +78,8 @@ func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 	derecha = torso.get_node("BrazoDerecho")
 	izquierda = torso.get_node("BrazoIzquierdo")
 	derecha.get_node("Tridente").hide()
-	_mano_derecha = derecha.get_node("Mano").position
-	_mano_izquierda = izquierda.get_node("Mano").position
+	_mano_derecha = _mano_neutra(derecha)
+	_mano_izquierda = _mano_neutra(izquierda)
 	name = str(ARMAS.get(id,"Cetro y escudo" if id=="scepter_shield" else "Maza y escudo")).replace(" ", "")
 	torso.add_child(self)
 	_construir()
@@ -215,9 +215,18 @@ func _aplicar() -> void:
 		quaternion = giro_neutro
 
 func _apuntar_brazo(brazo: Node3D, mano: Vector3, agarre: Vector3) -> void:
+	# Portar modifica el proxy de la palma; cada pose parte otra vez del montaje original.
+	var palma := brazo.get_node_or_null("Mano") as Node3D
+	if palma != null:palma.position = mano
 	var hacia := agarre - brazo.position
 	brazo.quaternion = Quaternion(mano.normalized(), hacia.normalized())
 	brazo.scale = Vector3.ONE * hacia.length() / mano.length()
+
+func _mano_neutra(brazo: Node3D) -> Vector3:
+	var mano := brazo.get_node("Mano") as Node3D
+	# Se conserva también al cambiar de arma en marcha o duplicar el modelo para la arena.
+	if not mano.has_meta("agarre_neutro"):mano.set_meta("agarre_neutro",mano.position)
+	return mano.get_meta("agarre_neutro") as Vector3
 
 ## Conserva el acople entre palma y objeto al acompañar una animación de marcha.
 func portar(derecho: Transform3D,izquierdo: Transform3D,base_derecha: Transform3D,base_izquierda: Transform3D,eje_largo: Vector3,separacion_larga: float,elevacion_larga: float,mezcla: float) -> Array[Transform3D]:

@@ -15,7 +15,7 @@ const CLASES := {
 		"asesino":{"nombre":"Asesino","descripcion":"Dos dagas y Agilidad. Camuflaje gratuito antes del ataque, artimañas, Veneno, Sangrado y Ceguera. Elegí técnicas y pasiva en I → Habilidades; kit implementado hasta nivel 4."},
 	},
 	"Explorador": {
-		"domador":{"nombre":"Domador de bestias","descripcion":"Látigo y Agilidad. Marca de Rastreo golpea y señala al rival. Desde N2, descubrir y vencer a un Uscita especial desbloquea Acoso del compañero dentro de tu acción. Primera cacería jugable; otras órdenes y su diseño visual siguen en desarrollo."},
+		"domador":{"nombre":"Domador de bestias","descripcion":"Látigo y Agilidad. Marca de Rastreo golpea y señala al rival. Las cacerías especiales de Uscita, Escarión, Krabchio y Desgarracarnes desbloquean Acoso y órdenes de Tambaleo, Ceguera y Sangrado. Progreso en Tab → Diario; técnicas aprendidas en I → Habilidades. Modelo del compañero pendiente de incorporación."},
 		"cazador":{"nombre":"Cazador","descripcion":"Arco y Agilidad. Disparo de Acecho golpea y prepara En la mira para la siguiente flecha. Las cacerías especiales enseñan Pulso del cazador, penetración, repliegue defensivo y Sangrado. Progreso en Tab → Diario; técnicas aprendidas en I → Habilidades."},
 	},
 }

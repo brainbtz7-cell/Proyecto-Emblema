@@ -1,6 +1,10 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Auditoría de contacto real · 15/12/2026
+
+Se detectó y corrigió deriva de los nodos auxiliares de palma al correr: la prueba anterior seguía el proxy, pero la empuñadura física podía quedar separada. Se restablece su montaje neutral antes de cada pose y se conserva al reequipar. Nueva regresión mide objetos reales durante carrera girada, aire, parada y cambio de equipo; también se corrige acercamiento de Pícaro/Domador. 245 controles breves aprobados entre cuatro verificaciones, sin ventanas/perfil habitual ni errores de script observados; aviso de certificados del entorno documentado. [Informe rector y pendientes](AUDITORIA_PROTAGONISTA_20261215.md). No se modificaron cuerpo, prendas, clips fuente ni estadísticas. El creador preparará los modelos futuros; no se solicitó generación Meshy.
+
 ## Agarre y marcha actualizados · 15/12/2026
 
 El escudo usa la orientación específica de la mano izquierda importada. Se añadió maneral real en el punto de contacto; el equipo acompaña los brazos del clip al caminar, con apoyo ajustado para armas de dos manos. Parámetros visuales en `PerfilAnimacionesMeshy`, desactivables. 106 controles sin fallos y sin ventanas/debugger; valoración visual pendiente. Detalle y presupuesto de futuras armas, todavía sin generar: [ARMAS_MESHY_PLAN.md](ARMAS_MESHY_PLAN.md).
