@@ -14,6 +14,17 @@ extends Resource
 ## Velocidad mínima para abandonar el reposo y duración de la mezcla entre clips.
 @export var umbral_de_marcha := .12
 @export var mezcla := .16
+## Al caminar, el equipo acompaña los brazos del clip; al detenerse vuelve a su postura.
+@export var portar_equipo_relajado := true
+## Tiempo para bajar o recuperar las manos, sin cambiar velocidad ni reglas de combate.
+@export_range(.1,1,.01) var mezcla_de_portado := .28
+## Inclinación de las armas de dos manos al llevarlas bajas, cerca del cuerpo.
+@export var eje_de_portado_largo := Vector3(-.35,.90,-.18)
+## Levanta ligeramente el mango pesado respecto de la mano libre del clip de marcha.
+@export var elevacion_portado_largo := .20
+## Separación entre manos en marcha para asta y para mango de arma pesada.
+@export var separacion_portado_asta := .34
+@export var separacion_portado_pesada := .22
 ## Clips de corte; la lanza y el tridente conservan su estocada procedural.
 @export var corte_hacha: StringName = &"Attack"
 @export var corte_mandoble: StringName = &"Charged_Slash"

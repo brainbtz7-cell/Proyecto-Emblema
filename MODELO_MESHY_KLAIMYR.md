@@ -1,6 +1,10 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Agarre y marcha actualizados · 15/12/2026
+
+El escudo usa la orientación específica de la mano izquierda importada. Se añadió maneral real en el punto de contacto; el equipo acompaña los brazos del clip al caminar, con apoyo ajustado para armas de dos manos. Parámetros visuales en `PerfilAnimacionesMeshy`, desactivables. 106 controles sin fallos y sin ventanas/debugger; valoración visual pendiente. Detalle y presupuesto de futuras armas, todavía sin generar: [ARMAS_MESHY_PLAN.md](ARMAS_MESHY_PLAN.md).
+
 ## Equipo actualizado · 15/12/2026
 
 Las cuatro prendas simples de abajo se conservan como respaldo, pero el juego usa ahora las apariencias detalladas generadas y adaptadas en [EQUIPO_MESHY.md](EQUIPO_MESHY.md). Catálogo editable, texturas 2K y mismas recompensas/estadísticas. Límite visual de extensión de brazos ajustado a 1,5 para mantener contacto en estocadas bajas después de asentarse el reposo; altura del montaje conservada. Verificación ampliada a 60 controles aprobados sin ventanas y en revisión gráfica breve autorizada. Los límites de dedos y clips pendientes continúan vigentes.

@@ -153,17 +153,20 @@ func punto_de_agarre(sufijo: String) -> Vector3:
 
 func _resolver_agarre(sufijo: String,objetivo: Vector3,arma: Node3D) -> void:
 	var mano := _huesos["Mano"+sufijo]
-	var eje: Vector3 = arma.eje_de_agarre(sufijo) if arma.has_method("eje_de_agarre") else arma.global_basis.y.normalized()
-	var frente := _giro.global_basis.z.normalized()
-	var dedos := -frente.slide(eje).normalized()
-	if dedos.length_squared()<.01:dedos = _giro.global_basis.x.slide(eje).normalized()
-	var base_mundo := Basis(eje,dedos,eje.cross(dedos).normalized())
+	var base_mundo := _base_de_agarre(sufijo,arma)
 	var base_local := esqueleto.global_basis.orthonormalized().inverse()*base_mundo
 	var muneca := objetivo-esqueleto.global_basis*(base_local*centro_agarre)
 	_resolver_brazo(sufijo,muneca)
 	var padre := esqueleto.get_bone_parent(mano)
 	var base_padre := esqueleto.get_bone_global_pose(padre).basis.orthonormalized()
 	esqueleto.set_bone_pose_rotation(mano,(base_padre.inverse()*base_local).get_rotation_quaternion())
+
+func _base_de_agarre(sufijo: String,arma: Node3D) -> Basis:
+	var eje: Vector3 = arma.eje_de_agarre(sufijo) if arma.has_method("eje_de_agarre") else arma.global_basis.y.normalized()
+	var frente := _giro.global_basis.z.normalized()
+	var dedos := -frente.slide(eje).normalized()
+	if dedos.length_squared()<.01:dedos = _giro.global_basis.x.slide(eje).normalized()
+	return Basis(eje,dedos,eje.cross(dedos).normalized())
 
 func _resolver_pierna(sufijo: String) -> void:
 	var superior := _huesos["Muslo"+sufijo]

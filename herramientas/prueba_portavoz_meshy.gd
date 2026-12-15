@@ -131,7 +131,7 @@ func correr() -> void:
 	figura._process(.016)
 	figura.set_process(true)
 	# Medir las guardias tras completar la mezcla de carrera a reposo.
-	await create_timer(figura.perfil.mezcla+.05).timeout
+	await create_timer(maxf(figura.perfil.mezcla,figura.perfil.mezcla_de_portado)+.05).timeout
 	var arma := jugador.get("_arma_visible") as ArmaDelGuerrero
 	for id: String in ["war_spear","trident","greatsword","war_axe","shortsword_dagger","dual_daggers","mace_shield","scepter_shield","whip","bow"]:
 		arma.free()
@@ -162,7 +162,28 @@ func correr() -> void:
 			verificar(distancia < .015,"pose "+id+"/"+str(pose)+" error="+str(distancia))
 		arma.colocar(ArmaDelGuerrero.Postura.GUARDIA)
 		await cuadros(1)
+		if arma.con_escudo():
+			for pose: int in [p.REPOSO,p.GUARDIA,p.INSIGNIA,p.ESTOCADA]:
+				arma.colocar(pose)
+				for paso in 24:figura._process(1.0/60)
+				verificar_escudo(arma,pose)
 		if id in ["war_spear","war_axe","bow"]:await foto("agarre_"+id)
+		figura.set_process(false)
+		figura.animar(.016,Vector3(0,0,-5.5),5.5,true,Vector3.ZERO)
+		var contacto := 0.0
+		for paso in 120:
+			figura._process(1.0/60)
+			for sufijo: String in ["Derecho","Izquierdo"]:
+				var punto: Vector3 = (figura.get_node("Inclinacion/Giro/Torso/Brazo"+sufijo+"/Mano") as Node3D).global_position
+				contacto = maxf(contacto,punto.distance_to(figura.punto_de_agarre(sufijo)))
+		var hombro := figura.esqueleto.to_global(figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("BrazoDerecho")).origin)
+		var palma := figura.punto_de_agarre("Derecho")
+		verificar(hombro.y-palma.y > .25,"brazo bajado durante marcha "+id)
+		verificar(contacto < .015,"equipo conserva agarres en marcha "+id+" error="+str(contacto))
+		figura.animar(.016,Vector3.ZERO,5.5,true,Vector3.ZERO)
+		for paso in 25:figura._process(1.0/60)
+		verificar(is_zero_approx(figura._portado),"recupera postura al detenerse "+id)
+		figura.set_process(true)
 	figura.nadando = true
 	await cuadros()
 	verificar(not arma.visible,"nado conserva y oculta el arma")
@@ -215,3 +236,14 @@ func correr() -> void:
 	await cuadros()
 	print("MESHY_FINAL: ",total," controles; ",fallos.size()," fallos")
 	quit(0 if fallos.is_empty() else 1)
+
+func verificar_escudo(arma: ArmaDelGuerrero,pose: int) -> void:
+	var etiqueta := arma.id+"/"+str(pose)
+	var indice := figura.esqueleto.find_bone("ManoIzquierdo")
+	var reposo := figura.esqueleto.get_bone_rest(indice).basis.get_rotation_quaternion()
+	var cambio := reposo.inverse()*figura.esqueleto.get_bone_pose_rotation(indice)
+	# Aísla la torsión en el eje longitudinal: el contacto de la palma no detecta una muñeca invertida.
+	var torsion := 2*atan2(absf(cambio.y),absf(cambio.w))
+	verificar(torsion < deg_to_rad(70),"muneca sin media vuelta "+etiqueta+" grados="+str(rad_to_deg(torsion)))
+	var maneral := arma.find_child("ManeralEscudo",true,false) as Node3D
+	verificar(maneral != null and maneral.global_position.distance_to(figura.punto_de_agarre("Izquierdo")) < .015,"palma sobre maneral "+etiqueta)

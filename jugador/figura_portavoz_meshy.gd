@@ -8,6 +8,9 @@ var _clip_forzado: StringName = &""
 var _velocidad_clip := 1.0
 var _brazos_del_clip := false
 var _en_suelo := true
+var _portado := 0.0
+var _bases_portado: Dictionary[String,Basis] = {}
+var _polos_portado: Dictionary[String,Vector3] = {}
 
 func _crear_equipo_visible() -> EquipoVisiblePortavoz:
 	return preload("res://jugador/equipo_visible_meshy.gd").new()
@@ -134,6 +137,12 @@ func _process(delta: float) -> void:
 		_rotar("Cola%d"%i,Vector3.UP,sin(_ritmo-i*.55)*perfil.amplitud_cola*(.3+_esfuerzo))
 	var arma := _arma_actual()
 	if arma != null:arma.visible = not nadando
+	var relajado := perfil.portar_equipo_relajado and _rapidez_visual > perfil.umbral_de_marcha and _en_suelo and not nadando and not _brazos_del_clip
+	_portado = move_toward(_portado,1.0 if relajado else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
+	_bases_portado.clear()
+	_polos_portado.clear()
+	if arma != null and _portado > .001 and not nadando and not _brazos_del_clip:
+		_portar_en_marcha(arma)
 	if _brazos_del_clip:
 		if arma != null:arma_desde_animacion(arma)
 	else:
@@ -151,6 +160,44 @@ func _arma_actual() -> ArmaDelGuerrero:
 	for hijo in _torso.get_children():
 		if hijo is ArmaDelGuerrero:return hijo
 	return null
+
+func _base_de_agarre(sufijo: String,arma: Node3D) -> Basis:
+	if _bases_portado.has(sufijo):return _bases_portado[sufijo]
+	var base := super._base_de_agarre(sufijo,arma)
+	# El escudo se sujeta por detrás, con el pulgar opuesto al del arma derecha.
+	if sufijo == "Izquierdo" and arma is ArmaDelGuerrero and arma.con_escudo():
+		base.x = -base.x
+		base.z = -base.z
+	return base
+
+func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
+	arma._aplicar()
+	var originales: Array[Transform3D] = []
+	var destino: Array[Transform3D] = []
+	for sufijo: String in ["Derecho","Izquierdo"]:
+		var brazo := _torso.get_node("Brazo"+sufijo) as Node3D
+		var base := Transform3D(_base_de_agarre(sufijo,arma),(brazo.get_node("Mano") as Node3D).global_position)
+		var mano := esqueleto.global_transform*esqueleto.get_bone_global_pose(_huesos["Mano"+sufijo])
+		mano.origin = mano*centro_agarre
+		originales.append(base)
+		destino.append(base.interpolate_with(mano,_portado))
+		var hombro := esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Brazo"+sufijo]).origin)
+		var codo := esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Antebrazo"+sufijo]).origin)
+		_polos_portado[sufijo] = hombro.direction_to(codo)
+	var eje := _torso.global_basis.orthonormalized()*perfil.eje_de_portado_largo
+	var separacion := perfil.separacion_portado_pesada if arma.pesada() else perfil.separacion_portado_asta
+	var colocadas := arma.portar(destino[0],destino[1],originales[0],originales[1],eje,separacion,perfil.elevacion_portado_largo,_portado)
+	_bases_portado["Derecho"] = colocadas[0].basis.orthonormalized()
+	_bases_portado["Izquierdo"] = colocadas[1].basis.orthonormalized()
+
+func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
+	if not _polos_portado.has(sufijo):
+		super._resolver_brazo(sufijo,objetivo)
+		return
+	var lado := 1.0 if sufijo == "Derecho" else -1.0
+	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,avance_codo)
+	polo = polo.normalized().lerp(_polos_portado[sufijo],_portado)
+	_resolver_cadena(_huesos["Brazo"+sufijo],_huesos["Antebrazo"+sufijo],_huesos["Mano"+sufijo],objetivo,polo,estiramiento_maximo)
 
 ## Durante un corte importado el arma sigue las manos; el IK no sobrescribe sus pistas.
 func arma_desde_animacion(arma: ArmaDelGuerrero) -> bool:

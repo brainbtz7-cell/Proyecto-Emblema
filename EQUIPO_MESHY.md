@@ -13,6 +13,10 @@ Las cuatro apariencias están activas sobre el protagonista Meshy, tanto en expl
 
 Total: 12.894 triángulos adicionales cuando se llevan las cuatro piezas. Cada diseño lleva una textura de color de 2048 × 2048; el par de brazales comparte textura. N1 entregó color, no mapas de normales/PBR independientes; se usan materiales estándar con rugosidad 0,8 y metalicidad 0, ajustables. No se altera el material del cuerpo.
 
+## Corrección posterior del agarre y la marcha · 15/12/2026
+
+Corregida orientación de la muñeca izquierda con escudo; maneral añadido al escudo temporal. Postura de transporte más relajada al caminar con parámetros editables y sin alterar ataques. Verificación ampliada a 106 controles sin ventanas/debugger; revisión visual pendiente del creador. Detalle en [ARMAS_MESHY_PLAN.md](ARMAS_MESHY_PLAN.md); las prendas, recompensas y texturas de este documento no cambian.
+
 ## Procedencia y presupuesto
 
 La biblioteca conectada no contenía armaduras compatibles. El creador eligió cuatro generaciones con Meshy T3 (`meshy-t3-preview`) y textura N1 (`meshy-n1`) 2K, con presupuesto previsto de 84 créditos: cuatro generaciones texturizadas y cuatro ajustes de tamaño. Se hizo una generación y un ajuste por diseño; no hubo regeneraciones, retexturizados ni remallados adicionales de pago. Las correcciones posteriores fueron locales.

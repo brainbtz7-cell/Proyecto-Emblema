@@ -219,6 +219,34 @@ func _apuntar_brazo(brazo: Node3D, mano: Vector3, agarre: Vector3) -> void:
 	brazo.quaternion = Quaternion(mano.normalized(), hacia.normalized())
 	brazo.scale = Vector3.ONE * hacia.length() / mano.length()
 
+## Conserva el acople entre palma y objeto al acompañar una animación de marcha.
+func portar(derecho: Transform3D,izquierdo: Transform3D,base_derecha: Transform3D,base_izquierda: Transform3D,eje_largo: Vector3,separacion_larga: float,elevacion_larga: float,mezcla: float) -> Array[Transform3D]:
+	var anterior := global_transform
+	var secundaria: Node3D = _escudo if con_escudo() else _daga if doble() else null
+	var anterior_secundaria := secundaria.global_transform if is_instance_valid(secundaria) else Transform3D.IDENTITY
+	if id == "bow":
+		global_transform = izquierdo*base_izquierda.affine_inverse()*anterior
+		# En marcha la cuerda permanece suelta: la mano libre no está disparando.
+		if is_instance_valid(arco):arco.punto_de_tiro = Vector3(0,0,.18)
+	elif not con_escudo() and not doble() and id != "whip":
+		# El apoyo sigue sobre el asta/mango; no obliga a extender el otro brazo hacia delante.
+		derecho.origin.y += elevacion_larga*mezcla
+		var eje := anterior.basis.y.normalized().slerp(eje_largo.normalized(),mezcla).normalized()
+		var giro := Basis(Quaternion(anterior.basis.y.normalized(),eje))
+		var cambio := Transform3D(giro,derecho.origin-giro*base_derecha.origin)
+		global_transform = cambio*anterior
+		derecho = cambio*base_derecha
+		izquierdo = cambio*base_izquierda
+		izquierdo.origin = derecho.origin+eje*lerpf(base_derecha.origin.distance_to(base_izquierda.origin),separacion_larga,mezcla)
+	else:
+		var cambio := derecho*base_derecha.affine_inverse()
+		global_transform = cambio*anterior
+	if is_instance_valid(secundaria):
+		secundaria.global_transform = izquierdo*base_izquierda.affine_inverse()*anterior_secundaria
+	(derecha.get_node("Mano") as Node3D).global_position = derecho.origin
+	(izquierda.get_node("Mano") as Node3D).global_position = izquierdo.origin
+	return [derecho,izquierdo]
+
 func eje_de_agarre(sufijo: String) -> Vector3:
 	if doble() and sufijo=="Izquierdo" and is_instance_valid(_daga):return _daga.global_basis.y.normalized()
 	return _escudo.global_basis.y.normalized() if con_escudo() and sufijo == "Izquierdo" and is_instance_valid(_escudo) else global_basis.y.normalized()
@@ -282,6 +310,11 @@ func _construir() -> void:
 		var piezas: Array[MeshInstance3D] = []
 		piezas.append(_bloque("TablaEscudo",Vector3.ZERO,Vector3(.51,.69,.07),Color("674b36")))
 		piezas.append(_bloque("RefuerzoCentral",Vector3(0,0,-.05),Vector3(.08,.65,.035),laton))
+		var maneral := _cilindro("ManeralEscudo",-.09,.18,.024,cuero,.024)
+		maneral.position.z = .12
+		piezas.append(maneral)
+		for lado in [-1,1]:
+			piezas.append(_bloque("SoporteManeral%d"%lado,Vector3(0,lado*.09,.075),Vector3(.045,.04,.09),laton))
 		for lado in [-1,1]:
 			piezas.append(_bloque("Borde%d"%lado,Vector3(lado*.25,0,-.01),Vector3(.035,.70,.08),metal))
 			piezas.append(_bloque("Ribete%d"%lado,Vector3(0,lado*.34,-.01),Vector3(.51,.035,.08),metal))

@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-12-15",
+  "estado": "PROPUESTA_SIN_GENERAR",
+  "creditos_gastados_en_esta_tarea": 0,
+  "saldo_consultado": 1171,
+  "modelos_smart": {
+    "meshy-t2": 5,
+    "meshy-t2.5": 5,
+    "meshy-t3-preview": 10
+  },
+  "texturas": {
+    "meshy-7": {
+      "2k": 10,
+      "4k": 10,
+      "8k": 15
+    },
+    "meshy-n1": {
+      "2k": 10
+    }
+  },
+  "ajuste_tamano": 1,
+  "disenos_unicos": 11,
+  "total_t2_o_t25_2k": 176,
+  "total_t3_2k": 231,
+  "referencias": "Se propondrán con la herramienta de imágenes de la conversación después de elegir el lote; no hay imágenes Meshy adicionales presupuestadas."
+}
