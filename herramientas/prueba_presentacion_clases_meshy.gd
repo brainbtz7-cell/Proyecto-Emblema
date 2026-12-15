@@ -125,6 +125,26 @@ func correr() -> void:
 			figura._process(1.0/60)
 		verificar(contacto() < .015 and is_zero_approx(figura._portado),"recupera reposo tras aterrizar: "+id)
 		verificar(contacto_fisico() < .015,"objeto físico sigue en la palma al parar: "+id+" error="+str(contacto_fisico()))
+		if id in ["greatsword","war_axe"]:
+			arma.colocar(arma.reposo())
+			for paso in 24:figura._process(1.0/60)
+			for sufijo: String in ["Derecho","Izquierdo"]:
+				var brazo := figura.esqueleto.find_bone("Brazo"+sufijo)
+				var codo := figura.esqueleto.find_bone("Antebrazo"+sufijo)
+				var hombro := figura.esqueleto.to_global(figura.esqueleto.get_bone_global_pose(brazo).origin)
+				var codo_mundo := figura.esqueleto.to_global(figura.esqueleto.get_bone_global_pose(codo).origin)
+				var palma := figura.punto_de_agarre(sufijo)
+				var enlace := figura.esqueleto.to_global(figura._reposos[brazo].origin)
+				verificar(hombro.y < enlace.y-.01,"hombro baja respecto de la pose T: "+id+"/"+sufijo)
+				verificar(codo_mundo.y < hombro.y-.12 and palma.y < hombro.y-.25,
+					"codo y mano bajos en reposo: "+id+"/"+sufijo)
+				var sobre_mango := arma.to_local(palma)
+				verificar(Vector2(sobre_mango.x,sobre_mango.z).length() < .015 and sobre_mango.y >= -.01 and sobre_mango.y <= .27,
+					"palma dentro del mango y bajo la guarda: "+id+"/"+sufijo)
+			var mano_d := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("ManoDerecho"))
+			var mano_i := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("ManoIzquierdo"))
+			verificar(mano_d.basis.x.normalized().dot(mano_i.basis.x.normalized()) < -.9,
+				"manos opuestas alrededor del mango pesado: "+id)
 		var maximo_pose := 1.0
 		for pose: int in ArmaDelGuerrero.EMPUNADURAS.keys():
 			arma.colocar(pose)

@@ -102,6 +102,9 @@ func correr() -> void:
 		arma.colocar(arma.reposo())
 		await create_timer(.35).timeout
 		await foto(id+"_reposo")
+		if id in ["greatsword","war_axe"]:
+			await foto(id+"_reposo_lateral",Vector3(4.5,1.6,-1.7))
+			await foto(id+"_reposo_espalda",Vector3(-2.7,1.9,4.5))
 		arma.colocar(p.GUARDIA,.16)
 		await create_timer(.20).timeout
 		medir_extension()
@@ -111,7 +114,7 @@ func correr() -> void:
 			await create_timer(.20).timeout
 			medir_extension()
 			await foto(id+"_estocada",Vector3(4,1.9,-2.4))
-		if id in ["war_spear","mace_shield","bow"]:
+		if id in ["war_spear","mace_shield","bow","greatsword","war_axe"]:
 			arma.colocar(arma.reposo())
 			figura.animar(.016,Vector3(0,0,-5.5),5.5,true,Vector3.ZERO)
 			await create_timer(.45).timeout

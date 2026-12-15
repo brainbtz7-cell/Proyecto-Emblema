@@ -1,6 +1,16 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Bárbaro con reposo bajo · corrección posterior del 15/12/2026
+
+La captura del creador mostró que el reposo seguía pareciendo una guardia alta. El reposo generado copiaba las rotaciones de clavícula de la pose de enlace T; además los objetivos PESADA mantenían manos/codos altos y separaban las manos del mandoble unos 30 cm, llevando el apoyo hacia la guarda. No era necesario regenerar el modelo.
+
+Se relajan las clavículas 10° en la animación neutral generada, sin editar huesos de enlace, GLB ni clips fuente. El Bárbaro usa objetivos de reposo propios a la altura de la cintura y un polo de codo bajo; mano izquierda con orientación opuesta sobre el mango. Separaciones editables de 18 cm para mandoble y 26 cm para hacha en reposo. Marcha pesada con elevación de sólo 2 cm y apoyo de 18 cm; guardia, cortes nativos y momentos de impacto conservados. El polo bajo se desactiva en aire/nado y se mezcla al cambiar de estado.
+
+Parámetros en `PerfilAnimacionesMeshy`: `descenso_hombros_reposo`, `mano_pesada_reposo`, `eje_pesada_reposo`, separaciones, `polo_pesada_reposo` y `elevacion_portado_pesada`. La relajación de clavículas pertenece al reposo neutral compartido; los objetivos y el polo nuevos sólo al mandoble/hacha del actor Meshy. El Muro y las figuras anteriores conservan sus agarres específicos.
+
+Banco gráfico del mandoble/hacha inspeccionado desde frente, lado y espalda, incluyendo marcha, con el permiso gráfico del chequeo en curso. Capturas en `Codex/Revisiones/Barbaro_Reposo_20261215/`; muestra vigente del mandoble en `MandobleFinal/`. Verificación final: 106 + 141 controles aprobados, sin errores de script observados; aviso del almacén de certificados de Windows documentado. Las nuevas comprobaciones exigen hombros más bajos que en T, codos/manos bajos, palmas sobre el mango y debajo de la guarda, y orientaciones de mano opuestas. Se conservan contacto en carrera, saltos/nado y un impacto/retorno de los cortes. No se añaden articulaciones de dedos: su cierre alrededor del mango sigue pendiente del rig.
+
 ## Revisión gráfica autorizada · 15/12/2026
 
 Con permiso expreso del creador se inspeccionó el modelo/equipo real en un banco gráfico aislado. Las poses procedurales ahora aproximan ambos agarres al cuerpo antes del IK: la muestra de estocada pasó de extensión 1,482 a 1,071 aprox. sin soltar el arma. Escudo/arco verticales al caminar; maza/hojas hacia abajo, vara/látigo hacia arriba; asta inclinada hacia fuera de la cresta. Ejes y margen anatómico (1,08) editables en `PerfilAnimacionesMeshy`. 106 + 127 controles finales aprobados, sin errores de script observados; aviso de certificados del anfitrión. [Informe, capturas y límites](AUDITORIA_PROTAGONISTA_20261215.md). No cambian mallas, física o reglas. Dedos, clips específicos y pies en desniveles siguen pendientes; no extrapolar el permiso a ventanas futuras.

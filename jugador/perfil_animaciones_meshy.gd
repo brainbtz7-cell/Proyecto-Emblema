@@ -2,9 +2,21 @@ class_name PerfilAnimacionesMeshy
 extends Resource
 ## Selección y ritmo visual del paquete del creador; no modifica estadísticas ni turnos.
 @export var reposo: StringName = &"Reposo_neutro"
-## El paquete no trae un reposo neutral: se usa su reposo de rig con ambos pies apoyados y respiración leve.
+## Reposo generado desde el rig: pies apoyados, clavículas relajadas y respiración leve.
 @export var periodo_respiracion := 3.6
 @export var amplitud_respiracion := .008
+## Descenso de clavículas en el reposo generado, en grados; no cambia la pose de enlace del modelo.
+@export_range(0,20,.5) var descenso_hombros_reposo := 10.0
+## Mano principal baja del Bárbaro, relativa al montaje Torso; la guardia conserva su pose propia.
+@export var mano_pesada_reposo := Vector3(.20,-.17,-.24)
+## Dirección del mango al sostener el arma pesada baja delante del cuerpo.
+@export var eje_pesada_reposo := Vector3(-.35,.84,-.41)
+## Ambas manos quedan dentro del mango del mandoble y por debajo de su guarda.
+@export var separacion_reposo_mandoble := .18
+## El asta del hacha admite un apoyo algo más separado.
+@export var separacion_reposo_hacha := .26
+## Codos más bajos y próximos al cuerpo en reposo; X se refleja según el brazo.
+@export var polo_pesada_reposo := Vector3(.18,-.90,.10)
 @export var caminar: StringName = &"Walking"
 @export var correr: StringName = &"Running"
 @export var muerte: StringName = &"Dead"
@@ -28,9 +40,11 @@ extends Resource
 @export_range(1.0,1.3,.01) var extension_de_agarres := 1.08
 ## Levanta ligeramente el mango pesado respecto de la mano libre del clip de marcha.
 @export var elevacion_portado_largo := .20
+## El Bárbaro lleva el mango a la altura de la mano de marcha, sin subirlo hasta el pecho.
+@export var elevacion_portado_pesada := .02
 ## Separación entre manos en marcha para asta y para mango de arma pesada.
 @export var separacion_portado_asta := .34
-@export var separacion_portado_pesada := .22
+@export var separacion_portado_pesada := .18
 ## Clips de corte; la lanza y el tridente conservan su estocada procedural.
 @export var corte_hacha: StringName = &"Attack"
 @export var corte_mandoble: StringName = &"Charged_Slash"

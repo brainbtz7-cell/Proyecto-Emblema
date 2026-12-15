@@ -11,6 +11,7 @@ var _en_suelo := true
 var _portado := 0.0
 var _bases_portado: Dictionary[String,Basis] = {}
 var _polos_portado: Dictionary[String,Vector3] = {}
+var _reposo_pesado := 0.0
 
 func _crear_equipo_visible() -> EquipoVisiblePortavoz:
 	return preload("res://jugador/equipo_visible_meshy.gd").new()
@@ -88,6 +89,14 @@ func _crear_reposo_neutro() -> void:
 		elif tipo == Animation.TYPE_ROTATION_3D:valor = base.basis.get_rotation_quaternion()
 		elif tipo == Animation.TYPE_SCALE_3D:valor = base.basis.get_scale()
 		else:continue
+		if tipo == Animation.TYPE_ROTATION_3D and str(esqueleto.get_bone_name(indice)).begins_with("Clavicula"):
+			var sufijo := "Derecho" if str(esqueleto.get_bone_name(indice)).ends_with("Derecho") else "Izquierdo"
+			var direccion := (_reposos[_huesos["Brazo"+sufijo]].origin-_reposos[indice].origin).normalized()
+			var abajo := esqueleto.global_basis.inverse()*Vector3.DOWN
+			var eje := direccion.cross(abajo).normalized()
+			var global_relajado := Basis(Quaternion(eje,deg_to_rad(perfil.descenso_hombros_reposo)))*_reposos[indice].basis.orthonormalized()
+			var padre := esqueleto.get_bone_parent(indice)
+			valor = (_reposos[padre].basis.orthonormalized().inverse()*global_relajado).get_rotation_quaternion()
 		for llave in range(reposo.track_get_key_count(pista)-1,-1,-1):reposo.track_remove_key(pista,llave)
 		reposo.track_insert_key(pista,0,valor)
 		if tipo == Animation.TYPE_ROTATION_3D and str(reposo.track_get_path(pista)).ends_with(":Columna"):
@@ -137,6 +146,9 @@ func _process(delta: float) -> void:
 		_rotar("Cola%d"%i,Vector3.UP,sin(_ritmo-i*.55)*perfil.amplitud_cola*(.3+_esfuerzo))
 	var arma := _arma_actual()
 	if arma != null:arma.visible = not nadando
+	var baja := arma != null and arma.id in ["greatsword","war_axe"] and arma.pose_actual == ArmaDelGuerrero.Postura.PESADA and not _brazos_del_clip and not nadando and _en_suelo
+	# El retrato se posa con delta cero y después se congela: necesita la pose final.
+	_reposo_pesado = (1.0 if baja else 0.0) if is_zero_approx(delta) else move_toward(_reposo_pesado,1.0 if baja else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
 	var relajado := perfil.portar_equipo_relajado and _rapidez_visual > perfil.umbral_de_marcha and _en_suelo and not nadando and not _brazos_del_clip
 	_portado = move_toward(_portado,1.0 if relajado else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
 	_bases_portado.clear()
@@ -168,11 +180,15 @@ func _arma_actual() -> ArmaDelGuerrero:
 func _base_de_agarre(sufijo: String,arma: Node3D) -> Basis:
 	if _bases_portado.has(sufijo):return _bases_portado[sufijo]
 	var base := super._base_de_agarre(sufijo,arma)
-	# El escudo se sujeta por detrás, con el pulgar opuesto al del arma derecha.
-	if sufijo == "Izquierdo" and arma is ArmaDelGuerrero and arma.con_escudo():
+	# Pulgares opuestos al sujetar el escudo por detrás o apoyar la segunda mano sobre el mango pesado.
+	if sufijo == "Izquierdo" and arma is ArmaDelGuerrero and (arma.con_escudo() or arma.id in ["greatsword","war_axe"] and not _brazos_del_clip):
 		base.x = -base.x
 		base.z = -base.z
 	return base
+
+func agarres_pesados_en_reposo(id_arma: String) -> Array[Vector3]:
+	var separacion := perfil.separacion_reposo_hacha if id_arma == "war_axe" else perfil.separacion_reposo_mandoble
+	return [perfil.mano_pesada_reposo,perfil.mano_pesada_reposo+perfil.eje_pesada_reposo.normalized()*separacion]
 
 func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
 	arma._aplicar()
@@ -191,7 +207,8 @@ func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
 	var eje := _torso.global_basis.orthonormalized()*perfil.eje_de_portado_largo
 	var separacion := perfil.separacion_portado_pesada if arma.pesada() else perfil.separacion_portado_asta
 	var base := _torso.global_basis.orthonormalized()
-	var colocadas := arma.portar(destino[0],destino[1],originales[0],originales[1],eje,separacion,perfil.elevacion_portado_largo,_portado,base*perfil.eje_de_portado_corto,base*perfil.eje_de_portado_hoja)
+	var elevacion := perfil.elevacion_portado_pesada if arma.id in ["greatsword","war_axe"] else perfil.elevacion_portado_largo
+	var colocadas := arma.portar(destino[0],destino[1],originales[0],originales[1],eje,separacion,elevacion,_portado,base*perfil.eje_de_portado_corto,base*perfil.eje_de_portado_hoja)
 	_bases_portado["Derecho"] = colocadas[0].basis.orthonormalized()
 	_bases_portado["Izquierdo"] = colocadas[1].basis.orthonormalized()
 
@@ -226,12 +243,14 @@ func _aproximar_agarres(arma: ArmaDelGuerrero) -> void:
 	for palma in palmas:palma.global_position += traslado
 
 func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
-	if not _polos_portado.has(sufijo):
+	if not _polos_portado.has(sufijo) and is_zero_approx(_reposo_pesado):
 		super._resolver_brazo(sufijo,objetivo)
 		return
 	var lado := 1.0 if sufijo == "Derecho" else -1.0
 	var polo := _giro.global_basis.orthonormalized()*Vector3(lado*apertura_codo,-.30,avance_codo)
-	polo = polo.normalized().lerp(_polos_portado[sufijo],_portado)
+	var bajo := _giro.global_basis.orthonormalized()*Vector3(lado*perfil.polo_pesada_reposo.x,perfil.polo_pesada_reposo.y,perfil.polo_pesada_reposo.z)
+	polo = polo.normalized().lerp(bajo.normalized(),_reposo_pesado)
+	if _polos_portado.has(sufijo):polo = polo.normalized().lerp(_polos_portado[sufijo],_portado)
 	_resolver_cadena(_huesos["Brazo"+sufijo],_huesos["Antebrazo"+sufijo],_huesos["Mano"+sufijo],objetivo,polo,estiramiento_maximo)
 
 ## Durante un corte importado el arma sigue las manos; el IK no sobrescribe sus pistas.

@@ -59,6 +59,7 @@ var _daga: Node3D
 var latigo: LatigoDelDomador
 var arco: Node3D
 var _figura: FiguraKlaimyr
+var pose_actual := Postura.REPOSO
 
 func _ready() -> void:
 	if doble() and _daga==null:_daga=get_node_or_null("DagaIzquierda") as Node3D
@@ -113,6 +114,11 @@ func _process(_delta: float) -> void:
 	_aplicar()
 
 func colocar(pose: Postura, segundos := 0.0) -> void:
+	pose_actual = pose
+	if pose == Postura.PESADA and id in ["greatsword","war_axe"] and is_instance_valid(_figura) and _figura.has_method("agarres_pesados_en_reposo"):
+		var bajos: Array[Vector3] = _figura.call("agarres_pesados_en_reposo",id)
+		_colocar_agarres(bajos[0],bajos[1],Vector3.ZERO,segundos)
+		return
 	if id=="bow":
 		var mano_arco:=Vector3(-.26,.24,-.36)
 		var mano_cuerda:=Vector3(.23,.16,-.16)

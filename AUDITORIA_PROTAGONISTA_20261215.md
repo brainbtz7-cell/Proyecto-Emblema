@@ -2,6 +2,14 @@
 
 Chequeo de la implementación real de Godot 4.7.2. El creador generará los modelos 3D después; este pase no solicita generaciones, descargas, compras ni créditos Meshy. Las láminas aprobadas se conservan como referencia.
 
+## Corrección del reposo del Bárbaro tras captura del creador
+
+La corrección anatómica anterior resolvía longitudes/contacto, pero no el reposo alto del mandoble. Se mantenían las clavículas de la pose T en el neutral y objetivos de manos de una guardia pesada. Se corrigió el neutral con descenso de clavículas de 10°, sin tocar la pose de enlace, y se añadieron objetivos de reposo bajos, codos hacia abajo y apoyo de segunda mano dentro del mango. Mandoble: separación de palmas de 18 cm; hacha: 26 cm. La mano izquierda queda orientada al lado opuesto del mango. El transporte en marcha pesada ya no añade los 20 cm de elevación de las astas: usa 2 cm y apoyo de 18 cm. Todo es editable.
+
+No es necesario volver a generar el cuerpo por haber partido de pose T: lo corregido es cómo se construye la animación neutral y se eligen los agarres. El descenso de clavículas se aplica al reposo neutral compartido; los objetivos bajos y codos específicos sólo al Bárbaro Meshy. Los clips nativos de hacha/mandoble no se editaron. El polo de reposo no se impone al nadar o estar en el aire. El rig todavía no permite cerrar todos los dedos sobre el mango; no se declara resuelto ese límite con una rotación de muñeca.
+
+Revisión gráfica aislada autorizada en continuidad del chequeo: mandoble y hacha desde frente/lado/espalda, y su marcha. Muestras en `Codex/Revisiones/Barbaro_Reposo_20261215/`, con `MandobleFinal` como comparación vigente. Ambas ejecuciones terminaron. **106 + 141 controles finales aprobados**; se agregan pruebas de hombros bajos respecto de T, codos/manos bajos y colocación de ambas palmas dentro del mango, bajo la guarda y con orientación opuesta. Sin errores de script observados; persiste el mensaje de certificados del anfitrión. Detalle de parámetros en [MODELO_MESHY_KLAIMYR.md](MODELO_MESHY_KLAIMYR.md).
+
 ## Revisión gráfica posterior autorizada
 
 El creador autorizó expresamente usar el debugger en vivo para continuar este chequeo. Se ejecutó el motor con ventana y Vulkan/Forward+ sobre el modelo real, con perfil temporal, audio Dummy y límite de 60 FPS. No se abrió la partida habitual ni se modificó la regla general de pedir permiso para futuras revisiones gráficas. La herramienta de control de ventanas no pudo inicializarse; la observación se hizo mediante capturas del propio motor durante las ejecuciones gráficas, sin afirmar una inspección del panel Debugger del editor.
