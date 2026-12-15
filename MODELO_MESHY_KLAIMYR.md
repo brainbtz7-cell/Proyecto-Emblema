@@ -15,6 +15,8 @@ Se importó únicamente este GLB/texturas en un proyecto temporal, conservando l
 
 Verificación final: **106 + 141 + 61 = 308 controles aprobados**, sin errores de script observados. Persiste el mensaje del almacén de certificados de Windows. El nuevo `prueba_dedos_meshy.gd` verifica deformaciones localizadas reales, cierre/liberación por objeto, ancho de palma sobre mango, independencia de copias y agarre/dirección/impacto único de ambos cortes nativos. Los controles de la auditoría inferior se conservan como antecedentes.
 
+Pendiente visual observado y separado del cierre: el extremo del hacha puede atravesar el suelo al terminar el descenso de su clip original. No se cambió esa trayectoria para ocultar el problema; requiere ajustar la presentación del corte y su altura/contacto. Los controles de dedos no certifican esa trayectoria como terminada.
+
 ## Bárbaro con reposo bajo · corrección posterior del 15/12/2026
 
 La captura del creador mostró que el reposo seguía pareciendo una guardia alta. El reposo generado copiaba las rotaciones de clavícula de la pose de enlace T; además los objetivos PESADA mantenían manos/codos altos y separaban las manos del mandoble unos 30 cm, llevando el apoyo hacia la guarda. No era necesario regenerar el modelo.
