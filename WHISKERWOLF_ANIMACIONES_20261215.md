@@ -27,9 +27,21 @@ Se comprobaron 3.988 posiciones temporales de las acciones corregidas por archiv
 
 El muestreador lineal se contrastó con el modificador completo de piel de Blender; el error observado fue inferior a una micra. La malla mantiene 99.575 vértices y 100.358 caras; el esqueleto, 35 huesos. Los hashes de vértices, topología, pesos y enlace coinciden. Las curvas de caminar y nadar son idénticas en el `.blend`; sus trayectorias reimportadas del FBX difieren menos de una micra de las originales. Sus alturas no se evalúan como errores de apoyo: se preservan como pidió el creador.
 
-GLB: comprobados estructura, seis animaciones, duraciones e imágenes embebidas. No se hizo una importación global de Godot ni una simulación de la aventura. Los originales de alta resolución se conservan; una futura optimización para el juego debe tratarse por separado.
+GLB: comprobados estructura, seis animaciones, duraciones e imágenes embebidas. Los originales de alta resolución se conservan; una futura optimización para el juego debe tratarse por separado.
 
-**Revisión visual en movimiento pendiente.** No se abrió juego, editor, debugger o visor, ni se hicieron capturas o renders. Las verificaciones y exportaciones se ejecutaron sin ventanas, con recursos limitados.
+**Revisión visual en movimiento completada con autorización expresa.** Se ejecutó un visor gráfico aislado en Godot 4.7.2, comparando las animaciones originales y corregidas sobre dos copias de la misma geometría. Se revisaron carrera y tres ataques a velocidad reducida, incluidos despegue, contacto y recuperación, desde tres cuartos y con capturas laterales bajas. No se observaron patas atravesando el plano en la versión corregida. Caminar y nado mantienen sus poses originales; el cuerpo continúa sumergido al nadar. Se grabó una comparación de 24,9 segundos y se inspeccionaron secuencias de sus contactos. No se utilizó el panel Debugger del editor ni la partida habitual. El visor terminó y sus procesos quedaron cerrados.
+
+El chequeo adicional del motor, a 120 muestras temporales por segundo sobre una selección de vértices de las patas, pasa las seis acciones. Mínimos corregidos de carrera/ataques: entre 4,14 y 5,25 mm sobre el plano. La diferencia máxima de posición de articulaciones para caminar/nado es inferior a una micra. Caminar se muestra con el piso a -0,09 m para respetar su apoyo original; no se corrigió su altura. El agua del visor está a 0 m y permite comparar el hundimiento, sin redefinir el nado.
+
+La prueba es sobre un plano, sin cambios de animación entre acciones ni locomoción sobre desniveles. No verifica todavía el controlador del compañero dentro de la aventura. No aparecieron errores de script; Godot informa el aviso conocido del almacén de certificados de Windows.
+
+## Importación necesaria en Godot
+
+**Conservar `animation/fps=240` al importar este GLB.** El valor predeterminado de 30 vuelve a muestrear las curvas y pierde parte de las correcciones intermedias: en este motor se reprodujeron penetraciones de hasta unos 38 mm con ese ajuste. Cambiarlo a 240 en el visor y reimportar únicamente los dos GLB resolvió esas penetraciones. No cambia la velocidad de las animaciones ni exige ejecutar el juego a 240 FPS.
+
+En Godot: seleccionar el GLB → pestaña **Importar** → **Animation / FPS: 240** → **Reimportar**. El visor aislado ya conserva ese ajuste en ambos archivos `.glb.import`. No copiar sus rutas de caché o UID a otro proyecto; aplicar allí el mismo valor cuando se integre el modelo. La entrega incluye `Importacion_Godot.txt` con estas instrucciones.
+
+Video: `Codex/Entregas/Whiskerwolf_Corregido_20261215/Revision_animaciones.mp4`. Proyecto del visor, capturas y registros: `Codex/Revisiones/Whiskerwolf_Visual_20261215`. Evidencia versionada: `arte_fuente/companero_whiskerwolf_20261215/revision_visual_godot.json`. Los FBX/GLB/Blender entregados no se reescribieron en esta revisión. No se importó globalmente el proyecto principal ni se integró todavía el compañero a la aventura.
 
 ## Ajustes y reproducción
 

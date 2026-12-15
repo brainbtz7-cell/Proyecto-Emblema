@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-12-15",
+  "motor": "Godot 4.7.2 stable",
+  "autorizacion": "El creador autoriza abrir debugger para revisar visualmente patas en movimiento, conservando caminar y nado.",
+  "metodo": "Ventana aislada de Godot, dos copias de geometria corregida con animaciones fuente/corregidas. Sin panel Debugger del editor.",
+  "perfil": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Whiskerwolf_Visual_20261215\\PerfilPrueba",
+  "integracion_juego": false,
+  "importacion": {
+    "animation/fps": 240,
+    "predeterminado_30_descarta_correcciones": true,
+    "aplicado_en": "Ambos GLB del visor aislado"
+  },
+  "comprobacion_motor": {
+    "frecuencia_temporal_hz": 120,
+    "geometria": "Seleccion parcial de vertices de apoyo; uno cada ocho candidatos, no malla completa.",
+    "acciones": {
+      "dog_run": {
+        "corregido": 0.00525431808712663,
+        "diferencia_pose": 0.0,
+        "duracion": 0.370833337306976,
+        "original": -0.0621267090402552,
+        "valida": true
+      },
+      "dog_walk": {
+        "corregido": -0.0873758963893309,
+        "diferencia_pose": 1.60663262249727e-07,
+        "duracion": 0.670833349227905,
+        "original": -0.0873758218823858,
+        "valida": true
+      },
+      "horse_Swim_Forward": {
+        "corregido": -0.775463146712264,
+        "diferencia_pose": 3.79614220946678e-07,
+        "duracion": 1.60416662693024,
+        "original": -0.775463027501154,
+        "valida": true
+      },
+      "leopard_skill2": {
+        "corregido": 0.0048924298035094,
+        "diferencia_pose": 0.0,
+        "duracion": 3.33750009536743,
+        "original": -0.146950322139699,
+        "valida": true
+      },
+      "leopard_skill_feipu": {
+        "corregido": 0.00480709947600757,
+        "diferencia_pose": 0.0,
+        "duracion": 1.10416662693024,
+        "original": -0.129067869498796,
+        "valida": true
+      },
+      "leopard_skill_shuaiwei": {
+        "corregido": 0.00413715313124596,
+        "diferencia_pose": 0.0,
+        "duracion": 3.50416660308838,
+        "original": -0.136892310552457,
+        "valida": true
+      }
+    }
+  },
+  "video": {
+    "ruta": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Whiskerwolf_Corregido_20261215\\Revision_animaciones.mp4",
+    "segundos": 24.9,
+    "fps": 30,
+    "velocidad_reproduccion": 0.5,
+    "resolucion": [
+      1280,
+      720
+    ],
+    "sha256": "d1e114da515060870d5f88bd71f6fa310f706ab8d2bc3aa84c1ef99723b092f3"
+  },
+  "revision_visual": "Sin penetraciones observadas de patas en carrera y tres ataques sobre plano. Despegue/contacto/recuperacion inspeccionados por secuencias. Caminar y nado conservados; nado sumergido intencional.",
+  "angulos": "Tres cuartos en video final; capturas de pasada lateral baja en registro previo.",
+  "limites": [
+    "Plano de apoyo, no terrenos irregulares",
+    "No prueba mezcla entre clips ni controlador de aventura",
+    "Caminar se compara con piso -0.09 m; no se modifica el clip",
+    "Agua a 0 m, hundimiento original intacto"
+  ],
+  "errores_script_observados": 0,
+  "aviso_entorno": "Failed to read the root certificate store",
+  "procesos_revision_cerrados": true,
+  "creditos_meshy": 0
+}

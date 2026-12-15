@@ -37,9 +37,10 @@
     "leopard_skill_feipu": 1.1,
     "leopard_skill_shuaiwei": 3.5
   },
-  "glb_validacion": "Estructura, seis clips, duraciones e imágenes embebidas; no se hizo importación al juego ni revisión visual.",
+  "glb_validacion": "Seis clips importados en visor aislado Godot 4.7.2 a animation/fps=240; revision visual y comprobacion numerica del motor completadas. Sin integrar al juego.",
   "creditos_meshy": 0,
   "ventanas_abiertas": false,
-  "revision_visual": "PENDIENTE",
-  "integracion_juego": "PAQUETE_PREPARADO_PARA_REVISION"
+  "revision_visual": "COMPLETADA_EN_VISOR_AISLADO_CON_AUTORIZACION",
+  "integracion_juego": "PAQUETE_REVISADO_SIN_INTEGRAR",
+  "evidencia_revision_visual": "revision_visual_godot.json"
 }
