@@ -1,0 +1,105 @@
+extends CharacterBody3D
+## Sigue los puntos que ya transitó el jugador. No bloquea, recibe daño ni interactúa.
+const FIGURA := preload("res://fauna/companeros/figura_whiskerwolf.gd")
+## Separación en tierra firme; no altera la velocidad del protagonista.
+@export var distancia_de_seguimiento := 1.65
+## Separación máxima antes de reunirse después de un cambio de escenario.
+@export var distancia_de_reencuentro := 12.0
+## Máxima velocidad de alcance; selecciona carrera sin acelerar su clip.
+@export var velocidad_maxima := 8.5
+## Cantos pequeños que puede superar siguiendo al jugador.
+@export var altura_de_escalon := .32
+var jugador: CharacterBody3D
+var figura: Node3D
+var recorrido: Array[Vector3] = []
+var ultima_posicion := Vector3.ZERO
+var nadando := false
+var _atasco := 0.0
+
+func _ready() -> void:
+	jugador = get_parent() as CharacterBody3D
+	top_level = true
+	collision_layer = 0
+	collision_mask = Suelo.CAPA_DEL_MUNDO
+	floor_snap_length = .4
+	var colision := CollisionShape3D.new()
+	var forma := CapsuleShape3D.new()
+	forma.radius = .22
+	forma.height = .70
+	colision.shape = forma
+	colision.position.y = .37
+	add_child(colision)
+	figura = FIGURA.new()
+	figura.name = "Whiskerwolf"
+	add_child(figura)
+	add_to_group("acompanantes_domador")
+	reunirse()
+
+func reunirse() -> void:
+	global_position = jugador.global_position
+	var agua: float = jugador._superficie_agua()
+	if jugador.nadando and is_finite(agua) and global_position.y<agua+.15:global_position.y = agua
+	ultima_posicion = jugador.global_position
+	recorrido.clear()
+	velocity = Vector3.ZERO
+	_atasco = 0.0
+	reset_physics_interpolation()
+
+func _physics_process(delta: float) -> void:
+	visible = jugador.visible and not Interfaz.combate.visible and not Interfaz.en_travesia and not Interfaz._en_menu_principal
+	if not visible:return
+	if ultima_posicion.distance_to(jugador.global_position)>distancia_de_reencuentro or global_position.distance_to(jugador.global_position)>distancia_de_reencuentro:
+		reunirse()
+	if ultima_posicion.distance_to(jugador.global_position)>.35:
+		recorrido.append(jugador.global_position)
+		ultima_posicion = jugador.global_position
+		if recorrido.size()>80:recorrido.pop_front()
+	var distancia := Vector2(global_position.x-jugador.global_position.x,global_position.z-jugador.global_position.z).length()
+	var direccion := Vector3.ZERO
+	while recorrido.size()>1 and Vector2(recorrido[0].x-global_position.x,recorrido[0].z-global_position.z).length()<.25:recorrido.pop_front()
+	if not Interfaz.ocupada() and not recorrido.is_empty() and (distancia>distancia_de_seguimiento or recorrido.size()>5):
+		direccion = recorrido[0]-global_position
+		direccion.y = 0.0
+		direccion = direccion.normalized()
+	var nivel: float = jugador._superficie_agua()
+	var fondo := -INF
+	if is_finite(nivel):
+		var consulta := PhysicsRayQueryParameters3D.create(Vector3(global_position.x,maxf(nivel+.1,global_position.y+.15),global_position.z),global_position-Vector3.UP*100,Suelo.CAPA_DEL_MUNDO)
+		consulta.exclude = [get_rid(),jugador.get_rid()]
+		var apoyo := get_world_3d().direct_space_state.intersect_ray(consulta)
+		if not apoyo.is_empty():fondo = float(apoyo.position.y)
+	var estaba_nadando := nadando
+	nadando = is_finite(nivel) and is_finite(fondo) and nivel-fondo>(.40 if nadando else .60) and global_position.y<nivel+.15
+	if nadando and not estaba_nadando:
+		global_position.y = nivel
+		velocity.y = 0.0
+	var rapidez := minf(velocidad_maxima,jugador.velocidad+(2.5 if distancia>3.0 else 0.0))
+	if nadando:rapidez = jugador.velocidad_de_nado+.4
+	velocity.x = direccion.x*rapidez
+	velocity.z = direccion.z*rapidez
+	# El clip de nado ya sumerge el cuerpo: su origen se coloca en la superficie.
+	velocity.y = clampf((nivel-global_position.y)*8,-3,4) if nadando else maxf(-15.0,velocity.y-22.0*delta)
+	if is_on_floor() and not nadando:_subir_canto(direccion*rapidez*delta)
+	var antes := global_position
+	move_and_slide()
+	if direccion.length_squared()>.01:
+		rotation.y = lerp_angle(rotation.y,atan2(-direccion.x,-direccion.z),1.0-exp(-10.0*delta))
+		_atasco = _atasco+delta if global_position.distance_to(antes)<.01 else 0.0
+		if _atasco>3.0 and distancia>5.0:reunirse()
+	else:_atasco = 0.0
+	figura.locomocion(Vector2(velocity.x,velocity.z).length(),nadando)
+
+func _subir_canto(movimiento: Vector3) -> void:
+	if movimiento.length_squared()<.00001 or not test_move(global_transform,movimiento):return
+	var elevado := global_transform
+	if test_move(elevado,Vector3.UP*altura_de_escalon):return
+	elevado.origin.y += altura_de_escalon
+	var avance := movimiento.normalized()*maxf(.18,movimiento.length())
+	if test_move(elevado,avance):return
+	elevado.origin += avance
+	var apoyo := KinematicCollision3D.new()
+	if not test_move(elevado,Vector3.DOWN*(altura_de_escalon+.05),apoyo) or apoyo.get_normal().y<.7:return
+	var subida := altura_de_escalon+apoyo.get_travel().y
+	if subida>.015 and subida<=altura_de_escalon:
+		global_position.y += subida+.002
+		velocity.y = 0.0

@@ -12,12 +12,15 @@ extends SubViewportContainer
 @export var apertura := 38.0
 ## Alcance del decorado copiado, en metros.
 @export var radio_de_entorno := 70.0
+## Sitio del compañero junto al Domador, sin ocupar la casilla del protagonista.
+@export var desplazamiento_companero := Vector3(-1.2,0,-.3)
 
 var vista: SubViewport
 var camara: Camera3D
 var escenario: Node3D
 var modelo_propio: Node3D
 var modelo_rival: Node3D
+var companero_domador: Node3D
 var arma_propia: ArmaDelGuerrero
 var marca: MeshInstance3D
 var entorno: EntornoDeCombate
@@ -95,6 +98,13 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	modelo_rival.rotation = Vector3.ZERO
 	modelo_propio.look_at(Vector3(puntos[1].x, puntos[0].y, puntos[1].z))
 	modelo_rival.look_at(Vector3(puntos[0].x, puntos[1].y, puntos[0].z))
+	if arma=="whip":
+		companero_domador = load("res://fauna/companeros/figura_whiskerwolf.gd").new()
+		companero_domador.name = "WhiskerwolfEnCombate"
+		escenario.add_child(companero_domador)
+		companero_domador.position = puntos[0]+desplazamiento_companero
+		companero_domador.position.y = entorno.altura(companero_domador.position.x,companero_domador.position.z,puntos[0].y)
+		companero_domador.look_at(Vector3(puntos[1].x,companero_domador.position.y,puntos[1].z))
 	camara.position = centro + camara_del_encuentro
 	camara.position.y = maxf(camara.position.y, entorno.altura(camara.position.x, camara.position.z, centro.y) + 3)
 	camara.look_at(Vector3(centro.x, (puntos[0].y + puntos[1].y) * .5, centro.z) + mira_del_encuentro)
@@ -114,13 +124,14 @@ func limpiar() -> void:
 	_camara_origen = null
 	if is_instance_valid(marca):
 		marca.visible = false
-	for modelo in [modelo_propio, modelo_rival]:
+	for modelo in [modelo_propio, modelo_rival, companero_domador]:
 		if is_instance_valid(modelo):
 			modelo.get_parent().remove_child(modelo)
 			modelo.queue_free()
 	arma_propia = null
 	modelo_propio = null
 	modelo_rival = null
+	companero_domador = null
 	if is_instance_valid(entorno):
 		entorno.limpiar()
 

@@ -41,6 +41,17 @@
   "creditos_meshy": 0,
   "ventanas_abiertas": false,
   "revision_visual": "COMPLETADA_EN_VISOR_AISLADO_CON_AUTORIZACION",
-  "integracion_juego": "PAQUETE_REVISADO_SIN_INTEGRAR",
-  "evidencia_revision_visual": "revision_visual_godot.json"
+  "integracion_juego": "INTEGRADO_DOMADOR_EXPLORACION_Y_COMBATE",
+  "evidencia_revision_visual": "revision_visual_godot.json",
+  "integracion_actual": {
+    "modelo": "res://fauna/companeros/whiskerwolf/whiskerwolf.glb",
+    "sha256": "9853e77c9cfcaa2e88b1b4298cf78cf7451e73dec83031e6d5f76f76b22370d2",
+    "importacion_fps": 240,
+    "informe": "integracion_godot.json",
+    "controles_aprobados": 38,
+    "clips_conservados": [
+      "dog_walk",
+      "horse_Swim_Forward"
+    ]
+  }
 }

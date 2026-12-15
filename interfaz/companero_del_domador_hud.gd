@@ -1,5 +1,5 @@
 extends PanelContainer
-## Representación abstracta provisional; no determina la especie ni su diseño aprobado.
+## Estado del vínculo; el Whiskerwolf se representa también en exploración y combate.
 var texto: Label
 var interfaz: CanvasLayer
 
@@ -39,7 +39,7 @@ func _process(_delta: float) -> void:
 	if jugador.estilo_de_pelea.estilo=="cazador":
 		var aprendidas: Array[String]=c.recompensas_aprendidas(jugador.nivel_de_prueba)
 		texto.text="Cazador\n"+("Pulso · %d flechas"%(aprendidas.size()-1) if "pulso_cazador" in aprendidas else "Uscita especial · 0/1" if c.disponible(jugador.nivel_de_prueba) else "Buscá rastros · Tab")
-	else:texto.text="Compañero\n"+("Vínculo activo · %d órdenes"%c.ordenes_aprendidas(jugador.nivel_de_prueba).size() if c.vinculo else "Uscita especial · 0/1" if c.disponible(jugador.nivel_de_prueba) else "Buscá rastros · Tab")
+	else:texto.text="Whiskerwolf\n"+("Vínculo activo · %d órdenes"%c.ordenes_aprendidas(jugador.nivel_de_prueba).size() if c.vinculo else "Compañero pasivo · Uscita especial 0/1" if c.disponible(jugador.nivel_de_prueba) else "Compañero pasivo · Buscá rastros · Tab")
 	var alto := maxf(244,interfaz._notificacion.position.y+interfaz._notificacion.size.y+12) if interfaz._notificacion.visible else 244.0
 	for panel: PanelContainer in [interfaz._companeros_hud,interfaz._narrativos_hud]:
 		if panel.visible:alto=maxf(alto,panel.position.y+panel.size.y+12)

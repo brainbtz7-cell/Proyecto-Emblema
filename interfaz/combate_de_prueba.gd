@@ -654,7 +654,7 @@ func _mostrar_eventos_muro(desde: int) -> void:
 			if motor.jugador.cazador!=null:
 				await _gestos_cazador.disparar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
 			elif motor.jugador.domador!=null:
-				if golpe.get("tipo","")=="companero":await _gestos_domador.acosar(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
+				if golpe.get("tipo","")=="companero":await _gestos_domador.acosar(arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos,arena.companero_domador,str(golpe.get("orden_domador","")))
 				else:await _gestos_domador.atacar(arena.arma_propia,arena.modelo_propio,arena.modelo_rival,int(golpe.dano),_gestos)
 			elif motor.jugador.duelista!=null or motor.jugador.asesino!=null:
 				if golpe.get("tipo","")=="proteccion":

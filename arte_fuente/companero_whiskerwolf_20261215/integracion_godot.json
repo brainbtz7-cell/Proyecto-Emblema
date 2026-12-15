@@ -1,0 +1,205 @@
+{
+  "fecha": "2026-12-15",
+  "motor": "Godot 4.7.2 stable",
+  "modelo": "res://fauna/companeros/whiskerwolf/whiskerwolf.glb",
+  "procedencia": "Copia exacta del GLB corregido y revisado de la entrega local",
+  "importacion_fps": 240,
+  "archivos": {
+    "whiskerwolf.glb": {
+      "bytes": 75213016,
+      "sha256": "9853e77c9cfcaa2e88b1b4298cf78cf7451e73dec83031e6d5f76f76b22370d2"
+    },
+    "whiskerwolf.glb.import": {
+      "bytes": 1177,
+      "sha256": "292bcba5d7d39c895df5a330bca8a71b948d1c89ee00ea547d020a2cb40a5c5b"
+    },
+    "whiskerwolf_BakedMaterial_metallic-BakedMaterial_roughness.png": {
+      "bytes": 4278121,
+      "sha256": "4fb4c6aface5b2c2b373bf329101d39a094c93d46a224a58ed8804d91c27c729"
+    },
+    "whiskerwolf_BakedMaterial_metallic-BakedMaterial_roughness.png.import": {
+      "bytes": 1173,
+      "sha256": "955ca5944c368776c09f99318b7fd184db6d847c51dca76026a45b27e08dad51"
+    },
+    "whiskerwolf_Meshy_AI_Whiskerwolf_20261215_animated_All_animation.png": {
+      "bytes": 48798205,
+      "sha256": "77a2d1dcb2d7ca22ec6ccbaa21806e2b5f37077eda65b094d05c5ad4640e3dcd"
+    },
+    "whiskerwolf_Meshy_AI_Whiskerwolf_20261215_animated_All_animation.png.import": {
+      "bytes": 1190,
+      "sha256": "c7c4edf01d206da583d02ec7d5941ee4bf86343cea4870e012c7056451e160fc"
+    },
+    "whiskerwolf_Meshy_AI_Whiskerwolf_20261215_animated_All_animation_normal.png": {
+      "bytes": 12324189,
+      "sha256": "22689e8ad57503c15555fee9818e99cc4796a172671435d1f49853636b958b66"
+    },
+    "whiskerwolf_Meshy_AI_Whiskerwolf_20261215_animated_All_animation_normal.png.import": {
+      "bytes": 1212,
+      "sha256": "e67c859ebec7b5f50b2f77e9bbfea53ab1f3aba22649d8ec0c4b77072cb1b6f2"
+    }
+  },
+  "prueba": "res://herramientas/prueba_whiskerwolf_integrado.gd",
+  "controles": [
+    {
+      "descripcion": "nueva partida Domador crea un solo compañero",
+      "aprobado": true
+    },
+    {
+      "descripcion": "sin duplicados",
+      "aprobado": true
+    },
+    {
+      "descripcion": "no bloquea al protagonista ni activa interacciones",
+      "aprobado": true
+    },
+    {
+      "descripcion": "el modelo no regala Vínculo ni cambia cacerías",
+      "aprobado": true
+    },
+    {
+      "descripcion": "Tab incluye la ficha del compañero",
+      "aprobado": true
+    },
+    {
+      "descripcion": "sin mensaje contradictorio de grupo vacío",
+      "aprobado": true
+    },
+    {
+      "descripcion": "clip importado: dog_walk",
+      "aprobado": true
+    },
+    {
+      "descripcion": "clip importado: dog_run",
+      "aprobado": true
+    },
+    {
+      "descripcion": "clip importado: horse_Swim_Forward",
+      "aprobado": true
+    },
+    {
+      "descripcion": "clip importado: leopard_skill2",
+      "aprobado": true
+    },
+    {
+      "descripcion": "clip importado: leopard_skill_feipu",
+      "aprobado": true
+    },
+    {
+      "descripcion": "clip importado: leopard_skill_shuaiwei",
+      "aprobado": true
+    },
+    {
+      "descripcion": "importación conserva claves intermedias a 240",
+      "aprobado": true
+    },
+    {
+      "descripcion": "caminar original con alineación de apoyo externa",
+      "aprobado": true
+    },
+    {
+      "descripcion": "carrera corregida",
+      "aprobado": true
+    },
+    {
+      "descripcion": "las animaciones conservan su velocidad",
+      "aprobado": true
+    },
+    {
+      "descripcion": "el rostro apunta hacia delante en la aventura",
+      "aprobado": true
+    },
+    {
+      "descripcion": "seguimiento físico por el recorrido del jugador",
+      "aprobado": true
+    },
+    {
+      "descripcion": "apoyo sobre el terreno",
+      "aprobado": true
+    },
+    {
+      "descripcion": "transiciones reúnen al compañero sin conservar rutas antiguas",
+      "aprobado": true
+    },
+    {
+      "descripcion": "poza profunda selecciona el nado original",
+      "aprobado": true
+    },
+    {
+      "descripcion": "origen sobre agua; el clip sumerge el cuerpo una sola vez",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la copia de exploración se oculta durante el duelo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve al terminar el duelo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la arena habitual muestra Whiskerwolf junto al Domador",
+      "aprobado": true
+    },
+    {
+      "descripcion": "Acoso anima al animal y muestra un único impacto",
+      "aprobado": true
+    },
+    {
+      "descripcion": "regresa a su sitio al terminar",
+      "aprobado": true
+    },
+    {
+      "descripcion": "orden enlazada a ataque corregido: orden_impacto",
+      "aprobado": true
+    },
+    {
+      "descripcion": "orden enlazada a ataque corregido: orden_cegadora",
+      "aprobado": true
+    },
+    {
+      "descripcion": "orden enlazada a ataque corregido: orden_desgarro",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la limpieza de combate retira su copia",
+      "aprobado": true
+    },
+    {
+      "descripcion": "restaurar Domador no duplica compañero",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la cacería habitual sigue desbloqueando Vínculo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "continuar conserva progreso y compañero sin duplicarlo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "sin otra copia de estado o salud en el guardado",
+      "aprobado": true
+    },
+    {
+      "descripcion": "Cazador no recibe compañero del Domador",
+      "aprobado": true
+    },
+    {
+      "descripcion": "restaurar una partida Domador crea su compañero desde otra clase inicial",
+      "aprobado": true
+    },
+    {
+      "descripcion": "otras clases conservadas",
+      "aprobado": true
+    }
+  ],
+  "total": 38,
+  "fallos": 0,
+  "revision_grafica_nueva": false,
+  "perfil_habitual_modificado": false,
+  "reglas_combate_modificadas": false,
+  "evoluciones_3d_incorporadas": false,
+  "aviso_entorno": "Failed to read the root certificate store",
+  "registro_local": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Whiskerwolf_Integrado_20261215\\integracion.log",
+  "creditos_meshy": 0
+}

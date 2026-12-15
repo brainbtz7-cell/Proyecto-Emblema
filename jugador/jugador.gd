@@ -18,6 +18,7 @@ var consumibles := BolsaConsumibles.new()
 var llaves := LlavesJugador.new()
 var monedero := Monedero.new()
 var _arma_visible: ArmaDelGuerrero
+var acompanante_domador: CharacterBody3D
 
 @export_group("Movimiento")
 ## Velocidad máxima al caminar, en metros por segundo.
@@ -206,6 +207,7 @@ func teletransportar(destino: Vector3) -> void:
 		_ultimo_lugar_seguro = destino
 	reset_physics_interpolation()
 	camara.centrar()
+	if is_instance_valid(acompanante_domador):acompanante_domador.reunirse()
 
 
 # La gravedad sale de la altura y los tiempos de salto elegidos. Se cae más
@@ -365,7 +367,21 @@ func configurar_duelo(datos: Dictionary) -> void:
 	datos.player.armor = equipo.para_combate()
 	datos.player.hpInitial = clampi(pv_actuales, 0, salud_maxima())
 
+func _actualizar_acompanante_domador() -> void:
+	var corresponde := estilo_de_pelea is EstiloDelExplorador and estilo_de_pelea.estilo=="domador"
+	if not corresponde:
+		if is_instance_valid(acompanante_domador):
+			remove_child(acompanante_domador)
+			acompanante_domador.queue_free()
+		acompanante_domador = null
+		return
+	if is_instance_valid(acompanante_domador):return
+	acompanante_domador = load("res://fauna/companeros/acompanante_del_domador.gd").new()
+	acompanante_domador.name = "AcompananteDelDomador"
+	add_child(acompanante_domador)
+
 func _conectar_cacerias() -> void:
+	_actualizar_acompanante_domador()
 	if not estilo_de_pelea is EstiloDelExplorador:return
 	var cacerias: CaceriasDelExplorador=estilo_de_pelea.cacerias
 	if not cacerias.cambiado.is_connected(_al_cambiar_cacerias):cacerias.cambiado.connect(_al_cambiar_cacerias)
