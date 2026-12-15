@@ -1,6 +1,8 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+**Brazos bajos y látigo · 15/12/2026:** corregido el reposo T y la vuelta a objetivos altos al detenerse. Brazos bajos desde la primera pose y al caminar con las diez combinaciones; agarres, dedos, guardias y cortes conservados. Correa con caída e inercia en espacio mundial, longitud constante y despliegue/retorno, manteniendo mango Meshy. 285 controles sin ventanas aprobados; aviso de certificados, sin errores de script/materiales/UID observados. [Causas, parámetros y límites](REPOSO_Y_LATIGO_20261215.md). Reiniciar el juego, sin nueva partida. Sin modificar modelos, reglas o Whiskerwolf; sin importaciones, créditos ni debugger.
+
 ## Recorrido del hacha sobre el suelo · 15/12/2026
 
 Resuelto el pendiente de penetración del remate. El ajuste se limita al hacha durante su corte nativo y recuperación. Se miden las esquinas de todas sus mallas rígidas (filo, cabeza, asta y pomo), se acota el descenso alrededor de la empuñadura y se conserva el agarre de ambas palmas. No se oculta, recorta ni achica el arma. La orientación horizontal mantiene continuidad al pasar la vertical; después se aproxima el conjunto al alcance de los brazos, sin deformar el mango. Si hace falta, una elevación común de ambos agarres conserva la separación del apoyo.

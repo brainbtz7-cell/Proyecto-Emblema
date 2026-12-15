@@ -12,6 +12,8 @@ var _portado := 0.0
 var _bases_portado: Dictionary[String,Basis] = {}
 var _polos_portado: Dictionary[String,Vector3] = {}
 var _reposo_pesado := 0.0
+var _arma_de_portado: ArmaDelGuerrero
+var _poses_de_reposo: Dictionary[int,Transform3D] = {}
 var _malla_manos: MeshInstance3D
 var _formas_manos: Dictionary[String,int] = {}
 var _cierres_manos: Dictionary[String,float] = {"Derecho":0.0,"Izquierdo":0.0}
@@ -87,6 +89,7 @@ func _normalizar_avance(animacion: Animation) -> void:
 			animacion.track_set_key_value(pista,llave,conversion.affine_inverse()*valor)
 
 func _crear_reposo_neutro() -> void:
+	var relajadas := _rotaciones_de_reposo()
 	if animador.has_animation(perfil.reposo) or not animador.has_animation(perfil.caminar):return
 	var fuente := animador.get_animation(perfil.caminar)
 	var reposo := fuente.duplicate(true) as Animation
@@ -100,17 +103,9 @@ func _crear_reposo_neutro() -> void:
 		if indice < 0:continue
 		var base := esqueleto.get_bone_rest(indice)
 		if tipo == Animation.TYPE_POSITION_3D:valor = base.origin
-		elif tipo == Animation.TYPE_ROTATION_3D:valor = base.basis.get_rotation_quaternion()
+		elif tipo == Animation.TYPE_ROTATION_3D:valor = relajadas[indice]
 		elif tipo == Animation.TYPE_SCALE_3D:valor = base.basis.get_scale()
 		else:continue
-		if tipo == Animation.TYPE_ROTATION_3D and str(esqueleto.get_bone_name(indice)).begins_with("Clavicula"):
-			var sufijo := "Derecho" if str(esqueleto.get_bone_name(indice)).ends_with("Derecho") else "Izquierdo"
-			var direccion := (_reposos[_huesos["Brazo"+sufijo]].origin-_reposos[indice].origin).normalized()
-			var abajo := esqueleto.global_basis.inverse()*Vector3.DOWN
-			var eje := direccion.cross(abajo).normalized()
-			var global_relajado := Basis(Quaternion(eje,deg_to_rad(perfil.descenso_hombros_reposo)))*_reposos[indice].basis.orthonormalized()
-			var padre := esqueleto.get_bone_parent(indice)
-			valor = (_reposos[padre].basis.orthonormalized().inverse()*global_relajado).get_rotation_quaternion()
 		for llave in range(reposo.track_get_key_count(pista)-1,-1,-1):reposo.track_remove_key(pista,llave)
 		reposo.track_insert_key(pista,0,valor)
 		if tipo == Animation.TYPE_ROTATION_3D and str(reposo.track_get_path(pista)).ends_with(":Columna"):
@@ -118,6 +113,31 @@ func _crear_reposo_neutro() -> void:
 			reposo.track_insert_key(pista,perfil.periodo_respiracion*.5,giro*Quaternion(Vector3.RIGHT,perfil.amplitud_respiracion))
 			reposo.track_insert_key(pista,perfil.periodo_respiracion,valor)
 	animador.get_animation_library(&"").add_animation(perfil.reposo,reposo)
+
+func _rotaciones_de_reposo() -> Dictionary[int,Quaternion]:
+	var resultado: Dictionary[int,Quaternion] = {}
+	var globales: Dictionary[int,Transform3D] = {}
+	var conversion := esqueleto.global_basis.orthonormalized().inverse()*_giro.global_basis.orthonormalized()
+	for indice in esqueleto.get_bone_count():
+		var padre := esqueleto.get_bone_parent(indice)
+		var base_padre: Transform3D = globales[padre] if padre>=0 else Transform3D.IDENTITY
+		var pose := base_padre*esqueleto.get_bone_rest(indice)
+		var nombre := str(esqueleto.get_bone_name(indice))
+		var lado := 1.0 if nombre.ends_with("Derecho") else -1.0
+		if nombre.begins_with("Clavicula"):
+			var brazo: int = _huesos["BrazoDerecho" if lado>0 else "BrazoIzquierdo"]
+			var direccion := (_reposos[brazo].origin-_reposos[indice].origin).normalized()
+			var eje := direccion.cross(conversion*Vector3.DOWN).normalized()
+			pose.basis = Basis(Quaternion(eje,deg_to_rad(perfil.descenso_hombros_reposo)))*pose.basis
+		elif nombre.begins_with("Brazo") or nombre.begins_with("Antebrazo"):
+			var direccion := perfil.direccion_brazo_reposo if nombre.begins_with("Brazo") else perfil.direccion_antebrazo_reposo
+			direccion.x *= lado
+			var objetivo := (conversion*direccion).normalized()
+			pose.basis = Basis(Quaternion(pose.basis.y.normalized(),objetivo))*pose.basis
+		globales[indice] = pose
+		resultado[indice] = (base_padre.basis.inverse()*pose.basis).get_rotation_quaternion().normalized()
+	_poses_de_reposo = globales
+	return resultado
 
 func animar(delta: float,velocidad: Vector3,velocidad_maxima: float,en_el_suelo: bool,direccion: Vector3,carrera := 0.0) -> void:
 	_en_suelo = en_el_suelo
@@ -167,8 +187,11 @@ func _process(delta: float) -> void:
 	var baja := arma != null and arma.id in ["greatsword","war_axe"] and arma.pose_actual == ArmaDelGuerrero.Postura.PESADA and not _brazos_del_clip and not nadando and _en_suelo
 	# El retrato se posa con delta cero y después se congela: necesita la pose final.
 	_reposo_pesado = (1.0 if baja else 0.0) if is_zero_approx(delta) else move_toward(_reposo_pesado,1.0 if baja else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
-	var relajado := perfil.portar_equipo_relajado and _rapidez_visual > perfil.umbral_de_marcha and _en_suelo and not nadando and not _brazos_del_clip
-	_portado = move_toward(_portado,1.0 if relajado else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
+	var portado_permitido := arma!=null and arma.pose_actual==arma.reposo() and _clip_forzado.is_empty()
+	var reposo_bajo := perfil.portar_equipo_bajo_en_reposo and portado_permitido and not baja
+	var relajado := perfil.portar_equipo_relajado and ((_rapidez_visual > perfil.umbral_de_marcha and portado_permitido) or reposo_bajo) and _en_suelo and not nadando and not _brazos_del_clip
+	_portado = (1.0 if relajado else 0.0) if is_zero_approx(delta) or arma!=_arma_de_portado else move_toward(_portado,1.0 if relajado else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
+	_arma_de_portado = arma
 	_bases_portado.clear()
 	_polos_portado.clear()
 	if arma != null and _portado > .001 and not nadando and not _brazos_del_clip:
@@ -185,6 +208,7 @@ func _process(delta: float) -> void:
 		if arma != null:arma_desde_animacion(arma)
 	else:
 		for sufijo: String in ["Derecho","Izquierdo"]:
+			if arma == null and not nadando and _en_suelo:continue
 			var brazo: Node3D = _brazo_derecho if sufijo == "Derecho" else _brazo_izquierdo
 			if arma == null or nadando:
 				var lado := 1.0 if sufijo == "Derecho" else -1.0
@@ -198,6 +222,13 @@ func _arma_actual() -> ArmaDelGuerrero:
 	for hijo in _torso.get_children():
 		if hijo is ArmaDelGuerrero:return hijo
 	return null
+
+func liberar_portado_para_accion(arma: ArmaDelGuerrero) -> bool:
+	if arma!=_arma_de_portado or _portado<=.001 or _brazos_del_clip:return false
+	_portado = 0.0
+	_bases_portado.clear()
+	_polos_portado.clear()
+	return true
 
 func ajustar_recorrido_equipo(arma: ArmaDelGuerrero) -> void:
 	if not perfil.proteger_cuerpo_equipo:return
@@ -265,12 +296,17 @@ func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
 		var base := Transform3D(_base_de_agarre(sufijo,arma),(brazo.get_node("Mano") as Node3D).global_position)
 		var mano := esqueleto.global_transform*esqueleto.get_bone_global_pose(_huesos["Mano"+sufijo])
 		mano.origin = mano*centro_de_agarre(sufijo)
+		if _rapidez_visual>perfil.umbral_de_marcha:
+			var baja := esqueleto.to_global(_poses_de_reposo[_huesos["Mano"+sufijo]]*centro_de_agarre(sufijo))
+			mano.origin = mano.origin.lerp(baja,perfil.relajacion_brazos_marcha)
 		originales.append(base)
 		destino.append(base.interpolate_with(mano,_portado))
 		var hombro := esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Brazo"+sufijo]).origin)
 		var codo := esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Antebrazo"+sufijo]).origin)
 		_polos_portado[sufijo] = hombro.direction_to(codo)
-	var eje := _torso.global_basis.orthonormalized()*perfil.eje_de_portado_largo
+		if _rapidez_visual>perfil.umbral_de_marcha:_polos_portado[sufijo] = _polos_portado[sufijo].lerp(Vector3.DOWN,perfil.relajacion_brazos_marcha).normalized()
+	var direccion := perfil.eje_de_portado_largo if arma.id in ["greatsword","war_axe"] else perfil.eje_de_portado_asta
+	var eje := _torso.global_basis.orthonormalized()*direccion
 	var separacion := perfil.separacion_portado_pesada if arma.pesada() else perfil.separacion_portado_asta
 	var base := _torso.global_basis.orthonormalized()
 	var elevacion := perfil.elevacion_portado_pesada if arma.id in ["greatsword","war_axe"] else perfil.elevacion_portado_largo

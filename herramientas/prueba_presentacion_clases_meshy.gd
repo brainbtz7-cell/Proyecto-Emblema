@@ -123,7 +123,9 @@ func correr() -> void:
 		for paso in 25:
 			arma._process(1.0/60)
 			figura._process(1.0/60)
-		verificar(contacto() < .015 and is_zero_approx(figura._portado),"recupera reposo tras aterrizar: "+id)
+		# El reposo nuevo conserva portado bajo; el Bárbaro usa sus agarres bajos propios.
+		var portado_esperado := 0.0 if id in ["greatsword","war_axe"] else 1.0
+		verificar(contacto() < .015 and absf(figura._portado-portado_esperado)<.001,"recupera reposo bajo tras aterrizar: "+id)
 		verificar(contacto_fisico() < .015,"objeto físico sigue en la palma al parar: "+id+" error="+str(contacto_fisico()))
 		if id in ["greatsword","war_axe"]:
 			arma.colocar(arma.reposo())

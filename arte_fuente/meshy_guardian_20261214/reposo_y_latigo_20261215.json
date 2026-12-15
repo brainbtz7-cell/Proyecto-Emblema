@@ -1,0 +1,461 @@
+{
+  "fecha": "2026-12-15",
+  "pedido": "Brazos orientados hacia abajo en reposo y marcha; corregir parte flexible del látigo sin cambiar agarre del mango.",
+  "revision_grafica": false,
+  "perfil_habitual_modificado": false,
+  "modelos_modificados": false,
+  "reglas_modificadas": false,
+  "whiskerwolf_modificado": false,
+  "controles_aprobados": 285,
+  "pruebas": {
+    "reposo_y_latigo": 83,
+    "presentacion_clases": 141,
+    "dedos_y_cortes": 61
+  },
+  "detalle_reposo_y_latigo": [
+    {
+      "descripcion": "brazos bajos desde la primera pose: whip",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: whip Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: whip Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: whip",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: whip",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: whip",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: whip",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: war_spear",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: war_spear Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: war_spear Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: war_spear",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: war_spear",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: war_spear",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: war_spear",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: trident",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: trident Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: trident Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: trident",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: trident",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: trident",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: trident",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: greatsword",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: greatsword Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: greatsword Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: greatsword",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: greatsword",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: greatsword",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: greatsword",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: war_axe",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: war_axe Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: war_axe Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: war_axe",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: war_axe",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: war_axe",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: war_axe",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: mace_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: mace_shield Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: mace_shield Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: mace_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: mace_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: mace_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: mace_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: scepter_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: scepter_shield Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: scepter_shield Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: scepter_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: scepter_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: scepter_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: scepter_shield",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: shortsword_dagger",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: shortsword_dagger Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: shortsword_dagger Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: shortsword_dagger",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: shortsword_dagger",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: shortsword_dagger",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: shortsword_dagger",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: dual_daggers",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: dual_daggers Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: dual_daggers Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: dual_daggers",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: dual_daggers",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: dual_daggers",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: dual_daggers",
+      "aprobado": true
+    },
+    {
+      "descripcion": "brazos bajos desde la primera pose: bow",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: bow Derecho",
+      "aprobado": true
+    },
+    {
+      "descripcion": "húmero orientado hacia abajo en reposo: bow Izquierdo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "marcha sin brazos horizontales: bow",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la guardia conserva su pose de combate: bow",
+      "aprobado": true
+    },
+    {
+      "descripcion": "vuelve a brazos bajos al terminar: bow",
+      "aprobado": true
+    },
+    {
+      "descripcion": "palmas mantienen el agarre: bow",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la preparación parte del agarre visible sin saltar al objetivo alto",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la marcha no impone brazos de reposo durante el ataque",
+      "aprobado": true
+    },
+    {
+      "descripcion": "correa continua con sus dieciséis tramos",
+      "aprobado": true
+    },
+    {
+      "descripcion": "correa unida a la salida del mango",
+      "aprobado": true
+    },
+    {
+      "descripcion": "caída de la correa por gravedad en reposo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "longitud conservada en reposo",
+      "aprobado": true
+    },
+    {
+      "descripcion": "girar mango no gira la gravedad",
+      "aprobado": true
+    },
+    {
+      "descripcion": "latigazo se despliega hacia el adversario en su tiempo de ataque",
+      "aprobado": true
+    },
+    {
+      "descripcion": "el latigazo no estira artificialmente la correa",
+      "aprobado": true
+    },
+    {
+      "descripcion": "recupera la caída después del ataque",
+      "aprobado": true
+    },
+    {
+      "descripcion": "la correa respeta el piso",
+      "aprobado": true
+    },
+    {
+      "descripcion": "bajo un techo, el látigo sigue cayendo hacia el piso",
+      "aprobado": true
+    },
+    {
+      "descripcion": "teletransporte restablece la correa sin dejarla en el escenario anterior",
+      "aprobado": true
+    }
+  ],
+  "medidas": {
+    "whip": {
+      "angulo_marcha": [
+        12.80288,
+        39.84713
+      ],
+      "agarre": 8.1739353e-07,
+      "reposo_derecho": 9.82728471555081,
+      "reposo_izquierdo": 27.6427505805456
+    },
+    "war_spear": {
+      "angulo_marcha": [
+        33.74565,
+        23.25891
+      ],
+      "agarre": 6.2842679e-07,
+      "reposo_derecho": 21.5033428375259,
+      "reposo_izquierdo": 10.831657202812
+    },
+    "trident": {
+      "angulo_marcha": [
+        52.37378,
+        37.28836
+      ],
+      "agarre": 6.1511298e-07,
+      "reposo_derecho": 27.951719310293,
+      "reposo_izquierdo": 35.9895917934962
+    },
+    "greatsword": {
+      "angulo_marcha": [
+        23.67014,
+        53.36512
+      ],
+      "agarre": 4.8879446e-07,
+      "reposo_derecho": 10.5682842546427,
+      "reposo_izquierdo": 35.7031029238546
+    },
+    "war_axe": {
+      "angulo_marcha": [
+        14.67975,
+        45.9492
+      ],
+      "agarre": 4.8428774e-07,
+      "reposo_derecho": 9.84247505626492,
+      "reposo_izquierdo": 35.4000098643407
+    },
+    "mace_shield": {
+      "angulo_marcha": [
+        12.78126,
+        31.39701
+      ],
+      "agarre": 5.3690724e-07,
+      "reposo_derecho": 8.57537848880552,
+      "reposo_izquierdo": 20.5821057052948
+    },
+    "scepter_shield": {
+      "angulo_marcha": [
+        21.89073,
+        29.87763
+      ],
+      "agarre": 5.7480639e-07,
+      "reposo_derecho": 13.5535311295181,
+      "reposo_izquierdo": 22.4556573304805
+    },
+    "shortsword_dagger": {
+      "angulo_marcha": [
+        19.96096,
+        17.77045
+      ],
+      "agarre": 5.7881721e-07,
+      "reposo_derecho": 6.40346541765339,
+      "reposo_izquierdo": 11.9037373553156
+    },
+    "dual_daggers": {
+      "angulo_marcha": [
+        19.70152,
+        17.76857
+      ],
+      "agarre": 4.8470309e-07,
+      "reposo_derecho": 14.1043508813601,
+      "reposo_izquierdo": 11.1297667855527
+    },
+    "bow": {
+      "angulo_marcha": [
+        39.75764,
+        13.49966
+      ],
+      "agarre": 6.7187551e-07,
+      "reposo_derecho": 29.5819112953512,
+      "reposo_izquierdo": 13.5624470877059
+    }
+  },
+  "correa": "CORREA longitud=1.80675042420626 avance_ataque=1.74643683433533 minimo=0.02500000037253",
+  "referencia_previa_domador_grados_desde_abajo": [
+    101.3479,
+    92.9877
+  ],
+  "archivos": {
+    "jugador/figura_portavoz_meshy.gd": "f6ada7f0e0291000d7fab94d529d037274058bf4922c3c48c8cd6c0c9817bf0f",
+    "jugador/perfil_animaciones_meshy.gd": "f5d3cf6bc4f505b77244a2b1285375594d228e8e881191cea0deba9c11d57ccb",
+    "efectos/arma_del_guerrero.gd": "d8142f62f3ebd9dd26d9b4c73c465a397cee0b3a32d758060039f8adde06b28b",
+    "efectos/latigo_del_domador.gd": "122b9ec7601e81d6c67ee9f1b065b805d92640be432250325a01fc26a424d065",
+    "herramientas/prueba_reposo_y_latigo.gd": "22cc9ea2dda472e6df6096f06b6530c498f83b3c0be8d75d97919d1be690c32b",
+    "herramientas/prueba_presentacion_clases_meshy.gd": "f622019eba6bd22f8adddde87dbe551afe1d7d945d9528cfc6c72b62b8974a4d"
+  },
+  "registros_locales": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Reposo_y_Latigo_20261215",
+  "aviso_entorno": "Failed to read the root certificate store",
+  "limites": [
+    "Comprobaciones de poses y geometría, sin revisión gráfica nueva",
+    "Apoyo y envolvente corporal aproximados de la correa; no colisión jugable",
+    "No se recorrió todo el Acto"
+  ]
+}

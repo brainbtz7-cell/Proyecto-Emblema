@@ -7,6 +7,14 @@ extends Resource
 @export var amplitud_respiracion := .008
 ## Descenso de clavículas en el reposo generado, en grados; no cambia la pose de enlace del modelo.
 @export_range(0,20,.5) var descenso_hombros_reposo := 10.0
+## Dirección del húmero en reposo: casi vertical, con espacio para el torso; X se refleja.
+@export var direccion_brazo_reposo := Vector3(.16,-.98,.04)
+## Flexión leve del antebrazo, con la palma al costado de la cadera.
+@export var direccion_antebrazo_reposo := Vector3(.06,-.96,-.25)
+## Mantiene el portado bajo también al detenerse, salvo guardias y acciones de combate.
+@export var portar_equipo_bajo_en_reposo := true
+## Reduce el alzado del clip de marcha conservando su balanceo; no afecta piernas ni ataques.
+@export_range(0,1,.05) var relajacion_brazos_marcha := .70
 ## Mano principal baja del Bárbaro, relativa al montaje Torso; la guardia conserva su pose propia.
 @export var mano_pesada_reposo := Vector3(.20,-.17,-.24)
 ## Dirección del mango al sostener el arma pesada baja delante del cuerpo.
@@ -37,7 +45,9 @@ extends Resource
 ## Tiempo para bajar o recuperar las manos, sin cambiar velocidad ni reglas de combate.
 @export_range(.1,1,.01) var mezcla_de_portado := .28
 ## Inclinación de las armas de dos manos al llevarlas bajas, cerca del cuerpo.
-@export var eje_de_portado_largo := Vector3(.28,.94,-.16)
+@export var eje_de_portado_largo := Vector3(-.35,.84,-.41)
+## Lanza/tridente cruzados bajos frente a la cintura: ninguna mano sube al hombro.
+@export var eje_de_portado_asta := Vector3(-.92,.30,-.24)
 ## Orientación estable al llevar maza, vara o mango de látigo con el brazo bajo.
 @export var eje_de_portado_corto := Vector3(.10,.97,-.20)
 ## Hojas de una mano hacia abajo al caminar, separadas del cuerpo.
@@ -49,7 +59,7 @@ extends Resource
 ## El Bárbaro lleva el mango a la altura de la mano de marcha, sin subirlo hasta el pecho.
 @export var elevacion_portado_pesada := .02
 ## Separación entre manos en marcha para asta y para mango de arma pesada.
-@export var separacion_portado_asta := .34
+@export var separacion_portado_asta := .48
 @export var separacion_portado_pesada := .18
 ## Clips de corte; la lanza y el tridente conservan su estocada procedural.
 @export var corte_hacha: StringName = &"Attack"
