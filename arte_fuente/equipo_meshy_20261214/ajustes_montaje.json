@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "descripcion": "Ajustes visuales provisionales en metros sobre el Klaimyr de Meshy de 1,9 m; no cambian estadísticas ni premios.",
+  "cuerpo_blend": "../Revisiones/Meshy_20261214/guardian_preparado.blend",
+  "separacion_piel": 0.014,
+  "radio_continuidad": 0.028,
+  "correccion_maxima": 0.06,
+  "metalico": 0,
+  "aspereza": 0.8,
+  "torso": {
+    "minimo": [
+      -0.4,
+      -0.27,
+      1.04
+    ],
+    "maximo": [
+      0.4,
+      0.17,
+      1.64
+    ],
+    "hombros_desde_x": 0.245,
+    "hombros_desde_z": 1.43,
+    "canal_dorsal_desde_z": 1.32,
+    "canal_dorsal_ancho": 0.15
+  },
+  "arnes": {
+    "minimo": [
+      -0.169,
+      -0.26,
+      1.62
+    ],
+    "maximo": [
+      0.169,
+      0.145,
+      1.815
+    ]
+  },
+  "brazal": {
+    "largo": 0.135,
+    "radio": 0.08,
+    "centro_antebrazo": 0.6,
+    "alinear_abertura_con_cresta": true,
+    "giro_extra_grados": 0
+  },
+  "cola": {
+    "centro": [
+      0,
+      0.22,
+      0.77
+    ],
+    "giro_z_grados": 90,
+    "escala": [
+      0.92,
+      1,
+      1
+    ],
+    "seguir_curva": true
+  }
+}

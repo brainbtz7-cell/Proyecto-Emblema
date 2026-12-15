@@ -5,7 +5,7 @@
 script = ExtResource("1")
 centro_agarre = Vector3(0,0.085,-0.02)
 separacion_arma_del_torso = 0.055
-estiramiento_maximo = 1.35
+estiramiento_maximo = 1.5
 [node name="Inclinacion" type="Node3D" parent="."]
 [node name="Giro" type="Node3D" parent="Inclinacion"]
 [node name="Visual" parent="Inclinacion/Giro" instance=ExtResource("2")]

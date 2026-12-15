@@ -80,12 +80,32 @@ func correr() -> void:
 	for id: String in inventario.catalogo:inventario.equipar(id,10)
 	figura.mostrar_equipo(inventario)
 	verificar(figura.equipo_visible.montadas.size() == 4,"conjunto de cuatro piezas adaptadas")
+	verificar(inventario.defensa_total() == 4,"las apariencias conservan un punto por pieza")
+	for id: String in inventario.equipados.values():
+		var grupo := figura.equipo_visible.montadas[id]
+		var texturizadas := true
+		for parte: MeshInstance3D in grupo.find_children("*","MeshInstance3D",true,false):
+			var cuero := parte.mesh.surface_get_material(0) as StandardMaterial3D
+			texturizadas = texturizadas and cuero != null and cuero.albedo_texture != null and cuero.albedo_texture.get_size() == Vector2(2048,2048)
+		verificar(texturizadas,"apariencia Meshy con textura 2K: "+id)
+	inventario.retirar("cabeza")
+	figura.mostrar_equipo(inventario)
+	verificar(not figura.equipo_visible.montadas.has("casco_sencillo") and malla.visible,"quitar arnes conserva el cuerpo visible")
+	inventario.equipar("casco_sencillo",10)
+	figura.mostrar_equipo(inventario)
+	verificar(figura.equipo_visible.montadas.size() == 4 and inventario.defensa_total() == 4,"reequipar restaura apariencia y defensa")
 	var torso := figura.equipo_visible.montadas["tutorial_piece"]
 	var prenda: MeshInstance3D = torso.find_children("*","MeshInstance3D",true,false)[0]
 	var caja := prenda.mesh.get_aabb()
 	verificar(caja.end.y < 1.7 and caja.position.y > 1.0 and caja.size.x < .9,"peto ajustado al torso, sin invadir la cabeza")
 	await cuadros()
 	await foto("01_reposo_equipo")
+	if capturas:
+		camara.position = Vector3(-2.7,1.9,4.5)
+		camara.look_at(Vector3(0,1,0))
+		await foto("01b_equipo_espalda")
+		camara.position = Vector3(2.7,1.9,-4.5)
+		camara.look_at(Vector3(0,1,0))
 	if "--solo-vista" in argumentos:
 		jugador.queue_free()
 		await cuadros()
@@ -110,6 +130,8 @@ func correr() -> void:
 	figura.animar(.016,Vector3.ZERO,5.5,true,Vector3.ZERO)
 	figura._process(.016)
 	figura.set_process(true)
+	# Medir las guardias tras completar la mezcla de carrera a reposo.
+	await create_timer(figura.perfil.mezcla+.05).timeout
 	var arma := jugador.get("_arma_visible") as ArmaDelGuerrero
 	for id: String in ["war_spear","trident","greatsword","war_axe","shortsword_dagger","dual_daggers","mace_shield","scepter_shield","whip","bow"]:
 		arma.free()
@@ -132,6 +154,7 @@ func correr() -> void:
 		for pose in poses:
 			arma.colocar(pose)
 			await cuadros(1)
+			figura._process(0.0)
 			var distancia := 0.0
 			for sufijo: String in ["Derecho","Izquierdo"]:
 				var punto: Vector3 = (figura.get_node("Inclinacion/Giro/Torso/Brazo"+sufijo+"/Mano") as Node3D).global_position

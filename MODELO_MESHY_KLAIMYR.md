@@ -1,6 +1,10 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Equipo actualizado · 15/12/2026
+
+Las cuatro prendas simples de abajo se conservan como respaldo, pero el juego usa ahora las apariencias detalladas generadas y adaptadas en [EQUIPO_MESHY.md](EQUIPO_MESHY.md). Catálogo editable, texturas 2K y mismas recompensas/estadísticas. Límite visual de extensión de brazos ajustado a 1,5 para mantener contacto en estocadas bajas después de asentarse el reposo; altura del montaje conservada. Verificación ampliada a 60 controles aprobados sin ventanas y en revisión gráfica breve autorizada. Los límites de dedos y clips pendientes continúan vigentes.
+
 ## Integración vigente · 14/12/2026
 El creador autorizó importar el paquete y abrir el debugger si hacía falta. El nuevo protagonista está activo mediante `jugador/modelos/portavoz_klaimyr.tscn`, que ahora usa `portavoz_meshy.tscn`. La escena y el GLB anteriores se conservan. No se cambian escenas grandes, project.godot, estadísticas, física, cámara, progreso, clases o formato de guardado.
 

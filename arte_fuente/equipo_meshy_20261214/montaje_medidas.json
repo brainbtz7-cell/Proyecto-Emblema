@@ -1,0 +1,94 @@
+[
+  {
+    "pieza": "torso",
+    "id_juego": "tutorial_piece",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy_generado\\tutorial_piece.glb",
+    "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\arte_fuente\\equipo_meshy_20261214\\originales\\torso\\meshy-f17ded74.glb",
+    "vertices": 3132,
+    "triangulos": 4144,
+    "minimo": [
+      -0.4047676622867584,
+      -0.28282588720321655,
+      1.0196276903152466
+    ],
+    "maximo": [
+      0.4048182964324951,
+      0.17000004649162292,
+      1.6486786603927612
+    ],
+    "dimensiones": [
+      0.8095859289169312,
+      0.4528259336948395,
+      0.6290509700775146
+    ]
+  },
+  {
+    "pieza": "arnes",
+    "id_juego": "casco_sencillo",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy_generado\\casco_sencillo.glb",
+    "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\arte_fuente\\equipo_meshy_20261214\\originales\\arnes\\meshy-dec95af4.glb",
+    "vertices": 2275,
+    "triangulos": 2986,
+    "minimo": [
+      -0.18179017305374146,
+      -0.26306119561195374,
+      1.6178667545318604
+    ],
+    "maximo": [
+      0.18656834959983826,
+      0.14500005543231964,
+      1.817560076713562
+    ],
+    "dimensiones": [
+      0.3683585226535797,
+      0.40806126594543457,
+      0.19969332218170166
+    ]
+  },
+  {
+    "pieza": "brazal",
+    "id_juego": "brazales_sencillos",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy_generado\\brazales_sencillos.glb",
+    "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\arte_fuente\\equipo_meshy_20261214\\originales\\brazal\\meshy-d58fb3e5.glb",
+    "vertices": 3174,
+    "triangulos": 3692,
+    "minimo": [
+      -0.7128818035125732,
+      -0.13828791677951813,
+      1.353797435760498
+    ],
+    "maximo": [
+      0.7128405570983887,
+      0.08537758141756058,
+      1.5849782228469849
+    ],
+    "dimensiones": [
+      1.425722360610962,
+      0.2236655056476593,
+      0.23118078708648682
+    ]
+  },
+  {
+    "pieza": "cola",
+    "id_juego": "protector_cola",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\objetos\\modelos\\armaduras\\meshy_generado\\protector_cola.glb",
+    "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\arte_fuente\\equipo_meshy_20261214\\originales\\cola\\meshy-6d5af052.glb",
+    "vertices": 1795,
+    "triangulos": 2072,
+    "minimo": [
+      -0.09235166013240814,
+      0.14839383959770203,
+      0.6039716005325317
+    ],
+    "maximo": [
+      0.09805306792259216,
+      0.31685614585876465,
+      0.8520113825798035
+    ],
+    "dimensiones": [
+      0.1904047280550003,
+      0.16846230626106262,
+      0.24803978204727173
+    ]
+  }
+]

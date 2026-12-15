@@ -1,0 +1,155 @@
+{
+  "fecha_generacion": "2026-12-14",
+  "fecha_integracion": "2026-12-15",
+  "servicio": "Meshy, cuenta conectada del creador",
+  "modelos": {
+    "geometria": "meshy-t3-preview",
+    "textura": "meshy-n1",
+    "resolucion_textura": [
+      2048,
+      2048
+    ]
+  },
+  "presupuesto_autorizado": 84,
+  "saldo_antes": 1245,
+  "saldo_despues_observado": 1171,
+  "observacion_saldo": "Consulta global, sin desglose por operación; diferencia observada 74, no se infiere descuento ni coste por pieza.",
+  "licencia_devuelta_por_api": null,
+  "publicado_externamente": false,
+  "tareas": [
+    {
+      "pieza": "torso",
+      "id_juego": "tutorial_piece",
+      "generacion": "01a27792-e3fa-7470-a77e-63532c4c0733",
+      "ajuste_tamano": "01a27794-35c5-7498-9351-6d08f17ded74",
+      "estado_generacion": "SUCCEEDED",
+      "estado_ajuste": "SUCCEEDED"
+    },
+    {
+      "pieza": "arnes",
+      "id_juego": "casco_sencillo",
+      "generacion": "01a27792-fd02-70bc-9732-a4afe10b2424",
+      "ajuste_tamano": "01a27794-4a83-74a3-93c6-48f0dec95af4",
+      "estado_generacion": "SUCCEEDED",
+      "estado_ajuste": "SUCCEEDED"
+    },
+    {
+      "pieza": "brazal",
+      "id_juego": "brazales_sencillos",
+      "generacion": "01a27793-2f08-7767-adcf-a63821e2481e",
+      "ajuste_tamano": "01a27794-3fc2-7371-a496-e8bed58fb3e5",
+      "estado_generacion": "SUCCEEDED",
+      "estado_ajuste": "SUCCEEDED"
+    },
+    {
+      "pieza": "cola",
+      "id_juego": "protector_cola",
+      "generacion": "01a27793-150c-77a8-8e0e-7f61c8813941",
+      "ajuste_tamano": "01a27794-2adb-73c1-9195-f9626d5af052",
+      "estado_generacion": "SUCCEEDED",
+      "estado_ajuste": "SUCCEEDED"
+    }
+  ],
+  "archivos": [
+    {
+      "archivo": "arte_fuente/equipo_meshy_20261214/originales/arnes/meshy-dec95af4.glb",
+      "bytes": 3746496,
+      "sha256": "3cba66a47832319494128ffa17887b1a4dbc9cd62408b51ee754ad36f46bffbe"
+    },
+    {
+      "archivo": "arte_fuente/equipo_meshy_20261214/originales/brazal/meshy-d58fb3e5.glb",
+      "bytes": 3779592,
+      "sha256": "7fa31f66b537bf92767fcbd0ad30d648c85f542f845521f829ccd1f8d206a803"
+    },
+    {
+      "archivo": "arte_fuente/equipo_meshy_20261214/originales/cola/meshy-6d5af052.glb",
+      "bytes": 3620492,
+      "sha256": "ea773dc1be82c2830058a04d261cf2d6a02e95c9b1ad8becbdd7c106fd8a9693"
+    },
+    {
+      "archivo": "arte_fuente/equipo_meshy_20261214/originales/torso/meshy-f17ded74.glb",
+      "bytes": 4056904,
+      "sha256": "52ba4a00a82f49ccc861d32a6e2f583786055b7497dffe184fc1675e47196f8f"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/brazales_sencillos.glb",
+      "bytes": 3900268,
+      "sha256": "1ee2a595d7816c5a907d991dc9ffd33c39e3d28d7598893ac91144312a6f093e"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/brazales_sencillos_Image_0.png",
+      "bytes": 3699415,
+      "sha256": "7b73a43533a08730056cc995750793da5e1adb8dbd8f211fdbe9718385d5e13d"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/casco_sencillo.glb",
+      "bytes": 3775608,
+      "sha256": "c67ba210c83a13c26d33d83ecccaf4bdb00e8668b81cc0935994a0652289c00f"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/casco_sencillo_Image_0.png",
+      "bytes": 3627200,
+      "sha256": "d478e00743806e0e89b75ff4a3fdfcdc510cfd22df83058c8ca06c4b7708d5a4"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/protector_cola.glb",
+      "bytes": 3648232,
+      "sha256": "466f4948924f0974717a7ebb7eb31800653da410807e2c7ac90beb1c06d618fd"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/protector_cola_Image_0.png",
+      "bytes": 3530267,
+      "sha256": "47c436f06d7c93d6efae0ca511be1ce20f15e8b28194e7a39876557c79c29fa4"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/tutorial_piece.glb",
+      "bytes": 4088048,
+      "sha256": "24707226268c55b6dbdd299d37adeca0a3a6b0d77335cd1e6cca31c065337653"
+    },
+    {
+      "archivo": "objetos/modelos/armaduras/meshy_generado/tutorial_piece_Image_0.png",
+      "bytes": 3887921,
+      "sha256": "e41618ae1876ab49971804dee7817c0cc483072fc92e6744bbd3b1210ec60170"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/PROMPT_arnes_v1.txt",
+      "bytes": 1653,
+      "sha256": "a5b59a02f90c979eee4901bf405080a70f3ee323aad0b6d3add3c4dc0645b68b"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/PROMPT_brazal_v1.txt",
+      "bytes": 1594,
+      "sha256": "d13b3f608b13aa09dc02fa48cdea7d022b7c86810cdf027aa9448b6e6530ee10"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/PROMPT_cola_v1.txt",
+      "bytes": 1753,
+      "sha256": "fbdb6b1c1fe53603b73b58ed4e0970e1246eef8700c5ed01eab2884e201c6992"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/PROMPT_torso_v1.txt",
+      "bytes": 2242,
+      "sha256": "d00c593fb810c83d92876f6a8763a06e1be39b5d207f437ec260fddcf43c5431"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/referencia_arnes_v1.png",
+      "bytes": 1714657,
+      "sha256": "35af285dfe6a108f58bf84a0b7a69c02ba5c34991d827fb14592a06f5d12ecdc"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/referencia_brazal_v1.png",
+      "bytes": 1966727,
+      "sha256": "8360709c81966f7fad87d4163981a2358ace416c55c3a53a7b76f054428b5181"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/referencia_cola_v1.png",
+      "bytes": 2247028,
+      "sha256": "71101b5bb67b06216677ade0adc8e453d3f14eba13473eb05461493834413c3e"
+    },
+    {
+      "archivo": "arte_diseno/equipo_meshy_20261214/referencia_torso_v1.png",
+      "bytes": 2038653,
+      "sha256": "06e7b33365a309dab900330e00b12337fbf76f560928f694f1db2d19c113a0ba"
+    }
+  ]
+}

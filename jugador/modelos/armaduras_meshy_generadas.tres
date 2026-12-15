@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://jugador/apariencias_equipo_meshy.gd" id="1"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armaduras/meshy_generado/tutorial_piece.glb" id="2"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armaduras/meshy_generado/casco_sencillo.glb" id="3"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armaduras/meshy_generado/brazales_sencillos.glb" id="4"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armaduras/meshy_generado/protector_cola.glb" id="5"]
+[resource]
+script = ExtResource("1")
+piezas = Dictionary[String,PackedScene]({
+"tutorial_piece":ExtResource("2"),
+"casco_sencillo":ExtResource("3"),
+"brazales_sencillos":ExtResource("4"),
+"protector_cola":ExtResource("5")
+})

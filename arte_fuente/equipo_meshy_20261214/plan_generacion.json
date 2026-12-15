@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-14",
+  "autorizacion": "Usuario eligió cuatro piezas con geometría Meshy T3 + textura N1 2K, presupuesto total 84 créditos",
+  "saldo_previo": 1245,
+  "geometria": "meshy-t3-preview",
+  "textura": "meshy-n1",
+  "topologia": "triangle",
+  "presupuesto": 84,
+  "coste_previsto_generacion": 80,
+  "coste_previsto_redimensionado": 4,
+  "piezas": [
+    {
+      "key": "torso",
+      "id_juego": "tutorial_piece",
+      "caras": 4000,
+      "altura": 0.6,
+      "request_id": "emblema-equipo-20261214-torso-v1-4d28b",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_diseno/equipo_meshy_20261214/referencia_torso_v1.png"
+    },
+    {
+      "key": "arnes",
+      "id_juego": "casco_sencillo",
+      "caras": 2500,
+      "altura": 0.19,
+      "request_id": "emblema-equipo-20261214-arnes-v1-4d28b",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_diseno/equipo_meshy_20261214/referencia_arnes_v1.png"
+    },
+    {
+      "key": "brazal",
+      "id_juego": "brazales_sencillos",
+      "caras": 1500,
+      "altura": 0.17,
+      "request_id": "emblema-equipo-20261214-brazal-v1-4d28b",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_diseno/equipo_meshy_20261214/referencia_brazal_v1.png"
+    },
+    {
+      "key": "cola",
+      "id_juego": "protector_cola",
+      "caras": 1500,
+      "altura": 0.14,
+      "request_id": "emblema-equipo-20261214-cola-v1-4d28b",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_diseno/equipo_meshy_20261214/referencia_cola_v1.png"
+    }
+  ]
+}
