@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-15",
+  "fuente": "Meshy_AI_Whiskerwolf_20261215_animated_All_animation.zip",
+  "fuente_sha256": "beefaedb0e39075aa73aacd63353bf8a8de5e15fe18c32b853fa0d05463e0675",
+  "entrega": "Codex/Entregas/Whiskerwolf_Corregido_20261215",
+  "piezas": {
+    "Whiskerwolf_corregido.blend": {
+      "bytes": 72064380,
+      "sha256": "95f54a3ca614969f8bb918a073e3d14cf853e81a84cfbc08aece4bb1f81f0788"
+    },
+    "Whiskerwolf_corregido.fbx": {
+      "bytes": 78275692,
+      "sha256": "b8a93341057e1adbd0161a5c03ed4a484df1ec9cca41b53ebe262aea4a62f56c"
+    },
+    "Whiskerwolf_corregido.glb": {
+      "bytes": 75213016,
+      "sha256": "9853e77c9cfcaa2e88b1b4298cf78cf7451e73dec83031e6d5f76f76b22370d2"
+    }
+  },
+  "conservadas": [
+    "dog_walk",
+    "horse_Swim_Forward"
+  ],
+  "corregidas": [
+    "dog_run",
+    "leopard_skill2",
+    "leopard_skill_feipu",
+    "leopard_skill_shuaiwei"
+  ],
+  "huesos": 35,
+  "vertices_blend_fbx": 99575,
+  "duraciones_glb_segundos": {
+    "dog_run": 0.3666666666666667,
+    "dog_walk": 0.6666666666666666,
+    "horse_Swim_Forward": 1.6,
+    "leopard_skill2": 3.333333333333333,
+    "leopard_skill_feipu": 1.1,
+    "leopard_skill_shuaiwei": 3.5
+  },
+  "glb_validacion": "Estructura, seis clips, duraciones e imágenes embebidas; no se hizo importación al juego ni revisión visual.",
+  "creditos_meshy": 0,
+  "ventanas_abiertas": false,
+  "revision_visual": "PENDIENTE",
+  "integracion_juego": "PAQUETE_PREPARADO_PARA_REVISION"
+}

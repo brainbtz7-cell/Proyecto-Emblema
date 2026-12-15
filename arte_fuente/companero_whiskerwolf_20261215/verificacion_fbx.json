@@ -1,0 +1,51 @@
+{
+  "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Whiskerwolf_Corregido_20261215\\Whiskerwolf_corregido.fbx",
+  "clips": {
+    "dog_run": {
+      "minimo_apoyo": 0.004125847645421339,
+      "peor": {
+        "pata": "traseraL",
+        "fotograma": 6.25
+      },
+      "muestras": 177,
+      "desviacion_escala_maxima": 8.344650268554688e-07,
+      "error_muestreador_vs_malla": 4.253940732567435e-08
+    },
+    "leopard_skill2": {
+      "minimo_apoyo": 0.002182614362480102,
+      "peor": {
+        "pata": "traseraR",
+        "fotograma": 43.5625
+      },
+      "muestras": 1601,
+      "desviacion_escala_maxima": 1.0132789611816406e-06,
+      "error_muestreador_vs_malla": 1.101443356096507e-08
+    },
+    "leopard_skill_feipu": {
+      "minimo_apoyo": 0.004234645420375031,
+      "peor": {
+        "pata": "delanteraL",
+        "fotograma": 1.125
+      },
+      "muestras": 529,
+      "desviacion_escala_maxima": 9.5367431640625e-07,
+      "error_muestreador_vs_malla": 6.994449837805644e-08
+    },
+    "leopard_skill_shuaiwei": {
+      "minimo_apoyo": 0.004144951086870477,
+      "peor": {
+        "pata": "delanteraL",
+        "fotograma": 57.375
+      },
+      "muestras": 1681,
+      "desviacion_escala_maxima": 1.0728836059570312e-06,
+      "error_muestreador_vs_malla": 4.159248705171148e-08
+    }
+  },
+  "fallos": [],
+  "huesos": 35,
+  "vertices": 99575,
+  "error_trayectoria_caminar_metros": 3.998932560961537e-07,
+  "error_trayectoria_nado_metros": 5.96988712542031e-07,
+  "animaciones": 6
+}

@@ -1,0 +1,133 @@
+{
+  "configuracion": {
+    "clip_referencia_sin_modificar": "dog_walk",
+    "clip_nado": "horse_Swim_Forward",
+    "margen_apoyo_metros": 0.008,
+    "tolerancia_penetracion_metros": 0.001,
+    "iteraciones_apoyo": 8,
+    "iteraciones_cadena": 16,
+    "subdivisiones_revision": [
+      2,
+      4,
+      8
+    ],
+    "submuestras_exportacion": 8,
+    "fraccion_peso_para_suela": 0.55,
+    "altura_region_pata_metros": 0.145,
+    "limite_correccion_metros": 0.3,
+    "nota": "Corrección de correr y tres ataques. No desplaza articulaciones de enlace ni modifica pesos, malla, caminar o nado. El hundimiento del cuerpo al nadar es intencional: sólo debe sobresalir la cabeza."
+  },
+  "clips": {
+    "dog_run": {
+      "antes": {
+        "delantera_derecha": -0.06087183400930475,
+        "delantera_izquierda": -0.05177830706596932,
+        "trasera_derecha": 0.010243871180837593,
+        "trasera_izquierda": -0.017543983683848997
+      },
+      "despues": {
+        "delantera_derecha": 0.008034500648708599,
+        "delantera_izquierda": 0.008364244924858766,
+        "trasera_derecha": 0.010243871180837593,
+        "trasera_izquierda": 0.008532009982924964
+      },
+      "fotogramas": 12,
+      "huella_fuente": "543d853ab6037556d5f016caf6f47fd4e65bd14dc863bd59050fea8038ba9d77",
+      "elevacion_maxima": 0.07074358372684232,
+      "fotogramas_intermedios_corregidos": 8
+    },
+    "dog_walk": {
+      "antes": {
+        "delantera_derecha": -0.07110655711498082,
+        "delantera_izquierda": -0.0876494398529817,
+        "trasera_derecha": -0.0036003854117280486,
+        "trasera_izquierda": -0.003375153778354948
+      },
+      "despues": {
+        "delantera_derecha": -0.07110655711498082,
+        "delantera_izquierda": -0.0876494398529817,
+        "trasera_derecha": -0.0036003854117280486,
+        "trasera_izquierda": -0.003375153778354948
+      },
+      "fotogramas": 21,
+      "huella_fuente": "a91ce9c8f70b63318795ea1782898764605c982e6a3bcd1f700330cbf5853592",
+      "elevacion_maxima": 0.0,
+      "sin_modificar": true
+    },
+    "horse_Swim_Forward": {
+      "antes": {
+        "delantera_derecha": -0.7756708911122658,
+        "delantera_izquierda": -0.7781262054261728,
+        "trasera_derecha": -0.6264625004992261,
+        "trasera_izquierda": -0.6288644546112256
+      },
+      "despues": {
+        "delantera_derecha": -0.7756708911122658,
+        "delantera_izquierda": -0.7781262054261728,
+        "trasera_derecha": -0.6264625004992261,
+        "trasera_izquierda": -0.6288644546112256
+      },
+      "fotogramas": 49,
+      "huella_fuente": "c167465e06ac618fe9815ae4499ba466569d2f4ed88f22610e84a06b69eee2c6",
+      "elevacion_maxima": 0.0,
+      "sin_modificar": true
+    },
+    "leopard_skill2": {
+      "antes": {
+        "delantera_derecha": -0.14771179376550012,
+        "delantera_izquierda": -0.12656965323314426,
+        "trasera_derecha": -0.05682005051997203,
+        "trasera_izquierda": -0.08085176736025115
+      },
+      "despues": {
+        "delantera_derecha": 0.007914211881726214,
+        "delantera_izquierda": 0.007912993649723945,
+        "trasera_derecha": 0.007955247085159413,
+        "trasera_izquierda": 0.008040302168023527
+      },
+      "fotogramas": 101,
+      "huella_fuente": "90c3624f694e9d518ddfa5de7c55d9b09a616aeddb0ee0db9c3a01ddbdb94e98",
+      "elevacion_maxima": 0.17487022336280336,
+      "fotogramas_intermedios_corregidos": 25
+    },
+    "leopard_skill_feipu": {
+      "antes": {
+        "delantera_derecha": -0.1292078297555452,
+        "delantera_izquierda": -0.12641570510624864,
+        "trasera_derecha": -0.025020061619893022,
+        "trasera_izquierda": -0.04244114523119901
+      },
+      "despues": {
+        "delantera_derecha": 0.007950474878011812,
+        "delantera_izquierda": 0.007906506599245211,
+        "trasera_derecha": 0.007929517873414844,
+        "trasera_izquierda": 0.008305250694552685
+      },
+      "fotogramas": 34,
+      "huella_fuente": "e64e87831d32362a4214e16c60123722bfbd0febfcc619178efb658b724594fb",
+      "elevacion_maxima": 0.15740901133503674,
+      "fotogramas_intermedios_corregidos": 7
+    },
+    "leopard_skill_shuaiwei": {
+      "antes": {
+        "delantera_derecha": -0.13541850302560762,
+        "delantera_izquierda": -0.10351050776844084,
+        "trasera_derecha": -0.021816805998489678,
+        "trasera_izquierda": -0.010124465175624603
+      },
+      "despues": {
+        "delantera_derecha": 0.007904686918486193,
+        "delantera_izquierda": 0.00792254256611628,
+        "trasera_derecha": 0.00843112194952161,
+        "trasera_izquierda": 0.007950492596201297
+      },
+      "fotogramas": 106,
+      "huella_fuente": "0c265bb8ce3c42951cba7a167f4c0fb7e9ca9a9cb893f3bf2f037753e7df896a",
+      "elevacion_maxima": 0.1439209890496032,
+      "fotogramas_intermedios_corregidos": 6
+    }
+  },
+  "huesos": 35,
+  "vertices": 99575,
+  "caras": 100358
+}

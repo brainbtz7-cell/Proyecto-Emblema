@@ -1,0 +1,14 @@
+{
+  "clip_referencia_sin_modificar": "dog_walk",
+  "clip_nado": "horse_Swim_Forward",
+  "margen_apoyo_metros": 0.008,
+  "tolerancia_penetracion_metros": 0.001,
+  "iteraciones_apoyo": 8,
+  "iteraciones_cadena": 16,
+  "subdivisiones_revision": [2, 4, 8],
+  "submuestras_exportacion": 8,
+  "fraccion_peso_para_suela": 0.55,
+  "altura_region_pata_metros": 0.145,
+  "limite_correccion_metros": 0.30,
+  "nota": "Corrección de correr y tres ataques. No desplaza articulaciones de enlace ni modifica pesos, malla, caminar o nado. El hundimiento del cuerpo al nadar es intencional: sólo debe sobresalir la cabeza."
+}
