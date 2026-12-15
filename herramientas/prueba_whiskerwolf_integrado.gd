@@ -67,7 +67,25 @@ func correr() -> void:
 	ajustes.load("res://fauna/companeros/whiskerwolf/whiskerwolf.glb.import")
 	verificar(ajustes.get_value("params","animation/fps")==240,"importación conserva claves intermedias a 240")
 	figura.locomocion(3.0,false)
-	verificar(reproductor.current_animation=="dog_walk" and is_equal_approx(figura.cuerpo.position.y,.09),"caminar original con alineación de apoyo externa")
+	figura._process(0)
+	verificar(reproductor.current_animation=="dog_walk" and absf(figura.apoyo.punto_mas_bajo().y-.003)<.003,"caminar original con apoyo dinámico sobre el piso")
+	figura.set_process(false)
+	var apoyo_minimo := INF
+	var apoyo_maximo := -INF
+	for i in 40:
+		figura._process(1.0/60)
+		var altura: float = figura.apoyo.punto_mas_bajo().y
+		apoyo_minimo = minf(apoyo_minimo,altura)
+		apoyo_maximo = maxf(apoyo_maximo,altura)
+	verificar(apoyo_minimo>=-.001 and apoyo_maximo<.008,"un ciclo completo de marcha conserva contacto, sin elevación fija")
+	figura.locomocion(0,false)
+	figura._process(.15)
+	var cola: int = figura.esqueleto.find_bone("tail_01")
+	var cola_inicial: Quaternion = figura.esqueleto.get_bone_pose_rotation(cola)
+	figura._process(1.0)
+	verificar(reproductor.current_animation=="Reposo_Whiskerwolf" and reproductor.is_playing(),"reposo propio animado en lugar de congelar caminar")
+	verificar(cola_inicial.angle_to(figura.esqueleto.get_bone_pose_rotation(cola))>.001,"movimiento suave de cola en reposo")
+	figura.set_process(true)
 	figura.locomocion(7.0,false)
 	verificar(reproductor.current_animation=="dog_run","carrera corregida")
 	verificar(is_equal_approx(reproductor.speed_scale,1.0),"las animaciones conservan su velocidad")
@@ -82,7 +100,7 @@ func correr() -> void:
 	verificar(acompanante.global_position.x>inicial.x+1.0,"seguimiento físico por el recorrido del jugador")
 	verificar(acompanante.global_position.y>-.05,"apoyo sobre el terreno")
 	jugador.teletransportar(Vector3(1,0,0))
-	verificar(acompanante.global_position.distance_to(jugador.global_position)<.01 and acompanante.recorrido.is_empty(),"transiciones reúnen al compañero sin conservar rutas antiguas")
+	verificar(acompanante.global_position.distance_to(jugador.global_position)<1.6 and acompanante.global_position.distance_to(jugador.global_position)>.7 and acompanante.recorrido.is_empty(),"transiciones lo sitúan al costado, sin rutas antiguas ni superposición con el jugador")
 	jugador.global_position = Vector3(14,-.65,0)
 	acompanante.global_position = Vector3(12,0,0)
 	acompanante.ultima_posicion = jugador.global_position

@@ -1,5 +1,7 @@
 # Brazos bajos y correa del Domador · 15/12/2026
 
+**Revisión visual de Domador y Whiskerwolf · 15/12/2026:** salida circular continua del látigo y recuperación; portado largo adelantado y bajo; compañero con reposo animado, apoyo dinámico y seguimiento gradual. Caminar/nado fuente conservados. 329 controles aprobados y revisión gráfica expresamente autorizada, en perfil aislado; video de 38,8 s incluido. [Cambios, parámetros y límites](REVISION_DOMADOR_WHISKERWOLF_20261215.md). Sustituye la elevación fija de 9 cm y el reposo congelado de la integración inicial. Reiniciar sin nueva partida; sin cambios de reglas, modelos o créditos.
+
 La captura del creador mostró al Domador parado con los codos a la altura de los hombros. El reposo generado copiaba las rotaciones de enlace T, salvo 10° de clavícula. Además, el portado relajado sólo se activaba al moverse y al detenerse recuperaba los objetivos altos del arma. La correa era una curva local fija: al girar el mango giraba también su caída y su longitud variaba artificialmente con tensión.
 
 ## Pose y equipo

@@ -299,6 +299,10 @@ func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
 		if _rapidez_visual>perfil.umbral_de_marcha:
 			var baja := esqueleto.to_global(_poses_de_reposo[_huesos["Mano"+sufijo]]*centro_de_agarre(sufijo))
 			mano.origin = mano.origin.lerp(baja,perfil.relajacion_brazos_marcha)
+		if sufijo=="Derecho" and arma.id in ["war_spear","trident","greatsword","war_axe"]:
+			var delante := _torso.to_local(mano.origin)
+			delante.z = minf(delante.z,-perfil.avance_portado_largo)
+			mano.origin = _torso.to_global(delante)
 		originales.append(base)
 		destino.append(base.interpolate_with(mano,_portado))
 		var hombro := esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Brazo"+sufijo]).origin)

@@ -1,0 +1,30 @@
+{
+  "fecha": "2026-12-15",
+  "autorizacion": "Expresa del creador para esta revision grafica",
+  "guia": "REVISION_DOMADOR_WHISKERWOLF_20261215.md",
+  "video": "Codex/Entregas/Revision_Domador_Whiskerwolf_20261215.mp4",
+  "duracion_segundos": 38.8,
+  "controles": {
+    "integracion_whiskerwolf": 41,
+    "reposo_latigo": 86,
+    "presentacion_clases": 141,
+    "dedos": 61,
+    "total": 329
+  },
+  "apoyo_metros": {
+    "minimo": 0.00299995485693,
+    "maximo": 0.00300004635938,
+    "muestras_post_dibujo": 112
+  },
+  "fuente_seis_clips_conservada": true,
+  "reposo_generado": "Reposo_Whiskerwolf",
+  "nado_sin_ajuste_de_altura": true,
+  "partida_habitual_usada": false,
+  "creditos_meshy": 0,
+  "alcance": "Banco aislado sobre plano, no recorrido completo del Acto",
+  "avisos": [
+    "Almacen de certificados de Windows",
+    "Cuatro objetos de audio pendientes al cerrar la captura con audio ficticio"
+  ],
+  "procesos_revision_abiertos": false
+}

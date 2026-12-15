@@ -5,8 +5,14 @@ const MODELO := preload("res://fauna/companeros/whiskerwolf/whiskerwolf.glb")
 @export var escala_visual := 1.0
 ## El modelo fuente mira hacia +Z; la aventura usa -Z.
 @export var giro_del_modelo := PI
-## Caminar conserva su clip original: este desplazamiento alinea su apoyo con el suelo.
-@export var apoyo_al_caminar := .09
+## Separación mínima de la planta respecto al terreno, en lugar de elevar todo el clip 9 cm.
+@export var margen_de_apoyo := .003
+## Reposo generado desde la pose neutra del modelo; respiración, orejas y cola suaves.
+@export var periodo_reposo := 4.8
+@export var amplitud_respiracion := .006
+@export var amplitud_cola_reposo := .035
+## Umbral para pasar a carrera; la curva fuente de caminar se conserva.
+@export var umbral_carrera := 3.8
 ## Selección visual editable; no altera los efectos de las órdenes.
 @export var ataques := {"acoso":"leopard_skill_feipu","orden_impacto":"leopard_skill_feipu","orden_cegadora":"leopard_skill2","orden_desgarro":"leopard_skill_shuaiwei"}
 ## Momento del contacto dentro de cada clip, en fracción de su duración.
@@ -14,7 +20,9 @@ const MODELO := preload("res://fauna/companeros/whiskerwolf/whiskerwolf.glb")
 var cuerpo: Node3D
 var animaciones: AnimationPlayer
 var estado := ""
-var _alineacion: Tween
+var esqueleto: Skeleton3D
+var apoyo := preload("res://fauna/companeros/apoyo_visual_whiskerwolf.gd").new()
+const REPOSO := &"Reposo_Whiskerwolf"
 
 func _ready() -> void:
 	cuerpo = MODELO.instantiate()
@@ -22,6 +30,8 @@ func _ready() -> void:
 	cuerpo.scale = Vector3.ONE*escala_visual
 	add_child(cuerpo)
 	animaciones = cuerpo.find_children("*","AnimationPlayer",true,false)[0] as AnimationPlayer
+	animaciones.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	esqueleto = cuerpo.find_children("*","Skeleton3D",true,false)[0] as Skeleton3D
 	# Sólo se duplican recursos para indicar bucles; las curvas importadas quedan intactas.
 	for nombre in animaciones.get_animation_library_list():
 		var copia := animaciones.get_animation_library(nombre).duplicate(true) as AnimationLibrary
@@ -29,29 +39,62 @@ func _ready() -> void:
 		animaciones.add_animation_library(nombre,copia)
 	for clip in ["dog_walk","dog_run","horse_Swim_Forward"]:
 		animaciones.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	_crear_reposo()
+	apoyo.preparar(cuerpo,esqueleto)
 	locomocion(0.0,false)
+	_process(0.0)
+
+func _crear_reposo() -> void:
+	var animacion := animaciones.get_animation("dog_walk").duplicate(true) as Animation
+	animacion.length = periodo_reposo
+	animacion.loop_mode = Animation.LOOP_LINEAR
+	for pista in animacion.get_track_count():
+		var ruta := animacion.track_get_path(pista)
+		if ruta.get_subname_count()==0:continue
+		var nombre := str(ruta.get_subname(0))
+		var indice := esqueleto.find_bone(nombre)
+		if indice<0:continue
+		var base := esqueleto.get_bone_rest(indice)
+		var tipo := animacion.track_get_type(pista)
+		for llave in range(animacion.track_get_key_count(pista)-1,-1,-1):animacion.track_remove_key(pista,llave)
+		for i in 5:
+			var t := periodo_reposo*i/4.0
+			var onda := sin(TAU*i/4.0)
+			if tipo==Animation.TYPE_POSITION_3D:animacion.track_insert_key(pista,t,base.origin)
+			elif tipo==Animation.TYPE_ROTATION_3D:
+				var angulo := onda*(amplitud_cola_reposo if nombre.begins_with("tail_") else .012 if nombre in ["head_02","head_05","head_06"] else 0.0)
+				animacion.track_insert_key(pista,t,base.basis.get_rotation_quaternion()*Quaternion(Vector3.UP,angulo))
+			elif tipo==Animation.TYPE_SCALE_3D:
+				var respiracion := Vector3(1.0+onda*amplitud_respiracion,1.0,1.0+onda*amplitud_respiracion*.5) if nombre=="spine_03" else Vector3.ONE
+				animacion.track_insert_key(pista,t,base.basis.get_scale()*respiracion)
+	animaciones.get_animation_library(&"").add_animation(REPOSO,animacion)
+
+func _process(delta: float) -> void:
+	if animaciones==null:return
+	animaciones.advance(delta)
+	if estado not in ["reposo","caminar"]:return
+	cuerpo.position.y = 0.0
+	var padre := get_parent() as CharacterBody3D
+	if padre!=null and not padre.is_on_floor():return
+	var punto: Vector3 = apoyo.punto_mas_bajo()
+	if not punto.is_finite():return
+	var desde := Vector3(punto.x,global_position.y+.5,punto.z)
+	var consulta := PhysicsRayQueryParameters3D.create(desde,desde-Vector3.UP*2.0,Suelo.CAPA_DEL_MUNDO)
+	if padre!=null:consulta.exclude = [padre.get_rid()]
+	var piso := get_world_3d().direct_space_state.intersect_ray(consulta)
+	var altura: float = global_position.y if piso.is_empty() else float(piso.position.y)
+	cuerpo.position.y = (altura+margen_de_apoyo-punto.y)/maxf(.001,global_basis.y.length())
 
 func locomocion(rapidez: float,nadando: bool) -> void:
-	var nuevo := "nado" if nadando else "carrera" if rapidez>6.0 else "caminar" if rapidez>.1 else "reposo"
+	var nuevo := "nado" if nadando else "carrera" if rapidez>umbral_carrera else "caminar" if rapidez>.1 else "reposo"
 	if estado == nuevo:return
 	estado = nuevo
-	if is_instance_valid(_alineacion):_alineacion.kill()
-	if nuevo in ["caminar","reposo"]:cuerpo.position.y = apoyo_al_caminar*escala_visual
-	elif nuevo=="carrera" and cuerpo.position.y>0:
-		# Durante la mezcla aún hay pose de caminar: no retirar su apoyo antes de tiempo.
-		_alineacion = create_tween()
-		_alineacion.tween_interval(.10)
-		_alineacion.tween_property(cuerpo,"position:y",0.0,.08)
-	else:cuerpo.position.y = 0.0
-	var clip := "horse_Swim_Forward" if nadando else "dog_run" if nuevo=="carrera" else "dog_walk"
+	cuerpo.position.y = 0.0
+	var clip: StringName = &"horse_Swim_Forward" if nadando else &"dog_run" if nuevo=="carrera" else REPOSO if nuevo=="reposo" else &"dog_walk"
 	animaciones.play(clip,.10)
-	if nuevo=="reposo":
-		animaciones.seek(0.0,true)
-		animaciones.pause()
 
 func atacar(orden: String) -> float:
 	estado = "ataque"
-	if is_instance_valid(_alineacion):_alineacion.kill()
 	cuerpo.position.y = 0.0
 	var clip: String = ataques.get(orden,ataques.acoso)
 	animaciones.play(clip,0.0)

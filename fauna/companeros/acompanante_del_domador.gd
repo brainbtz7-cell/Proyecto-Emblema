@@ -9,12 +9,18 @@ const FIGURA := preload("res://fauna/companeros/figura_whiskerwolf.gd")
 @export var velocidad_maxima := 8.5
 ## Cantos pequeños que puede superar siguiendo al jugador.
 @export var altura_de_escalon := .32
+## Sitio inicial al costado y detrás, para no aparecer entre las piernas del jugador.
+@export var sitio_de_reencuentro := Vector3(-1.0,0,.75)
+## Aproximación gradual: evita alternar marcha/reposo cada vez que alcanza la distancia mínima.
+@export var respuesta_seguimiento := 5.0
+@export var aceleracion_seguimiento := 14.0
 var jugador: CharacterBody3D
 var figura: Node3D
 var recorrido: Array[Vector3] = []
 var ultima_posicion := Vector3.ZERO
 var nadando := false
 var _atasco := 0.0
+var _colocacion_pendiente := true
 
 func _ready() -> void:
 	jugador = get_parent() as CharacterBody3D
@@ -27,7 +33,7 @@ func _ready() -> void:
 	forma.radius = .22
 	forma.height = .70
 	colision.shape = forma
-	colision.position.y = .37
+	colision.position.y = forma.height*.5
 	add_child(colision)
 	figura = FIGURA.new()
 	figura.name = "Whiskerwolf"
@@ -39,6 +45,20 @@ func reunirse() -> void:
 	global_position = jugador.global_position
 	var agua: float = jugador._superficie_agua()
 	if jugador.nadando and is_finite(agua) and global_position.y<agua+.15:global_position.y = agua
+	else:
+		for lado: float in [1.0,-1.0]:
+			var local := sitio_de_reencuentro
+			local.x *= lado
+			var candidato: Vector3 = jugador.global_position+jugador.modelo.global_basis.orthonormalized()*local
+			var consulta := PhysicsRayQueryParameters3D.create(jugador.global_position+Vector3.UP*.5,candidato+Vector3.UP*.5,Suelo.CAPA_DEL_MUNDO)
+			consulta.exclude = [jugador.get_rid(),get_rid()]
+			if not get_world_3d().direct_space_state.intersect_ray(consulta).is_empty():continue
+			consulta.from = candidato+Vector3.UP*.4
+			consulta.to = candidato-Vector3.UP*.5
+			var piso := get_world_3d().direct_space_state.intersect_ray(consulta)
+			if not piso.is_empty() and absf(float(piso.position.y)-jugador.global_position.y)<.35:
+				global_position = Vector3(candidato.x,float(piso.position.y),candidato.z)
+				break
 	ultima_posicion = jugador.global_position
 	recorrido.clear()
 	velocity = Vector3.ZERO
@@ -48,6 +68,9 @@ func reunirse() -> void:
 func _physics_process(delta: float) -> void:
 	visible = jugador.visible and not Interfaz.combate.visible and not Interfaz.en_travesia and not Interfaz._en_menu_principal
 	if not visible:return
+	if _colocacion_pendiente:
+		reunirse()
+		_colocacion_pendiente = false
 	if ultima_posicion.distance_to(jugador.global_position)>distancia_de_reencuentro or global_position.distance_to(jugador.global_position)>distancia_de_reencuentro:
 		reunirse()
 	if ultima_posicion.distance_to(jugador.global_position)>.35:
@@ -57,7 +80,13 @@ func _physics_process(delta: float) -> void:
 	var distancia := Vector2(global_position.x-jugador.global_position.x,global_position.z-jugador.global_position.z).length()
 	var direccion := Vector3.ZERO
 	while recorrido.size()>1 and Vector2(recorrido[0].x-global_position.x,recorrido[0].z-global_position.z).length()<.25:recorrido.pop_front()
-	if not Interfaz.ocupada() and not recorrido.is_empty() and (distancia>distancia_de_seguimiento or recorrido.size()>5):
+	var largo_recorrido := 0.0
+	var anterior := global_position
+	for punto: Vector3 in recorrido:
+		largo_recorrido += Vector2(punto.x-anterior.x,punto.z-anterior.z).length()
+		anterior = punto
+	largo_recorrido += Vector2(jugador.global_position.x-anterior.x,jugador.global_position.z-anterior.z).length()
+	if not Interfaz.ocupada() and not recorrido.is_empty() and largo_recorrido>distancia_de_seguimiento:
 		direccion = recorrido[0]-global_position
 		direccion.y = 0.0
 		direccion = direccion.normalized()
@@ -73,10 +102,11 @@ func _physics_process(delta: float) -> void:
 	if nadando and not estaba_nadando:
 		global_position.y = nivel
 		velocity.y = 0.0
-	var rapidez := minf(velocidad_maxima,jugador.velocidad+(2.5 if distancia>3.0 else 0.0))
-	if nadando:rapidez = jugador.velocidad_de_nado+.4
-	velocity.x = direccion.x*rapidez
-	velocity.z = direccion.z*rapidez
+	var rapidez := minf(velocidad_maxima,maxf(0,largo_recorrido-distancia_de_seguimiento)*respuesta_seguimiento)
+	if nadando:rapidez = minf(rapidez,jugador.velocidad_de_nado+.4)
+	var horizontal := Vector3(velocity.x,0,velocity.z).move_toward(direccion*rapidez,aceleracion_seguimiento*delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 	# El clip de nado ya sumerge el cuerpo: su origen se coloca en la superficie.
 	velocity.y = clampf((nivel-global_position.y)*8,-3,4) if nadando else maxf(-15.0,velocity.y-22.0*delta)
 	if is_on_floor() and not nadando:_subir_canto(direccion*rapidez*delta)
@@ -87,7 +117,8 @@ func _physics_process(delta: float) -> void:
 		_atasco = _atasco+delta if global_position.distance_to(antes)<.01 else 0.0
 		if _atasco>3.0 and distancia>5.0:reunirse()
 	else:_atasco = 0.0
-	figura.locomocion(Vector2(velocity.x,velocity.z).length(),nadando)
+	var real := get_real_velocity()
+	figura.locomocion(Vector2(real.x,real.z).length(),nadando)
 
 func _subir_canto(movimiento: Vector3) -> void:
 	if movimiento.length_squared()<.00001 or not test_move(global_transform,movimiento):return

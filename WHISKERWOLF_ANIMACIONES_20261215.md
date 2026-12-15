@@ -1,5 +1,7 @@
 # Whiskerwolf · corrección de carrera y ataques
 
+**Revisión visual de Domador y Whiskerwolf · 15/12/2026:** salida circular continua del látigo y recuperación; portado largo adelantado y bajo; compañero con reposo animado, apoyo dinámico y seguimiento gradual. Caminar/nado fuente conservados. 329 controles aprobados y revisión gráfica expresamente autorizada, en perfil aislado; video de 38,8 s incluido. [Cambios, parámetros y límites](REVISION_DOMADOR_WHISKERWOLF_20261215.md). Sustituye la elevación fija de 9 cm y el reposo congelado de la integración inicial. Reiniciar sin nueva partida; sin cambios de reglas, modelos o créditos.
+
 Entrega local: `Codex/Entregas/Whiskerwolf_Corregido_20261215`, junto al proyecto. Contiene `Whiskerwolf_corregido.fbx`, `.glb`, `.blend`, texturas originales y los informes de verificación. El ZIP recibido permanece intacto. **El GLB corregido ya está integrado al juego como compañero del Domador**, conservando el paquete editable externo. No se gastaron créditos.
 
 La aclaración del creador determina el alcance: **caminar funciona como referencia; el cuerpo debe hundirse al nadar y sólo asomar la cabeza**. Ambas acciones se conservan. Se corrigen únicamente carrera y tres ataques. No se bajaron hombros ni se alteraron los huesos de enlace, la geometría, los pesos o las texturas para compensar un problema que depende de la animación.
@@ -47,7 +49,7 @@ Video: `Codex/Entregas/Whiskerwolf_Corregido_20261215/Revision_animaciones.mp4`.
 
 El creador autorizó incorporar el modelo revisado. `fauna/companeros/whiskerwolf/whiskerwolf.glb` es una copia idéntica del GLB corregido (SHA-256 `9853e77c9cfcaa2e88b1b4298cf78cf7451e73dec83031e6d5f76f76b22370d2`). Materiales PBR y texturas extraídas conservados; su `.glb.import` incluye `animation/fps=240`. Se importó únicamente esta carpeta en un proyecto aislado y se transfirió su caché local, sin importar globalmente la aventura.
 
-Nueva partida → Explorador → Domador de bestias, o continuar una partida de esa variante, crea un único Whiskerwolf. Sigue los puntos recorridos por el jugador, se apoya en el terreno y utiliza el nado original al entrar en agua profunda. El origen del animal se coloca en la superficie: el clip ya sumerge su cuerpo, sin añadir la inmersión de los pies del protagonista. En tierra, un ajuste externo de 9 cm alinea caminar con el apoyo original. Ninguna curva de caminar/nado se reescribe o retima.
+Nueva partida → Explorador → Domador de bestias, o continuar una partida de esa variante, crea un único Whiskerwolf. Sigue los puntos recorridos por el jugador, se apoya en el terreno y utiliza el nado original al entrar en agua profunda. El origen del animal se coloca en la superficie: el clip ya sumerge su cuerpo, sin añadir la inmersión de los pies del protagonista. En la integración inicial se usó un ajuste externo fijo de 9 cm; la revisión visual posterior lo sustituye por apoyo dinámico de la piel deformada sobre el terreno. Ninguna curva de caminar/nado se reescribe o retima.
 
 La cápsula consulta el mundo pero tiene capa física cero: no bloquea al protagonista, no activa interacciones ni encuentros y no es un objetivo hostil. Se reúne al teletransportar al jugador; una separación excesiva o atasco prolongado también permite reunirse. No agrega estado a la partida, premios, estadísticas, Salud ni turnos. Clase y cacerías existentes bastan para restaurarlo, incluyendo partidas anteriores.
 
@@ -56,7 +58,7 @@ En combate aparece junto al Domador. Antes de Vínculo sigue siendo pasivo. Al d
 ### Ajustes técnicos provisionales
 
 - `fauna/companeros/acompanante_del_domador.gd`: distancia de seguimiento/reencuentro, velocidad máxima y escalón.
-- `fauna/companeros/figura_whiskerwolf.gd`: escala, orientación, alineación del apoyo, clips por orden y fracciones de contacto. Reposo usa un fotograma de caminar por no haberse recibido un clip idle. Los bucles se configuran en copias de los recursos importados.
+- `fauna/companeros/figura_whiskerwolf.gd`: escala, orientación, alineación del apoyo, clips por orden y fracciones de contacto. El reposo congelado inicial queda sustituido por `Reposo_Whiskerwolf`, generado en el motor; no se recibió un clip idle fuente. Los bucles se configuran en copias de los recursos importados.
 - `interfaz/arena_de_combate.gd`: desplazamiento del compañero junto al protagonista.
 - Acoso/Impacto: `leopard_skill_feipu`; Cegadora: `leopard_skill2`; Desgarro: `leopard_skill_shuaiwei`. Esta asignación es de presentación, editable; no define ataques nuevos ni cambia la duración fuente de los clips.
 - Sólo se recibió esta forma 3D. Las evoluciones visuales N4/N7/N10 quedan para sus modelos futuros; no se simulan con escalados ni bonos inventados.

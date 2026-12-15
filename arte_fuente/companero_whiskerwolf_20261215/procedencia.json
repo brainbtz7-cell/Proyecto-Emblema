@@ -37,7 +37,7 @@
     "leopard_skill_feipu": 1.1,
     "leopard_skill_shuaiwei": 3.5
   },
-  "glb_validacion": "Seis clips importados en visor aislado Godot 4.7.2 a animation/fps=240; revision visual y comprobacion numerica del motor completadas. Sin integrar al juego.",
+  "glb_validacion": "Seis clips importados a animation/fps=240, revisados e integrados al Domador; archivo GLB conservado.",
   "creditos_meshy": 0,
   "ventanas_abiertas": false,
   "revision_visual": "COMPLETADA_EN_VISOR_AISLADO_CON_AUTORIZACION",
@@ -52,6 +52,11 @@
     "clips_conservados": [
       "dog_walk",
       "horse_Swim_Forward"
-    ]
+    ],
+    "informe_revision_visual": "revision_integrada_visual_20261215.json",
+    "controles_integracion_aprobados": 41,
+    "reposo": "Reposo_Whiskerwolf generado, no clip fuente",
+    "apoyo": "piel deformada y consulta de terreno en reposo/caminar, margen 0.003 m",
+    "seguimiento": "velocidad gradual y reunion lateral con suelo libre"
   }
 }

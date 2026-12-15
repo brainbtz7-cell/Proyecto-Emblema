@@ -18,7 +18,7 @@ extends Resource
 ## Mano principal baja del Bárbaro, relativa al montaje Torso; la guardia conserva su pose propia.
 @export var mano_pesada_reposo := Vector3(.20,-.17,-.24)
 ## Dirección del mango al sostener el arma pesada baja delante del cuerpo.
-@export var eje_pesada_reposo := Vector3(-.35,.84,-.41)
+@export var eje_pesada_reposo := Vector3(-.78,.43,-.45)
 ## Ambas manos quedan dentro del mango del mandoble y por debajo de su guarda.
 @export var separacion_reposo_mandoble := .18
 ## El asta del hacha admite un apoyo algo más separado.
@@ -45,7 +45,7 @@ extends Resource
 ## Tiempo para bajar o recuperar las manos, sin cambiar velocidad ni reglas de combate.
 @export_range(.1,1,.01) var mezcla_de_portado := .28
 ## Inclinación de las armas de dos manos al llevarlas bajas, cerca del cuerpo.
-@export var eje_de_portado_largo := Vector3(-.35,.84,-.41)
+@export var eje_de_portado_largo := Vector3(-.78,.43,-.45)
 ## Lanza/tridente cruzados bajos frente a la cintura: ninguna mano sube al hombro.
 @export var eje_de_portado_asta := Vector3(-.92,.30,-.24)
 ## Orientación estable al llevar maza, vara o mango de látigo con el brazo bajo.
@@ -58,6 +58,8 @@ extends Resource
 @export var elevacion_portado_largo := .20
 ## El Bárbaro lleva el mango a la altura de la mano de marcha, sin subirlo hasta el pecho.
 @export var elevacion_portado_pesada := .02
+## Mantiene el mango de las armas de dos manos delante de la armadura, sin atravesar la cintura.
+@export var avance_portado_largo := .28
 ## Separación entre manos en marcha para asta y para mango de arma pesada.
 @export var separacion_portado_asta := .48
 @export var separacion_portado_pesada := .18

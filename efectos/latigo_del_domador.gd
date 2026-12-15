@@ -13,6 +13,9 @@ extends Node3D
 @export var respuesta_ataque := 38.0
 ## Separación visual de la correa respecto del suelo.
 @export var margen_suelo := .025
+## Tramo reforzado que sale tangente al mango y forma un arco antes de caer.
+@export_range(2,6,1) var tramos_de_curva := 4
+@export_range(90,180,5) var angulo_de_curva := 170.0
 var segmentos: Array[MeshInstance3D] = []
 var tension := 0.0:
 	set(valor):tension = clampf(valor,0,1)
@@ -22,6 +25,7 @@ var _pisos := PackedFloat32Array()
 var _figura: Node3D
 var _ultima_ancla := Vector3.ZERO
 var _fase := 0.0
+var _correa_continua: MeshInstance3D
 
 func _ready() -> void:
 	process_priority = 20
@@ -52,9 +56,30 @@ func _ready() -> void:
 		seccion.radial_segments = 6
 		pieza.mesh = seccion
 		pieza.material_override = cuero
+		pieza.visible = false
 		add_child(pieza)
 		segmentos.append(pieza)
+	_correa_continua = MeshInstance3D.new()
+	_correa_continua.name = "CorreaContinua"
+	_correa_continua.material_override = cuero
+	add_child(_correa_continua)
 	reiniciar()
+
+func _curva_de_salida(origen: Vector3) -> PackedVector3Array:
+	var curva := PackedVector3Array()
+	var adelante := -_figura.global_basis.z.normalized() if is_instance_valid(_figura) else -global_basis.z.normalized()
+	var tangente := global_basis.y.normalized()
+	var exterior := _figura.global_basis.x.normalized() if is_instance_valid(_figura) else global_basis.x.normalized()
+	exterior = exterior.slide(tangente).normalized()
+	if exterior.length_squared()<.01:exterior = Vector3.FORWARD.slide(tangente).normalized()
+	var objetivo := adelante.slide(tangente).normalized()
+	if objetivo.length_squared()>.01:exterior = exterior.slerp(objetivo,tension).normalized()
+	var paso := deg_to_rad(angulo_de_curva)*(1.0-tension*.5)/tramos_de_curva
+	var radio := (longitud/segmentos.size())/(2.0*sin(paso*.5))
+	for i in tramos_de_curva+1:
+		var angulo := paso*i
+		curva.append(origen+tangente*sin(angulo)*radio+exterior*(1.0-cos(angulo))*radio)
+	return curva
 
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -76,6 +101,15 @@ func reiniciar() -> void:
 		_anteriores[i] = puntos[i]
 		_pisos[i] = piso+margen_suelo
 	_ultima_ancla = origen
+	var curva := _curva_de_salida(origen)
+	for i in curva.size():
+		puntos[i] = curva[i]
+		_anteriores[i] = curva[i]
+	for i in range(curva.size(),puntos.size()):
+		var distancia := longitud*float(i-tramos_de_curva)/segmentos.size()
+		var caida := minf(distancia,maxf(0,curva[-1].y-piso-margen_suelo))
+		puntos[i] = curva[-1]+Vector3.DOWN*caida+lateral*(distancia-caida)
+		_anteriores[i] = puntos[i]
 	_actualizar()
 
 func _process(delta: float) -> void:
@@ -117,16 +151,17 @@ func _integrar(delta: float,origen: Vector3) -> void:
 			objetivo.y -= .10*t*t
 			puntos[i] = puntos[i].lerp(objetivo,1.0-exp(-respuesta_ataque*tension*delta))
 	var largo := longitud/segmentos.size()
+	var curva := _curva_de_salida(origen)
 	for repeticion in 16:
-		puntos[0] = origen
-		for i in segmentos.size():
+		for i in curva.size():puntos[i] = curva[i]
+		for i in range(tramos_de_curva,segmentos.size()):
 			var diferencia := puntos[i+1]-puntos[i]
 			var correccion := diferencia*(1.0-largo/maxf(.00001,diferencia.length()))
-			if i==0:puntos[i+1] -= correccion
+			if i==tramos_de_curva:puntos[i+1] -= correccion
 			else:
 				puntos[i] += correccion*.5
 				puntos[i+1] -= correccion*.5
-		for i in range(1,puntos.size()):
+		for i in range(tramos_de_curva+1,puntos.size()):
 			puntos[i].y = maxf(puntos[i].y,_pisos[i])
 			if is_instance_valid(_figura) and i>1:
 				var relativo := puntos[i]-_figura.global_position
@@ -134,7 +169,9 @@ func _integrar(delta: float,origen: Vector3) -> void:
 					var horizontal := Vector3(relativo.x,0,relativo.z)
 					if horizontal.length_squared()<.32*.32 and horizontal.length_squared()>.00001:
 						puntos[i] += horizontal.normalized()*(.32-horizontal.length())
-	puntos[0] = origen
+	for i in curva.size():
+		puntos[i] = curva[i]
+		_anteriores[i] = curva[i]
 
 func _punto(t: float) -> Vector3:
 	if puntos.is_empty():return anclaje
@@ -149,3 +186,45 @@ func _actualizar() -> void:
 		segmentos[i].position = (inicio+fin)*.5
 		if inicio.distance_squared_to(fin)>.0000001:segmentos[i].quaternion = Quaternion(Vector3.UP,inicio.direction_to(fin))
 		segmentos[i].scale.y = maxf(.00001,inicio.distance_to(fin))
+	if _correa_continua!=null:_dibujar_tubo()
+
+func _dibujar_tubo() -> void:
+	var centros := PackedVector3Array()
+	var muestras := segmentos.size()*4
+	for i in muestras+1:
+		var t := float(i)/muestras*segmentos.size()
+		var indice := mini(int(t),segmentos.size()-1)
+		var f := t-indice
+		var a := to_local(puntos[indice])
+		var b := to_local(puntos[indice+1])
+		var antes := to_local(puntos[maxi(0,indice-1)])
+		var despues := to_local(puntos[mini(puntos.size()-1,indice+2)])
+		var entrada := (b-antes)*.5 if indice>0 else Vector3.UP*a.distance_to(b)
+		var salida := (despues-a)*.5
+		var centro := a*(2*f*f*f-3*f*f+1)+entrada*(f*f*f-2*f*f+f)+b*(-2*f*f*f+3*f*f)+salida*(f*f*f-f*f)
+		centros.append(centro)
+	var vertices := PackedVector3Array()
+	var normales := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var normal := Vector3.RIGHT
+	for i in centros.size():
+		var direccion := centros[maxi(0,i-1)].direction_to(centros[mini(centros.size()-1,i+1)])
+		normal = normal.slide(direccion).normalized()
+		if normal.length_squared()<.01:normal = Vector3.FORWARD.slide(direccion).normalized()
+		var otra := direccion.cross(normal).normalized()
+		for j in 8:
+			var radial := normal*cos(TAU*j/8.0)+otra*sin(TAU*j/8.0)
+			vertices.append(centros[i]+radial*lerpf(.016,.006,float(i)/(centros.size()-1)))
+			normales.append(radial)
+			if i<muestras:
+				var a := i*8+j
+				var b := i*8+(j+1)%8
+				indices.append_array(PackedInt32Array([a,a+8,b,b,a+8,b+8]))
+	var datos: Array = []
+	datos.resize(Mesh.ARRAY_MAX)
+	datos[Mesh.ARRAY_VERTEX] = vertices
+	datos[Mesh.ARRAY_NORMAL] = normales
+	datos[Mesh.ARRAY_INDEX] = indices
+	var malla := ArrayMesh.new()
+	malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,datos)
+	_correa_continua.mesh = malla

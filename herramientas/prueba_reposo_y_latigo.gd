@@ -94,6 +94,9 @@ func correr() -> void:
 	arma.colocar(arma.reposo())
 	for i in 20:posar(false)
 	latigo.reiniciar()
+	verificar(latigo.puntos[0].direction_to(latigo.puntos[1]).dot(latigo.global_basis.y.normalized())>.85,"la correa sale siguiendo el mango, sin doblarse hacia abajo de inmediato")
+	verificar(latigo.puntos[2].y>latigo.puntos[0].y+.08,"el comienzo forma un arco sobre el mango")
+	verificar(latigo.get_node("CorreaContinua").mesh.get_surface_count()==1,"superficie continua sin cilindros separados")
 	for i in 90:latigo._process(1.0/60)
 	verificar(latigo.segmentos.size()==16 and latigo.puntos.size()==17,"correa continua con sus dieciséis tramos")
 	verificar(latigo.puntos[0].distance_to(latigo.to_global(latigo.anclaje))<.0001,"correa unida a la salida del mango")
@@ -118,12 +121,13 @@ func correr() -> void:
 	verificar(minima>=figura.global_position.y+.02,"la correa respeta el piso")
 	var maxima := -INF
 	for punto: Vector3 in latigo.puntos:maxima = maxf(maxima,punto.y)
-	verificar(maxima<=latigo.puntos[0].y+.02,"bajo un techo, el látigo sigue cayendo hacia el piso")
+	verificar(maxima<=latigo.puntos[0].y+.22,"bajo un techo, permite el arco inicial y cae hacia el piso")
 	figura.position.x += 50
 	latigo._process(1.0/60)
 	verificar(latigo.puntos[0].distance_to(latigo.to_global(latigo.anclaje))<.0001 and absf(longitud_real(latigo)-latigo.longitud)<.08,"teletransporte restablece la correa sin dejarla en el escenario anterior")
 	print("CORREA longitud=",longitud_real(latigo)," avance_ataque=",avance," minimo=",minima)
 	mundo.queue_free()
+	await process_frame
 	await process_frame
 	print("REPOSO_LATIGO_FINAL: ",fallos==0," · ",total," controles")
 	quit(0 if fallos==0 else 1)

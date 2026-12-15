@@ -1,4 +1,7 @@
 # Nuevo protagonista Klaimyr de Meshy
+
+**Revisión visual de Domador y Whiskerwolf · 15/12/2026:** salida circular continua del látigo y recuperación; portado largo adelantado y bajo; compañero con reposo animado, apoyo dinámico y seguimiento gradual. Caminar/nado fuente conservados. 329 controles aprobados y revisión gráfica expresamente autorizada, en perfil aislado; video de 38,8 s incluido. [Cambios, parámetros y límites](REVISION_DOMADOR_WHISKERWOLF_20261215.md). Sustituye la elevación fija de 9 cm y el reposo congelado de la integración inicial. Reiniciar sin nueva partida; sin cambios de reglas, modelos o créditos.
+
 Fecha: 14/12/2026.
 
 **Brazos bajos y látigo · 15/12/2026:** corregido el reposo T y la vuelta a objetivos altos al detenerse. Brazos bajos desde la primera pose y al caminar con las diez combinaciones; agarres, dedos, guardias y cortes conservados. Correa con caída e inercia en espacio mundial, longitud constante y despliegue/retorno, manteniendo mango Meshy. 285 controles sin ventanas aprobados; aviso de certificados, sin errores de script/materiales/UID observados. [Causas, parámetros y límites](REPOSO_Y_LATIGO_20261215.md). Reiniciar el juego, sin nueva partida. Sin modificar modelos, reglas o Whiskerwolf; sin importaciones, créditos ni debugger.
