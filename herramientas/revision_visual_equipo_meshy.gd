@@ -94,6 +94,11 @@ func correr() -> void:
 	arma = jugador.get("_arma_visible") as ArmaDelGuerrero
 	for i in 5:await process_frame
 	var p := ArmaDelGuerrero.Postura
+	var gestos := GestosDeCombate.new()
+	mundo.add_child(gestos)
+	var blanco := Node3D.new()
+	blanco.position = Vector3(0,0,-2.5)
+	mundo.add_child(blanco)
 	for id: String in armas:
 		arma.free()
 		arma = ArmaDelGuerrero.new()
@@ -103,6 +108,7 @@ func correr() -> void:
 		await create_timer(.35).timeout
 		await foto(id+"_reposo")
 		if id in ["greatsword","war_axe"]:
+			await foto(id+"_agarre_detalle",Vector3(1.2,1.25,-1.5))
 			await foto(id+"_reposo_lateral",Vector3(4.5,1.6,-1.7))
 			await foto(id+"_reposo_espalda",Vector3(-2.7,1.9,4.5))
 		arma.colocar(p.GUARDIA,.16)
@@ -122,6 +128,11 @@ func correr() -> void:
 			await foto(id+"_marcha_espalda",Vector3(-3.8,1.7,2.8))
 			figura.animar(.016,Vector3.ZERO,5.5,true,Vector3.ZERO)
 			await create_timer(.35).timeout
+		if id in ["greatsword","war_axe"]:
+			var contacto := func() -> void:foto(id+"_corte_contacto",Vector3(2.7,1.9,-4.5))
+			await gestos.corte(arma,figura,blanco,false,false,contacto)
+			await create_timer(.35).timeout
+			await foto(id+"_retorno")
 		print("VISUAL: ",id," extensión máxima acumulada=",extension_maxima)
 	print("VISUAL_FINAL: recorrido completado; capturas=",salida)
 	jugador.queue_free()

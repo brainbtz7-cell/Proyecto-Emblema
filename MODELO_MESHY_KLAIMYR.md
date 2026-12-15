@@ -1,6 +1,20 @@
 # Nuevo protagonista Klaimyr de Meshy
 Fecha: 14/12/2026.
 
+## Cierre real de dedos incorporado · 15/12/2026
+
+Sustituye la limitación de manos siempre abiertas descrita en los antecedentes inferiores. Se añadieron dos deformaciones reversibles a la malla original: `AgarreDerecho` y `AgarreIzquierdo`, con flexión de dedos y oposición del pulgar. Son formas de apertura/cierre colectivas, no nuevos huesos para animar cada falange por separado. La fuente conserva sus 9.918 vértices, UV, materiales/texturas, 35 huesos y doce acciones; se afectan 266/255 vértices de mano respectivamente. El `.blend` original está intacto; la copia modificada y el informe completo están en `Codex/Revisiones/DedosMeshy_20261215/`.
+
+Había también una orientación incorrecta: el ancho de esta palma corresponde al eje local Z, mientras se venía alineando X (grosor) con el mango. Ahora el mango cruza Z; el centro de cierre se refleja según la mano y la geometría reflejada enfrenta las palmas sin la inversión especial anterior del escudo/Bárbaro. Si el giro de muñeca excede 55°, se reparte hacia el antebrazo manteniendo posición/orientación global final de la palma.
+
+El cierre se mezcla en 0,14 s al tomar equipo, se abre al nadar y deja libre la izquierda del látigo o la derecha del arco en reposo. La mano de cuerda se cierra durante tensado/soltado. Copias de inventario/arena tienen valores independientes; el retrato congelado recibe la pose final. Durante los cortes pesados se conserva el eje original del clip, capturado antes del ajuste de manos; ambas palmas se orientan al mango usando el plano de codo nativo. No se cambiaron clips, tiempos de contacto, daño o turnos.
+
+Reproducción: `herramientas/blender/cerrar_manos_meshy.py -- --fuente=<guardian_preparado.blend> --trabajo=<carpeta>` ejecutado por Blender. Ajustes de radio/apertura/ángulos en `arte_fuente/agarres_meshy_20261215/ajustes.json`, procedencia/hash en esa misma carpeta. El centro de agarre del perfil debe corresponder al radio e inicio de dedos al regenerar. El radio está calibrado para las empuñaduras temporales actuales; al incorporar armas 3D diferentes se revisará su encaje. El modelo puede requerir refinamiento manual de nudillos/garras en primeros planos; no se afirma un rig independiente de dedos ni ausencia de cualquier intersección con futuros equipos.
+
+Se importó únicamente este GLB/texturas en un proyecto temporal, conservando los UID de texturas existentes. No se hizo importación global ni se modificaron las imágenes. Banco gráfico autorizado: diez combinaciones, reposos/guardias, muestras de marcha, detalles y cortes/retorno; conjunto en `Codex/Revisiones/DedosMeshy_20261215/Final/`. El contacto del mandoble se volvió a validar con su dirección nativa en `MandobleValidado/`. Ejecuciones finalizadas; partida habitual intacta, sin generaciones Meshy o créditos.
+
+Verificación final: **106 + 141 + 61 = 308 controles aprobados**, sin errores de script observados. Persiste el mensaje del almacén de certificados de Windows. El nuevo `prueba_dedos_meshy.gd` verifica deformaciones localizadas reales, cierre/liberación por objeto, ancho de palma sobre mango, independencia de copias y agarre/dirección/impacto único de ambos cortes nativos. Los controles de la auditoría inferior se conservan como antecedentes.
+
 ## Bárbaro con reposo bajo · corrección posterior del 15/12/2026
 
 La captura del creador mostró que el reposo seguía pareciendo una guardia alta. El reposo generado copiaba las rotaciones de clavícula de la pose de enlace T; además los objetivos PESADA mantenían manos/codos altos y separaban las manos del mandoble unos 30 cm, llevando el apoyo hacia la guarda. No era necesario regenerar el modelo.

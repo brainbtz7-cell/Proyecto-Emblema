@@ -143,7 +143,7 @@ func correr() -> void:
 					"palma dentro del mango y bajo la guarda: "+id+"/"+sufijo)
 			var mano_d := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("ManoDerecho"))
 			var mano_i := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("ManoIzquierdo"))
-			verificar(mano_d.basis.x.normalized().dot(mano_i.basis.x.normalized()) < -.9,
+			verificar((-mano_d.basis.x.normalized()).dot(mano_i.basis.x.normalized()) < -.9,
 				"manos opuestas alrededor del mango pesado: "+id)
 		var maximo_pose := 1.0
 		for pose: int in ArmaDelGuerrero.EMPUNADURAS.keys():

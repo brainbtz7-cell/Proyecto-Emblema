@@ -149,13 +149,16 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	_resolver_cadena(superior,inferior,mano,objetivo,polo,estiramiento_maximo)
 
 func punto_de_agarre(sufijo: String) -> Vector3:
-	return esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Mano"+sufijo])*centro_agarre)
+	return esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Mano"+sufijo])*centro_de_agarre(sufijo))
+
+func centro_de_agarre(_sufijo: String) -> Vector3:
+	return centro_agarre
 
 func _resolver_agarre(sufijo: String,objetivo: Vector3,arma: Node3D) -> void:
 	var mano := _huesos["Mano"+sufijo]
 	var base_mundo := _base_de_agarre(sufijo,arma)
 	var base_local := esqueleto.global_basis.orthonormalized().inverse()*base_mundo
-	var muneca := objetivo-esqueleto.global_basis*(base_local*centro_agarre)
+	var muneca := objetivo-esqueleto.global_basis*(base_local*centro_de_agarre(sufijo))
 	_resolver_brazo(sufijo,muneca)
 	var padre := esqueleto.get_bone_parent(mano)
 	var base_padre := esqueleto.get_bone_global_pose(padre).basis.orthonormalized()

@@ -17,6 +17,12 @@ extends Resource
 @export var separacion_reposo_hacha := .26
 ## Codos más bajos y próximos al cuerpo en reposo; X se refleja según el brazo.
 @export var polo_pesada_reposo := Vector3(.18,-.90,.10)
+## Centro del mango en la mano cerrada; X se refleja entre mano derecha e izquierda.
+@export var centro_mano_cerrada := Vector3(.05,.13,-.02)
+## Tiempo de apertura/cierre de dedos al tomar o liberar equipo.
+@export_range(.05,.5,.01) var mezcla_dedos := .14
+## La pronación excesiva se reparte hacia el antebrazo sin perder el centro del mango.
+@export_range(25,70,1) var limite_torsion_muneca := 55.0
 @export var caminar: StringName = &"Walking"
 @export var correr: StringName = &"Running"
 @export var muerte: StringName = &"Dead"

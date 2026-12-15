@@ -2,6 +2,14 @@
 
 Chequeo de la implementación real de Godot 4.7.2. El creador generará los modelos 3D después; este pase no solicita generaciones, descargas, compras ni créditos Meshy. Las láminas aprobadas se conservan como referencia.
 
+## Dedos cerrados y eje de palma corregido · actualización posterior
+
+El creador pidió resolver el cierre real, no limitarse a colocar la palma. Se añadieron dos formas de cierre/apertura con flexión de dedos y oposición del pulgar en la malla fuente, sin cambiar topología, UV, texturas, rig corporal o acciones. Se corrigió el eje de agarre: Z es el ancho de la palma de este modelo y X su grosor. El giro excesivo de muñeca se reparte hacia el antebrazo conservando el agarre.
+
+El cierre responde al equipo, libera manos en nado y las que no sostienen objeto; en el arco la mano de cuerda sólo cierra durante el tiro. Cortes conservan dirección del clip original antes del ajuste de muñecas, su plano de codos y sus tiempos/impacto único. Son deformaciones colectivas, no control individual de falanges. Ajustes y fuente reproducible en [MODELO_MESHY_KLAIMYR.md](MODELO_MESHY_KLAIMYR.md) y `arte_fuente/agarres_meshy_20261215/`; el radio está calibrado para los mangos temporales actuales y se revisará al recibir modelos de armas diferentes.
+
+Banco gráfico autorizado inspeccionado y terminado; capturas en `Codex/Revisiones/DedosMeshy_20261215/Final/` y validación final de corte en `MandobleValidado/`. **308 controles finales aprobados**: 106 del modelo, 141 de presentación/clases y 61 de dedos, sin errores de script observados; aviso de certificados del entorno. Importación aislada de un GLB, sin importación global, generaciones Meshy, créditos o partida habitual. Los apartados inferiores son antecedentes cuando indican cierre de dedos todavía pendiente.
+
 ## Corrección del reposo del Bárbaro tras captura del creador
 
 La corrección anatómica anterior resolvía longitudes/contacto, pero no el reposo alto del mandoble. Se mantenían las clavículas de la pose T en el neutral y objetivos de manos de una guardia pesada. Se corrigió el neutral con descenso de clavículas de 10°, sin tocar la pose de enlace, y se añadieron objetivos de reposo bajos, codos hacia abajo y apoyo de segunda mano dentro del mango. Mandoble: separación de palmas de 18 cm; hacha: 26 cm. La mano izquierda queda orientada al lado opuesto del mango. El transporte en marcha pesada ya no añade los 20 cm de elevación de las astas: usa 2 cm y apoyo de 18 cm. Todo es editable.
@@ -79,7 +87,7 @@ Las ocho opciones están en el catálogo jugable y conservan clase, variante y a
 ## Ajustes pendientes, en orden recomendado
 
 1. **Clips específicos de arma sobre este rig.** Fuera de los dos cortes pesados y locomoción, buena parte de las acciones mantiene una presentación procedural. Priorizar lanza/tridente, maza/escudo y daga/espada; después tiro de arco y látigo. No asignar el mismo corte a todas las armas. Aprovechar los clips originales sólo tras ajustar su orientación, contacto y recuperación.
-2. **Dedos y deformación del agarre.** El rig fuente no articula todos los dedos. Las palmas pueden tocar la empuñadura sin que las garras se cierren alrededor. Necesita rig/pesos y poses de mano, no sólo mover el arma.
+2. **Refinamiento del agarre.** El cierre colectivo ya está implementado mediante deformaciones de malla. A futuro, un rig por falange permitiría gestos de dedos independientes; al recibir armas con mangos diferentes habrá que ajustar su radio y revisar nudillos/garras de cerca.
 3. **Revisión visual de prendas en más movimientos.** El alargamiento excesivo de las poses procedurales quedó corregido mediante aproximación anatómica en la revisión posterior superior. El límite 1,5 sigue como respaldo, especialmente para clips nativos todavía sin auditoría completa de deformaciones. Continuar verificando hombros, brazales, cola y rodillas en ataques, carrera y nado; no se declara resuelta toda superposición de superficies.
 4. **Pies y acciones sin clip específico.** La marcha/carrera usan clips nativos, pero el adaptador Meshy no aplica la corrección individual de suelo del modelo anterior. Revisar visualmente pendientes/escalones, deslizamiento al frenar y apoyo durante ataques. Salto, natación, defensa y reacción a impactos aún tienen componentes provisionales.
 5. **Sustituir armas temporales al recibir los modelos.** El juego conserva geometría procedural; las once láminas aprobadas todavía no son once modelos integrados. Ajustar origen, escala, ejes y empuñaduras de cada entrega sobre el protagonista; conservar los dos agarres del asta, el maneral del escudo y la salida mágica. Cuerda, flecha y correa flexible siguen necesitando animación propia.

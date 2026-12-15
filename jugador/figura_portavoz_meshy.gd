@@ -12,6 +12,10 @@ var _portado := 0.0
 var _bases_portado: Dictionary[String,Basis] = {}
 var _polos_portado: Dictionary[String,Vector3] = {}
 var _reposo_pesado := 0.0
+var _malla_manos: MeshInstance3D
+var _formas_manos: Dictionary[String,int] = {}
+var _cierres_manos: Dictionary[String,float] = {"Derecho":0.0,"Izquierdo":0.0}
+var _mano_del_clip := Transform3D.IDENTITY
 
 func _crear_equipo_visible() -> EquipoVisiblePortavoz:
 	return preload("res://jugador/equipo_visible_meshy.gd").new()
@@ -37,6 +41,10 @@ func _ready() -> void:
 	_crear_reposo_neutro()
 	_reproducir(perfil.reposo,1.0,0.0)
 	animador.advance(0)
+	_malla_manos = $Inclinacion/Giro/Visual.find_child("KlaimyrMeshy",true,false) as MeshInstance3D
+	if _malla_manos != null:
+		for sufijo: String in ["Derecho","Izquierdo"]:
+			_formas_manos[sufijo] = _malla_manos.find_blend_shape_by_name("Agarre"+sufijo)
 
 func _normalizar_avance(animacion: Animation) -> void:
 	var pelvis := esqueleto.find_bone("Pelvis")
@@ -137,6 +145,7 @@ func _process(delta: float) -> void:
 			_reproducir(perfil.correr if correr else perfil.caminar,clampf(_rapidez_visual/maxf(.1,referencia),.2,1.8))
 		else:_reproducir(perfil.reposo,1.0)
 	animador.advance(delta*_velocidad_clip)
+	if _brazos_del_clip:_capturar_mano_del_clip()
 	if nadando or not _en_suelo:
 		for sufijo: String in ["Derecho","Izquierdo"]:
 			var lado := 1.0 if sufijo == "Derecho" else -1.0
@@ -146,6 +155,7 @@ func _process(delta: float) -> void:
 		_rotar("Cola%d"%i,Vector3.UP,sin(_ritmo-i*.55)*perfil.amplitud_cola*(.3+_esfuerzo))
 	var arma := _arma_actual()
 	if arma != null:arma.visible = not nadando
+	_cerrar_dedos(arma,delta)
 	var baja := arma != null and arma.id in ["greatsword","war_axe"] and arma.pose_actual == ArmaDelGuerrero.Postura.PESADA and not _brazos_del_clip and not nadando and _en_suelo
 	# El retrato se posa con delta cero y después se congela: necesita la pose final.
 	_reposo_pesado = (1.0 if baja else 0.0) if is_zero_approx(delta) else move_toward(_reposo_pesado,1.0 if baja else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
@@ -180,11 +190,43 @@ func _arma_actual() -> ArmaDelGuerrero:
 func _base_de_agarre(sufijo: String,arma: Node3D) -> Basis:
 	if _bases_portado.has(sufijo):return _bases_portado[sufijo]
 	var base := super._base_de_agarre(sufijo,arma)
-	# Pulgares opuestos al sujetar el escudo por detrás o apoyar la segunda mano sobre el mango pesado.
-	if sufijo == "Izquierdo" and arma is ArmaDelGuerrero and (arma.con_escudo() or arma.id in ["greatsword","war_axe"] and not _brazos_del_clip):
-		base.x = -base.x
-		base.z = -base.z
-	return base
+	# Las manos tienen geometría reflejada: el cierre hacia X opuesto ya enfrenta las palmas.
+	# En este rig Z recorre el ancho de la palma y X su grosor: el mango cruza Z, no X.
+	return Basis(-base.z,base.y,base.x)
+
+func centro_de_agarre(sufijo: String) -> Vector3:
+	var centro := perfil.centro_mano_cerrada
+	if sufijo == "Derecho":centro.x = -centro.x
+	return centro
+
+func _resolver_agarre(sufijo: String,objetivo: Vector3,arma: Node3D) -> void:
+	super._resolver_agarre(sufijo,objetivo,arma)
+	var mano := _huesos["Mano"+sufijo]
+	var reposo := esqueleto.get_bone_rest(mano).basis.get_rotation_quaternion()
+	var cambio := reposo.inverse()*esqueleto.get_bone_pose_rotation(mano)
+	var torsion := wrapf(2*atan2(cambio.y,cambio.w),-PI,PI)
+	var exceso := absf(torsion)-deg_to_rad(perfil.limite_torsion_muneca)
+	if exceso <= 0:return
+	var global_mano := esqueleto.get_bone_global_pose(mano)
+	var antebrazo := esqueleto.get_bone_parent(mano)
+	var giro := esqueleto.get_bone_pose_rotation(antebrazo)*Quaternion(Vector3.UP,signf(torsion)*exceso)
+	esqueleto.set_bone_pose_rotation(antebrazo,giro.normalized())
+	var padre := esqueleto.get_bone_global_pose(antebrazo)
+	# Mantiene posición y orientación final de la palma al repartir el giro en el antebrazo.
+	esqueleto.set_bone_pose_position(mano,padre.affine_inverse()*global_mano.origin)
+	esqueleto.set_bone_pose_rotation(mano,(padre.basis.orthonormalized().inverse()*global_mano.basis.orthonormalized()).get_rotation_quaternion())
+
+func _cerrar_dedos(arma: ArmaDelGuerrero,delta: float) -> void:
+	if _malla_manos == null:return
+	for sufijo: String in ["Derecho","Izquierdo"]:
+		var tomar := arma != null and not nadando
+		if tomar and sufijo == "Izquierdo" and arma.id == "whip":tomar = false
+		if tomar and sufijo == "Derecho" and arma.id == "bow":
+			tomar = arma.pose_actual in [ArmaDelGuerrero.Postura.CARGA,ArmaDelGuerrero.Postura.ESTOCADA]
+		var destino := 1.0 if tomar else 0.0
+		_cierres_manos[sufijo] = destino if is_zero_approx(delta) else move_toward(_cierres_manos[sufijo],destino,delta/maxf(.05,perfil.mezcla_dedos))
+		var indice: int = _formas_manos.get(sufijo,-1)
+		if indice >= 0:_malla_manos.set_blend_shape_value(indice,_cierres_manos[sufijo])
 
 func agarres_pesados_en_reposo(id_arma: String) -> Array[Vector3]:
 	var separacion := perfil.separacion_reposo_hacha if id_arma == "war_axe" else perfil.separacion_reposo_mandoble
@@ -198,7 +240,7 @@ func _portar_en_marcha(arma: ArmaDelGuerrero) -> void:
 		var brazo := _torso.get_node("Brazo"+sufijo) as Node3D
 		var base := Transform3D(_base_de_agarre(sufijo,arma),(brazo.get_node("Mano") as Node3D).global_position)
 		var mano := esqueleto.global_transform*esqueleto.get_bone_global_pose(_huesos["Mano"+sufijo])
-		mano.origin = mano*centro_agarre
+		mano.origin = mano*centro_de_agarre(sufijo)
 		originales.append(base)
 		destino.append(base.interpolate_with(mano,_portado))
 		var hombro := esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos["Brazo"+sufijo]).origin)
@@ -225,7 +267,7 @@ func _aproximar_agarres(arma: ArmaDelGuerrero) -> void:
 		var mano := _huesos["Mano"+sufijo]
 		var hombro := esqueleto.to_global(esqueleto.get_bone_global_pose(brazo).origin)
 		var base_local := esqueleto.global_basis.orthonormalized().inverse()*_base_de_agarre(sufijo,arma)
-		var centro := esqueleto.global_basis*(base_local*centro_agarre)
+		var centro := esqueleto.global_basis*(base_local*centro_de_agarre(sufijo))
 		centros.append(hombro+centro-palma.global_position)
 		var largo := esqueleto.to_global(_reposos[brazo].origin).distance_to(esqueleto.to_global(_reposos[codo].origin))
 		largo += esqueleto.to_global(_reposos[codo].origin).distance_to(esqueleto.to_global(_reposos[mano].origin))
@@ -243,6 +285,12 @@ func _aproximar_agarres(arma: ArmaDelGuerrero) -> void:
 	for palma in palmas:palma.global_position += traslado
 
 func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
+	if _brazos_del_clip:
+		var hombro := esqueleto.get_bone_global_pose(_huesos["Brazo"+sufijo]).origin
+		var codo := esqueleto.get_bone_global_pose(_huesos["Antebrazo"+sufijo]).origin
+		var polo_nativo := (esqueleto.global_basis*(codo-hombro)).normalized()
+		_resolver_cadena(_huesos["Brazo"+sufijo],_huesos["Antebrazo"+sufijo],_huesos["Mano"+sufijo],objetivo,polo_nativo,estiramiento_maximo)
+		return
 	if not _polos_portado.has(sufijo) and is_zero_approx(_reposo_pesado):
 		super._resolver_brazo(sufijo,objetivo)
 		return
@@ -253,12 +301,14 @@ func _resolver_brazo(sufijo: String,objetivo: Vector3) -> void:
 	if _polos_portado.has(sufijo):polo = polo.normalized().lerp(_polos_portado[sufijo],_portado)
 	_resolver_cadena(_huesos["Brazo"+sufijo],_huesos["Antebrazo"+sufijo],_huesos["Mano"+sufijo],objetivo,polo,estiramiento_maximo)
 
-## Durante un corte importado el arma sigue las manos; el IK no sobrescribe sus pistas.
+func _capturar_mano_del_clip() -> void:
+	_mano_del_clip = esqueleto.get_bone_global_pose(_huesos["ManoDerecho"])
+
+## Conserva la dirección del corte original y adapta las dos palmas al ancho real del mango.
 func arma_desde_animacion(arma: ArmaDelGuerrero) -> bool:
 	if not _brazos_del_clip or esqueleto == null:return false
-	var derecha := punto_de_agarre("Derecho")
-	var mano := esqueleto.get_bone_global_pose(_huesos["ManoDerecho"])
-	var eje_mundo := (esqueleto.global_basis*mano.basis.x).normalized()
+	var derecha := esqueleto.to_global(_mano_del_clip*centro_de_agarre("Derecho"))
+	var eje_mundo := (esqueleto.global_basis*_mano_del_clip.basis.x).normalized()
 	var izquierda := derecha+eje_mundo*perfil.separacion_manos_corte
 	var eje := _torso.global_basis.orthonormalized().inverse()*eje_mundo
 	if eje.length_squared() < .1:return false
@@ -266,6 +316,7 @@ func arma_desde_animacion(arma: ArmaDelGuerrero) -> bool:
 	arma.quaternion = Quaternion(Vector3.UP,eje.normalized())
 	(_brazo_derecho.get_node("Mano") as Node3D).global_position = derecha
 	(_brazo_izquierdo.get_node("Mano") as Node3D).global_position = izquierda
+	_resolver_agarre("Derecho",derecha,arma)
 	_resolver_agarre("Izquierdo",izquierda,arma)
 	return true
 
@@ -285,6 +336,7 @@ func ejecutar_corte_animado(arma: ArmaDelGuerrero,blanco: Node3D,intenso: bool,a
 	_brazos_del_clip = true
 	_reproducir(nombre,animador.get_animation(nombre).length/duracion,.10)
 	animador.seek(0,true)
+	_capturar_mano_del_clip()
 	var carga := create_tween()
 	carga.tween_property(self,"position",marca,duracion*contacto).set_trans(Tween.TRANS_SINE)
 	await carga.finished
@@ -302,6 +354,7 @@ func animar_caida(segundos: float) -> void:
 	_clip_forzado = perfil.muerte
 	_brazos_del_clip = true
 	_reproducir(perfil.muerte,animador.get_animation(perfil.muerte).length/maxf(segundos,.30),.06)
+	_capturar_mano_del_clip()
 	await get_tree().create_timer(maxf(segundos,.30)).timeout
 
 func al_saltar() -> void:

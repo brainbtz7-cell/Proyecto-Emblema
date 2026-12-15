@@ -1,0 +1,42 @@
+{
+  "fuente_blend": "Codex/Revisiones/Meshy_20261214/guardian_preparado.blend",
+  "fuente_original_conservada": true,
+  "script": "herramientas/blender/cerrar_manos_meshy.py",
+  "ajustes": "arte_fuente/agarres_meshy_20261215/ajustes.json",
+  "vertices_fuente": 9918,
+  "huesos": 35,
+  "acciones": [
+    "Attack",
+    "Axe_Breathe_and_Look_Around",
+    "Axe_Spin_Attack",
+    "Axe_Stance",
+    "Cautious_Crouch_Walk_Forward",
+    "Charged_Slash",
+    "Charged_Upward_Slash",
+    "Dead",
+    "Double_Blade_Spin",
+    "Draw_and_Shoot_from_Back",
+    "Running",
+    "Walking"
+  ],
+  "formas": {
+    "AgarreDerecho": {
+      "vertices_afectados": 266,
+      "centro_agarre": [
+        -0.05,
+        0.13,
+        -0.02
+      ]
+    },
+    "AgarreIzquierdo": {
+      "vertices_afectados": 255,
+      "centro_agarre": [
+        0.05,
+        0.13,
+        -0.02
+      ]
+    }
+  },
+  "sha256_glb": "110670718fe59bd8b7a1478b62a36020331874025499808c3ec5e6159f0fbfee",
+  "generaciones_meshy": 0
+}
