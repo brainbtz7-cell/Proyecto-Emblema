@@ -60,6 +60,19 @@ extends Resource
 @export_range(.1,.9,.01) var contacto_mandoble := .38
 ## Acota sólo el corte del hacha: su geometría no desciende bajo el plano de apoyo del personaje.
 @export var proteger_recorrido_hacha := true
+## Extiende la misma protección al mandoble sin sustituir el clip del creador.
+@export var proteger_recorrido_mandoble := true
+## Separa objetos rígidos del volumen central del cuerpo y del plano de apoyo.
+@export var proteger_cuerpo_equipo := true
+@export_range(.0,.08,.005) var margen_cuerpo_equipo := .015
+@export_range(.01,.15,.01) var margen_suelo_equipo := .04
+## Envolventes visuales conservadoras, independientes de las colisiones jugables.
+@export_range(.12,.3,.01) var radio_torso_equipo := .18
+@export_range(.10,.25,.01) var radio_cabeza_equipo := .15
+@export_range(.06,.16,.005) var radio_pierna_equipo := .09
+## Si el alcance de los brazos impide apartar el mango, abre el arco hacia fuera del cuerpo.
+@export_range(1,10,1) var paso_giro_recorrido := 4.0
+@export_range(10,90,2) var giro_maximo_recorrido := 64.0
 ## Separación visual mínima del filo, pomo y asta respecto del suelo, en metros.
 @export_range(.01,.2,.01) var margen_suelo_hacha := .06
 ## Velocidad máxima de orientación horizontal del remate, en grados por segundo.

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=13 format=3]
+[ext_resource type="Script" path="res://efectos/catalogo_armas_meshy.gd" id="1"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/lanza.glb" id="2"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/tridente.glb" id="3"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/mandoble.glb" id="4"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/hacha.glb" id="5"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/maza.glb" id="6"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/vara.glb" id="7"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/escudo.glb" id="8"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/espada_corta.glb" id="9"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/daga.glb" id="10"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/mango_latigo.glb" id="11"]
+[ext_resource type="PackedScene" path="res://objetos/modelos/armas/meshy/arco.glb" id="12"]
+
+[resource]
+script = ExtResource("1")
+modelos = Dictionary[String, PackedScene]({
+"lanza": ExtResource("2"),
+"tridente": ExtResource("3"),
+"mandoble": ExtResource("4"),
+"hacha": ExtResource("5"),
+"maza": ExtResource("6"),
+"vara": ExtResource("7"),
+"escudo": ExtResource("8"),
+"espada_corta": ExtResource("9"),
+"daga": ExtResource("10"),
+"mango_latigo": ExtResource("11"),
+"arco": ExtResource("12")
+})

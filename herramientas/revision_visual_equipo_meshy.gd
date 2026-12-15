@@ -13,8 +13,12 @@ func _initialize() -> void:
 	correr.call_deferred()
 
 func foto(nombre: String, punto: Vector3 = Vector3(2.7,1.9,-4.5)) -> void:
+	var foco := .98
+	if is_instance_valid(arma) and arma.id == "scepter_shield":
+		punto = Vector3(3.4,2.0,-6.7)
+		foco = 1.40
 	camara.position = figura.position+punto
-	camara.look_at(figura.position+Vector3(0,.98,0))
+	camara.look_at(figura.position+Vector3(0,foco,0))
 	etiqueta.text = nombre.replace("_"," ")
 	for i in 3:await process_frame
 	if DisplayServer.get_name() == "headless" or salida.is_empty():return
@@ -41,6 +45,11 @@ func correr() -> void:
 	Sonido.silencio = true
 	for argumento in OS.get_cmdline_user_args():
 		if argumento.begins_with("--salida="):salida = argumento.trim_prefix("--salida=")
+		if argumento.begins_with("--armas="):
+			var elegidas := argumento.trim_prefix("--armas=").split(",")
+			for elegida in elegidas:
+				if elegida not in armas:quit(1);return
+			armas.assign(elegidas)
 		if argumento.begins_with("--arma="):
 			var elegida := argumento.trim_prefix("--arma=")
 			if elegida not in armas:

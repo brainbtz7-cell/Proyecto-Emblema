@@ -1,0 +1,398 @@
+{
+  "lanza": {
+    "original_sha256": "435e8fa5236f8c99ba63345b6307d1125951844179fac0154701251c7f19b4cc",
+    "modelo_sha256": "cd6831939e3fa1ba6adf65793cd0315c6e8096bead34d6f50aee04033ac7cb10",
+    "triangulos": 5780,
+    "vertices": 4078,
+    "medidas_metros": [
+      0.12677141278982162,
+      2.4999999403953552,
+      0.08083042502403259
+    ],
+    "minimo_y": -0.7199999690055847,
+    "maximo_y": 1.7799999713897705,
+    "agarre_desde_extremo": 0.72,
+    "eje_fuente": [
+      0.4276410937309265,
+      0.9039486050605774,
+      -5.000589226256125e-05
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "tridente": {
+    "original_sha256": "868594310ca70f4953ac5d5ba6a5311e252f5e171b1060f3372efd779455afc2",
+    "modelo_sha256": "b8f45c323979e6208c347889553444d2dd5af26b2a27a32cd21f6d3af319af5f",
+    "triangulos": 5530,
+    "vertices": 3756,
+    "medidas_metros": [
+      0.4091973304748535,
+      2.500000238418579,
+      0.10137393325567245
+    ],
+    "minimo_y": -0.7200000286102295,
+    "maximo_y": 1.7800002098083496,
+    "agarre_desde_extremo": 0.72,
+    "eje_fuente": [
+      0.012610235251486301,
+      0.9999198913574219,
+      -0.0010600498644635081
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "mandoble": {
+    "original_sha256": "84c4e16a377a44e73b37c0b06cb080c2b39b02709df0adb21998234ad4165f9d",
+    "modelo_sha256": "043fafb5de132e7e085f8fbabfa3e4a36607ee4b0930b3947301210f4a3cf88a",
+    "triangulos": 5514,
+    "vertices": 3702,
+    "medidas_metros": [
+      0.27868908643722534,
+      1.3899999633431435,
+      0.08085915073752403
+    ],
+    "minimo_y": -0.11999998241662979,
+    "maximo_y": 1.2699999809265137,
+    "agarre_desde_extremo": 0.12,
+    "eje_fuente": [
+      -0.4210224151611328,
+      -0.9070501923561096,
+      -0.0003519187157507986
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "hacha": {
+    "original_sha256": "20ee9e381217d83e38c7f402b283174448ff11dcfb1b22d32d0ebce6aff95013",
+    "modelo_sha256": "cc96a3b31736e340368639d672b1737ec0e24ce627cdd76140597ce902e4673e",
+    "triangulos": 5651,
+    "vertices": 4016,
+    "medidas_metros": [
+      0.5123893171548843,
+      1.5499999970197678,
+      0.1332709789276123
+    ],
+    "minimo_y": -0.17999999225139618,
+    "maximo_y": 1.3700000047683716,
+    "agarre_desde_extremo": 0.18,
+    "eje_fuente": [
+      -0.030303925275802612,
+      0.9995400905609131,
+      0.001138405641540885
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "maza": {
+    "original_sha256": "0133fa7fdb4deea8b88e78eca0df01368dd9a2451774ef1406fdad0c2bb50c54",
+    "modelo_sha256": "ff91da2a98ca7d3f470395fde807063577c29be8af277cfc77302e4e273e62f5",
+    "triangulos": 5765,
+    "vertices": 3956,
+    "medidas_metros": [
+      0.3240884393453598,
+      0.9799999892711639,
+      0.3672018051147461
+    ],
+    "minimo_y": -0.2199999988079071,
+    "maximo_y": 0.7599999904632568,
+    "agarre_desde_extremo": 0.22,
+    "eje_fuente": [
+      0.00026718873414210975,
+      0.9999986290931702,
+      -0.0016355591360479593
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "vara": {
+    "original_sha256": "c1775f215e02cb1467e07132c2b6c26cd2287892073ed1840e294fa8af81890f",
+    "modelo_sha256": "520ef7f7467c083538d6b1ae1179be4baf37004530431ddfe68948d5cd38dfe8",
+    "triangulos": 5600,
+    "vertices": 4350,
+    "medidas_metros": [
+      0.16395510733127594,
+      1.9400000274181366,
+      0.07297639548778534
+    ],
+    "minimo_y": -0.46000000834465027,
+    "maximo_y": 1.4800000190734863,
+    "agarre_desde_extremo": 0.46,
+    "eje_fuente": [
+      -0.0002449587918817997,
+      1.0,
+      3.569269392755814e-05
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "escudo": {
+    "original_sha256": "55df3b42886edd0fecfe829fd2548d64c66884afa3d686820e8a2a509ec4d23c",
+    "modelo_sha256": "18babcd2bf5935a78f31aeacc05612f3ac53998d27a199d82734e47a146611d3",
+    "triangulos": 4701,
+    "vertices": 3841,
+    "medidas_metros": [
+      0.45065900683403015,
+      0.8199999928474426,
+      0.1678456962108612
+    ],
+    "minimo_y": -0.4099999964237213,
+    "maximo_y": 0.4099999964237213,
+    "agarre_desde_extremo": 0.41,
+    "eje_fuente": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "espada_corta": {
+    "original_sha256": "82e412915724f3e35ca58c70316a82e036eda433b82a7323628b7e33de0d6ff6",
+    "modelo_sha256": "316d3747dc1dfb78fdf0591fb6e1a6aef96918fa5a5c9e8b2c878f9a6e8fa476",
+    "triangulos": 4672,
+    "vertices": 3159,
+    "medidas_metros": [
+      0.1973302885890007,
+      0.8300000503659248,
+      0.05807584524154663
+    ],
+    "minimo_y": -0.11000002175569534,
+    "maximo_y": 0.7200000286102295,
+    "agarre_desde_extremo": 0.11,
+    "eje_fuente": [
+      -0.23460012674331665,
+      -0.9720919728279114,
+      -0.00021613677381537855
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "daga": {
+    "original_sha256": "a09ba258204e996eae802389af502aeb6d8a2ac0cd915d678277a06c1caa6b81",
+    "modelo_sha256": "4148eec02513db6aaa36d0af7f7118519a4016f917f743a3ec44d5ae3683000c",
+    "triangulos": 5113,
+    "vertices": 3301,
+    "medidas_metros": [
+      0.13574784994125366,
+      0.5400000363588333,
+      0.06447324901819229
+    ],
+    "minimo_y": -0.10000000894069672,
+    "maximo_y": 0.4400000274181366,
+    "agarre_desde_extremo": 0.1,
+    "eje_fuente": [
+      -0.4614664316177368,
+      -0.887157678604126,
+      8.555928070563823e-05
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "mango_latigo": {
+    "original_sha256": "47f162cf83e99ac8bd85ffb6a3472cf1ccc743332c3a92d43aa733871c5cdabc",
+    "modelo_sha256": "6f7d7ce1e63dd6643736e67b085904059dc8caa8ee2266ca5d0294e86ca96e73",
+    "triangulos": 3680,
+    "vertices": 3471,
+    "medidas_metros": [
+      0.03404822759330273,
+      0.320000022649765,
+      0.03292864374816418
+    ],
+    "minimo_y": -0.1600000113248825,
+    "maximo_y": 0.1600000113248825,
+    "agarre_desde_extremo": 0.16,
+    "eje_fuente": [
+      0.000534375139977783,
+      -0.0024389908649027348,
+      -0.9999969005584717
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  },
+  "arco": {
+    "original_sha256": "4b751f17118a319666ca5cf68857c88b46ac288bae6e0068ed5c93ae32302162",
+    "modelo_sha256": "1fd3306058fd82cad9fc3a2ac60c5a52cf7a48efdda618d5f4bc4228e3b11b92",
+    "triangulos": 3851,
+    "vertices": 2878,
+    "medidas_metros": [
+      0.1289215087890625,
+      1.2999999523162842,
+      0.3575470447540283
+    ],
+    "minimo_y": -0.6499999761581421,
+    "maximo_y": 0.6499999761581421,
+    "agarre_desde_extremo": 0.65,
+    "eje_fuente": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "texturas": [
+      {
+        "nombre": "Image_0",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_1",
+        "ancho": 2048,
+        "alto": 2048
+      },
+      {
+        "nombre": "Image_2",
+        "ancho": 2048,
+        "alto": 2048
+      }
+    ]
+  }
+}

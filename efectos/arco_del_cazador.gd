@@ -13,6 +13,8 @@ var punto_de_tiro := Vector3(0,0,.18)
 var _cuerda_superior: MeshInstance3D
 var _cuerda_inferior: MeshInstance3D
 var _flecha: Node3D
+var extremo_superior := Vector3(0,.65,.18)
+var extremo_inferior := Vector3(0,-.65,.18)
 
 func _ready() -> void:
 	var puntos: Array[Vector3]=[Vector3(0,-.65,.18),Vector3(0,-.48,-.06),Vector3(0,-.23,-.14),Vector3.ZERO,Vector3(0,.23,-.14),Vector3(0,.48,-.06),Vector3(0,.65,.18)]
@@ -33,9 +35,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:actualizar()
 func actualizar() -> void:
 	if _cuerda_superior==null:return
-	var centro:=punto_de_tiro if tension>.01 else Vector3(0,0,.18)
-	tramo(_cuerda_superior,Vector3(0,altura*.5,.18),centro)
-	tramo(_cuerda_inferior,centro,Vector3(0,-altura*.5,.18))
+	var centro:=punto_de_tiro if tension>.01 else extremo_superior.lerp(extremo_inferior,.5)
+	tramo(_cuerda_superior,extremo_superior,centro)
+	tramo(_cuerda_inferior,centro,extremo_inferior)
 	_flecha.visible=tension>.01
 	_flecha.position=centro
 	var hacia:=Vector3(0,0,-.50)-centro

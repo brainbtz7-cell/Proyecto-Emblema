@@ -21,7 +21,7 @@ class SeguimientoDeHacha extends Node:
 	static func altura(objeto: Node3D) -> float:
 		var minimo := INF
 		for malla: MeshInstance3D in objeto.find_children("*","MeshInstance3D",true,false):
-			if malla.mesh == null:continue
+			if malla.mesh == null or not malla.is_visible_in_tree():continue
 			for i in 8:minimo = minf(minimo,malla.to_global(malla.get_aabb().get_endpoint(i)).y)
 		return minimo
 
@@ -53,6 +53,7 @@ func correr() -> void:
 	figura._corte_hacha_en_curso = true
 	figura.animador.play(clip,0)
 	figura.perfil.proteger_recorrido_hacha = false
+	figura.perfil.proteger_cuerpo_equipo = false
 	var sin_correccion := INF
 	for paso in 91:
 		figura.animador.seek(duracion*paso/90.0,true)
@@ -60,6 +61,7 @@ func correr() -> void:
 		sin_correccion = minf(sin_correccion,SeguimientoDeHacha.altura(arma))
 	verificar(sin_correccion < -.05,"reproduce la penetración original; mínimo="+str(sin_correccion))
 	figura.perfil.proteger_recorrido_hacha = true
+	figura.perfil.proteger_cuerpo_equipo = true
 	for posicion: Vector3 in [Vector3.ZERO,Vector3(3,.85,-2)]:
 		for angulo: float in [0.0,1.1]:
 			figura.position = posicion

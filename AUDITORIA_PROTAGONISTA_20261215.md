@@ -128,3 +128,10 @@ En ese primer pase no se abrió debugger, editor, juego ni capturas fuera de pan
 - Este informe y entradas en los documentos vivos/guías del modelo y armas.
 
 Sin cambios a GLB, texturas, escenas grandes, `project.godot`, reglas de combate o formato de guardado. Sin publicación remota.
+
+
+## Lote de armas y protección ampliada · 15/12/2026
+
+**Armas Meshy y recorridos · 15/12/2026:** generado e integrado el lote aprobado de once piezas T3 + Meshy 7 PBR 2K: 231 créditos exactos, saldo 1091 → 860. Catálogo compartido por exploración, combate e inventario; escudo/daga reutilizados, cuerda/flecha/correa conservadas. Montaje en metros y materiales adaptados. Separación visual de cuerpo/apoyo, recuperación del mandoble y orden de procesamiento corregidos; dedos/agarres/reglas preservados. [Guía, ajustes, procedencia y límites](objetos/modelos/armas/LEEME.md). Perfil temporal y revisión gráfica autorizada; no se abrió la partida habitual ni se publicó en GitHub. Esta autorización de producción sustituye la pausa histórica del lote.
+
+El cuerpo GLB, sus UV/texturas y los clips originales siguen intactos. La protección parte de secciones de las mallas de equipo visibles y envolventes del cuerpo animado; aproxima ambos agarres sin deformar el mango y abre las poses que lo requieren. Hacha mantiene su rumbo corregido; mandoble comparte control de apoyo y regreso desde la pose visible. Hay una única secuencia de pose/protección/IK: el arma no sobrescribe el ajuste de la figura en un procesamiento posterior. Las piezas secundarias conservan independencia. La comprobación del apoyo vuelve a verificar cuerpo y alcance; no vuelve a imponer un rumbo que atraviese el torso. Parámetros en PerfilAnimacionesMeshy. Detalles, originales/IDs y tamaños en la guía enlazada.

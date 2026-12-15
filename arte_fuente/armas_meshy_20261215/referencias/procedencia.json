@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-15",
+  "base": "Once láminas aprobadas de arte_diseno/armas_clases_20261215",
+  "limpieza": "Herramienta integrada de imágenes: eliminación de encabezados conservando el objeto, ocho salidas inspeccionadas.",
+  "entradas_originales": [
+    "hacha",
+    "maza",
+    "arco"
+  ],
+  "nota": "La limpieza de esas tres imágenes fue rechazada por el generador; se usaron las láminas originales aprobadas con indicación expresa de excluir texto/fondo en Meshy. La geometría generada se revisó en el banco del juego. No se gastaron créditos Meshy en imágenes.",
+  "geometria": "No hubo modelos pagados fallidos ni regeneraciones. Se conservan los originales GLB y los IDs."
+}

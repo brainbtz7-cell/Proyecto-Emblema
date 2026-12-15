@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+Validación final: **399 controles aprobados** (70 de catálogo/acciones completas, 106 de protagonista/arena/inventario, 141 de presentación de clases, 61 de dedos y 21 de recorrido del hacha). Sin errores de script/materiales/UID observados en esos registros; queda el aviso del almacén de certificados de Windows. Importaciones limitadas a las once piezas en un proyecto aislado.
+
+**Armas Meshy y recorridos · 15/12/2026:** generado e integrado el lote aprobado de once piezas T3 + Meshy 7 PBR 2K: 231 créditos exactos, saldo 1091 → 860. Catálogo compartido por exploración, combate e inventario; escudo/daga reutilizados, cuerda/flecha/correa conservadas. Montaje en metros y materiales adaptados. Separación visual de cuerpo/apoyo, recuperación del mandoble y orden de procesamiento corregidos; dedos/agarres/reglas preservados. [Guía, ajustes, procedencia y límites](objetos/modelos/armas/LEEME.md). Perfil temporal y revisión gráfica autorizada; no se abrió la partida habitual ni se publicó en GitHub. Esta autorización de producción sustituye la pausa histórica del lote.
+
 **Hacha · pendiente resuelto · 15/12/2026:** recorrido y regreso corregidos manteniendo agarre/cierre. Geometría completa sobre el plano de apoyo del personaje y vuelta desde la pose visible, controles editables; sin alterar daño, temporización, mandoble, GLB o guardado. 329 controles aprobados y gráfica autorizada inspeccionada/cerrada, perfil aislado; aviso de certificados sin errores de script observados. [Guía vigente](MODELO_MESHY_KLAIMYR.md). Capturas en Codex/Revisiones/Hacha_Recorrido_20261215. Sin Meshy o importaciones.
 
 **Antecedente resuelto en el pase superior:** en la revisión de dedos se había observado que el hacha atravesaba el suelo al final del descenso nativo. Se conserva como registro del problema que motivó la corrección.

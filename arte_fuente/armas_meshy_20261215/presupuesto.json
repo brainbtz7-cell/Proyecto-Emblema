@@ -1,7 +1,7 @@
 {
   "fecha": "2026-12-15",
-  "estado": "LOTE_Y_DISENOS_APROBADOS",
-  "creditos_gastados_en_esta_tarea": 0,
+  "estado": "GENERADO_E_INTEGRADO",
+  "creditos_gastados_en_esta_tarea": 231,
   "saldo_consultado": 1171,
   "modelos_smart": {
     "meshy-t2": 5,
@@ -26,8 +26,19 @@
   "geometria_elegida": "meshy-t3-preview",
   "textura_elegida": "meshy-7 PBR 2K",
   "presupuesto_aprobado": 231,
-  "generacion_3d": "AUTORIZADA_PENDIENTE_DE_INICIO",
+  "generacion_3d": "COMPLETADA_ONCE_PIEZAS",
   "creditos_meshy_gastados_en_laminas": 0,
   "laminas": "arte_diseno/armas_clases_20261215/LEEME.md",
-  "aprobacion_visual": "2026-12-15: Sí, me gustan todos."
+  "aprobacion_visual": "2026-12-15: Sí, me gustan todos.",
+  "saldo_antes_de_generar": 1091,
+  "saldo_final": 860,
+  "operaciones": {
+    "generaciones_con_textura": 11,
+    "ajustes_tamano": 11,
+    "remallados": 0,
+    "rigging": 0,
+    "regeneraciones": 0
+  },
+  "catalogo": "objetos/modelos/armas/catalogo_meshy.tres",
+  "autorizacion_vigente": "Generá e integrá el lote aprobado de 11 armas (231 créditos)"
 }

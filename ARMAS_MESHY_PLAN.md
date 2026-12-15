@@ -1,4 +1,8 @@
-# Armas de las clases implementadas: propuesta antes de generar
+# Armas de las clases implementadas · lote integrado
+
+**Estado vigente · lote integrado · 15/12/2026:** nueva orden explícita del creador: «Generá e integrá el lote aprobado de 11 armas (231 créditos)». Sustituye la pausa operativa que aparece como antecedente debajo. Once modelos T3 + Meshy 7 PBR 2K descargados, montados y activos en el juego; costo comprobado 231, saldo final 860. [Catálogo, ajustes y verificación](objetos/modelos/armas/LEEME.md). No volver a generar estas piezas: continuar desde sus IDs/GLB.
+
+## Antecedentes de aprobación y preparación
 
 **Actualización operativa · 15/12/2026:** el creador indica que generará los modelos 3D después y solicita revisar lo existente. Las aprobaciones de diseños/presupuesto inferiores son antecedentes vigentes, pero no se inicia producción Meshy durante este frente. Esperar las entregas y coordinar su montaje. El juego sigue usando geometría temporal. Auditoría y correcciones de agarres/alcance visual en [AUDITORIA_PROTAGONISTA_20261215.md](AUDITORIA_PROTAGONISTA_20261215.md), con 245 controles breves aprobados sin ventanas; cero créditos en este pase.
 

@@ -1,0 +1,57 @@
+{
+  "lanza": [
+    2.5,
+    0.72,
+    false
+  ],
+  "tridente": [
+    2.5,
+    0.72,
+    false
+  ],
+  "mandoble": [
+    1.39,
+    0.12,
+    true
+  ],
+  "hacha": [
+    1.55,
+    0.18,
+    false
+  ],
+  "maza": [
+    0.98,
+    0.22,
+    false
+  ],
+  "vara": [
+    1.94,
+    0.46,
+    false
+  ],
+  "escudo": [
+    0.82,
+    0.41,
+    false
+  ],
+  "espada_corta": [
+    0.83,
+    0.11,
+    true
+  ],
+  "daga": [
+    0.54,
+    0.1,
+    true
+  ],
+  "mango_latigo": [
+    0.32,
+    0.16,
+    true
+  ],
+  "arco": [
+    1.3,
+    0.65,
+    false
+  ]
+}

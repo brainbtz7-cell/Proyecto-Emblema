@@ -9,6 +9,7 @@ var tension := 0.0:
 
 func _ready() -> void:
 	var mango := MeshInstance3D.new()
+	mango.name = "MangoTemporal"
 	var forma := CylinderMesh.new()
 	forma.height=.28
 	forma.top_radius=.025

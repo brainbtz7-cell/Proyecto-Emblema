@@ -43,6 +43,8 @@ const ALCANCE_VISUAL := 2.02
 @export var desplazamiento_visual := Vector3.ZERO
 ## Separación adicional al alzar las manos; se usa sólo en modelos con ajuste visual.
 @export var margen_en_alto := .12
+## Catálogo intercambiable; si falta una pieza se conserva su geometría temporal.
+@export var catalogo_visual: Resource = preload("res://objetos/modelos/armas/catalogo_meshy.tres")
 var derecha: Node3D
 var izquierda: Node3D
 var punto_derecho: Vector3
@@ -84,6 +86,7 @@ func instalar(figura: FiguraKlaimyr, arma := "war_spear") -> void:
 	name = str(ARMAS.get(id,"Cetro y escudo" if id=="scepter_shield" else "Maza y escudo")).replace(" ", "")
 	torso.add_child(self)
 	_construir()
+	if catalogo_visual != null:catalogo_visual.montar(self)
 	colocar(reposo())
 
 func pesada() -> bool:
@@ -111,6 +114,8 @@ func alcance() -> float:
 	return ALCANCE_VISUAL
 
 func _process(_delta: float) -> void:
+	# La figura Meshy ya ordena pose, separación y agarre antes de resolver las manos.
+	if is_instance_valid(_figura) and _figura.has_method("ajustar_recorrido_equipo"):return
 	_aplicar()
 
 func colocar(pose: Postura, segundos := 0.0) -> void:
