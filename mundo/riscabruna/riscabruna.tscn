@@ -4,8 +4,11 @@
 [ext_resource type="PackedScene" path="res://mundo/riscabruna/plaza_de_talleres.tscn" id="plaza"]
 [ext_resource type="PackedScene" path="res://mundo/riscabruna/barrio_de_canteros.tscn" id="barrio"]
 [ext_resource type="PackedScene" path="res://mundo/riscabruna/camino_minero.tscn" id="minero"]
+[ext_resource type="Resource" path="res://mundo/preparados/colisiones_riscabruna.res" id="cache_urbano"]
+
 [node name="Riscabruna" type="Node3D"]
 script = ExtResource("ciudad")
+urbanizacion_preparada = ExtResource("cache_urbano")
 [node name="PuertaDeCarga" parent="." instance=ExtResource("puerta")]
 position = Vector3(-700,0,-600)
 solo_identidades = true

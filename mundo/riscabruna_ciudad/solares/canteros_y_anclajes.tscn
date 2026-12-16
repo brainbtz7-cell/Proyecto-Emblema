@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://mundo/riscabruna_ciudad/edificio_urbano.gd" id="edificio"]
 
@@ -30,6 +30,8 @@
 
 [ext_resource type="PackedScene" path="res://mundo/riscabruna_ciudad/modelos/B14.glb" id="B14"]
 
+[ext_resource type="Resource" path="res://mundo/preparados/colisiones_riscabruna.res" id="cache_colisiones"]
+
 [node name="Edificios" type="Node3D"]
 
 [node name="B01" type="Node3D" parent="."]
@@ -39,6 +41,7 @@ position = Vector3(-89.0,1.25,-47.0)
 rotation = Vector3(0,0,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B01", "nombre": "Casa y oficina del jefe", "rect": [-100, -55, 22, 16], "puerta": "S", "interior": true, "nota": "Destino del jefe tras M7; cierre de M14.", "rol": "jefe", "color": "marfil", "altura": 7.65, "pisos": 2, "cubierta": "lima", "galeria": true, "revision": "Casa cívica de dos plantas, galería central y despacho con mesa grande.", "modelo_ancho": 21.1, "modelo_fondo": 15.1, "giro": 0, "radio_puerta": 1.3, "modelo": "res://mundo/riscabruna_ciudad/modelos/B01.glb"}
 
@@ -51,6 +54,7 @@ position = Vector3(-49.5,1.25,-43.0)
 rotation = Vector3(0,0,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B02", "nombre": "Archivo de obra", "rect": [-59, -51, 19, 16], "puerta": "S", "interior": true, "nota": "Contratos y pruebas sociales de M11.", "rol": "archivo", "color": "salvia", "altura": 7.4, "pisos": 2, "cubierta": "dos_aguas", "galeria": true, "revision": "Archivo vertical, ventanas superiores, estantes y galería de tres arcos.", "modelo_ancho": 18.1, "modelo_fondo": 15.1, "giro": 0, "radio_puerta": 1.3, "modelo": "res://mundo/riscabruna_ciudad/modelos/B02.glb"}
 
@@ -63,6 +67,7 @@ position = Vector3(-115.0,1.25,-29.0)
 rotation = Vector3(0,1.5707963267948966,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B03", "nombre": "Galería de reunión", "rect": [-125, -36, 20, 14], "puerta": "E", "interior": false, "nota": "Pórtico abierto hacia la plaza; reunión pública.", "rol": "galeria", "color": "marfil", "altura": 5.3, "pisos": 1, "cubierta": "lima", "galeria": true, "revision": "Sala pública abierta sobre columnas: no es otra casa con ventanas.", "modelo_ancho": 13.1, "modelo_fondo": 19.1, "giro": 1.5707963267948966, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B03.glb"}
 
@@ -75,6 +80,7 @@ position = Vector3(-21.5,1.25,-24.5)
 rotation = Vector3(0,0,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B04", "nombre": "Taller del constructor", "rect": [-29, -32, 15, 15], "puerta": "S", "interior": true, "nota": "Planos y personaje central del arco de Nehemías.", "rol": "constructor", "color": "ocre", "altura": 4.4, "pisos": 1, "cubierta": "dos_aguas", "galeria": false, "revision": "Taller de planos, caballetes y estantes; acceso ancho sin pórtico monumental.", "modelo_ancho": 14.1, "modelo_fondo": 14.1, "giro": 0, "radio_puerta": 1.3, "modelo": "res://mundo/riscabruna_ciudad/modelos/B04.glb"}
 
@@ -87,6 +93,7 @@ position = Vector3(-117.0,1.25,15.5)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B05", "nombre": "Taller de anclajes", "rect": [-128, 7, 22, 17], "puerta": "N", "interior": false, "nota": "Actividad en patio abierto; preparación y ayuda del rescate.", "rol": "anclajes", "color": "terracota", "altura": 4.2, "pisos": 1, "cubierta": "dos_aguas", "galeria": true, "revision": "Nave de oficio con toldo, herramientas y acopios; trabajo visible bajo cubierta.", "modelo_ancho": 21.1, "modelo_fondo": 16.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B05.glb"}
 
@@ -99,6 +106,7 @@ position = Vector3(-72.0,1.25,23.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B06", "nombre": "Casa de familias rescatadas", "rect": [-80, 16, 16, 14], "puerta": "N", "interior": true, "nota": "Reencuentros de M9 y estado posterior de la ciudad.", "rol": "familias", "color": "ocre", "altura": 6.8, "pisos": 2, "cubierta": "lima", "galeria": true, "revision": "Casa comunitaria de dos plantas, entrada amplia y sala de bancos.", "modelo_ancho": 15.1, "modelo_fondo": 13.1, "giro": 3.141592653589793, "radio_puerta": 1.3, "modelo": "res://mundo/riscabruna_ciudad/modelos/B06.glb"}
 
@@ -111,6 +119,7 @@ position = Vector3(-115.0,1.25,35.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B07", "nombre": "Vivienda de canteros", "rect": [-121, 30, 12, 10], "puerta": "N", "interior": false, "nota": "", "rol": "vivienda", "color": "salvia", "altura": 3.4, "pisos": 1, "cubierta": "lima", "galeria": false, "revision": "Casa baja de canteros, umbral corto que no invade el callejón.", "modelo_ancho": 11.1, "modelo_fondo": 9.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B07.glb"}
 
@@ -123,6 +132,7 @@ position = Vector3(-97.0,1.25,35.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B08", "nombre": "Vivienda de canteros", "rect": [-103, 30, 12, 10], "puerta": "N", "interior": false, "nota": "", "rol": "vivienda", "color": "marfil", "altura": 6.5, "pisos": 2, "cubierta": "dos_aguas", "galeria": false, "revision": "Vivienda alta con dos ventanas superiores, distinta a la vecina baja.", "modelo_ancho": 11.1, "modelo_fondo": 9.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B08.glb"}
 
@@ -135,6 +145,7 @@ position = Vector3(-37.0,1.25,32.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B09", "nombre": "Vivienda de canteros", "rect": [-43, 26, 12, 12], "puerta": "N", "interior": false, "nota": "", "rol": "vivienda", "color": "terracota", "altura": 3.7, "pisos": 1, "cubierta": "dos_aguas", "galeria": false, "revision": "Vivienda de patio, postigos oscuros y banco fuera del acceso.", "modelo_ancho": 11.1, "modelo_fondo": 11.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B09.glb"}
 
@@ -147,6 +158,7 @@ position = Vector3(-18.0,1.25,32.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B10", "nombre": "Vivienda de canteros", "rect": [-24, 26, 12, 12], "puerta": "N", "interior": false, "nota": "", "rol": "vivienda", "color": "ocre", "altura": 6.9, "pisos": 2, "cubierta": "lima", "galeria": false, "revision": "Casa de esquina alta y techo a cuatro aguas; ropa tendida al costado.", "modelo_ancho": 11.1, "modelo_fondo": 11.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B10.glb"}
 
@@ -159,6 +171,7 @@ position = Vector3(-95.5,1.25,11.5)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B11", "nombre": "Almacén de piedra", "rect": [-104, 5, 17, 13], "puerta": "N", "interior": false, "nota": "", "rol": "almacen", "color": "marfil", "altura": 4.7, "pisos": 1, "cubierta": "dos_aguas", "galeria": false, "revision": "Almacén horizontal de piedra cortada, portón y apoyo de carga lateral.", "modelo_ancho": 16.1, "modelo_fondo": 12.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B11.glb"}
 
@@ -171,6 +184,7 @@ position = Vector3(-49.0,1.25,13.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B12", "nombre": "Cooperativa de oficios", "rect": [-58, 7, 18, 12], "puerta": "N", "interior": false, "nota": "", "rol": "cooperativa", "color": "salvia", "altura": 5.35, "pisos": 1, "cubierta": "lima", "galeria": true, "revision": "Edificio de oficios con galería de reunión y mesa comunitaria.", "modelo_ancho": 17.1, "modelo_fondo": 11.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B12.glb"}
 
@@ -183,6 +197,7 @@ position = Vector3(-67.5,1.25,-53.5)
 rotation = Vector3(0,0,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B13", "nombre": "Casa del encargado", "rect": [-73, -59, 11, 11], "puerta": "S", "interior": false, "nota": "", "rol": "vivienda", "color": "terracota", "altura": 6.4, "pisos": 2, "cubierta": "lima", "galeria": false, "revision": "Casa del encargado de dos plantas, fachada estrecha y porche eliminado del paso.", "modelo_ancho": 10.1, "modelo_fondo": 10.1, "giro": 0, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B13.glb"}
 
@@ -195,6 +210,7 @@ position = Vector3(-51.0,1.25,32.0)
 rotation = Vector3(0,3.141592653589793,0)
 
 script = ExtResource("edificio")
+colisiones_preparadas = ExtResource("cache_colisiones")
 
 ficha = {"id": "B14", "nombre": "Cobertizo de herramientas", "rect": [-56, 26, 10, 12], "puerta": "N", "interior": false, "nota": "Rastro de carga de M13 hacia el atajo residencial.", "rol": "cobertizo", "color": "ocre", "altura": 3.25, "pisos": 1, "cubierta": "dos_aguas", "galeria": false, "revision": "Pequeño cobertizo con banco de herramientas y puerta orientada al callejón.", "modelo_ancho": 9.1, "modelo_fondo": 11.1, "giro": 3.141592653589793, "radio_puerta": 0.95, "modelo": "res://mundo/riscabruna_ciudad/modelos/B14.glb"}
 

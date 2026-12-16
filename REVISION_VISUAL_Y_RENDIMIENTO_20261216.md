@@ -1,5 +1,7 @@
 # Manos, fauna y rendimiento · revisión autorizada · 16/12/2026
 
+Actualización posterior: la carga inicial se optimizó sin ventanas mediante geometría preparada, de 25,5 a 10,8 s de construcción en la comparación acotada. [Mediciones, población y cacerías por hitos](CARGA_INICIAL_Y_HITOS_DOMADOR_20261216.md). Las mediciones gráficas originales de este informe se conservan como antecedente; no se ha vuelto a medir FPS ni abierto el debugger.
+
 Se revisaron los tres modelos en movimiento con autorización expresa, sin abrir ni guardar la partida habitual. El problema principal encontrado fue el coste de animar la fauna completa en cada cuadro. Se corrigieron además dos defectos de apoyo del Uscita. Modelos, texturas, calidad gráfica y reglas de juego conservados.
 
 ## Resultado visual

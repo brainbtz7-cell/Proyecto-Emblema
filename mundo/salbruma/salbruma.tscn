@@ -83,6 +83,8 @@
 [ext_resource type="PackedScene" path="res://personajes/encuentro_bardo.tscn" id="bardo"]
 [ext_resource type="Resource" path="res://encargos/cadenas/puerto_albor.tres" id="cadena_albor"]
 
+[ext_resource type="Resource" path="res://mundo/preparados/continente.res" id="cache_continente"]
+
 [sub_resource type="ShaderMaterial" id="mat_cielo"]
 shader = ExtResource("3_cielo")
 
@@ -174,6 +176,7 @@ radius = 5.0
 [sub_resource type="SphereShape3D" id="forma_rescate"]
 radius = 1.22
 
+
 [node name="Salbruma" type="Node3D"]
 script = ExtResource("1_nivel")
 
@@ -190,6 +193,7 @@ directional_shadow_max_distance = 100.0
 
 [node name="Terreno" type="StaticBody3D" parent="."]
 script = ExtResource("2_terreno")
+geometria_preparada = ExtResource("cache_continente")
 semilla = 14
 tamano = 392.0
 celdas = 256
@@ -396,8 +400,8 @@ position = Vector3(-18, 0, 26)
 script = ExtResource("15_manada")
 animal = ExtResource("16_uscita")
 cantidad = 5
-radio = 10.5
-separacion = 3.3
+radio = 13.5
+separacion = 5.5
 altura_minima = 0.41
 altura_maxima = 9.0
 
@@ -405,9 +409,9 @@ altura_maxima = 9.0
 position = Vector3(30, 0, 28)
 script = ExtResource("15_manada")
 animal = ExtResource("16_uscita")
-cantidad = 5
-radio = 12.0
-separacion = 3.3
+cantidad = 3
+radio = 15.0
+separacion = 5.5
 altura_minima = 0.41
 altura_maxima = 9.0
 
@@ -439,9 +443,9 @@ position = Vector3(-25, 0, -2)
 position = Vector3(-85, 0, -32)
 script = ExtResource("15_manada")
 animal = ExtResource("25_lagarto")
-cantidad = 5
-radio = 11.5
-separacion = 3.8
+cantidad = 4
+radio = 14.0
+separacion = 5.5
 altura_minima = 0.31
 altura_maxima = 6.4
 
@@ -449,9 +453,9 @@ altura_maxima = 6.4
 position = Vector3(-49, 0, -31)
 script = ExtResource("15_manada")
 animal = ExtResource("25_lagarto")
-cantidad = 5
-radio = 12.0
-separacion = 3.8
+cantidad = 4
+radio = 15.0
+separacion = 5.5
 altura_minima = 0.31
 altura_maxima = 6.4
 
@@ -475,9 +479,9 @@ shape = SubResource("forma_albor")
 position = Vector3(-88, 0, -112)
 script = ExtResource("15_manada")
 animal = ExtResource("16_uscita")
-cantidad = 4
-radio = 11.0
-separacion = 3.3
+cantidad = 2
+radio = 15.0
+separacion = 5.5
 altura_minima = 0.41
 altura_maxima = 12.0
 
@@ -486,8 +490,8 @@ position = Vector3(-113, 0, -92)
 script = ExtResource("15_manada")
 animal = ExtResource("25_lagarto")
 cantidad = 3
-radio = 10.0
-separacion = 3.8
+radio = 13.5
+separacion = 5.5
 altura_minima = 0.31
 altura_maxima = 18.0
 

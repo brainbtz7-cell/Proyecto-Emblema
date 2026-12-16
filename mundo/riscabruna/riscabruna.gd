@@ -18,6 +18,8 @@ const PROFUNDO := preload("res://mundo/riscabruna/sector_minero_profundo.gd")
 @export var acceso_desde_paso := Vector2(-156,-174)
 ## Entrada de retorno, separada del disparador para evitar viajes en bucle.
 @export var retorno_al_paso := Vector2(-149,-173)
+## Misma urbanización, preparada sin recalcular sus miles de adoquines al abrir.
+@export var urbanizacion_preparada: Resource
 var etapas: Array[Node3D] = []
 var entradas_este: Array[Marker3D] = []
 var entradas_oeste: Array[Marker3D] = []
@@ -37,6 +39,7 @@ func _ready() -> void:
 		distrito.identificador = "A" if i==0 else "B"
 		distrito.datos = datos
 		distrito.en_aventura = true
+		distrito.geometria_preparada=urbanizacion_preparada
 		distrito.position = Vector3(-700,0,-600) if i==0 else Vector3(-1420,6,-600)
 		add_child(distrito)
 		etapas.append(distrito)

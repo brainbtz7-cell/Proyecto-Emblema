@@ -47,6 +47,10 @@ signal generado
 		if _malla:
 			_malla.material_override = material
 
+## Geometría generada previamente. Un cambio de configuración vuelve al generador.
+@export var geometria_preparada: Resource
+var preparado_en_uso:=false
+
 var _alturas := PackedFloat32Array()
 var _puntos := 0
 var _paso := 1.0
@@ -83,6 +87,18 @@ func admite_vegetacion(_lugar: Vector2) -> bool:
 
 ## Vuelve a crear el relieve, la malla y la colisión.
 func generar() -> void:
+	_puntos=celdas+1
+	_paso=tamano/celdas
+	var listo:=_obtener_preparado()
+	preparado_en_uso=listo!=null and listo.alturas.size()==_puntos*_puntos
+	if preparado_en_uso:
+		_alturas=listo.alturas
+		_malla.mesh=listo.malla
+		_malla.material_override=material
+		_colision.shape=listo.forma
+		_publicar_mapa_de_altura()
+		generado.emit()
+		return
 	var ruido := FastNoiseLite.new()
 	ruido.seed = semilla
 	ruido.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
@@ -101,6 +117,10 @@ func generar() -> void:
 	_construir_malla()
 	_publicar_mapa_de_altura()
 	generado.emit()
+
+func _obtener_preparado() -> Resource:
+	if geometria_preparada!=null and geometria_preparada.has_method("sirve_para") and geometria_preparada.sirve_para(self):return geometria_preparada
+	return null
 
 
 func _regenerar() -> void:

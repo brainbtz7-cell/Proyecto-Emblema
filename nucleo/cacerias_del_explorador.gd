@@ -36,9 +36,19 @@ func definicion(clave: String) -> Resource:
 
 func completada(clave: String) -> bool:return clave in objetivos_vencidos
 
+func _hito_entregado(id: StringName) -> bool:
+	var arbol:=Engine.get_main_loop() as SceneTree
+	var gestor:=arbol.root.get_node_or_null("Encargos") if arbol else null
+	return gestor!=null and gestor.entregado(id)
+
 func habilitada(clave: String,nivel: int) -> bool:
 	var ficha := definicion(clave)
+	if ficha!=null and ficha.encargo_de_desbloqueo!=&"":return completada(clave) or _hito_entregado(ficha.encargo_de_desbloqueo)
 	return ficha!=null and nivel>=int(ficha.nivel_minimo) and str(ficha.especie) in avistadas and (ficha.requisito==&"" or completada(str(ficha.requisito)))
+
+func visible_en_diario(ficha: Resource) -> bool:
+	if ficha.encargo_de_desbloqueo!=&"":return completada(str(ficha.clave)) or _hito_entregado(ficha.encargo_de_desbloqueo)
+	return str(ficha.especie) in avistadas or ficha.clave==kit.clave_primera_caceria
 
 func pendiente(clave: String,nivel: int) -> bool:return habilitada(clave,nivel) and not completada(clave)
 
@@ -46,7 +56,7 @@ func recompensas_aprendidas(nivel: int) -> Array[String]:
 	var ordenes: Array[String]=[]
 	for ficha: Resource in kit.definiciones_de_caceria:
 		var clave: String=str(ficha.clave)
-		if completada(clave) and habilitada(clave,nivel):ordenes.append(str(ficha.recompensa))
+		if completada(clave) and nivel>=int(ficha.nivel_minimo) and habilitada(clave,nivel):ordenes.append(str(ficha.recompensa))
 	return ordenes
 
 func ordenes_aprendidas(nivel: int) -> Array[String]:
@@ -69,12 +79,18 @@ func registrar_victoria(id: String,nivel: int,objetivo := "") -> bool:
 func resumen(nivel: int) -> String:
 	var lineas := PackedStringArray()
 	for ficha: Resource in kit.definiciones_de_caceria:
-		if str(ficha.especie) in avistadas or ficha.clave==kit.clave_primera_caceria:lineas.append(resumen_de(ficha,nivel))
-	return "\n\n".join(lineas)
+		if visible_en_diario(ficha):lineas.append(resumen_de(ficha,nivel))
+	return "\n\n".join(lineas) if not lineas.is_empty() else "Las cacerías se habilitan al entregar encargos de los pueblos."
 
 func resumen_de(ficha: Resource,nivel: int) -> String:
 	var recompensa: String=str(kit.nombres().get(str(ficha.recompensa),ficha.recompensa))
 	if completada(str(ficha.clave)):return "%s · Completada\nRecompensa aprendida: %s."%[ficha.titulo,recompensa]
+	if ficha.encargo_de_desbloqueo!=&"":
+		if not _hito_entregado(ficha.encargo_de_desbloqueo):
+			var hito: Encargo=load("res://encargos/%s.tres"%ficha.encargo_de_desbloqueo)
+			return "%s · Se habilita al entregar «%s»."%[ficha.titulo,hito.titulo]
+		var uso := " Podrás utilizar la recompensa desde nivel %d."%ficha.nivel_minimo if nivel<int(ficha.nivel_minimo) else ""
+		return "%s · Derrotá al %s especial (0/1).\n%s\nPremio: %s. No requiere entrega.%s"%[ficha.titulo,ESPECIES[ficha.especie],ficha.lugar,recompensa,uso]
 	if not str(ficha.especie) in avistadas:return "%s · Encontrá %s."%[ficha.titulo,ESPECIES[ficha.especie]]
 	if nivel<int(ficha.nivel_minimo):return "%s · Se habilita en nivel %d."%[ficha.titulo,ficha.nivel_minimo]
 	if ficha.requisito!=&"" and not completada(str(ficha.requisito)):return "%s · Primero completá %s."%[ficha.titulo,definicion(str(ficha.requisito)).titulo]
@@ -102,6 +118,7 @@ func restaurar(datos: Dictionary) -> void:
 			var antes := objetivos_vencidos.size()
 			for ficha: Resource in kit.definiciones_de_caceria:
 				var clave: String=str(ficha.clave)
-				if not completada(clave) and clave in vencidos and str(ficha.especie) in avistadas and (ficha.requisito==&"" or completada(str(ficha.requisito))):objetivos_vencidos.append(clave)
+				var validada: bool=ficha.encargo_de_desbloqueo!=&"" or (str(ficha.especie) in avistadas and (ficha.requisito==&"" or completada(str(ficha.requisito))))
+				if not completada(clave) and clave in vencidos and validada:objetivos_vencidos.append(clave)
 			if antes==objetivos_vencidos.size():break
 	cambiado.emit()

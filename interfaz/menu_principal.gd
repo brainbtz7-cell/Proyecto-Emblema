@@ -15,6 +15,8 @@ var _comenzar: Button
 var _velo_lectura: ColorRect
 var _en_portada := true
 var _transicion_entrada := false
+var _preparacion:=preload("res://interfaz/menu/preparacion_de_escena.gd").new(SALBRUMA)
+var _cargando_mundo:=false
 
 @onready var _inicio: PanelContainer = $Inicio
 @onready var _acciones: VBoxContainer = $Inicio/Columna/Acciones
@@ -108,6 +110,7 @@ func _abrir_menu() -> void:
 	else:_continuar.grab_focus()
 	Interfaz.animar_entrada(_inicio)
 	_transicion_entrada=false
+	_preparacion.iniciar()
 
 func _crear_fondo() -> void:
 	_fondo_cueva=load("res://interfaz/menu/fondo_cueva.gd").new()
@@ -159,7 +162,7 @@ func _realzar(boton: Button) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if _en_portada or _transicion_entrada:return
+	if _en_portada or _transicion_entrada or _cargando_mundo:return
 	if not (evento.is_action_pressed(&"ui_cancel") or evento.is_action_pressed(&"pausar")):
 		return
 	if _controles.visible:
@@ -178,6 +181,7 @@ func _hay_partida() -> bool:
 
 
 func _cargar_partida() -> void:
+	if _cargando_mundo:return
 	if not _hay_partida():
 		_continuar.disabled = true
 		_nueva.grab_focus()
@@ -190,6 +194,7 @@ func _cargar_partida() -> void:
 
 
 func _pedir_partida_nueva() -> void:
+	if _cargando_mundo:return
 	_estado.hide()
 	_acciones.hide()
 	_confirmacion.hide()
@@ -198,6 +203,7 @@ func _pedir_partida_nueva() -> void:
 	_acomodar_menu.call_deferred()
 
 func _confirmar_seleccion() -> void:
+	if _cargando_mundo:return
 	if not CatalogoDeClases.valida(_seleccion.clase_elegida(),_seleccion.subclase_elegida()):return
 	if _hay_partida():
 		_estado.hide()
@@ -214,6 +220,7 @@ func _confirmar_seleccion() -> void:
 
 
 func _cancelar_borrado() -> void:
+	if _cargando_mundo:return
 	_confirmacion.hide()
 	_seleccion.hide()
 	_acciones.show()
@@ -223,6 +230,7 @@ func _cancelar_borrado() -> void:
 
 
 func _empezar_de_nuevo() -> void:
+	if _cargando_mundo:return
 	if not Guardado.borrar():
 		_cancelar_borrado()
 		_mostrar_error(Guardado.ultimo_mensaje)
@@ -236,10 +244,34 @@ func _aplicar_clase_nueva() -> void:
 
 
 func _abrir_salbruma() -> void:
-	Interfaz.reiniciar_avisos_de_encargos()
-	if get_tree().change_scene_to_file(SALBRUMA) != OK:
-		_cancelar_borrado()
-		_mostrar_error("No se pudo abrir Salbruma.")
+	if _cargando_mundo:return
+	_cargando_mundo=true
+	var anteriores: Dictionary={}
+	for boton: Button in find_children("*","Button",true,false):
+		anteriores[boton]=boton.disabled
+		boton.disabled=true
+	_estado.add_theme_color_override("font_color",Color("dedccc"))
+	_estado.show()
+	var error:=_preparacion.iniciar()
+	var arbol:=get_tree()
+	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		_estado.text="Preparando Salbruma… %d %%"%roundi(_preparacion.progreso()*100)
+		await arbol.process_frame
+		if not is_inside_tree():return
+	var escena: PackedScene=_preparacion.recoger() if error==OK else null
+	if escena!=null:
+		_estado.text="Entrando a Salbruma…"
+		await arbol.process_frame
+		if not is_inside_tree():return
+		Interfaz.reiniciar_avisos_de_encargos()
+		error=arbol.change_scene_to_packed(escena)
+	else:error=ERR_CANT_OPEN
+	if error==OK:return
+	for boton: Button in anteriores:
+		if is_instance_valid(boton):boton.disabled=anteriores[boton]
+	_cargando_mundo=false
+	_estado.remove_theme_color_override("font_color")
+	_mostrar_error("No se pudo preparar Salbruma. Podés volver a intentar.")
 
 
 func _mostrar_controles(activos: bool) -> void:

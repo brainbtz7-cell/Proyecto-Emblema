@@ -15,6 +15,8 @@ const PERFIL := preload("res://mundo/perfil_visual_regional.gd")
 @export var desplazamiento := Vector3(0,0,1500)
 ## Distribución compartida con el suelo y las migraciones, sin escalar las casas.
 @export var distribucion: Resource = preload("res://mundo/albor/distribucion_espacial.tres")
+## Mantiene la misma malla y colisión, preparadas fuera del arranque.
+@export var terreno_preparado: Resource
 var terreno: Terreno
 var acceso: BoteDeViaje
 var preparada := false
@@ -31,6 +33,7 @@ func _ready() -> void:
 	terreno.set("nativo",_terreno)
 	terreno.set("desplazamiento",desplazamiento)
 	terreno.set("distribucion",distribucion)
+	terreno.geometria_preparada=terreno_preparado
 	terreno.position = Vector3(0,0,-142)
 	terreno.tamano = 140
 	add_child(terreno)

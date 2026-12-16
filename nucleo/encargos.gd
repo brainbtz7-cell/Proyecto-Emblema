@@ -39,6 +39,10 @@ func estado_de(encargo: Encargo) -> Estado:
 func avance_de(encargo: Encargo) -> int:
 	return _avances.get(encargo.id, 0)
 
+## Consulta por identidad estable, sin confundir objetivo cumplido con encargo entregado.
+func entregado(id: StringName) -> bool:
+	return _estados.get(id,Estado.DISPONIBLE)==Estado.COMPLETADO
+
 
 ## Encargos aceptados que todavía no se entregaron.
 func en_curso() -> Array[Encargo]:

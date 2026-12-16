@@ -108,8 +108,8 @@ func _actualizar_diario() -> void:
 			var fichas: Array[Resource]=[]
 			for ficha: Resource in explorador.kit.definiciones_de_caceria:
 				if explorador.cacerias.completada(str(ficha.clave))!=completadas:continue
-				if str(ficha.especie) in explorador.cacerias.avistadas or ficha.clave==explorador.kit.clave_primera_caceria:fichas.append(ficha)
-			if not fichas.is_empty():_lista.add_child(_rotulo("Completadas" if completadas else "Descubiertas y pendientes",&"Etiqueta"))
+				if explorador.cacerias.visible_en_diario(ficha):fichas.append(ficha)
+			if not fichas.is_empty():_lista.add_child(_rotulo("Completadas" if completadas else "Pendientes",&"Etiqueta"))
 			for ficha: Resource in fichas:_lista.add_child(_rotulo(explorador.cacerias.resumen_de(ficha,protagonista.nivel_de_prueba),&"Confirmado" if completadas else &"Secundario"))
 		_lista.add_child(_rotulo("Las victorias cuentan también para los encargos activos. La recompensa de clase se aprende automáticamente; no entrega EXP adicional.",&"Secundario"))
 	var previa: CadenaDeEncargos

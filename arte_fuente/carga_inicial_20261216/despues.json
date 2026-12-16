@@ -1,0 +1,590 @@
+{
+	"carga_recursos_ms": 7501.676,
+	"construccion_y_preparacion_ms": 10816.908,
+	"fauna": 35,
+	"geometria": {
+		"Albor/Terreno": {
+			"alturas": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"caras": "643823ce73059dfa4ed1585072e09183fc96247fe3dd2943637131c992e2c5ba",
+			"celdas": 96,
+			"normales": "b2d3ab8bb038ddf67f339774cc0ebdac024abee71afaecdeeedba18817f4f893",
+			"preparado": true,
+			"tamano": 140.0,
+			"vertices": "643823ce73059dfa4ed1585072e09183fc96247fe3dd2943637131c992e2c5ba"
+		},
+		"Junco/Terreno": {
+			"alturas": "f64d480d9327c0916b4242785eea25df3efe03bb3e1602ea6753260a4bc65665",
+			"caras": "896d6020a187b1a1f7f9cd3559bd4f4dae1effd9856164f8559a3635598ca38d",
+			"celdas": 256,
+			"normales": "28e68463335bbcb8ea79eae8080ad5fad593822df198098e91936e5b33438eaa",
+			"preparado": true,
+			"tamano": 520.0,
+			"vertices": "5806a46df0f58645b1c525f1b3a1f6c425f0ce643142858b17224d8afc952d07"
+		},
+		"RamaKlaimyr/BastionCompacto/Terreno": {
+			"alturas": "a8058a4550cf7fa8c2e1f6873c0530ea47da759e3b85d68912cbc8dd69535386",
+			"caras": "74831f3f5e720f95864626f9112f920904ba27bb42c7be3bfd5a37775a8bff74",
+			"celdas": 96,
+			"normales": "29b88fb09f05ffe4ec2f27e204ead030a204bbac5e6d0ed574f2ba7d638d8866",
+			"preparado": false,
+			"tamano": 90.0,
+			"vertices": "74831f3f5e720f95864626f9112f920904ba27bb42c7be3bfd5a37775a8bff74"
+		},
+		"Riscabruna/BocaDeMina/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/BordesClausurados/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/CamaraDelRemanente/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/CanterosYAnclajes/Terreno": {
+			"alturas": "bbc1dce4609c34794c4d2b2af92338ed5267eb28bf1830a7d344fc71f91bfce9",
+			"caras": "dedd8881fcbeed77ba18bfbc1a90fba56e1b163fd6e33d17be784b25e2cfaea8",
+			"celdas": 96,
+			"normales": "14b3c8aebabb320beb3fe8399615748eb744ea773d57aacb96d911865684e7d3",
+			"preparado": false,
+			"tamano": 230.0,
+			"vertices": "dedd8881fcbeed77ba18bfbc1a90fba56e1b163fd6e33d17be784b25e2cfaea8"
+		},
+		"Riscabruna/CargaYOficios/Terreno": {
+			"alturas": "b50ca1b33dcc4a1b81133a3869b9d6362715befb9f5f1f7626e76d1606878b2a",
+			"caras": "98c0f10d0ca2f4955f3929f2d00432235d8d02c06a3db85fc57a0868d3b5609c",
+			"celdas": 96,
+			"normales": "5ae19c2d8de3a340122f489aac520ca4517c4375f5a3dbd826b003331c582190",
+			"preparado": false,
+			"tamano": 230.0,
+			"vertices": "98c0f10d0ca2f4955f3929f2d00432235d8d02c06a3db85fc57a0868d3b5609c"
+		},
+		"Riscabruna/CierreDelActo/Ascenso/Terreno": {
+			"alturas": "ec7c2ae805fac86625a9c770609fc0cae5bdc509381b3d143dc057b3d9f815ac",
+			"caras": "8f987488f51cc87ec63ab357b418ed2ff986def108ed4eed6082c6b625810b38",
+			"celdas": 200,
+			"normales": "690c0ee888095f7f48132fa39e2049dbbcf4bc4bf64df140fa1c3a15619146fc",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "8f987488f51cc87ec63ab357b418ed2ff986def108ed4eed6082c6b625810b38"
+		},
+		"Riscabruna/CierreDelActo/Cumbre/Terreno": {
+			"alturas": "91fb056427ac8bed13c953ad979b2c62465a122bd6a4c404d87f134b75ec13e3",
+			"caras": "58bd285a756eb879f308e0bab883c5d50123f8d2aca3befc96fc3c16152d6128",
+			"celdas": 200,
+			"normales": "ccfc1e3ff3d016d61d200852927b391451172dc363ba3e3c04ebda44fca48663",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "58bd285a756eb879f308e0bab883c5d50123f8d2aca3befc96fc3c16152d6128"
+		},
+		"Riscabruna/FrenteProfundo/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/GaleriasDeRescate/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/NidalHerido/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/TerrazasRotas/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Riscabruna/VetaHerida/Terreno": {
+			"alturas": "b1a4df1ec4c9036b4ea1e734c7f363a1cdbb2ab481c00c01c7048920b6712d05",
+			"caras": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691",
+			"celdas": 64,
+			"normales": "5c8b9b1f40cb3b552f8c7d921d1286490eba1fceddce64f3f973423986c0432c",
+			"preparado": false,
+			"tamano": 100.0,
+			"vertices": "b573e38ad6ce86f1869b293cf7e89674b38676142301c766a79ad583231b9691"
+		},
+		"Terreno": {
+			"alturas": "f7c9aac61795246dff5583e5fd6f294cda5a2f84d1958d8b0fd3f267d2e81fff",
+			"camino": "33a071fa2f8d81130fe9ee6469e2fe1ed14f7e7f417459b1800f7dc71869452f",
+			"caras": "b863898fdf741400f70967edfdd6a1f8d108250a97be094fc51bc3b9268bb323",
+			"celdas": 256,
+			"normales": "cd9e5ba4eabd6ed7f510b87cb216bf55ca1509dc9be460d0831403ea15090c70",
+			"preparado": true,
+			"tamano": 392.0,
+			"vertices": "b863898fdf741400f70967edfdd6a1f8d108250a97be094fc51bc3b9268bb323"
+		}
+	},
+	"nodos": 19779.0,
+	"tiempos": [
+		{
+			"guion": "res://mundo/albor/albor.gd",
+			"ms": 8816.687,
+			"nodo": "/root/Salbruma/Albor"
+		},
+		{
+			"guion": "res://mundo/junco/junco.gd",
+			"ms": 8642.048,
+			"nodo": "/root/Salbruma/Junco"
+		},
+		{
+			"guion": "res://mundo/costa/acabado_costero.gd",
+			"ms": 8642.034,
+			"nodo": "/root/Salbruma/AcabadoCostero"
+		},
+		{
+			"guion": "res://mundo/junco/terreno_del_pueblo.gd",
+			"ms": 8298.524,
+			"nodo": "/root/Salbruma/Junco/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/riscabruna.gd",
+			"ms": 8119.91,
+			"nodo": "/root/Salbruma/Riscabruna"
+		},
+		{
+			"guion": "res://mundo/acceso_de_ciudad.gd",
+			"ms": 5926.095,
+			"nodo": "/root/Salbruma/AccesoMontana"
+		},
+		{
+			"guion": "res://personajes/encuentro_bardo.gd",
+			"ms": 5909.203,
+			"nodo": "/root/Salbruma/Bardo"
+		},
+		{
+			"guion": "res://mundo/secretos/cofre_con_llave.gd",
+			"ms": 5909.125,
+			"nodo": "/root/Salbruma/CofreBajios"
+		},
+		{
+			"guion": "res://mundo/salbruma/rama_klaimyr.gd",
+			"ms": 5901.197,
+			"nodo": "/root/Salbruma/RamaKlaimyr"
+		},
+		{
+			"guion": "res://mundo/secretos/cofre_con_llave.gd",
+			"ms": 5621.683,
+			"nodo": "/root/Salbruma/CofreMarismas"
+		},
+		{
+			"guion": "res://mundo/secretos/secreto_de_roca.gd",
+			"ms": 5617.56,
+			"nodo": "/root/Salbruma/SecretoMarismas"
+		},
+		{
+			"guion": "res://mundo/secretos/secreto_de_arbusto.gd",
+			"ms": 5607.02,
+			"nodo": "/root/Salbruma/SecretoBajios"
+		},
+		{
+			"guion": "res://mundo/edificios/herreria_costera.gd",
+			"ms": 5598.694,
+			"nodo": "/root/Salbruma/HerreriaJunco"
+		},
+		{
+			"guion": "res://personajes/habitante_de_riscabruna.gd",
+			"ms": 5582.106,
+			"nodo": "/root/Salbruma/HerreroJunco"
+		},
+		{
+			"guion": "res://personajes/oficios/mercader_costero.gd",
+			"ms": 5581.746,
+			"nodo": "/root/Salbruma/MercaderAlbor"
+		},
+		{
+			"guion": "res://mundo/acceso_de_ciudad.gd",
+			"ms": 5580.973,
+			"nodo": "/root/Salbruma/AccesoAlbor"
+		},
+		{
+			"guion": "res://mundo/edificios/taberna_costera.gd",
+			"ms": 5572.309,
+			"nodo": "/root/Salbruma/DescansoAlbor"
+		},
+		{
+			"guion": "res://mundo/edificios/taberna_costera.gd",
+			"ms": 5553.85,
+			"nodo": "/root/Salbruma/DescansoJunco"
+		},
+		{
+			"guion": "res://personajes/instructor_de_estilos.gd",
+			"ms": 5515.928,
+			"nodo": "/root/Salbruma/InstructorAlbor"
+		},
+		{
+			"guion": "res://personajes/instructor_de_estilos.gd",
+			"ms": 5515.746,
+			"nodo": "/root/Salbruma/InstructorJunco"
+		},
+		{
+			"guion": "res://mundo/salbruma/intriga_de_albor.gd",
+			"ms": 5515.535,
+			"nodo": "/root/Salbruma/IntrigaAlbor"
+		},
+		{
+			"guion": "",
+			"ms": 5508.615,
+			"nodo": "/root/Salbruma/InterfazDelMapa"
+		},
+		{
+			"guion": "res://mundo/salbruma/pasto_de_salbruma.gd",
+			"ms": 5507.904,
+			"nodo": "/root/Salbruma/Pasto"
+		},
+		{
+			"guion": "res://mundo/riscabruna_ciudad/distrito_urbano.gd",
+			"ms": 576.041,
+			"nodo": "/root/Salbruma/Riscabruna/CanterosYAnclajes"
+		},
+		{
+			"guion": "res://mundo/riscabruna_ciudad/distrito_urbano.gd",
+			"ms": 570.011,
+			"nodo": "/root/Salbruma/Riscabruna/CargaYOficios"
+		},
+		{
+			"guion": "res://mundo/arboleda.gd",
+			"ms": 484.544,
+			"nodo": "/root/Salbruma/Arboleda"
+		},
+		{
+			"guion": "res://mundo/recolectable.gd",
+			"ms": 426.603,
+			"nodo": "/root/Salbruma/Arena3"
+		},
+		{
+			"guion": "res://mundo/bloqueo_de_encargo.gd",
+			"ms": 426.602,
+			"nodo": "/root/Salbruma/BloqueoGruta"
+		},
+		{
+			"guion": "res://personajes/dador_de_encargos.gd",
+			"ms": 426.602,
+			"nodo": "/root/Salbruma/Pescadora"
+		},
+		{
+			"guion": "res://mundo/recolectable.gd",
+			"ms": 426.601,
+			"nodo": "/root/Salbruma/Arena2"
+		},
+		{
+			"guion": "res://mundo/recolectable.gd",
+			"ms": 426.599,
+			"nodo": "/root/Salbruma/Arena1"
+		},
+		{
+			"guion": "res://mundo/salbruma/fondo_de_la_gruta.gd",
+			"ms": 426.598,
+			"nodo": "/root/Salbruma/FondoGruta"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 426.572,
+			"nodo": "/root/Salbruma/Krabchios"
+		},
+		{
+			"guion": "res://mundo/bote_de_viaje.gd",
+			"ms": 426.559,
+			"nodo": "/root/Salbruma/BoteAAlbor"
+		},
+		{
+			"guion": "",
+			"ms": 426.558,
+			"nodo": "/root/Salbruma/LlegadaAlbor"
+		},
+		{
+			"guion": "",
+			"ms": 426.556,
+			"nodo": "/root/Salbruma/LlegadaCayo"
+		},
+		{
+			"guion": "res://mundo/bote_de_viaje.gd",
+			"ms": 426.552,
+			"nodo": "/root/Salbruma/BoteAlCayo"
+		},
+		{
+			"guion": "res://personajes/dador_de_encargos.gd",
+			"ms": 426.447,
+			"nodo": "/root/Salbruma/Pescador"
+		},
+		{
+			"guion": "res://personajes/dador_de_encargos.gd",
+			"ms": 426.114,
+			"nodo": "/root/Salbruma/Barquero"
+		},
+		{
+			"guion": "res://jugador/jugador.gd",
+			"ms": 426.061,
+			"nodo": "/root/Salbruma/Jugador"
+		},
+		{
+			"guion": "res://personajes/dador_de_encargos.gd",
+			"ms": 425.737,
+			"nodo": "/root/Salbruma/HabitanteDeAlbor"
+		},
+		{
+			"guion": "res://mundo/salbruma/rescate_de_junco.gd",
+			"ms": 425.506,
+			"nodo": "/root/Salbruma/Rescate"
+		},
+		{
+			"guion": "",
+			"ms": 425.47,
+			"nodo": "/root/Salbruma/Defensas"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 425.444,
+			"nodo": "/root/Salbruma/LagartosFaros"
+		},
+		{
+			"guion": "res://mundo/salbruma/mision_de_la_voz.gd",
+			"ms": 425.44,
+			"nodo": "/root/Salbruma/PuertoAlbor"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 425.439,
+			"nodo": "/root/Salbruma/UscitasFaros"
+		},
+		{
+			"guion": "res://mundo/poblado.gd",
+			"ms": 425.436,
+			"nodo": "/root/Salbruma/PobladoAlbor"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 425.422,
+			"nodo": "/root/Salbruma/LagartosOriente"
+		},
+		{
+			"guion": "res://mundo/salbruma/reconocimiento_de_junco.gd",
+			"ms": 425.413,
+			"nodo": "/root/Salbruma/Asaltantes"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 425.406,
+			"nodo": "/root/Salbruma/LagartosPoniente"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 425.392,
+			"nodo": "/root/Salbruma/ManadaEste"
+		},
+		{
+			"guion": "res://mundo/salbruma/encuentro_de_junco.gd",
+			"ms": 425.387,
+			"nodo": "/root/Salbruma/UltimaMarea"
+		},
+		{
+			"guion": "res://fauna/manada.gd",
+			"ms": 425.385,
+			"nodo": "/root/Salbruma/ManadaOeste"
+		},
+		{
+			"guion": "res://personajes/tablon_de_encargos.gd",
+			"ms": 425.28,
+			"nodo": "/root/Salbruma/Tablon"
+		},
+		{
+			"guion": "res://mundo/poblado.gd",
+			"ms": 425.26,
+			"nodo": "/root/Salbruma/Poblado"
+		},
+		{
+			"guion": "res://personajes/habitante_de_riscabruna.gd",
+			"ms": 425.253,
+			"nodo": "/root/Salbruma/JefePesquero"
+		},
+		{
+			"guion": "res://mundo/salbruma/encuentro_de_junco.gd",
+			"ms": 425.106,
+			"nodo": "/root/Salbruma/Emboscada"
+		},
+		{
+			"guion": "res://personajes/dador_de_encargos.gd",
+			"ms": 425.006,
+			"nodo": "/root/Salbruma/Guardia"
+		},
+		{
+			"guion": "res://mundo/salbruma/elementos_de_salbruma.gd",
+			"ms": 390.144,
+			"nodo": "/root/Salbruma/Elementos"
+		},
+		{
+			"guion": "res://mundo/cumbre/terreno_de_cumbre.gd",
+			"ms": 350.971,
+			"nodo": "/root/Salbruma/Riscabruna/CierreDelActo/Ascenso/Terreno"
+		},
+		{
+			"guion": "res://mundo/cumbre/terreno_de_cumbre.gd",
+			"ms": 330.93,
+			"nodo": "/root/Salbruma/Riscabruna/CierreDelActo/Cumbre/Terreno"
+		},
+		{
+			"guion": "res://mundo/nubes.gd",
+			"ms": 277.443,
+			"nodo": "/root/Salbruma/Nubes"
+		},
+		{
+			"guion": "res://mundo/agua_con_pisadas.gd",
+			"ms": 276.291,
+			"nodo": "/root/Salbruma/Agua"
+		},
+		{
+			"guion": "res://mundo/salbruma/terreno_salbruma.gd",
+			"ms": 276.136,
+			"nodo": "/root/Salbruma/Terreno"
+		},
+		{
+			"guion": "res://mundo/albor/terreno_del_recinto.gd",
+			"ms": 174.548,
+			"nodo": "/root/Salbruma/Albor/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna_ciudad/terreno_urbano.gd",
+			"ms": 72.191,
+			"nodo": "/root/Salbruma/Riscabruna/CanterosYAnclajes/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna_ciudad/terreno_urbano.gd",
+			"ms": 70.271,
+			"nodo": "/root/Salbruma/Riscabruna/CargaYOficios/Terreno"
+		},
+		{
+			"guion": "res://mundo/salbruma/terreno_bastion_compacto.gd",
+			"ms": 67.468,
+			"nodo": "/root/Salbruma/RamaKlaimyr/BastionCompacto/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 31.596,
+			"nodo": "/root/Salbruma/Riscabruna/BordesClausurados/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 31.218,
+			"nodo": "/root/Salbruma/Riscabruna/CamaraDelRemanente/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 30.576,
+			"nodo": "/root/Salbruma/Riscabruna/TerrazasRotas/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 30.524,
+			"nodo": "/root/Salbruma/Riscabruna/GaleriasDeRescate/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 30.353,
+			"nodo": "/root/Salbruma/Riscabruna/BocaDeMina/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 30.192,
+			"nodo": "/root/Salbruma/Riscabruna/NidalHerido/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 30.082,
+			"nodo": "/root/Salbruma/Riscabruna/VetaHerida/Terreno"
+		},
+		{
+			"guion": "res://mundo/riscabruna/terreno_de_riscabruna.gd",
+			"ms": 29.944,
+			"nodo": "/root/Salbruma/Riscabruna/FrenteProfundo/Terreno"
+		},
+		{
+			"guion": "",
+			"ms": 5.771,
+			"nodo": "/root/Salbruma/Entorno"
+		},
+		{
+			"guion": "",
+			"ms": 5.756,
+			"nodo": "/root/Salbruma/Sol"
+		},
+		{
+			"guion": "res://mundo/paso_con_fundido.gd",
+			"ms": 0.296,
+			"nodo": "/root/Salbruma/EntradaAPuertoAlbor"
+		},
+		{
+			"guion": "res://mundo/paso_con_fundido.gd",
+			"ms": 0.14,
+			"nodo": "/root/Salbruma/EntradaAAlborDesdePraderas"
+		},
+		{
+			"guion": "res://mundo/salbruma/reacciones_de_los_pueblos.gd",
+			"ms": 0.032,
+			"nodo": "/root/Salbruma/ReaccionesDeLosPueblos"
+		},
+		{
+			"guion": "res://mundo/perfil_visual_regional.gd",
+			"ms": 0.023,
+			"nodo": "/root/Salbruma/PerfilVisualRegional"
+		},
+		{
+			"guion": "res://mundo/salbruma/caceria_de_clase.gd",
+			"ms": 0.021,
+			"nodo": "/root/Salbruma/CaceriaDeClase"
+		},
+		{
+			"guion": "",
+			"ms": 0.015,
+			"nodo": "/root/Salbruma/RetornoDeAlbor"
+		},
+		{
+			"guion": "",
+			"ms": 0.012,
+			"nodo": "/root/Salbruma/RinconDelBardo"
+		},
+		{
+			"guion": "",
+			"ms": 0.011,
+			"nodo": "/root/Salbruma/Geografia"
+		},
+		{
+			"guion": "",
+			"ms": 0.009,
+			"nodo": "/root/Salbruma/RetornoDeAlborAPraderas"
+		}
+	]
+}

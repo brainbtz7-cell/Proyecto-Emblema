@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+GEOMETRIA_PREPARADA calzada A idéntica al generador = true
+GEOMETRIA_PREPARADA colisión idéntica: A01/OficioYPatio = true
+GEOMETRIA_PREPARADA colisión idéntica: A02/Galeria = true
+GEOMETRIA_PREPARADA colisión idéntica: A02/OficioYPatio_001 = true
+GEOMETRIA_PREPARADA colisión idéntica: A03/GaleriaDeMadera = true
+GEOMETRIA_PREPARADA colisión idéntica: A03/OficioYPatio_002 = true
+GEOMETRIA_PREPARADA colisión idéntica: A04/GaleriaDeMadera_001 = true
+GEOMETRIA_PREPARADA colisión idéntica: A04/OficioYPatio_003 = true
+GEOMETRIA_PREPARADA colisión idéntica: A05/Galeria_001 = true
+GEOMETRIA_PREPARADA colisión idéntica: A05/OficioYPatio_004 = true
+GEOMETRIA_PREPARADA colisión idéntica: A06/OficioYPatio_005 = true
+GEOMETRIA_PREPARADA colisión idéntica: A07/OficioYPatio_006 = true
+GEOMETRIA_PREPARADA colisión idéntica: A08/OficioYPatio_007 = true
+GEOMETRIA_PREPARADA colisión idéntica: A09/OficioYPatio_008 = true
+GEOMETRIA_PREPARADA colisión idéntica: A10/OficioYPatio_009 = true
+GEOMETRIA_PREPARADA colisión idéntica: A11/OficioYPatio_010 = true
+GEOMETRIA_PREPARADA colisión idéntica: A12/OficioYPatio_011 = true
+GEOMETRIA_PREPARADA colisión idéntica: A13/OficioYPatio_012 = true
+GEOMETRIA_PREPARADA colisión idéntica: A14/OficioYPatio_013 = true
+GEOMETRIA_PREPARADA calzada B idéntica al generador = true
+GEOMETRIA_PREPARADA colisión idéntica: B01/Galeria_002 = true
+GEOMETRIA_PREPARADA colisión idéntica: B01/OficioYPatio_014 = true
+GEOMETRIA_PREPARADA colisión idéntica: B02/Galeria_003 = true
+GEOMETRIA_PREPARADA colisión idéntica: B02/OficioYPatio_015 = true
+GEOMETRIA_PREPARADA colisión idéntica: B03/OficioYPatio_016 = true
+GEOMETRIA_PREPARADA colisión idéntica: B04/OficioYPatio_017 = true
+GEOMETRIA_PREPARADA colisión idéntica: B05/Galeria_004 = true
+GEOMETRIA_PREPARADA colisión idéntica: B05/OficioYPatio_018 = true
+GEOMETRIA_PREPARADA colisión idéntica: B06/GaleriaDeMadera_002 = true
+GEOMETRIA_PREPARADA colisión idéntica: B06/OficioYPatio_019 = true
+GEOMETRIA_PREPARADA colisión idéntica: B07/OficioYPatio_020 = true
+GEOMETRIA_PREPARADA colisión idéntica: B08/OficioYPatio_021 = true
+GEOMETRIA_PREPARADA colisión idéntica: B09/OficioYPatio_022 = true
+GEOMETRIA_PREPARADA colisión idéntica: B10/OficioYPatio_023 = true
+GEOMETRIA_PREPARADA colisión idéntica: B11/OficioYPatio_024 = true
+GEOMETRIA_PREPARADA colisión idéntica: B12/Galeria_005 = true
+GEOMETRIA_PREPARADA colisión idéntica: B12/OficioYPatio_025 = true
+GEOMETRIA_PREPARADA colisión idéntica: B13/OficioYPatio_026 = true
+GEOMETRIA_PREPARADA colisión idéntica: B14/OficioYPatio_027 = true
+GEOMETRIA_PREPARADA 37 mallas de colisión comprobadas = true
+GEOMETRIA_PREPARADA datos distintos rechazan la calzada preparada = true
+GEOMETRIA_PREPARADA modelo cambiado vuelve al cálculo original = true
+GEOMETRIA_PREPARADA_FINAL true controles=42

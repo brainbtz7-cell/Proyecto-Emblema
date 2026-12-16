@@ -8,6 +8,8 @@ const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 @export var inclinacion_interior := -35.0
 ## La muestra genera ocupantes; la aventura conserva sus personajes y servicios originales.
 @export var generar_habitantes_de_revision := true
+## Copia exacta de las colisiones de las mallas; si cambia el modelo se recalculan.
+@export var colisiones_preparadas: Resource
 var modelo: Node3D
 var interior: Node3D
 var _cortes: Array[Node3D] = []
@@ -28,7 +30,15 @@ func _ready() -> void:
 		add_child(modelo)
 	for visual: MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):
 		if str(visual.name).begins_with("OficioYPatio") or str(visual.name).begins_with("Galeria"):
-			visual.create_trimesh_collision()
+			var forma: ConcavePolygonShape3D=colisiones_preparadas.para_edificio(ficha.modelo,str(ficha.id)+"/"+str(visual.name)) if colisiones_preparadas else null
+			if forma:
+				var cuerpo:=StaticBody3D.new()
+				cuerpo.name=str(visual.name)+"_col"
+				visual.add_child(cuerpo)
+				var colision:=CollisionShape3D.new()
+				colision.shape=forma
+				cuerpo.add_child(colision)
+			else:visual.create_trimesh_collision()
 			for cuerpo: StaticBody3D in visual.find_children("*","StaticBody3D",true,false):cuerpo.add_to_group("sin_superficie_de_apoyo")
 	set_meta("planta",Vector2(w,d))
 	set_meta("solar",ficha.id)

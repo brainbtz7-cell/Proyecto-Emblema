@@ -9,10 +9,13 @@ const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 @export var datos: Dictionary = {}
 ## Desactiva ocupantes de muestra cuando se integra en Salbruma.
 @export var en_aventura := false
+## Calles preparadas con la misma cuadrícula, colores y malla.
+@export var geometria_preparada: Resource
 var terreno: Terreno
 var edificios: Dictionary = {}
 var recinto := Rect2()
 var _centro := Vector2.ZERO
+var puntos_calzada:=PackedVector3Array()
 
 func _ready() -> void:
 	var es_a := identificador=="A"
@@ -77,13 +80,23 @@ func _es_calle(p: Vector2) -> bool:
 	return false
 
 func _calzada() -> void:
-	var puntos: Array[Vector3] = []
+	var lote:=_generar_calzada()
+	var piedra:=MultiMeshInstance3D.new()
+	piedra.name="CallesYPlazasSinSuperposicion"
+	piedra.multimesh=lote
+	piedra.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(piedra)
+
+func _generar_calzada() -> MultiMesh:
+	var puntos: PackedVector3Array=geometria_preparada.calzada_para(identificador,datos) if geometria_preparada else PackedVector3Array()
 	# Una única cuadrícula impide superponer superficies en cruces de calles y plazas.
-	for j in ceili((recinto.size.y+8)/.8):
-		for i in ceili((recinto.size.x+12)/1.12):
-			var x := recinto.position.x-5+i*1.12+(j%2)*.56
-			var z := recinto.position.y-4+j*.8
-			if _es_calle(Vector2(x,z)):puntos.append(Vector3(x,1.27,z))
+	if puntos.is_empty():
+		for j in ceili((recinto.size.y+8)/.8):
+			for i in ceili((recinto.size.x+12)/1.12):
+				var x := recinto.position.x-5+i*1.12+(j%2)*.56
+				var z := recinto.position.y-4+j*.8
+				if _es_calle(Vector2(x,z)):puntos.append(Vector3(x,1.27,z))
+	puntos_calzada=puntos
 	var lote := MultiMesh.new()
 	lote.transform_format = MultiMesh.TRANSFORM_3D
 	lote.use_colors = true
@@ -100,11 +113,7 @@ func _calzada() -> void:
 		lote.set_instance_transform(i,Transform3D(Basis.IDENTITY,puntos[i]))
 		var tono := .96+.035*sin(i*4.37)
 		lote.set_instance_color(i,Color(tono,tono,tono))
-	var piedra := MultiMeshInstance3D.new()
-	piedra.name = "CallesYPlazasSinSuperposicion"
-	piedra.multimesh = lote
-	piedra.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(piedra)
+	return lote
 
 func _solido(padre: Node3D,nombre: String,p: Vector3,t: Vector3,apoyo := false) -> void:
 	PIEZAS.colision(padre,nombre,p,t)

@@ -399,7 +399,7 @@ func avistar_fauna(nombre: String) -> void:
 	var id := CaceriasDelExplorador.identificar(nombre)
 	if estilo_de_pelea.cacerias.avistar(id):
 		for ficha: Resource in estilo_de_pelea.kit.definiciones_de_caceria:
-			if str(ficha.especie)==id:Interfaz.mostrar_aviso_contextual(str(ficha.titulo),estilo_de_pelea.cacerias.resumen_de(ficha,nivel_de_prueba)+"\nTab → Diario")
+			if str(ficha.especie)==id and ficha.encargo_de_desbloqueo==&"":Interfaz.mostrar_aviso_contextual(str(ficha.titulo),estilo_de_pelea.cacerias.resumen_de(ficha,nivel_de_prueba)+"\nTab → Diario")
 
 func registrar_victoria_de_caceria(nombre: String,objetivo := "") -> void:
 	if not estilo_de_pelea is EstiloDelExplorador:return

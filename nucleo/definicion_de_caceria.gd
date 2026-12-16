@@ -6,10 +6,12 @@ extends Resource
 @export var especie := ""
 ## Título que aparece en el Diario.
 @export var titulo := ""
-## Nivel que permite aceptar el desafío al descubrir la especie.
+## Nivel de uso del premio; sin hito narrativo también limita la aparición del desafío.
 @export var nivel_minimo := 2
 ## Cacería anterior necesaria. Vacía para la primera.
 @export var requisito: StringName
+## Hito narrativo que habilita directamente la cacería. Vacío conserva avistamiento/nivel/requisito.
+@export var encargo_de_desbloqueo: StringName
 ## Habilidad o pasiva que enseña la victoria.
 @export var recompensa := ""
 ## Lugar de búsqueda descrito al jugador.

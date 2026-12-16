@@ -2,10 +2,10 @@
 [ext_resource type="Script" path="res://nucleo/definicion_de_caceria.gd" id="1"]
 [resource]
 script = ExtResource("1")
+encargo_de_desbloqueo = &"puerto_albor_testigo_silenciado"
 clave = &"krabchio_especial_cayo"
 especie = "krabchio"
 titulo = "Entre arena y pinzas"
-requisito = &"uscita_especial_bajios"
 recompensa = "orden_cegadora"
 lugar = "Parte oriental del Cayo de Salcristal. Se distingue por una cresta sobre el caparazón."
 sitio = Vector2(25,-99)

@@ -48,6 +48,8 @@ func actualizar(jugador: Node3D) -> void:
 		for ficha: Resource in estilo.kit.definiciones_de_caceria:
 			var id: String=str(ficha.recompensa)
 			var estado: String=("Pasiva aprendida" if id in estilo.kit.pasivas_caceria() else "Aprendida y equipada") if id in aprendidas else "Cacería: "+str(ficha.titulo)
+			if ficha.encargo_de_desbloqueo!=&"" and not estilo.cacerias.visible_en_diario(ficha):estado="Se habilita al avanzar en los encargos."
+			elif estilo.cacerias.completada(str(ficha.clave)) and jugador.nivel_de_prueba<int(ficha.nivel_minimo):estado="Aprendida; disponible en nivel %d."%ficha.nivel_minimo
 			_rotulo("%s · %s"%[estilo.kit.nombres()[id],estado])
 			if id in aprendidas:_rotulo(estilo.kit.descripcion(id))
 	if estilo.kit.insignia_automatica():_rotulo(estilo.kit.descripcion(estilo.kit.insignia()))

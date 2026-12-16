@@ -2,11 +2,11 @@
 [ext_resource type="Script" path="res://nucleo/definicion_de_caceria.gd" id="1"]
 [resource]
 script = ExtResource("1")
+encargo_de_desbloqueo = &"riscabruna_relevo"
 clave = &"desgarracarnes_especial_canteras"
 especie = "desgarracarnes"
 titulo = "El instinto de las garras"
 nivel_minimo = 3
-requisito = &"uscita_especial_bajios"
 recompensa = "orden_desgarro"
 lugar = "Canteras Escalonadas: Terrazas activas y rotas. Buscá el ejemplar de plumaje dorsal prominente."
 region = NodePath("Riscabruna/TerrazasRotas")

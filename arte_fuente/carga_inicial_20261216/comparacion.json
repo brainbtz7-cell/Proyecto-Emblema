@@ -1,0 +1,120 @@
+{
+  "comparaciones_exactas": {
+    "Albor/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Junco/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "RamaKlaimyr/BastionCompacto/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/BocaDeMina/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/BordesClausurados/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/CamaraDelRemanente/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/CanterosYAnclajes/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/CargaYOficios/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/CierreDelActo/Ascenso/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/CierreDelActo/Cumbre/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/FrenteProfundo/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/GaleriasDeRescate/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/NidalHerido/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/TerrazasRotas/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Riscabruna/VetaHerida/Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true
+    },
+    "Terreno": {
+      "alturas": true,
+      "vertices": true,
+      "normales": true,
+      "caras": true,
+      "camino": true
+    }
+  },
+  "reduccion_construccion_porcentaje": 57.59,
+  "preparados": {
+    "albor.res": {
+      "bytes": 3991450,
+      "sha256": "dbd3e26cc3868ac3bbcd78ad3f3840e490ac26389f5422653b4634f042258be1"
+    },
+    "colisiones_riscabruna.res": {
+      "bytes": 150037,
+      "sha256": "244185bb20b46677ac81b427ece7f0f8f2863ef23d2a418809b7e7b7b869256b"
+    },
+    "continente.res": {
+      "bytes": 3860329,
+      "sha256": "d63527440ff6ada29ec4deb15f4b69e2fb4c5ed26fc86e04e6e7ee91082b81e2"
+    },
+    "junco.res": {
+      "bytes": 4009501,
+      "sha256": "0e11943892d00976420bc9509c671ed2f008e3f3218faf62bc249611e80fee0a"
+    }
+  }
+}

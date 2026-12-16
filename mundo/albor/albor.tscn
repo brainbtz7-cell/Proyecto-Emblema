@@ -1,4 +1,8 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://mundo/albor/albor.gd" id="1"]
+
+[ext_resource type="Resource" path="res://mundo/preparados/albor.res" id="cache_albor"]
+
 [node name="Albor" type="Node3D"]
 script = ExtResource("1")
+terreno_preparado = ExtResource("cache_albor")

@@ -12,6 +12,8 @@ extends Node3D
 @export var radio := 9.0
 ## Distancia mínima al resto del grupo al aparecer.
 @export var separacion := 0.0
+## Espacio libre de roca, troncos y límites al aparecer; no cambia la colisión del animal.
+@export var radio_libre_al_aparecer := .45
 ## Solo aparecen donde el suelo esté entre estas dos alturas, en metros.
 @export var altura_minima := -0.25
 @export var altura_maxima := 2.0
@@ -72,6 +74,7 @@ func _crear_uno(clave: String) -> void:
 		var sitio := Vector3(x, altura + 0.05, z)
 		if separacion > 0.0 and not _hay_espacio(sitio):
 			continue
+		if radio_libre_al_aparecer>0 and not _libre_de_obstaculos(sitio):continue
 		var nuevo := animal.instantiate() as Node3D
 		# Cada animal que aparece tira por su cuenta para ser Anómalo.
 		if nuevo is CriaturaDePrueba:
@@ -82,6 +85,15 @@ func _crear_uno(clave: String) -> void:
 		nuevo.rotation.y = randf() * TAU
 		add_child(nuevo)
 		return
+
+func _libre_de_obstaculos(sitio: Vector3) -> bool:
+	var esfera:=SphereShape3D.new()
+	esfera.radius=radio_libre_al_aparecer
+	var consulta:=PhysicsShapeQueryParameters3D.new()
+	consulta.shape=esfera
+	consulta.transform=Transform3D(Basis.IDENTITY,sitio+Vector3.UP*(radio_libre_al_aparecer+.2))
+	consulta.collision_mask=1|16
+	return get_world_3d().direct_space_state.intersect_shape(consulta,1).is_empty()
 
 
 func _hay_espacio(sitio: Vector3) -> bool:

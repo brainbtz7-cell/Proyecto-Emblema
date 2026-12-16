@@ -2,11 +2,15 @@
 [ext_resource type="Script" path="res://mundo/junco/junco.gd" id="ciudad"]
 [ext_resource type="Script" path="res://mundo/junco/etapa_de_junco.gd" id="sector"]
 [ext_resource type="Script" path="res://mundo/junco/terreno_del_pueblo.gd" id="suelo"]
+
+[ext_resource type="Resource" path="res://mundo/preparados/junco.res" id="cache_junco"]
+
 [node name="Junco" type="Node3D"]
 script = ExtResource("ciudad")
 [node name="Terreno" type="StaticBody3D" parent="."]
 position = Vector3(42,0,900)
 script = ExtResource("suelo")
+geometria_preparada = ExtResource("cache_junco")
 tamano = 520.0
 celdas = 256
 [node name="Llegada" type="Node3D" parent="."]

@@ -24,6 +24,10 @@ func correr() -> void:
 			jugador.nivel_de_prueba=3
 		jugador.pv_actuales=jugador.salud_maxima()
 		jugador.avistar_fauna(CaceriasDelExplorador.ESPECIES[ficha.especie])
+		if ficha.encargo_de_desbloqueo!=&"":
+			var encargos_guardados: Dictionary=gestor.a_diccionario()
+			encargos_guardados.encargos.append({"id":str(ficha.encargo_de_desbloqueo),"estado":gestor.Estado.COMPLETADO})
+			gestor.desde_diccionario(encargos_guardados)
 		var clave: String=str(ficha.clave)
 		await esperar(func() -> bool:return is_instance_valid(puesto.ejemplares.get(clave)),"aparece el especial descubierto: "+str(ficha.especie))
 		var animal: CriaturaDePrueba=puesto.ejemplares[clave]

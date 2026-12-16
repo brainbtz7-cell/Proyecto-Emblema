@@ -2,6 +2,7 @@
 [ext_resource type="Script" path="res://nucleo/definicion_de_caceria.gd" id="1"]
 [resource]
 script = ExtResource("1")
+encargo_de_desbloqueo = &"puerto_junco_pescador_lomos"
 clave = &"uscita_especial_bajios"
 especie = "uscita"
 titulo = "Rastros de Salbruma"

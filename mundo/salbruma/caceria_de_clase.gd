@@ -7,6 +7,18 @@ var criatura: CriaturaDePrueba:
 	get:return ejemplares.get("uscita_especial_bajios") if is_instance_valid(ejemplares.get("uscita_especial_bajios")) else null
 var _espera := .2
 
+func _ready() -> void:Encargos.hito.connect(_al_entregar_hito)
+
+func _al_entregar_hito(encargo: Encargo,estado: int) -> void:
+	if estado!=Encargos.Estado.COMPLETADO:return
+	var jugador:=get_tree().get_first_node_in_group("protagonista") as Node3D
+	if jugador==null or not jugador.estilo_de_pelea is EstiloDelExplorador:return
+	var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
+	for ficha: Resource in c.kit.definiciones_de_caceria:
+		if ficha.encargo_de_desbloqueo!=encargo.id or c.completada(str(ficha.clave)):continue
+		c.cambiado.emit()
+		Interfaz.mostrar_aviso_contextual("Nueva cacería · "+str(ficha.titulo),c.resumen_de(ficha,jugador.nivel_de_prueba)+"\nTab → Diario")
+
 func _process(delta: float) -> void:
 	_espera-=delta
 	if _espera>0:return
