@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-16",
+  "herramienta": "image_gen integrada",
+  "referencia_aprobada": "../lamina_v2.png",
+  "especial_aprobado": true,
+  "anomalo_aprobado": true,
+  "formato": "PNG originales generados, sin recorte ni remuestreo",
+  "archivos": [
+    {
+      "variante": "especial",
+      "vista": "01_frente",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-ae263616-5c73-4759-9e39-b02f9df9b5f1.png",
+      "archivo": "especial/01_frente.png",
+      "prompt": "prompts/especial_01_frente.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 1209734,
+      "sha256": "e93e99234bef7b26ca4e0f07523edee355ae95fa73f5d9b3a56c3179d1b33df1"
+    },
+    {
+      "variante": "especial",
+      "vista": "02_izquierda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-35dde339-6211-47b0-a99a-2489274ecbff.png",
+      "archivo": "especial/02_izquierda.png",
+      "prompt": "prompts/especial_02_izquierda.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 928074,
+      "sha256": "a956e349b7e9eae8967f4d79a62ca7e4637fbfe923342b9df82445805e6964c8"
+    },
+    {
+      "variante": "especial",
+      "vista": "03_espalda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-182ca3d2-9745-4e19-806e-1ebe6a1d627a.png",
+      "archivo": "especial/03_espalda.png",
+      "prompt": "prompts/especial_03_espalda.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 1204664,
+      "sha256": "e9be44b6dd040a01b78acbf4d412a17d50b59a08ffcb4036e845f595c39eb39d"
+    },
+    {
+      "variante": "especial",
+      "vista": "04_derecha",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-1bedcf34-1390-4953-86b5-82fd527efbf0.png",
+      "archivo": "especial/04_derecha.png",
+      "prompt": "prompts/especial_04_derecha.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 1219951,
+      "sha256": "e7296839db7415f6303fe6db45f61c6846975979a29ce7fc2fc513160c555bc2"
+    },
+    {
+      "variante": "anomalo",
+      "vista": "01_frente",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-9b62063b-b877-45bd-b494-31e65c06c28c.png",
+      "archivo": "anomalo/01_frente.png",
+      "prompt": "prompts/anomalo_01_frente.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 809607,
+      "sha256": "601ee9644acb824973ce6c713e63d8189a342cbfdc584c14d3f55ff61b6222b8"
+    },
+    {
+      "variante": "anomalo",
+      "vista": "02_izquierda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e727009c-a0ee-4f12-8248-5f053b21b92d.png",
+      "archivo": "anomalo/02_izquierda.png",
+      "prompt": "prompts/anomalo_02_izquierda.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 915087,
+      "sha256": "a78599450aad0c0ab03a68f8beb1c337710dc6862bc483886a4a8b5826d2ba16"
+    },
+    {
+      "variante": "anomalo",
+      "vista": "03_espalda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-94ff6ad8-31f2-40d9-a401-7e1868d536fa.png",
+      "archivo": "anomalo/03_espalda.png",
+      "prompt": "prompts/anomalo_03_espalda.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 778015,
+      "sha256": "ab2366e298080e2723fab4f39de635dd37639d89eb172ed12e522eb4d3de2cd9"
+    },
+    {
+      "variante": "anomalo",
+      "vista": "04_derecha",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-cd6d1fb9-1a32-4554-8c40-507f301fcf79.png",
+      "archivo": "anomalo/04_derecha.png",
+      "prompt": "prompts/anomalo_04_derecha.txt",
+      "ancho": 1254,
+      "alto": 1254,
+      "bytes": 1295678,
+      "sha256": "6b99ed6a82dca193aa86c3d4aee539035e1b99ea3d0de61b325c9e01640c198c"
+    }
+  ],
+  "paquetes": [
+    {
+      "variante": "especial",
+      "ruta": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Uscita_Especial_Meshy_20261216.zip",
+      "bytes": 3686408,
+      "sha256": "6c013b5c70ad08eb6a71b156505adb593e090700fa1db923fb8ccec03d852901"
+    },
+    {
+      "variante": "anomalo",
+      "ruta": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Uscita_Anomalo_Meshy_20261216.zip",
+      "bytes": 2996066,
+      "sha256": "e9af236a89c17fc5176cd65f3821c9e08fb2857d2972b1936e8fef382d7c9d2d"
+    }
+  ],
+  "correcciones": [
+    "Perfil derecho del Anomalo: superposicion de cuernos corregida con dos ediciones; solo se entrega la version final."
+  ],
+  "anatomia_especial": {
+    "cuerno_cortado": "izquierdo anatomico",
+    "cicatrices": "tres en hombro izquierdo anatomico, no en el derecho"
+  },
+  "anatomia_anomalo": {
+    "izquierdo": "cuerno mas largo, curvado hacia atras/afuera",
+    "derecho": "cuerno mas corto y erguido"
+  },
+  "partes_ocultas": "continuacion ilustrada del diseno; no son proyecciones de una malla unica",
+  "meshy_creditos": 0,
+  "modelo_3d_generado": false,
+  "juego_modificado": false
+}

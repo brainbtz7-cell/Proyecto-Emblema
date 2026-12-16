@@ -62,7 +62,7 @@ Los cuatro puntos físicos y combates especiales existentes se reutilizan, sin d
 
 ## Diseños pendientes de revisión
 
-Actualización visual posterior: **Uscita Anómalo aprobado** por el creador; especial revisado con un cuerno cortado y cicatrices evidentes, todavía pendiente de valoración. [Láminas y estado vigente](arte_diseno/fauna/uscita_variantes_20261216/LEEME.md). Los diseños de las otras especies de la tabla siguen siendo propuestas.
+Actualización visual posterior: **Uscita especial v2 y Anómalo aprobados** por el creador. Preparadas ocho vistas individuales en pose neutra, cuatro por variante, con ZIP separados para Meshy. [Láminas, galería y entrega vigente](arte_diseno/fauna/uscita_variantes_20261216/LEEME.md). Los diseños de las otras especies de la tabla siguen siendo propuestas.
 
 Sí conviene dar una identidad propia a los especiales y a los Anómalos. La siguiente tabla es una **propuesta**, no nuevo arte aprobado ni modelos producidos:
 

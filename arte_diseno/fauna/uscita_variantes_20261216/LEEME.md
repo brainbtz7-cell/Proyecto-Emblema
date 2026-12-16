@@ -1,6 +1,10 @@
-# Uscita especial y Anómalo · propuesta v1 · 16/12/2026
+# Uscita especial y Anómalo · diseños y vistas para Meshy
 
-## Revisión vigente · v2
+## Entrega vigente · ocho vistas individuales
+
+**Ambos diseños aprobados por el creador:** Anómalo v1 y especial v2. Preparadas sus [cuatro vistas individuales por variante](vistas_meshy/LEEME.md), con [galería](vistas_meshy/galeria.html), dos ZIP en `Codex/Entregas/`, prompts y procedencia. Fondo blanco, pose neutra, sin rótulos. Cuerno cortado/cicatrices del lado izquierdo del especial y asimetría del Anómalo conservados por vista. Los detalles antes ocultos son una continuación ilustrada del diseño. Sin 3D, Meshy/créditos, motor/debugger o cambios al juego. Las secciones siguientes son antecedentes de las revisiones.
+
+## Antecedente · revisión v2
 
 [Lámina v2](lamina_v2.png). El creador aprobó el diseño del **Anómalo de v1** y pidió reforzar la identidad del especial con un cuerno cortado y una cicatriz más evidente. El especial v2 conserva un cuerno largo y otro truncado con corte visible, repetidos en el detalle de cabeza; el hombro muestra tres trazos de cicatriz curada. **Especial pendiente de revisión**. El Anómalo se conserva visualmente en la comparación y su referencia aprobada sigue siendo la columna derecha de v1.
 
