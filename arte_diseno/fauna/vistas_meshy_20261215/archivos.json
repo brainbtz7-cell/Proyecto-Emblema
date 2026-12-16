@@ -1,0 +1,338 @@
+[
+  {
+    "alto_referencia_px": 1680,
+    "vista": "frente",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/uscita/01_frente.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/uscita.png",
+    "sha256": "92a7c3f3688254f9c1926a3e0c4ba812d2dc92bb4f6619d03d9e6727d3c3be79",
+    "especie": "uscita",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 1680,
+    "vista": "izquierda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/uscita/02_izquierda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/fauna_uscita_izq.png",
+    "sha256": "d8fe3706a945f68b4d315e1e14aa8891354eef35295e4d7f9c4cbf5b92ddda2c",
+    "especie": "uscita",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 1680,
+    "vista": "espalda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/uscita/03_espalda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/uscita.png",
+    "sha256": "ad5214ab53598f68a1f931b47d73f1a202ce238428b3a4cf6c2a58cc7926a05e",
+    "especie": "uscita",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 1680,
+    "vista": "derecha",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/uscita/04_derecha.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/uscita_derecha.png",
+    "sha256": "43ab6d528831fbeedfd4da293e415a79a679c7c7bec72be56a834103a797abc2",
+    "especie": "uscita",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 864,
+    "vista": "frente",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion/01_frente.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion.png",
+    "sha256": "64f412c1213d63c4b49352736d02eecf836b1561890d50967d1b1434d05bc8b8",
+    "especie": "escarion",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 864,
+    "vista": "izquierda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion/02_izquierda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion.png",
+    "sha256": "0e9708e6e727d5bf8b2cd396b5c877bba374688a0b9f48261271879e364cd4df",
+    "especie": "escarion",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 864,
+    "vista": "espalda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion/03_espalda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion.png",
+    "sha256": "46d54798cc3c39cf671dbe1f8f4610f800bc479e5ae30d88cc9da2cc55beccf5",
+    "especie": "escarion",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 864,
+    "vista": "derecha",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion/04_derecha.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion.png",
+    "sha256": "444a3c373d170b5a5d0cac525177675d79ac477c12bcafe66562fe6c9c6a6f10",
+    "especie": "escarion",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 755,
+    "vista": "frente",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion_profundidades/01_frente.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion_profundidades.png",
+    "sha256": "574f6f7984637e83d21b8c69ae1c887e8da39fd69258c863f53f322eabfbe76e",
+    "especie": "escarion_profundidades",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 755,
+    "vista": "izquierda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion_profundidades/02_izquierda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion_profundidades.png",
+    "sha256": "20130e1368fff5fee01bcc156d6efe30078dcce1b542f42e52f9f11a40431fa9",
+    "especie": "escarion_profundidades",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 755,
+    "vista": "espalda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion_profundidades/03_espalda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion_profundidades.png",
+    "sha256": "62c7bd212b0a0fe06cd629e1dc4e3847309932d4b2139a4c46c5efe8663b669b",
+    "especie": "escarion_profundidades",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 755,
+    "vista": "derecha",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/escarion_profundidades/04_derecha.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "fuentes/escarion_profundidades.png",
+    "sha256": "e2ee9d76e1e9bedafe9761f4b3be603b249d4ee4e3829d8d91268bd293e3af4d",
+    "especie": "escarion_profundidades",
+    "metodo": "recorte de lámina aprobada"
+  },
+  {
+    "alto_referencia_px": 1095,
+    "vista": "frente",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/krabchio/01_frente.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/krabchio_frente_v2.png",
+    "sha256": "a925f7c0ad8b175c045d33705ff8bc6c91ae5fffaebb049b15f4b9b146303a5d",
+    "especie": "krabchio",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 1095,
+    "vista": "izquierda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/krabchio/02_izquierda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/krabchio_izquierda.png",
+    "sha256": "98c4929be6ae8369064ce0865422880a2c1d4ca41edcf846783b75474fd6404f",
+    "especie": "krabchio",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 1095,
+    "vista": "espalda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/krabchio/03_espalda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/krabchio_espalda.png",
+    "sha256": "72f2b18b95144f4235ac55e1bd5f583abf8612622fd4c362ef83c44d471b7d4a",
+    "especie": "krabchio",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 1095,
+    "vista": "derecha",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/krabchio/04_derecha.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/krabchio_derecha.png",
+    "sha256": "07f9aa77b71e5db4522c0385380de34a5d77a96242796da6f132c08ff129138c",
+    "especie": "krabchio",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 989,
+    "vista": "frente",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/desgarracarnes/01_frente.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/desgarracarnes_frente.png",
+    "sha256": "cdde0282fa69db74460fe8a7402192f1e03b73afc1a6d13f12b7266b5448eb83",
+    "especie": "desgarracarnes",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 989,
+    "vista": "izquierda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/desgarracarnes/02_izquierda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/desgarracarnes_izquierda.png",
+    "sha256": "3b57ae4cf237fdfdb27dcd0c3ec448d0172cf376f3e2ab28ef0626505d8ae110",
+    "especie": "desgarracarnes",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 989,
+    "vista": "espalda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/desgarracarnes/03_espalda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/desgarracarnes_espalda.png",
+    "sha256": "adcd868766b193c6f849702c0465e97bf1d42e05d61caf0c4d19c1f41135bab4",
+    "especie": "desgarracarnes",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 989,
+    "vista": "derecha",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/desgarracarnes/04_derecha.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/desgarracarnes_derecha.png",
+    "sha256": "a5652655914d2b58148d1467be075018d61f8f873dd97313fcb3d9fb2d8e0695",
+    "especie": "desgarracarnes",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 911,
+    "vista": "frente",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/serrabeak/01_frente.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/serrabeak_frente_v3.png",
+    "sha256": "64d6d9b8d439bdeb36f286e525c877f39bc4c505039f188eb99b512a8a95467a",
+    "especie": "serrabeak",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 911,
+    "vista": "izquierda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/serrabeak/02_izquierda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/serrabeak_izquierda_v3.png",
+    "sha256": "ebc54ce11f735395fda4441691584c1652f39042d9c7598fa7f0fe54c63bdc89",
+    "especie": "serrabeak",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 911,
+    "vista": "espalda",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/serrabeak/03_espalda.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/serrabeak_espalda_v3.png",
+    "sha256": "73c0809e551c573c1f7ca6d433bf5ad89e9de50887b684a59f038920054aea63",
+    "especie": "serrabeak",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  },
+  {
+    "alto_referencia_px": 911,
+    "vista": "derecha",
+    "linea_apoyo_px": 1840,
+    "archivo": "vistas/serrabeak/04_derecha.png",
+    "dimensiones": [
+      2048,
+      2048
+    ],
+    "origen": "generadas/serrabeak_derecha_v3.png",
+    "sha256": "82281111521e8de4939202b97585f5b196ffb2f429086b14ff9bab4934ccae38",
+    "especie": "serrabeak",
+    "metodo": "vista nueva con image_gen a partir de referencia aprobada"
+  }
+]

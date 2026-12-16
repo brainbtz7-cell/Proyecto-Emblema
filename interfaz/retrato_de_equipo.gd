@@ -66,6 +66,7 @@ func actualizar(jugador: Node3D) -> void:
 		modelo._avance_de_la_vuelta = 1
 		var arma := ArmaDelGuerrero.new()
 		arma.instalar(modelo,_arma)
+		arma.en_manos = false # Evaluar armadura y anatomía sin forzar un agarre en el retrato.
 	if modelo is FiguraPortavoz:
 		modelo._rapidez_visual = 0
 		modelo._fase_de_paso = 0

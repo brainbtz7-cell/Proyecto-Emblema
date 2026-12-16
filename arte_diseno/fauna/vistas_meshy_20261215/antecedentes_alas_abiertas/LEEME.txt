@@ -1,0 +1,1 @@
+DESCARTADO. Ensayos de alas abiertas, previos a la correccion del creador. No usar en Meshy. Las cuatro vistas vigentes estan en vistas/serrabeak y usan alas recogidas hacia atras (v3).

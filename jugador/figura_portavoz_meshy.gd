@@ -220,7 +220,7 @@ func _process(delta: float) -> void:
 
 func _arma_actual() -> ArmaDelGuerrero:
 	for hijo in _torso.get_children():
-		if hijo is ArmaDelGuerrero:return hijo
+		if hijo is ArmaDelGuerrero and hijo.en_manos:return hijo
 	return null
 
 func liberar_portado_para_accion(arma: ArmaDelGuerrero) -> bool:

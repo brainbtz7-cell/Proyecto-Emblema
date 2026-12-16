@@ -18,6 +18,11 @@ var consumibles := BolsaConsumibles.new()
 var llaves := LlavesJugador.new()
 var monedero := Monedero.new()
 var _arma_visible: ArmaDelGuerrero
+## Presentación provisional: manos libres en aventura; el arma equipada conserva sus reglas.
+@export var mostrar_arma_en_exploracion := false:
+	set(valor):
+		mostrar_arma_en_exploracion = valor
+		if is_instance_valid(_arma_visible):_arma_visible.en_manos = valor
 var acompanante_domador: CharacterBody3D
 
 @export_group("Movimiento")
@@ -300,6 +305,7 @@ func _actualizar_arma_visible() -> void:
 	_arma_visible = ArmaDelGuerrero.new()
 	_arma_visible.instalar(modelo, estilo_de_pelea.arma)
 	_arma_visible.name = "ArmaEquipada"
+	_arma_visible.en_manos = mostrar_arma_en_exploracion
 
 
 func elegir_tecnica(instructor: Node3D, id: String) -> bool:

@@ -39,6 +39,12 @@ const ALCANCE_VISUAL := 2.02
 
 ## Identificador del arma para reconstruir el agarre de una copia.
 @export var id := "war_spear"
+## Si está guardada, no se dibuja ni obliga a las manos a seguir sus agarres.
+@export var en_manos := true:
+	set(valor):
+		en_manos = valor
+		visible = valor
+		set_process(valor)
 ## Ajuste de ambas empuñaduras al volumen del modelo, sin modificar las poses base.
 @export var desplazamiento_visual := Vector3.ZERO
 ## Separación adicional al alzar las manos; se usa sólo en modelos con ajuste visual.

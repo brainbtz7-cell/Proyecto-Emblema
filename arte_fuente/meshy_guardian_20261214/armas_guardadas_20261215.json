@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-15",
+  "presentacion": "Armas ocultas en exploracion y retrato, sin ajuste de brazos/manos al objeto invisible",
+  "opcion_reversible": "Jugador.mostrar_arma_en_exploracion",
+  "combate": "La arena reconstruye su propia arma en manos; agarres aun pendientes de valoracion artistica",
+  "prueba": "herramientas/prueba_armas_guardadas.gd",
+  "controles_aprobados": 37,
+  "errores_script_finales": 0,
+  "aviso_entorno": "Failed to read the root certificate store",
+  "perfil_habitual_usado": false,
+  "ejecucion_grafica": false,
+  "modelos_o_clips_modificados": false,
+  "reglas_y_guardado_modificados": false,
+  "referencias": "REFERENCIAS_DE_MOVIMIENTO_Y_ARMAS_GUARDADAS.md"
+}
