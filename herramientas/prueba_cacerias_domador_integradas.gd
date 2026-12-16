@@ -30,7 +30,7 @@ func correr() -> void:
 			gestor.desde_diccionario(encargos_guardados)
 		var clave: String=str(ficha.clave)
 		await esperar(func() -> bool:return is_instance_valid(puesto.ejemplares.get(clave)),"aparece el especial descubierto: "+str(ficha.especie))
-		var animal: CriaturaDePrueba=puesto.ejemplares[clave]
+		var animal: CharacterBody3D=puesto.ejemplares[clave]
 		verificar(animal._hogar.distance_to(animal.global_position)<2,"su paseo toma como hogar el punto de aparición: "+clave)
 		animal._pausa=100
 		var region := mundo.get_node(ficha.region) as Node3D
@@ -55,9 +55,11 @@ func correr() -> void:
 		var destino: Vector3=animal.global_position+Vector3(-1.5,0,0)
 		await andar(inicio,destino,"acceso al especial "+str(ficha.especie))
 		await abrir(animal)
-		var nombre_rasgo := "CornamentaDeCaceria" if ficha.especie=="uscita" else "RasgoEspecialDeCaceria"
-		var rasgos: Array[Node]=combate.arena.modelo_rival.find_children(nombre_rasgo,"BoneAttachment3D",true,false)
-		verificar(rasgos.size()==1,"rasgo único también en la arena: "+str(ficha.especie))
+		if ficha.especie in [&"uscita",&"escarion"]:
+			verificar(combate.arena.modelo_rival.get_meta("modelo_recibido","")==str(ficha.especie)+"_especial","modelo especial recibido también en arena: "+str(ficha.especie))
+		else:
+			var rasgos: Array[Node]=combate.arena.modelo_rival.find_children("RasgoEspecialDeCaceria","BoneAttachment3D",true,false)
+			verificar(rasgos.size()==1,"rasgo provisional conservado en arena: "+str(ficha.especie))
 		await ganar()
 		verificar(c.completada(clave),"victoria real registra la cacería: "+clave)
 		var esperadas := c.objetivos_vencidos.size()

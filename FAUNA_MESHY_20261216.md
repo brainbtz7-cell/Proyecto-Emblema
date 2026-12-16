@@ -1,5 +1,7 @@
 # Uscita, Escarión y manos libres · 16/12/2026
 
+**Lote posterior del mismo día:** Escarión y las variantes especiales de ambas especies ya usan los nuevos GLB y cinco clips preparados. También se incorporaron sus Anómalos, Krabchio, Desgarracarnes y Serrabeak. [Estado vigente, reparaciones, capturas y pruebas](LOTE_FAUNA_MESHY_20261216.md). El Uscita común conserva sus siete clips recibidos. Los apartados inferiores describen la integración anterior.
+
 **Actualización posterior del mismo día:** revisión visual completada con autorización y correcciones de apoyo/rendimiento. [Resultado, video y límites](REVISION_VISUAL_Y_RENDIMIENTO_20261216.md). El apartado de validación inferior describe el estado de la integración inicial.
 
 Los modelos descargados por el creador sustituyen las figuras anteriores en sus escenas habituales. Se aplican en exploración, encuentros y ejemplares especiales de las cacerías, sin cambiar estadísticas, premios, temporizadores de reaparición ni colisiones. No hace falta empezar otra partida: cerrar y volver a ejecutar el juego.

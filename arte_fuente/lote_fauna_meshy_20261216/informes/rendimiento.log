@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+COSTOS_FIGURAS {"res://fauna/figura_fauna_lote.gd":{"cantidad":24,"muestras":4987,"total_una_pasada_ms":17.34},"res://fauna/figura_fauna_meshy.gd":{"cantidad":10,"muestras":2250,"total_una_pasada_ms":8.103},"res://personajes/figura_habitante.gd":{"cantidad":1,"muestras":0,"total_una_pasada_ms":0.004}}
+RENDIMIENTO aventura_normal {"cuadro_ms":{"maximo":37.94,"mediana":30.11,"p95":32.302},"dibujos":{"maximo":837.0,"mediana":834.0,"p95":837.0},"fisica_ms":{"maximo":2.955,"mediana":2.856,"p95":2.955},"gpu_ms":{"maximo":14.5240001678467,"mediana":13.1879997253418,"p95":14.2049999237061},"primitivas":{"maximo":3345223.0,"mediana":3345125.0,"p95":3345223.0},"proceso_ms":{"maximo":81.507,"mediana":31.263,"p95":31.69},"render_cpu_ms":{"maximo":2.06299996376038,"mediana":1.25699996948242,"p95":1.40699994564056}}
+RENDIMIENTO aventura_caminando {"cuadro_ms":{"maximo":44.269,"mediana":29.856,"p95":35.078},"dibujos":{"maximo":857.0,"mediana":841.0,"p95":855.0},"fisica_ms":{"maximo":4.128,"mediana":3.928,"p95":4.128},"gpu_ms":{"maximo":19.7569999694824,"mediana":13.3059997558594,"p95":14.423999786377},"primitivas":{"maximo":3313451.0,"mediana":3026845.0,"p95":3308581.0},"proceso_ms":{"maximo":38.112,"mediana":31.239,"p95":38.112},"render_cpu_ms":{"maximo":2.0460000038147,"mediana":1.29499995708466,"p95":1.71700000762939}}
+REGION_EQUIPO {"camara":"/root/Salbruma/Jugador/Camara/Brazo/Lente","criaturas":35,"gpu":"Radeon RX 580 Series","memoria_motor_mb":322.479454040527,"memoria_video_mb":2627.61668395996,"metodo":"forward_plus","nodos":17870.0,"posicion_camara":"(-42.608, 5.122174, 33.0)","posicion_jugador":"(-35.0, 1.650174, 33.0)","ventana":"(1280, 720)"} carga=10611.92 construir=11590.083

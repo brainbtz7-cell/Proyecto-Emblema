@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna_lote.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/lote_meshy_20261216/serrabeak.glb" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 3
+articulaciones = {"Cuerpo":"Bone_000", "Cabeza":"Bone_025", "RasgoCabeza":"Bone_025", "Cola":"Bone_008"}
+plantas = Array[String](["PieDelanteroD", "PieDelanteroI", "Bone_009", "Bone_013"])
+region_plantas = 0.4
+metadata/modelo_recibido = "serrabeak"
+metadata/encuadre_combate = {"camara": Vector3(0,10,18),"mira": Vector3(0,1.8,0),"propio": Vector3(-3.8,0,3.4),"rival": Vector3(3.6,0,-3.2)}
+[node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(2.1052651100787036,2.1052651100787036,2.1052651100787036)

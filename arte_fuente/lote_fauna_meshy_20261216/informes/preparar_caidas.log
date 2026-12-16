@@ -1,0 +1,130 @@
+14:32:38 | INFO: Data are loaded, start creating Blender stuff
+14:32:38 | INFO: Blender create Mesh node Mesh_0
+14:32:39 | INFO: glTF import finished in 0.61s
+CLIP_PREPARADO uscita_especial Reposo
+CLIP_PREPARADO uscita_especial Caminar
+CLIP_PREPARADO uscita_especial Correr
+CLIP_PREPARADO uscita_especial Ataque
+CLIP_PREPARADO uscita_especial Derrota
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\animar_lote_fauna_meshy.py:283: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat and mat.use_nodes:
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+14:32:49 | INFO: Starting glTF 2.0 export
+14:32:49 | INFO: Extracting primitive: Mesh_0
+14:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:32:49 | INFO: Primitives created: 1
+14:32:51 | INFO: Finished glTF 2.0 export in 2.4490292072296143 s
+
+MODELO_PREPARADO uscita_especial 37 12968472
+14:32:52 | INFO: Data are loaded, start creating Blender stuff
+14:32:52 | INFO: Blender create Mesh node Mesh_0
+14:32:53 | INFO: glTF import finished in 0.63s
+CLIP_PREPARADO uscita_anomalo Reposo
+CLIP_PREPARADO uscita_anomalo Caminar
+CLIP_PREPARADO uscita_anomalo Correr
+CLIP_PREPARADO uscita_anomalo Ataque
+CLIP_PREPARADO uscita_anomalo Derrota
+14:33:02 | INFO: Starting glTF 2.0 export
+14:33:02 | INFO: Extracting primitive: Mesh_0
+14:33:02 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:02 | INFO: Primitives created: 1
+14:33:04 | INFO: Finished glTF 2.0 export in 2.03283429145813 s
+
+MODELO_PREPARADO uscita_anomalo 27 13518340
+14:33:05 | INFO: Data are loaded, start creating Blender stuff
+14:33:05 | INFO: Blender create Mesh node Mesh_0
+14:33:06 | INFO: glTF import finished in 0.97s
+CLIP_PREPARADO escarion Reposo
+CLIP_PREPARADO escarion Caminar
+CLIP_PREPARADO escarion Correr
+CLIP_PREPARADO escarion Ataque
+CLIP_PREPARADO escarion Derrota
+14:33:22 | INFO: Starting glTF 2.0 export
+14:33:22 | INFO: Extracting primitive: Mesh_0
+14:33:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:23 | INFO: Primitives created: 1
+14:33:26 | INFO: Finished glTF 2.0 export in 4.006056785583496 s
+
+MODELO_PREPARADO escarion 62 18964656
+14:33:28 | INFO: Data are loaded, start creating Blender stuff
+14:33:28 | INFO: Blender create Mesh node Mesh_0
+14:33:29 | INFO: glTF import finished in 0.90s
+CLIP_PREPARADO escarion_especial Reposo
+CLIP_PREPARADO escarion_especial Caminar
+CLIP_PREPARADO escarion_especial Correr
+CLIP_PREPARADO escarion_especial Ataque
+CLIP_PREPARADO escarion_especial Derrota
+14:33:42 | INFO: Starting glTF 2.0 export
+14:33:42 | INFO: Extracting primitive: Mesh_0
+14:33:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:42 | INFO: Primitives created: 1
+14:33:44 | INFO: Finished glTF 2.0 export in 2.7054831981658936 s
+
+MODELO_PREPARADO escarion_especial 26 19862832
+14:33:46 | INFO: Data are loaded, start creating Blender stuff
+14:33:46 | INFO: Blender create Mesh node Mesh_0
+14:33:46 | INFO: glTF import finished in 0.69s
+CLIP_PREPARADO escarion_anomalo Reposo
+CLIP_PREPARADO escarion_anomalo Caminar
+CLIP_PREPARADO escarion_anomalo Correr
+CLIP_PREPARADO escarion_anomalo Ataque
+CLIP_PREPARADO escarion_anomalo Derrota
+14:33:57 | INFO: Starting glTF 2.0 export
+14:33:57 | INFO: Extracting primitive: Mesh_0
+14:33:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:57 | INFO: Primitives created: 1
+14:33:59 | INFO: Finished glTF 2.0 export in 2.415757894515991 s
+
+MODELO_PREPARADO escarion_anomalo 28 18053952
+14:34:00 | INFO: Data are loaded, start creating Blender stuff
+14:34:01 | INFO: Blender create Mesh node Mesh_0
+14:34:01 | INFO: glTF import finished in 0.84s
+CLIP_PREPARADO desgarracarnes Reposo
+CLIP_PREPARADO desgarracarnes Caminar
+CLIP_PREPARADO desgarracarnes Correr
+CLIP_PREPARADO desgarracarnes Ataque
+CLIP_PREPARADO desgarracarnes Derrota
+14:34:15 | INFO: Starting glTF 2.0 export
+14:34:15 | INFO: Extracting primitive: Mesh_0
+14:34:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:34:16 | INFO: Primitives created: 1
+14:34:19 | INFO: Finished glTF 2.0 export in 3.907280921936035 s
+
+MODELO_PREPARADO desgarracarnes 66 19572184
+14:34:21 | INFO: Data are loaded, start creating Blender stuff
+14:34:21 | INFO: Blender create Mesh node Mesh_0
+14:34:22 | INFO: glTF import finished in 0.91s
+CLIP_PREPARADO krabchio Reposo
+CLIP_PREPARADO krabchio Caminar
+CLIP_PREPARADO krabchio Correr
+CLIP_PREPARADO krabchio Ataque
+CLIP_PREPARADO krabchio Derrota
+14:34:42 | INFO: Starting glTF 2.0 export
+14:34:42 | INFO: Extracting primitive: Mesh_0
+14:34:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:34:43 | INFO: Primitives created: 1
+14:34:43 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+14:34:46 | INFO: Finished glTF 2.0 export in 3.521218776702881 s
+
+MODELO_PREPARADO krabchio 46 20720660
+14:34:48 | INFO: Data are loaded, start creating Blender stuff
+14:34:48 | INFO: Blender create Mesh node Mesh_0
+14:34:49 | INFO: glTF import finished in 1.05s
+CLIP_PREPARADO serrabeak Reposo
+CLIP_PREPARADO serrabeak Caminar
+CLIP_PREPARADO serrabeak Correr
+CLIP_PREPARADO serrabeak Ataque
+CLIP_PREPARADO serrabeak Derrota
+14:35:09 | INFO: Starting glTF 2.0 export
+14:35:09 | INFO: Extracting primitive: Mesh_0
+14:35:10 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:35:10 | INFO: Primitives created: 1
+14:35:10 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+14:35:13 | INFO: Finished glTF 2.0 export in 3.6658377647399902 s
+
+Info: Saved as "serrabeak_rig_corregido.blend"
+MODELO_PREPARADO serrabeak 40 21541560
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+CARGA_INTEGRADA la portada no carga el mundo antes de Comenzar aventura = true
+CARGA_INTEGRADA el menú prepara recursos en segundo plano = true
+CARGA_INTEGRADA bloquea la selección mientras entra = true
+CARGA_INTEGRADA nueva partida conserva Domador elegido = true
+CARGA_INTEGRADA población inicial total: 35 = true
+CARGA_INTEGRADA ManadaOeste conserva la cantidad solicitada = true
+CARGA_INTEGRADA ManadaOeste aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA ManadaEste conserva la cantidad solicitada = true
+CARGA_INTEGRADA ManadaEste aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA UscitasFaros conserva la cantidad solicitada = true
+CARGA_INTEGRADA UscitasFaros aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA LagartosPoniente conserva la cantidad solicitada = true
+CARGA_INTEGRADA LagartosPoniente aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA LagartosOriente conserva la cantidad solicitada = true
+CARGA_INTEGRADA LagartosOriente aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA LagartosFaros conserva la cantidad solicitada = true
+CARGA_INTEGRADA LagartosFaros aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA Krabchios conserva la cantidad solicitada = true
+CARGA_INTEGRADA Krabchios aparece separado y fuera de obstáculos = true
+CARGA_INTEGRADA ningún especial aparece sin sus entregas = true
+CARGA_INTEGRADA entrega habilita el ejemplar único: uscita = true
+CARGA_INTEGRADA no duplica: uscita = true
+CARGA_INTEGRADA entrega habilita el ejemplar único: escarion = true
+CARGA_INTEGRADA no duplica: escarion = true
+CARGA_INTEGRADA entrega habilita el ejemplar único: krabchio = true
+CARGA_INTEGRADA no duplica: krabchio = true
+CARGA_INTEGRADA entrega habilita el ejemplar único: desgarracarnes = true
+CARGA_INTEGRADA no duplica: desgarracarnes = true
+CARGA_INTEGRADA recibo del primer especial = true
+CARGA_INTEGRADA guarda estado real sin cambiar el formato de partida = true
+CARGA_INTEGRADA partida existente exige confirmar antes de reemplazar = true
+CARGA_INTEGRADA Continuar restaura Salud = true
+CARGA_INTEGRADA Continuar restaura equipo = true
+CARGA_INTEGRADA Continuar restaura EXP = true
+CARGA_INTEGRADA Continuar restaura clase y recompensa de cacería = true
+CARGA_INTEGRADA Continuar conserva las entregas = true
+CARGA_INTEGRADA Continuar conserva la cuenta individual de reaparición = true
+CARGA_INTEGRADA especial vencido no reaparece = true
+CARGA_INTEGRADA_FINAL true controles=38
+WARNING: 75 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

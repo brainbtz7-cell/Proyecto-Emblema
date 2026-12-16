@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna_lote.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/lote_meshy_20261216/escarion_especial.glb" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 1
+articulaciones = {"Cuerpo":"Bone_000", "Cabeza":"Bone_023", "RasgoCabeza":"Bone_023", "Cola":"Bone_010"}
+plantas = Array[String](["Bone_020", "Bone_017", "Bone_011", "Bone_014"])
+region_plantas = 0.14
+metadata/modelo_recibido = "escarion_especial"
+[node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.5000000101127795,0.5000000101127795,0.5000000101127795)

@@ -6,7 +6,9 @@ func preparar(modelo: Node3D,esqueleto: Skeleton3D,pies: Array[String],altura_re
 	grupos.clear()
 	for malla: MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):
 		if malla.mesh==null:continue
-		var piel: Skin = malla.skin if malla.skin!=null else esqueleto.create_skin_from_rest()
+		# Los rasgos rígidos de cacería no son piel ni sirven para medir las plantas.
+		if malla.skin==null:continue
+		var piel: Skin = malla.skin
 		var clave := "%s/%s/%s/%s/%s/%s"%[malla.mesh.get_rid(),piel.get_rid(),pies,altura_region,esqueleto.global_basis.y.length(),reducir]
 		if _plantillas.has(clave):
 			var guardada: Dictionary = _plantillas[clave]

@@ -1,0 +1,206 @@
+{
+	"controles": 170,
+	"fallos": 0,
+	"modelos": {
+		"desgarracarnes": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000344961882,
+				"minimo": 0.00399999599903822,
+				"recorrido_pie": 0.168742924928665
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0179504249244928,
+				"minimo": 0.00399999599903822,
+				"recorrido_pie": 0.248116254806519
+			},
+			"derrota": {
+				"altura_inicial": 1.65300273895264,
+				"maximo": 1.09191811084747,
+				"minimo": 0.00580367306247354
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000344961882,
+				"minimo": 0.00399999646469951,
+				"recorrido_pie": 0.00226545380428433
+			}
+		},
+		"escarion": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000251829624,
+				"minimo": 0.00399999693036079,
+				"recorrido_pie": 0.169653385877609
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00565887102857232,
+				"minimo": 0.00399999786168337,
+				"recorrido_pie": 0.246505290269852
+			},
+			"derrota": {
+				"altura_inicial": 0.953766286373138,
+				"maximo": 0.957728683948517,
+				"minimo": 0.0023962901905179
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000298395753,
+				"minimo": 0.00399999786168337,
+				"recorrido_pie": 0.00177815766073763
+			}
+		},
+		"escarion_anomalo": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000438094139,
+				"minimo": 0.00399999180808663,
+				"recorrido_pie": 0.168400213122368
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00986264925450087,
+				"minimo": 0.00399999460205436,
+				"recorrido_pie": 0.246211796998978
+			},
+			"derrota": {
+				"altura_inicial": 0.953730463981628,
+				"maximo": 0.898694455623627,
+				"minimo": 0.00200041197240353
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000484660268,
+				"minimo": 0.00399999460205436,
+				"recorrido_pie": 0.00238422583788633
+			}
+		},
+		"escarion_especial": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000484660268,
+				"minimo": 0.00399999180808663,
+				"recorrido_pie": 0.169494301080704
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0040000113658607,
+				"minimo": 0.00399998901411891,
+				"recorrido_pie": 0.252317368984222
+			},
+			"derrota": {
+				"altura_inicial": 0.952250361442566,
+				"maximo": 0.858492374420166,
+				"minimo": 0.00297885225154459
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000484660268,
+				"minimo": 0.00399999506771564,
+				"recorrido_pie": 0.0018111253157258
+			}
+		},
+		"krabchio": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000717490911,
+				"minimo": 0.00399999180808663,
+				"recorrido_pie": 0.169884040951729
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00426238030195236,
+				"minimo": 0.00399999273940921,
+				"recorrido_pie": 0.251606643199921
+			},
+			"derrota": {
+				"altura_inicial": 0.996490776538849,
+				"maximo": 0.875771701335907,
+				"minimo": 0.00294238398782909
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000670924783,
+				"minimo": 0.00399999367073178,
+				"recorrido_pie": 0.0015865241875872
+			}
+		},
+		"serrabeak": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400001462548971,
+				"minimo": 0.00399998715147376,
+				"recorrido_pie": 0.170928776264191
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.009803825058043,
+				"minimo": 0.00400000018998981,
+				"recorrido_pie": 0.249142244458199
+			},
+			"derrota": {
+				"altura_inicial": 4.00390863418579,
+				"maximo": 3.51353979110718,
+				"minimo": 0.0129634216427803
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400001276284456,
+				"minimo": 0.0039999857544899,
+				"recorrido_pie": 0.00303153274580836
+			}
+		},
+		"uscita_anomalo": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0040000039152801,
+				"minimo": 0.00399999506771564,
+				"recorrido_pie": 0.168979167938232
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0360106602311134,
+				"minimo": 0.00399999506771564,
+				"recorrido_pie": 0.257125079631805
+			},
+			"derrota": {
+				"altura_inicial": 1.80390381813049,
+				"maximo": 0.84330290555954,
+				"minimo": 0.0037894535344094
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.00400000484660268,
+				"minimo": 0.00399999506771564,
+				"recorrido_pie": 0.00469609256833792
+			}
+		},
+		"uscita_especial": {
+			"caminar": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0040000076405704,
+				"minimo": 0.00399999273940921,
+				"recorrido_pie": 0.170743823051453
+			},
+			"carrera": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0349278077483177,
+				"minimo": 0.0039999932050705,
+				"recorrido_pie": 0.264727771282196
+			},
+			"derrota": {
+				"altura_inicial": 1.80353248119354,
+				"maximo": 0.850474417209625,
+				"minimo": 0.00378725118935108
+			},
+			"reposo": {
+				"giro_cuerpo": 0.0,
+				"maximo": 0.0040000076405704,
+				"minimo": 0.00399999273940921,
+				"recorrido_pie": 0.00149138295091689
+			}
+		}
+	}
+}

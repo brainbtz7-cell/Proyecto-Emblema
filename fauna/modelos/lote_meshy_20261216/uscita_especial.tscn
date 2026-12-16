@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna_lote.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/lote_meshy_20261216/uscita_especial.glb" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 0
+articulaciones = {"Cuerpo":"Bone_000", "Cabeza":"Bone_016", "RasgoCabeza":"Bone_016", "Cola":"Bone_015"}
+plantas = Array[String](["Bone_024", "Bone_019", "Bone_005", "Bone_009"])
+region_plantas = 0.18000000000000002
+metadata/modelo_recibido = "uscita_especial"
+[node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.9473681712179091,0.9473681712179091,0.9473681712179091)

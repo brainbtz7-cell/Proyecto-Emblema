@@ -45,6 +45,8 @@ extends CharacterBody3D
 @export var efecto_al_ser_cazado: PackedScene
 ## Visual opcional con esqueleto; conserva cuerpo, detección, recompensas y clave persistente.
 @export var modelo_visual: PackedScene
+## Apariencia Anómala aprobada; cuando existe conserva sus materiales y rasgos propios.
+@export var modelo_anomalo: PackedScene
 
 ## Los jefes pueden dar su experiencia mediante un encargo, sin premio doble.
 @export var experiencia_incluida_en_hito := false
@@ -68,11 +70,12 @@ var _patas: Array[Node] = []
 
 func _ready() -> void:
 	add_to_group("criaturas_de_caza")
-	if modelo_visual:
+	var figura_elegida:=modelo_anomalo if anomala and modelo_anomalo!=null else modelo_visual
+	if figura_elegida:
 		var anterior := _modelo
 		remove_child(anterior)
 		anterior.queue_free()
-		_modelo = modelo_visual.instantiate() as Node3D
+		_modelo = figura_elegida.instantiate() as Node3D
 		_modelo.name = "Modelo"
 		add_child(_modelo)
 	var indicador := preload("res://fauna/indicador_de_encargo.gd").new()
@@ -86,7 +89,7 @@ func _ready() -> void:
 		_zona.usado.connect(entrar_en_combate)
 	if anomala:
 		nombre_de_combate = "%s Anómalo" % nombre_de_combate
-		RasgoAnomalo.aplicar(_modelo, tono_anomalo, rasgo_anomalo)
+		if modelo_anomalo==null:RasgoAnomalo.aplicar(_modelo, tono_anomalo, rasgo_anomalo)
 
 
 func _physics_process(delta: float) -> void:

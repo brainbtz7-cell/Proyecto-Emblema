@@ -7,6 +7,8 @@
 
 [ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/uscita.tscn" id="visual_aprobado"]
 
+[ext_resource type="PackedScene" path="res://fauna/modelos/lote_meshy_20261216/uscita_anomalo.tscn" id="visual_anomalo"]
+
 [sub_resource type="ShaderMaterial" id="mat_pelaje"]
 shader = ExtResource("toon")
 shader_parameter/color = Color(0.84, 0.74, 0.56, 1)
@@ -83,6 +85,7 @@ collision_layer = 8
 collision_mask = 19
 script = ExtResource("animal")
 modelo_visual = ExtResource("visual_aprobado")
+modelo_anomalo = ExtResource("visual_anomalo")
 objeto_de_encargo = &"lomo_de_uscita"
 efecto_al_ser_cazado = ExtResource("polvo")
 

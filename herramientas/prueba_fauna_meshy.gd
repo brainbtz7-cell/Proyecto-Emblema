@@ -39,7 +39,7 @@ func correr() -> void:
 		var figura: Node3D = actor._modelo
 		figura.set_process(false)
 		var e: Skeleton3D = figura.esqueleto
-		verificar(figura.get_script().resource_path.ends_with("figura_fauna_meshy.gd"),especie+" usa la adaptacion en su actor habitual")
+		verificar(figura.get_script().resource_path.ends_with("figura_fauna_meshy.gd" if especie=="uscita" else "figura_fauna_lote.gd"),especie+" usa la adaptacion en su actor habitual")
 		verificar(e.get_bone_count()==(33 if especie=="uscita" else 62),especie+" conserva su esqueleto recibido: "+str(e.get_bone_count()))
 		verificar((actor.ficha_de_combate==null if especie=="uscita" else actor.ficha_de_combate!=null) and actor.objeto_de_encargo==(&"lomo_de_uscita" if especie=="uscita" else &"cuero_de_lagarto_armado"),especie+" conserva ficha predeterminada y objeto de encargo")
 		verificar(actor.get_node("Colision").shape!=null,especie+" conserva colision del actor")
@@ -47,7 +47,7 @@ func correr() -> void:
 		if especie=="uscita":
 			verificar(figura.animador.get_animation_list().size()==7,"siete clips recibidos del Uscita disponibles")
 			verificar(figura.animador.has_animation("horse_Swim_Forward"),"nado recibido conservado sin inventar conducta acuatica")
-		else:verificar(figura.animador==null,"Escarion anima el rig sin fingir clips recibidos")
+		else:verificar(figura.animador.has_animation("Caminar") and figura.animador.has_animation("Derrota"),"Escarion usa los clips creados sobre el rig recibido")
 		var cabeza: int = figura._huesos.Cabeza
 		var pose_cabeza := e.get_bone_pose_rotation(cabeza)
 		var cuerpo: int = figura._huesos.Cuerpo
@@ -57,7 +57,7 @@ func correr() -> void:
 		for i in 25:figura._process(.02)
 		verificar(pose_cabeza.angle_to(e.get_bone_pose_rotation(cabeza))>.001 if especie=="uscita" else pose_cuerpo.distance_to(e.get_bone_pose_position(cuerpo))>.0001,especie+" reposo nativo o respiracion procedural")
 		var origen := figura.position
-		var articulacion: int = e.find_bone("frontLeg.R_02") if especie=="uscita" else figura._huesos.MusloDD
+		var articulacion: int = e.find_bone("frontLeg.R_02" if especie=="uscita" else figura.plantas[0])
 		var anterior := e.get_bone_pose_rotation(articulacion)
 		var maximo := 0.0
 		var minimo_apoyo := INF
@@ -77,7 +77,7 @@ func correr() -> void:
 		figura.preparar_golpe(.08,.10,.12,1.0)
 		await create_timer(.17).timeout
 		figura._process(.0)
-		verificar(absf(figura._golpe)>.1,especie+" preparacion y ataque usan el contrato existente")
+		verificar(absf(figura._golpe)>.1 if especie=="uscita" else figura.estado=="ataque",especie+" preparacion y ataque usan el contrato existente")
 		await create_timer(.20).timeout
 		verificar(absf(figura._golpe)<.001,especie+" ataque recupera sin cambiar tiempo de impacto")
 		figura.poner_guardia(true)
@@ -94,9 +94,7 @@ func correr() -> void:
 		especial.set_process(false)
 		await process_frame
 		await process_frame
-		var es: Skeleton3D = especial.esqueleto
-		var rasgo := es.get_node_or_null("CornamentaDeCaceria" if especie=="uscita" else "RasgoEspecialDeCaceria") as BoneAttachment3D
-		verificar(rasgo!=null and es.find_bone(rasgo.bone_name)>=0,especie+" conserva su rasgo especial en un hueso valido")
+		verificar(especial.get_meta("modelo_recibido","")==especie+"_especial" and especial.esqueleto!=null,especie+" usa su modelo especial recibido y articulado")
 		var arena := ArenaDeCombate.new()
 		mundo.add_child(arena)
 		var adversario := Node3D.new()

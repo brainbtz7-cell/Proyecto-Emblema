@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna_lote.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/lote_meshy_20261216/uscita_anomalo.glb" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 0
+articulaciones = {"Cuerpo":"Bone_000", "Cabeza":"Bone_016", "RasgoCabeza":"Bone_016", "Cola":"Bone_013"}
+plantas = Array[String](["Bone_017", "Bone_021", "Bone_007", "Bone_003"])
+region_plantas = 0.18000000000000002
+metadata/aspecto_anomalo_propio = true
+metadata/modelo_recibido = "uscita_anomalo"
+[node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.9473684414693807,0.9473684414693807,0.9473684414693807)

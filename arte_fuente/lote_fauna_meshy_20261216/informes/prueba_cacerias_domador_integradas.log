@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+REVISION: aparece el especial descubierto: uscita = true
+REVISION: su paseo toma como hogar el punto de aparición: uscita_especial_bajios = true
+REVISION: punto fijo en su región: uscita_especial_bajios = true
+REVISION: tierra firme, sin respawn ni ficha Anómala: uscita_especial_bajios = true
+REVISION: no duplica el ejemplar: uscita_especial_bajios = true
+REVISION: no aparece dentro de roca o árbol: uscita_especial_bajios = true
+REVISION: camina sin salto: acceso al especial uscita = true
+REVISION: abre en el motor y HUD habituales = true
+REVISION: modelo especial recibido también en arena: uscita = true
+REVISION: victoria vuelve automáticamente a exploración = true
+REVISION: victoria real registra la cacería: uscita_especial_bajios = true
+REVISION: notificación repetida no duplica la recompensa = true
+REVISION: aparece el especial descubierto: escarion = true
+REVISION: su paseo toma como hogar el punto de aparición: escarion_especial_marismas = true
+REVISION: punto fijo en su región: escarion_especial_marismas = true
+REVISION: tierra firme, sin respawn ni ficha Anómala: escarion_especial_marismas = true
+REVISION: no duplica el ejemplar: escarion_especial_marismas = true
+REVISION: no aparece dentro de roca o árbol: escarion_especial_marismas = true
+REVISION: camina sin salto: acceso al especial escarion = true
+REVISION: abre en el motor y HUD habituales = true
+REVISION: modelo especial recibido también en arena: escarion = true
+REVISION: victoria vuelve automáticamente a exploración = true
+REVISION: victoria real registra la cacería: escarion_especial_marismas = true
+REVISION: notificación repetida no duplica la recompensa = true
+REVISION: aparece el especial descubierto: krabchio = true
+REVISION: su paseo toma como hogar el punto de aparición: krabchio_especial_cayo = true
+REVISION: punto fijo en su región: krabchio_especial_cayo = true
+REVISION: tierra firme, sin respawn ni ficha Anómala: krabchio_especial_cayo = true
+REVISION: no duplica el ejemplar: krabchio_especial_cayo = true
+REVISION: no aparece dentro de roca o árbol: krabchio_especial_cayo = true
+REVISION: camina sin salto: acceso al especial krabchio = true
+REVISION: abre en el motor y HUD habituales = true
+REVISION: rasgo provisional conservado en arena: krabchio = true
+REVISION: victoria vuelve automáticamente a exploración = true
+REVISION: victoria real registra la cacería: krabchio_especial_cayo = true
+REVISION: notificación repetida no duplica la recompensa = true
+REVISION: aparece el especial descubierto: desgarracarnes = true
+REVISION: su paseo toma como hogar el punto de aparición: desgarracarnes_especial_canteras = true
+REVISION: punto fijo en su región: desgarracarnes_especial_canteras = true
+REVISION: tierra firme, sin respawn ni ficha Anómala: desgarracarnes_especial_canteras = true
+REVISION: no duplica el ejemplar: desgarracarnes_especial_canteras = true
+REVISION: no aparece dentro de roca o árbol: desgarracarnes_especial_canteras = true
+REVISION: camina sin salto: acceso al especial desgarracarnes = true
+REVISION: abre en el motor y HUD habituales = true
+REVISION: rasgo provisional conservado en arena: desgarracarnes = true
+REVISION: victoria vuelve automáticamente a exploración = true
+REVISION: victoria real registra la cacería: desgarracarnes_especial_canteras = true
+REVISION: notificación repetida no duplica la recompensa = true
+REVISION: cuatro desafíos enseñan una pasiva y tres técnicas de la variante = true
+REVISION: configuración real lleva insignia y tres técnicas = true
+REVISION: guardar y continuar con todas las cacerías = true
+REVISION: se conservan todos los premios, sin inventar elecciones = true
+REVISION: cargar premios no concede EXP adicional = true
+REVISION: los cuatro vencidos no reaparecen al cargar = true
+REVISION: Diario conserva las cuatro cacerías en el grupo completado = true
+CACERIAS_DOMADOR_INTEGRADAS_FINAL: true · 55 comprobaciones

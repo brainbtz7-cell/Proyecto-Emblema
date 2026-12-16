@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna_lote.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/lote_meshy_20261216/desgarracarnes.glb" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 3
+articulaciones = {"Cuerpo":"Bone_000", "Cabeza":"Bone_030", "RasgoCabeza":"Bone_030", "Cola":"Bone_011"}
+plantas = Array[String](["Bone_024", "Bone_020", "Bone_012", "Bone_016"])
+region_plantas = 0.165
+metadata/modelo_recibido = "desgarracarnes"
+[node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.8684216242145946,0.8684216242145946,0.8684216242145946)

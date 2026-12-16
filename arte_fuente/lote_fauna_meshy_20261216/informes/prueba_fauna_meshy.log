@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+FAUNA_MESHY: uscita usa la adaptacion en su actor habitual = true
+FAUNA_MESHY: uscita conserva su esqueleto recibido: 33 = true
+FAUNA_MESHY: uscita conserva ficha predeterminada y objeto de encargo = true
+FAUNA_MESHY: uscita conserva colision del actor = true
+FAUNA_MESHY: uscita prepara muestras de piel de las plantas = true
+FAUNA_MESHY: siete clips recibidos del Uscita disponibles = true
+FAUNA_MESHY: nado recibido conservado sin inventar conducta acuatica = true
+FAUNA_MESHY: uscita mira hacia el frente del controlador (-Z) = true
+FAUNA_MESHY: uscita reposo nativo o respiracion procedural = true
+FAUNA_MESHY: uscita marcha mueve las articulaciones = true
+FAUNA_MESHY: uscita animacion no desplaza al controlador = true
+FAUNA_MESHY: uscita apoyo en plano, min=0.00399994337931 max=0.00400002999231 = true
+FAUNA_DIMENSIONES uscita visual=[X: (-2.4, 0.0, 0.0), Y: (0.0, 2.4, 0.0), Z: (-0.0, 0.0, -2.4), O: (0.0, 0.072507, 0.0)] huesos=33
+FAUNA_MESHY: uscita preparacion y ataque usan el contrato existente = true
+FAUNA_MESHY: uscita ataque recupera sin cambiar tiempo de impacto = true
+FAUNA_MESHY: uscita conserva guardia e impacto = true
+FAUNA_MESHY: uscita caida disponible para el encuentro = true
+FAUNA_MESHY: uscita restaurar borra el estado visual de combate = true
+FAUNA_MESHY: uscita usa su modelo especial recibido y articulado = true
+FAUNA_MESHY: uscita arena reutiliza la figura nueva = true
+FAUNA_MESHY: escarion usa la adaptacion en su actor habitual = true
+FAUNA_MESHY: escarion conserva su esqueleto recibido: 62 = true
+FAUNA_MESHY: escarion conserva ficha predeterminada y objeto de encargo = true
+FAUNA_MESHY: escarion conserva colision del actor = true
+FAUNA_MESHY: escarion prepara muestras de piel de las plantas = true
+FAUNA_MESHY: Escarion usa los clips creados sobre el rig recibido = true
+FAUNA_MESHY: escarion mira hacia el frente del controlador (-Z) = true
+FAUNA_MESHY: escarion reposo nativo o respiracion procedural = true
+FAUNA_MESHY: escarion marcha mueve las articulaciones = true
+FAUNA_MESHY: escarion animacion no desplaza al controlador = true
+FAUNA_MESHY: escarion apoyo en plano, min=0.00399999739602 max=0.0040000025183 = true
+FAUNA_DIMENSIONES escarion visual=[X: (-0.5, 0.0, 0.0), Y: (0.0, 0.5, 0.0), Z: (-0.0, 0.0, -0.5), O: (0.0, 0.001554, 0.0)] huesos=62
+FAUNA_MESHY: escarion preparacion y ataque usan el contrato existente = true
+FAUNA_MESHY: escarion ataque recupera sin cambiar tiempo de impacto = true
+FAUNA_MESHY: escarion conserva guardia e impacto = true
+FAUNA_MESHY: escarion caida disponible para el encuentro = true
+FAUNA_MESHY: escarion restaurar borra el estado visual de combate = true
+FAUNA_MESHY: escarion usa su modelo especial recibido y articulado = true
+FAUNA_MESHY: escarion arena reutiliza la figura nueva = true
+FAUNA_MESHY_FINAL: true · 37 controles

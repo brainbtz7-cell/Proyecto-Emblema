@@ -1,0 +1,374 @@
+{
+  "fecha": "2026-12-16",
+  "origen": "GLB entregados localmente por el creador; sin gasto de créditos",
+  "herramientas": {
+    "blender": "5.2.2 LTS",
+    "godot": "4.7.2"
+  },
+  "generador": "herramientas/blender/animar_lote_fauna_meshy.py",
+  "texturas_juego": "PBR recibidos; máximo 2048 px; fuentes intactas",
+  "modelos": [
+    {
+      "modelo": "uscita_especial",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Uscita_Especial.glb",
+      "sha256_fuente": "baaf549e2087f624c0ca1a15af94af61502defcf7997eafde04c7ba2be9e8f28",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\uscita_especial.glb",
+      "sha256_salida": "a8c275ea079c4bd584ba2b60ff8a27e1f532a60ecd6482569b1d9d89fdc85063",
+      "vertices": 53524,
+      "huesos": 37,
+      "reparacion": [],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.003999951937752485,
+          "maximo_apoyo": 0.003999951937752485
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.003999951937752485,
+          "maximo_apoyo": 0.003999951937752485
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.003999951937752485,
+          "maximo_apoyo": 0.036517016664486084
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.003999951937752481,
+          "maximo_apoyo": 0.003999951937752488
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.003999951937752485,
+          "maximo_apoyo": 0.003999951937752488
+        }
+      },
+      "altura_juego": 1.8
+    },
+    {
+      "modelo": "uscita_anomalo",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Uscita_Anomalo.glb",
+      "sha256_fuente": "13a28a3d0cef3e003f3cdea012525b81e8b94e5920a932801ac7f59bf93275f8",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\uscita_anomalo.glb",
+      "sha256_salida": "fa39d193669868c414bff47579d30968de266444360a1ec2c273472862140802",
+      "vertices": 51926,
+      "huesos": 27,
+      "reparacion": [],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.003999659477197156,
+          "maximo_apoyo": 0.003999659477197156
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.003999659477197156,
+          "maximo_apoyo": 0.003999659477197157
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.003999659477197155,
+          "maximo_apoyo": 0.03764662456211275
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.0039996594771971525,
+          "maximo_apoyo": 0.003999659477197157
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.0039996594771971525,
+          "maximo_apoyo": 0.003999659477197159
+        }
+      },
+      "altura_juego": 1.8
+    },
+    {
+      "modelo": "escarion",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Escarion.glb",
+      "sha256_fuente": "21813158821eb53008552eb7afbd1fde852ed84930246d628bf7f4a5b7452786",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\escarion.glb",
+      "sha256_salida": "eead42712d0c4ca0e16e4482b9712a065cdebb0c9de070675aa7396d1c8bb0cd",
+      "vertices": 73863,
+      "huesos": 62,
+      "reparacion": [],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.004001323089236394,
+          "maximo_apoyo": 0.004001323089236394
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.004001323089236393,
+          "maximo_apoyo": 0.0040013230892363945
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.004001323089236393,
+          "maximo_apoyo": 0.0040013230892363945
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.00400132308923639,
+          "maximo_apoyo": 0.004001323089236397
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.004001323089236369,
+          "maximo_apoyo": 0.004001323089236397
+        }
+      },
+      "altura_juego": 0.95
+    },
+    {
+      "modelo": "escarion_especial",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Escarion_Especial.glb",
+      "sha256_fuente": "f52696941d8ed437a0e836f2bfe39cbeb682a2fa6173ddc98bee0cd4c50b1f96",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\escarion_especial.glb",
+      "sha256_salida": "10c8d8c567d6b1aa9ec435a84b7053d25c35ab835adfa1e3fa7be60e6c67df3e",
+      "vertices": 73633,
+      "huesos": 26,
+      "reparacion": [],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.004000014586703401,
+          "maximo_apoyo": 0.004000014586703401
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.004000014586703399,
+          "maximo_apoyo": 0.0040000145867034025
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.0040000145867034,
+          "maximo_apoyo": 0.004000014586703402
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.004000014586703397,
+          "maximo_apoyo": 0.004000014586703404
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.0040000145867033765,
+          "maximo_apoyo": 0.004000014586703404
+        }
+      },
+      "altura_juego": 0.95
+    },
+    {
+      "modelo": "escarion_anomalo",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Escarion_Anomalo.glb",
+      "sha256_fuente": "5d383ec1752cede8a7abaccbd667f72b1cab8f74005edd7e3d83615d5104081a",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\escarion_anomalo.glb",
+      "sha256_salida": "8ff543296239b90bcba61d550824700739704412f50fe325e589caddb53fd09b",
+      "vertices": 57068,
+      "huesos": 28,
+      "reparacion": [],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.0040002128276719305,
+          "maximo_apoyo": 0.0040002128276719305
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.004000212827671929,
+          "maximo_apoyo": 0.004000212827671932
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.0040002128276719305,
+          "maximo_apoyo": 0.012092524239875658
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.004000212827671927,
+          "maximo_apoyo": 0.004000212827671934
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.004000212827671906,
+          "maximo_apoyo": 0.004000212827671934
+        }
+      },
+      "altura_juego": 0.95
+    },
+    {
+      "modelo": "krabchio",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Krabchio.glb",
+      "sha256_fuente": "2ece27b5e8cec39f463260cb6624bc84ee1e454070547627779a04cb6dcaa60d",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\krabchio.glb",
+      "sha256_salida": "b5c060f9f7416afc802b5e4bcccb0dc0fc76a9584cde6da2a1ec58306cd53332",
+      "vertices": 71930,
+      "huesos": 46,
+      "reparacion": [
+        {
+          "lado": "FrontalD",
+          "vertices": 3702
+        },
+        {
+          "lado": "FrontalI",
+          "vertices": 3740
+        }
+      ],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.0040001836321246174,
+          "maximo_apoyo": 0.0040001836321246174
+        },
+        "Caminar": {
+          "frames": 43,
+          "duracion": 1.4,
+          "minimo_apoyo": 0.004000183632124617,
+          "maximo_apoyo": 0.004000183632124618
+        },
+        "Correr": {
+          "frames": 27,
+          "duracion": 0.8666666666666667,
+          "minimo_apoyo": 0.004000183632124617,
+          "maximo_apoyo": 0.004000183632124618
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.0040001836321246174,
+          "maximo_apoyo": 0.004000183632124621
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.0040001836321246174,
+          "maximo_apoyo": 0.004000183632124621
+        }
+      },
+      "altura_juego": 1.0
+    },
+    {
+      "modelo": "desgarracarnes",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Desgarracarnes.glb",
+      "sha256_fuente": "723eecf7d24ce6a2048b51266a5fc2a42a91359ed3804a2b2faf83249c144fb5",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\desgarracarnes.glb",
+      "sha256_salida": "bdff3878353caec757e192b997ff68a0c952cbbb99770fa680fd57c329b8defb",
+      "vertices": 62921,
+      "huesos": 66,
+      "reparacion": [],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.004000273037358056,
+          "maximo_apoyo": 0.004000273037358056
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.004000273037358056,
+          "maximo_apoyo": 0.004000273037358057
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.004000273037358056,
+          "maximo_apoyo": 0.020669686777827108
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.004000273037358053,
+          "maximo_apoyo": 0.00400027303735806
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.004000273037358046,
+          "maximo_apoyo": 0.00400027303735806
+        }
+      },
+      "altura_juego": 1.65
+    },
+    {
+      "modelo": "serrabeak",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Serrabeak.glb",
+      "sha256_fuente": "6f2cc9abbed76616c327f7de8f53297c2f27293ccd85ca690223709325333b88",
+      "salida": "fauna\\modelos\\lote_meshy_20261216\\serrabeak.glb",
+      "sha256_salida": "bbc7a2eda6ba1e7471e5c8df240391e68655bf5de1e259b7e81006e06a4864f5",
+      "vertices": 85839,
+      "huesos": 40,
+      "reparacion": [
+        {
+          "lado": "DelanteraD",
+          "vertices": 4849
+        },
+        {
+          "lado": "DelanteraI",
+          "vertices": 4887
+        }
+      ],
+      "clips": {
+        "Reposo": {
+          "frames": 73,
+          "duracion": 2.4,
+          "minimo_apoyo": 0.004000903537511476,
+          "maximo_apoyo": 0.004000903537511476
+        },
+        "Caminar": {
+          "frames": 37,
+          "duracion": 1.2,
+          "minimo_apoyo": 0.004000903537511475,
+          "maximo_apoyo": 0.004000903537511477
+        },
+        "Correr": {
+          "frames": 23,
+          "duracion": 0.7333333333333333,
+          "minimo_apoyo": 0.0040009035375114755,
+          "maximo_apoyo": 0.004000903537511478
+        },
+        "Ataque": {
+          "frames": 29,
+          "duracion": 0.9333333333333333,
+          "minimo_apoyo": 0.004000903537511473,
+          "maximo_apoyo": 0.00400090353751148
+        },
+        "Derrota": {
+          "frames": 39,
+          "duracion": 1.2666666666666666,
+          "minimo_apoyo": 0.004000903537511476,
+          "maximo_apoyo": 0.00400090353751148
+        }
+      },
+      "altura_juego": 4.0
+    }
+  ]
+}
