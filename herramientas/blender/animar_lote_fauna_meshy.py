@@ -157,12 +157,24 @@ def preparar(modelo):
         fijo=puntos[0].copy()
         largos=[(rests[b].translation-rests[a].translation).length for a,b in zip(cadena,cadena[1:])]
         total=sum(largos)
+        delantera=referencia is not None and cadena[0] in ['DelanteraD','DelanteraI']
+        if delantera:
+            exacto=True
+            distancia=(objetivo-fijo).length
+            minimo_d=math.sqrt(largos[0]**2+largos[1]**2+2*largos[0]*largos[1]*math.cos(referencia['flexion_max_delantera_radianes']))
+            maximo_d=math.sqrt(largos[0]**2+largos[1]**2+2*largos[0]*largos[1]*math.cos(referencia['flexion_min_delantera_radianes']))
+            objetivo=fijo+(objetivo-fijo).normalized()*max(minimo_d,min(maximo_d,distancia))
         if (objetivo-fijo).length>total-.0002:objetivo=fijo+(objetivo-fijo).normalized()*(total-.0002)
         if exacto and len(puntos)==3:
             # Dos segmentos: resolver el triángulo evita deriva cerca de la extensión.
             distancia=max(.0001,(objetivo-fijo).length)
             direccion=(objetivo-fijo).normalized()
             plano=puntos[1]-fijo
+            if delantera:
+                # El codo mantiene su lado anatómico aun cerca de la extensión completa.
+                plano=Vector(referencia['polo_codo_delantero'])
+                plano.x*=1 if rests[cadena[0]].translation.x>0 else -1
+                plano=(pb['Bone_001'].matrix.to_3x3() @ rests['Bone_001'].to_3x3().inverted()) @ plano
             plano-=direccion*plano.dot(direccion)
             if plano.length<1e-6:
                 plano=ejes['frente']-direccion*ejes['frente'].dot(direccion)
@@ -213,6 +225,34 @@ def preparar(modelo):
             buenos=transformados[:,3]>.001
             if np.any(buenos):minimo_z=min(minimo_z,float(np.min(transformados[buenos,2]/transformados[buenos,3])))
         return minimo_z
+    alas_muestras=[]
+    if referencia:
+        ramas=[]
+        for n in ['Bone_019','Bone_022']:
+            ramas.append({n}|{b.name for b in rig.data.bones if n in [p.name for p in b.parent_recursive]})
+        for obj in mallas:
+            coords=[];lados=[];grupos={}
+            for v in obj.data.vertices:
+                if abs(v.co.x)<.35:continue
+                lado=0 if v.co.x<0 else 1
+                inf=[(obj.vertex_groups[g.group].name,g.weight) for g in v.groups if g.weight>0]
+                if sum(w for n,w in inf if n in ramas[lado])<.75:continue
+                indice=len(coords);coords.append((*v.co,1));lados.append(lado)
+                inf=sorted(inf,key=lambda p:-p[1])[:4];peso_total=sum(w for n,w in inf)
+                for n,w in inf:grupos.setdefault(n,[]).append((indice,w/peso_total))
+            alas_muestras.append((np.array(coords),np.array(lados),{n:(np.array([i for i,w in vs]),np.array([w for i,w in vs])) for n,vs in grupos.items()}))
+    def separacion_alas():
+        bpy.context.view_layer.update()
+        regreso=np.array((pb['Bone_001'].matrix @ rests['Bone_001'].inverted()).inverted())
+        izquierda=-1e3;derecha=1e3
+        for coords,lados,grupos in alas_muestras:
+            deformados=np.zeros_like(coords)
+            for n,(ix,w) in grupos.items():deformados[ix]+=(coords[ix] @ np.array(pb[n].matrix @ rests[n].inverted()).T)*w[:,None]
+            cuerpo=deformados @ regreso.T
+            x=cuerpo[:,0]/cuerpo[:,3]
+            izquierda=max(izquierda,float(x[lados==0].max()))
+            derecha=min(derecha,float(x[lados==1].min()))
+        return izquierda,derecha
     def suave(valor):
         valor=max(0,min(1,valor))
         return valor*valor*valor*(valor*(valor*6-15)+10)
@@ -267,9 +307,10 @@ def preparar(modelo):
         rig.animation_data_create();rig.animation_data.action=a
         a.use_fake_user=True
         pasos=round(duracion*fps)
-        inicio=0 if referencia and clip in ['Reposo','Ataque'] else 1
+        inicio=0 if referencia else 1
         a.use_frame_range=True;a.frame_start=inicio;a.frame_end=inicio+pasos
         minimos=[]
+        separaciones=[]
         for f in range(pasos+1):
             bpy.context.scene.frame_set(f+inicio)
             for b in pb:b.matrix_basis.identity()
@@ -277,7 +318,12 @@ def preparar(modelo):
             bpy.context.view_layer.update()
             # Las alas descansan plegadas hacia atrás, también al caminar y caer.
             for lado,n in enumerate(cfg.get('alas',[])):
-                girar(nombre(n),ejes['arriba'],(-1 if lado==0 else 1)*.95)
+                signo=-1 if lado==0 else 1
+                girar(nombre(n),ejes['arriba'],signo*(referencia['plegado_ala_hombro_radianes'] if referencia else .95))
+                if referencia:
+                    girar(nombre('018' if lado==0 else '021'),ejes['arriba'],signo*referencia['contrapliegue_ala_codo_radianes'])
+                    girar(nombre('026' if lado==0 else '028'),ejes['arriba'],signo*referencia['contrapliegue_ala_plumas_radianes'])
+            if referencia:mover_raiz(ejes['arriba']*(-h*referencia['bajada_base_relativa'].get(clip,0)))
             if referencia and clip in ['Reposo','Ataque']:
                 animar_referencia(clip,t)
             elif clip=='Derrota':
@@ -318,8 +364,18 @@ def preparar(modelo):
                         else:
                             s=(fase-duty)/(1-duty)
                             avance=-.5+s;arriba=math.sin(math.pi*s)*levantar
+                            if referencia:
+                                # La recuperación conserva la velocidad al despegar y aterrizar.
+                                tangente=-(1-duty)/duty
+                                avance=-.5+(3*s*s-2*s*s*s)+tangente*(2*s*s*s-3*s*s+s)
+                                arriba=math.sin(math.pi*s)**2*levantar
                         objetivo=origenes[c[-1]]+ejes['frente']*(avance*paso)+ejes['arriba']*arriba
-                        ik(c,objetivo)
+                        if referencia:
+                            centros=referencia['centro_paso_delantero_relativo'] if i<2 else referencia['centro_paso_trasero_relativo']
+                            objetivo+=ejes['frente']*(h*centros[clip])
+                        ik(c,objetivo,referencia is not None)
+                        if referencia and i<2 and fase>=duty:
+                            girar(c[-1],ejes['lateral'],referencia['flexion_pie_delantero_radianes']*math.sin(math.pi*s)**2)
                 elif clip=='Ataque':
                     preparar=min(t/.36,1)
                     golpe=max(0,math.sin(math.pi*max(0,min(1,(t-.36)/.64))))
@@ -338,6 +394,7 @@ def preparar(modelo):
             if clip=='Correr':ajuste=max(0,ajuste)
             mover_raiz(ejes['arriba']*ajuste)
             bpy.context.view_layer.update()
+            if referencia:separaciones.append(separacion_alas())
             minimos.append(z+ajuste)
             for b in pb:
                 b.keyframe_insert('location',frame=f+inicio)
@@ -345,6 +402,10 @@ def preparar(modelo):
         for c in curvas(a):
             for k in c.keyframe_points:k.interpolation='LINEAR'
         apoyos[clip]={'frames':pasos+1,'duracion':pasos/fps,'minimo_apoyo':min(minimos),'maximo_apoyo':max(minimos)}
+        if referencia:
+            izquierda=max(p[0] for p in separaciones);derecha=min(p[1] for p in separaciones)
+            apoyos[clip]['alas']={'izquierda_max':izquierda,'derecha_min':derecha,'separacion_minima_juego':min(d-i for i,d in separaciones)*escala,'vertices_muestreados':sum(len(c) for c,l,g in alas_muestras)}
+            assert izquierda<-referencia['margen_ala_lado_fuente'] and derecha>referencia['margen_ala_lado_fuente'],(clip,'alas cruzan el centro',izquierda,derecha)
         print('CLIP_PREPARADO',modelo,clip,flush=True)
     rig.animation_data.action=None
     for p in pb:p.matrix_basis.identity()

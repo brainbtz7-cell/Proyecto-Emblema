@@ -23,10 +23,16 @@ func foto(nombre: String) -> void:
 func presentar_video_serrabeak() -> void:
 	velocidad=0
 	objetivo.restaurar_pose()
+	offset=Vector3(0,3.6,-12)
+	rotulo.text="Serrabeak · frente · alas separadas"
+	await create_timer(4).timeout
+	await foto("video_frente")
+	offset=Vector3(7.2,3.5,-7.5)
 	rotulo.text="Serrabeak · reposo, miradas y ajuste de alas"
-	await create_timer(8.2).timeout
+	await create_timer(4.2).timeout
 	await foto("video_reposo")
-	offset=Vector3(9.5,2.5,-.5)
+	offset=Vector3(12.5,4,-.5)
+	altura=2.5
 	rotulo.text="Serrabeak · ataque completo · perfil"
 	await create_timer(.4).timeout
 	objetivo.preparar_golpe(.65,.45,.8,1)
@@ -38,10 +44,19 @@ func presentar_video_serrabeak() -> void:
 	rotulo.text="Repeticion lenta · preparacion, golpe y recuperacion"
 	objetivo.preparar_golpe(.975,.675,1.2,1)
 	await create_timer(3.1).timeout
-	offset=Vector3(7.2,3.5,-7.5)
+	altura=1.9
+	offset=Vector3(0,4,10)
+	rotulo.text="Serrabeak · espalda · separacion de las alas"
+	await create_timer(1.6).timeout
+	await foto("video_espalda")
+	offset=Vector3(0,3.6,-12)
 	velocidad=1.5
-	rotulo.text="Serrabeak · caminar"
-	await create_timer(2.8).timeout
+	rotulo.text="Serrabeak · caminar · frente"
+	await create_timer(1.4).timeout
+	offset=Vector3(9.5,2.5,-.5)
+	rotulo.text="Serrabeak · caminar · perfil"
+	await create_timer(1.4).timeout
+	offset=Vector3(7.2,3.5,-7.5)
 	velocidad=4
 	rotulo.text="Serrabeak · correr"
 	await create_timer(2.2).timeout

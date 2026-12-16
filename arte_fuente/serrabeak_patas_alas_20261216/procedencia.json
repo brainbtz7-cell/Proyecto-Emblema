@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-16",
+  "modelo_sha256": "e3d44bf761939f1c8be0f97f8fb4a7339f7402c9f0fcbd6c41857c60bac9f78d",
+  "fuente_sha256": "6f2cc9abbed76616c327f7de8f53297c2f27293ccd85ca690223709325333b88",
+  "video_sha256": "906b388071df22f8168af9482f04476f462866e641b17f1328d243afe8ebd393",
+  "video": {
+    "duration_seconds": 23.266666666666666,
+    "has_audio": false,
+    "height": 720,
+    "source_fps": 30,
+    "width": 1280
+  },
+  "captura": "Godot 4.7.2 MovieWriter, 30 FPS fijos, perfil aislado; no mide rendimiento",
+  "conversion": "Blender 5.2.2 VSE, H264, Standard, dos hilos; tres cuadros de arranque retirados",
+  "observacion": "Cinco clips corregidos; malla idéntica. Flexión delantera estable y alas más separadas. Geometría de plumas individuales no comprobada exhaustivamente.",
+  "controles_aprobados": 210
+}

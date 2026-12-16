@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+LOTE_FAUNA Serrabeak conserva cinco clips = true
+LOTE_FAUNA rig corregido y cuatro plantas conservados = true
+LOTE_FAUNA reposo usa el ciclo largo configurable = true
+LOTE_FAUNA escena habitual conserva encuadre del encuentro = true
+LOTE_FAUNA Reposo cuello articulado y visible = true
+LOTE_FAUNA Reposo alas acompañan el gesto = true
+LOTE_FAUNA Reposo cuello sin saltos bruscos = true
+LOTE_FAUNA Reposo cuatro patas sin arrastre = true
+LOTE_FAUNA Reposo plantas sobre el suelo = true
+LOTE_FAUNA Reposo apoyo del controlador solo corrige unos centimetros = true
+LOTE_FAUNA Reposo cuello vuelve al reposo inicial = true
+LOTE_FAUNA Ataque cuello articulado y visible = true
+LOTE_FAUNA Ataque alas acompañan el gesto = true
+LOTE_FAUNA Ataque cuello sin saltos bruscos = true
+LOTE_FAUNA Ataque cuatro patas sin arrastre = true
+LOTE_FAUNA Ataque plantas sobre el suelo = true
+LOTE_FAUNA Ataque apoyo del controlador solo corrige unos centimetros = true
+LOTE_FAUNA Ataque cuello vuelve al reposo inicial = true
+LOTE_FAUNA preparacion se diferencia de reposo: pico baja mas de 35 cm = true
+LOTE_FAUNA gestos no desplazan al controlador = true
+LOTE_FAUNA ataque conserva contrato de combate = true
+LOTE_FAUNA ataque muestra el gesto durante el juego, además del clip aislado = true
+LOTE_FAUNA ataque recupera sin otra acción = true
+SERRABEAK_REFERENCIA_FINAL true controles=23

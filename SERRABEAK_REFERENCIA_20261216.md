@@ -1,5 +1,7 @@
 # Serrabeak · gestos guiados por la referencia
 
+**Pase posterior vigente:** [patas delanteras y alas separadas](SERRABEAK_PATAS_Y_ALAS_20261216.md). Corrige los cinco clips tras detectar flexión extraña y cruce de alas; sustituye la conservación de caminar/correr/derrota indicada debajo, que corresponde al antecedente. Se conserva la malla y el rig de reposo. Video nuevo de 23,27 segundos con frente/perfil/espalda y 210 controles aprobados.
+
 **Revisión tras la devolución del creador:** las poses de la primera versión se parecían demasiado. Se ampliaron miradas, reajustes de alas e inclinación del ataque. Ahora el pico baja unos 43 cm durante la preparación; el ataque también abre las alas de forma más marcada. [MP4 y capturas vigentes](arte_fuente/serrabeak_movimiento_20261216/galeria.html). Los informes y capturas de `serrabeak_referencia_20261216` son el antecedente de menor amplitud.
 
 Se refinan `Reposo` y `Ataque` en el modelo habitual de Serrabeak, conectado al encuentro de la cumbre. Basta reiniciar y continuar la partida. Las animaciones de caminar, correr y derrota conservan sus datos anteriores; también la malla, pesos, escala, materiales, cuarenta huesos y cuatro patas del rig corregido.

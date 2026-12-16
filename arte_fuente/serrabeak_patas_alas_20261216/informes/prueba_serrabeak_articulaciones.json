@@ -1,0 +1,38 @@
+{
+	"clips": {
+		"Ataque": {
+			"flexion_maxima": 0.857243776321411,
+			"flexion_minima": 0.383260160684586,
+			"polo_minimo": 0.168334871530533,
+			"salto_por_muestra": 0.0461124181747437
+		},
+		"Caminar": {
+			"flexion_maxima": 1.05350828170776,
+			"flexion_minima": 0.283881485462189,
+			"patinaje_mediano_m_s": 0.000457763671875,
+			"polo_minimo": 0.123981237411499,
+			"salto_por_muestra": 0.0881196409463882
+		},
+		"Correr": {
+			"flexion_maxima": 1.45594453811646,
+			"flexion_minima": 0.422530889511108,
+			"patinaje_mediano_m_s": 0.00423431396484375,
+			"polo_minimo": 0.173958659172058,
+			"salto_por_muestra": 0.144818514585495
+		},
+		"Derrota": {
+			"flexion_maxima": 2.3999981880188,
+			"flexion_minima": 0.129775330424309,
+			"polo_minimo": 0.0574092566967011,
+			"salto_por_muestra": 0.0528805069625378
+		},
+		"Reposo": {
+			"flexion_maxima": 0.436072260141373,
+			"flexion_minima": 0.318398416042328,
+			"polo_minimo": 0.140110284090042,
+			"salto_por_muestra": 0.00138106802478433
+		}
+	},
+	"controles": 17,
+	"fallos": 0
+}
