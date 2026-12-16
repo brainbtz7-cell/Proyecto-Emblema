@@ -64,6 +64,8 @@ Los cuatro puntos físicos y combates especiales existentes se reutilizan, sin d
 
 Actualización visual posterior: **Uscita especial v2 y Anómalo aprobados** por el creador. Preparadas ocho vistas individuales en pose neutra, cuatro por variante, con ZIP separados para Meshy. [Láminas, galería y entrega vigente](arte_diseno/fauna/uscita_variantes_20261216/LEEME.md). Los diseños de las otras especies de la tabla siguen siendo propuestas.
 
+Escarión: [primera lámina comparativa de especial y Anómalo](arte_diseno/fauna/escarion_variantes_20261216/LEEME.md) generada desde el diseño aprobado. Ambas variantes pendientes de revisión; todavía sin vistas individuales ni 3D.
+
 Sí conviene dar una identidad propia a los especiales y a los Anómalos. La siguiente tabla es una **propuesta**, no nuevo arte aprobado ni modelos producidos:
 
 | Especie | Especial de cacería: diferencia anatómica moderada | Anómalo: dirección visual por revisar |

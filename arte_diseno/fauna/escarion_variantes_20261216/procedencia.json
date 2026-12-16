@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-16",
+  "estado": "ambas variantes pendientes de revision",
+  "herramienta": "image_gen integrada",
+  "archivo": "lamina_v1.png",
+  "ancho": 1536,
+  "alto": 1024,
+  "sha256": "946e1cf21eed068ecc5d78a26a960b6f6780926758878366021e3ebc2231d904",
+  "origen": "C:/Users/Emi/.codex/generated_images/01a103f5-d2c2-7ef0-99d7-90ce65e68e03/exec-4ea54b53-5e1c-43be-a5d2-39e931308183.png",
+  "prompt": "prompt_v1.txt",
+  "referencias": [
+    {
+      "ruta": "arte_diseno/fauna/vistas_meshy_20261215/fuentes/escarion.png",
+      "sha256": "39ed602a6a20652eb3cc30e8784d65ae76b9e58d00fd737d81fda1f4a20574f0"
+    },
+    {
+      "ruta": "arte_diseno/fauna/vistas_meshy_20261215/vistas/escarion/02_izquierda.png",
+      "sha256": "0e9708e6e727d5bf8b2cd396b5c877bba374688a0b9f48261271879e364cd4df"
+    }
+  ],
+  "meshy_creditos": 0,
+  "vistas_meshy_preparadas": false,
+  "modelo_3d_generado": false,
+  "juego_modificado": false
+}

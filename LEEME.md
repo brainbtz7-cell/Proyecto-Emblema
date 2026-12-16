@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Escarión · lámina comparativa v1 · 16/12/2026:** propuestas de especial y Anómalo basadas en el diseño aprobado de superficie. Especial con placas reforzadas, arista quebrada y marcas de combate; Anómalo azul pizarra con bordes marfil y cresta irregular. [Lámina, prompt y procedencia](arte_diseno/fauna/escarion_variantes_20261216/LEEME.md). Ambas pendientes de revisión del creador antes de preparar vistas Meshy. Sin 3D, motor/debugger, créditos ni cambios jugables.
+
 **Uscita · vistas para Meshy · 16/12/2026:** aprobados especial v2 y Anómalo; ocho PNG individuales 1254 × 1254 en pose neutra, frente/izquierda/espalda/derecha por variante. [Galería, instrucciones y procedencia](arte_diseno/fauna/uscita_variantes_20261216/vistas_meshy/LEEME.md). Especial con cuerno cortado y cicatrices en el lado izquierdo; Anómalo con asimetría y paleta preservadas, perfil derecho corregido. Dos ZIP en Codex/Entregas, ocho PNG y paquetes verificados. Partes antes ocultas reconstruidas como referencia ilustrada. Sin 3D, Meshy/créditos, motor/debugger ni cambios jugables o de guardado; el creador generará los modelos.
 
 **Uscita · revisión v2 · 16/12/2026:** creador aprueba el Anómalo de v1 y pide reforzar el especial. [Lámina v2 y estado](arte_diseno/fauna/uscita_variantes_20261216/LEEME.md): un cuerno claramente cortado y cicatrices de hombro evidentes; especial pendiente de revisión. Anómalo conservado visualmente, referencia aprobada en v1. Sin vistas Meshy, modelos 3D, cambios jugables, motor/debugger ni créditos.
