@@ -15,7 +15,7 @@ func estilo() -> EstiloDelExplorador:
 	return e
 func correr() -> void:
 	var ficha: FichaRival=load("res://nucleo/combate/asaltante_prueba.tres")
-	verificar(ficha.nivel==2 and ficha.salud==18 and ficha.dano_fijo==1,"Klaimyr común de nivel 2 y refuerzo moderado")
+	verificar(ficha.nivel==2 and ficha.salud==24 and ficha.dano_fijo==1,"Klaimyr común de nivel 2 y refuerzo moderado")
 	verificar(estilo().kit.dano_fijo==3 and estilo().kit.factor_rastreo==.5,"nerf del látigo y mitad de daño de Rastreo editables")
 	var m: MotorDeCombate=BANCO.crear_para_estilo(estilo(),2,ficha,1)
 	m.rival.pv=100

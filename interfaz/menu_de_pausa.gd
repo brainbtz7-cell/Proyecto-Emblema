@@ -5,6 +5,8 @@ extends Control
 
 signal volver
 signal reiniciar
+signal pedir_inventario
+signal pedir_mapa
 
 const DIARIO := 0
 const CONTROLES := 1
@@ -36,6 +38,14 @@ var pagina := PARTIDA
 func _ready() -> void:
 	theme=tipografia.crear_tema(theme)
 	_crear_companeros()
+	var menu: VBoxContainer=$Caja/Columna/Cuerpo/Menu
+	for entrada in [{"nombre":"Inventario","senal":pedir_inventario},{"nombre":"Mapa","senal":pedir_mapa}]:
+		var boton:=Button.new()
+		boton.name=entrada.nombre
+		boton.text=entrada.nombre
+		menu.add_child(boton)
+		boton.pressed.connect(entrada.senal.emit)
+	_boton_partida.text="Pausa"
 	$Caja/Columna/Cabecera/Volver.pressed.connect(volver.emit)
 	_boton_diario.pressed.connect(mostrar_pagina.bind(DIARIO))
 	_boton_controles.pressed.connect(mostrar_pagina.bind(CONTROLES))

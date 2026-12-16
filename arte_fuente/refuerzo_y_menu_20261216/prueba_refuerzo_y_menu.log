@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+REFUERZO_MENU: PV N2 en rango: Asaltante Klaimyr = true
+REFUERZO_MENU: PV N2 en rango: Capitán Klaimyr = true
+REFUERZO_MENU: PV N2 en rango: Defensor del remanente = true
+REFUERZO_MENU: PV N2 en rango: Desgarracarnes especial = true
+REFUERZO_MENU: PV N2 en rango: Desgarracarnes = true
+REFUERZO_MENU: PV N2 en rango: Escarión especial = true
+REFUERZO_MENU: PV N2 en rango: Escarión = true
+REFUERZO_MENU: PV N2 en rango: Krabchio especial = true
+REFUERZO_MENU: PV N2 en rango: Krabchio = true
+REFUERZO_MENU: se revisaron las nueve fichas rivales de nivel 2 = true
+REFUERZO_MENU: Profeta de N3 y 34 PV = true
+REFUERZO_MENU: HUD sin botones de inventario, mapa, diario y pausa = true
+REFUERZO_MENU: sin cartel de Whiskerwolf = true
+REFUERZO_MENU: accesos trasladados al menú de Tab = true
+REFUERZO_MENU: Pausa y Diario sin una opción Tab redundante = true
+REFUERZO_MENU: Mapa desde Tab sale del menú sin atascar pausa = true
+REFUERZO_MENU_FINAL controles=16 fallos=0

@@ -106,6 +106,8 @@ func _ready() -> void:
 	_boton_pausa.pressed.connect(_abrir_pausa.bind(MenuDePausa.PARTIDA))
 	_pausa.volver.connect(_cerrar_pausa)
 	_pausa.reiniciar.connect(_reiniciar_partida)
+	_pausa.pedir_inventario.connect(_abrir_desde_menu.bind(true))
+	_pausa.pedir_mapa.connect(_abrir_desde_menu.bind(false))
 	Encargos.hito.connect(_anotar_hito)
 	Encargos.nuevas_ofertas.connect(_anotar_ofertas)
 	Guardado.resultado.connect(_mostrar_resultado_guardado)
@@ -301,6 +303,16 @@ func _cerrar_pausa() -> void:
 	_actualizar_hud()
 
 
+func _abrir_desde_menu(mochila: bool) -> void:
+	_pausa.hide()
+	get_tree().paused=_pausado_antes
+	Input.mouse_mode=_raton_anterior
+	_actualizar_hud()
+	# Es un cambio de panel, sin el bloqueo breve que evita reinteractuar al cerrar.
+	if mochila:_abrir_inventario()
+	else:_pedir_mapa()
+
+
 func _anotar_hito(encargo: Encargo, estado: int) -> void:
 	_avisos_pendientes[encargo] = estado
 
@@ -314,7 +326,7 @@ func _actualizar_hud() -> void:
 	_explorando = _explorando and not en_secuencia
 	if brujula != null:
 		brujula.visible = _explorando
-	_atajos.visible = _explorando
+	_atajos.visible = false
 	_seguimiento.visible = _explorando
 	_aviso.visible = _explorando and not _accion.text.is_empty()
 	_notificacion.visible = _explorando and _tiempo_del_aviso > 0.0
@@ -388,12 +400,6 @@ func _mostrar_resultado_guardado(correcto: bool, mensaje: String) -> void:
 func _crear_hud_nuevo() -> void:
 	_notificacion.offset_top = 244
 	_notificacion.offset_bottom = 244
-	_boton_inventario = Button.new()
-	_boton_inventario.text = "I   Inventario"
-	_boton_inventario.theme_type_variation = &"Atajo"
-	_atajos.add_child(_boton_inventario)
-	_atajos.move_child(_boton_inventario, 0)
-	_boton_inventario.pressed.connect(_abrir_inventario)
 	brujula = BrujulaDeExploracion.new()
 	brujula.theme=_tema_hud
 	add_child(brujula)
@@ -443,7 +449,6 @@ func _crear_hud_nuevo() -> void:
 	tablon.cerrar.connect(_cerrar_tablon)
 	_crear_vida_hud()
 	_crear_companeros_hud()
-	add_child(load("res://interfaz/companero_del_domador_hud.gd").new())
 
 func _acomodar_cartel_bajo_experiencia() -> void:
 	var arriba:=40.0

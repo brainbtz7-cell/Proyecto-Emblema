@@ -4,7 +4,7 @@
 script = ExtResource("1")
 nombre = "Desgarracarnes especial"
 nivel = 2
-salud = 20
+salud = 28
 fuerza = 13
 agilidad = 13
 precision = 1

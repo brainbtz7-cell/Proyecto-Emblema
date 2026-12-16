@@ -281,7 +281,7 @@ func _actualizar_rivales() -> void:
 		zona_sicario.usado.disconnect(_sicario.entrar_en_combate)
 		zona_sicario.usado.connect(_enfrentar_sicario)
 	if _activo(ROSTRO) and not is_instance_valid(_profeta):
-		_profeta = _rival("Profeta", PATIO + Vector2(-3.0, -2.0), ROSTRO, &"profeta", 22, 5, VISUAL_PROFETA)
+		_profeta = _rival("Profeta", PATIO + Vector2(-3.0, -2.0), ROSTRO, &"profeta", FICHA_PROFETA.salud, 5, VISUAL_PROFETA)
 		_profeta.limite_de_turnos = 15
 		_profeta.experiencia_incluida_en_hito = true
 		_profeta.estilo_de_combate = ManiobrasDeCombate.Estilo.CAPITAN

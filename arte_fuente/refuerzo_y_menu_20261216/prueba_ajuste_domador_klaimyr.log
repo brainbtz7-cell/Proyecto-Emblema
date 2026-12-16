@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+AJUSTE_DOMADOR: Klaimyr común de nivel 2 y refuerzo moderado = true
+AJUSTE_DOMADOR: nerf del látigo y mitad de daño de Rastreo editables = true
+AJUSTE_DOMADOR: crítico del látigo mismo nivel 13 y Acoso 7, sin doble multiplicador = true
+AJUSTE_DOMADOR: sin alargar o volver letal al Klaimyr: N2 = true
+AJUSTE_DOMADOR: mediana respeta el ritmo por nivel: N2 = true
+AJUSTE_DOMADOR: sin alargar o volver letal al Klaimyr: N3 = true
+AJUSTE_DOMADOR: mediana respeta el ritmo por nivel: N3 = true
+AJUSTE_DOMADOR_FINAL controles=7 fallos=0

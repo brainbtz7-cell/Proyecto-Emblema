@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## 16/12/2026 · Refuerzo de Salud y HUD; frente narrativo pendiente
+
+Nueve fichas rivales N2 entre 22–28 PV; Falso Profeta N3/34. Respaldo Klaimyr actualizado y creación del Profeta toma Salud de recurso. HUD sin cuatro accesos ni cartel Whiskerwolf; Tab conserva Diario y suma Inventario/Mapa, Partida se muestra Pausa, sin entrada Tab redundante. Transición entre paneles sin atasco de pausa. 93 controles sin ventanas aprobados, perfil aislado, sin errores de script observados y con aviso de certificados; muestra de duelos mediana 3/2, dos combates de igual nivel a 6. [Guía, evidencia y pendientes](REFUERZO_Y_MENU_20261216.md). Maestro/Animales raros/guardia y bloqueo de chances aún no integrados: pendientes respuestas de pueblo/cadena y retorno a Albor. Parche de estados preparado fuera del juego, sin dejar bloqueos activos sin NPC. No cerrar el pedido ni perder las instrucciones narrativas. Sin debugger, partida habitual o publicación remota.
+
 ## 16/12/2026 · Krabchio para Meshy, Domador y autoguardado
 
 Especial/anómalo aprobados por el creador; ocho PNG individuales 1536 × 1024 en pose neutra, con frentes corregidos a seis patas/dos pinzas y perfil Anómalo bajado a reposo. [Vistas, prompts, hashes y límites](arte_diseno/fauna/krabchio_variantes_20261216/vistas_meshy/LEEME.md), dos ZIP verificados. Sin generar 3D o gastar créditos.

@@ -4,7 +4,7 @@
 script = ExtResource("1")
 nombre = "Krabchio especial"
 nivel = 2
-salud = 18
+salud = 26
 fuerza = 13
 agilidad = 8
 precision = 1

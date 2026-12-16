@@ -9,6 +9,6 @@ modelo_visual = ExtResource("modelo")
 ficha_de_combate = ExtResource("ficha")
 experiencia_incluida_en_hito = true
 estilo_de_combate = 3
-vida_de_combate = 22
+vida_de_combate = 28
 dano_de_combate = 7
 limite_de_turnos = 15

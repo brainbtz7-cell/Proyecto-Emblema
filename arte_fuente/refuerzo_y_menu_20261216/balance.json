@@ -1,0 +1,50 @@
+{
+	"controles": 7,
+	"fallos": 0,
+	"muestras": [
+		{
+			"mediana": 3,
+			"muestras": 12,
+			"nivel_jugador": 2,
+			"nivel_rival": 2,
+			"p90": 6,
+			"turnos": [
+				2,
+				2,
+				3,
+				3,
+				3,
+				3,
+				3,
+				4,
+				4,
+				5,
+				6,
+				6
+			],
+			"victorias": 12
+		},
+		{
+			"mediana": 2,
+			"muestras": 12,
+			"nivel_jugador": 3,
+			"nivel_rival": 2,
+			"p90": 3,
+			"turnos": [
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				2,
+				3,
+				3
+			],
+			"victorias": 12
+		}
+	]
+}
