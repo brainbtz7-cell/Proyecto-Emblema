@@ -1,6 +1,10 @@
-# Escarión especial y Anómalo · propuestas visuales
+# Escarión especial y Anómalo · diseños y vistas para Meshy
 
-## Revisión vigente · v2 · 16/12/2026
+## Entrega vigente · ocho vistas individuales
+
+**Ambos diseños v2 aprobados por el creador.** Preparadas [cuatro vistas por variante](vistas_meshy/LEEME.md), con [galería](vistas_meshy/galeria.html), PNG individuales sin rótulos, prompts y dos ZIP separados en `Codex/Entregas/`. Especial con ojo blanco/cicatrices a la izquierda y ojo sano/pata sin cicatrices a la derecha; Anómalo rojo/granate. Pose neutra y perfiles corregidos para quitar el ángulo de tres cuartos y la disposición de marcha. Reverso y detalles ocultos reconstruidos como referencia ilustrada. Sin modelos, créditos Meshy, motor/debugger o cambios jugables. Las secciones siguientes son antecedentes.
+
+## Antecedente · revisión v2 · 16/12/2026
 
 [Lámina v2](lamina_v2.png). Correcciones expresas del creador: especial más avejentado, cicatriz en una pata delantera y sobre el ojo izquierdo, blanco como indicio visual de ceguera; Anómalo de otro color, probando rojo para diversificar las variantes.
 

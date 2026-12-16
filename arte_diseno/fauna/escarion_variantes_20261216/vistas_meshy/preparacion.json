@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-12-16",
+  "herramienta": "image_gen integrada",
+  "archivos": [
+    {
+      "variante": "especial",
+      "vista": "01_frente",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-bf4cbc5d-d9ae-4919-a8ba-3e3f25750700.png",
+      "archivo": "especial/01_frente.png",
+      "prompts": [
+        "prompts/especial_01_frente.txt"
+      ]
+    },
+    {
+      "variante": "especial",
+      "vista": "02_izquierda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-fb4b0441-9424-49df-a0a5-e662b7d33689.png",
+      "archivo": "especial/02_izquierda.png",
+      "prompts": [
+        "prompts/especial_02_izquierda.txt",
+        "prompts/especial_02_izquierda_correccion.txt"
+      ]
+    },
+    {
+      "variante": "especial",
+      "vista": "03_espalda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-3d8fab92-9cfe-4777-af28-329d19c47279.png",
+      "archivo": "especial/03_espalda.png",
+      "prompts": [
+        "prompts/especial_03_espalda.txt"
+      ]
+    },
+    {
+      "variante": "especial",
+      "vista": "04_derecha",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-1a45a9c1-fe5b-40d7-9d17-5031edaa228c.png",
+      "archivo": "especial/04_derecha.png",
+      "prompts": [
+        "prompts/especial_04_derecha.txt"
+      ]
+    },
+    {
+      "variante": "anomalo",
+      "vista": "01_frente",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-344ce523-6ddf-4a11-b995-4a3f672e6470.png",
+      "archivo": "anomalo/01_frente.png",
+      "prompts": [
+        "prompts/anomalo_01_frente.txt"
+      ]
+    },
+    {
+      "variante": "anomalo",
+      "vista": "02_izquierda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-4d0b73c3-9b4f-460c-bc44-161301eea3d0.png",
+      "archivo": "anomalo/02_izquierda.png",
+      "prompts": [
+        "prompts/anomalo_02_izquierda.txt",
+        "prompts/anomalo_02_izquierda_correccion.txt"
+      ]
+    },
+    {
+      "variante": "anomalo",
+      "vista": "03_espalda",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-f2908d68-1b20-4a0c-a742-437c2c2e16f1.png",
+      "archivo": "anomalo/03_espalda.png",
+      "prompts": [
+        "prompts/anomalo_03_espalda.txt"
+      ]
+    },
+    {
+      "variante": "anomalo",
+      "vista": "04_derecha",
+      "origen": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-17bb5d89-e8ac-476e-91ed-53ec85637aef.png",
+      "archivo": "anomalo/04_derecha.png",
+      "prompts": [
+        "prompts/anomalo_04_derecha.txt"
+      ]
+    }
+  ]
+}
