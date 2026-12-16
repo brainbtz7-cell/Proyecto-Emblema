@@ -1,7 +1,11 @@
 {
   "fecha": "2026-12-15",
   "guia": "LOCOMOCION_SIN_ARMAS_20261215.md",
-  "controles": {"locomocion": 19, "armas_guardadas": 37, "total": 56},
+  "controles": {
+    "locomocion": 19,
+    "armas_guardadas": 37,
+    "total": 56
+  },
   "auditoria_secuencia_60hz": {
     "alternancias_carrera_antes": 23,
     "alternancias_carrera_despues": 0,
@@ -11,11 +15,23 @@
     "freno_giro_maximo_grados_despues": 10.1968423458781
   },
   "ensayo_independiente_frenado_giro_maximo_grados": 5.47417933437225,
-  "verificados": ["reposo relajado", "histeresis", "fase entre marcha/carrera", "ritmo sin reinicio", "freno", "giro interpolado", "longitudes de segmentos", "retorno desde agua", "reloj de combate", "colision real contra pared"],
+  "verificados": [
+    "reposo relajado",
+    "histeresis",
+    "fase entre marcha/carrera",
+    "ritmo sin reinicio",
+    "freno",
+    "giro interpolado",
+    "longitudes de segmentos",
+    "retorno desde agua",
+    "reloj de combate",
+    "colision real contra pared"
+  ],
   "curvas_y_archivos_fuente_modificados": false,
   "guardado_o_reglas_modificados": false,
   "perfil_habitual_usado": false,
-  "revision_grafica": "PENDIENTE_DE_AUTORIZACION",
+  "revision_grafica": "COMPLETADA_CON_AUTORIZACION_EXPRESA",
   "limite": "Las mediciones de poses no prueban por si solas su naturalidad visual",
-  "aviso_entorno": "Failed to read the root certificate store"
+  "aviso_entorno": "Failed to read the root certificate store",
+  "informe_visual": "revision_visual_locomocion_20261215.json"
 }

@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-15",
+  "autorizacion": "Si dale. Hacelo, posterior a la consulta especifica para revision grafica",
+  "motor": "Godot 4.7.2",
+  "herramienta": "herramientas/revision_visual_locomocion_sin_armas.gd",
+  "perfil_temporal": true,
+  "partida_habitual_usada": false,
+  "video": "Codex/Entregas/Revision_Locomocion_Sin_Armas_20261215.mp4",
+  "sha256_video": "09edf4f25f48881f081d68dc671a00fb29f71e824d3bf325ddc3a03c68658270",
+  "duracion_segundos": 22.966666666666665,
+  "fps": 30,
+  "cuadros": 689,
+  "dimensiones": [
+    1280,
+    720
+  ],
+  "audio": false,
+  "capturas": 10,
+  "vistas": [
+    "frente tres cuartos",
+    "perfil",
+    "espalda"
+  ],
+  "acciones": [
+    "reposo",
+    "inicio de marcha",
+    "marcha a carrera",
+    "frenado",
+    "giro",
+    "inversion de marcha",
+    "pared"
+  ],
+  "inspeccion": "Vision general distribuida y ventanas densas de transicion, freno/giro y carrera de perfil",
+  "resultado": "Sin retorno a T ni inversiones bruscas de codo o muneca observadas en las muestras",
+  "pendientes": [
+    "manos abiertas del clip Running",
+    "nuevos clips de descanso",
+    "terreno y recorrido completo del Acto"
+  ],
+  "pared": {
+    "velocidad_final": [
+      0,
+      0,
+      0
+    ],
+    "clip": "Reposo_neutro",
+    "limite_visual": "La pared oculta al actor desde la camara final; no se juzgan manos detras del obstaculo"
+  },
+  "avisos": [
+    "Almacen de certificados de Windows",
+    "Espacio libre bajo para grabacion, archivo completado"
+  ],
+  "errores_script_observados": 0,
+  "codigo_jugable_cambiado_en_este_pase": false,
+  "procesos_de_revision_abiertos": false
+}

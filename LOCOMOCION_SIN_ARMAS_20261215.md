@@ -22,6 +22,18 @@ La secuencia de auditoría pasó de 23/24 alternancias de carrera/reposo a cero.
 
 Herramientas: `herramientas/auditar_locomocion_sin_armas.gd`, `prueba_locomocion_sin_armas.gd` y `prueba_armas_guardadas.gd`. Informe: `arte_fuente/meshy_guardian_20261214/locomocion_sin_armas_20261215.json`. Parámetros: `jugador/perfil_animaciones_meshy.gd`; implementación: `jugador/figura_portavoz_meshy.gd` y alimentación de velocidad en `jugador/jugador.gd`.
 
-**Pendiente:** revisión visual en movimiento desde frente, perfil y espalda, a velocidad normal, especialmente carrera y giros. No se presenta como realizada. El proyecto exige autorización expresa antes de abrir una ejecución gráfica; el «Dale» de esta tarea autorizó las mejoras, sin conceder ese permiso específico. Hacerla cuando el creador lo autorice, usando un perfil aislado. También quedan pendientes los nuevos clips de descanso que el creador planea aportar. Reiniciar el juego; no requiere partida nueva.
+## Revisión visual completada con autorización
+
+El creador autorizó expresamente la comprobación en el turno siguiente. Se ejecutó Godot 4.7.2 en una escena aislada con el jugador/controlador reales, equipo completo, armas ocultas y perfil temporal. Entradas de caminar, correr, parar y cambiar de dirección; cámaras frontal de tres cuartos, perfil y espalda. Se grabaron 689 cuadros a 30 FPS (22,97 segundos) y diez capturas, sin sonido. Se inspeccionó una distribución de imágenes a lo largo de todo el video y secuencias más densas de cambio marcha/carrera, frenado, giro y brazos de perfil durante la carrera.
+
+En esas muestras no se observó retorno a pose T, inversión repentina del codo o giro brusco de muñeca. El reposo deja los brazos a los costados; la carrera los eleva como parte del balanceo del clip, sin mantenerlos extendidos lateralmente. El frenado recupera el reposo sin alternar clips. No se hizo una nueva corrección de anatomía basándose sólo en los números: el movimiento fuente se conserva. Las manos de Running siguen bastante abiertas y el reposo generado es discreto; quedan como refinados para próximos clips.
+
+La comprobación contra pared terminó con velocidad real `(0,0,0)` y `Reposo_neutro` mientras se sostenía la entrada. En la toma final la pared tapa el cuerpo desde la cámara frontal: esa conclusión se apoya en el registro/controlador y los controles anteriores, no en una inspección visual de las manos detrás del obstáculo.
+
+Video: `Codex/Entregas/Revision_Locomocion_Sin_Armas_20261215.mp4`, junto al proyecto. Capturas: `Codex/Revisiones/Locomocion_Visual_20261215/Capturas`. Herramienta: `herramientas/revision_visual_locomocion_sin_armas.gd`. Informe versionado: `arte_fuente/meshy_guardian_20261214/revision_visual_locomocion_20261215.json`.
+
+No se observaron errores de script durante la ejecución. Avisos del entorno: certificados de Windows y espacio libre bajo para grabación (7,16 GiB); el archivo se completó. El punteado/aliasing de las líneas del suelo pertenece al banco de prueba y no se modificó el escenario del juego para esta revisión. Partida habitual intacta; Godot de prueba y conversión de video terminados. Sin nuevas pruebas de balance o importaciones, sin cambios a clips, combate o modelos en este pase visual.
+
+Límite: escenario plano, no recorrido completo del Acto ni verificación de todos los desniveles, sombras o encuentros. Nuevos clips de descanso pendientes del creador; futuras ejecuciones gráficas siguen requiriendo consulta previa. Reiniciar el juego; no requiere partida nueva.
 
 Referencia de API consultada para velocidad personalizada, avance y mezclas: [Godot · AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html).
