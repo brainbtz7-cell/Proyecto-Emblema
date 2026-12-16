@@ -1,0 +1,74 @@
+[
+  {
+    "clave": "bardo_frente",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/bardo/01_frente.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "ab9ba4cf959666f18c7600547ceedd12f29f12809244da0f62682b7db5ae1a1a",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-13d323b5-61fd-4812-a5e9-543fdc3f5dcd.png"
+  },
+  {
+    "clave": "bardo_izquierda",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/bardo/02_izquierda.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "1b1a460f9c8ea0afe8e6b28e4a6d9991713a31e5c22d51051926da5b539cd099",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-c7435f88-db96-4e0e-9940-7c764b6bf616.png"
+  },
+  {
+    "clave": "bardo_espalda",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/bardo/03_espalda.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "e90bdf5346f21c0f3d02858169a5b6b5a85728937222bb0e9b57333d89a83366",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-a973af33-bef3-4ebf-9008-78de2aadd578.png"
+  },
+  {
+    "clave": "bardo_derecha",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/bardo/04_derecha.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "775ca1d5d0bfbd931dd1eec06cc9c11ce7658bdf8b555ad0f8160caa5dd2f1eb",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e6d9beec-0a8e-43a9-8a12-b334e1935762.png"
+  },
+  {
+    "clave": "profeta_frente",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/01_frente.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "2893e112c52fc231b10b9aa43773758aa25f19346153bbd66efa3a63d8fbefe2",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-5784c171-f90b-46ac-b69a-9e1a1ad0c5aa.png"
+  },
+  {
+    "clave": "profeta_izquierda",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/02_izquierda.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "1f38806455c6bf2b3e38e1ef1d6340d9d77bd29a28f9cfeb6e78f076ab01a74b",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-f8967a30-b84c-4e6c-92ab-94faaaadb2b9.png"
+  },
+  {
+    "clave": "profeta_espalda",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/03_espalda.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "4ddae07586948b9d39271b77dc5fc5f5c2bdd126fc338bd3eadd985c14bec8c4",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-bb0f67fc-3475-4b0d-aaa6-f7adf35029ab.png"
+  },
+  {
+    "clave": "profeta_derecha",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/04_derecha.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "8f5110db62053a6314cb302577c8a4cf2508bc7ee790102999fe97acbd9b1245",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-43d5446e-d213-4a64-b579-f5e3a1285ff1.png"
+  },
+  {
+    "clave": "bardo_laud",
+    "archivo": "arte_diseno/personajes/bardo_profeta_meshy_20261216/accesorios/laud_frente.png",
+    "ancho": 1024,
+    "alto": 1536,
+    "sha256": "6fa8298a4721a60acfd71763c03282ab9df6e53deb6a3fcc54697d6f053f3ce2",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-b6659558-d5e5-41e9-b665-6e3ec451521d.png"
+  }
+]
