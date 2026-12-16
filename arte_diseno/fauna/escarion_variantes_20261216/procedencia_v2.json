@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-12-16",
+  "estado": "ambas variantes v2 pendientes de revision",
+  "herramienta": "image_gen integrada",
+  "archivo": "lamina_v2.png",
+  "ancho": 1536,
+  "alto": 1024,
+  "sha256": "72418faef518d5a2b8d9f28cac43aed0c42a78fdb1c17255ecedd38fc01120ff",
+  "origen": "C:/Users/Emi/.codex/generated_images/01a103f5-d2c2-7ef0-99d7-90ce65e68e03/exec-2df5dfc5-d979-43be-afca-fb6cfb9201d0.png",
+  "prompt": "prompt_v2.txt",
+  "referencia_edicion": {
+    "archivo": "lamina_v1.png",
+    "sha256": "946e1cf21eed068ecc5d78a26a960b6f6780926758878366021e3ebc2231d904"
+  },
+  "correcciones_solicitadas": [
+    "Especial avejentado",
+    "Cicatriz en una pata delantera",
+    "Cicatriz y ojo blanco en el lado izquierdo",
+    "Anomalo rojo, evitando que todos sean azules"
+  ],
+  "lateralidad_para_continuidad": {
+    "especial_cicatriz_pata": "delantera izquierda",
+    "especial_ojo_blanco_y_cicatriz": "izquierdo",
+    "especial_ojo_derecho": "sano"
+  },
+  "alcance_ceguera": "visual, sin nueva mecanica de combate",
+  "meshy_creditos": 0,
+  "vistas_meshy_preparadas": false,
+  "modelo_3d_generado": false,
+  "juego_modificado": false
+}

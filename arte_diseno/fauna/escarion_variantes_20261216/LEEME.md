@@ -1,4 +1,15 @@
-# Escarión especial y Anómalo · propuesta v1 · 16/12/2026
+# Escarión especial y Anómalo · propuestas visuales
+
+## Revisión vigente · v2 · 16/12/2026
+
+[Lámina v2](lamina_v2.png). Correcciones expresas del creador: especial más avejentado, cicatriz en una pata delantera y sobre el ojo izquierdo, blanco como indicio visual de ceguera; Anómalo de otro color, probando rojo para diversificar las variantes.
+
+- **Especial v2:** placas de tonos tierra más gastadas, aristas melladas y pequeñas grietas antiguas; rostro envejecido. Dos trazos de cicatriz curada sobre la pata delantera izquierda y una cicatriz sobre el ojo izquierdo, opaco y blanco; el ojo derecho se conserva sano. Las marcas grandes dejan las placas del hombro y pasan a la pata. La lateralidad se fija para futuras vistas, sin alterar cuatro apoyos, anatomía o cola.
+- **Anómalo v2:** placas rojas/granates con sombras borgoña y bordes marfil. Conserva capas, cresta irregular, ojos ámbar, patas y cola. Los Anómalos no quedan sujetos a una paleta azul uniforme.
+
+**Ambas variantes v2 pendientes de revisión del creador.** La ceguera es una indicación del diseño visual, no una regla nueva de combate. Se editó la lámina v1 con image_gen integrada; [prompt exacto](prompt_v2.txt) y `procedencia_v2.json` conservan el cambio. PNG inspeccionado y verificado; sin vistas individuales para Meshy, modelos 3D, créditos, motor/debugger o cambios jugables. La lámina v1 permanece intacta como antecedente.
+
+## Antecedente · v1
 
 [Lámina comparativa](lamina_v1.png), preparada desde el diseño aprobado del Escarión normal por pedido del creador. **Ambas variantes pendientes de revisión**: esta propuesta todavía no es arte aprobado ni un paquete de vistas para Meshy.
 
