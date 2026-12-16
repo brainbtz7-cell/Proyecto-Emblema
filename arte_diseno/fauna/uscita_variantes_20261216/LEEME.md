@@ -1,5 +1,11 @@
 # Uscita especial y Anómalo · propuesta v1 · 16/12/2026
 
+## Revisión vigente · v2
+
+[Lámina v2](lamina_v2.png). El creador aprobó el diseño del **Anómalo de v1** y pidió reforzar la identidad del especial con un cuerno cortado y una cicatriz más evidente. El especial v2 conserva un cuerno largo y otro truncado con corte visible, repetidos en el detalle de cabeza; el hombro muestra tres trazos de cicatriz curada. **Especial pendiente de revisión**. El Anómalo se conserva visualmente en la comparación y su referencia aprobada sigue siendo la columna derecha de v1.
+
+Edición con image_gen integrada sobre la lámina v1, sin reemplazarla. [Prompt exacto v2](prompt_v2.txt), procedencia y huellas en `procedencia_v2.json`. Sin vistas Meshy, 3D, motor, debugger o cambios jugables. Lo siguiente corresponde al antecedente v1.
+
 [Lámina comparativa](lamina_v1.png), generada con image_gen integrada desde las referencias aprobadas del Uscita. **Pendiente de revisión del creador**: esta lámina no constituye aprobación ni entradas finales para Meshy.
 
 - Especial de cacería: ocre/crema, cuernos más robustos y gastados y pequeña cicatriz en el hombro. Mantiene membranas azules y la cola compacta de abanico.
