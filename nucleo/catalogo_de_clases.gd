@@ -15,7 +15,7 @@ const CLASES := {
 		"asesino":{"nombre":"Asesino","descripcion":"Dos dagas y Agilidad. Camuflaje gratuito antes del ataque, artimañas, Veneno, Sangrado y Ceguera. Elegí técnicas y pasiva en I → Habilidades; kit implementado hasta nivel 4."},
 	},
 	"Explorador": {
-		"domador":{"nombre":"Domador de bestias","descripcion":"Látigo y Agilidad. Whiskerwolf te acompaña al explorar y nadar. Marca de Rastreo golpea y señala al rival. Las cacerías especiales de Uscita, Escarión, Krabchio y Desgarracarnes desbloquean Acoso y órdenes de Tambaleo, Ceguera y Sangrado. Progreso en Tab → Diario; técnicas aprendidas en I → Habilidades."},
+		"domador":{"nombre":"Domador de bestias","descripcion":"Látigo y Agilidad. Whiskerwolf te acompaña al explorar y nadar. Rastreo es certero, hace daño reducido y marca dos turnos; no se repite mientras siga la marca. Tras la cacería del Uscita, el compañero responde al básico y este renueva Rastreo. Las otras cacerías especiales desbloquean órdenes de Tambaleo, Ceguera y Sangrado. Progreso en Tab → Diario; técnicas aprendidas en I → Habilidades."},
 		"cazador":{"nombre":"Cazador","descripcion":"Arco y Agilidad. Disparo de Acecho golpea y prepara En la mira para la siguiente flecha. Las cacerías especiales enseñan Pulso del cazador, penetración, repliegue defensivo y Sangrado. Progreso en Tab → Diario; técnicas aprendidas en I → Habilidades."},
 	},
 }

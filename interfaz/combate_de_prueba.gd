@@ -431,6 +431,8 @@ func _actualizar() -> void:
 	if motor.jugador.duelista!=null:_atacar.tooltip_text+="\nBásico en esta Guardia: %d %% del daño."%roundi(motor.jugador.duelista.factor_basico()*100)
 	if motor.jugador.cazador!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.cazador.factor(motor.jugador,"")
 	if motor.jugador.asesino!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.asesino.factor(motor.jugador,motor.rival,"")
+	if motor.jugador.domador!=null:
+		_atacar.tooltip_text+="\n"+(motor.jugador.domador.kit.descripcion("vinculo_persecucion") if motor.jugador.datos.get("vinculo_persecucion",false) else "El compañero se une al ataque tras completar la cacería del Uscita especial.")
 	if motor.jugador.muro != null:
 		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
 	_guardia.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
@@ -451,6 +453,7 @@ func _actualizar() -> void:
 			_habilidades[i].text+=" · %s C"%(str(opcion.coste_minimo) if opcion.coste_minimo==opcion.coste_maximo else "%d–%d"%[opcion.coste_minimo,opcion.coste_maximo])
 		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
 		if motor.jugador.domador!=null and str(opcion.get("id","")) in KitDomador.ORDENES and motor.jugador.domador.restante(motor.jugador)<=0:_habilidades[i].text+=" · Requiere Rastreado"
+		if motor.jugador.domador!=null and opcion.get("id")=="marca_rastreo" and motor.jugador.domador.restante(motor.jugador)>0:_habilidades[i].text+=" · Rastreado %d"%motor.jugador.domador.restante(motor.jugador)
 		if motor.jugador.duelista!=null and opcion.get("id")=="contrarreplica" and not motor.jugador.duelista.puede("contrarreplica"):_habilidades[i].text+=" · Requiere Parry previo"
 		if opcion.get("id")=="martillo_manada" and motor.jugador.unicos_usados.has("martillo_manada"):_habilidades[i].text+=" · Usada"
 		if opcion.get("id")=="cambio_presa" and not motor.jugador.cambio_postura:_habilidades[i].text+=" · Requiere cambio de postura"

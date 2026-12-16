@@ -1,0 +1,13 @@
+{
+  "fecha": "2026-12-16",
+  "herramienta": "image_gen integrada",
+  "referencia_aprobada": "../lamina_v1.png",
+  "vistas": [
+    "frente",
+    "izquierda",
+    "espalda",
+    "derecha"
+  ],
+  "salidas_sin_recorte_ni_remuestreo": true,
+  "observacion": "Corregidos frentes para separar seis patas de dos pinzas y perfil derecho Anómalo para bajar las pinzas a reposo. Reversos reconstruidos como continuación ilustrada, no geometría única."
+}

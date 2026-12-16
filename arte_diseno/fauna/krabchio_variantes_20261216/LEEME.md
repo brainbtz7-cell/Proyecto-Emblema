@@ -1,5 +1,7 @@
 # Krabchio especial y anómalo · propuestas v1
 
+**Aprobados por el creador.** [Vistas individuales vigentes para Meshy](vistas_meshy/LEEME.md), cuatro por variante. El texto de propuesta pendiente de abajo corresponde al antecedente previo a esta aprobación.
+
 ![Lámina comparativa](lamina_v1.png)
 
 Se proponen dos variantes desde el [Krabchio normal aprobado](fuentes/krabchio_aprobado.png). **Pendientes de revisión del creador.** La lámina de 1774 × 887 muestra un animal por variante; todavía no son vistas para Meshy. Copia de entrega: `Codex/Entregas/Krabchio_Especial_y_Anomalo_Propuesta_v1_20261216.png`.

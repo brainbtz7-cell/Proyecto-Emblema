@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+TAMANO_CACERIAS: uscita figura 30 % mayor = true
+TAMANO_CACERIAS: uscita colisión y altura acompañan el tamaño = true
+TAMANO_CACERIAS: uscita copia de combate conserva tamaño sin duplicar aumento = true
+TAMANO_CACERIAS: uscita cadencia usa el desplazamiento físico con tamaño mayor = true
+TAMANO_CACERIAS: escarion figura 30 % mayor = true
+TAMANO_CACERIAS: escarion colisión y altura acompañan el tamaño = true
+TAMANO_CACERIAS: escarion copia de combate conserva tamaño sin duplicar aumento = true
+TAMANO_CACERIAS: escarion cadencia usa el desplazamiento físico con tamaño mayor = true
+TAMANO_CACERIAS: krabchio figura 30 % mayor = true
+TAMANO_CACERIAS: krabchio colisión y altura acompañan el tamaño = true
+TAMANO_CACERIAS: krabchio copia de combate conserva tamaño sin duplicar aumento = true
+TAMANO_CACERIAS: krabchio cadencia usa el desplazamiento físico con tamaño mayor = true
+TAMANO_CACERIAS: desgarracarnes figura 30 % mayor = true
+TAMANO_CACERIAS: desgarracarnes colisión y altura acompañan el tamaño = true
+TAMANO_CACERIAS: desgarracarnes copia de combate conserva tamaño sin duplicar aumento = true
+TAMANO_CACERIAS: desgarracarnes cadencia usa el desplazamiento físico con tamaño mayor = true
+TAMANO_CACERIAS: fauna común conserva tamaño y colisión = true
+TAMANO_CACERIAS_FINAL controles=17 fallos=0

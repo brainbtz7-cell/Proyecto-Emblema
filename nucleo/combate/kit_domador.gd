@@ -6,13 +6,11 @@ extends "res://nucleo/combate/kit_explorador.gd"
 ## Caras del dado del látigo.
 @export var caras := 6
 ## Daño fijo provisional antes del modificador de Agilidad.
-@export var dano_fijo := 4
-## Turnos propios de enfriamiento de Marca de Rastreo.
-@export var cd_marca := 2
+@export var dano_fijo := 3
+## Parte del daño del látigo de Rastreo: certero y menor que un básico, sin Acoso.
+@export_range(0.05,1.0,.05) var factor_rastreo := .5
 ## Turnos propios durante los que el objetivo permanece Rastreado.
 @export var duracion_rastreo := 2
-## Mejora automática N4 de la insignia: permite aprovechar otra orden sin turno de preparación.
-@export var duracion_rastreo_n4 := 3
 ## Parte del daño efectivo del látigo que aporta Acoso; no vuelve a aplicar el ritmo de nivel.
 @export_range(0.0,1.0,.05) var factor_acoso := .5
 ## Coeficientes del látigo en cada orden, antes del ajuste compartido por nivel.
@@ -39,11 +37,11 @@ func nombres() -> Dictionary:
 func arma() -> Dictionary:
 	return {"id":"whip","displayName":"Látigo","hands":1,"accuracy":precision,"damageDice":{"count":1,"sides":caras},"flatDamage":dano_fijo}
 func habilidad(id: String,slot: int) -> Dictionary:
-	return {"id":id,"label":nombres()[id],"slot":slot,"actionType":"attack","cooldownOwnTurns":cd_marca if id==insignia() else int(cd_ordenes[id]),"descripcion":descripcion(id)}
+	return {"id":id,"label":nombres()[id],"slot":slot,"actionType":"attack","cooldownOwnTurns":0 if id==insignia() else int(cd_ordenes[id]),"descripcion":descripcion(id)}
 func descripcion(id: String) -> String:
 	if id=="vinculo_persecucion":
-		return "Marca de Rastreo acertada provoca Acoso inmediato: %d %% del daño efectivo del látigo. Una respuesta por turno, sin tirada, turno ni Salud propios. No responde al fallar ni al usar el básico."%roundi(factor_acoso*100)
-	if id==insignia():return "Golpe de látigo que, al acertar, deja Rastreado %d turnos propios (%d desde N4). Con Vínculo, responde Acoso dentro de la misma acción. CD %d. Sin turno de preparación."%[duracion_rastreo,duracion_rastreo_n4,cd_marca]
+		return "Al acertar un básico, el compañero golpea por %d %% del daño efectivo del látigo y se renueva Rastreado por %d turnos propios. También responde a las órdenes. Una respuesta por turno, sin tirada, turno ni Salud propios. Rastreo no provoca Acoso."%[roundi(factor_acoso*100),duracion_rastreo]
+	if id==insignia():return "No puede fallar: látigo con %d %% de su daño, sin Acoso. Deja Rastreado %d turnos propios. No puede usarse mientras el rival siga Rastreado; vuelve al vencer el efecto, sin otro enfriamiento. Sin turno de preparación."%[roundi(factor_rastreo*100),duracion_rastreo]
 	var efecto := ""
 	match id:
 		"orden_impacto":efecto="La respuesta deja Tambaleo hasta finalizar tu próximo turno. No aturde de inmediato: el siguiente látigo acertado puede anular una acción rival. Máximo %d por pelea, respetando inmunidades y cargas no interrumpibles."%maximos_aturdimientos

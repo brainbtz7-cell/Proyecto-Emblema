@@ -161,7 +161,7 @@ func probar_mundo() -> void:
 	verificar(inicial.size()==8,"ocho apariciones originales")
 	for criatura: CharacterBody3D in grupo.get_children():
 		disenos[criatura.modelo_visual.resource_path] = true
-		verificar(criatura.ficha_de_combate.salud==16 and criatura.ficha_de_combate.fuerza==12 and criatura.ficha_de_combate.agilidad==8 and criatura.nivel_hostil==1,"ficha provisional aprobada: "+criatura.clave_de_experiencia)
+		verificar(criatura.ficha_de_combate.salud==18 and criatura.ficha_de_combate.fuerza==12 and criatura.ficha_de_combate.agilidad==8 and criatura.nivel_hostil==2,"ficha provisional reforzada: "+criatura.clave_de_experiencia)
 		verificar(is_equal_approx((criatura.get_node("Colision").shape as CapsuleShape3D).height,1.8),"cápsula original")
 		criatura.set_physics_process(false)
 	verificar(disenos.size()==7,"siete diseños de asaltantes; jefes y élite reservados")

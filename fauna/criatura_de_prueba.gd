@@ -52,6 +52,8 @@ extends CharacterBody3D
 @export var experiencia_incluida_en_hito := false
 ## Identidad de cacería de clase. Vacía en fauna común; no la convierte en Anómalo.
 @export var caceria_de_clase: StringName
+## Tamaño lineal de los especiales respecto de su modelo; también amplía colisión e interacción.
+@export_range(1.0,2.0,.05) var factor_tamano_caceria := 1.3
 var clave_de_experiencia := ""
 
 var _hogar := Vector3.ZERO
@@ -77,7 +79,14 @@ func _ready() -> void:
 		anterior.queue_free()
 		_modelo = figura_elegida.instantiate() as Node3D
 		_modelo.name = "Modelo"
+		if caceria_de_clase!=&"":_modelo.scale*=factor_tamano_caceria
 		add_child(_modelo)
+	if caceria_de_clase!=&"":
+		if not figura_elegida:_modelo.scale*=factor_tamano_caceria
+		for hijo in get_children():
+			if hijo is Node3D and hijo!=_modelo:
+				hijo.position*=factor_tamano_caceria
+				hijo.scale*=factor_tamano_caceria
 	var indicador := preload("res://fauna/indicador_de_encargo.gd").new()
 	indicador.name = "IndicadorDeEncargo"
 	add_child(indicador)
@@ -145,7 +154,8 @@ func _animar(delta: float) -> void:
 		_modelo.global_rotation.y = lerp_angle(_modelo.global_rotation.y, angulo, 1.0 - exp(-6.0 * delta))
 		_fase_de_paso += delta * 8.0 * rapidez
 	if _modelo.has_method("animar_movimiento"):
-		_modelo.animar_movimiento(delta,get_real_velocity() if not _en_combate else Vector3.ZERO,velocidad,is_on_floor())
+		var tamano:=factor_tamano_caceria if caceria_de_clase!=&"" else 1.0
+		_modelo.animar_movimiento(delta,get_real_velocity()/tamano if not _en_combate else Vector3.ZERO,velocidad/tamano,is_on_floor())
 		return
 	# Las patas se mueven en diagonal: delantera izquierda con trasera derecha.
 	var balanceo := sin(_fase_de_paso) * 0.5 * clampf(rapidez, 0.0, 1.0)

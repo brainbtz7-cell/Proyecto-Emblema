@@ -373,7 +373,8 @@ func usar(casilla: int) -> bool:
 		fase=Fase.RESOLVIENDO
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
-		_resolver_ataque(jugador,rival,false,{"habilidad_domador":str(opcion.id),"factor":float(jugador.domador.kit.factores_ordenes.get(str(opcion.id),1.0)),"evento":str(opcion.label)})
+		var es_rastreo: bool=opcion.id==jugador.domador.kit.insignia()
+		_resolver_ataque(jugador,rival,false,{"habilidad_domador":str(opcion.id),"factor":jugador.domador.kit.factor_rastreo if es_rastreo else float(jugador.domador.kit.factores_ordenes.get(str(opcion.id),1.0)),"impacto_asegurado":es_rastreo,"evento":str(opcion.label)})
 		_cerrar_accion(true)
 		cambiado.emit()
 		return true
@@ -717,7 +718,7 @@ func _resolver_ataque(atacante: Combatiente, defensor: Combatiente, basico := tr
 		var estados_aplicados:=atacante.asesino.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_asesino","")))
 		historial.back()["efectos_estado"]=estados_aplicados
 		if not estados_aplicados.is_empty():ultimo_mensaje+=" · "+", ".join(estados_aplicados)
-	if atacante==jugador and atacante.domador!=null:atacante.domador.despues_ataque(self,impacto,dano,str(efecto.get("habilidad_domador","")))
+	if atacante==jugador and atacante.domador!=null:atacante.domador.despues_ataque(self,impacto,dano,str(efecto.get("habilidad_domador","")),basico)
 	if atacante.cazador!=null:
 		var efectos_disparo: Array[String]=atacante.cazador.despues_ataque(atacante,defensor,impacto,str(efecto.get("habilidad_cazador","")))
 		historial.back()["efectos_estado"]=efectos_disparo
@@ -762,6 +763,7 @@ func probabilidad_acierto(casilla := 0, coste_previo := -1) -> float:
 	if encuentro!=null:
 		if encuentro.inmovilizado:return 100.0
 		if encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return 0.0
+	if jugador.domador!=null and casilla>0 and jugador.habilidad(casilla).id==jugador.domador.kit.insignia():return 100.0
 	if basico and jugador.preparado("critical")+int(extra.get("critical",0))>0:return 100.0
 	var ajustes := _ajustes_ataque(jugador,rival,basico,extra)
 	if jugador.asedio!=null and casilla>0:

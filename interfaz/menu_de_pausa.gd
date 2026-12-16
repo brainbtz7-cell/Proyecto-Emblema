@@ -254,7 +254,7 @@ func _actualizar_companeros() -> void:
 		var cacerias: CaceriasDelExplorador = animal.jugador.estilo_de_pelea.cacerias
 		_companeros.add_child(_rotulo("Whiskerwolf · Domador de bestias",&"Enfasis"))
 		_companeros.add_child(_rotulo("Te acompaña en tierra y en el agua. No tiene un turno ni una barra de vida propios.",&"Secundario"))
-		_companeros.add_child(_rotulo("Vínculo activo: responde a Marca de Rastreo y a las órdenes aprendidas." if cacerias.vinculo else "Compañero pasivo. Completá Rastros de Salbruma para desbloquear Vínculo de Persecución.",&"Secundario"))
+		_companeros.add_child(_rotulo("Vínculo activo: acompaña tus básicos, que renuevan Rastreo, y las órdenes aprendidas." if cacerias.vinculo else "Compañero pasivo. Completá Rastros de Salbruma para desbloquear Vínculo de Persecución.",&"Secundario"))
 	for companero: Node in get_tree().get_nodes_in_group("acompanantes"):
 		if not companero.get("unido"):continue
 		encontrados = true

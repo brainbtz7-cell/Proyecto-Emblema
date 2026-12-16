@@ -84,7 +84,7 @@ func correr() -> void:
 	verificar(grupo._vivos()==7,"siete exploradores exclusivos de misión")
 	detener_grupo()
 	for rival: CharacterBody3D in grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D):
-		verificar(rival.ficha_de_combate!=null and rival.ficha_de_combate.nivel==1 and rival.ficha_de_combate.salud==16 and rival.ficha_de_combate.armadura==1,"ficha aprobada presente en campaña")
+		verificar(rival.ficha_de_combate!=null and rival.ficha_de_combate.nivel==2 and rival.ficha_de_combate.salud==18 and rival.ficha_de_combate.armadura==1,"ficha reforzada presente en campaña")
 	var rival: CharacterBody3D = grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D)[0]
 	var clave: String = rival.clave_de_experiencia
 	var referencia: WeakRef = weakref(rival)
@@ -144,7 +144,7 @@ func correr() -> void:
 	var reaparecido: CharacterBody3D
 	for criatura: CharacterBody3D in grupo.get_children().filter(func(n: Node) -> bool: return n is CharacterBody3D):
 		if reaparecido==null:reaparecido = criatura
-	verificar(reaparecido!=null and reaparecido.clave_de_experiencia!=clave and reaparecido.ficha_de_combate.salud==16,"solo quedan otros exploradores con su ficha original")
+	verificar(reaparecido!=null and reaparecido.clave_de_experiencia!=clave and reaparecido.ficha_de_combate.salud==18,"solo quedan otros exploradores con su ficha reforzada")
 	verificar(encargos.avance_de(MERMAR)==1 and is_equal_approx(jugador.progreso.porcentaje,xp),"descansar no duplica avance ni experiencia")
 	# Agresión por nivel: los demás rivales permanecen quietos para aislar este punto.
 	jugador.nivel_de_prueba = 1

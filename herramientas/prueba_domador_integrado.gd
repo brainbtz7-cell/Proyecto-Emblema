@@ -147,7 +147,7 @@ func correr() -> void:
 	siguiente.global_position=jugador.global_position+Vector3(2,0,0)
 	await abrir(siguiente)
 	verificar(combate.motor.jugador.datos.vinculo_persecucion and "Vínculo activo" in combate._postura.text,"Vínculo disponible y visible en la pelea siguiente")
-	combate._preparar(1)
+	combate._accion("atacar")
 	verificar(combate.motor.historial.size()==2 and combate.motor.historial[1].evento=="Acoso","una acción genera látigo y respuesta en el presentador real")
 	await ganar()
 	verificar(estilo.cacerias.objetivos_vencidos.size()==1,"las cacerías completadas no progresan otra vez")

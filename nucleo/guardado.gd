@@ -11,6 +11,9 @@ const MENU_PRINCIPAL := "res://interfaz/menu_principal.tscn"
 ## Las herramientas usan un archivo temporal y desactivan el guardado automático.
 var ruta := RUTA
 var automatico := true
+## Segundos de partida entre autoguardados; guardar manualmente o al cerrar sigue siendo inmediato.
+@export_range(10.0,600.0,1.0) var intervalo_autoguardado := 120.0
+var _tiempo_desde_guardado := 0.0
 var ultimo_mensaje := "Todavía no hay una partida guardada."
 var fecha := ""
 
@@ -33,6 +36,16 @@ func _ready() -> void:
 		return
 	get_tree().auto_accept_quit = false
 	_cargar_al_abrir.call_deferred()
+
+
+func _process(delta: float) -> void:
+	if not automatico or _restaurando or _bloqueado or _escena_jugable()==null:return
+	_tiempo_desde_guardado+=delta
+	if _tiempo_desde_guardado<intervalo_autoguardado:return
+	# Ante un fallo se reintenta en el próximo intervalo, nunca en cada cuadro.
+	_tiempo_desde_guardado=0.0
+	_pendiente=true
+	_guardar_pendiente()
 
 
 func _cargar_al_abrir() -> void:
@@ -79,6 +92,8 @@ func guardar() -> bool:
 	_datos = nuevos
 	fecha = ahora
 	_bloqueado = false
+	_pendiente = false
+	_tiempo_desde_guardado = 0.0
 	return _informar(true, "Partida guardada.")
 
 
@@ -94,6 +109,7 @@ func cargar() -> bool:
 		return _informar(false, "No se pudo cargar la partida: archivo dañado o versión incompatible.")
 	_restaurando = true
 	_pendiente = false
+	_tiempo_desde_guardado = 0.0
 	_datos = datos
 	var sistemas: Dictionary = datos["sistemas"]
 	Encargos.desde_diccionario(sistemas["encargos"])
@@ -138,6 +154,7 @@ func reiniciar_progreso() -> void:
 	fecha = ""
 	_pendiente = false
 	_bloqueado = false
+	_tiempo_desde_guardado = 0.0
 	_restaurando = false
 
 
@@ -190,7 +207,6 @@ func _programar_guardado() -> void:
 	if not automatico or _restaurando or _bloqueado or _pendiente:
 		return
 	_pendiente = true
-	_guardar_pendiente.call_deferred()
 
 
 func _guardar_pendiente() -> void:
@@ -220,6 +236,6 @@ func _informar(correcto: bool, mensaje: String) -> bool:
 	return correcto
 
 
-## Permite a equipo y progresión solicitar el mismo guardado diferido.
+## Equipo y progresión marcan cambios; se guardan juntos al cumplir el intervalo.
 func solicitar_guardado() -> void:
 	_programar_guardado()

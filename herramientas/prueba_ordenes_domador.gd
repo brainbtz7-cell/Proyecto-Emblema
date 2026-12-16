@@ -10,9 +10,10 @@ func verificar(valor: bool,texto: String) -> void:
 	print("ORDENES: ",texto," = ",valor)
 func aprender() -> EstiloDelExplorador:
 	var e := EstiloDelExplorador.new()
+	var claves: Array[String]=[]
 	for ficha: Resource in e.kit.definiciones_de_caceria:
-		e.cacerias.avistar(str(ficha.especie))
-		e.cacerias.registrar_victoria(str(ficha.especie),3,str(ficha.clave))
+		claves.append(str(ficha.clave))
+	e.cacerias.restaurar({"objetivos_vencidos":claves})
 	return e
 func crear(nivel := 3,ritmo := false) -> MotorDeCombate:
 	var datos := REGLAS.leer()
@@ -37,14 +38,18 @@ func correr() -> void:
 		verificar(not str(ficha.clave) in claves and FileAccess.file_exists(ficha.escena),"ID único y escena presente: "+str(ficha.clave))
 		claves.append(str(ficha.clave))
 	c.avistar("escarion")
-	verificar(not c.registrar_victoria("escarion",2,"escarion_especial_marismas"),"una cacería posterior no saltea Vínculo")
+	verificar(not c.registrar_victoria("escarion",2,"escarion_especial_marismas"),"una cacería no saltea su hito regional")
+	var gestor:=root.get_node("Encargos")
+	var hitos: Array[Dictionary]=[]
+	for ficha: Resource in e.kit.definiciones_de_caceria:hitos.append({"id":str(ficha.encargo_de_desbloqueo),"estado":gestor.Estado.COMPLETADO})
+	gestor.desde_diccionario({"encargos":hitos})
 	c.avistar("uscita")
 	verificar(c.registrar_victoria("uscita",2,"uscita_especial_bajios"),"premio histórico del Uscita conservado")
 	verificar(not c.registrar_victoria("escarion",2) and not c.registrar_victoria("uscita",2,"escarion_especial_marismas"),"ni fauna común ni otra especie reemplazan al especial")
 	verificar(c.registrar_victoria("escarion",2,"escarion_especial_marismas") and not c.registrar_victoria("escarion",2,"escarion_especial_marismas"),"una victoria especial enseña una única orden")
 	c.avistar("desgarracarnes")
-	verificar(not c.registrar_victoria("desgarracarnes",2,"desgarracarnes_especial_canteras"),"Desgarracarnes requiere N3")
-	verificar(c.registrar_victoria("desgarracarnes",3,"desgarracarnes_especial_canteras"),"N3 habilita su recompensa")
+	verificar(c.registrar_victoria("desgarracarnes",2,"desgarracarnes_especial_canteras") and not "orden_desgarro" in c.recompensas_aprendidas(2),"el hito permite cazar sin adelantar el nivel de uso")
+	verificar("orden_desgarro" in c.recompensas_aprendidas(3),"N3 habilita su recompensa")
 	var copia := EstiloDelExplorador.new()
 	copia.restaurar(JSON.parse_string(JSON.stringify(e.a_diccionario())))
 	verificar(copia.cacerias.objetivos_vencidos.size()==3 and copia.cacerias.ordenes_aprendidas(3).size()==2,"carga JSON conserva los premios exactos")
@@ -74,7 +79,7 @@ func correr() -> void:
 	verificar(m.jugador.pv<vida,"el rival todavía realiza su acción tras recibir Tambaleo")
 	antes=m.historial.size()
 	m.atacar()
-	verificar(m.rival.acciones_anuladas==1 and m.jugador.domador.aturdimientos==1 and m.historial.size()==antes+1,"el básico posterior confirma Aturdimiento sin otra respuesta")
+	verificar(m.rival.acciones_anuladas==1 and m.jugador.domador.aturdimientos==1 and m.historial.size()==antes+2,"el básico confirma Aturdimiento y su único Acoso no repite el estado")
 	vida=m.jugador.pv
 	ronda(m)
 	verificar(m.jugador.pv==vida and m.rival.acciones_anuladas==0,"se omite exactamente una acción enemiga")
@@ -125,7 +130,7 @@ func correr() -> void:
 	verificar(m.historial[-2].dano==16 and m.historial[-1].dano==8,"el Acoso de una orden no duplica el ajuste por nivel")
 	m=crear(4)
 	m.usar(1)
-	verificar(m.jugador.domador.restante(m.jugador)==3,"mejora N4 amplía Rastreado sin otra activa")
+	verificar(m.jugador.domador.restante(m.jugador)==2,"N4 conserva los dos turnos solicitados")
 	m.reiniciar()
 	verificar(m.jugador.domador.tambaleo_hasta==0 and m.jugador.domador.aturdimientos==0 and m.jugador.domador.respuesta_en_turno==-1,"reinicio limpia solo los estados de encuentro")
 	print("ORDENES_DOMADOR_FINAL: ",total," comprobaciones; ",fallos," fallos")

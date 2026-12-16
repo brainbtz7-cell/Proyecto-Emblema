@@ -77,6 +77,7 @@ func _correr() -> void:
 	_completar(GUARDIA)
 	_encargos.aceptar(DEFENSAS)
 	_encargos.contar(DEFENSAS.clave_de_conteo, &"entrada")
+	_guardado._process(_guardado.intervalo_autoguardado)
 	await _esperar(3)
 	_verificar(_guardado.hay_partida(), "Guardado automático al avanzar")
 	_encargos.desde_diccionario({})

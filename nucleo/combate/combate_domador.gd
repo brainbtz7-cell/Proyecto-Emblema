@@ -14,9 +14,9 @@ static func corresponde(actor) -> bool:
 func restante(actor) -> int:return maxi(0,rastreo_hasta-actor.turno)
 func tambaleo_activo(actor) -> bool:return tambaleo_hasta>actor.turno
 func puede(actor,opcion: Dictionary) -> bool:
-	return opcion.id=="marca_rastreo" or (opcion.id in KitDomador.ORDENES and actor.datos.get("vinculo_persecucion",false) and restante(actor)>0)
+	return (opcion.id=="marca_rastreo" and restante(actor)==0) or (opcion.id in KitDomador.ORDENES and actor.datos.get("vinculo_persecucion",false) and restante(actor)>0)
 
-func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String) -> void:
+func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String,basico := false) -> void:
 	if not impacto:return
 	var actor: Variant=motor.jugador
 	var rival: Variant=motor.rival
@@ -31,12 +31,13 @@ func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String) -> void:
 				rival.acciones_anuladas=maxi(1,rival.acciones_anuladas)
 				rival.concentrado=false
 				efectos.append("Aturdimiento")
-	if id=="marca_rastreo":
-		if not "rastreado" in rival.datos.get("inmunidades",[]):rastreo_hasta=actor.turno+(kit.duracion_rastreo_n4 if int(actor.datos.level)>=4 else kit.duracion_rastreo)
+	var vinculo: bool=actor.datos.get("vinculo_persecucion",false)
+	if id=="marca_rastreo" or (basico and vinculo):
+		if not "rastreado" in rival.datos.get("inmunidades",[]):rastreo_hasta=actor.turno+kit.duracion_rastreo
 		efectos.append("Rastreado" if restante(actor)>0 else "Inmune a Rastreado")
 	motor.historial.back()["efectos_estado"]=efectos
 	if not efectos.is_empty():motor.ultimo_mensaje+=" · "+", ".join(efectos)
-	if id.is_empty() or not actor.datos.get("vinculo_persecucion",false) or respuesta_en_turno==actor.turno or rival.pv<=0:return
+	if not (basico or id in KitDomador.ORDENES) or not vinculo or respuesta_en_turno==actor.turno or rival.pv<=0:return
 	respuesta_en_turno=actor.turno
 	var calculado := maxi(0,roundi(dano_latigo*kit.factor_acoso))
 	if calculado<=0:return

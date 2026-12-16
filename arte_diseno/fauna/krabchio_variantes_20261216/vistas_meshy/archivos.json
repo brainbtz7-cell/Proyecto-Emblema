@@ -1,0 +1,58 @@
+[
+  {
+    "archivo": "especial/01_frente.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "320e98cd401ccbaf5a7252614ce7d6f13301da3481cad12c5c9785caa7f882f8",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-84c193b1-13c6-4f00-84aa-9399ee04e200.png"
+  },
+  {
+    "archivo": "especial/02_izquierda.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "ad54c5b3958780bfdd4db88468a08207387b4c83443fd41ee44dd4937e2e6607",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-ada8698e-2e84-42cd-8ccb-12792a258408.png"
+  },
+  {
+    "archivo": "especial/03_espalda.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "5c455564c959dc7fc92f3385bad882a81da3735c0778028a572cde3938e405df",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-382653d2-fde4-427e-89c2-795ab16cfabf.png"
+  },
+  {
+    "archivo": "especial/04_derecha.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "7ca848dcbb16eda1327e50ed746963c0b450640f1180799e429b7c23f94949b1",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-f19a2a67-2999-439d-9339-993987d887ad.png"
+  },
+  {
+    "archivo": "anomalo/01_frente.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "dcbf03c87da8435a8ff44734e46526412bf50ea960060788fdcd576b438c001a",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e2c578f0-5245-4351-be2e-79642446f493.png"
+  },
+  {
+    "archivo": "anomalo/02_izquierda.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "c591dda553874846baf51d3b25b4077e4acfc8c9be2cee0d9e91a516c8fe72bc",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-e7f43228-bd65-411a-93a0-44413f24b5ec.png"
+  },
+  {
+    "archivo": "anomalo/03_espalda.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "c326e78563ce7b63c14a9b44ef8a4b542a64530cb048e47579e7798b73e0cc30",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-5f056ea4-76a0-455c-aa06-bfe2e47f59ee.png"
+  },
+  {
+    "archivo": "anomalo/04_derecha.png",
+    "ancho": 1536,
+    "alto": 1024,
+    "sha256": "834e57c5e7ca08e2c8f96f03346d72adca1adde3058d7b5d6595cb47a7cb6c81",
+    "generado": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-05608957-b26e-4873-85b8-e6317225d8a8.png"
+  }
+]

@@ -1,5 +1,13 @@
 # Registro local de adaptación
 
+## 16/12/2026 · Krabchio para Meshy, Domador y autoguardado
+
+Especial/anómalo aprobados por el creador; ocho PNG individuales 1536 × 1024 en pose neutra, con frentes corregidos a seis patas/dos pinzas y perfil Anómalo bajado a reposo. [Vistas, prompts, hashes y límites](arte_diseno/fauna/krabchio_variantes_20261216/vistas_meshy/LEEME.md), dos ZIP verificados. Sin generar 3D o gastar créditos.
+
+Especiales únicos de cacería +30 % lineal, colisión/interacción/copia de arena acompañadas y cadencia ajustada al movimiento real. Rastreo certero con 50 % de daño, dos turnos en todos los niveles, bloqueado mientras dura, sin Acoso/CD adicional. Básico acertado + compañero y renovación de dos turnos solo tras desbloqueo Uscita, confirmado por creador. Órdenes, inmunidades, cierre por iniciativa y límite de aturdimiento conservados. Látigo fijo4→3; ficha común Klaimyr N1→2/PV16→18/fijo0→1, Capitán PV22→24; evita aplicar bono de enemigo inferior a un rival pensado de igual nivel. UI, tooltips y herramientas actualizados.
+
+Autoguardado cada 120 s en aventura, agrupando señales; manual/cierre/suspensión inmediato y reloj reiniciado, fallos de disco sin reintentos por cuadro. Formato/copia de seguridad conservados. [Guía, archivos y resultados](AJUSTES_DOMADOR_CACERIAS_20261216.md): 178 controles aprobados sin ventanas y perfil aislado; 24 duelos breves, mediana 3 turnos igual nivel/2 inferior, uno alcanzó 6. Sin revisión gráfica nueva, debugger o partida habitual; aviso de certificados conservado, sin avisos de recursos al cerrar las pruebas finales. No se declaran ejecutadas todas las herramientas de campaña. Sin publicación remota.
+
 ## 16/12/2026 · Vistas de Bardo/Profeta y propuestas de Krabchio
 
 Preparadas ocho imágenes originales individuales de 1024 × 1536 desde los personajes aprobados: cuatro direcciones, pose A neutra, cabeza alineada y manos vacías. Laúd en referencia frontal independiente. [Galería, prompts, fuentes, hashes y límites](arte_diseno/personajes/bardo_profeta_meshy_20261216/LEEME.md); dos ZIP de cuatro PNG en Codex/Entregas. Reversos y zonas antes ocultas reconstruidos como continuación ilustrada provisional. [Lámina de Krabchio v1](arte_diseno/fauna/krabchio_variantes_20261216/LEEME.md), 1774 × 887: especial veterano con pinza dominante y cristales erosionados; anómalo violeta/ámbar. Pendientes de aprobación antes de sus vistas Meshy; anatomía prevista seis patas/dos pinzas, algunas ocultas en la lámina. Diez PNG distintos comprobados por firma/dimensiones/CRC y dos ZIP por contenido/CRC. Usada image_gen integrada, sin Meshy/créditos, motor/debugger, 3D ni cambios al juego/guardado.
