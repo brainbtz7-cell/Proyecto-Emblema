@@ -190,7 +190,7 @@ func _physics_process(delta: float) -> void:
 	var rapidez := Vector2(desplazamiento.x, desplazamiento.z).length()
 	var carrera := clampf((rapidez - velocidad) / maxf(0.01, velocidad * (ritmo_de_carrera - 1.0)), 0.0, 1.0)
 	camara.impulso_de_carrera = carrera if libre or guiado else 0.0
-	modelo.animar(delta, velocity, velocidad, is_on_floor(), direccion, carrera)
+	modelo.animar(delta, desplazamiento, velocidad, is_on_floor(), direccion, carrera)
 
 
 ## Detiene el desplazamiento y hace que la figura mire al otro combatiente.

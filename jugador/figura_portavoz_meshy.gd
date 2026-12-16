@@ -24,6 +24,10 @@ var _rumbo_hacha := Vector3.ZERO
 var _arma_extremos_hacha: ArmaDelGuerrero
 var _extremos_hacha: Array[Vector3] = []
 var _proteccion_equipo := preload("res://jugador/proteccion_visual_armas.gd").new()
+var _estado_locomocion := "reposo"
+var _ritmo_locomocion := 1.0
+var _reloj_locomocion := false
+var _mezcla_locomocion_restante := 0.0
 
 func _crear_equipo_visible() -> EquipoVisiblePortavoz:
 	return preload("res://jugador/equipo_visible_meshy.gd").new()
@@ -145,10 +149,41 @@ func animar(delta: float,velocidad: Vector3,velocidad_maxima: float,en_el_suelo:
 
 func _reproducir(nombre: StringName,ritmo: float,mezcla := -1.0) -> void:
 	if animador == null or not animador.has_animation(nombre):return
-	if _clip != nombre:
-		animador.play(nombre,perfil.mezcla if mezcla < 0 else mezcla)
+	if _clip != nombre or _reloj_locomocion:
+		animador.play(nombre,perfil.mezcla if mezcla < 0 else mezcla,1.0)
 		_clip = nombre
+	_reloj_locomocion = false
+	_mezcla_locomocion_restante = 0.0
 	_velocidad_clip = ritmo
+
+func _locomocion_sin_arma(delta: float) -> void:
+	var inicio := maxf(perfil.inicio_marcha_libre,perfil.fin_marcha_libre+.01)
+	var parado := _rapidez_visual < (inicio if _estado_locomocion=="reposo" else perfil.fin_marcha_libre)
+	var correr := _carrera > (perfil.fin_carrera_libre if _estado_locomocion=="carrera" else maxf(perfil.inicio_carrera_libre,perfil.fin_carrera_libre+.01))
+	var nuevo := "reposo" if parado else "carrera" if correr else "marcha"
+	var nombre := perfil.reposo if parado else perfil.correr if correr else perfil.caminar
+	if not animador.has_animation(nombre):return
+	var referencia := perfil.velocidad_de_carrera if correr else perfil.velocidad_de_marcha
+	var destino := 1.0 if parado else clampf(_rapidez_visual/maxf(.1,referencia),.2,1.8)
+	_ritmo_locomocion = destino if is_zero_approx(delta) else lerpf(_ritmo_locomocion,destino,1.0-exp(-delta/maxf(.01,perfil.respuesta_ritmo_libre)))
+	var mezcla := perfil.mezcla_freno_libre if parado else perfil.mezcla_marcha_libre
+	_mezcla_locomocion_restante = maxf(0.0,_mezcla_locomocion_restante-delta)
+	if _clip!=nombre:
+		var fase := -1.0
+		if _clip in [perfil.caminar,perfil.correr] and nombre in [perfil.caminar,perfil.correr]:
+			fase = animador.current_animation_position/maxf(.001,animador.current_animation_length)
+			fase += perfil.desfase_carrera_libre if nombre==perfil.correr else -perfil.desfase_carrera_libre
+			fase = fposmod(fase,1.0)
+		animador.play(nombre,mezcla,_ritmo_locomocion)
+		if fase>=0.0:animador.seek(fposmod(fase,1.0)*animador.get_animation(nombre).length,false)
+		_clip = nombre
+		_mezcla_locomocion_restante = mezcla
+	elif _mezcla_locomocion_restante<=0.0 and not is_equal_approx(animador.get_playing_speed(),_ritmo_locomocion):
+		# No repetir play durante la mezcla: cancela las poses que aún están saliendo.
+		animador.play(nombre,-1.0,_ritmo_locomocion)
+	_estado_locomocion = nuevo
+	_reloj_locomocion = true
+	_velocidad_clip = 1.0
 
 func _process(delta: float) -> void:
 	if animador == null or esqueleto == null:return
@@ -163,8 +198,11 @@ func _process(delta: float) -> void:
 	else:_giro.rotation.y = 0
 	if _clip_forzado.is_empty():
 		if nadando or not _en_suelo:
+			_estado_locomocion = "reposo"
 			_reproducir(perfil.caminar,0.0)
 			animador.seek(0.0,true)
+		elif _arma_actual()==null:
+			_locomocion_sin_arma(delta)
 		elif _rapidez_visual > perfil.umbral_de_marcha:
 			var correr := _carrera > .2
 			var referencia := perfil.velocidad_de_carrera if correr else perfil.velocidad_de_marcha

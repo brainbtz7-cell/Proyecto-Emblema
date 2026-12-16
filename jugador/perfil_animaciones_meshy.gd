@@ -40,6 +40,19 @@ extends Resource
 ## Velocidad mínima para abandonar el reposo y duración de la mezcla entre clips.
 @export var umbral_de_marcha := .12
 @export var mezcla := .16
+## Manos libres: umbrales distintos evitan alternar clips por oscilaciones mínimas.
+@export_range(.01,.5,.01) var inicio_marcha_libre := .18
+@export_range(.0,.3,.01) var fin_marcha_libre := .06
+## Fracción del impulso de carrera: entrada y salida separadas, sin cambiar la velocidad física.
+@export_range(.1,.8,.01) var inicio_carrera_libre := .30
+@export_range(.0,.5,.01) var fin_carrera_libre := .12
+## Duraciones visuales en segundos reales, independientes de la velocidad del clip.
+@export_range(.05,.5,.01) var mezcla_marcha_libre := .20
+@export_range(.05,.5,.01) var mezcla_freno_libre := .28
+## Tiempo de respuesta del ritmo de pasos; no suaviza los controles del jugador.
+@export_range(.01,.4,.01) var respuesta_ritmo_libre := .10
+## Ajuste de fase del clip Running respecto a Walking, en fracción de ciclo.
+@export_range(-.5,.5,.01) var desfase_carrera_libre := .0
 ## Al caminar, el equipo acompaña los brazos del clip; al detenerse vuelve a su postura.
 @export var portar_equipo_relajado := true
 ## Tiempo para bajar o recuperar las manos, sin cambiar velocidad ni reglas de combate.
