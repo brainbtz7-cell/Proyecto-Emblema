@@ -20,6 +20,35 @@ func _process(delta: float) -> bool:
 func foto(nombre: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(salida.path_join(nombre+".png"))
+func revisar_referencia_serrabeak() -> void:
+	velocidad=0
+	objetivo.restaurar_pose()
+	var anterior:=0.0
+	for muestra: Dictionary in [{"t":.15,"nombre":"neutral"},{"t":1.95,"nombre":"mirada_izquierda"},{"t":2.95,"nombre":"ajuste_ala"},{"t":5.55,"nombre":"mirada_derecha"},{"t":6.55,"nombre":"ajuste_ala_derecha"},{"t":7.9,"nombre":"fin_ciclo"}]:
+		rotulo.text="Serrabeak · reposo · "+str(muestra.nombre).replace("_"," ")
+		await create_timer(muestra.t-anterior).timeout
+		await foto("serrabeak_referencia_"+str(muestra.nombre))
+		anterior=muestra.t
+	var offset_anterior:=offset
+	offset=Vector3(10,2.5,0)
+	rotulo.text="Serrabeak · alas recogidas · perfil"
+	await create_timer(.15).timeout
+	await foto("serrabeak_referencia_perfil")
+	offset=Vector3(7,3.5,7)
+	rotulo.text="Serrabeak · alas recogidas · espalda"
+	await create_timer(.15).timeout
+	await foto("serrabeak_referencia_espalda")
+	offset=offset_anterior
+	objetivo.restaurar_pose()
+	objetivo.preparar_golpe(.65,.45,.8,1.0)
+	anterior=0
+	for muestra: Dictionary in [{"t":.60,"nombre":"preparacion"},{"t":1.10,"nombre":"contacto"},{"t":1.72,"nombre":"recuperacion"}]:
+		rotulo.text="Serrabeak · ataque · "+str(muestra.nombre)
+		await create_timer(muestra.t-anterior).timeout
+		await foto("serrabeak_referencia_"+str(muestra.nombre))
+		anterior=muestra.t
+	await create_timer(.3).timeout
+	objetivo.restaurar_pose()
 func correr() -> void:
 	if DisplayServer.get_name()=="headless":quit(1);return
 	salida=OS.get_cmdline_user_args()[0]
@@ -88,6 +117,7 @@ func correr() -> void:
 		offset=Vector3(3,1.4,-3.8)
 		if id=="desgarracarnes":altura=.85;offset=Vector3(4,1.7,-4)
 		if id=="serrabeak":altura=1.9;offset=Vector3(7.2,3.5,-7.5)
+		if id=="serrabeak" and OS.get_cmdline_user_args().has("referencia"):await revisar_referencia_serrabeak()
 		for paso: Dictionary in [{"id":"reposo","v":0.0},{"id":"caminar","v":1.5},{"id":"correr","v":4.0}]:
 			velocidad=paso.v
 			rotulo.text=id.replace("_"," ").capitalize()+" · "+str(paso.id)

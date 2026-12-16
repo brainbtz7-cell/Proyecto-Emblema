@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-16",
+  "referencia": "https://youtu.be/-LZgmrpQN_4",
+  "video": "MP4 aportado por el creador, 426×240, 445.87 s; no incluido en esta carpeta",
+  "modelo_fuente_sha256": "6f2cc9abbed76616c327f7de8f53297c2f27293ccd85ca690223709325333b88",
+  "glb_actual_sha256": "85cd55b7d047655b11fa1f0f612f061cc39f760c0d79f81261a61ccac646e4f5",
+  "generador": "herramientas/blender/animar_lote_fauna_meshy.py",
+  "parametros": "herramientas/blender/serrabeak_referencia.json",
+  "clips_refinados": [
+    "Reposo",
+    "Ataque"
+  ],
+  "copias_video_distribuidas": false,
+  "capturas": 16
+}

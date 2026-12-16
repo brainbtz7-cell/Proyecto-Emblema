@@ -1,0 +1,175 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+LOTE_FAUNA uscita_especial tiene rig y animador = true
+LOTE_FAUNA uscita_especial ofrece los cinco clips = true
+LOTE_FAUNA uscita_especial reposo cíclico y derrota de una vez = true
+LOTE_FAUNA uscita_especial tiene muestras de las plantas = true
+LOTE_FAUNA uscita_especial conserva material y textura de color = true
+LOTE_FAUNA uscita_especial cabeza válida = true
+LOTE_FAUNA uscita_especial cambia a reposo = true
+LOTE_FAUNA uscita_especial apoyos reposo min=0.00399999273941 max=0.00400000764057 = true
+LOTE_FAUNA uscita_especial cambia a caminar = true
+LOTE_FAUNA uscita_especial apoyos caminar min=0.00399999273941 max=0.00400000764057 = true
+LOTE_FAUNA uscita_especial mueve patas en caminar = true
+LOTE_FAUNA uscita_especial cambia a carrera = true
+LOTE_FAUNA uscita_especial apoyos carrera min=0.00399999320507 max=0.03492780774832 = true
+LOTE_FAUNA uscita_especial mueve patas en carrera = true
+LOTE_FAUNA uscita_especial ataque usa los tiempos existentes = true
+LOTE_FAUNA uscita_especial ataque recupera = true
+LOTE_FAUNA uscita_especial derrota llega al final y se mantiene = true
+LOTE_FAUNA uscita_especial piel de derrota apoya sin hundirse = true
+LOTE_FAUNA uscita_especial derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA uscita_especial restaura después de derrota = true
+LOTE_FAUNA uscita_anomalo tiene rig y animador = true
+LOTE_FAUNA uscita_anomalo ofrece los cinco clips = true
+LOTE_FAUNA uscita_anomalo reposo cíclico y derrota de una vez = true
+LOTE_FAUNA uscita_anomalo tiene muestras de las plantas = true
+LOTE_FAUNA uscita_anomalo conserva material y textura de color = true
+LOTE_FAUNA uscita_anomalo cabeza válida = true
+LOTE_FAUNA uscita_anomalo cambia a reposo = true
+LOTE_FAUNA uscita_anomalo apoyos reposo min=0.00399999506772 max=0.0040000048466 = true
+LOTE_FAUNA uscita_anomalo cambia a caminar = true
+LOTE_FAUNA uscita_anomalo apoyos caminar min=0.00399999506772 max=0.00400000391528 = true
+LOTE_FAUNA uscita_anomalo mueve patas en caminar = true
+LOTE_FAUNA uscita_anomalo cambia a carrera = true
+LOTE_FAUNA uscita_anomalo apoyos carrera min=0.00399999506772 max=0.03601066023111 = true
+LOTE_FAUNA uscita_anomalo mueve patas en carrera = true
+LOTE_FAUNA uscita_anomalo ataque usa los tiempos existentes = true
+LOTE_FAUNA uscita_anomalo ataque recupera = true
+LOTE_FAUNA uscita_anomalo derrota llega al final y se mantiene = true
+LOTE_FAUNA uscita_anomalo piel de derrota apoya sin hundirse = true
+LOTE_FAUNA uscita_anomalo derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA uscita_anomalo restaura después de derrota = true
+LOTE_FAUNA escarion tiene rig y animador = true
+LOTE_FAUNA escarion ofrece los cinco clips = true
+LOTE_FAUNA escarion reposo cíclico y derrota de una vez = true
+LOTE_FAUNA escarion tiene muestras de las plantas = true
+LOTE_FAUNA escarion conserva material y textura de color = true
+LOTE_FAUNA escarion cabeza válida = true
+LOTE_FAUNA escarion cambia a reposo = true
+LOTE_FAUNA escarion apoyos reposo min=0.00399999786168 max=0.00400000298396 = true
+LOTE_FAUNA escarion cambia a caminar = true
+LOTE_FAUNA escarion apoyos caminar min=0.00399999693036 max=0.0040000025183 = true
+LOTE_FAUNA escarion mueve patas en caminar = true
+LOTE_FAUNA escarion cambia a carrera = true
+LOTE_FAUNA escarion apoyos carrera min=0.00399999786168 max=0.00565887102857 = true
+LOTE_FAUNA escarion mueve patas en carrera = true
+LOTE_FAUNA escarion ataque usa los tiempos existentes = true
+LOTE_FAUNA escarion ataque recupera = true
+LOTE_FAUNA escarion derrota llega al final y se mantiene = true
+LOTE_FAUNA escarion piel de derrota apoya sin hundirse = true
+LOTE_FAUNA escarion derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA escarion restaura después de derrota = true
+LOTE_FAUNA escarion_especial tiene rig y animador = true
+LOTE_FAUNA escarion_especial ofrece los cinco clips = true
+LOTE_FAUNA escarion_especial reposo cíclico y derrota de una vez = true
+LOTE_FAUNA escarion_especial tiene muestras de las plantas = true
+LOTE_FAUNA escarion_especial conserva material y textura de color = true
+LOTE_FAUNA escarion_especial cabeza válida = true
+LOTE_FAUNA escarion_especial cambia a reposo = true
+LOTE_FAUNA escarion_especial apoyos reposo min=0.00399999506772 max=0.0040000048466 = true
+LOTE_FAUNA escarion_especial cambia a caminar = true
+LOTE_FAUNA escarion_especial apoyos caminar min=0.00399999180809 max=0.0040000048466 = true
+LOTE_FAUNA escarion_especial mueve patas en caminar = true
+LOTE_FAUNA escarion_especial cambia a carrera = true
+LOTE_FAUNA escarion_especial apoyos carrera min=0.00399998901412 max=0.00400001136586 = true
+LOTE_FAUNA escarion_especial mueve patas en carrera = true
+LOTE_FAUNA escarion_especial ataque usa los tiempos existentes = true
+LOTE_FAUNA escarion_especial ataque recupera = true
+LOTE_FAUNA escarion_especial derrota llega al final y se mantiene = true
+LOTE_FAUNA escarion_especial piel de derrota apoya sin hundirse = true
+LOTE_FAUNA escarion_especial derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA escarion_especial restaura después de derrota = true
+LOTE_FAUNA escarion_anomalo tiene rig y animador = true
+LOTE_FAUNA escarion_anomalo ofrece los cinco clips = true
+LOTE_FAUNA escarion_anomalo reposo cíclico y derrota de una vez = true
+LOTE_FAUNA escarion_anomalo tiene muestras de las plantas = true
+LOTE_FAUNA escarion_anomalo conserva material y textura de color = true
+LOTE_FAUNA escarion_anomalo cabeza válida = true
+LOTE_FAUNA escarion_anomalo cambia a reposo = true
+LOTE_FAUNA escarion_anomalo apoyos reposo min=0.00399999460205 max=0.0040000048466 = true
+LOTE_FAUNA escarion_anomalo cambia a caminar = true
+LOTE_FAUNA escarion_anomalo apoyos caminar min=0.00399999180809 max=0.00400000438094 = true
+LOTE_FAUNA escarion_anomalo mueve patas en caminar = true
+LOTE_FAUNA escarion_anomalo cambia a carrera = true
+LOTE_FAUNA escarion_anomalo apoyos carrera min=0.00399999460205 max=0.0098626492545 = true
+LOTE_FAUNA escarion_anomalo mueve patas en carrera = true
+LOTE_FAUNA escarion_anomalo ataque usa los tiempos existentes = true
+LOTE_FAUNA escarion_anomalo ataque recupera = true
+LOTE_FAUNA escarion_anomalo derrota llega al final y se mantiene = true
+LOTE_FAUNA escarion_anomalo piel de derrota apoya sin hundirse = true
+LOTE_FAUNA escarion_anomalo derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA escarion_anomalo restaura después de derrota = true
+LOTE_FAUNA krabchio tiene rig y animador = true
+LOTE_FAUNA krabchio ofrece los cinco clips = true
+LOTE_FAUNA krabchio reposo cíclico y derrota de una vez = true
+LOTE_FAUNA krabchio tiene muestras de las plantas = true
+LOTE_FAUNA krabchio conserva material y textura de color = true
+LOTE_FAUNA krabchio cabeza válida = true
+LOTE_FAUNA Krabchio mueve seis patas caminadoras separadas de las pinzas = true
+LOTE_FAUNA krabchio cambia a reposo = true
+LOTE_FAUNA krabchio apoyos reposo min=0.00399999367073 max=0.00400000670925 = true
+LOTE_FAUNA krabchio cambia a caminar = true
+LOTE_FAUNA krabchio apoyos caminar min=0.00399999180809 max=0.00400000717491 = true
+LOTE_FAUNA krabchio mueve patas en caminar = true
+LOTE_FAUNA krabchio cambia a carrera = true
+LOTE_FAUNA krabchio apoyos carrera min=0.00399999273941 max=0.00426238030195 = true
+LOTE_FAUNA krabchio mueve patas en carrera = true
+LOTE_FAUNA krabchio ataque usa los tiempos existentes = true
+LOTE_FAUNA krabchio ataque recupera = true
+LOTE_FAUNA krabchio derrota llega al final y se mantiene = true
+LOTE_FAUNA krabchio piel de derrota apoya sin hundirse = true
+LOTE_FAUNA krabchio derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA krabchio restaura después de derrota = true
+LOTE_FAUNA desgarracarnes tiene rig y animador = true
+LOTE_FAUNA desgarracarnes ofrece los cinco clips = true
+LOTE_FAUNA desgarracarnes reposo cíclico y derrota de una vez = true
+LOTE_FAUNA desgarracarnes tiene muestras de las plantas = true
+LOTE_FAUNA desgarracarnes conserva material y textura de color = true
+LOTE_FAUNA desgarracarnes cabeza válida = true
+LOTE_FAUNA desgarracarnes cambia a reposo = true
+LOTE_FAUNA desgarracarnes apoyos reposo min=0.0039999964647 max=0.00400000344962 = true
+LOTE_FAUNA desgarracarnes cambia a caminar = true
+LOTE_FAUNA desgarracarnes apoyos caminar min=0.00399999599904 max=0.00400000344962 = true
+LOTE_FAUNA desgarracarnes mueve patas en caminar = true
+LOTE_FAUNA desgarracarnes cambia a carrera = true
+LOTE_FAUNA desgarracarnes apoyos carrera min=0.00399999599904 max=0.01795042492449 = true
+LOTE_FAUNA desgarracarnes mueve patas en carrera = true
+LOTE_FAUNA desgarracarnes ataque usa los tiempos existentes = true
+LOTE_FAUNA desgarracarnes ataque recupera = true
+LOTE_FAUNA desgarracarnes derrota llega al final y se mantiene = true
+LOTE_FAUNA desgarracarnes piel de derrota apoya sin hundirse = true
+LOTE_FAUNA desgarracarnes derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA desgarracarnes restaura después de derrota = true
+LOTE_FAUNA serrabeak tiene rig y animador = true
+LOTE_FAUNA serrabeak ofrece los cinco clips = true
+LOTE_FAUNA serrabeak reposo cíclico y derrota de una vez = true
+LOTE_FAUNA serrabeak tiene muestras de las plantas = true
+LOTE_FAUNA serrabeak conserva material y textura de color = true
+LOTE_FAUNA serrabeak cabeza válida = true
+LOTE_FAUNA Serrabeak incluye las dos patas delanteras = true
+LOTE_FAUNA serrabeak cambia a reposo = true
+LOTE_FAUNA serrabeak apoyos reposo min=0.00399998668581 max=0.00400001322851 = true
+LOTE_FAUNA serrabeak cambia a caminar = true
+LOTE_FAUNA serrabeak apoyos caminar min=0.00399998528883 max=0.00400001322851 = true
+LOTE_FAUNA serrabeak mueve patas en caminar = true
+LOTE_FAUNA serrabeak cambia a carrera = true
+LOTE_FAUNA serrabeak apoyos carrera min=0.00400000205263 max=0.00980382505804 = true
+LOTE_FAUNA serrabeak mueve patas en carrera = true
+LOTE_FAUNA serrabeak ataque usa los tiempos existentes = true
+LOTE_FAUNA serrabeak ataque recupera = true
+LOTE_FAUNA serrabeak derrota llega al final y se mantiene = true
+LOTE_FAUNA serrabeak piel de derrota apoya sin hundirse = true
+LOTE_FAUNA serrabeak derrota no queda elevada por sus extremidades = true
+LOTE_FAUNA serrabeak restaura después de derrota = true
+LOTE_FAUNA uscita Anómalo usa su modelo aprobado = true
+LOTE_FAUNA uscita Anómalo conserva paleta sin cristales genéricos = true
+LOTE_FAUNA uscita conserva identidad y recompensa Anómala = true
+LOTE_FAUNA uscita mantiene el modelo Anómalo en arena = true
+LOTE_FAUNA escarion Anómalo usa su modelo aprobado = true
+LOTE_FAUNA escarion Anómalo conserva paleta sin cristales genéricos = true
+LOTE_FAUNA escarion conserva identidad y recompensa Anómala = true
+LOTE_FAUNA escarion mantiene el modelo Anómalo en arena = true
+LOTE_FAUNA_FINAL true controles=170

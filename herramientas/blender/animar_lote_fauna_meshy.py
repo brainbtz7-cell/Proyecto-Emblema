@@ -98,6 +98,7 @@ def curvas(action):
 
 def preparar(modelo):
     cfg=CONFIG[modelo]
+    referencia=json.loads(pathlib.Path(__file__).with_name('serrabeak_referencia.json').read_text(encoding='utf-8')) if modelo=='serrabeak' else None
     fuente=fuentes/cfg['fuente']
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
@@ -150,22 +151,35 @@ def preparar(modelo):
         m=b.matrix.copy()
         q=actual.rotation_difference(d) @ m.to_quaternion()
         b.matrix=Matrix.LocRotScale(m.translation,q,m.to_scale())
-    def ik(cadena,objetivo):
+    def ik(cadena,objetivo,exacto=False):
         bpy.context.view_layer.update()
         puntos=[pb[n].head.copy() for n in cadena]
         fijo=puntos[0].copy()
         largos=[(rests[b].translation-rests[a].translation).length for a,b in zip(cadena,cadena[1:])]
         total=sum(largos)
         if (objetivo-fijo).length>total-.0002:objetivo=fijo+(objetivo-fijo).normalized()*(total-.0002)
-        for _ in range(10):
-            puntos[-1]=objetivo.copy()
-            for i in range(len(puntos)-2,-1,-1):
-                d=puntos[i]-puntos[i+1]
-                puntos[i]=puntos[i+1]+d.normalized()*largos[i]
-            puntos[0]=fijo
-            for i in range(1,len(puntos)):
-                d=puntos[i]-puntos[i-1]
-                puntos[i]=puntos[i-1]+d.normalized()*largos[i-1]
+        if exacto and len(puntos)==3:
+            # Dos segmentos: resolver el triángulo evita deriva cerca de la extensión.
+            distancia=max(.0001,(objetivo-fijo).length)
+            direccion=(objetivo-fijo).normalized()
+            plano=puntos[1]-fijo
+            plano-=direccion*plano.dot(direccion)
+            if plano.length<1e-6:
+                plano=ejes['frente']-direccion*ejes['frente'].dot(direccion)
+            proyeccion=(largos[0]**2+distancia**2-largos[1]**2)/(2*distancia)
+            altura=math.sqrt(max(0,largos[0]**2-proyeccion**2))
+            puntos[1]=fijo+direccion*proyeccion+plano.normalized()*altura
+            puntos[2]=objetivo.copy()
+        else:
+            for _ in range(10):
+                puntos[-1]=objetivo.copy()
+                for i in range(len(puntos)-2,-1,-1):
+                    d=puntos[i]-puntos[i+1]
+                    puntos[i]=puntos[i+1]+d.normalized()*largos[i]
+                puntos[0]=fijo
+                for i in range(1,len(puntos)):
+                    d=puntos[i]-puntos[i-1]
+                    puntos[i]=puntos[i-1]+d.normalized()*largos[i-1]
         for i in range(len(cadena)-1):apuntar(cadena[i],cadena[i+1],puntos[i+1])
         bpy.context.view_layer.update()
         pie=pb[cadena[-1]]
@@ -195,7 +209,52 @@ def preparar(modelo):
             buenos=transformados[:,3]>.001
             if np.any(buenos):minimo_z=min(minimo_z,float(np.min(transformados[buenos,2]/transformados[buenos,3])))
         return minimo_z
+    def suave(valor):
+        valor=max(0,min(1,valor))
+        return valor*valor*valor*(valor*(valor*6-15)+10)
+    def pulso(t,inicio,subida,sosten,fin):
+        if t<subida:return suave((t-inicio)/max(.0001,subida-inicio))
+        if t<sosten:return 1.
+        return 1-suave((t-sosten)/max(.0001,fin-sosten))
+    def animar_referencia(clip,t):
+        r=referencia
+        if clip=='Reposo':
+            respiracion=math.sin(t*math.tau*r['respiracion_ciclos'])
+            mover_raiz(ejes['arriba']*(h*r['respiracion_altura_relativa']*respiracion))
+            mover_raiz(ejes['lateral']*(h*r['balanceo_relativo']*math.sin(t*math.tau)))
+            girar('Bone_001',ejes['lateral'],r['respiracion_pecho_radianes']*respiracion)
+            girar(cabeza,ejes['lateral'],r['respiracion_cuello_radianes']*respiracion)
+            mirada=sum(pulso(t,m['inicio'],m['subida'],m['sosten'],m['fin'])*m['giro_radianes'] for m in r['miradas'])
+            girar(cabeza,ejes['arriba'],mirada)
+            if cola:girar(cola,ejes['arriba'],-.018*math.sin(t*math.tau))
+            for lado,(hombro,codo,plumas) in enumerate([('019','018','026'),('022','021','028')]):
+                signo=-1 if lado==0 else 1
+                tiempos=r['ajustes_alas'][lado]
+                gesto=pulso(t,*tiempos)*r['ajuste_ala_radianes']
+                secundario=pulso(t-r['retardo_codo_fase'],*tiempos)*r['ajuste_ala_radianes']
+                final=pulso(t-r['retardo_plumas_fase'],*tiempos)*r['ajuste_ala_radianes']
+                girar(nombre(hombro),ejes['arriba'],-signo*gesto)
+                girar(nombre(codo),ejes['lateral'],r['codo_ala_reposo_radianes']+secundario*.5)
+                girar(nombre(plumas),ejes['arriba'],signo*final*.35)
+        else:
+            preparacion=r['ataque_preparacion_fin'];contacto=r['ataque_contacto']
+            carga=pulso(t,0,preparacion,preparacion,contacto)
+            golpe=pulso(t,preparacion,contacto,contacto,1)
+            mover_raiz(ejes['arriba']*(-h*(r['ataque_bajada_relativa']*carga+r['ataque_bajada_golpe_relativa']*golpe)))
+            mover_raiz(ejes['frente']*(h*r['ataque_avance_relativo']*golpe))
+            girar('Bone_001',ejes['lateral'],r['ataque_inclinacion_pecho_radianes']*carga-.035*golpe)
+            girar(cabeza,ejes['lateral'],r['ataque_inclinacion_cuello_radianes']*carga+r['ataque_golpe_cuello_radianes']*golpe)
+            for lado,(hombro,codo,plumas) in enumerate([('019','018','026'),('022','021','028')]):
+                signo=-1 if lado==0 else 1
+                apertura=pulso(t,0,preparacion,preparacion,.95)*r['ataque_apertura_ala_radianes']
+                rezago=pulso(t-.025,0,preparacion,preparacion,.95)*r['ataque_apertura_ala_radianes']
+                girar(nombre(hombro),ejes['arriba'],-signo*apertura)
+                girar(nombre(codo),ejes['lateral'],r['codo_ala_reposo_radianes']+rezago*.6)
+                girar(nombre(plumas),ejes['arriba'],signo*rezago*.3)
+        # Pecho y cuello pueden inclinarse sin arrastrar las cuatro plantas.
+        for c in cadenas:ik(c,origenes[c[-1]],True)
     duraciones={'Reposo':2.4,'Caminar':1.2 if cfg['especie']!=2 else 1.4,'Correr':.72 if cfg['especie']!=2 else .85,'Ataque':.95,'Derrota':1.25}
+    if referencia:duraciones['Reposo']=referencia['reposo_segundos']
     fps=30
     bpy.context.scene.render.fps=fps
     apoyos={}
@@ -204,17 +263,20 @@ def preparar(modelo):
         rig.animation_data_create();rig.animation_data.action=a
         a.use_fake_user=True
         pasos=round(duracion*fps)
-        a.use_frame_range=True;a.frame_start=1;a.frame_end=1+pasos
+        inicio=0 if referencia and clip in ['Reposo','Ataque'] else 1
+        a.use_frame_range=True;a.frame_start=inicio;a.frame_end=inicio+pasos
         minimos=[]
         for f in range(pasos+1):
-            bpy.context.scene.frame_set(f+1)
+            bpy.context.scene.frame_set(f+inicio)
             for b in pb:b.matrix_basis.identity()
             t=f/pasos
             bpy.context.view_layer.update()
             # Las alas descansan plegadas hacia atrás, también al caminar y caer.
             for lado,n in enumerate(cfg.get('alas',[])):
                 girar(nombre(n),ejes['arriba'],(-1 if lado==0 else 1)*.95)
-            if clip=='Derrota':
+            if referencia and clip in ['Reposo','Ataque']:
+                animar_referencia(clip,t)
+            elif clip=='Derrota':
                 q=t*t*(3-2*t)
                 inclinacion=0 if cfg['especie']==2 else .10 if modelo=='serrabeak' else 1.45
                 girar('Bone_000',ejes['frente'],q*inclinacion)
@@ -274,8 +336,8 @@ def preparar(modelo):
             bpy.context.view_layer.update()
             minimos.append(z+ajuste)
             for b in pb:
-                b.keyframe_insert('location',frame=f+1)
-                b.keyframe_insert('rotation_quaternion',frame=f+1)
+                b.keyframe_insert('location',frame=f+inicio)
+                b.keyframe_insert('rotation_quaternion',frame=f+inicio)
         for c in curvas(a):
             for k in c.keyframe_points:k.interpolation='LINEAR'
         apoyos[clip]={'frames':pasos+1,'duracion':pasos/fps,'minimo_apoyo':min(minimos),'maximo_apoyo':max(minimos)}
@@ -311,6 +373,7 @@ def preparar(modelo):
     resto=contenido[20+largo_json:]
     salida.write_bytes(struct.pack('<4sII',b'glTF',2,20+len(datos)+len(resto))+struct.pack('<II',len(datos),0x4e4f534a)+datos+resto)
     informe={'modelo':modelo,'fuente':str(fuente),'sha256_fuente':hashlib.file_digest(fuente.open('rb'),'sha256').hexdigest(),'salida':str(salida.relative_to(repo)),'sha256_salida':hashlib.file_digest(salida.open('rb'),'sha256').hexdigest(),'vertices':sum(len(o.data.vertices) for o in mallas),'huesos':len(rig.data.bones),'reparacion':reparacion,'minimo_blender':list(minimo),'maximo_blender':list(maximo),'escala_juego':escala,'altura_juego':cfg['altura'],'especie':cfg['especie'],'articulaciones':{'Cuerpo':'Bone_000','Cabeza':cabeza,'RasgoCabeza':cabeza,'Cola':cola or 'Bone_000'},'plantas':extremos,'clips':apoyos,'huesos_reposo':[{'nombre':b.name,'padre':b.parent.name if b.parent else None,'cabeza':list(b.head_local),'punta':list(b.tail_local)} for b in rig.data.bones]}
+    if referencia:informe['referencia_visual']=referencia
     (trabajo/(modelo+'.json')).write_text(json.dumps(informe,ensure_ascii=False,indent=2),encoding='utf-8')
     if modelo=='serrabeak':
         if hasattr(bpy.context.preferences.filepaths,'file_preview_type'):bpy.context.preferences.filepaths.file_preview_type='NONE'

@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## 16/12/2026 · Serrabeak guiado por referencia de hipogrifo
+
+Reposo de ocho segundos, observación, respiración y ajustes escalonados de alas. Ataque con preparación de pecho/cuello, apoyo analítico de las cuatro patas y recuperación; parámetros artísticos editables en JSON. Corregida mezcla de acciones congelada al usar seek sin avanzar el reproductor compartido; duración de mezcla exportada. Comparación conserva canales de caminar/correr/derrota y atributos de malla. 20 controles específicos y 170 del lote aprobados, con revisión gráfica autorizada y 16 capturas. [Guía, procedencia, fuente Blender y límites](SERRABEAK_REFERENCIA_20261216.md). Partida habitual intacta, reglas/encuentro conservados, procesos cerrados. Sin generar 3D externo, gasto Meshy, copia del video al repositorio ni publicación remota.
+
 ## 16/12/2026 · Ocho modelos Meshy de fauna y animación básica
 
 Integrados Uscita especial/Anómalo, Escarión normal/especial/Anómalo, Krabchio, Desgarracarnes y Serrabeak. Cinco clips independientes por modelo, reparaciones delanteras de Serrabeak y Krabchio, materiales PBR recibidos en copias 2K. Conexión a exploración/arena/cacerías y apariencia Anómala propia, sin alterar reglas, premios o guardado. Corregido muestreo de plantas ante accesorios rígidos de cacería. 335 controles aprobados, 40 capturas y medición gráfica breve (~33 FPS en RX 580), con autorización y perfiles aislados. [Guía, procedencia y límites](LOTE_FAUNA_MESHY_20261216.md). Animación provisional; variantes propias de Krabchio/Desgarracarnes pendientes. Aviso previo de 75 objetos al cerrar dos cargas y certificados de Windows conservados. Sin gasto Meshy ni publicación remota.

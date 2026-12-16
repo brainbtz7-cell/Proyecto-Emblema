@@ -11,6 +11,8 @@ extends FiguraFauna
 ## Límite de compensación sobre relieve: solo mueve la figura, no su colisión.
 @export var ajuste_maximo:=.25
 @export var region_plantas:=.14
+## Segundos para mezclar el inicio de un ataque o caída con la pose anterior.
+@export_range(0.0,.3,.005) var mezcla_accion:=.04
 var animador: AnimationPlayer
 var apoyo:=preload("res://fauna/apoyo_patas_meshy.gd").new()
 var estado:="reposo"
@@ -45,9 +47,12 @@ func _process(delta: float) -> void:
 	estado="derrota" if _cayendo else "ataque" if accion else "carrera" if _rapidez>umbral_carrera else "caminar" if _rapidez>.1 else "reposo"
 	var clip: StringName=_clip_accion if accion else &"Correr" if estado=="carrera" else &"Caminar" if estado=="caminar" else &"Reposo"
 	if clip!=clip_actual:
-		animador.play(clip,.12 if not accion else .04)
+		animador.play(clip,.12 if not accion else mezcla_accion)
 		clip_actual=clip
-	if accion:animador.seek(_tiempo_accion,true)
+	if accion:
+		# Seek coloca la pose, pero no consume el tiempo de mezcla de la animación anterior.
+		animador.advance(delta)
+		animador.seek(_tiempo_accion,true)
 	else:
 		var referencia:=velocidad_carrera if estado=="carrera" else velocidad_marcha
 		var ritmo:=clampf(_rapidez/maxf(.1,referencia),.2,1.8) if estado!="reposo" else 1.0
@@ -87,7 +92,9 @@ func animar_caida(duracion: float) -> void:
 	_accion.parallel().tween_property(self,"_caida",1.0,maxf(.001,duracion))
 	_process(0)
 	await _accion.finished
-	if is_inside_tree():_process(0)
+	if is_inside_tree():
+		animador.advance(mezcla_accion)
+		_process(0)
 
 func restaurar_pose() -> void:
 	super.restaurar_pose()

@@ -1,0 +1,34 @@
+{
+  "antes": {
+    "clips": {
+      "Ataque": "58a0bd89c86c9c8f349d46ee8f3388e662b50e141373ab241aac846e5c9ef2ff",
+      "Caminar": "d74ca50eec1d1f51147b3a77d29ca39e33133c9108b805578dbafc3e1293930a",
+      "Correr": "150d4f375c83b9d43e7f175e2a4be6013f6d8e057d079606f55bc6e26cf93a07",
+      "Derrota": "2ccc855b912bb94d5d822dd30e9611c274abf1cf26325569da3690d6cc43c4f5",
+      "Reposo": "e9e080ae63baafeeffd7619cf8b06464735f948a71bc0522184869219f30fec5"
+    },
+    "malla": "e24b1cbf021077bbc5be53a02c70f294eadbcc7337092a0dc62cf591e074f6e9",
+    "sha256": "bbc7a2eda6ba1e7471e5c8df240391e68655bf5de1e259b7e81006e06a4864f5"
+  },
+  "despues": {
+    "clips": {
+      "Ataque": "3634fcb317e2b1d152ad6a47dfd1e8cacecbeb61ae2c8d2c90df3c055b6a819c",
+      "Caminar": "d74ca50eec1d1f51147b3a77d29ca39e33133c9108b805578dbafc3e1293930a",
+      "Correr": "150d4f375c83b9d43e7f175e2a4be6013f6d8e057d079606f55bc6e26cf93a07",
+      "Derrota": "2ccc855b912bb94d5d822dd30e9611c274abf1cf26325569da3690d6cc43c4f5",
+      "Reposo": "dfa3c7c4809e883bf59b43f7b36f6a99eb0b356754ea26700bd02937c74a5094"
+    },
+    "malla": "e24b1cbf021077bbc5be53a02c70f294eadbcc7337092a0dc62cf591e074f6e9",
+    "sha256": "85cd55b7d047655b11fa1f0f612f061cc39f760c0d79f81261a61ccac646e4f5"
+  },
+  "conservados": {
+    "Caminar": true,
+    "Correr": true,
+    "Derrota": true
+  },
+  "refinados": {
+    "Reposo": true,
+    "Ataque": true
+  },
+  "malla_identica": true
+}

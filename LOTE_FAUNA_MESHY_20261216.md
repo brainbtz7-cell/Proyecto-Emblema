@@ -1,5 +1,7 @@
 # Ocho modelos de fauna recibidos · 16/12/2026
 
+**Revisión posterior de Serrabeak:** refinados reposo y ataque desde el video del creador y corregida la mezcla de acciones del adaptador compartido. [Estado vigente, parámetros y nueva galería](SERRABEAK_REFERENCIA_20261216.md). Las capturas e informes del lote inferior documentan su integración inicial.
+
 Las copias para el juego están en `fauna/modelos/lote_meshy_20261216`. Sustituyen las figuras de las escenas habituales de exploración, cacerías y combate, incluido Serrabeak. Basta cerrar y volver a ejecutar el juego: no hace falta Nueva partida.
 
 | Fuente del creador en Desktop/Emblema | Vértices | Huesos finales | Altura de referencia |

@@ -1,0 +1,29 @@
+{
+  "referencia": "https://youtu.be/-LZgmrpQN_4",
+  "tramos": {"reposo": "1:15–1:27", "inclinacion": "1:35–1:37", "alas": "3:24–3:31"},
+  "criterio": "Animación original guiada por poses y peso del video; coeficientes provisionales editables. No se extraen animaciones ni modelos del juego de referencia.",
+  "reposo_segundos": 8.0,
+  "respiracion_ciclos": 2,
+  "respiracion_altura_relativa": 0.002,
+  "respiracion_pecho_radianes": 0.006,
+  "respiracion_cuello_radianes": 0.012,
+  "balanceo_relativo": 0.006,
+  "miradas": [
+    {"inicio": 0.10, "subida": 0.23, "sosten": 0.28, "fin": 0.43, "giro_radianes": 0.10},
+    {"inicio": 0.53, "subida": 0.66, "sosten": 0.72, "fin": 0.91, "giro_radianes": -0.075}
+  ],
+  "codo_ala_reposo_radianes": -0.12,
+  "ajuste_ala_radianes": 0.045,
+  "ajustes_alas": [[0.29, 0.35, 0.37, 0.46], [0.73, 0.80, 0.82, 0.94]],
+  "retardo_codo_fase": 0.018,
+  "retardo_plumas_fase": 0.035,
+  "ataque_preparacion_fin": 0.36,
+  "ataque_contacto": 0.68,
+  "ataque_bajada_relativa": 0.018,
+  "ataque_bajada_golpe_relativa": 0.008,
+  "ataque_inclinacion_pecho_radianes": 0.09,
+  "ataque_inclinacion_cuello_radianes": 0.18,
+  "ataque_golpe_cuello_radianes": 0.20,
+  "ataque_avance_relativo": 0.04,
+  "ataque_apertura_ala_radianes": 0.075
+}
