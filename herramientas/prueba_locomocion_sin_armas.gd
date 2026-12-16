@@ -45,6 +45,12 @@ func correr() -> void:
 	var despues := figura.animador.current_animation_position/figura.animador.current_animation_length
 	verificar(absf(wrapf(despues-antes-figura.perfil.desfase_carrera_libre,-.5,.5))<.001,"marcha a carrera conserva fase del paso")
 	for i in 90:paso(7.81,1.0)
+	for lado: String in ["Derecho","Izquierdo"]:
+		verificar(is_equal_approx(figura._cierres_manos[lado],figura.perfil.dedos_relajados_carrera) and figura._cierres_manos[lado]<.5,"carrera curva los dedos suavemente, sin cerrar el puno: "+lado)
+		var muneca := figura.esqueleto.find_bone("Mano"+lado)
+		var giro := figura.esqueleto.get_bone_pose_rotation(muneca)
+		figura._cerrar_dedos(null,.01)
+		verificar(giro.is_equal_approx(figura.esqueleto.get_bone_pose_rotation(muneca)),"relajar los dedos no retuerce la muneca: "+lado)
 	estable = true
 	for i in 24:
 		paso(6.0,.21 if i%2==0 else .19)
@@ -52,6 +58,7 @@ func correr() -> void:
 	verificar(estable,"carrera no alterna cada cuadro alrededor del umbral anterior")
 	for i in 20:paso(5.5,0.0)
 	verificar(figura._clip==figura.perfil.caminar,"soltar carrera vuelve a marcha")
+	verificar(figura._cierres_manos.Derecho<.01 and figura._cierres_manos.Izquierdo<.01,"caminar devuelve las manos libres sin agarre residual")
 	var reloj_antes := figura.animador.current_animation_position
 	paso(5.5)
 	var avance := fposmod(figura.animador.current_animation_position-reloj_antes,figura.animador.current_animation_length)

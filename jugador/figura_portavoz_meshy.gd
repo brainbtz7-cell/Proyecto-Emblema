@@ -316,8 +316,11 @@ func _cerrar_dedos(arma: ArmaDelGuerrero,delta: float) -> void:
 		if tomar and sufijo == "Izquierdo" and arma.id == "whip":tomar = false
 		if tomar and sufijo == "Derecho" and arma.id == "bow":
 			tomar = arma.pose_actual in [ArmaDelGuerrero.Postura.CARGA,ArmaDelGuerrero.Postura.ESTOCADA]
-		var destino := 1.0 if tomar else 0.0
-		_cierres_manos[sufijo] = destino if is_zero_approx(delta) else move_toward(_cierres_manos[sufijo],destino,delta/maxf(.05,perfil.mezcla_dedos))
+		var relajada := arma==null and _en_suelo and not nadando and _clip_forzado.is_empty() and _estado_locomocion=="carrera"
+		var destino := 1.0 if tomar else perfil.dedos_relajados_carrera if relajada else 0.0
+		var libre := arma==null and not _brazos_del_clip
+		var paso := maxf(.01,perfil.dedos_relajados_carrera)/maxf(.05,perfil.mezcla_dedos_libres) if libre else 1.0/maxf(.05,perfil.mezcla_dedos)
+		_cierres_manos[sufijo] = destino if is_zero_approx(delta) else move_toward(_cierres_manos[sufijo],destino,delta*paso)
 		var indice: int = _formas_manos.get(sufijo,-1)
 		if indice >= 0:_malla_manos.set_blend_shape_value(indice,_cierres_manos[sufijo])
 

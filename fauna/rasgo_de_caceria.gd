@@ -10,14 +10,16 @@ func _construir() -> void:
 	if encontrados.is_empty():return
 	var esqueleto := encontrados[0] as Skeleton3D
 	if esqueleto.has_node("RasgoEspecialDeCaceria"):return
-	var hueso := esqueleto.find_bone("Cuerpo")
+	var figura := get_parent() as Node3D
+	var nombre: String = figura.call("nombre_articulacion","Cuerpo") if figura.has_method("nombre_articulacion") else "Cuerpo"
+	var hueso := esqueleto.find_bone(nombre)
 	if hueso<0:return
 	var enlace := BoneAttachment3D.new()
 	enlace.name="RasgoEspecialDeCaceria"
-	enlace.bone_name="Cuerpo"
+	enlace.bone_name=nombre
 	esqueleto.add_child(enlace)
 	var soporte := Node3D.new()
-	soporte.basis=esqueleto.get_bone_global_rest(hueso).basis.orthonormalized().inverse()
+	soporte.basis=esqueleto.get_bone_global_rest(hueso).basis.orthonormalized().inverse()*esqueleto.global_basis.orthonormalized().inverse()*figura.global_basis.orthonormalized()
 	enlace.add_child(soporte)
 	var escala := maxf(.001,esqueleto.global_basis.get_scale().x)
 	soporte.scale=Vector3.ONE/escala
