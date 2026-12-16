@@ -11,6 +11,15 @@ extends Node3D
 @export var ajuste_suelo := .12
 ## Intensidad del gesto de ataque, sin alterar daño o alcance.
 @export var amplitud_golpe := 1.0
+## Sólo reduce el ritmo visual lejos de la cámara; paseo, encuentros y reaparición siguen activos.
+@export var distancia_animacion_completa := 45.0
+@export var intervalo_animacion_lejana := .20
+@export var distancia_animacion_remota := 120.0
+@export var intervalo_animacion_remota := .60
+var _tiempo_pendiente := 0.0
+var _hasta_actualizar := 0.0
+var _intervalo_anterior := -1.0
+var _desfase_visual := 0.0
 var esqueleto: Skeleton3D
 var _huesos: Dictionary[String,int] = {}
 var _reposos: Dictionary[int,Transform3D] = {}
@@ -27,6 +36,7 @@ var _accion: Tween
 var _reaccion: Tween
 
 func _ready() -> void:
+	_desfase_visual=float(posmod(hash(str(get_path())),997))/997.0
 	var encontrados := find_children("*","Skeleton3D",true,false)
 	if encontrados.is_empty():
 		push_error("La figura de fauna necesita su GLB con esqueleto.")
@@ -42,6 +52,27 @@ func animar_movimiento(_delta: float,velocidad: Vector3,maxima: float,_en_suelo:
 
 func _process(delta: float) -> void:
 	if esqueleto == null:return
+	delta=_paso_visual(delta)
+	if delta<0:return
+	_animar_figura(delta)
+
+func _paso_visual(delta: float) -> float:
+	if delta<=0:return delta
+	_tiempo_pendiente+=delta
+	var camara := get_viewport().get_camera_3d()
+	var distancia := global_position.distance_to(camara.global_position) if camara else 0.0
+	var intervalo := intervalo_animacion_remota if distancia>distancia_animacion_remota else intervalo_animacion_lejana if distancia>distancia_animacion_completa else 0.0
+	if intervalo!=_intervalo_anterior:
+		_hasta_actualizar=_desfase_visual*intervalo
+		_intervalo_anterior=intervalo
+	_hasta_actualizar-=delta
+	if intervalo>0 and _hasta_actualizar>0:return -1.0
+	_hasta_actualizar+=intervalo
+	var paso := _tiempo_pendiente
+	_tiempo_pendiente=0.0
+	return paso
+
+func _animar_figura(delta: float) -> void:
 	_tiempo += delta
 	_fase += delta*_rapidez*TAU*.58/maxf(largo_paso,.05)
 	for i: int in _reposos:
@@ -114,6 +145,8 @@ func animar_caida(duracion: float) -> void:
 	await _accion.finished
 
 func restaurar_pose() -> void:
+	_tiempo_pendiente=0.0
+	_intervalo_anterior=-1.0
 	if _accion and _accion.is_valid():_accion.kill()
 	if _reaccion and _reaccion.is_valid():_reaccion.kill()
 	_golpe = 0

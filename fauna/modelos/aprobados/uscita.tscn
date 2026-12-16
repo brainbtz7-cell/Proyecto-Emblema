@@ -8,6 +8,7 @@ largo_paso = 0.3
 reposo = &"deer_idle"
 caminar = &"deer_walk"
 correr = &"deer_run"
+reposo_con_apoyos_neutros = true
 articulaciones = {"Cuerpo":"spine_01","Cabeza":"head_02","RasgoCabeza":"head_03","Cola":"tail_01","ColaPunta":"tail_02"}
 plantas = Array[String](["frontLeg.R_04","frontLeg.L_04","rearFoot.R_01","rearFoot.L_01"])
 [node name="Visual" parent="." instance=ExtResource("visual")]

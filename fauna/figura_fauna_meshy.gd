@@ -15,6 +15,13 @@ extends FiguraFauna
 @export var margen_apoyo := .004
 @export var altura_region_apoyo := .14
 @export var maximo_ajuste_apoyo := .18
+## El galope retargeteado necesita más recorrido vertical que la marcha.
+@export var maximo_ajuste_carrera := .75
+## El idle retargeteado del Uscita levanta ambas pezuñas delanteras. Su postura
+## neutra de enlace sí tiene cuatro apoyos; conserva la animación de cabeza/cola.
+@export var reposo_con_apoyos_neutros := false
+@export var mezcla_apoyo_reposo := .25
+var _peso_apoyo_reposo := 0.0
 var animador: AnimationPlayer
 var clip_actual: StringName = &""
 var estado := "reposo"
@@ -41,9 +48,11 @@ func _ready() -> void:
 	_process(0)
 func _process(delta: float) -> void:
 	if esqueleto==null:return
+	delta=_paso_visual(delta)
+	if delta<0:return
 	visual.position.y = 0.0
 	if animador==null:
-		super._process(delta)
+		super._animar_figura(delta)
 		estado = "caminar" if _rapidez>.1 else "reposo"
 	else:
 		estado = "carrera" if _rapidez>umbral_carrera else "caminar" if _rapidez>.1 else "reposo"
@@ -54,16 +63,30 @@ func _process(delta: float) -> void:
 		var ritmo := clampf(_rapidez/maxf(.1,velocidad_clip_carrera if estado=="carrera" else velocidad_clip_marcha),.2,1.8) if estado!="reposo" else 1.0
 		animador.advance(delta*ritmo)
 		_tiempo += delta
+		var destino_reposo := 1.0 if reposo_con_apoyos_neutros and estado=="reposo" else 0.0
+		_peso_apoyo_reposo=destino_reposo if delta<=0 else move_toward(_peso_apoyo_reposo,destino_reposo,delta/maxf(.01,mezcla_apoyo_reposo))
+		if _peso_apoyo_reposo>.001:
+			for i in esqueleto.get_bone_count():
+				var nombre := str(esqueleto.get_bone_name(i))
+				if nombre.begins_with("head_") or nombre.begins_with("tail_"):continue
+				var neutra := esqueleto.get_bone_rest(i)
+				esqueleto.set_bone_pose_position(i,esqueleto.get_bone_pose_position(i).lerp(neutra.origin,_peso_apoyo_reposo))
+				esqueleto.set_bone_pose_rotation(i,esqueleto.get_bone_pose_rotation(i).slerp(neutra.basis.get_rotation_quaternion(),_peso_apoyo_reposo))
 		_girar("Cabeza",Vector3.RIGHT,.45*_golpe+.10*_impacto-.10*_guardia)
 		_girar("Cuerpo",Vector3.RIGHT,-.07*_carga-.12*_caida)
 		_girar("Cuerpo",Vector3.FORWARD,.45*_caida)
 		_girar("Cola",Vector3.UP,.12*_golpe)
-	if estado!="carrera" and _caida<.01:
+	if _caida<.01:
 		var p := apoyo.punto_mas_bajo()
 		if p.is_finite():
 			var suelo := Suelo.altura_en(self,p.x,p.z)
 			if is_nan(suelo):suelo = global_position.y
-			visual.position.y = clampf((suelo+margen_apoyo-p.y)/maxf(.001,global_basis.y.length()),-maximo_ajuste_apoyo,maximo_ajuste_apoyo)
+			var ajuste := (suelo+margen_apoyo-p.y)/maxf(.001,global_basis.y.length())
+			# El galope fuente baja alguna pezuña bajo el plano. Sólo se eleva;
+			# nunca se baja al animal cuando todas las patas están en fase aérea.
+			if estado=="carrera":ajuste=maxf(0,ajuste)
+			var maximo := maximo_ajuste_carrera if estado=="carrera" else maximo_ajuste_apoyo
+			visual.position.y = clampf(ajuste,-maximo,maximo)
 func restaurar_pose() -> void:
 	super.restaurar_pose()
 	clip_actual = &""

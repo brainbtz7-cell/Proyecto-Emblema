@@ -1,0 +1,85 @@
+{
+	"aventura_normal": {
+		"cuadro_ms": {
+			"maximo": 199.682,
+			"mediana": 191.446,
+			"p95": 198.012
+		},
+		"dibujos": {
+			"maximo": 847.0,
+			"mediana": 845.0,
+			"p95": 847.0
+		},
+		"fisica_ms": {
+			"maximo": 3.536,
+			"mediana": 3.336,
+			"p95": 3.536
+		},
+		"gpu_ms": {
+			"maximo": 14.8719997406006,
+			"mediana": 4.3439998626709,
+			"p95": 4.67799997329712
+		},
+		"primitivas": {
+			"maximo": 3995773.0,
+			"mediana": 3902951.0,
+			"p95": 3995773.0
+		},
+		"proceso_ms": {
+			"maximo": 178.91,
+			"mediana": 175.345,
+			"p95": 178.91
+		},
+		"render_cpu_ms": {
+			"maximo": 1.80299997329712,
+			"mediana": 1.42299997806549,
+			"p95": 1.75300002098084
+		}
+	},
+	"carga_recursos_ms": 7744.954,
+	"construccion_mundo_ms": 17260.251,
+	"equipo": {
+		"criaturas": 41,
+		"gpu": "Radeon RX 580 Series",
+		"metodo": "forward_plus",
+		"nodos": 19855.0,
+		"ventana": "(1280, 720)"
+	},
+	"sin_animacion_fauna": {
+		"cuadro_ms": {
+			"maximo": 42.421,
+			"mediana": 30.136,
+			"p95": 35.331
+		},
+		"dibujos": {
+			"maximo": 845.0,
+			"mediana": 845.0,
+			"p95": 845.0
+		},
+		"fisica_ms": {
+			"maximo": 6.152,
+			"mediana": 6.107,
+			"p95": 6.152
+		},
+		"gpu_ms": {
+			"maximo": 4.65799999237061,
+			"mediana": 4.05800008773804,
+			"p95": 4.46199989318848
+		},
+		"primitivas": {
+			"maximo": 3995773.0,
+			"mediana": 3995773.0,
+			"p95": 3995773.0
+		},
+		"proceso_ms": {
+			"maximo": 175.872,
+			"mediana": 27.988,
+			"p95": 175.872
+		},
+		"render_cpu_ms": {
+			"maximo": 2.40499997138977,
+			"mediana": 1.27400004863739,
+			"p95": 1.65699994564056
+		}
+	}
+}

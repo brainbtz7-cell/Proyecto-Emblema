@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+LOCOMOCION: hombro relajado sin volver a T: Derecho = true
+LOCOMOCION: hombro relajado sin volver a T: Izquierdo = true
+LOCOMOCION: oscilaciones minimas no encienden y apagan la marcha = true
+LOCOMOCION: desplazamiento deliberado activa caminar = true
+LOCOMOCION: marcha a carrera conserva fase del paso = true
+LOCOMOCION: carrera curva los dedos suavemente, sin cerrar el puno: Derecho = true
+LOCOMOCION: relajar los dedos no retuerce la muneca: Derecho = true
+LOCOMOCION: carrera curva los dedos suavemente, sin cerrar el puno: Izquierdo = true
+LOCOMOCION: relajar los dedos no retuerce la muneca: Izquierdo = true
+LOCOMOCION: carrera no alterna cada cuadro alrededor del umbral anterior = true
+LOCOMOCION: soltar carrera vuelve a marcha = true
+LOCOMOCION: caminar devuelve las manos libres sin agarre residual = true
+LOCOMOCION: actualizar el ritmo no reinicia el clip = true
+LOCOMOCION: freno sin saltos bruscos de hombro, codo o muneca; max=5.47417933437225 = true
+LOCOMOCION: giro de un cuarto de vuelta se interpola = true
+LOCOMOCION: longitud de segmentos intacta: AntebrazoDerecho = true
+LOCOMOCION: longitud de segmentos intacta: ManoDerecho = true
+LOCOMOCION: longitud de segmentos intacta: AntebrazoIzquierdo = true
+LOCOMOCION: longitud de segmentos intacta: ManoIzquierdo = true
+LOCOMOCION: nado conserva su presentacion anterior y su reloj = true
+LOCOMOCION: salir del agua recupera reposo libre = true
+LOCOMOCION: equipar arma devuelve el reloj de combate sin velocidad heredada = true
+LOCOMOCION: pared bloquea desplazamiento y animacion de marcha = true
+LOCOMOCION: reposo contra pared con entrada sostenida = true
+LOCOMOCION_FINAL: true · 24 controles

@@ -1,5 +1,7 @@
 # Uscita, Escarión y manos libres · 16/12/2026
 
+**Actualización posterior del mismo día:** revisión visual completada con autorización y correcciones de apoyo/rendimiento. [Resultado, video y límites](REVISION_VISUAL_Y_RENDIMIENTO_20261216.md). El apartado de validación inferior describe el estado de la integración inicial.
+
 Los modelos descargados por el creador sustituyen las figuras anteriores en sus escenas habituales. Se aplican en exploración, encuentros y ejemplares especiales de las cacerías, sin cambiar estadísticas, premios, temporizadores de reaparición ni colisiones. No hace falta empezar otra partida: cerrar y volver a ejecutar el juego.
 
 ## Archivos recibidos

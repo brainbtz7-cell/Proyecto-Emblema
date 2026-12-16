@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+REPOSO_CUATRO_APOYOS uscita maximo_m=0.00447364198044 correcto=true
+APOYO_REDUCIDO uscita error_max_m=0.00219709263183 suelo_min_m=0.001802892657 correcto=true
+APOYO_CACHE uscita reutiliza_datos_sin_compartir_esqueleto=true
+RITMO_DISTANCIA uscita espera_lejos=true recupera_tiempo_al_acercarse=true
+APOYO_REDUCIDO escarion error_max_m=0.00164594803937 suelo_min_m=0.00235405261628 correcto=true
+APOYO_CACHE escarion reutiliza_datos_sin_compartir_esqueleto=true
+RITMO_DISTANCIA escarion espera_lejos=true recupera_tiempo_al_acercarse=true
+OTRA_FAUNA krabchio marcha_y_articulaciones_validas=true
+OTRA_FAUNA desgarracarnes marcha_y_articulaciones_validas=true
+APOYO_REDUCIDO_FINAL: true

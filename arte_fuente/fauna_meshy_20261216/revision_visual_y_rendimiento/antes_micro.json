@@ -1,0 +1,32 @@
+{
+	"escarion": {
+		"animacion_ms": {
+			"maximo": 4.994,
+			"mediana": 4.345,
+			"p95": 4.801
+		},
+		"carga_ms": 372.074,
+		"muestras_planta": 1941,
+		"preparar_ms": 95.554,
+		"solo_apoyo_ms": {
+			"maximo": 4.576,
+			"mediana": 4.218,
+			"p95": 4.516
+		}
+	},
+	"uscita": {
+		"animacion_ms": {
+			"maximo": 4.013,
+			"mediana": 3.61,
+			"p95": 3.975
+		},
+		"carga_ms": 325.851,
+		"muestras_planta": 1769,
+		"preparar_ms": 59.909,
+		"solo_apoyo_ms": {
+			"maximo": 3.925,
+			"mediana": 3.632,
+			"p95": 3.901
+		}
+	}
+}

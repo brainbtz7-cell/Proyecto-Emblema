@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-16",
+  "autorizacion_grafica": "Expresa en este turno; perfil temporal, partida habitual intacta.",
+  "video": {
+    "ruta": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Revision_Visual_Fauna_y_Manos_20261216.mp4",
+    "sha256": "f2df93da63f9762d7bf887aa5e93aeeeadf1a459038fbcb93d8b368f1cfdc2e7",
+    "segundos": 19.2,
+    "fps_grabacion": 30,
+    "resolucion": [
+      1280,
+      720
+    ],
+    "sin_audio": true,
+    "no_es_medicion_de_rendimiento": true
+  },
+  "campos_ajustables": [
+    "distancia_animacion_completa",
+    "intervalo_animacion_lejana",
+    "distancia_animacion_remota",
+    "intervalo_animacion_remota",
+    "reposo_con_apoyos_neutros",
+    "mezcla_apoyo_reposo",
+    "maximo_ajuste_carrera"
+  ],
+  "fuentes_3d_sin_cambios": true,
+  "limites": [
+    "Pruebas breves de llegada y marcha, no todo el Acto 1.",
+    "Escarion conserva movimientos provisionales.",
+    "Carga inicial completa del mundo pendiente de optimizacion.",
+    "La referencia inicial contiene tres errores del montaje del banco; corregido con el cambio normal de escena."
+  ]
+}
