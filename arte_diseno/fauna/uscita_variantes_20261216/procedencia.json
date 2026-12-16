@@ -1,0 +1,24 @@
+{
+  "estado": "propuesta_pendiente_de_revision",
+  "fecha": "2026-12-16",
+  "herramienta": "image_gen integrada",
+  "archivo": "lamina_v1.png",
+  "ancho": 1536,
+  "alto": 1024,
+  "sha256": "c92b2602e7fc3bc86bb6e9f77d2256a56f264016a2ec24b4e0fa115e9abd3375",
+  "origen": "C:/Users/Emi/.codex/generated_images/01a103f5-d2c2-7ef0-99d7-90ce65e68e03/exec-28b5ed25-b6c9-47f8-bc56-57ca68415035.png",
+  "prompt": "prompt_v1.txt",
+  "referencias": [
+    {
+      "ruta": "arte_diseno/fauna/vistas_meshy_20261215/fuentes/uscita.png",
+      "sha256": "aba6b170d0d6b3855f9251c3430a73a1a7d6684f602e3123b48207a8fdbbafc7"
+    },
+    {
+      "ruta": "arte_diseno/fauna/vistas_meshy_20261215/vistas/uscita/02_izquierda.png",
+      "sha256": "d8fe3706a945f68b4d315e1e14aa8891354eef35295e4d7f9c4cbf5b92ddda2c"
+    }
+  ],
+  "meshy_creditos": 0,
+  "vistas_para_meshy_preparadas": false,
+  "juego_modificado": false
+}
