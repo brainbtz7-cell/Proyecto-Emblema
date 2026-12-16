@@ -185,24 +185,28 @@ def preparar(modelo):
         pie=pb[cadena[-1]]
         pie.matrix=Matrix.LocRotScale(pie.matrix.translation,rests[pie.name].to_quaternion(),Vector((1,1,1)))
     # Muestras de piel, vectorizadas fuera del motor, para mantener los apoyos sobre el plano.
-    muestras={False:[],True:[]}
+    muestras={False:[],True:[],'exportadas':[]}
     for obj in mallas:
         pos=np.array([v.co[:] for v in obj.data.vertices],dtype=np.float64)
-        for todos in [False,True]:
-            ids=np.arange(len(pos)) if todos else np.flatnonzero(pos[:,2]<minimo.z+h*.12)
+        for todos in [False,True,'exportadas']:
+            ids=np.arange(len(pos)) if todos is True else np.flatnonzero(pos[:,2]<minimo.z+h*.12)
             coords=np.concatenate([pos[ids],np.ones((len(ids),1))],axis=1)
             grupos={}
             for j,idx in enumerate(ids):
-                for g in obj.data.vertices[int(idx)].groups:
-                    n=obj.vertex_groups[g.group].name
-                    if n in rests and g.weight>0:grupos.setdefault(n,[]).append((j,g.weight))
+                influencias=[(obj.vertex_groups[g.group].name,g.weight) for g in obj.data.vertices[int(idx)].groups if obj.vertex_groups[g.group].name in rests and g.weight>0]
+                if todos=='exportadas':
+                    # Medir la misma piel de cuatro influencias que recibe Godot.
+                    influencias=sorted(influencias,key=lambda p:-p[1])[:4]
+                    total=sum(p[1] for p in influencias)
+                    influencias=[(n,p/total) for n,p in influencias] if total>0 else []
+                for n,peso in influencias:grupos.setdefault(n,[]).append((j,peso))
             grupos={n:(np.array([v[0] for v in valores]),np.array([v[1] for v in valores])) for n,valores in grupos.items()}
             muestras[todos].append((coords,grupos))
-    def puntos_de_piel(todos=False):
+    def puntos_de_piel(todos=False,exportadas=False):
         bpy.context.view_layer.update()
         minimo_z=1e6
         matrices={n:np.array(pb[n].matrix @ rests[n].inverted(),dtype=np.float64) for n in rests}
-        for coords,grupos in muestras[todos]:
+        for coords,grupos in muestras['exportadas' if exportadas else todos]:
             transformados=np.zeros((len(coords),4),dtype=np.float64)
             for n,(ix,ws) in grupos.items():
                 transformados[ix]+=(coords[ix] @ matrices[n].T)*ws[:,None]
@@ -328,7 +332,7 @@ def preparar(modelo):
                     # El reposo respira en el tronco; las cuatro plantas permanecen en su lugar.
                     for c in cadenas:ik(c,origenes[c[-1]])
             bpy.context.view_layer.update()
-            z=puntos_de_piel(clip=='Derrota')
+            z=puntos_de_piel(clip=='Derrota',referencia is not None and clip in ['Reposo','Ataque'])
             ajuste=minimo.z+.004-z
             # En carrera no bajar al animal cuando existe una pequeña fase aérea.
             if clip=='Correr':ajuste=max(0,ajuste)

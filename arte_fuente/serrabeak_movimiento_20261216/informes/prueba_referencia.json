@@ -1,0 +1,32 @@
+{
+	"controles": 23,
+	"fallos": 0,
+	"muestras": {
+		"Ataque": {
+			"bajada_pico": 0.428265810012817,
+			"deriva_horizontal": 0.0104989735409617,
+			"deriva_pies": 0.0357189476490021,
+			"giro_ala": 0.279859483242035,
+			"giro_cabeza": 0.479738086462021,
+			"maximo": 0.00400001369416714,
+			"mayor_ajuste": 0.0208215415477753,
+			"minimo": 0.00399998622015119,
+			"minimo_sin_apoyo": -0.0168215418234468,
+			"recorrido_vertical": 0.0357189476490021,
+			"salto_maximo": 0.0489305630326271
+		},
+		"Reposo": {
+			"bajada_pico": 0.00953578948974609,
+			"deriva_horizontal": 0.00716961082071066,
+			"deriva_pies": 0.00963376369327307,
+			"giro_ala": 0.159517928957939,
+			"giro_cabeza": 0.240106552839279,
+			"maximo": 0.00400001462548971,
+			"mayor_ajuste": 0.00641958182677627,
+			"minimo": 0.00399998622015119,
+			"minimo_sin_apoyo": 0.00707085919566453,
+			"recorrido_vertical": 0.00952735543251038,
+			"salto_maximo": 0.00717625487595797
+		}
+	}
+}

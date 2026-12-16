@@ -20,6 +20,38 @@ func _process(delta: float) -> bool:
 func foto(nombre: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(salida.path_join(nombre+".png"))
+func presentar_video_serrabeak() -> void:
+	velocidad=0
+	objetivo.restaurar_pose()
+	rotulo.text="Serrabeak · reposo, miradas y ajuste de alas"
+	await create_timer(8.2).timeout
+	await foto("video_reposo")
+	offset=Vector3(9.5,2.5,-.5)
+	rotulo.text="Serrabeak · ataque completo · perfil"
+	await create_timer(.4).timeout
+	objetivo.preparar_golpe(.65,.45,.8,1)
+	await create_timer(.62).timeout
+	await foto("video_preparacion")
+	await create_timer(.48).timeout
+	await foto("video_contacto")
+	await create_timer(1.1).timeout
+	rotulo.text="Repeticion lenta · preparacion, golpe y recuperacion"
+	objetivo.preparar_golpe(.975,.675,1.2,1)
+	await create_timer(3.1).timeout
+	offset=Vector3(7.2,3.5,-7.5)
+	velocidad=1.5
+	rotulo.text="Serrabeak · caminar"
+	await create_timer(2.8).timeout
+	velocidad=4
+	rotulo.text="Serrabeak · correr"
+	await create_timer(2.2).timeout
+	velocidad=0
+	objetivo.animar_movimiento(0,Vector3.ZERO,1.5,true)
+	await create_timer(.3).timeout
+	rotulo.text="Serrabeak · derrota"
+	await objetivo.animar_caida(1.25)
+	await create_timer(1).timeout
+	await foto("video_derrota")
 func revisar_referencia_serrabeak() -> void:
 	velocidad=0
 	objetivo.restaurar_pose()
@@ -117,6 +149,12 @@ func correr() -> void:
 		offset=Vector3(3,1.4,-3.8)
 		if id=="desgarracarnes":altura=.85;offset=Vector3(4,1.7,-4)
 		if id=="serrabeak":altura=1.9;offset=Vector3(7.2,3.5,-7.5)
+		if id=="serrabeak" and OS.get_cmdline_user_args().has("video"):
+			await presentar_video_serrabeak()
+			objetivo.queue_free()
+			objetivo=null
+			await process_frame
+			continue
 		if id=="serrabeak" and OS.get_cmdline_user_args().has("referencia"):await revisar_referencia_serrabeak()
 		for paso: Dictionary in [{"id":"reposo","v":0.0},{"id":"caminar","v":1.5},{"id":"correr","v":4.0}]:
 			velocidad=paso.v

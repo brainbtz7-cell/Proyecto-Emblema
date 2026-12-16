@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-16",
+  "modelo_sha256": "10808cdffea3d6b2a0c3a3b93876f50053bd7098d549cf32abf0cdc24523f70e",
+  "fuente_sha256": "6f2cc9abbed76616c327f7de8f53297c2f27293ccd85ca690223709325333b88",
+  "video_sha256": "9b02de7a111485fca7054af34f43584f885f46f8ca797ac30b1f6cc9a441d386",
+  "video": {
+    "duration_seconds": 21.633333333333333,
+    "width": 1280,
+    "height": 720,
+    "source_fps": 30,
+    "has_audio": false
+  },
+  "captura": "Godot 4.7.2 MovieWriter, 30 FPS fijos; perfil aislado; no mide rendimiento",
+  "conversion": "Blender 5.2.2 VSE, H264, Standard, dos hilos; tres cuadros de arranque retirados",
+  "referencia": "https://youtu.be/-LZgmrpQN_4",
+  "valores": "herramientas/blender/serrabeak_referencia.json",
+  "observacion": "Amplitudes aumentadas tras devolucion del creador; apoyo dinamico del juego incluido en las pruebas"
+}

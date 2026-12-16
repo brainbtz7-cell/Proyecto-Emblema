@@ -1,5 +1,7 @@
 # Serrabeak · gestos guiados por la referencia
 
+**Revisión tras la devolución del creador:** las poses de la primera versión se parecían demasiado. Se ampliaron miradas, reajustes de alas e inclinación del ataque. Ahora el pico baja unos 43 cm durante la preparación; el ataque también abre las alas de forma más marcada. [MP4 y capturas vigentes](arte_fuente/serrabeak_movimiento_20261216/galeria.html). Los informes y capturas de `serrabeak_referencia_20261216` son el antecedente de menor amplitud.
+
 Se refinan `Reposo` y `Ataque` en el modelo habitual de Serrabeak, conectado al encuentro de la cumbre. Basta reiniciar y continuar la partida. Las animaciones de caminar, correr y derrota conservan sus datos anteriores; también la malla, pesos, escala, materiales, cuarenta huesos y cuatro patas del rig corregido.
 
 ## Referencia aplicada
@@ -28,10 +30,12 @@ La revisión detectó además un problema en el adaptador compartido del lote: c
 
 ## Verificación y entrega
 
-Las capturas, el archivo Blender, los informes y la comparación quedan en `arte_fuente/serrabeak_referencia_20261216`. Se usan perfiles temporales y el permiso gráfico/pesado ya concedido para la revisión de esta fauna. La resolución del video permite estudiar poses y peso; el resultado sigue siendo una adaptación artística provisional.
+El MP4, cuatro capturas, el archivo Blender, los informes y la comparación vigentes quedan en `arte_fuente/serrabeak_movimiento_20261216`. Se usan perfiles temporales y el permiso gráfico/pesado ya concedido para la revisión de esta fauna. La resolución del video de referencia permite estudiar poses y peso; el resultado sigue siendo una adaptación artística provisional.
 
-Pasaron 20 comprobaciones específicas y las 170 del lote. Se muestrean los ciclos completos a 60 muestras por segundo, midiendo continuidad, gesto de cuello/alas, cuatro apoyos, suelo y recuperación. El deslizamiento horizontal máximo medido es de 5,8 mm en reposo y 2,1 mm en ataque; las plantas quedan entre 4,6 y 10,6 mm del plano durante el ataque. El hueso del tobillo puede subir o bajar ligeramente al cargar peso: se mide separado del deslizamiento y de la piel de la planta.
+Pasaron 23 comprobaciones específicas y las 170 del lote. Se muestrean los ciclos completos a 60 muestras por segundo, midiendo continuidad, gesto de cuello/alas, cuatro apoyos, suelo y recuperación. Se exige que la preparación baje el pico más de 35 cm para diferenciarla del reposo. El deslizamiento horizontal máximo medido es de 7,2 mm en reposo y 10,5 mm en ataque; con el apoyo dinámico existente las plantas quedan a 4 mm del plano. El hueso del tobillo puede subir o bajar ligeramente al cargar peso: se mide separado del deslizamiento y de la piel de la planta.
+
+La prueba recorre el adaptador de reproducción real, incluida su compensación sobre el terreno: la interpolación del clip aislado puede introducir una pequeña variación de altura que ese sistema corrige (máximo 2,1 cm en esta secuencia). El generador mide además las cuatro influencias normalizadas que se exportan. La comparación conserva la malla y los datos de caminar/correr/derrota.
 
 La comparación de datos de los GLB confirma que solo cambian `Reposo` y `Ataque`; los canales de `Caminar`, `Correr`, `Derrota` y los atributos de la malla son idénticos. El aviso del almacén de certificados de Windows persiste; no corresponde a un error de script.
 
-[Galería de poses y fases del ataque](arte_fuente/serrabeak_referencia_20261216/galeria.html).
+[Video y capturas vigentes](arte_fuente/serrabeak_movimiento_20261216/galeria.html). MP4 silencioso de 21,6 s, 1280 × 720 a 30 FPS, generado con tiempo fijo: no mide FPS reales. Reposo al inicio; ataque de perfil desde aproximadamente 0:09, repetición lenta explícita, caminar, correr y derrota. Se retiraron tres cuadros de encuadre inicial. La repetición lenta es solo de la demostración; el combate conserva sus propios tiempos. Copia de entrega: `Codex/Entregas/Serrabeak_Movimientos_20261216.mp4`.

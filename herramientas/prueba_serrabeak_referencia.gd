@@ -22,9 +22,16 @@ func correr() -> void:
 		figura.visual.position.y=0
 		figura.animador.play(clip,0)
 		figura.animador.seek(0,true)
+		figura.clip_actual=clip
+		figura._clip_accion=clip
+		figura._tiempo_accion=0
+		figura._process(0)
 		var largo: float=figura.animador.get_animation(clip).length
 		var cabeza:=e.find_bone("Bone_025")
-		var ala:=e.find_bone("Bone_018")
+		var ala:=e.find_bone("Bone_019")
+		var pico:=e.find_bone("Bone_023")
+		var altura_pico:=e.to_global(e.get_bone_global_pose(pico).origin).y
+		var bajada_pico:=0.0
 		var cabeza_inicial:=e.get_bone_pose_rotation(cabeza)
 		var ala_inicial:=e.get_bone_pose_rotation(ala)
 		var cabeza_anterior:=cabeza_inicial
@@ -38,14 +45,18 @@ func correr() -> void:
 		var mayor_vertical:=0.0
 		var minimo:=INF
 		var maximo:=-INF
+		var minimo_sin_apoyo:=INF
+		var mayor_ajuste:=0.0
 		var pasos:=int(ceil(largo*60))
 		for i in pasos+1:
-			figura.animador.seek(largo*i/pasos,true)
+			figura._tiempo_accion=largo*i/pasos
+			figura._process(0)
 			var rotacion:=e.get_bone_pose_rotation(cabeza)
 			mayor_cabeza=maxf(mayor_cabeza,cabeza_inicial.angle_to(rotacion))
 			mayor_ala=maxf(mayor_ala,ala_inicial.angle_to(e.get_bone_pose_rotation(ala)))
 			mayor_salto=maxf(mayor_salto,cabeza_anterior.angle_to(rotacion))
 			cabeza_anterior=rotacion
+			bajada_pico=maxf(bajada_pico,altura_pico-e.to_global(e.get_bone_global_pose(pico).origin).y)
 			for p in plantas.size():
 				var desplazamiento:=e.to_global(e.get_bone_global_pose(plantas[p]).origin)-pies_iniciales[p]
 				mayor_deriva=maxf(mayor_deriva,desplazamiento.length())
@@ -54,14 +65,19 @@ func correr() -> void:
 			var apoyo: Vector3=figura.apoyo.punto_mas_bajo()
 			minimo=minf(minimo,apoyo.y)
 			maximo=maxf(maximo,apoyo.y)
-		verificar(mayor_cabeza>.06,str(clip)+" cuello articulado y visible")
-		verificar(mayor_ala>.01,str(clip)+" alas acompañan el gesto")
+			var correccion: float=figura.visual.position.y*figura.global_basis.y.length()
+			minimo_sin_apoyo=minf(minimo_sin_apoyo,apoyo.y-correccion)
+			mayor_ajuste=maxf(mayor_ajuste,absf(correccion))
+		verificar(mayor_cabeza>(.35 if clip==&"Ataque" else .16),str(clip)+" cuello articulado y visible")
+		verificar(mayor_ala>.08,str(clip)+" alas acompañan el gesto")
 		verificar(mayor_salto<.08,str(clip)+" cuello sin saltos bruscos")
 		# El tobillo puede flexionar al cargar peso; la planta no debe deslizarse en el plano.
 		verificar(mayor_horizontal<.015 and mayor_vertical<.04,str(clip)+" cuatro patas sin arrastre")
 		verificar(minimo>-.015 and maximo<.045,str(clip)+" plantas sobre el suelo")
+		verificar(mayor_ajuste<.05,str(clip)+" apoyo del controlador solo corrige unos centimetros")
 		verificar(cabeza_inicial.angle_to(e.get_bone_pose_rotation(cabeza))<.001,str(clip)+" cuello vuelve al reposo inicial")
-		resultados[str(clip)]={"giro_cabeza":mayor_cabeza,"giro_ala":mayor_ala,"salto_maximo":mayor_salto,"deriva_pies":mayor_deriva,"deriva_horizontal":mayor_horizontal,"recorrido_vertical":mayor_vertical,"minimo":minimo,"maximo":maximo}
+		if clip==&"Ataque":verificar(bajada_pico>.35,"preparacion se diferencia de reposo: pico baja mas de 35 cm")
+		resultados[str(clip)]={"giro_cabeza":mayor_cabeza,"giro_ala":mayor_ala,"bajada_pico":bajada_pico,"salto_maximo":mayor_salto,"deriva_pies":mayor_deriva,"deriva_horizontal":mayor_horizontal,"recorrido_vertical":mayor_vertical,"minimo":minimo,"maximo":maximo,"minimo_sin_apoyo":minimo_sin_apoyo,"mayor_ajuste":mayor_ajuste}
 	verificar(figura.transform==origen,"gestos no desplazan al controlador")
 	figura.restaurar_pose()
 	figura.set_process(true)

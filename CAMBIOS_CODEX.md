@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## 16/12/2026 · Serrabeak: amplitudes visibles y grabación
+
+Ampliadas miradas, reajustes de alas y ataque tras comentario de poses demasiado similares. Preparación baja el pico ~43 cm; parámetros editables. Muestreo del generador contempla las cuatro influencias exportadas; prueba recorre el adaptador con apoyo dinámico y registra por separado el clip sin compensación. 23 controles específicos y 170 de regresión aprobados. MovieWriter de Godot y conversión H264 en Blender: video silencioso de 21,6 s/720p/30 FPS con ataque de perfil y repetición lenta, cuatro capturas y fuente Blender. [Entrega](arte_fuente/serrabeak_movimiento_20261216/galeria.html), [guía vigente](SERRABEAK_REFERENCIA_20261216.md). Tres cuadros de arranque retirados. Malla y datos de caminar/correr/derrota conservados, perfil habitual intacto, procesos cerrados. Arte provisional pendiente de valoración; sin créditos ni publicación remota.
+
 ## 16/12/2026 · Serrabeak guiado por referencia de hipogrifo
 
 Reposo de ocho segundos, observación, respiración y ajustes escalonados de alas. Ataque con preparación de pecho/cuello, apoyo analítico de las cuatro patas y recuperación; parámetros artísticos editables en JSON. Corregida mezcla de acciones congelada al usar seek sin avanzar el reproductor compartido; duración de mezcla exportada. Comparación conserva canales de caminar/correr/derrota y atributos de malla. 20 controles específicos y 170 del lote aprobados, con revisión gráfica autorizada y 16 capturas. [Guía, procedencia, fuente Blender y límites](SERRABEAK_REFERENCIA_20261216.md). Partida habitual intacta, reglas/encuentro conservados, procesos cerrados. Sin generar 3D externo, gasto Meshy, copia del video al repositorio ni publicación remota.
