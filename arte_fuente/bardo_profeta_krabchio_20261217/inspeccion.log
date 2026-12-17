@@ -1,0 +1,22 @@
+FBX version: 7400
+INSPECCION bardo tamano [0.8239041566848755, 0.4831264019012451, 1.899999976158142] huesos 74 acciones [('SmartRigArmature|Arise|BaseLayer', [1.0, 111.0]), ('SmartRigArmature|Backflip_inplace|BaseLayer', [1.0, 129.0]), ('SmartRigArmature|Bass_Beats|BaseLayer', [1.0, 371.0]), ('SmartRigArmature|Big_Wave_Hello|BaseLayer', [1.0, 321.0]), ('SmartRigArmature|Casual_Walk|BaseLayer', [1.0, 251.0]), ('SmartRigArmature|Chair_Sit_Idle_M|BaseLayer', [1.0, 641.0]), ('SmartRigArmature|Idle_03|BaseLayer', [1.0, 257.0]), ('SmartRigArmature|Jazz_Hands_inplace|BaseLayer', [1.0, 165.0]), ('SmartRigArmature|Joyful_Dance_with_Hand_Sway|BaseLayer', [1.0, 393.0]), ('SmartRigArmature|Playing_lute___Sitting|BaseLayer', [1.0, 179.0]), ('SmartRigArmature|Playing_lute___Standing_still|BaseLayer', [1.0, 179.0]), ('SmartRigArmature|Running|BaseLayer', [1.0, 39.0]), ('SmartRigArmature|Walking|BaseLayer', [1.0, 63.0])]
+FBX version: 7400
+INSPECCION profeta tamano [0.9492776393890381, 0.5171973705291748, 1.899999976158142] huesos 40 acciones [('SmartRigArmature|Idle_3|BaseLayer', [1.0, 599.0]), ('SmartRigArmature|Idle_5|BaseLayer', [1.0, 111.0]), ('SmartRigArmature|Laugh|BaseLayer', [1.0, 179.0]), ('SmartRigArmature|mage_soell_cast_3|BaseLayer', [1.0, 201.0]), ('SmartRigArmature|Punch_Combo|BaseLayer', [1.0, 149.0]), ('SmartRigArmature|Right_Jab_from_Guard|BaseLayer', [1.0, 121.0]), ('SmartRigArmature|Running|BaseLayer', [1.0, 39.0]), ('SmartRigArmature|Walking|BaseLayer', [1.0, 63.0])]
+11:11:01 | INFO: Data are loaded, start creating Blender stuff
+11:11:01 | INFO: Blender create Mesh node Mesh_0
+11:11:02 | INFO: glTF import finished in 0.97s
+INSPECCION krabchio tamano [4.077121257781982, 3.567774772644043, 1.899999976158142] huesos 40 acciones []
+11:11:02 | INFO: Data are loaded, start creating Blender stuff
+11:11:02 | INFO: Blender create Mesh node Mesh_0
+11:11:03 | INFO: glTF import finished in 0.78s
+INSPECCION krabchio_especial tamano [3.664425849914551, 2.9081668853759766, 1.9000003337860107] huesos 46 acciones []
+11:11:03 | INFO: Data are loaded, start creating Blender stuff
+11:11:03 | INFO: Blender create Mesh node Mesh_0
+11:11:04 | INFO: glTF import finished in 0.79s
+INSPECCION krabchio_anomalo tamano [3.4982292652130127, 2.6613497734069824, 1.8999996185302734] huesos 68 acciones []
+FBX version: 7400
+INSPECCION laud tamano [0.7231237888336182, 0.5238003730773926, 1.9026602506637573] huesos 0 acciones []
+INSPECCION_BPK_FINAL 6
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

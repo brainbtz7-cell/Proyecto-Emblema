@@ -99,7 +99,7 @@ func correr() -> void:
 	jugador.teletransportar(bardo.global_position+Vector3(0,.1,2.5))
 	await fisica(15)
 	var figura := apariciones._musical as FiguraHabitante
-	comprobar(figura.esqueleto.get_bone_count()==24,"copia con laúd independiente y dos apoyos de manos")
+	comprobar(figura.esqueleto.get_bone_count()>=70 and figura.get("enlace_instrumento")!=null,"rig recibido con dedos y laúd separado")
 	var finitas := true
 	for i in figura.esqueleto.get_bone_count():finitas = finitas and figura.esqueleto.get_bone_global_pose(i).is_finite()
 	comprobar(finitas,"pose musical finita")
@@ -107,7 +107,6 @@ func correr() -> void:
 	for sufijo: String in ["Derecho","Izquierdo"]:
 		var mano := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("Mano"+sufijo)).origin
 		var apoyo := figura.esqueleto.get_bone_global_pose(figura.esqueleto.find_bone("ApoyoMano"+sufijo)).origin
-		if sufijo == "Izquierdo":apoyo = figura.esqueleto.to_local(figura.esqueleto.to_global(apoyo)+figura.global_basis*figura.get("ajuste_mano_izquierda"))
 		print("MANO_MUSICAL ",sufijo," distancia=",mano.distance_to(apoyo))
 		comprobar(mano.distance_to(apoyo)<.09,"mano en el instrumento: "+sufijo)
 	comprobar(apariciones._voz.stream.get_length()>10 and apariciones._voz.stream.loop_mode==1,"frase musical original en bucle")

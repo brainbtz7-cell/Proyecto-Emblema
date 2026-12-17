@@ -125,7 +125,7 @@ def preparar(modelo):
     escala=cfg['altura']/h
     patas=[[nombre(n) for n in p] for p in cfg['patas']]
     # No animar la conexión lateral inicial si la cadena tiene cuatro o más huesos.
-    cadenas=[p[1:] if len(p)>3 else p for p in patas]
+    cadenas=[p if cfg.get('usar_cadena_completa',False) else p[1:] if len(p)>3 else p for p in patas]
     rests={b.name:b.matrix_local.copy() for b in rig.data.bones}
     pb=rig.pose.bones
     for p in pb:p.rotation_mode='QUATERNION'
@@ -355,7 +355,7 @@ def preparar(modelo):
                 if clip in ['Caminar','Correr']:
                     carrera=clip=='Correr'
                     duty=.48 if carrera else .64
-                    paso=h*(.28 if carrera else .18)
+                    paso=h*cfg.get('paso_carrera_relativo' if carrera else 'paso_marcha_relativo',.28 if carrera else .18)
                     levantar=h*(.07 if carrera else .035)
                     for i,c in enumerate(cadenas):
                         fase=(t+(.0 if i in [0,3] else .5))%1
@@ -445,4 +445,5 @@ def preparar(modelo):
         bpy.ops.wm.save_as_mainfile(filepath=str(trabajo/'serrabeak_rig_corregido.blend'))
     print('MODELO_PREPARADO',modelo,len(rig.data.bones),salida.stat().st_size,flush=True)
 
-for modelo in op.get('modelos',','.join(CONFIG)).split(','):preparar(modelo)
+if __name__=='__main__':
+    for modelo in op.get('modelos',','.join(CONFIG)).split(','):preparar(modelo)

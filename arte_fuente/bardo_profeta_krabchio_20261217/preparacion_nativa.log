@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+BPK_ESCENA_PREPARADA bardo
+BPK_ESCENA_PREPARADA profeta
+BPK_ESCENA_PREPARADA laud
+BPK_ESCENA_PREPARADA krabchio
+BPK_ESCENA_PREPARADA krabchio_especial
+BPK_ESCENA_PREPARADA krabchio_anomalo
+BPK_PREPARACION_FINAL 6

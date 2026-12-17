@@ -1,0 +1,53 @@
+10:58:03 | INFO: Data are loaded, start creating Blender stuff
+10:58:03 | INFO: Blender create Mesh node Mesh_0
+10:58:04 | INFO: glTF import finished in 0.97s
+CLIP_PREPARADO krabchio Reposo
+CLIP_PREPARADO krabchio Caminar
+CLIP_PREPARADO krabchio Correr
+CLIP_PREPARADO krabchio Ataque
+CLIP_PREPARADO krabchio Derrota
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:58:20 | INFO: Starting glTF 2.0 export
+10:58:20 | INFO: Extracting primitive: Mesh_0
+10:58:21 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:58:21 | INFO: Primitives created: 1
+10:58:21 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+10:58:23 | INFO: Finished glTF 2.0 export in 3.2618749141693115 s
+
+MODELO_PREPARADO krabchio 46 20732808
+10:58:25 | INFO: Data are loaded, start creating Blender stuff
+10:58:25 | INFO: Blender create Mesh node Mesh_0
+10:58:26 | INFO: glTF import finished in 0.80s
+CLIP_PREPARADO krabchio_especial Reposo
+CLIP_PREPARADO krabchio_especial Caminar
+CLIP_PREPARADO krabchio_especial Correr
+CLIP_PREPARADO krabchio_especial Ataque
+CLIP_PREPARADO krabchio_especial Derrota
+10:58:39 | INFO: Starting glTF 2.0 export
+10:58:39 | INFO: Extracting primitive: Mesh_0
+10:58:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:58:39 | INFO: Primitives created: 1
+10:58:42 | INFO: Finished glTF 2.0 export in 2.9746532440185547 s
+
+MODELO_PREPARADO krabchio_especial 46 21239256
+10:58:43 | INFO: Data are loaded, start creating Blender stuff
+10:58:43 | INFO: Blender create Mesh node Mesh_0
+10:58:44 | INFO: glTF import finished in 0.76s
+CLIP_PREPARADO krabchio_anomalo Reposo
+CLIP_PREPARADO krabchio_anomalo Caminar
+CLIP_PREPARADO krabchio_anomalo Correr
+CLIP_PREPARADO krabchio_anomalo Ataque
+CLIP_PREPARADO krabchio_anomalo Derrota
+10:58:59 | INFO: Starting glTF 2.0 export
+10:58:59 | INFO: Extracting primitive: Mesh_0
+10:59:00 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:59:00 | INFO: Primitives created: 1
+10:59:03 | INFO: Finished glTF 2.0 export in 3.7684149742126465 s
+
+MODELO_PREPARADO krabchio_anomalo 68 21082608
+KRABCHIO_NORMAL_FUENTE_IDENTICA_RIG_CORREGIDO_CONSERVADO
+KRABCHIO_VARIANTES_FINAL 3
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-17",
+  "motor": "Godot 4.7.2",
+  "modo": "headless, sin ventanas",
+  "perfil": "Codex/Revisiones/Bardo_Profeta_Krabchio_20261217/PerfilPrueba",
+  "partida_habitual_modificada": false,
+  "pruebas": [
+    {
+      "script": "herramientas/prueba_bardo_profeta_krabchio.gd",
+      "controles": 272,
+      "fallos": 0,
+      "log": "prueba_modelos.log"
+    },
+    {
+      "script": "herramientas/prueba_apariciones_bardo.gd",
+      "controles": 34,
+      "fallos": 0,
+      "log": "prueba_apariciones.log"
+    },
+    {
+      "script": "herramientas/prueba_maestro_y_veto.gd",
+      "controles": 46,
+      "fallos": 0,
+      "log": "prueba_campana.log"
+    }
+  ],
+  "controles": 352,
+  "fallos": 0,
+  "originales_sha256_intactos": true,
+  "imagenes_png_crc_correctos": 37,
+  "revision_visual": "Blender en segundo plano, modelos y fases de los clips; no captura de la aventura",
+  "ventana_juego_o_debugger_abierta": false,
+  "creditos_meshy_gastados": 0,
+  "avisos": [
+    "Aviso conocido al leer el almacén de certificados raíz de Windows. Sin errores de script finales."
+  ],
+  "limitaciones": [
+    "No se midieron FPS ni tiempos de carga comparativos.",
+    "Movimientos de Krabchio y derrota del Profeta preparados localmente, reemplazables.",
+    "Las vistas de cuatro fases no son videos completos."
+  ]
+}

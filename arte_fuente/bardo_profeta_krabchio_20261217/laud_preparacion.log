@@ -1,0 +1,19 @@
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\preparar_bardo_profeta_meshy.py:31: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat and mat.use_nodes:
+FBX version: 7400
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:10:31 | INFO: Starting glTF 2.0 export
+10:10:31 | INFO: Extracting primitive: Mesh_0
+10:10:32 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:10:32 | INFO: Primitives created: 1
+10:10:32 | INFO: Finished glTF 2.0 export in 0.5543711185455322 s
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\preparar_bardo_profeta_meshy.py:49: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat.use_nodes:
+00:10.078  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\laud_remesh.png'
+
+LAUD_REMESH_FINAL {'fuente': 'C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\EmblemaGodot-Revision\\arte_fuente\\bardo_profeta_krabchio_20261217\\fuentes\\laud_remesh\\Meshy_AI_Golden_Mandolin_20261217_texture_remesh_tri.fbx', 'archivo': 'laud.glb', 'tamano': [0.2850010395050049, 0.20632439851760864, 0.7498782873153687], 'caras_recibidas': 103418, 'caras_juego': 16000, 'largo_objetivo': 0.75, 'pivote': 'centro inferior', 'frente_blender': '-Y'}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Unable to delete file
+
+Blender quit

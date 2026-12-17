@@ -1,5 +1,7 @@
 # Profeta y bardo por sus imágenes aprobadas · 01/12/2026
 
+**Actualización · 17/12/2026:** nuevos Bardo/Profeta recibidos y Krabchio propios incorporados; [guía y verificación vigentes](BARDO_PROFETA_KRABCHIO_MESHY_20261217.md). Las descripciones de modelos y rigs inferiores corresponden a la entrega histórica.
+
 Continuación vigente 03/12/2026: encuentro del Bardo integrado en Praderas y dos canciones jugables con +1 provisional aprobado. Ciudad caprina y retorno por la Gruta incorporados. Ver RISCABRUNA_Y_BARDO.md; las restricciones históricas de galería y encuentro sin campaña que siguen abajo pertenecen a la primera entrega.
 
 ## Dirección y alcance

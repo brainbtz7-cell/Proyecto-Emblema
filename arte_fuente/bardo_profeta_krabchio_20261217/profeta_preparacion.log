@@ -1,0 +1,28 @@
+FBX version: 7400
+CLIP_PERSONAJE profeta Reposo {'fuente': 'Idle_3', 'duracion': 9.966666666666667, 'fotogramas': 300, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\preparar_bardo_profeta_meshy.py:50: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat.use_nodes:
+00:14.921  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\profeta_Reposo.png'
+CLIP_PERSONAJE profeta Caminar {'fuente': 'Walking', 'duracion': 1.0333333333333334, 'fotogramas': 32, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+CLIP_PERSONAJE profeta Correr {'fuente': 'Running', 'duracion': 0.6333333333333333, 'fotogramas': 20, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+CLIP_PERSONAJE profeta Ataque {'fuente': 'mage_soell_cast_3', 'duracion': 3.3333333333333335, 'fotogramas': 101, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+00:16.734  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\profeta_Ataque.png'
+CLIP_PERSONAJE profeta Hablar {'fuente': 'Laugh', 'duracion': 2.966666666666667, 'fotogramas': 90, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+CLIP_PERSONAJE profeta Derrota {'fuente': 'Idle_5', 'duracion': 1.4, 'fotogramas': 43, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\preparar_bardo_profeta_meshy.py:32: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat and mat.use_nodes:
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:26:50 | INFO: Starting glTF 2.0 export
+10:26:50 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+10:26:50 | INFO: Extracting primitive: Mesh_0
+10:26:51 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:26:51 | INFO: Primitives created: 1
+10:26:57 | INFO: Finished glTF 2.0 export in 6.881136178970337 s
+
+Info: Saved as "profeta_corregido.blend"
+PERSONAJE_PREPARADO_FINAL profeta
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Unable to delete file
+
+Blender quit

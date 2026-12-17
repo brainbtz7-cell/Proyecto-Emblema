@@ -8,6 +8,8 @@ extends FiguraFauna
 @export var velocidad_marcha:=1.5
 @export var velocidad_carrera:=4.0
 @export var umbral_carrera:=2.5
+## Techo de reproducción; permite calibrar los pasos cortos de los crustáceos sin acelerarlos físicamente.
+@export var maximo_ritmo:=1.8
 ## Límite de compensación sobre relieve: solo mueve la figura, no su colisión.
 @export var ajuste_maximo:=.25
 @export var region_plantas:=.14
@@ -55,7 +57,7 @@ func _process(delta: float) -> void:
 		animador.seek(_tiempo_accion,true)
 	else:
 		var referencia:=velocidad_carrera if estado=="carrera" else velocidad_marcha
-		var ritmo:=clampf(_rapidez/maxf(.1,referencia),.2,1.8) if estado!="reposo" else 1.0
+		var ritmo:=clampf(_rapidez/maxf(.1,referencia),.2,maximo_ritmo) if estado!="reposo" else 1.0
 		animador.advance(delta*ritmo)
 	if not _cayendo:
 		_girar("Cabeza",Vector3.RIGHT,-.07*_guardia+.08*_impacto)

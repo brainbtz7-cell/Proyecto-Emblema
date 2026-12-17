@@ -1,0 +1,38 @@
+FBX version: 7400
+11:18:05 | INFO: Data are loaded, start creating Blender stuff
+11:18:05 | INFO: Blender create Mesh node Mesh_0
+11:18:05 | INFO: glTF import finished in 0.08s
+CLIP_PERSONAJE bardo Reposo {'fuente': 'reposo anatómico sobre el rig recibido', 'duracion': 4.266666666666667, 'fotogramas': 129, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\preparar_bardo_profeta_meshy.py:50: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat.use_nodes:
+00:21.454  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_Reposo.png'
+CLIP_PERSONAJE bardo Caminar {'fuente': 'Walking', 'duracion': 1.0333333333333334, 'fotogramas': 32, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+CLIP_PERSONAJE bardo Correr {'fuente': 'Running', 'duracion': 0.6333333333333333, 'fotogramas': 20, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+CLIP_PERSONAJE bardo Saludo {'fuente': 'Big_Wave_Hello', 'duracion': 5.333333333333333, 'fotogramas': 161, 'error_muneca_max': 0, 'error_dedo_mediana': 0, 'error_dedo_max': 0, 'errores_por_dedo': {}, 'angulo_muneca_derecha_max': 0}
+CLIP_PERSONAJE bardo TocarDePie {'fuente': 'Playing_lute___Standing_still', 'duracion': 2.966666666666667, 'fotogramas': 90, 'error_muneca_max': 4.470348358154297e-07, 'error_dedo_mediana': 0.0020631581238074303, 'error_dedo_max': 0.015346891390340537, 'errores_por_dedo': {'IndiceIzquierdo': 0.008386859679754395, 'MedioIzquierdo': 0.0022343979695725364, 'AnularIzquierdo': 0.0020302319531138122, 'MeniqueIzquierdo': 9.545423796383631e-05, 'PulgarIzquierdo': 4.4470829840066075e-05, 'IndiceDerecho': 0.015346891390340537, 'MedioDerecho': 0.00823321725386668, 'AnularDerecho': 0.012528126318196643, 'MeniqueDerecho': 0.0014863649338543604, 'PulgarDerecho': 0.00010386326132883197}, 'angulo_muneca_derecha_max': 45.51651723274837}
+00:43.875  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_TocarDePie.png'
+00:44.125  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_TocarDePie_manos.png'
+CLIP_PERSONAJE bardo TocarSentado {'fuente': 'Playing_lute___Sitting', 'duracion': 2.966666666666667, 'fotogramas': 90, 'error_muneca_max': 1.5469242732845919e-06, 'error_dedo_mediana': 0.0020628021296465, 'error_dedo_max': 0.015346909709840867, 'errores_por_dedo': {'IndiceIzquierdo': 0.008385650232306715, 'MedioIzquierdo': 0.002234407283827936, 'AnularIzquierdo': 0.0020294792055399902, 'MeniqueIzquierdo': 9.456053966470084e-05, 'PulgarIzquierdo': 3.8897774518165766e-05, 'IndiceDerecho': 0.015346909709840867, 'MedioDerecho': 0.00823325871322094, 'AnularDerecho': 0.012527967912227938, 'MeniqueDerecho': 0.00148651521474207, 'PulgarDerecho': 0.00010610975741635733}, 'angulo_muneca_derecha_max': 50.38415399759551}
+01:03.157  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_TocarSentado.png'
+01:03.391  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_TocarSentado_manos.png'
+CLIP_PERSONAJE bardo TocarCaminando {'fuente': 'Walking', 'duracion': 1.0333333333333334, 'fotogramas': 32, 'error_muneca_max': 5.213277245919675e-07, 'error_dedo_mediana': 0.00206110935932511, 'error_dedo_max': 0.015309140327224146, 'errores_por_dedo': {'IndiceIzquierdo': 0.008350787380015826, 'MedioIzquierdo': 0.0022311188339488044, 'AnularIzquierdo': 0.00202607115341126, 'MeniqueIzquierdo': 0.00010355248671592347, 'PulgarIzquierdo': 4.4251100059608785e-05, 'IndiceDerecho': 0.015309140327224146, 'MedioDerecho': 0.008197569994076863, 'AnularDerecho': 0.012454304669160246, 'MeniqueDerecho': 0.0014692712409513896, 'PulgarDerecho': 0.00011372329582745327}, 'angulo_muneca_derecha_max': 46.68002971257629}
+01:10.204  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_TocarCaminando.png'
+01:10.438  render           | Saved: 'C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\arte_fuente\bardo_profeta_krabchio_20261217\revision\bardo_TocarCaminando_manos.png'
+C:\Users\Emi\Desktop\Emblema\Codex\EmblemaGodot-Revision\herramientas\blender\preparar_bardo_profeta_meshy.py:32: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat and mat.use_nodes:
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+11:19:03 | INFO: Starting glTF 2.0 export
+11:19:03 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+11:19:03 | INFO: Extracting primitive: Mesh_0
+11:19:04 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+11:19:04 | INFO: Primitives created: 1
+11:19:04 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+11:19:13 | INFO: Finished glTF 2.0 export in 10.079673051834106 s
+
+Info: Saved as "bardo_corregido.blend"
+PERSONAJE_PREPARADO_FINAL bardo
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Unable to delete file
+
+Blender quit

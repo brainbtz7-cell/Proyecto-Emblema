@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://fauna/figura_fauna_lote.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://fauna/modelos/krabchio_meshy_20261217/krabchio_especial_rig.scn" id="visual"]
+[node name="Modelo" type="Node3D"]
+script = ExtResource("figura")
+especie = 2
+articulaciones = {"Cabeza":"Bone_004","Cola":"Bone_000","Cuerpo":"Bone_000","RasgoCabeza":"Bone_004"}
+plantas = Array[String](["Bone_029","Bone_033","Bone_013","Bone_025","Bone_021","Bone_017"])
+region_plantas = 0.14
+velocidad_marcha = 0.390625
+velocidad_carrera = 1.08173076923077
+maximo_ritmo = 3.2
+metadata/modelo_recibido = "krabchio_especial"
+[node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)
+scale = Vector3(0.526315678037,0.526315678037,0.526315678037)

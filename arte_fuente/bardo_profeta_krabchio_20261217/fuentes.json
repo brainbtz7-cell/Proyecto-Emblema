@@ -1,0 +1,45 @@
+[
+  {
+    "id": "bardo",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Bardo movimientos.zip",
+    "bytes": 131658231,
+    "sha256": "215fd0db9fd865d6a0c34318224cc4a27cde4031a0455fe1b423cf0a962e710f"
+  },
+  {
+    "id": "laud_anterior_referencia",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Laúd.zip",
+    "bytes": 85831626,
+    "sha256": "a68768acddb585492b8711a7e7f6903864a3870db535942ce03669f0ebddd04d"
+  },
+  {
+    "id": "profeta",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Falso Profeta.zip",
+    "bytes": 109594276,
+    "sha256": "5cf9700e61776282aaeeee964ad3d5cc297245454fd1f76e9f1d9edbdc191818"
+  },
+  {
+    "id": "krabchio",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Krabchio.glb",
+    "bytes": 103315232,
+    "sha256": "2ece27b5e8cec39f463260cb6624bc84ee1e454070547627779a04cb6dcaa60d"
+  },
+  {
+    "id": "krabchio_especial",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Krabchio especial.glb",
+    "bytes": 55089104,
+    "sha256": "a173696ea899130800a97195b6e38e0711bf0a8573c63ad9d4d5023f50bb80f2"
+  },
+  {
+    "id": "krabchio_anomalo",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Krabchio anomalo.glb",
+    "bytes": 53226472,
+    "sha256": "00c5b86b187eb7181a1051f57885950afc38cf547844ca86cc1fd2e8aace03fc"
+  },
+  {
+    "id": "laud",
+    "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Laúd remesh.zip",
+    "carpeta_extraida": "laud_remesh",
+    "bytes": 69475909,
+    "sha256": "8006ae81bdc24d46dcd9b06accfb70b6352a5973da071b5db9b43e2dd201a795"
+  }
+]

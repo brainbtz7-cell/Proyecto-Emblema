@@ -1,0 +1,27 @@
+{
+  "POSITION": {
+    "anterior": "f2c78d63e0f12f9f1098053cff7576ce708cc5cb21949dc0bcda0d72daa1771e",
+    "actual": "f2c78d63e0f12f9f1098053cff7576ce708cc5cb21949dc0bcda0d72daa1771e",
+    "identico": true
+  },
+  "NORMAL": {
+    "anterior": "ef0fee3c96545d5a90f97457666e7d4fae14b98093e278bad73718fca4ba6f7b",
+    "actual": "ef0fee3c96545d5a90f97457666e7d4fae14b98093e278bad73718fca4ba6f7b",
+    "identico": true
+  },
+  "TEXCOORD_0": {
+    "anterior": "b0dd99613e1d9869c93486db02567a55a7ea23db37b056fe143d1ab4ef57d7de",
+    "actual": "b0dd99613e1d9869c93486db02567a55a7ea23db37b056fe143d1ab4ef57d7de",
+    "identico": true
+  },
+  "JOINTS_0": {
+    "anterior": "1216a227e66774bc3dd805cab51ae54009fd95298ebf4cc781886c4ca04273b8",
+    "actual": "1216a227e66774bc3dd805cab51ae54009fd95298ebf4cc781886c4ca04273b8",
+    "identico": true
+  },
+  "WEIGHTS_0": {
+    "anterior": "c4a82b171211515cba9f65a40a730f085643de8c4316ba77f068546a88c6f6ee",
+    "actual": "c4a82b171211515cba9f65a40a730f085643de8c4316ba77f068546a88c6f6ee",
+    "identico": true
+  }
+}

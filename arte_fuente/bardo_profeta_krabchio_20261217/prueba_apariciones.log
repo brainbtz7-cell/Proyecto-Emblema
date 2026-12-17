@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+APARICIONES_BARDO: primera aparición preparada en Junco = true
+APARICIONES_BARDO: Bardo conversando junto al pescador = true
+APARICIONES_BARDO: aparición temprana no recluta ni otorga beneficios = true
+APARICIONES_BARDO: no interrumpe a distancia = true
+APARICIONES_BARDO: aproximarse inicia el saludo automático = true
+APARICIONES_BARDO: saludo conserva las misiones sin aceptar ninguna = true
+APARICIONES_BARDO: sale de Junco y espera la primera entrega = true
+APARICIONES_BARDO: completa físicamente su ruta sin necesitar el respaldo de salida = true
+APARICIONES_BARDO: cumplido sin entregar todavía no muestra al músico = true
+APARICIONES_BARDO: entregar la primera misión habilita el bosque = true
+APARICIONES_BARDO: segunda aparición en otro lugar = true
+APARICIONES_BARDO: una sola figura visible, sentada y musical = true
+APARICIONES_BARDO: rig recibido con dedos y laúd separado = true
+APARICIONES_BARDO: pose musical finita = true
+APARICIONES_BARDO: contrato de huesos conservado al exportar = true
+MANO_MUSICAL Derecho distancia=0.00000896996698
+APARICIONES_BARDO: mano en el instrumento: Derecho = true
+MANO_MUSICAL Izquierdo distancia=0.00000015910086
+APARICIONES_BARDO: mano en el instrumento: Izquierdo = true
+APARICIONES_BARDO: frase musical original en bucle = true
+APARICIONES_BARDO: música suave con distancia horizontal = true
+APARICIONES_BARDO: prueba silenciosa no reproduce audio = true
+APARICIONES_BARDO: E permite hablar en el bosque = true
+APARICIONES_BARDO: charla del bosque conserva el reclutamiento para Riscabruna = true
+APARICIONES_BARDO: guardado y carga reales aislados = true
+APARICIONES_BARDO: continuar conserva las dos apariciones = true
+APARICIONES_BARDO: volver a Junco no repite el saludo = true
+APARICIONES_BARDO: partida con misión sin entregar espera sin repetir la llegada = true
+APARICIONES_BARDO: siete entregas de Albor conservadas al habilitar el encuentro = true
+APARICIONES_BARDO: misión posterior devuelve al encuentro definitivo = true
+APARICIONES_BARDO: posición original rumbo a Riscabruna = true
+APARICIONES_BARDO: opción de compañía disponible = true
+APARICIONES_BARDO: compañero unido aparece solo en HUD, sin robar E = true
+APARICIONES_BARDO: compañía y canción original siguen funcionando = true
+APARICIONES_BARDO: una sola identidad del Bardo, sin compañeros duplicados = true
+APARICIONES_BARDO: instructor usa su copia refinada y conserva el rig = true
+APARICIONES_BARDO_FINAL: 34 comprobaciones, fallos=0

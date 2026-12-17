@@ -1,9 +1,9 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://personajes/figura_bardo.gd" id="figura"]
-[ext_resource type="PackedScene" path="res://personajes/modelos/profeta_y_bardo/bardo.glb" id="visual"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/meshy_20261217/bardo_rig.scn" id="visual"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/meshy_20261217/laud.scn" id="laud"]
 [node name="Bardo" type="Node3D"]
 script = ExtResource("figura")
-amplitud_brazos = 0.14
-amplitud_mirada = 0.035
-largo_paso = 0.38
+instrumento = ExtResource("laud")
 [node name="Visual" parent="." instance=ExtResource("visual")]
+rotation = Vector3(0,3.14159265,0)

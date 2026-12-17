@@ -1,0 +1,270 @@
+{
+  "fecha": "2026-12-17",
+  "archivos": [
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/exportaciones/bardo.glb",
+      "bytes": 20532584,
+      "sha256": "5371d5bf18b883c4daae9fb2ec1b6ba21d90d74616c0d1ecf77e50d6d27150cc"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/exportaciones/krabchio.glb",
+      "bytes": 20732808,
+      "sha256": "0475ef6df2b1db4f60eeeb8db797af195fffbee34e6608687738ba0c2e45f985"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/exportaciones/krabchio_anomalo.glb",
+      "bytes": 21082608,
+      "sha256": "89c9583b09bae52bc0995114d9d13e96cb7d46a6c2221abf32375b60cdb6c0c4"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/exportaciones/krabchio_especial.glb",
+      "bytes": 21239256,
+      "sha256": "8f42d2d08758db1116ab3789b6f990dadf147f32bfdcd1dc68cc44efc5d8a8ec"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/exportaciones/laud.glb",
+      "bytes": 12516000,
+      "sha256": "e7da8fd995aaa9a8c06522d582032145407c37fef964bd6ec2e28b7cf6852261"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/exportaciones/profeta.glb",
+      "bytes": 17954800,
+      "sha256": "e0d018591cd10712e2bb588195c9380c283e470b0dc20a4482b4e281b7be6200"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_Reposo.png",
+      "bytes": 1018862,
+      "sha256": "ed43bbbb8dbc7500cdac557d7b57134b11ddda87cf0554192e5572adcb6a8db3"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarCaminando.png",
+      "bytes": 1023809,
+      "sha256": "3d59613a3defbe51c3f285b893297bcb4bd4f709b58658445d300e6cc159ce5c"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarCaminando_fase0.png",
+      "bytes": 1021270,
+      "sha256": "b4c6e7a6242c05582759657f1849cf65a765aecc84634463018ba67a2dca7ad9"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarCaminando_fase1.png",
+      "bytes": 1015876,
+      "sha256": "8aac9ecaba002ffce0bf37d9369a7200ae67155610439d4d2360bd612bb56acf"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarCaminando_fase2.png",
+      "bytes": 1024494,
+      "sha256": "7d66039ce3396b46831decea3ecb1e885e744b096525d8efe2dd9cfc44332c1f"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarCaminando_fase3.png",
+      "bytes": 1019323,
+      "sha256": "2714120ff1be7c4009b0515c60b6c4fcb25a887d67e91622a5fd8150a9e9c0e8"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarCaminando_manos.png",
+      "bytes": 1305577,
+      "sha256": "5467c7448ab67932d2c61392384849aa26ce10de26ce3e332ccffa0fce8b04e2"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarDePie.png",
+      "bytes": 1027943,
+      "sha256": "ff22e0eb82e3917f4702df30a0cede45a26465610300344df36ecb30be82520a"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarDePie_fase0.png",
+      "bytes": 1024048,
+      "sha256": "3b589576bf9496d3c8f45a4c5af6f06ff9f2e0a07d89015444ab3d00569bba23"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarDePie_fase1.png",
+      "bytes": 1026993,
+      "sha256": "011c93cdc412097987508000f20fb9786c4582b29ad1645465ebf5aed0d6fa5c"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarDePie_fase2.png",
+      "bytes": 1026072,
+      "sha256": "346721ad90ed278ffe036d38166c0ce5c69a99f1a68486ce0c956d1834690ea8"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarDePie_fase3.png",
+      "bytes": 1028010,
+      "sha256": "12987b7a53e9c58c93164daec5fafd9ff3413868a08c78bdc4732d445e6a0c6b"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarDePie_manos.png",
+      "bytes": 1310046,
+      "sha256": "324078d65545966bafbf7b08c7feff3ed7a5587b704e12c8857d1daa58c7fa72"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarSentado.png",
+      "bytes": 996388,
+      "sha256": "d9458140daeba212e45cf5cf043beb04155f748abeb784900c1de59c9c8920b4"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarSentado_fase0.png",
+      "bytes": 996890,
+      "sha256": "3af015b4cb7be76370773d338babcc6285185c7dc2d9a1ba7fd33acd721942cd"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarSentado_fase1.png",
+      "bytes": 997266,
+      "sha256": "e94149b8c94b33cac7325cacd6a3b154c6d57dbb37a4180c572e0b895b90037b"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarSentado_fase2.png",
+      "bytes": 996134,
+      "sha256": "6e4c63c4f46c8c8957edffbaa0467416e309425281318ad44ebe7e35d0d957b8"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarSentado_fase3.png",
+      "bytes": 994354,
+      "sha256": "6c4f5f40e96d34a0602ae66c61e84cd02b396968cc083bb4c6bd24acd5ddd224"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/bardo_TocarSentado_manos.png",
+      "bytes": 1284948,
+      "sha256": "5dd3d884b214668d92852c1aef55b79e1246337d0d8aa4db232a9589e950bedc"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/galeria.html",
+      "bytes": 4781,
+      "sha256": "ec0ae8b0dade96ae3e177a71d3b5348a84ac1199629bd15b4313cf57f9fe1380"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_anomalo_Ataque.png",
+      "bytes": 1009044,
+      "sha256": "27606d57e284d3ac5d0b23498724511abc7a9f8a769f0fb70c4c634b241e03a1"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_anomalo_Caminar.png",
+      "bytes": 1001860,
+      "sha256": "4bbd521a9ee01ab034c950baa64d8a2ebd6f4a8ad10b3fedee17709774cebce7"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_anomalo_Correr.png",
+      "bytes": 999225,
+      "sha256": "bee39eb6591a7871c696fb081a7a36c815cfc9c33069a5526cf3cd04738c803a"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_anomalo_Derrota.png",
+      "bytes": 956092,
+      "sha256": "851dce8b1dda82e055c3bc8e723d3d5dc4679da9c99e46c09d8585dd84ed4457"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_anomalo_Reposo.png",
+      "bytes": 1003729,
+      "sha256": "95701f20f4b09e5cdde514052582f8a37a178fbee9a42962da2cdc686db5d4e7"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_Ataque.png",
+      "bytes": 1016296,
+      "sha256": "a02c2080621321285617653fbf609207221cea9df2854aafa3f250503351b157"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_Caminar.png",
+      "bytes": 999225,
+      "sha256": "b75a53b11f2866bf547c65228a83f56ff7a4a362e7544895aa754d29595a82ef"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_Correr.png",
+      "bytes": 999490,
+      "sha256": "e0a8e51bd56fafd5ba304d4d392c17bbb6aa1d4b8efe746d3d7992ac9326f9a5"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_Derrota.png",
+      "bytes": 962422,
+      "sha256": "d82987ff731761cdcb32e63b616645fe1f9bc8b7eed22880a97b87a7eb704442"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_especial_Ataque.png",
+      "bytes": 1014633,
+      "sha256": "30f9f038b4b29d92828101c0e796d047b14c04e045704a33ab79725f9c8656eb"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_especial_Caminar.png",
+      "bytes": 1013293,
+      "sha256": "472d932b67fb68a4d2d51ce8cab4865b79a662afb626b18e580e8fd65bc1a3e7"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_especial_Correr.png",
+      "bytes": 1012169,
+      "sha256": "fc49d858fe9d858985b840cbad95e3ad4ff5ceefc196c178004378106bca5c50"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_especial_Derrota.png",
+      "bytes": 980129,
+      "sha256": "2c4ea715b0e9d0fc8ee7a7a522edee280cf1626cc6f4f49dea13b2c128a1cb2c"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_especial_Reposo.png",
+      "bytes": 1011277,
+      "sha256": "a020f6adc8818017852905ede7e9169347cf3aeec0be8693dcb0e1bf8d62cf6d"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/krabchio_Reposo.png",
+      "bytes": 999456,
+      "sha256": "1875df0e56911754f23f4a1757a619c0779799f5b955b102a375c35ea5fdd8fa"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/laud_remesh.png",
+      "bytes": 974935,
+      "sha256": "4550b6f408b3658e7350b640d6c1972de4d297e7b3f0eea2d1c1135cf6811824"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/profeta_Ataque.png",
+      "bytes": 936065,
+      "sha256": "0fc0f499c4edc6a53758588a0a5f56c6b4d91611448f5270897211a47b134881"
+    },
+    {
+      "archivo": "arte_fuente/bardo_profeta_krabchio_20261217/revision/profeta_Reposo.png",
+      "bytes": 1012736,
+      "sha256": "d81c402268832ad79d13a1bf50ceb64a5b91d823314d6256d0ec08e95862125f"
+    },
+    {
+      "archivo": "personajes/modelos/meshy_20261217/bardo_rig.scn",
+      "bytes": 25739500,
+      "sha256": "cf20f48a2633d05432a1ba30621152b015872908e1bae9f9e0713da4241972cf"
+    },
+    {
+      "archivo": "personajes/modelos/meshy_20261217/laud.scn",
+      "bytes": 16101952,
+      "sha256": "6fa1e83303aee6b6a71a558e84d8fde15f1325e72bd5c99e9d18cdef574c7d9f"
+    },
+    {
+      "archivo": "personajes/modelos/meshy_20261217/profeta_rig.scn",
+      "bytes": 20984924,
+      "sha256": "d871a8eb57fbe18c05de729799acf3c046159450b99e25b852c83879f0dea5d1"
+    },
+    {
+      "archivo": "fauna/modelos/krabchio_meshy_20261217/krabchio.tscn",
+      "bytes": 798,
+      "sha256": "8027d1d4ff8ed8b951138b831251e45fcca541d043546a6bbb43282aae2e8034"
+    },
+    {
+      "archivo": "fauna/modelos/krabchio_meshy_20261217/krabchio_anomalo.tscn",
+      "bytes": 847,
+      "sha256": "0b77915da403e185bff1d2415a2e288f939a24670fadc56499a56cf0287d87a6"
+    },
+    {
+      "archivo": "fauna/modelos/krabchio_meshy_20261217/krabchio_anomalo_rig.scn",
+      "bytes": 27638118,
+      "sha256": "4bd77174e5ee8426ec8720b2ed08de74bbe98121578947405bfe57afa2c8b1b6"
+    },
+    {
+      "archivo": "fauna/modelos/krabchio_meshy_20261217/krabchio_especial.tscn",
+      "bytes": 810,
+      "sha256": "eed0684866490d68115a6a56eb016ddd47bc056343f995f2a133acf619f001ec"
+    },
+    {
+      "archivo": "fauna/modelos/krabchio_meshy_20261217/krabchio_especial_rig.scn",
+      "bytes": 27394174,
+      "sha256": "9f3984b4ca904c179fc4c546a2f6396750169313f3e10fdb2e24bc31d898e315"
+    },
+    {
+      "archivo": "fauna/modelos/krabchio_meshy_20261217/krabchio_rig.scn",
+      "bytes": 24337341,
+      "sha256": "165c09928cd7dffaec70a27ab0224849194291a4a63aa796edd602028a839083"
+    }
+  ]
+}

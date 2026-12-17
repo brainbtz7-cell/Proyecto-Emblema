@@ -1,15 +1,11 @@
-extends FiguraHabitante
-## Gestos ambientales opcionales; caminar y acompañar conservan el animador compartido.
+extends "res://personajes/figura_humanoide_meshy.gd"
+## Los momentos del encuentro siguen eligiendo su gesto; el laúd se ajusta en los clips.
 @export_enum("Reposo","Conversación","Saludo") var gesto_social := 0
+@export var interpretacion_musical:=false
+@export var interpretacion_sentado:=false
 
-func _process(delta: float) -> void:
-	super(delta)
-	if esqueleto == null or not _puede_animarse():return
-	if gesto_social == 1:
-		_girar("BrazoIzquierdo",Vector3.RIGHT,.18)
-		_girar("AntebrazoIzquierdo",Vector3.RIGHT,.35+.12*sin(_tiempo*2.1))
-		_girar("Cabeza",Vector3.RIGHT,.025*sin(_tiempo*2.5))
-	elif gesto_social == 2:
-		_girar("BrazoIzquierdo",Vector3.RIGHT,1.2)
-		_girar("AntebrazoIzquierdo",Vector3.RIGHT,.55)
-		_girar("ManoIzquierdo",Vector3.UP,.2*sin(_tiempo*6))
+func _elegir_clip() -> StringName:
+	if interpretacion_sentado:return &"TocarSentado"
+	if interpretacion_musical:return &"TocarCaminando" if _rapidez>.08 else &"TocarDePie"
+	if gesto_social==2 and _rapidez<.08:return &"Saludo"
+	return super._elegir_clip()

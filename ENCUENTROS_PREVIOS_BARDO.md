@@ -1,5 +1,7 @@
 # Apariciones previas del Bardo y hombros del instructor
 
+**Actualización · 17/12/2026:** nuevos Bardo/Profeta recibidos y Krabchio propios incorporados; [guía y verificación vigentes](BARDO_PROFETA_KRABCHIO_MESHY_20261217.md). Las descripciones de modelos y rigs inferiores corresponden a la entrega histórica.
+
 05/12/2026. El creador solicita corregir los hombros del albatros e introducir al Bardo antes de su encuentro camino a Riscabruna. Se conserva el reclutamiento original y su efecto en combate.
 
 ## Secuencia incorporada

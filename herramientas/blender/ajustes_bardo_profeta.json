@@ -1,0 +1,13 @@
+{
+  "unidades": "metros y grados; coordenadas Blender Z-arriba, frente -Y",
+  "laud_largo": 0.75,
+  "laud_caras_juego": 16000,
+  "origen_interpretacion": [-0.30, -0.27, 1.05],
+  "inclinacion_laud_grados": 55,
+  "origen_en_espalda": [-0.32, 0.30, 0.95],
+  "desplazamiento_sentado": [0, -0.06, 0.08],
+  "separacion_muneca_derecha": 0.10,
+  "altura_frete": 0.53,
+  "mandibula_mezcla_z": [1.55, 1.60],
+  "comentario": "Ajustes técnicos del modelo recibido, no reglas de combate. El laúd se monta en ApoyoLaud y las manos se resuelven antes de exportar."
+}

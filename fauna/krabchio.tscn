@@ -9,6 +9,8 @@
 
 [ext_resource type="PackedScene" path="res://fauna/modelos/aprobados/krabchio.tscn" id="visual_aprobado"]
 
+[ext_resource type="PackedScene" path="res://fauna/modelos/krabchio_meshy_20261217/krabchio_anomalo.tscn" id="visual_anomalo"]
+
 [sub_resource type="ShaderMaterial" id="mat_caparazon"]
 shader = ExtResource("toon")
 shader_parameter/color = Color(0.48, 0.57, 0.61, 1)
@@ -105,6 +107,7 @@ collision_layer = 8
 collision_mask = 19
 script = ExtResource("animal")
 modelo_visual = ExtResource("visual_aprobado")
+modelo_anomalo = ExtResource("visual_anomalo")
 ficha_de_combate = ExtResource("ficha")
 nombre_de_combate = "Krabchio"
 vida_de_combate = 11
