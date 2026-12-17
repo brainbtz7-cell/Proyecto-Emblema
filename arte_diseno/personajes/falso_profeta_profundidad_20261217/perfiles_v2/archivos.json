@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-17",
+  "archivos": [
+    {
+      "nombre_zip": "01_frente.png",
+      "ruta": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/01_frente.png",
+      "ancho": 1024,
+      "alto": 1536,
+      "sha256": "2893e112c52fc231b10b9aa43773758aa25f19346153bbd66efa3a63d8fbefe2",
+      "crc_correctos": true
+    },
+    {
+      "nombre_zip": "02_izquierda.png",
+      "ruta": "arte_diseno/personajes/falso_profeta_profundidad_20261217/perfiles_v2/02_izquierda_cabeza_v2.png",
+      "ancho": 1024,
+      "alto": 1536,
+      "sha256": "ea5ffa72f2e7940f52655faed1094d10634ae778f08d2285f5c6de24f7e4d257",
+      "crc_correctos": true
+    },
+    {
+      "nombre_zip": "03_espalda.png",
+      "ruta": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/03_espalda.png",
+      "ancho": 1024,
+      "alto": 1536,
+      "sha256": "4ddae07586948b9d39271b77dc5fc5f5c2bdd126fc338bd3eadd985c14bec8c4",
+      "crc_correctos": true
+    },
+    {
+      "nombre_zip": "04_derecha.png",
+      "ruta": "arte_diseno/personajes/falso_profeta_profundidad_20261217/perfiles_v2/04_derecha_cabeza_v2.png",
+      "ancho": 1024,
+      "alto": 1536,
+      "sha256": "40c9909365e879dbd59346cb9fb6c3efc4a9d2bfa6f1f76ba0fe68883ecd48e1",
+      "crc_correctos": true
+    }
+  ],
+  "nota": "Antecedente V2 sustituido por perfiles V3; ZIP de trabajo V2 retirado para evitar confusión."
+}

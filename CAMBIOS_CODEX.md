@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## 17/12/2026 · Perfiles del Profeta con cabeza dentro de la capucha
+
+**Profeta, perfiles retraídos y orden de trabajo · 17/12/2026:** [dos perfiles V3](arte_diseno/personajes/falso_profeta_profundidad_20261217/perfiles_v3/LEEME.md) muestran una cabeza negra con volumen dentro de la capucha y un ojo rojo frontal; retraída tras la corrección del creador para que no sobresalga. ZIP nuevo con frente/espalda conservados y ambos perfiles V3, PNG/CRC/ZIP verificados; V2 solo antecedente. Sin cambios al juego/debugger ni créditos Meshy. **Albor: cuatro módulos ya autorizados** por el creador con el lote propuesto T3 Preview + Meshy 7 PBR 2K + tamaño (84 créditos); todavía no enviados a Meshy porque pidió primero esta revisión del Profeta. No confundir con pendiente de aprobar nuevamente el lote. Saldo consultado: 305; revalidar antes de gastar. Retomar ese lote tras la revisión intercalada, sin generar el Profeta por cuenta del creador.
+
 ## 17/12/2026 · Mapa de Albor y cabeza del Profeta desde abajo
 
 **Mapa actual y detalle del Profeta · 17/12/2026:** [mapa de la distribución implementada en Albor](arte_diseno/albor/mapa_actual_20261217/albor_distribucion_actual.png), SVG/datos derivados de posiciones actuales y escala física; costa y decoración esquemáticas. [Vista inferior auxiliar del Falso Profeta](arte_diseno/personajes/falso_profeta_profundidad_20261217/05_detalle_desde_abajo_cabeza_v1.png) con volumen negro de cabeza, mentón/cuello y ojos rojos en su superficie frontal; vestimenta aprobada conservada. Detalle complementario para orientar a Meshy, sin sustituir vistas completas ni prometer resultado automático. PNG/CRC/dimensiones/huellas comprobados; sin cambios jugables, Godot/debugger, pruebas pesadas o créditos Meshy. Las cuatro láminas de arquitectura continúan pendientes de aprobación antes de generar 3D.
