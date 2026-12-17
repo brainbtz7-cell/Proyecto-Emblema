@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+CIERRE: aura no pulsa tras la primera acción = true
+CIERRE: iniciar el rival no aplica pasivos = true
+CIERRE: ambas acciones cierran con un pulso = true
+CIERRE: pulso calibrado y ronda avanzada una vez = true
+CIERRE: doble clic no repite acciones ni cierre = true
+CIERRE: regenerar cargas no agrega un pulso anticipado = true
+CIERRE: rival rápido actúa sin aura anticipada = true
+CIERRE: jugador lento cierra después de su daño directo = true
+CIERRE: historial separa PV directos y pasivos = true
+CIERRE: ordena por Iniciativa del causante; rápido propio=true = true
+CIERRE: no usa la Iniciativa del afectado = true
+CIERRE: ambos daños persisten y se aplican exactamente una vez = true
+CIERRE: baja del primer pasivo cancela el resto; rápido propio=true = true
+CIERRE: el muerto no alcanza a ejecutar su pasivo = true
+CIERRE: ordena por Iniciativa del causante; rápido propio=false = true
+CIERRE: no usa la Iniciativa del afectado = true
+CIERRE: ambos daños persisten y se aplican exactamente una vez = true
+CIERRE: baja del primer pasivo cancela el resto; rápido propio=false = true
+CIERRE: el muerto no alcanza a ejecutar su pasivo = true
+CIERRE: empate conserva prioridad del jugador = true
+CIERRE: el orden incluye el bono de Iniciativa del acompañante = true
+CIERRE: Sangrado espera al rival en vez de dañarlo al iniciar = true
+CIERRE: primer cierre consume una duración = true
+CIERRE: segundo cierre consume la otra duración = true
+CIERRE: estado agotado no vuelve a causar daño = true
+CIERRE: perder la acción por aturdimiento también permite cerrar la ronda = true
+CIERRE: preparación gratuita no cuenta como principal = true
+CIERRE: el cierre tras preparación ocurre una sola vez = true
+CIERRE: daño directo letal cancela aura y estados pendientes = true
+CIERRE: reinicio limpia instancias y ronda = true
+CIERRE: Muro lento elige antes pero no ejecuta aún = true
+CIERRE: Muro diferido: golpe rival, golpe propio y recién Sangrado = true
+CIERRE: acción diferida no cierra dos veces = true
+CIERRE: agrupa aura y estados por causante, orden estable dentro de cada fuente = true
+CIERRE: dos auras no se resuelven todas antes de los estados del actor prioritario = true
+CIERRE_FINAL: 35 comprobaciones; 0 fallos

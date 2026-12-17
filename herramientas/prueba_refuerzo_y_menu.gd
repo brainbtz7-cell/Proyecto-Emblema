@@ -16,7 +16,7 @@ func correr() -> void:
 		if recurso is FichaRival and recurso.nivel==2:
 			cantidad+=1
 			verificar(recurso.salud>=22 and recurso.salud<=28,"PV N2 en rango: "+recurso.nombre)
-	verificar(cantidad==9,"se revisaron las nueve fichas rivales de nivel 2")
+	verificar(cantidad==10,"se revisaron las diez fichas rivales de nivel 2")
 	var profeta: Resource=load("res://nucleo/combate/profeta_prueba.tres")
 	verificar(profeta.nivel==3 and profeta.salud==34,"Profeta de N3 y 34 PV")
 	var interfaz:=root.get_node("Interfaz")

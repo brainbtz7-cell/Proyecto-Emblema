@@ -17,15 +17,17 @@ extends Object
 const PROBABILIDAD := 0.0025
 ## Fichas necesarias para un canje.
 const FICHAS_POR_CANJE := 10
-const VERSION_DE_DATOS := 1
+const VERSION_DE_DATOS := 2
 
 ## Probabilidad en uso. Se puede subir para probar: al lanzar el juego con
-## el argumento "--anomalia-forzada" vale 1 (todos los animales son Anómalos).
+## el argumento "--anomalia-forzada" vale 1, después de entregar «Animales raros».
 static var probabilidad := PROBABILIDAD
 ## Fichas Anómalas que tiene el protagonista.
 static var fichas := 0
 ## Cuántos Anómalos de cada especie se cazaron: {"Uscita": 2, ...}.
 static var coleccion: Dictionary[String, int] = {}
+## La primera caza de leyenda se entrega al Maestro antes de habilitar tiradas aleatorias.
+static var apariciones_habilitadas := false
 
 static var _revisado_el_argumento := false
 
@@ -36,7 +38,12 @@ static func tirar() -> bool:
 		_revisado_el_argumento = true
 		if "--anomalia-forzada" in OS.get_cmdline_user_args():
 			probabilidad = 1.0
+	if not apariciones_habilitadas:return false
 	return randf() < probabilidad
+
+
+static func habilitar_apariciones() -> void:
+	apariciones_habilitadas=true
 
 
 ## Anota la caza de un Anómalo y entrega su ficha.
@@ -52,11 +59,12 @@ static func canjes_disponibles() -> int:
 
 ## Datos para el guardado de partida.
 static func a_diccionario() -> Dictionary:
-	return {"version": VERSION_DE_DATOS, "fichas": fichas, "coleccion": coleccion.duplicate()}
+	return {"version": VERSION_DE_DATOS, "fichas": fichas, "coleccion": coleccion.duplicate(),"apariciones_habilitadas":apariciones_habilitadas}
 
 
 ## Restaura los datos de una partida guardada.
 static func desde_diccionario(datos: Dictionary) -> void:
+	apariciones_habilitadas=bool(datos.get("apariciones_habilitadas",false))
 	fichas = int(datos.get("fichas", 0))
 	coleccion.clear()
 	var guardada: Dictionary = datos.get("coleccion", {})

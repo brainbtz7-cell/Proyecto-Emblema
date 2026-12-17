@@ -10,14 +10,14 @@ script = ExtResource("1_encargo")
 cadena_previa = ExtResource("cadena")
 id = &"puerto_albor_echa_luz"
 titulo = "Echa luz sobre tanta oscuridad"
-oferta = "Mostrá la nota al jefe pesquero de Puerto Junco. Con su ayuda, regresá a Albor y hablá con los tres habitantes que bloquean el acceso al líder."
+oferta = "Mostrá la nota al jefe pesquero de Puerto Junco. Regresá con él, hablá con el guardia de la entrada de Albor y después convencé a los tres habitantes que bloquean el acceso al líder."
 objetivo = "Jefe y habitantes convencidos"
 indicacion = "Mostrá la nota al jefe pesquero de Puerto Junco."
 clave_de_conteo = &"pruebas_de_albor"
 cantidad = 4
 entregar_a = "el líder de Puerto Albor"
 requisitos = Array[StringName]([&"puerto_albor_testigo_silenciado"])
-indicaciones_por_paso = PackedStringArray("Mostrá la nota al jefe pesquero de Puerto Junco.", "Volvé a Albor con el jefe y convencé a los habitantes que bloquean el portón del líder.", "Volvé a Albor con el jefe y convencé a los habitantes que bloquean el portón del líder.", "Volvé a Albor con el jefe y convencé a los habitantes que bloquean el portón del líder.")
+indicaciones_por_paso = PackedStringArray("Mostrá la nota al jefe pesquero de Puerto Junco.", "Volvé con el jefe: hablá con el guardia de Albor y luego con los tres habitantes del portón del líder.", "Convencé a los habitantes que siguen bloqueando el portón del líder de Albor.", "Convencé al último habitante del portón del líder de Albor.")
 
 contacto_previo = "el jefe pesquero de Junco"
 detalle_previo = "Mostrale la nota al jefe pesquero. Esa conversación ya forma parte de la investigación: no requiere una visita adicional."

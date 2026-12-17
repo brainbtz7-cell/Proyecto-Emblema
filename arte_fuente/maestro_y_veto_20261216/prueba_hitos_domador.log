@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+HITOS_DOMADOR uscita_especial_bajios tiene el hito solicitado = true
+HITOS_DOMADOR avistar o subir de nivel no salta el hito: uscita_especial_bajios = true
+HITOS_DOMADOR objetivo cumplido sin entrega no habilita: uscita_especial_bajios = true
+HITOS_DOMADOR el hito ofrece sin avistar, pendiente de hablar con el Maestro: uscita_especial_bajios = true
+HITOS_DOMADOR el Maestro asigna una sola vez: uscita_especial_bajios = true
+HITOS_DOMADOR asignación conserva progreso al continuar: uscita_especial_bajios = true
+HITOS_DOMADOR animal común no completa: uscita_especial_bajios = true
+HITOS_DOMADOR victoria única del especial: uscita_especial_bajios = true
+HITOS_DOMADOR recompensa respeta el nivel de uso: uscita_especial_bajios = true
+HITOS_DOMADOR recibo guardado no pierde el premio aunque falte el hito: uscita_especial_bajios = true
+HITOS_DOMADOR escarion_especial_marismas tiene el hito solicitado = true
+HITOS_DOMADOR avistar o subir de nivel no salta el hito: escarion_especial_marismas = true
+HITOS_DOMADOR objetivo cumplido sin entrega no habilita: escarion_especial_marismas = true
+HITOS_DOMADOR el hito ofrece sin avistar, pendiente de hablar con el Maestro: escarion_especial_marismas = true
+HITOS_DOMADOR el Maestro asigna una sola vez: escarion_especial_marismas = true
+HITOS_DOMADOR asignación conserva progreso al continuar: escarion_especial_marismas = true
+HITOS_DOMADOR animal común no completa: escarion_especial_marismas = true
+HITOS_DOMADOR victoria única del especial: escarion_especial_marismas = true
+HITOS_DOMADOR recompensa respeta el nivel de uso: escarion_especial_marismas = true
+HITOS_DOMADOR recibo guardado no pierde el premio aunque falte el hito: escarion_especial_marismas = true
+HITOS_DOMADOR krabchio_especial_cayo tiene el hito solicitado = true
+HITOS_DOMADOR avistar o subir de nivel no salta el hito: krabchio_especial_cayo = true
+HITOS_DOMADOR objetivo cumplido sin entrega no habilita: krabchio_especial_cayo = true
+HITOS_DOMADOR el hito ofrece sin avistar, pendiente de hablar con el Maestro: krabchio_especial_cayo = true
+HITOS_DOMADOR el Maestro asigna una sola vez: krabchio_especial_cayo = true
+HITOS_DOMADOR asignación conserva progreso al continuar: krabchio_especial_cayo = true
+HITOS_DOMADOR animal común no completa: krabchio_especial_cayo = true
+HITOS_DOMADOR victoria única del especial: krabchio_especial_cayo = true
+HITOS_DOMADOR recompensa respeta el nivel de uso: krabchio_especial_cayo = true
+HITOS_DOMADOR recibo guardado no pierde el premio aunque falte el hito: krabchio_especial_cayo = true
+HITOS_DOMADOR desgarracarnes_especial_canteras tiene el hito solicitado = true
+HITOS_DOMADOR avistar o subir de nivel no salta el hito: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR objetivo cumplido sin entrega no habilita: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR el hito ofrece sin avistar, pendiente de hablar con el Maestro: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR el Maestro asigna una sola vez: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR asignación conserva progreso al continuar: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR animal común no completa: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR victoria única del especial: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR recompensa respeta el nivel de uso: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR recibo guardado no pierde el premio aunque falte el hito: desgarracarnes_especial_canteras = true
+HITOS_DOMADOR Cazador conserva avistamiento = true
+HITOS_DOMADOR Cazador conserva su desbloqueo anterior = true
+HITOS_DOMADOR al reducir población conserva la cuenta válida y retira el índice sobrante = true
+HITOS_DOMADOR_FINAL true controles=43

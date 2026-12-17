@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "Uscita Anómalo"
+nivel = 2
+salud = 24
+fuerza = 11
+agilidad = 10
+armadura = 1
+acierto_base_minimo_jugador = 0.8
+dado_dano = 4
+arma = "Cuernos"
+patron = Array[String](["golpe","guardia","golpe"])

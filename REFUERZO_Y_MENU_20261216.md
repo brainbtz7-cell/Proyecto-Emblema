@@ -1,3 +1,5 @@
+> **Actualización:** las aclaraciones llegaron y el frente narrativo quedó completado. Ver [Maestro, Anómalos y veto](MAESTRO_ANOMALOS_Y_VETO_20261216.md). El texto inferior conserva el estado parcial anterior como antecedente; ya no es el punto de reanudación vigente.
+
 # Refuerzo de enemigos y menú · implementación parcial
 
 Parte independiente del pedido, ya aplicada. **El Maestro, «Animales raros» y el guardia de la expulsión todavía no están incorporados**: quedan pendientes las dos aclaraciones enviadas al creador sobre pueblo/cadena de siete misiones y condición de reingreso a Albor.

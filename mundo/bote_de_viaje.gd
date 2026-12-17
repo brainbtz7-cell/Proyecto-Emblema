@@ -20,6 +20,8 @@ extends Node3D
 
 var _viajando := false
 var _capa: CanvasLayer
+## Condición narrativa opcional. El viaje y su fundido siguen teniendo una única implementación.
+var permiso_de_acceso: Callable
 
 @onready var _zona: Interactuable = $Interactuable
 
@@ -37,13 +39,14 @@ func _actualizar() -> void:
 	if embarcacion:
 		var jugador := get_tree().get_first_node_in_group("protagonista") as CharacterBody3D
 		a_bordo = jugador!=null and embarcacion.permite_embarcar(jugador)
-	_zona.disponible = a_bordo and not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por)) and (cadena_requerida==null or Encargos.cadena_completa(cadena_requerida))
+	_zona.disponible = a_bordo and not _viajando and (habilitado_por == null or Encargos.iniciada(habilitado_por)) and (cadena_requerida==null or Encargos.cadena_completa(cadena_requerida)) and (not permiso_de_acceso.is_valid() or permiso_de_acceso.call())
 
 func _physics_process(_delta: float) -> void:
 	if embarcacion:_actualizar()
 
 
 func _al_usar(jugador: Jugador) -> void:
+	_actualizar()
 	if embarcacion and not embarcacion.permite_embarcar(jugador):return
 	if destino == null or not _zona.disponible or Interfaz.ocupada():
 		return

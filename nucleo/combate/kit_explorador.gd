@@ -4,6 +4,8 @@ extends KitDeClase
 @export var definiciones_de_caceria: Array[Resource]=[]
 ## Premio que abre las cacerías posteriores de esta variante.
 @export var recompensa_inicial := "vinculo_persecucion"
+## Cuando se habilita, cada desafío debe recibirse del Maestro tras cumplir su hito.
+@export var asignacion_por_maestro := false
 var clave_primera_caceria: StringName:
 	get:return primera_caceria().clave if primera_caceria()!=null else &""
 var nivel_primera_caceria: int:

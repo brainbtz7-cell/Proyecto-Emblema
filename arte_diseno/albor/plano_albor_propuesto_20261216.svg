@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs><pattern id="agua" width="55" height="35" patternUnits="userSpaceOnUse"><path d="M3 18q12-6 24 0t24 0" fill="none" stroke="#56848b" stroke-width="2"/></pattern><style>text{font-family:Georgia,serif;fill:#eee4c6}.s{font-family:Arial,sans-serif;font-size:16px}.n{font-family:Arial,sans-serif;font-size:15px;fill:#263631}.casa{fill:#b9a47b;stroke:#5a5541;stroke-width:4}.techo{fill:#947b55;stroke:#4f4738;stroke-width:3}.camino{fill:none;stroke:#d6c49f;stroke-width:35;stroke-linecap:round;stroke-linejoin:round}.roca{fill:#85897b;stroke:#5d6a61;stroke-width:2}.flecha{fill:none;stroke:#e4b961;stroke-width:4;marker-end:url(#punta)}</style><marker id="punta" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#e4b961"/></marker></defs>
+<rect width="1200" height="900" fill="#182c30"/>
+<text x="54" y="58" font-size="32">PUERTO ALBOR · plano propuesto</text><text class="s" x="55" y="88">Composición para revisar · una sola etapa · no está aplicada al juego · sin escala</text>
+<rect x="50" y="115" width="1100" height="650" rx="12" fill="#788471"/>
+<path d="M865 115Q830 310 872 500T850 765H1150V115Z" fill="#315f6c"/><path d="M865 115Q830 310 872 500T850 765H1150V115Z" fill="url(#agua)"/>
+<path d="M1106 115Q1080 310 1125 515L1100 765H1150V115Z" fill="#586b5b"/>
+<path d="M125 306Q170 210 340 215L720 245Q805 280 825 400L840 658Q800 724 620 718L265 710Q135 677 123 584Z" fill="#c8bb95"/>
+<path class="camino" d="M60 480H448L640 480L810 514L925 514M462 480L462 300L523 164L523 122M452 520L307 648M637 480L697 624"/>
+<ellipse cx="505" cy="475" rx="148" ry="100" fill="#dbcaa6"/>
+<path class="flecha" d="M452 388V314L520 170"/><text class="n" x="572" y="169">Praderas → Bardo → Riscabruna</text><text class="n" x="571" y="192">Ramal separado de viviendas y patio cívico</text>
+<path class="roca" d="M379 235l36-37 27 28-18 27zM568 207l28-39 35 20-9 41zM645 241l26-32 36 17-9 40z"/>
+<rect x="488" y="220" width="63" height="8" fill="#70523a"/><circle cx="511" cy="250" r="11" fill="#d6af56"/><text class="n" x="560" y="245">Guardia del paso</text><text class="n" x="560" y="266">Tras siete encargos de Albor</text>
+<rect x="240" y="295" width="170" height="107" rx="9" fill="#ad9975" stroke="#675641" stroke-width="3"/>
+<rect class="casa" x="251" y="303" width="145" height="52"/><path class="techo" d="M240 303l83-32 85 32z"/>
+<text class="n" x="260" y="329">Ayuntamiento</text><text class="n" x="266" y="380">Patio del líder</text><circle cx="291" cy="400" r="7" fill="#a16a45"/><circle cx="325" cy="400" r="7" fill="#a16a45"/><circle cx="359" cy="400" r="7" fill="#a16a45"/>
+<text class="n" x="222" y="428">Tres aldeanos de la investigación</text>
+<rect class="casa" x="203" y="554" width="135" height="72"/><path class="techo" d="M190 554l80-31 80 31z"/><text class="n" x="226" y="588">Taberna</text><text class="n" x="218" y="610">+ interior</text>
+<rect class="casa" x="611" y="325" width="108" height="65"/><path class="techo" d="M601 325l65-28 65 28z"/><text class="n" x="623" y="363">Vivienda</text>
+<rect class="casa" x="728" y="370" width="85" height="57"/><path class="techo" d="M718 370l53-26 52 26z"/>
+<rect class="casa" x="619" y="620" width="99" height="64"/><path class="techo" d="M610 620l58-26 58 26z"/>
+<rect class="casa" x="469" y="620" width="96" height="54"/><path class="techo" d="M461 620l56-24 56 24z"/>
+<rect class="casa" x="115" y="339" width="85" height="58"/><path class="techo" d="M106 339l51-26 52 26z"/>
+<text class="n" x="475" y="467" text-anchor="middle">Plaza / tablón</text><rect x="470" y="484" width="50" height="18" fill="#75513b"/><circle cx="579" cy="509" r="11" fill="#9f7b4f"/><text class="n" x="566" y="542">Mercader</text>
+<circle cx="625" cy="566" r="27" fill="#b7a17c" stroke="#816e51" stroke-dasharray="4 5"/><text class="n" x="665" y="571">Instructor</text>
+<text class="n" x="71" y="449">Entrada / salida</text><circle cx="163" cy="482" r="11" fill="#d6af56"/><text class="n" x="70" y="519">Guardia del veto</text><path class="flecha" d="M83 480H127"/>
+<path d="M832 503H953V528H832M939 485v60" fill="#99815d" stroke="#5c4c36" stroke-width="4"/><text class="s" x="902" y="578">Muelle → Cayo</text>
+<text class="n" x="725" y="468">Pesca y carga</text><text class="s" transform="translate(1032 410) rotate(90)">Río · otra ribera visible a lo lejos</text>
+<path class="roca" d="M170 667l32-20 28 18-5 20-37 10zM347 691l31-19 28 25-12 22-30-3zM737 695l33-31 33 22-9 26-35 4z"/>
+<text class="n" x="556" y="741">Arena y tierra firme hasta el muelle</text>
+<path d="M1092 172v-35m0 0l-8 16m8-16 8 16" fill="none" stroke="#eee4c6" stroke-width="3"/><text x="1084" y="131" font-size="17">N</text>
+<text class="s" x="55" y="809">Conservar: siete encargos · interiores · guardado · sicario y Profeta · regreso con jefe y aldeanos</text>
+<text class="s" x="55" y="840">Prioridad: recolocar con biblioteca existente. Meshy opcional: cuatro módulos, presupuesto preliminar 84 créditos.</text>
+<text class="s" x="55" y="870">Riscabruna conserva su propia arquitectura. El dibujo muestra funciones, no fachadas finales.</text>
+</svg>

@@ -46,6 +46,9 @@ func _ready() -> void:
 	set_meta("calles_del_plano",[{"id":"calle_de_albor","ancho":5,"puntos":[[-35*distribucion.separacion.x,0],[27*distribucion.separacion.x,0]]}])
 	set_meta("puntos_del_plano",[{"posicion":Vector2(-34,7)*distribucion.separacion,"nombre":"Salida al sendero"},{"posicion":Vector2(26,7)*distribucion.separacion,"nombre":"Barca al Cayo"},{"posicion":Vector2(-11,-19)*distribucion.separacion,"nombre":"Praderas · montaña"}])
 	preparar.call_deferred()
+	var ingreso := preload("res://mundo/albor/control_de_ingreso.gd").new()
+	ingreso.name="ControlDeIngreso"
+	add_child(ingreso)
 func contiene(p: Vector3) -> bool:
 	var q: Vector3 = distribucion.invertir(p-desplazamiento)
 	return (recinto.grow(margen_visual).has_point(Vector2(q.x,q.z)) or Rect2(-16,-194,10,38).has_point(Vector2(q.x,q.z))) and p.y<30

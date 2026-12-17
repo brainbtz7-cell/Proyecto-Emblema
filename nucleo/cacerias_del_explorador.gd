@@ -8,6 +8,7 @@ const ESPECIES := {"uscita":"Uscita","escarion":"Escarión","krabchio":"Krabchio
 var kit: Resource=preload("res://nucleo/combate/kit_domador_prueba.tres")
 var avistadas: Array[String]=[]
 var objetivos_vencidos: Array[String]=[]
+var asignadas: Array[String]=[]
 var vinculo: bool:
 	get:return kit.recompensa_inicial=="vinculo_persecucion" and str(kit.clave_primera_caceria) in objetivos_vencidos
 
@@ -41,10 +42,19 @@ func _hito_entregado(id: StringName) -> bool:
 	var gestor:=arbol.root.get_node_or_null("Encargos") if arbol else null
 	return gestor!=null and gestor.entregado(id)
 
-func habilitada(clave: String,nivel: int) -> bool:
+func ofertable(clave: String,nivel: int) -> bool:
 	var ficha := definicion(clave)
 	if ficha!=null and ficha.encargo_de_desbloqueo!=&"":return completada(clave) or _hito_entregado(ficha.encargo_de_desbloqueo)
 	return ficha!=null and nivel>=int(ficha.nivel_minimo) and str(ficha.especie) in avistadas and (ficha.requisito==&"" or completada(str(ficha.requisito)))
+
+func habilitada(clave: String,nivel: int) -> bool:
+	return ofertable(clave,nivel) and (completada(clave) or not kit.asignacion_por_maestro or clave in asignadas)
+
+func asignar(clave: String,nivel: int) -> bool:
+	if not ofertable(clave,nivel) or completada(clave) or clave in asignadas:return false
+	asignadas.append(clave)
+	cambiado.emit()
+	return true
 
 func visible_en_diario(ficha: Resource) -> bool:
 	if ficha.encargo_de_desbloqueo!=&"":return completada(str(ficha.clave)) or _hito_entregado(ficha.encargo_de_desbloqueo)
@@ -85,6 +95,8 @@ func resumen(nivel: int) -> String:
 func resumen_de(ficha: Resource,nivel: int) -> String:
 	var recompensa: String=str(kit.nombres().get(str(ficha.recompensa),ficha.recompensa))
 	if completada(str(ficha.clave)):return "%s · Completada\nRecompensa aprendida: %s."%[ficha.titulo,recompensa]
+	if kit.asignacion_por_maestro and ofertable(str(ficha.clave),nivel) and not str(ficha.clave) in asignadas:
+		return "%s · El Maestro de cacerías te busca. Hablá con él para recibir este desafío."%ficha.titulo
 	if ficha.encargo_de_desbloqueo!=&"":
 		if not _hito_entregado(ficha.encargo_de_desbloqueo):
 			var hito: Encargo=load("res://encargos/%s.tres"%ficha.encargo_de_desbloqueo)
@@ -97,11 +109,12 @@ func resumen_de(ficha: Resource,nivel: int) -> String:
 	return "%s · Derrotá al %s especial (0/1).\n%s\nPremio: %s. No requiere entrega."%[ficha.titulo,ESPECIES[ficha.especie],ficha.lugar,recompensa]
 
 func a_diccionario() -> Dictionary:
-	return {"version":4,"variante":kit.nombre_variante(),"avistadas":avistadas.duplicate(),"objetivos_vencidos":objetivos_vencidos.duplicate()}
+	return {"version":5,"variante":kit.nombre_variante(),"avistadas":avistadas.duplicate(),"objetivos_vencidos":objetivos_vencidos.duplicate(),"asignadas":asignadas.duplicate()}
 
 func restaurar(datos: Dictionary) -> void:
 	avistadas.clear()
 	objetivos_vencidos.clear()
+	asignadas.clear()
 	# Solo existía Domador antes de v4; no convertir sus recibos en premios de otra variante.
 	if datos.get("variante","Domador de bestias")!=kit.nombre_variante():
 		cambiado.emit()
@@ -110,6 +123,10 @@ func restaurar(datos: Dictionary) -> void:
 	if vistas is Array:
 		for id: Variant in vistas:
 			if id is String and ESPECIES.has(id) and not id in avistadas:avistadas.append(id)
+	var recibidas: Variant=datos.get("asignadas",[])
+	if recibidas is Array:
+		for clave: Variant in recibidas:
+			if clave is String and definicion(clave)!=null and not clave in asignadas:asignadas.append(clave)
 	objetivos_vencidos.clear()
 	var vencidos: Variant=datos.get("objetivos_vencidos",[])
 	if vencidos is Array:

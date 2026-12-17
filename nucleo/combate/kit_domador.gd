@@ -27,6 +27,8 @@ extends "res://nucleo/combate/kit_explorador.gd"
 @export var maximos_aturdimientos := 1
 func tecnicas_caceria() -> Array:return ORDENES
 
+func _init() -> void:asignacion_por_maestro=true
+
 func nombre_variante() -> String:return "Domador de bestias"
 func atributo_ofensivo() -> String:return "agilidad"
 func insignia() -> String:return "marca_rastreo"

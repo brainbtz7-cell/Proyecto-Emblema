@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-16",
+  "godot": "4.7.2",
+  "modo": "headless",
+  "perfil_aislado": true,
+  "controles": {
+    "integracion": 45,
+    "hitos": 43,
+    "domador": 32,
+    "ordenes": 38,
+    "fichas_menu": 17,
+    "cifras_ritmo": 7,
+    "autoguardado": 14,
+    "cierre_ronda": 35
+  },
+  "total": 231,
+  "fallos": 0,
+  "certificados": "Aviso previo de almacén de certificados de Windows",
+  "revision_visual": false,
+  "mesh_generado": false,
+  "creditos_consumidos": 0,
+  "saldo_consultado": 480,
+  "lote_albor_propuesto": {
+    "cantidad": 4,
+    "geometria": "meshy-t3-preview",
+    "textura": "meshy-7 2k PBR",
+    "ajuste_tamano": true,
+    "costo_por_pieza": 21,
+    "total_estimado": 84,
+    "aprobado_para_generar": false
+  }
+}

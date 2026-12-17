@@ -1,6 +1,10 @@
 # Registro local de adaptación
 
-## 16/12/2026 · Refuerzo de Salud y HUD; frente narrativo pendiente
+## 16/12/2026 · Maestro de Junco, leyenda y permiso de Albor
+
+**Maestro, Anómalos y veto completados · 16/12/2026:** Maestro junto al tablón de Junco; entrega las cacerías del Domador por sus hitos y conserva premios anteriores. «Animales raros» adicional tras las siete entregas de Junco: Uscita azul único en la colina oeste, retorno al Maestro y solo entonces chances Anómalas de 0,25 %. Guardias impiden volver a Albor tras la expulsión; diálogo con jefe pesquero concede permiso, conservando las tres conversaciones interiores. Dos entradas y regreso desde Cayo cubiertos; salida y requisito de Praderas intactos. 231 controles sin ventanas aprobados, incluido combate, guardar y cargar reales con perfil aislado. Sin errores de script en ejecuciones finales; aviso conocido de certificados. [Guía y archivos](MAESTRO_ANOMALOS_Y_VETO_20261216.md). [Propuesta de Albor y paso con plano](PROPUESTA_ALBOR_Y_PASO_20261216.md), todavía no aplicada: cuatro módulos opcionales Meshy por 84 créditos estimados; saldo consultado 480, sin gastos ni generación. Figuras del Maestro/guardias provisionales reutilizadas. Reiniciar sin Nueva partida. Sin debugger ni publicación remota.
+
+## 16/12/2026 · Antecedente: refuerzo de Salud y HUD; pendiente resuelto en la entrada superior
 
 Nueve fichas rivales N2 entre 22–28 PV; Falso Profeta N3/34. Respaldo Klaimyr actualizado y creación del Profeta toma Salud de recurso. HUD sin cuatro accesos ni cartel Whiskerwolf; Tab conserva Diario y suma Inventario/Mapa, Partida se muestra Pausa, sin entrada Tab redundante. Transición entre paneles sin atasco de pausa. 93 controles sin ventanas aprobados, perfil aislado, sin errores de script observados y con aviso de certificados; muestra de duelos mediana 3/2, dos combates de igual nivel a 6. [Guía, evidencia y pendientes](REFUERZO_Y_MENU_20261216.md). Maestro/Animales raros/guardia y bloqueo de chances aún no integrados: pendientes respuestas de pueblo/cadena y retorno a Albor. Parche de estados preparado fuera del juego, sin dejar bloqueos activos sin NPC. No cerrar el pedido ni perder las instrucciones narrativas. Sin debugger, partida habitual o publicación remota.
 

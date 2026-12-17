@@ -40,7 +40,7 @@ func correr() -> void:
 	verificar(not c.disponible(2),"avistar no salta la entrega de la primera misión")
 	var gestor:=root.get_node("Encargos")
 	gestor.desde_diccionario({"encargos":[{"id":"puerto_junco_pescador_lomos","estado":gestor.Estado.COMPLETADO}]})
-	verificar(c.disponible(1) and not c.registrar_victoria("uscita",1),"el hito habilita el ejemplar, nunca una baja común")
+	verificar(c.asignar("uscita_especial_bajios",1) and c.disponible(1) and not c.registrar_victoria("uscita",1),"el hito habilita el ejemplar, nunca una baja común")
 	for i in 7:c.registrar_victoria("escarion",2)
 	verificar(c.objetivos_vencidos.is_empty() and not c.vinculo,"no mezcla especies")
 	for i in 7:c.registrar_victoria("uscita",2)

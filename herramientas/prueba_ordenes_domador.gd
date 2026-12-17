@@ -43,6 +43,7 @@ func correr() -> void:
 	var hitos: Array[Dictionary]=[]
 	for ficha: Resource in e.kit.definiciones_de_caceria:hitos.append({"id":str(ficha.encargo_de_desbloqueo),"estado":gestor.Estado.COMPLETADO})
 	gestor.desde_diccionario({"encargos":hitos})
+	for ficha: Resource in e.kit.definiciones_de_caceria:c.asignar(str(ficha.clave),10)
 	c.avistar("uscita")
 	verificar(c.registrar_victoria("uscita",2,"uscita_especial_bajios"),"premio histórico del Uscita conservado")
 	verificar(not c.registrar_victoria("escarion",2) and not c.registrar_victoria("uscita",2,"escarion_especial_marismas"),"ni fauna común ni otra especie reemplazan al especial")

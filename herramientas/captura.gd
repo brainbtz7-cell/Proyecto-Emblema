@@ -532,7 +532,7 @@ func _encargo_del_guardia(escena: Node, jugador: CharacterBody3D) -> bool:
 	return exito
 
 
-# Lanzar con "--anomalia-forzada" para que todos los animales sean Anómalos.
+# Tras entregar «Animales raros», "--anomalia-forzada" vuelve Anómalas las nuevas apariciones.
 func _anomala(escena: Node, jugador: CharacterBody3D) -> void:
 	await _esperar_fisica(20)
 	var lista := _uscitas(escena)

@@ -17,7 +17,7 @@ func _al_entregar_hito(encargo: Encargo,estado: int) -> void:
 	for ficha: Resource in c.kit.definiciones_de_caceria:
 		if ficha.encargo_de_desbloqueo!=encargo.id or c.completada(str(ficha.clave)):continue
 		c.cambiado.emit()
-		Interfaz.mostrar_aviso_contextual("Nueva cacería · "+str(ficha.titulo),c.resumen_de(ficha,jugador.nivel_de_prueba)+"\nTab → Diario")
+		Interfaz.mostrar_aviso_contextual("El Maestro de cacerías te llama" if c.kit.asignacion_por_maestro else "Nueva cacería · "+str(ficha.titulo),c.resumen_de(ficha,jugador.nivel_de_prueba)+"\nConsultá el Diario.")
 
 func _process(delta: float) -> void:
 	_espera-=delta
