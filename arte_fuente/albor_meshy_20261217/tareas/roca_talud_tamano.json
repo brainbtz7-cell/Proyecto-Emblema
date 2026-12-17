@@ -1,0 +1,11 @@
+{
+  "id": "roca_talud",
+  "generacion_id": "01a28225-34dc-7427-8e91-a3fc66d5a593",
+  "tamano": {
+    "status": "CREATED",
+    "task_id": "01a28229-c2b4-727e-88c5-b50eb714bcf3",
+    "task_type": "model"
+  },
+  "ajuste_m": 8,
+  "origen": "bottom"
+}

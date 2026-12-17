@@ -1,5 +1,7 @@
 # Albor y el camino a Riscabruna · propuesta para revisar
 
+**Actualización · 17/12/2026:** el creador aprobó estas cuatro piezas y su lote de 84 créditos. Ya están generadas e incorporadas: [estado vigente, galería y gasto](ALBOR_MESHY_20261217.md). Las menciones posteriores a aprobación o generación pendiente describen la etapa histórica de esta propuesta.
+
 **Actualización:** plano aprobado por el creador y redistribución incorporada con recursos existentes. Ver [implementación y pruebas](REDISTRIBUCION_ALBOR_20261216.md). Las cuatro láminas siguen pendientes de revisión antes de generar modelos en Meshy; cero créditos consumidos.
 
 El documento inferior conserva la propuesta que dio origen al pase.

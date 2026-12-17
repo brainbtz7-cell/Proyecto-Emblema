@@ -1,5 +1,5 @@
 extends Node3D
-## El patio cívico existente recibe una cubierta de paja de la biblioteca aprobada.
+## El patio cívico conserva su acceso y recibe el exterior de paja aprobado.
 var intriga: Node3D
 var distribucion: Resource
 var terreno: Terreno
@@ -16,16 +16,21 @@ func _ready() -> void:
 		for z: float in [-intriga.MEDIO_PATIO.y,intriga.MEDIO_PATIO.y]:
 			cima = maxf(cima,terreno.altura_en(centro.x+x,centro.y+z)+intriga.ALTO_DEL_MURO)
 	position = distribucion.distribuir(Vector3(centro.x,cima-3.465,centro.y))
-	var modelo := preload("res://mundo/junco_muestra/modelos/CasaPrincipal.glb").instantiate() as Node3D
-	techo = modelo.find_child("Techo",true,false).duplicate() as Node3D
-	techo.name = "CubiertaCompleta"
-	modelo.free()
-	techo.scale = Vector3((medio.y*2+2)/14.0,1,(medio.x*2+2)/8.0)
+	var suelo: float=cima-intriga.ALTO_DEL_MURO+distribucion.elevacion_civica-position.y
+	techo = preload("res://mundo/albor/modelos/catalogo_meshy.gd").edificio("fachada_civica",Vector2(medio.y*2,medio.x*2),5.4,suelo,3.0)
+	techo.name = "ExteriorCivicoMeshy"
 	techo.rotation.y=PI/2
-	techo.position.y+=distribucion.elevacion_civica
 	add_child(techo)
 	_pavimento(cima-intriga.ALTO_DEL_MURO+distribucion.elevacion_civica)
 	add_to_group("interiores")
+	_muros_interiores(false)
+
+func _muros_interiores(activos: bool) -> void:
+	for cuerpo: Node in intriga.get_children():
+		if not str(cuerpo.name).begins_with("Muro"):continue
+		for vista: MeshInstance3D in cuerpo.find_children("*","MeshInstance3D",true,false):vista.visible=activos
+	for ruta: String in ["PavimentoCivico","RampaDelPorton"]:
+		for vista: MeshInstance3D in get_node(ruta).find_children("*","MeshInstance3D",true,false):vista.visible=activos
 
 func _pavimento(cota: float) -> void:
 	var base:=StaticBody3D.new()
@@ -87,6 +92,7 @@ func _physics_process(_delta: float) -> void:
 	if dentro==_dentro:return
 	_dentro = dentro
 	techo.visible = not dentro
+	_muros_interiores(dentro)
 	if dentro:_jugador.get_node("Camara").entrar_en_edificio(self,13.0,-35.0)
 	else:_jugador.get_node("Camara").salir_de_edificio(self)
 

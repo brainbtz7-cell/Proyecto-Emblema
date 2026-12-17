@@ -1,0 +1,121 @@
+{
+  "fecha": "2026-12-17",
+  "aprobado": true,
+  "saldo_inicial": {
+    "balance": 270,
+    "downloads": {
+      "extra_left": 0,
+      "period_left": 0,
+      "period_limit": 0,
+      "plan": "pro",
+      "unlimited": true
+    },
+    "other_prices": {
+      "animate_model": 3,
+      "check_rigging": 1,
+      "image_to_relief": 20,
+      "remesh_model": 5,
+      "resize_model": 1,
+      "rig_model": 5,
+      "text_to_motion": {
+        "prime": 10,
+        "swift": 3
+      }
+    },
+    "prices": {
+      "geometry": {
+        "latest": 20,
+        "meshy-7": 20,
+        "meshy-7.1": 20,
+        "meshy-7.5": 20,
+        "meshy-smart-topology-latest": 10,
+        "meshy-t2": 5,
+        "meshy-t2.5": 5,
+        "meshy-t3-preview": 10
+      },
+      "geometry_resolution": {
+        "2k": 5,
+        "4k": 5
+      },
+      "image_to_3d": 30,
+      "image_to_3d_untextured": 20,
+      "image_to_image": 12,
+      "text_to_3d_preview": 20,
+      "text_to_3d_refine": 10,
+      "text_to_image": 9,
+      "texture": {
+        "meshy-7": {
+          "2k": 10,
+          "4k": 10,
+          "8k": 15
+        },
+        "meshy-n1": {
+          "2k": 10
+        }
+      }
+    }
+  },
+  "total_maximo": 84,
+  "modelos": [
+    {
+      "id": "fachada_civica",
+      "fuente_generada": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-8bf10f4e-bdc4-46ac-a57c-1dcc94c0aaf6.png",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/referencias/fachada_civica.png",
+      "lado_mayor_m": 14,
+      "caras_objetivo": 20000,
+      "geometria": "meshy-t3-preview",
+      "textura": "meshy-7",
+      "pbr": true,
+      "resolucion": "2k",
+      "creditos_previstos": 21,
+      "request_id": "emblema-albor-20261217-fachada_civica-v1",
+      "request_id_tamano": "emblema-albor-20261217-fachada_civica-tamano-v1",
+      "estado": "PREPARADO"
+    },
+    {
+      "id": "vivienda_pescadores",
+      "fuente_generada": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-48a2e2ca-7db4-4874-a8be-3d9e8f0ab7a8.png",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/referencias/vivienda_pescadores.png",
+      "lado_mayor_m": 9,
+      "caras_objetivo": 12000,
+      "geometria": "meshy-t3-preview",
+      "textura": "meshy-7",
+      "pbr": true,
+      "resolucion": "2k",
+      "creditos_previstos": 21,
+      "request_id": "emblema-albor-20261217-vivienda_pescadores-v1",
+      "request_id_tamano": "emblema-albor-20261217-vivienda_pescadores-tamano-v1",
+      "estado": "PREPARADO"
+    },
+    {
+      "id": "cobertizo_trabajo",
+      "fuente_generada": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-c8212923-3961-411a-870c-27331b998c39.png",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/referencias/cobertizo_trabajo.png",
+      "lado_mayor_m": 6,
+      "caras_objetivo": 8000,
+      "geometria": "meshy-t3-preview",
+      "textura": "meshy-7",
+      "pbr": true,
+      "resolucion": "2k",
+      "creditos_previstos": 21,
+      "request_id": "emblema-albor-20261217-cobertizo_trabajo-v1",
+      "request_id_tamano": "emblema-albor-20261217-cobertizo_trabajo-tamano-v1",
+      "estado": "PREPARADO"
+    },
+    {
+      "id": "roca_talud",
+      "fuente_generada": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-cff7ba59-43f7-45d7-8246-f8c3928cc04a.png",
+      "referencia": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/referencias/roca_talud.png",
+      "lado_mayor_m": 8,
+      "caras_objetivo": 6000,
+      "geometria": "meshy-t3-preview",
+      "textura": "meshy-7",
+      "pbr": true,
+      "resolucion": "2k",
+      "creditos_previstos": 21,
+      "request_id": "emblema-albor-20261217-roca_talud-v1",
+      "request_id_tamano": "emblema-albor-20261217-roca_talud-tamano-v1",
+      "estado": "PREPARADO"
+    }
+  ]
+}

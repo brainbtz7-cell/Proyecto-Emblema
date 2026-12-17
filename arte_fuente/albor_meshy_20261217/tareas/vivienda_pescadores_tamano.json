@@ -1,0 +1,11 @@
+{
+  "id": "vivienda_pescadores",
+  "generacion_id": "01a28224-e398-752a-bda6-d840bcca7316",
+  "tamano": {
+    "status": "CREATED",
+    "task_id": "01a28228-48e1-742a-9322-38d85ffe9f98",
+    "task_type": "model"
+  },
+  "ajuste_m": 9,
+  "origen": "bottom"
+}

@@ -27,6 +27,7 @@ func correr() -> void:
 	for casa: Node3D in mundo.get_node("Elementos").get_children():
 		if casa.get_meta("poblado_visual","")=="Albor":casas.append(casa)
 	verificar(casas.size()==5,"conserva las cinco viviendas y sus tamaños")
+	await revisar_modulos(casas)
 	verificar(albor.get_meta("pueblo_unificado") and albor.get_meta("calles_del_plano").size()==5,"ciudad única con cinco calles coherentes en mapa y suelo")
 	var posada: Node3D=mundo.get_node("DescansoAlbor")
 	verificar(posada.global_position.distance_to(sitio(Vector2(-18,-128)))<.3,"taberna al suroeste con su interior")
@@ -55,11 +56,14 @@ func correr() -> void:
 	await tramo(Vector2(-29,-140),Vector2(-15,-140),"entrada y tablón")
 	await tramo(Vector2(-7,-142.5),Vector2(7,-142),"plaza hacia río")
 	await tramo(Vector2(8,-142),Vector2(26,-142),"sube al muelle sin saltar")
+	await tramo(Vector2(10,-132),Vector2(16,-132),"entra al cobertizo de redes sin saltar")
 	await tramo(Vector2(-18,-137),Vector2(-18,-129),"entra a taberna sin saltar")
 	verificar(posada.contiene(jugador.global_position),"servicio de descanso conserva el interior visitable")
 	await tramo(Vector2(-11,-154),Vector2(-26,-154),"portón y rampa cívica")
 	verificar(ayuntamiento.contiene(jugador.global_position),"patio del líder visitable tras la investigación")
+	verificar(not ayuntamiento.techo.visible and ayuntamiento.get_node("PavimentoCivico").get_child(1).visible,"interior revela el patio completo y evita superponer ambos suelos")
 	await tramo(Vector2(-11,-145),Vector2(-11,-160),"plaza al ramal de Praderas")
+	verificar(ayuntamiento.techo.visible and not ayuntamiento.get_node("PavimentoCivico").get_child(1).visible,"exterior recupera cubierta sin duplicar pavimentos")
 	var camino: Node3D=albor.get_node("SenderoDeSalidaAPraderas")
 	var desde: Vector3=camino.punto_en(-161)+Vector3.UP*.15
 	var hasta: Vector3=camino.punto_en(-181)+Vector3.UP*.15
@@ -86,3 +90,38 @@ func correr() -> void:
 		if FileAccess.file_exists(archivo):DirAccess.remove_absolute(archivo)
 	print("REDISTRIBUCION_ALBOR_FINAL controles=",total," fallos=",fallos)
 	quit(fallos)
+
+func revisar_modulos(casas: Array[Node3D]) -> void:
+	var catalogo: GDScript=load("res://mundo/albor/modelos/catalogo_meshy.gd")
+	for id: String in ["fachada_civica","vivienda_pescadores","cobertizo_trabajo","roca_talud"]:
+		var modelo: Node3D=catalogo.crear(id)
+		var texturas_ok:=true
+		var hay_pbr:=false
+		var finitos:=true
+		var acceso_libre:=true
+		for pieza: MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):
+			for s in pieza.mesh.get_surface_count():
+				var material: BaseMaterial3D=pieza.mesh.surface_get_material(s)
+				if material.albedo_texture!=null:
+					hay_pbr=true
+					for textura: Texture2D in [material.albedo_texture,material.normal_texture,material.roughness_texture]:
+						texturas_ok=texturas_ok and textura!=null and textura.get_size()==Vector2(2048,2048)
+					texturas_ok=texturas_ok and material.metallic==0
+				var datos: Array=pieza.mesh.surface_get_arrays(s)
+				var puntos: PackedVector3Array=datos[Mesh.ARRAY_VERTEX]
+				for p: Vector3 in puntos:finitos=finitos and p.is_finite()
+				if id=="fachada_civica":
+					var indices: PackedInt32Array=datos[Mesh.ARRAY_INDEX]
+					for t in range(0,indices.size(),3):
+						var choque: Variant=Geometry3D.ray_intersects_triangle(Vector3(0,1.7,6),Vector3(0,0,-1),puntos[indices[t]],puntos[indices[t+1]],puntos[indices[t+2]])
+						if choque!=null and choque.z>-.5:acceso_libre=false
+		verificar(hay_pbr and texturas_ok and finitos,"módulo con PBR 2K, sin metal y geometría válida: "+id)
+		verificar(modelo.find_children("*","CollisionObject3D",true,false).is_empty(),"módulo no duplica colisiones técnicas: "+id)
+		if id=="fachada_civica":verificar(acceso_libre,"hueco visual real del portón, sin pared rellena")
+		modelo.free()
+	for casa: Node3D in casas:
+		verificar(casa.has_node("ViviendaPescadoresMeshy") and not casa.has_node("FachadaAlbor"),"vivienda reemplazada sin fachadas superpuestas: "+str(casa.name))
+	var puesto: Node3D=albor.get_node("CobertizoDelMuelle")
+	verificar(puesto.has_node("PlataformaDelCobertizo") and puesto.has_node("RedReparadaDelCobertizo"),"cobertizo conserva apoyo y red reparada del proyecto")
+	verificar(albor.get_node("RocasDeOrilla").find_children("TaludMeshy*","Node3D",false,false).size()==6,"taludes distribuidos a ambos lados del ramal")
+	await process_frame

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ALBOR_ESCENA_PREPARADA fachada_civica
+ALBOR_ESCENA_PREPARADA vivienda_pescadores
+ALBOR_ESCENA_PREPARADA cobertizo_trabajo
+ALBOR_ESCENA_PREPARADA roca_talud
+ALBOR_PREPARADOS_FINAL 4

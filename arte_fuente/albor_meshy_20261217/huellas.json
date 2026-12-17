@@ -1,0 +1,90 @@
+{
+  "fecha": "2026-12-17",
+  "archivos": [
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/modelos/cobertizo_trabajo/meshy-9505d1b1.glb",
+      "bytes": 9723244,
+      "sha256": "04b81af7a79a3af921b213137578527ce35615fb2ea9a5403c7622d554d51f06"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/modelos/fachada_civica/meshy-deeeec1f.glb",
+      "bytes": 10228428,
+      "sha256": "0447ec077b6db9d466ad8bf05dd9b04ca7b4871e8c05e327bcc5e6c92332380f"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/modelos/roca_talud/meshy-b714bcf3.glb",
+      "bytes": 9035376,
+      "sha256": "c70a608dbad1362ca1c4c7e036726f2980f945209a0cf1039eea9d7ce9d29ec4"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/modelos/vivienda_pescadores/meshy-5ffe9f98.glb",
+      "bytes": 9561568,
+      "sha256": "6e37ed2c6daed1aae90625367fc2e76a6f04a2843ef15600f4fdfe0eb4177a7f"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/adaptados/cobertizo_trabajo.glb",
+      "bytes": 10328716,
+      "sha256": "d913d3e54eec2b93c8159c0082fca126d185f85611b569ac2c1b652dd6f1d4f9"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/adaptados/fachada_civica.glb",
+      "bytes": 11075620,
+      "sha256": "9f368a56b7a435e4d614b0a8c4bf297efd1656fbe7a0cf7485b5ea9bd7f4296d"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/adaptados/roca_talud.glb",
+      "bytes": 9511252,
+      "sha256": "690da2b7a5f67857270b78cd0ca50540c80a2b7e4391c2c80c755d1ae7b4dc46"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/adaptados/vivienda_pescadores.glb",
+      "bytes": 10146192,
+      "sha256": "6cfa91eaf592408ca2551ae303641b4b3830cc111a70a7d3e4e3195c716122c4"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/referencias/cobertizo_trabajo.png",
+      "bytes": 2149706,
+      "sha256": "e6675ad9809300442bd716290967a946028310dd11a67eee399ee71309a703b5"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/referencias/fachada_civica.png",
+      "bytes": 2099449,
+      "sha256": "7737d1011735e22e12ef5f61655ec05a381e430beee89646cb583a2cfd168fc0"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/referencias/prompts.json",
+      "bytes": 5490,
+      "sha256": "6bbfcee5a35ea013d790d792a2344b5d2b139cc1586be647c21b5dba79a9dcfd"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/referencias/roca_talud.png",
+      "bytes": 1711707,
+      "sha256": "07c2bce2f010060a83e0c88cc3d22ee60b502d9fa6266fb406e68bb717cfde94"
+    },
+    {
+      "archivo": "arte_fuente/albor_meshy_20261217/referencias/vivienda_pescadores.png",
+      "bytes": 2212702,
+      "sha256": "1e15d49ae0c8b2c1cbad7b0e9c64a4e7dd06192941a1e0ce56c63c8ff8cbdb19"
+    },
+    {
+      "archivo": "mundo/albor/modelos/preparados/cobertizo_trabajo.scn",
+      "bytes": 20466394,
+      "sha256": "0f2d31bcdf4dc5ecdc4adcd1d00b6c98120ef0058f91b0b2d890b477f09767e3"
+    },
+    {
+      "archivo": "mundo/albor/modelos/preparados/fachada_civica.scn",
+      "bytes": 20076002,
+      "sha256": "04d7d5c6314c4f26819de6548734a710f23c65901603dc309efdea716bbdc5b7"
+    },
+    {
+      "archivo": "mundo/albor/modelos/preparados/roca_talud.scn",
+      "bytes": 17279906,
+      "sha256": "ef0bf6834fc53e614d180406bfbe0251e823e1de0182490c635fe12999acf32d"
+    },
+    {
+      "archivo": "mundo/albor/modelos/preparados/vivienda_pescadores.scn",
+      "bytes": 19575920,
+      "sha256": "0051c06d58029ad2ef74ca9676d497c7fdb551395974909569cb7d46f7707d7a"
+    }
+  ]
+}

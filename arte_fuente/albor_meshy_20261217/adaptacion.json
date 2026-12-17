@@ -1,0 +1,126 @@
+[
+  {
+    "id": "fachada_civica",
+    "archivo_fuente_adaptada": "arte_fuente/albor_meshy_20261217/adaptados/fachada_civica.glb",
+    "archivo_juego": "mundo/albor/modelos/preparados/fachada_civica.scn",
+    "dimensiones_godot": [
+      14.0,
+      5.400000095367432,
+      10.0
+    ],
+    "plataforma_y": 0.55,
+    "pared_frontal_z": 2.5,
+    "pared_trasera_z": -3.7,
+    "triangulos": 23664,
+    "texturas": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "frente_godot": "+Z",
+    "origen": "centro inferior",
+    "corte_acceso": true
+  },
+  {
+    "id": "vivienda_pescadores",
+    "archivo_fuente_adaptada": "arte_fuente/albor_meshy_20261217/adaptados/vivienda_pescadores.glb",
+    "archivo_juego": "mundo/albor/modelos/preparados/vivienda_pescadores.scn",
+    "dimensiones_godot": [
+      9.0,
+      4.699999809265137,
+      6.0
+    ],
+    "plataforma_y": 0.775,
+    "pared_frontal_z": -2.2,
+    "pared_trasera_z": -2.3000000000000003,
+    "triangulos": 12553,
+    "texturas": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "frente_godot": "+Z",
+    "origen": "centro inferior",
+    "corte_acceso": false
+  },
+  {
+    "id": "cobertizo_trabajo",
+    "archivo_fuente_adaptada": "arte_fuente/albor_meshy_20261217/adaptados/cobertizo_trabajo.glb",
+    "archivo_juego": "mundo/albor/modelos/preparados/cobertizo_trabajo.scn",
+    "dimensiones_godot": [
+      6.0,
+      3.4000000953674316,
+      4.0
+    ],
+    "plataforma_y": 0.30000000000000004,
+    "pared_frontal_z": -1.3,
+    "pared_trasera_z": -1.3,
+    "triangulos": 10046,
+    "texturas": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "frente_godot": "+Z",
+    "origen": "centro inferior",
+    "corte_acceso": false
+  },
+  {
+    "id": "roca_talud",
+    "archivo_fuente_adaptada": "arte_fuente/albor_meshy_20261217/adaptados/roca_talud.glb",
+    "archivo_juego": "mundo/albor/modelos/preparados/roca_talud.scn",
+    "dimensiones_godot": [
+      8.0,
+      3.0,
+      3.0
+    ],
+    "plataforma_y": 0.0,
+    "pared_frontal_z": 0.7000000000000001,
+    "pared_trasera_z": -0.8,
+    "triangulos": 6884,
+    "texturas": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "frente_godot": "+Z",
+    "origen": "centro inferior",
+    "corte_acceso": false
+  }
+]

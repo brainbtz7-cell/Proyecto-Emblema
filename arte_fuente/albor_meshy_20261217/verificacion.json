@@ -1,0 +1,37 @@
+{
+  "fecha": "2026-12-17",
+  "motor": "Godot 4.7.2",
+  "modo": "headless, sin ventanas",
+  "perfil": "Codex/Revisiones/Albor_Meshy_20261217/PerfilPrueba, aislado de la partida habitual",
+  "pruebas": [
+    {
+      "script": "herramientas/prueba_redistribucion_albor.gd",
+      "controles": 56,
+      "fallos": 0,
+      "log": "arte_fuente/albor_meshy_20261217/pruebas/redistribucion.log"
+    },
+    {
+      "script": "herramientas/prueba_maestro_y_veto.gd",
+      "controles": 46,
+      "fallos": 0,
+      "log": "arte_fuente/albor_meshy_20261217/pruebas/maestro_veto.log"
+    }
+  ],
+  "controles_totales": 102,
+  "fallos": 0,
+  "archivos_con_sha256_comprobados": 17,
+  "png_crc_correctos": true,
+  "revision_visual_modelos": "Blender en segundo plano: cuatro vistas adaptadas inspeccionadas",
+  "revision_grafica_aventura": false,
+  "avisos": [
+    "Aviso conocido al leer el almacén de certificados raíz de Windows. Sin errores de script en las ejecuciones finales."
+  ],
+  "limites": [
+    "No se midieron FPS ni tiempos de carga comparativos.",
+    "Las pruebas de recorrido verifican colisiones; no sustituyen la revisión artística conjunta dentro del juego."
+  ],
+  "gasto_creditos": 84,
+  "saldo_al_finalizar_generacion": 186,
+  "galeria_enlaces_correctos": true,
+  "ultima_modificacion_visual": "Respaldo de cubierta retraído bajo los paños, sin rellenar fuera del alero; nuevo recorrido final de 56 controles después de preparar las escenas."
+}

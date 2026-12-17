@@ -1,5 +1,7 @@
 # Puerto Albor · redistribución y cuatro módulos para revisar
 
+**Actualización · 17/12/2026:** el creador aprobó estas cuatro piezas y su lote de 84 créditos. Ya están generadas e incorporadas: [estado vigente, galería y gasto](ALBOR_MESHY_20261217.md). Las menciones posteriores a aprobación o generación pendiente describen la etapa histórica de esta propuesta.
+
 [Mapa actualizado de la implementación](arte_diseno/albor/mapa_actual_20261217/albor_distribucion_actual.png) · [SVG y alcance](arte_diseno/albor/mapa_actual_20261217/LEEME.md), preparados el 17/12/2026 a partir de las posiciones actuales.
 
 Se aplica la composición del [plano aprobado](arte_diseno/albor/plano_albor_propuesto_20261216.svg) con la biblioteca actual del proyecto. La aprobación del plano **no se interpreta como aprobación de las cuatro láminas ni de generar modelos 3D**. No hubo operaciones de generación en Meshy ni gastos de sus créditos.

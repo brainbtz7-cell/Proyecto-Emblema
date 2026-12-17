@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-17",
+  "saldo_inicial": 270,
+  "saldo_final": 186,
+  "creditos_del_lote": 84,
+  "modelos": [
+    {
+      "id": "fachada_civica",
+      "generacion": "01a28224-4fcb-77e3-9b05-977ace99a47f",
+      "tamano": "01a28226-9efa-7561-ad3f-f0acdeeeec1f",
+      "archivo": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/modelos/fachada_civica/meshy-deeeec1f.glb",
+      "size": [
+        10.744503021240234,
+        4.917435646057129,
+        14
+      ],
+      "caras_objetivo": 20000,
+      "estado": "SUCCEEDED",
+      "request_id": "emblema-albor-20261217-fachada_civica-v1",
+      "request_id_tamano": "emblema-albor-20261217-fachada_civica-tamano-v1",
+      "archivo_relativo": "arte_fuente/albor_meshy_20261217/modelos/fachada_civica/meshy-deeeec1f.glb"
+    },
+    {
+      "id": "vivienda_pescadores",
+      "generacion": "01a28224-e398-752a-bda6-d840bcca7316",
+      "tamano": "01a28228-48e1-742a-9322-38d85ffe9f98",
+      "archivo": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/modelos/vivienda_pescadores/meshy-5ffe9f98.glb",
+      "size": [
+        7.724959373474121,
+        4.787978172302246,
+        9
+      ],
+      "caras_objetivo": 12000,
+      "estado": "SUCCEEDED",
+      "request_id": "emblema-albor-20261217-vivienda_pescadores-v1",
+      "request_id_tamano": "emblema-albor-20261217-vivienda_pescadores-tamano-v1",
+      "archivo_relativo": "arte_fuente/albor_meshy_20261217/modelos/vivienda_pescadores/meshy-5ffe9f98.glb"
+    },
+    {
+      "id": "cobertizo_trabajo",
+      "generacion": "01a28225-0684-764d-9d90-8d565baf7620",
+      "tamano": "01a28229-b258-7224-a121-3cf79505d1b1",
+      "archivo": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/modelos/cobertizo_trabajo/meshy-9505d1b1.glb",
+      "size": [
+        6,
+        3.696141481399536,
+        4.692723751068115
+      ],
+      "caras_objetivo": 8000,
+      "estado": "SUCCEEDED",
+      "request_id": "emblema-albor-20261217-cobertizo_trabajo-v1",
+      "request_id_tamano": "emblema-albor-20261217-cobertizo_trabajo-tamano-v1",
+      "archivo_relativo": "arte_fuente/albor_meshy_20261217/modelos/cobertizo_trabajo/meshy-9505d1b1.glb"
+    },
+    {
+      "id": "roca_talud",
+      "generacion": "01a28225-34dc-7427-8e91-a3fc66d5a593",
+      "tamano": "01a28229-c2b4-727e-88c5-b50eb714bcf3",
+      "archivo": "C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision/arte_fuente/albor_meshy_20261217/modelos/roca_talud/meshy-b714bcf3.glb",
+      "size": [
+        7.999999523162842,
+        2.294095277786255,
+        5.858330726623535
+      ],
+      "caras_objetivo": 6000,
+      "estado": "SUCCEEDED",
+      "request_id": "emblema-albor-20261217-roca_talud-v1",
+      "request_id_tamano": "emblema-albor-20261217-roca_talud-tamano-v1",
+      "archivo_relativo": "arte_fuente/albor_meshy_20261217/modelos/roca_talud/meshy-b714bcf3.glb"
+    }
+  ]
+}

@@ -2,11 +2,16 @@ extends Node3D
 ## Acabado visual sobre el Albor existente: conserva relieve, vecinos, patio y embarque.
 const FACHADA := preload("res://mundo/edificios/fachada_de_junco.gd")
 const PERFIL := preload("res://mundo/perfil_visual_regional.gd")
+const MODULOS := preload("res://mundo/albor/modelos/catalogo_meshy.gd")
 ## Área de acabado gráfico; no delimita ni bloquea la exploración.
 @export var recinto := Rect2(-42,-165,76,46)
 ## Semilla y densidad del borde costero, editables sin tocar las misiones.
 @export var semilla := 4122026
 @export_range(0,160) var matas := 72
+## Solar nativo del cobertizo; no mueve el muelle ni sus interacciones.
+@export var solar_cobertizo := Vector2(16,-132)
+## Tamaño de las rocas nuevas del ramal, independiente de sus límites técnicos.
+@export_range(.1,1.5) var escala_taludes := .34
 ## Luz compartida con el estilo aprobado de Junco.
 @export var ambiente: Environment = preload("res://mundo/junco/ambiente_junco.tres")
 ## Separación entre el perfil definido y el exterior del pueblo.
@@ -71,6 +76,7 @@ func preparar() -> void:
 	_acabados(taberna.get_node("MurosRecortados"))
 	_suelo()
 	_ambientar()
+	_modulos_de_oficio()
 	_trasladar_recinto()
 	PERFIL.registrar(self,contiene,ambiente,320)
 	var casas: Array[Dictionary] = []
@@ -175,8 +181,8 @@ func _ambientar() -> void:
 		_prop("ArbolCostero",p,azar.randf_range(1.15,1.45),azar.randf()*TAU,vegetacion)
 	for i in 20:
 		var p := Vector2(azar.randf_range(15,18),azar.randf_range(-157,-149) if i%2 else azar.randf_range(-133,-124))
+		if p.distance_to(solar_cobertizo)<4:continue
 		_prop("Roca",p,azar.randf_range(.65,1.3),azar.randf()*TAU,rocas)
-	_prop("SecaderoDeRed",Vector2(17,-131),.65,.2,oficios)
 	_prop("Cargas",Vector2(13,-147),.8,.15,oficios)
 	_prop("Cargas",Vector2(14,-151),.8,-.35,oficios)
 
@@ -218,6 +224,13 @@ func _trasladar_recinto() -> void:
 				construccion.free()
 				continue
 			var antes := Vector2(construccion.position.x,construccion.position.z)
+			if construccion.get_meta("poblado_visual","")=="Albor":
+				var anterior:=construccion.get_node_or_null("FachadaAlbor")
+				if anterior:anterior.free()
+				var alto:=2.8
+				for cuerpo: CollisionShape3D in construccion.find_children("*","CollisionShape3D",true,false):
+					if cuerpo.shape is BoxShape3D and cuerpo.shape.size.y>1.5:alto=cuerpo.shape.size.y
+				construccion.add_child(MODULOS.edificio("vivienda_pescadores",construccion.get_meta("planta"),alto+1.6))
 			var traslados: Dictionary=distribucion.solares.merged(distribucion.utileria)
 			for origen: Vector2 in traslados:
 				if antes.distance_to(origen)>.1:continue
@@ -242,15 +255,16 @@ func _trasladar_recinto() -> void:
 		var p: Vector2 = distribucion.actores[ruta]
 		actor.global_position = convertir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+.05,p.y))
 	fuentes.append(mundo.get_node("DescansoAlbor/Exterior"))
-	for hijo in mundo.get_node("IntrigaAlbor").get_children():
-		if hijo is StaticBody3D and (str(hijo.name).begins_with("Muro") or hijo.name=="PasoAlLider"):fuentes.append(hijo)
+	var porton:=mundo.get_node("IntrigaAlbor/PasoAlLider") as Node3D
+	fuentes.append(porton)
 	var ayuntamiento := preload("res://mundo/albor/ayuntamiento.gd").new()
 	ayuntamiento.name = "Ayuntamiento"
 	ayuntamiento.intriga = mundo.get_node("IntrigaAlbor")
 	ayuntamiento.distribucion = distribucion
 	ayuntamiento.terreno = _terreno as Terreno
 	add_child(ayuntamiento)
-	fuentes.append(ayuntamiento)
+	fuentes.append(ayuntamiento.techo)
+	fuentes.append(get_node("CobertizoDelMuelle"))
 	# Los habitantes llegaron antes que la plataforma; renovar su apoyo en el pavimento cívico.
 	mundo.get_node("IntrigaAlbor")._lider._apoyar_en_el_suelo()
 	for vecino: Node3D in mundo.get_node("IntrigaAlbor")._bloqueadores:vecino._apoyar_en_el_suelo()
@@ -282,6 +296,75 @@ func _trasladar_recinto() -> void:
 	var entrada_norte := montaje.paso(mundo,"EntradaAAlborDesdePraderas",Vector3(-43,_terreno.altura_en(-43,-160),-160),-PI/2,llegada_norte,"Puerto Albor")
 	entrada_norte.cadena_requerida = salida_norte.cadena_requerida
 	entrada_norte._actualizar()
+
+func _modulos_de_oficio() -> void:
+	var puesto:=MODULOS.crear("cobertizo_trabajo")
+	puesto.name="CobertizoDelMuelle"
+	var p:=solar_cobertizo
+	var cota:=-INF
+	for x: float in [-2,2]:
+		for z: float in [-3,3]:cota=maxf(cota,_terreno.altura_en(p.x+x,p.y+z))
+	puesto.position=distribuir(Vector3(p.x,cota-.27,p.y))
+	puesto.rotation.y=-PI/2
+	add_child(puesto)
+	var suelo:=StaticBody3D.new()
+	suelo.name="PlataformaDelCobertizo"
+	var forma:=CollisionShape3D.new()
+	var caja:=BoxShape3D.new()
+	caja.size=Vector3(5.4,.12,3.5)
+	forma.shape=caja
+	suelo.position.y=.24
+	suelo.add_child(forma)
+	puesto.add_child(suelo)
+	_rampa_del_cobertizo(puesto)
+	var red: Node3D=(preload("res://mundo/junco_muestra/modelos/SecaderoDeRed.glb") as PackedScene).instantiate()
+	red.name="RedReparadaDelCobertizo"
+	red.position=Vector3(0,.3,-.8)
+	red.scale=Vector3.ONE*.65
+	puesto.add_child(red)
+	for i in 6:
+		var roca:=MODULOS.crear("roca_talud")
+		roca.name="TaludMeshy%d"%i
+		var q:=Vector2(-18 if i%2==0 else -4,-164-i*3.3)
+		roca.position=distribuir(Vector3(q.x,_terreno.altura_en(q.x,q.y)-.1,q.y))
+		roca.scale=Vector3.ONE*escala_taludes
+		roca.rotation.y=i*.9
+		get_node("RocasDeOrilla").add_child(roca)
+
+func _rampa_del_cobertizo(puesto: Node3D) -> void:
+	var puntos:=PackedVector3Array()
+	var superficie:=PackedVector3Array()
+	for x: float in [-1.5,1.5]:
+		for z: float in [1.45,3.3]:
+			var nativo: Vector3=distribucion.invertir(puesto.transform*Vector3(x,0,z))
+			var alto: float=.3 if z<2 else _terreno.altura_en(nativo.x,nativo.z)+.015-puesto.position.y
+			var punto:=Vector3(x,alto,z)
+			superficie.append(punto)
+			puntos.append(punto)
+			puntos.append(punto-Vector3.UP*.18)
+	var cuerpo:=StaticBody3D.new()
+	cuerpo.name="RampaDelCobertizo"
+	var colision:=CollisionShape3D.new()
+	var forma:=ConvexPolygonShape3D.new()
+	forma.points=puntos
+	colision.shape=forma
+	cuerpo.add_child(colision)
+	puesto.add_child(cuerpo)
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=Color("8b7150")
+	material.albedo_texture=preload("res://mundo/junco_muestra/texturas/madera_color.png")
+	material.roughness=.93
+	material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var constructor:=SurfaceTool.new()
+	constructor.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in [0,1,2,2,1,3]:
+		constructor.set_uv(Vector2(superficie[i].x,superficie[i].z))
+		constructor.add_vertex(superficie[i])
+	constructor.generate_normals()
+	var vista:=MeshInstance3D.new()
+	vista.mesh=constructor.commit()
+	vista.material_override=material
+	cuerpo.add_child(vista)
 
 func _registrar_calles() -> void:
 	var calles: Array[Dictionary]=[]

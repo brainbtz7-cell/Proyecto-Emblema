@@ -1,5 +1,7 @@
 # Cuatro módulos de Albor · láminas para revisión
 
+**Actualización · 17/12/2026:** el creador aprobó estas cuatro piezas y su lote de 84 créditos. Ya están generadas e incorporadas: [estado vigente, galería y gasto](../../../ALBOR_MESHY_20261217.md). Las menciones posteriores a aprobación o generación pendiente describen la etapa histórica de esta propuesta.
+
 Generadas el 16/12/2026 con la herramienta integrada de imágenes; no se usó Meshy para estas láminas ni se consumieron créditos de esa cuenta. Son propuestas visuales, **no modelos 3D ni diseños aprobados automáticamente**. El creador pidió revisarlas antes de generar los cuatro módulos.
 
 | Lámina | Uso propuesto | Escala orientativa |
