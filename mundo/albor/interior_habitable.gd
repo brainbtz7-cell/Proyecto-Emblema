@@ -8,6 +8,8 @@ const TALLER:=preload("res://mundo/mallas_de_entorno.gd")
 @export var suelo:=.23
 @export var civico:=false
 @export var seguir_jugador:=true
+## Acabado del cerramiento; nulo conserva la madera de las viviendas.
+@export var material_paredes: Material
 var modelo: Node3D
 var completos: Node3D
 var recortados: Node3D
@@ -51,15 +53,15 @@ func _ready() -> void:
 		{"p":Vector3(0,(alto_acceso+altura)*.5,z),"s":Vector3(ancho_acceso,altura-alto_acceso,.22)}]
 	for m: Dictionary in muros:
 		var p: Vector3=m.p+Vector3.UP*suelo
-		total.bloque(p,m.s,clara)
+		total.bloque(p,m.s,material_paredes if material_paredes else clara)
 		var cuerpo:=StaticBody3D.new();var forma:=CollisionShape3D.new();var caja:=BoxShape3D.new();caja.size=m.s
 		forma.shape=caja;cuerpo.position=p;cuerpo.add_child(forma);add_child(cuerpo)
 		if m.s.y>1:
 			var corto: Vector3=m.s;corto.y=.9
-			bajos.bloque(Vector3(p.x,suelo+.45,p.z),corto,clara)
-			bajos.bloque(Vector3(p.x,suelo+.93,p.z),Vector3(corto.x+.05,.08,corto.z+.05),madera)
+			bajos.bloque(Vector3(p.x,suelo+.45,p.z),corto,material_paredes if material_paredes else clara)
+			bajos.bloque(Vector3(p.x,suelo+.93,p.z),Vector3(corto.x+.05,.08,corto.z+.05),material_paredes if material_paredes else madera)
 	for xx in [-x,x]:
-		for zz in [-z,z]:total.bloque(Vector3(xx,suelo+altura*.5,zz),Vector3(.22,altura,.22),madera)
+		for zz in [-z,z]:total.bloque(Vector3(xx,suelo+altura*.5,zz),Vector3(.22,altura,.22),material_paredes if material_paredes else madera)
 	total.terminar(completos,"ParedesDeBambu");bajos.terminar(recortados,"EntramadoInterior")
 	# Tablones definidos con variación suave; evita estirar una textura de piedra por toda la sala.
 	var tablas: Array[StandardMaterial3D]=[]

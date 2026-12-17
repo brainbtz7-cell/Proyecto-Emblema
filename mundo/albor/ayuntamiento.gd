@@ -30,6 +30,7 @@ func _ready() -> void:
 	interior.suelo=suelo;interior.altura=2.75;interior.alto_acceso=2.65
 	interior.ancho_acceso=intriga.ANCHO_DEL_PORTON*distribucion.separacion.y
 	interior.civico=true;interior.seguir_jugador=false;interior.modelo=techo
+	interior.material_paredes=preload("res://mundo/albor/revoque_marfil.tres")
 	add_child(interior)
 	add_to_group("interiores")
 	_muros_interiores(false)

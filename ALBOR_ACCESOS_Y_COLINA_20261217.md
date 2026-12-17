@@ -1,5 +1,7 @@
 # Albor: accesos, interiores y colina de la leyenda · 17/12/2026
 
+**Ayuntamiento de Albor · revoque interior · 17/12/2026:** el blanco marfil continúa en los muros completos, el recorte interior y sus remates; se retira de esas superficies la textura marrón de madera. Material mate de grano sutil, editable en `mundo/albor/revoque_marfil.tres` y asignable desde el Inspector. Piso, mobiliario y viviendas conservados. Comprobación breve sin ventanas con perfil temporal: carga de material/scripts y alternancia del cerramiento aprobadas. Sin revisión gráfica nueva, regenerar geometría, créditos o cambios a la partida. Reiniciar y Continuar.
+
 [Nueve capturas finales de la aventura](arte_fuente/albor_accesos_20261217/galeria.html).
 
 Trabajo realizado en la copia aislada antes de incorporar la revisión completa a la carpeta jugable. Base estable anterior: `2cb1f5f`. Sin modificar el guardado habitual, comprar/generar assets o publicar en GitHub.
