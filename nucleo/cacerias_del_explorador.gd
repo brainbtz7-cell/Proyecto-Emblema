@@ -96,7 +96,7 @@ func resumen_de(ficha: Resource,nivel: int) -> String:
 	var recompensa: String=str(kit.nombres().get(str(ficha.recompensa),ficha.recompensa))
 	if completada(str(ficha.clave)):return "%s · Completada\nRecompensa aprendida: %s."%[ficha.titulo,recompensa]
 	if kit.asignacion_por_maestro and ofertable(str(ficha.clave),nivel) and not str(ficha.clave) in asignadas:
-		return "%s · El Maestro de cacerías te busca. Hablá con él para recibir este desafío."%ficha.titulo
+		return "%s · Anunciada en el tablón de Junco. Hablá con el Maestro de cacerías, junto al tablón, para recibir este desafío."%ficha.titulo
 	if ficha.encargo_de_desbloqueo!=&"":
 		if not _hito_entregado(ficha.encargo_de_desbloqueo):
 			var hito: Encargo=load("res://encargos/%s.tres"%ficha.encargo_de_desbloqueo)

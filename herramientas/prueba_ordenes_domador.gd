@@ -131,7 +131,7 @@ func correr() -> void:
 	verificar(m.historial[-2].dano==16 and m.historial[-1].dano==8,"el Acoso de una orden no duplica el ajuste por nivel")
 	m=crear(4)
 	m.usar(1)
-	verificar(m.jugador.domador.restante(m.jugador)==2,"N4 conserva los dos turnos solicitados")
+	verificar(m.jugador.domador.restante(m.jugador)==3,"N4 conserva los tres turnos solicitados")
 	m.reiniciar()
 	verificar(m.jugador.domador.tambaleo_hasta==0 and m.jugador.domador.aturdimientos==0 and m.jugador.domador.respuesta_en_turno==-1,"reinicio limpia solo los estados de encuentro")
 	print("ORDENES_DOMADOR_FINAL: ",total," comprobaciones; ",fallos," fallos")

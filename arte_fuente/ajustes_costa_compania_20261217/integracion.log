@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REVISION: tablón publica solo los tres hitos costeros entregados = true
+REVISION: cacería de Uscita figura en el tablón = true
+REVISION: anuncio indica al Maestro y permite buscarlo = true
+REVISION: la cacería conserva la asignación existente = true
+REVISION: aceptada no vuelve a ofrecerse = true
+REVISION: cacería completada va al grupo de completadas = true
+REVISION: Albor arranca usando la geometría preparada = true
+REVISION: solar firme, sin loma dentro de la estructura: (-30.0, -124.0) = true
+REVISION: consulta y meseta usan la misma cota: (-30.0, -124.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (11.0, -127.0) = true
+REVISION: consulta y meseta usan la misma cota: (11.0, -127.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (-3.0, -155.0) = true
+REVISION: consulta y meseta usan la misma cota: (-3.0, -155.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (8.0, -154.0) = true
+REVISION: consulta y meseta usan la misma cota: (8.0, -154.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (-1.0, -124.0) = true
+REVISION: consulta y meseta usan la misma cota: (-1.0, -124.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (-18.0, -128.0) = true
+REVISION: consulta y meseta usan la misma cota: (-18.0, -128.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (-23.0, -154.0) = true
+REVISION: consulta y meseta usan la misma cota: (-23.0, -154.0) = true
+REVISION: solar firme, sin loma dentro de la estructura: (16.0, -132.0) = true
+REVISION: consulta y meseta usan la misma cota: (16.0, -132.0) = true
+REVISION: terreno de Albor preparado fuera del arranque = true
+REVISION: geometría preparada coincide con la configuración = true
+REVISION: Bardo visible en Junco y Albor = true
+REVISION: Bardo visible en Praderas; no invade el resto de la costa = true
+REVISION: Nehemías conserva trabajo propio durante los recados = true
+REVISION: Nehemías sigue durante la inspección de Canteras = true
+REVISION: atacar al remanente conserva la pérdida de compañía = true
+REVISION: Bardo acompaña en Albor y Nehemías vuelve a su trabajo = true
+REVISION: Bardo se queda quieto sin dar vueltas junto al jugador = true
+REVISION: Whiskerwolf abandona huellas residuales y reposa = true
+REVISION: cadencia medida de pata coincide con el desplazamiento: escarion/Caminar = true
+REVISION: cadencia medida de pata coincide con el desplazamiento: escarion/Correr = true
+REVISION: cadencia medida de pata coincide con el desplazamiento: escarion_especial/Caminar = true
+REVISION: cadencia medida de pata coincide con el desplazamiento: escarion_especial/Correr = true
+REVISION: cadencia medida de pata coincide con el desplazamiento: escarion_anomalo/Caminar = true
+REVISION: cadencia medida de pata coincide con el desplazamiento: escarion_anomalo/Correr = true
+REVISION: camina sin salto: calle de Albor adaptada al nuevo terreno = true
+REVISION: Bardo mantiene una distancia contenida tras caminar por Albor = true
+AJUSTES_COSTA_FINAL controles=41 fallos=0

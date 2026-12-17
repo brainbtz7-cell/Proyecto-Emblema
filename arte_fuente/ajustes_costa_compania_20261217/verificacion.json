@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-17",
+  "controles": 168,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "domador.log",
+      "controles": 33,
+      "fallos": 0
+    },
+    {
+      "registro": "ordenes.log",
+      "controles": 38,
+      "fallos": 0
+    },
+    {
+      "registro": "integracion.log",
+      "controles": 41,
+      "fallos": 0
+    },
+    {
+      "registro": "albor.log",
+      "controles": 56,
+      "fallos": 0
+    }
+  ],
+  "arranque_menu": "aprobado, sin ventanas",
+  "filtro_error_controlado": "rechaza error con salida cero de Godot; log intencional separado",
+  "version_estable_anterior": "7058c27",
+  "trabajo_aislado": true,
+  "partida_habitual_modificada": false,
+  "debugger_abierto": false,
+  "creditos_meshy": 0,
+  "limitaciones": [
+    "Sin revisión artística en ventana ni mediciones nuevas de FPS.",
+    "Cadencia contrastada en la fase central de apoyo; no equivale a bloqueo perfecto de todas las patas sobre cualquier relieve."
+  ]
+}

@@ -124,7 +124,9 @@ func _actualizar_momento() -> void:
 	if not saludo_junco and momento==Momento.JUNCO and Encargos.estado_de(preload("res://encargos/puerto_junco_pescador_lomos.tres"))==Encargos.Estado.COMPLETADO:saludo_junco=true
 	if _bardo.unido:
 		momento = Momento.DEFINITIVO
-		_bardo.hide()
+		_musical.hide()
+		_bardo.get_node("Modelo").show()
+		_bardo.get_node("Modelo").gesto_social=0
 		_bardo.get_node("Interactuable").disponible = false
 		_voz.stop()
 		return

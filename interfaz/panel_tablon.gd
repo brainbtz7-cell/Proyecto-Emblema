@@ -9,7 +9,7 @@ var accion: Button
 var _grupo_pendientes: Button
 var _grupo_completados: Button
 var _mostrar_completados := false
-var _publicaciones: Array[Encargo] = []
+var _publicaciones: Array[Resource] = []
 var _seleccion := 0
 
 func _ready() -> void:
@@ -76,11 +76,13 @@ func abrir(origen: Node3D) -> void:
 
 func actualizar() -> void:
 	if not visible or not is_instance_valid(tablon):return
-	var todas: Array[Encargo] = tablon.publicaciones()
+	var todas: Array[Resource]=[]
+	todas.append_array(tablon.publicaciones())
+	todas.append_array(tablon.cacerias_publicadas())
 	_publicaciones.clear()
 	var completadas := 0
-	for encargo: Encargo in todas:
-		var completa: bool = Encargos.estado_de(encargo)==Encargos.Estado.COMPLETADO
+	for encargo: Resource in todas:
+		var completa: bool = Encargos.estado_de(encargo)==Encargos.Estado.COMPLETADO if encargo is Encargo else tablon.progreso_cacerias().completada(str(encargo.clave))
 		completadas += int(completa)
 		if completa==_mostrar_completados:_publicaciones.append(encargo)
 	_grupo_pendientes.text = "Disponibles y en curso (%d)"%(todas.size()-completadas)
@@ -88,7 +90,12 @@ func actualizar() -> void:
 	_grupo_pendientes.set_pressed_no_signal(not _mostrar_completados)
 	_grupo_completados.set_pressed_no_signal(_mostrar_completados)
 	lista.clear()
-	for encargo: Encargo in _publicaciones:
+	for encargo: Resource in _publicaciones:
+		if not encargo is Encargo:
+			var c: CaceriasDelExplorador=tablon.progreso_cacerias()
+			var etiqueta_caza: String="Completada" if c.completada(str(encargo.clave)) else "En curso" if str(encargo.clave) in c.asignadas else "Hablar con el Maestro de cacerías"
+			lista.add_item("%s · %s"%[etiqueta_caza,encargo.titulo])
+			continue
 		var estado: int = Encargos.estado_de(encargo)
 		var etiqueta: String = ["Disponible","En curso","Por entregar","Entregado"][estado]
 		if Encargos.consulta_pendiente(encargo):etiqueta="Hablar con %s"%encargo.contacto_previo
@@ -109,10 +116,17 @@ func _describir() -> void:
 		accion.text = "Sin anuncios"
 		return
 	var encargo := _publicaciones[_seleccion]
+	if not encargo is Encargo:
+		var c: CaceriasDelExplorador=tablon.progreso_cacerias()
+		var jugador:=get_tree().get_first_node_in_group("protagonista")
+		detalle.text=str(encargo.titulo)+"\n\nSolicitante: Maestro de cacerías · junto al tablón de Junco.\n\n"+c.resumen_de(encargo,jugador.nivel_de_prueba)
+		accion.text="Cacería completada" if c.completada(str(encargo.clave)) else "En curso" if str(encargo.clave) in c.asignadas else "Buscar al Maestro de cacerías"
+		accion.disabled=c.completada(str(encargo.clave)) or str(encargo.clave) in c.asignadas
+		return
 	var estado: int = Encargos.estado_de(encargo)
 	detalle.text = encargo.titulo+"\n\nSolicitante: "+encargo.entregar_a+"\nEntrega: "+("tablón del pueblo" if encargo.entrega_en_tablon else encargo.entregar_a)
 	if estado==Encargos.Estado.DISPONIBLE:
-		var previo := not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo
+		var previo: bool = not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo
 		detalle.text += "\n\n"+("Antes de partir, hablá con %s."%encargo.contacto_previo if previo else encargo.indicacion)+"\n\n"+encargo.oferta
 		accion.text = "Hablar con %s"%encargo.contacto_previo if previo else "Aceptar encargo"
 		accion.disabled = encargo.inicio_en_evento or Encargos.consulta_pendiente(encargo)
@@ -127,6 +141,10 @@ func _describir() -> void:
 func _activar() -> void:
 	if _publicaciones.is_empty() or accion.disabled:return
 	var encargo := _publicaciones[_seleccion]
+	if not encargo is Encargo:
+		cerrar.emit()
+		Interfaz.mostrar_aviso_contextual("Maestro de cacerías","Hablá con el Maestro de cacerías, junto al tablón de Junco, para recibir «%s»."%encargo.titulo)
+		return
 	if Encargos.puede_aceptar(encargo):
 		if not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo:Encargos.solicitar_contacto(encargo)
 		else:Encargos.aceptar(encargo)

@@ -25,6 +25,7 @@ const MODULOS := preload("res://mundo/albor/modelos/catalogo_meshy.gd")
 var terreno: Terreno
 var acceso: BoteDeViaje
 var preparada := false
+var _posicion_revisada := false
 
 var _terreno: Node3D
 var _materiales: Dictionary = {}
@@ -32,6 +33,11 @@ var _modelos: Dictionary = {}
 
 func _ready() -> void:
 	_terreno = get_parent().get_node("Terreno")
+	var referencia:=preload("res://mundo/albor/perfil_del_suelo.gd").new()
+	referencia.name="SueloDeReferencia"
+	referencia.preparar(_terreno)
+	add_child(referencia)
+	_terreno=referencia
 	position = desplazamiento
 	terreno = preload("res://mundo/albor/terreno_del_recinto.gd").new() as Terreno
 	terreno.name = "Terreno"
@@ -59,7 +65,6 @@ func contiene(p: Vector3) -> bool:
 	return (recinto.grow(margen_visual).has_point(Vector2(q.x,q.z)) or Rect2(-16,-194,10,38).has_point(Vector2(q.x,q.z))) and p.y<30
 func preparar() -> void:
 	for i in 4:await get_tree().physics_frame
-	_terreno = get_parent().get_node("Terreno")
 	var taberna := get_parent().get_node("DescansoAlbor") as Node3D
 	taberna.identidad = taberna.identidad.duplicate()
 	taberna.identidad.inclinacion_camara = -35.0
@@ -114,20 +119,20 @@ func _acabados(nodo: Node) -> void:
 	for hijo in nodo.get_children():_acabados(hijo)
 
 func _suelo() -> void:
-	# Copia los triángulos nativos, sin remuestrear alturas ni añadir cuerpos físicos.
+	# El acabado comparte los vértices y cotas de la colisión adaptada; no añade otro cuerpo.
 	var original: MeshInstance3D = _terreno.get("_malla")
 	var datos := original.mesh.surface_get_arrays(0)
 	var vertices: PackedVector3Array = datos[Mesh.ARRAY_VERTEX]
-	var normales: PackedVector3Array = datos[Mesh.ARRAY_NORMAL]
+	for i in vertices.size():vertices[i].y=_terreno.altura_en(vertices[i].x,vertices[i].z)
 	var superficie := SurfaceTool.new()
 	superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(0,vertices.size(),3):
 		var centro := (vertices[i]+vertices[i+1]+vertices[i+2])/3
 		if not recinto.grow(3).has_point(Vector2(centro.x,centro.z)):continue
 		for k in range(i,i+3):
-			superficie.set_normal(normales[k])
 			superficie.set_uv(Vector2(vertices[k].x,vertices[k].z))
 			superficie.add_vertex(distribuir(vertices[k])+Vector3.UP*.012)
+	superficie.generate_normals()
 	superficie.generate_tangents()
 	var visual := MeshInstance3D.new()
 	visual.name = "SueloVisualSinColision"
@@ -217,13 +222,19 @@ func _trasladar_recinto() -> void:
 				# Recalcular ambos extremos evita huecos al separar las construcciones del pueblo.
 				var tramo: Array = construccion.get_meta("tramo_pasarela")
 				var elementos := mundo.get_node("Elementos")
-				elementos._pasarela(convertir(tramo[0]),convertir(tramo[1]),tramo[2],tramo[3])
+				var extremos: Array[Vector3]=[tramo[0],tramo[1]]
+				for i in 2:
+					var p:=extremos[i]
+					p.y+=_terreno.altura_en(p.x,p.z)-get_parent().get_node("Terreno").altura_en(p.x,p.z)
+					extremos[i]=p
+				elementos._pasarela(convertir(extremos[0]),convertir(extremos[1]),tramo[2],tramo[3])
 				var nueva := elementos.get_child(elementos.get_child_count()-1) as Node3D
 				_acabados(nueva)
 				fuentes.append(nueva)
 				construccion.free()
 				continue
 			var antes := Vector2(construccion.position.x,construccion.position.z)
+			construccion.position.y+=_terreno.altura_en(antes.x,antes.y)-get_parent().get_node("Terreno").altura_en(antes.x,antes.y)
 			if construccion.get_meta("poblado_visual","")=="Albor":
 				var anterior:=construccion.get_node_or_null("FachadaAlbor")
 				if anterior:anterior.free()
@@ -241,6 +252,7 @@ func _trasladar_recinto() -> void:
 			fuentes.append(construccion)
 	for nombre in ["HabitanteDeAlbor","Barquero","Pescadora","InstructorAlbor","MercaderAlbor","DescansoAlbor","BoteAlCayo","LlegadaAlbor","PuertoAlbor","PobladoAlbor"]:
 		var actor := mundo.get_node(nombre) as Node3D
+		if not distribucion.actores.has(nombre):actor.position.y+=_terreno.altura_en(actor.position.x,actor.position.z)-mundo.get_node("Terreno").altura_en(actor.position.x,actor.position.z)
 		if distribucion.actores.has(nombre):
 			var destino: Vector2 = distribucion.actores[nombre]
 			actor.position = Vector3(destino.x,_terreno.altura_en(destino.x,destino.y)+(.05 if nombre!="DescansoAlbor" else 0),destino.y)
@@ -380,6 +392,11 @@ func _registrar_calles() -> void:
 func _physics_process(_delta: float) -> void:
 	if not preparada:return
 	var jugador := get_parent().get_node("Jugador") as CharacterBody3D
+	if not _posicion_revisada and not Guardado._restaurando and contiene(jugador.global_position):
+		var p:=jugador.global_position
+		var altura:=terreno.altura_en(p.x,p.z)
+		if p.y<altura-.15:jugador.teletransportar(Vector3(p.x,altura+.08,p.z))
+		_posicion_revisada=true
 	if recinto.has_point(Vector2(jugador.global_position.x,jugador.global_position.z)) and not Interfaz.ocupada():acceso._al_usar(jugador)
 
 func _bordes_del_recinto() -> void:

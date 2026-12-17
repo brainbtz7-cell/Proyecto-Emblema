@@ -52,6 +52,7 @@ func _process(delta: float) -> void:
 func _sincronizar() -> void:
 	if Encargos.entregado(RAROS.id):FaunaAnomala.habilitar_apariciones()
 	if is_instance_valid(maestro):maestro._actualizar()
+	get_parent().get_node("Tablon")._actualizar()
 	if Encargos.estado_de(RAROS)!=Encargos.Estado.ACTIVO:
 		if is_instance_valid(ejemplar) and not ejemplar._en_combate:ejemplar.queue_free()
 		return

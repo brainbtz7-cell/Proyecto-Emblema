@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var canciones: CancionesDelBardo = preload("res://nucleo/canciones_bardo_prueba.tres")
 var unido := false
 var cancion: StringName = &"iniciativa"
+var seguimiento:=preload("res://personajes/seguimiento_de_personaje.gd").new()
 var apariciones: Node
 @onready var _zona: Interactuable = $Interactuable
 
@@ -55,13 +56,32 @@ func equipar_cancion(id: StringName) -> bool:
 	return true
 
 func _physics_process(delta: float) -> void:
-	if unido:return
+	if unido:
+		var jugador:=get_tree().get_first_node_in_group("protagonista") as CharacterBody3D
+		var mostrar:=jugador!=null and visible_como_companero(jugador.global_position) and not Interfaz.combate.visible and not Interfaz.en_travesia
+		visible=mostrar
+		_zona.disponible=false
+		if mostrar:seguimiento.avanzar(self,jugador,delta)
+		else:seguimiento.detener(self)
+		return
 	if apariciones != null:apariciones.conducir(delta)
 
-## Los viajes conservan al compañero en el HUD; no se coloca otro cuerpo tras el fundido.
+## El mismo actor vuelve a reunirse: no se crean copias del Bardo.
+func visible_como_companero(p: Vector3) -> bool:
+	var mundo:=get_parent()
+	for ruta: String in ["Junco","Albor"]:
+		var pueblo:=mundo.get_node_or_null(ruta)
+		if pueblo!=null and pueblo.contiene(p):return true
+	var ciudad:=mundo.get_node_or_null("Riscabruna")
+	if ciudad!=null:
+		for distrito: Node3D in ciudad.etapas:
+			if distrito.contiene(p):return true
+	return TrazadoSalbruma.nombre_en(Vector2(p.x,p.z))=="Praderas de Piedra"
+
 func reunir_tras_viaje(_jugador_actual: Node3D) -> void:
 	if unido:
 		velocity = Vector3.ZERO
+		seguimiento.detener(self)
 		_actualizar()
 
 func a_diccionario() -> Dictionary:

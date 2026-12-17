@@ -27,6 +27,13 @@ func _actualizar() -> void:
 		if Encargos.puede_aceptar(encargo) and not Encargos.consulta_pendiente(encargo):
 			mostrar_marca(encargo)
 			break
+	var c:=progreso_cacerias()
+	if c!=null:
+		for ficha: Resource in cacerias_publicadas():
+			if not c.completada(str(ficha.clave)) and not str(ficha.clave) in c.asignadas:
+				_globo.texture=preload("res://personajes/globo_de_encargo.svg")
+				_globo.show()
+				break
 
 func _al_hablar(_jugador: Jugador) -> void:
 	Interfaz.abrir_tablon(self)
@@ -37,3 +44,19 @@ func _encargo_actual() -> Encargo:
 		for encargo: Encargo in publicaciones():
 			if Encargos.estado_de(encargo)==estado:return encargo
 	return null
+
+## Las cacerías mantienen su progreso propio, sin contarlas como encargos del pueblo.
+func cacerias_publicadas() -> Array[Resource]:
+	var lista: Array[Resource]=[]
+	var c:=progreso_cacerias()
+	if c==null:return lista
+	for ficha: Resource in c.kit.definiciones_de_caceria:
+		if c.ofertable(str(ficha.clave),get_tree().get_first_node_in_group("protagonista").nivel_de_prueba):lista.append(ficha)
+	return lista
+
+func progreso_cacerias() -> CaceriasDelExplorador:
+	if cadena==null or cadena.nombre!="Puerto Junco":return null
+	var jugador:=get_tree().get_first_node_in_group("protagonista")
+	if jugador==null or not jugador.estilo_de_pelea is EstiloDelExplorador:return null
+	var c: CaceriasDelExplorador=jugador.estilo_de_pelea.cacerias
+	return c if c.kit.asignacion_por_maestro else null
