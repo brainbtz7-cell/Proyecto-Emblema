@@ -26,6 +26,9 @@ var _narrativos_hud: PanelContainer
 var _narrativos_texto: Label
 var _companeros_hud: PanelContainer
 var _cancion_hud: Label
+var _lista_companeros: VBoxContainer
+var _firma_companeros := ""
+var _retrato_vida: SubViewportContainer
 var inventario: InventarioDeExploracion
 var tablon: Control
 var _pausa_tablon := false
@@ -118,6 +121,8 @@ func _ready() -> void:
 		if hijo is CanvasItem:
 			hijo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for control: Control in [_seguimiento,_notificacion,_aviso,_atajos,_estado_guardado,_lugar,_panel_experiencia,_panel_vida,_companeros_hud,_narrativos_hud]:tipografia_hud.asegurar_legibilidad(control)
+	_seguimiento.scale=Vector2.ONE*.75
+	_texto_experiencia.add_theme_font_size_override("font_size",16)
 	brujula.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	_rotulos.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	_mapa.icon = preload("res://interfaz/iconos/mapa.svg")
@@ -413,8 +418,8 @@ func _crear_hud_nuevo() -> void:
 	_panel_experiencia.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel_experiencia)
 	_panel_experiencia.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_panel_experiencia.offset_left = -185
-	_panel_experiencia.offset_right = 185
+	_panel_experiencia.offset_left = -140
+	_panel_experiencia.offset_right = 140
 	_panel_experiencia.offset_top = 4
 	_panel_experiencia.offset_bottom = 38
 	var columna := VBoxContainer.new()
@@ -425,11 +430,11 @@ func _crear_hud_nuevo() -> void:
 	_texto_experiencia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto_experiencia.add_theme_font_size_override("font_size",tipografia_hud.secundario)
 	_texto_experiencia.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_texto_experiencia.custom_minimum_size.x=330
+	_texto_experiencia.custom_minimum_size.x=236
 	columna.add_child(_texto_experiencia)
 	_barra_experiencia = ProgressBar.new()
 	_barra_experiencia.show_percentage = false
-	_barra_experiencia.custom_minimum_size = Vector2(330, 7)
+	_barra_experiencia.custom_minimum_size = Vector2(236, 5)
 	_barra_experiencia.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	columna.add_child(_barra_experiencia)
 	_panel_experiencia.minimum_size_changed.connect(ajustar_alto.bind(_panel_experiencia).call_deferred)
@@ -463,9 +468,7 @@ func _actualizar_experiencia() -> void:
 		return
 	var progreso: ProgresoJugador = jugador.progreso
 	_barra_experiencia.value = progreso.porcentaje
-	_texto_experiencia.text = "Nivel %d · EXP %s / 100 %%" % [progreso.nivel, String.num(progreso.porcentaje, 10)] if progreso.nivel < progreso.reglas.nivel_maximo else "Nivel %d · Nivel máximo" % progreso.nivel
-	if not progreso.ultimo_aviso.is_empty():
-		_texto_experiencia.text += " · " + progreso.ultimo_aviso.get_slice(" · ", 1)
+	_texto_experiencia.text = "Nivel %d · EXP %s %%" % [progreso.nivel, String.num(progreso.porcentaje, 1)] if progreso.nivel < progreso.reglas.nivel_maximo else "Nivel %d · Nivel máximo" % progreso.nivel
 	if jugador.estilo_de_pelea.tiene_pasiva_pendiente(progreso.nivel):
 		_texto_experiencia.text += " · Elegí pasiva (I)"
 	_panel_experiencia.tooltip_text = progreso.ultimo_aviso
@@ -517,35 +520,42 @@ func _cerrar_comercio() -> void:
 func _crear_vida_hud() -> void:
 	_panel_vida = PanelContainer.new()
 	_panel_vida.theme = _tema_hud
+	_panel_vida.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	_panel_vida.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel_vida)
-	_panel_vida.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_panel_vida.offset_left = 24
-	_panel_vida.offset_right = 300
-	_panel_vida.offset_top = -84
-	_panel_vida.offset_bottom = -24
+	_panel_vida.position=Vector2(24,244)
+	var fila:=HBoxContainer.new()
+	fila.add_theme_constant_override("separation",10)
+	_panel_vida.add_child(fila)
+	_retrato_vida=preload("res://interfaz/retrato_circular.gd").new()
+	fila.add_child(_retrato_vida)
 	var columna := VBoxContainer.new()
-	_panel_vida.add_child(columna)
+	columna.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	columna.add_theme_constant_override("separation",5)
+	fila.add_child(columna)
 	_texto_vida = Label.new()
-	_texto_vida.add_theme_font_size_override("font_size", 22)
+	_texto_vida.add_theme_font_size_override("font_size",18)
 	columna.add_child(_texto_vida)
 	_barra_vida = ProgressBar.new()
 	_barra_vida.show_percentage = false
-	_barra_vida.custom_minimum_size = Vector2(240, 12)
+	_barra_vida.custom_minimum_size = Vector2(126, 7)
 	var relleno := StyleBoxFlat.new()
 	relleno.bg_color = Color("b76c50")
+	relleno.corner_radius_top_left=3;relleno.corner_radius_top_right=3
+	relleno.corner_radius_bottom_left=3;relleno.corner_radius_bottom_right=3
 	_barra_vida.add_theme_stylebox_override("fill", relleno)
 	columna.add_child(_barra_vida)
-	_panel_vida.minimum_size_changed.connect(ajustar_alto.bind(_panel_vida,24.0).call_deferred)
 	inventario.move_to_front()
 
 func _actualizar_vida_hud() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
 	_panel_vida.visible = _explorando and jugador != null
 	if jugador != null:
+		_retrato_vida.actualizar(jugador)
 		_barra_vida.max_value = jugador.salud_maxima()
 		_barra_vida.value = jugador.pv_actuales
-		_texto_vida.text = "Vida · %d / %d" % [jugador.pv_actuales, jugador.salud_maxima()]
+		_texto_vida.text = "%d / %d" % [jugador.pv_actuales, jugador.salud_maxima()]
+	elif is_instance_valid(_retrato_vida.modelo):_retrato_vida.limpiar()
 
 
 ## Evita avisos de una sesión anterior al abrir o reiniciar una partida.
@@ -565,64 +575,60 @@ func _crear_companeros_hud() -> void:
 	_companeros_hud = PanelContainer.new()
 	_companeros_hud.name = "CompanerosHUD"
 	_companeros_hud.theme = _tema_hud
+	_companeros_hud.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	_companeros_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_companeros_hud)
 	_companeros_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_companeros_hud.offset_left = -232
-	_companeros_hud.offset_right = -20
+	_companeros_hud.offset_left = -220
+	_companeros_hud.offset_right = -24
 	_companeros_hud.offset_top = 244
-	var fila := HBoxContainer.new()
-	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_companeros_hud.add_child(fila)
-	var rostro := TextureRect.new()
-	rostro.texture = preload("res://interfaz/retrato_bardo.tres")
-	rostro.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	rostro.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rostro.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	rostro.custom_minimum_size = Vector2(58,64)
-	rostro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fila.add_child(rostro)
-	_cancion_hud = Label.new()
-	_cancion_hud.add_theme_font_size_override("font_size",tipografia_hud.secundario)
-	_cancion_hud.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_cancion_hud.custom_minimum_size.x=110
-	_cancion_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fila.add_child(_cancion_hud)
-	_companeros_hud.hide()
-	_narrativos_hud = PanelContainer.new()
-	_narrativos_hud.name = "CompaniaNarrativaHUD"
-	_narrativos_hud.theme = _tema_hud
-	_narrativos_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lista_companeros=VBoxContainer.new()
+	_lista_companeros.add_theme_constant_override("separation",7)
+	_lista_companeros.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_companeros_hud.add_child(_lista_companeros)
+	# Conserva el nodo antiguo oculto para referencias de escenas ya cargadas.
+	_narrativos_hud=PanelContainer.new()
+	_narrativos_hud.name="CompaniaNarrativaHUD"
 	add_child(_narrativos_hud)
-	_narrativos_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_narrativos_hud.offset_left = -232
-	_narrativos_hud.offset_right = -20
-	_narrativos_hud.offset_top = 330
-	_narrativos_texto = Label.new()
-	_narrativos_texto.add_theme_font_size_override("font_size",tipografia_hud.secundario)
-	_narrativos_texto.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_narrativos_texto.custom_minimum_size.x=180
-	_narrativos_hud.add_child(_narrativos_texto)
 	_narrativos_hud.hide()
+	_companeros_hud.hide()
 
 func _actualizar_companeros_hud() -> void:
 	if _companeros_hud==null:return
-	_companeros_hud.hide()
-	_narrativos_hud.hide()
-	if not _explorando and not combate.visible:return
-	if _en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible:return
-	for vecino: Node in get_tree().get_nodes_in_group("companeros_narrativos"):
-		if not vecino.get("unido"):continue
-		_narrativos_texto.text = vecino.nombre+" · Tab\nCompañero de viaje"
-		var hay_bardo := get_tree().get_nodes_in_group("acompanantes").any(func(c: Node) -> bool:return c.get("unido")==true)
-		_narrativos_hud.position.y = (maxf(244,_notificacion.position.y+_notificacion.size.y+12) if _notificacion.visible else 244)+(82 if hay_bardo else 0)
-		_narrativos_hud.show()
+	var nombres:=PackedStringArray()
 	for companero: Node in get_tree().get_nodes_in_group("acompanantes"):
-		if not companero.get("unido"):continue
-		_companeros_hud.position.y = maxf(244,_notificacion.position.y+_notificacion.size.y+12) if _notificacion.visible else 244
-		_cancion_hud.text = "Bardo · Tab\n"+("+%d Ataque"%companero.canciones.bono_ataque if companero.cancion==&"ataque" else "+%d Iniciativa"%companero.canciones.bono_iniciativa)
-		_companeros_hud.show()
-		return
+		if companero.get("unido")==true and not "Bardo" in nombres:nombres.append("Bardo")
+	for vecino: Node in get_tree().get_nodes_in_group("companeros_narrativos"):
+		if vecino.get("unido")==true or vecino.get("acompanando")==true:
+			var nombre:=str(vecino.nombre)
+			if not nombre in nombres:nombres.append(nombre)
+	var firma:="|".join(nombres)
+	if firma!=_firma_companeros:
+		_firma_companeros=firma
+		for hijo: Node in _lista_companeros.get_children():
+			_lista_companeros.remove_child(hijo);hijo.queue_free()
+		var titulo:=Label.new();titulo.text="Acompañantes"
+		titulo.add_theme_font_size_override("font_size",20)
+		titulo.add_theme_color_override("font_color",Color("dbcda9"))
+		_lista_companeros.add_child(titulo)
+		for nombre: String in nombres:
+			var fila:=Label.new();fila.text=nombre
+			fila.add_theme_font_size_override("font_size",18)
+			fila.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			fila.custom_minimum_size.x=196
+			fila.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			_lista_companeros.add_child(fila)
+		for rotulo: Label in _lista_companeros.get_children():
+			rotulo.add_theme_color_override("font_shadow_color",Color(0,0,0,.9))
+			rotulo.add_theme_constant_override("shadow_offset_y",1)
+		_companeros_hud.reset_size()
+	var habilitado:=(_explorando or combate.visible) and not (_en_menu_principal or mapa_abierto or _pausa.visible or dialogo.visible or inventario.visible or tablon.visible or comercio.visible)
+	_companeros_hud.visible=habilitado and not nombres.is_empty()
+	_narrativos_hud.hide()
+	var franja:=maxf(244,_seguimiento.position.y+_seguimiento.size.y*.75+16) if _seguimiento.visible else 244.0
+	_panel_vida.position.y=franja
+	_companeros_hud.position.y=franja
+	_notificacion.position.y=franja+(_companeros_hud.size.y+18 if _companeros_hud.visible else 0)
 
 func abrir_tablon(origen: Node3D) -> void:
 	if ocupada():return

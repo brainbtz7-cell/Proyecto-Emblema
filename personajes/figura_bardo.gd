@@ -10,12 +10,27 @@ func _elegir_clip() -> StringName:
 	if gesto_social==2 and _rapidez<.08:return &"Saludo"
 	return super._elegir_clip()
 
-## Corrección pequeña del transporte: acerca la caja a la espalda sin modificar los clips musicales.
-@export var ajuste_de_transporte := Vector3(.12,0,-.14)
+## Centro inferior del laúd respecto al tórax, en ejes del personaje (frente -Z).
+@export var origen_de_transporte := Vector3(0,-.35,.26)
+## Inclinación diagonal suave sobre la espalda.
+@export var giro_de_transporte := Vector3(-10,0,-18)
+var _montaje_de_espalda := Transform3D.IDENTITY
+var _transporte_preparado := false
 func _process(delta: float) -> void:
 	super._process(delta)
 	if enlace_instrumento==null or enlace_instrumento.get_child_count()==0:return
 	var modelo:=enlace_instrumento.get_child(0) as Node3D
-	modelo.position=Vector3.ZERO
-	if not interpretacion_musical and not interpretacion_sentado:
-		modelo.position=enlace_instrumento.global_basis.inverse()*global_basis.orthonormalized()*ajuste_de_transporte
+	if interpretacion_musical or interpretacion_sentado:
+		enlace_instrumento.bone_name="ApoyoLaud"
+		modelo.transform=Transform3D(Basis(Vector3.RIGHT,PI/2),Vector3.ZERO)
+		return
+	var torax:=esqueleto.find_bone("Torax")
+	if torax<0:return
+	if not _transporte_preparado:
+		var reposo:=global_transform.affine_inverse()*esqueleto.global_transform*esqueleto.get_bone_global_rest(torax)
+		var destino:=Transform3D(Basis.from_euler(giro_de_transporte*PI/180.0),reposo.origin+origen_de_transporte)
+		_montaje_de_espalda=reposo.affine_inverse()*destino
+		_transporte_preparado=true
+	# El accesorio se fija al tórax; ApoyoLaud conserva los contactos de las interpretaciones.
+	enlace_instrumento.bone_name="Torax"
+	modelo.transform=_montaje_de_espalda

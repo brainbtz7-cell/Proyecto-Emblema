@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HUD_COMPACTO seguimiento reducido exactamente un 25 % = true
+HUD_COMPACTO los otros encargos activos siguen visibles = true
+HUD_MEDIDAS experiencia=(280.0, 55.0) fuente=16
+HUD_COMPACTO experiencia compacta y legible = true
+HUD_COMPACTO experiencia conserva el dato real = true
+HUD_COMPACTO vida actual y máxima acompañan la barra = true
+HUD_COMPACTO retrato de la figura real con máscara circular = true
+HUD_COMPACTO vida y acompañantes comparten altura en lados opuestos = true
+HUD_COMPACTO una cabecera y nombres, sin fichas de bonus ni Tab = true
+HUD_COMPACTO sin paneles narrativos duplicados = true
+HUD_RETRATO cabeza=22 camara=0.5799999833107 posicion=(1.337315, 1.896608, -2.737932)
+HUD_COMPACTO el retrato encuadra solo la cabeza = true
+HUD_COMPACTO el retrato no se duplica ni anima cada cuadro = true
+HUD_COMPACTO HUD oculto al abrir el mapa = true
+HUD_COMPACTO acompañamiento temporal también figura en la lista = true
+HUD_COMPACTO laúd fijo al torso durante Reposo = true
+HUD_LAUD Reposo origen=(0.0, 1.079, 0.237734)
+HUD_COMPACTO laúd fijo al torso durante Caminar = true
+HUD_LAUD Caminar origen=(0.0, 1.079, 0.237734)
+HUD_COMPACTO laúd fijo al torso durante Correr = true
+HUD_LAUD Correr origen=(0.0, 1.079, 0.237734)
+HUD_COMPACTO laúd fijo al torso durante Saludo = true
+HUD_LAUD Saludo origen=(0.0, 1.079, 0.237734)
+HUD_COMPACTO tocar recupera el montaje musical original = true
+HUD_COMPACTO paso nuevo y suave: paso_pasto / 1 = true
+HUD_COMPACTO paso nuevo y suave: paso_pasto / 2 = true
+HUD_COMPACTO paso nuevo y suave: paso_pasto / 3 = true
+HUD_COMPACTO paso nuevo y suave: paso_arena / 1 = true
+HUD_COMPACTO paso nuevo y suave: paso_arena / 2 = true
+HUD_COMPACTO paso nuevo y suave: paso_arena / 3 = true
+HUD_COMPACTO paso nuevo y suave: paso_roca / 1 = true
+HUD_COMPACTO paso nuevo y suave: paso_roca / 2 = true
+HUD_COMPACTO paso nuevo y suave: paso_roca / 3 = true
+HUD_COMPACTO paso nuevo y suave: paso_agua / 1 = true
+HUD_COMPACTO paso nuevo y suave: paso_agua / 2 = true
+HUD_COMPACTO paso nuevo y suave: paso_agua / 3 = true
+HUD_COMPACTO pasos con ocho decibeles menos de ganancia = true
+HUD_COMPACTO_FINAL controles=31 fallos=0
