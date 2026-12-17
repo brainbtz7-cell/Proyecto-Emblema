@@ -1,6 +1,9 @@
 extends "res://herramientas/prueba_tablones_y_accesos.gd"
 ## Revisión gráfica autorizada: aventura real, perfil de prueba y capturas fuera del escritorio.
-var salida:="res://arte_fuente/revision_visual_albor_compania_20261217"
+var salida:="res://arte_fuente/cruces_y_cubiertas_20261217"
+var margen_minimo:=INF
+var cuadros_con_cruce:=0
+var muestras_fisicas:=0
 var albor: Node3D
 var bardo: Node3D
 var obra: Node3D
@@ -99,6 +102,10 @@ func correr() -> void:
 	await cuadros(25)
 	inspeccion(sitio(Vector2(7,-122))+Vector3.UP*9,sitio(Vector2(20,-139))+Vector3.UP)
 	await foto("05_muelle_cobertizo")
+	if "cubiertas" in OS.get_cmdline_user_args():
+		print("REVISION_CUBIERTAS_FINAL controles=",total," fallos=",fallos)
+		quit(1 if fallos else 0)
+		return
 	jugador.teletransportar(sitio(Vector2(-11,-161)))
 	await cuadros(25)
 	inspeccion(sitio(Vector2(-2,-148))+Vector3.UP*8,sitio(Vector2(-11,-178))+Vector3.UP)
@@ -139,8 +146,43 @@ func correr() -> void:
 	await foto("10_bardo_apoyo")
 	actor_camara=jugador.acompanante_domador;retiro_camara=Vector3(2.5,1.6,3.8)
 	await foto("11_whiskerwolf_apoyo")
-	var datos:={"capturas":11,"fotogramas_movimiento":fotograma,"controles":total,"fallos":fallos,"muestras":muestras}
+	# Ambos compañeros humanos y Whiskerwolf juntos, incluyendo un giro en la ciudad.
+	var de_obra:=registros_previos()
+	de_obra.append({"id":"riscabruna_mandamas","estado":3})
+	de_obra.append({"id":"riscabruna_almacenes","estado":1})
+	gestor.desde_diccionario({"encargos":de_obra})
+	var distrito: Node3D=mundo.get_node("Riscabruna").etapas[0]
+	jugador.teletransportar(distrito.to_global(Vector3(118,1.4,0)))
+	await cuadros(35)
+	actor_camara=jugador;retiro_camara=Vector3(7,6,12);camara.make_current()
+	grabar=true
+	await avanzar_hasta(distrito.to_global(Vector3(94,1.4,0)),8)
+	await avanzar_hasta(distrito.to_global(Vector3(94,1.4,14)),6)
+	await cuadros(120)
+	grabar=false
+	verificar(bardo.visible and obra.acompanando,"Bardo, Nehemías y Whiskerwolf acompañan juntos en Riscabruna")
+	verificar(bardo.global_position.distance_to(jugador.global_position)<8 and obra.constructor.global_position.distance_to(jugador.global_position)<9,"los compañeros llegan sin quedar abandonados después del giro")
+	await foto("12_grupo_riscabruna")
+	verificar(cuadros_con_cruce==0,"sin cruces entre compañeros en todos los pasos físicos grabados")
+	var datos:={"margen_minimo":margen_minimo,"cuadros_con_cruce":cuadros_con_cruce,"muestras_fisicas":muestras_fisicas,"capturas":12,"fotogramas_movimiento":fotograma,"controles":total,"fallos":fallos,"muestras":muestras}
 	var archivo:=FileAccess.open(salida.path_join("revision.json"),FileAccess.WRITE)
 	archivo.store_string(JSON.stringify(datos,"\t"))
 	print("REVISION_VISUAL_ALBOR_COMPANIA_FINAL controles=",total," fallos=",fallos," fotogramas=",fotograma)
 	quit(1 if fallos else 0)
+
+func _physics_process(_delta: float) -> bool:
+	if not grabar or jugador==null or obra==null:return false
+	var animales:=get_nodes_in_group("acompanantes_domador")+get_nodes_in_group("seguidores_visibles")
+	for i in animales.size():
+		var a:=animales[i] as Node3D
+		if not a.is_visible_in_tree():continue
+		for j in range(i+1,animales.size()):
+			var b:=animales[j] as Node3D
+			if not b.is_visible_in_tree() or absf(a.global_position.y-b.global_position.y)>.8:continue
+			var espacio: Script=load("res://personajes/espacio_de_acompanantes.gd")
+			var limite: float=espacio.radio(a)+espacio.radio(b)
+			var distancia:=Vector2(a.global_position.x-b.global_position.x,a.global_position.z-b.global_position.z).length()
+			margen_minimo=minf(margen_minimo,distancia-limite)
+			muestras_fisicas+=1
+			if distancia<limite-.02:cuadros_con_cruce+=1
+	return false

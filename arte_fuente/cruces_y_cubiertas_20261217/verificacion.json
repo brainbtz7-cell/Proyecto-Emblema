@@ -1,0 +1,51 @@
+{
+  "fecha": "2026-12-17",
+  "controles": 141,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "visual.log",
+      "marca_final": "REVISION_VISUAL_ALBOR_COMPANIA_FINAL",
+      "controles": 17
+    },
+    {
+      "registro": "cubiertas.log",
+      "marca_final": "REVISION_CUBIERTAS_FINAL",
+      "controles": 5
+    },
+    {
+      "registro": "prueba_cruces_y_cubiertas.log",
+      "marca_final": "CRUCES_CUBIERTAS_FINAL",
+      "controles": 11
+    },
+    {
+      "registro": "prueba_whiskerwolf_integrado.log",
+      "marca_final": "WHISKERWOLF_INTEGRADO_FINAL",
+      "controles": 42
+    },
+    {
+      "registro": "prueba_redistribucion_albor.log",
+      "marca_final": "REDISTRIBUCION_ALBOR_FINAL",
+      "controles": 56
+    },
+    {
+      "registro": "prueba_detalles_visuales_albor.log",
+      "marca_final": "DETALLES_VISUALES_ALBOR_FINAL",
+      "controles": 10
+    }
+  ],
+  "pasos_fisicos_observados": 2188,
+  "cuadros_con_cruce": 0,
+  "margen_minimo_metros": 0.0756328535079955,
+  "criterio": "Distancia horizontal menos radios visuales de referencia (humanos 0.38 m, Whiskerwolf 0.70 m); umbral de cruce = suma menos 0.02 m. No prueba cada vértice de la piel.",
+  "capturas": 12,
+  "fotogramas_movimiento": 125,
+  "png_verificados": 137,
+  "renderizado": "Godot 4.7.2 Vulkan / Forward+ Radeon RX 580, 1280x720",
+  "version_estable_anterior": "5f19ecd",
+  "preparacion": "Copia aislada, seguida de incorporación completa validada y arranque sin ventanas.",
+  "partida_habitual_modificada": false,
+  "creditos_meshy": 0,
+  "fps_medidos": false,
+  "clips_caminar_y_nadar_modificados": false
+}

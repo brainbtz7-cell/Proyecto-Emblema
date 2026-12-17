@@ -1,5 +1,7 @@
 # Revisión visual de Albor y los acompañantes · 17/12/2026
 
+> Antecedente histórico: los cruces y juntas pendientes de esta pasada se revisaron después. Ver [corrección final e incorporación](CRUCES_Y_CUBIERTAS_20261217.md).
+
 [Galería de capturas reales y secuencia de movimiento](arte_fuente/revision_visual_albor_compania_20261217/galeria.html).
 
 Trabajo exclusivamente en la copia aislada `C:/Users/Emi/.codex/worktrees/ajustes-companeros/EmblemaGodot-Revision`. La carpeta del acceso habitual conserva el commit `5f19ecd`, sin cambios a sus archivos versionados. No se publicó esta revisión ni se abrió el editor o el debugger online.

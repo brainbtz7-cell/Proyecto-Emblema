@@ -3,7 +3,8 @@
     [string]$Proyecto='' ,
     [string]$Registro='',
     [string]$Script='',
-    [string]$Marca=''
+    [string]$Marca='',
+    [ValidateRange(60,120000)][int]$LimiteCuadros=2400
 )
 $ErrorActionPreference='Stop'
 if (!$Proyecto) { $Proyecto=Split-Path $PSScriptRoot -Parent }
@@ -17,7 +18,7 @@ try {
     $env:APPDATA=$perfilRevision
     $env:LOCALAPPDATA=$perfilRevision
     $argumentosRevision=@('--headless','--path',$Proyecto)
-    if ($Script) { $argumentosRevision+=@('--script',$Script,'--quit-after','2400') }
+    if ($Script) { $argumentosRevision+=@('--script',$Script,'--quit-after',[string]$LimiteCuadros) }
     else { $argumentosRevision+=@('--quit-after','60') }
     $inicioRevision=New-Object System.Diagnostics.ProcessStartInfo
     $inicioRevision.FileName=$Motor

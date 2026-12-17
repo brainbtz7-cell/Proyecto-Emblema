@@ -1,5 +1,6 @@
 extends CharacterBody3D
 ## Sigue los puntos que ya transitó el jugador. No bloquea, recibe daño ni interactúa.
+const ESPACIO:=preload("res://personajes/espacio_de_acompanantes.gd")
 const FIGURA := preload("res://fauna/companeros/figura_whiskerwolf.gd")
 ## Separación en tierra firme; no altera la velocidad del protagonista.
 @export var distancia_de_seguimiento := 1.65
@@ -51,10 +52,11 @@ func reunirse() -> void:
 	var agua: float = jugador._superficie_agua()
 	if jugador.nadando and is_finite(agua) and global_position.y<agua+.15:global_position.y = agua
 	else:
-		for lado: float in [1.0,-1.0]:
+		for lado: float in [1.0,-1.0,1.7,-1.7,2.5,-2.5]:
 			var local := sitio_de_reencuentro
 			local.x *= lado
 			var candidato: Vector3 = jugador.global_position+jugador.modelo.global_basis.orthonormalized()*local
+			if not ESPACIO.sitio_libre(self,candidato):continue
 			var consulta := PhysicsRayQueryParameters3D.create(jugador.global_position+Vector3.UP*.5,candidato+Vector3.UP*.5,Suelo.CAPA_DEL_MUNDO)
 			consulta.exclude = [jugador.get_rid(),get_rid()]
 			if not get_world_3d().direct_space_state.intersect_ray(consulta).is_empty():continue
@@ -118,6 +120,7 @@ func _physics_process(delta: float) -> void:
 	if not recorrido.is_empty():rapidez=minf(rapidez,Vector2(recorrido[0].x-global_position.x,recorrido[0].z-global_position.z).length()/maxf(delta,.001))
 	if nadando:rapidez = minf(rapidez,jugador.velocidad_de_nado+.4)
 	var horizontal := Vector3(velocity.x,0,velocity.z).move_toward(direccion*rapidez,aceleracion_seguimiento*delta)
+	horizontal=ESPACIO.guiar(self,horizontal,delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	# El clip de nado ya sumerge el cuerpo: su origen se coloca en la superficie.
@@ -125,6 +128,11 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not nadando:_subir_canto(direccion*rapidez*delta)
 	var antes := global_position
 	move_and_slide()
+	if not ESPACIO.libre(self,antes,global_position):
+		global_position=antes
+		velocity.x=0
+		velocity.z=0
+	ESPACIO.registrar(self,antes,delta)
 	if direccion.length_squared()>.01:
 		rotation.y = lerp_angle(rotation.y,atan2(-direccion.x,-direccion.z),1.0-exp(-10.0*delta))
 		_atasco = _atasco+delta if global_position.distance_to(antes)<.0005 else 0.0
@@ -136,7 +144,7 @@ func _physics_process(delta: float) -> void:
 				velocity.x=0
 				velocity.z=0
 	else:_atasco = 0.0
-	var real := get_real_velocity()
+	var real := (global_position-antes)/maxf(.001,delta)
 	figura.locomocion(Vector2(real.x,real.z).length(),nadando)
 
 func _subir_canto(movimiento: Vector3) -> void:
