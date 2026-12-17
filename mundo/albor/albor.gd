@@ -137,6 +137,8 @@ func _suelo() -> void:
 	superficie.generate_tangents()
 	var visual := MeshInstance3D.new()
 	visual.name = "SueloVisualSinColision"
+	# El acabado ahora pertenece al terreno compartido; evita una segunda placa superpuesta.
+	visual.visible=false
 	visual.mesh = superficie.commit()
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://mundo/albor/suelo_de_albor.gdshader")
@@ -183,7 +185,7 @@ func _ambientar() -> void:
 		var p := Vector2(azar.randf_range(-19,11),azar.randf_range(-159.5,-156.8) if i%2 else azar.randf_range(-124.3,-121.2))
 		if _reservado(p):continue
 		_prop("Juncal" if i%4==0 else "Matorral",p,azar.randf_range(.55,1.0),azar.randf()*TAU,vegetacion)
-	for p in [Vector2(-35,-162),Vector2(-37,-116),Vector2(15,-161),Vector2(17,-119)]:
+	for p in [Vector2(-35,-162),Vector2(-35,-113),Vector2(15,-161),Vector2(17,-119)]:
 		_prop("ArbolCostero",p,azar.randf_range(1.15,1.45),azar.randf()*TAU,vegetacion)
 	for i in 20:
 		var p := Vector2(azar.randf_range(15,18),azar.randf_range(-157,-149) if i%2 else azar.randf_range(-133,-124))
@@ -226,7 +228,7 @@ func _trasladar_recinto() -> void:
 				var extremos: Array[Vector3]=[tramo[0],tramo[1]]
 				for i in 2:
 					var p:=extremos[i]
-					p.y+=_terreno.altura_en(p.x,p.z)-get_parent().get_node("Terreno").altura_en(p.x,p.z)
+					p.y=maxf(p.y,1.4) # El tablero conserva su cota sobre el agua, no sigue el fondo del río.
 					extremos[i]=p
 				elementos._pasarela(convertir(extremos[0]),convertir(extremos[1]),tramo[2],tramo[3])
 				var nueva := elementos.get_child(elementos.get_child_count()-1) as Node3D
@@ -235,7 +237,8 @@ func _trasladar_recinto() -> void:
 				construccion.free()
 				continue
 			var antes := Vector2(construccion.position.x,construccion.position.z)
-			construccion.position.y+=_terreno.altura_en(antes.x,antes.y)-get_parent().get_node("Terreno").altura_en(antes.x,antes.y)
+			if not construccion.get_meta("flotante",false):
+				construccion.position.y+=_terreno.altura_en(antes.x,antes.y)-get_parent().get_node("Terreno").altura_en(antes.x,antes.y)
 			if construccion.get_meta("poblado_visual","")=="Albor":
 				var anterior:=construccion.get_node_or_null("FachadaAlbor")
 				if anterior:anterior.free()
@@ -263,7 +266,7 @@ func _trasladar_recinto() -> void:
 			fuentes.append(construccion)
 	for nombre in ["HabitanteDeAlbor","Barquero","Pescadora","InstructorAlbor","MercaderAlbor","DescansoAlbor","BoteAlCayo","LlegadaAlbor","PuertoAlbor","PobladoAlbor"]:
 		var actor := mundo.get_node(nombre) as Node3D
-		if not distribucion.actores.has(nombre):actor.position.y+=_terreno.altura_en(actor.position.x,actor.position.z)-mundo.get_node("Terreno").altura_en(actor.position.x,actor.position.z)
+		if not distribucion.actores.has(nombre) and nombre not in ["BoteAlCayo","LlegadaAlbor"]:actor.position.y+=_terreno.altura_en(actor.position.x,actor.position.z)-mundo.get_node("Terreno").altura_en(actor.position.x,actor.position.z)
 		if distribucion.actores.has(nombre):
 			var destino: Vector2 = distribucion.actores[nombre]
 			actor.position = Vector3(destino.x,_terreno.altura_en(destino.x,destino.y)+(.05 if nombre!="DescansoAlbor" else 0),destino.y)
@@ -415,24 +418,18 @@ func _physics_process(_delta: float) -> void:
 
 func _bordes_del_recinto() -> void:
 	var borde := _grupo("BordesNaturales")
+	# Rocas dispersas fuera del cerco; no se mezclan con postes ni forman otra pared.
 	for lado in [-1,1]:
-		for i in 24:
-			var p := Vector2(-40+i*2.8,-169 if lado==-1 else -117)
-			if lado==-1 and absf(p.x+11)<4.8:continue
-			var nodo := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
-			nodo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)-.1,p.y))
-			nodo.scale = Vector3(1.6,2.5,1.3)
-			nodo.rotation.y = i*.73
+		for i in 9:
+			var x: float=-36+i*6.2
+			if lado==1 and x>0:continue
+			if lado==-1 and absf(x+11)<7:continue
+			var z: float=-173 if lado==-1 else -113
+			var alto: float=_terreno.altura_en(x,z)
+			if alto<.1:continue
+			var nodo: Node3D=(preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate()
+			nodo.position=distribuir(Vector3(x,alto-.08,z));nodo.scale=Vector3(1.0,1.1,.85);nodo.rotation.y=i*.73
 			borde.add_child(nodo)
-			var cuerpo := StaticBody3D.new()
-			cuerpo.add_to_group("sin_superficie_de_apoyo")
-			cuerpo.position = nodo.position+Vector3.UP*4.5
-			var forma := CollisionShape3D.new()
-			var caja := BoxShape3D.new()
-			caja.size = Vector3(3.2*distribucion.separacion.x,12.0,1.6)
-			forma.shape = caja
-			cuerpo.add_child(forma)
-			borde.add_child(cuerpo)
 	var limite:=preload("res://mundo/albor/limite_del_sendero.gd").new()
 	limite.name="CercoDeAccesoAlSendero"
 	limite.albor=self
@@ -443,6 +440,10 @@ func _bordes_del_recinto() -> void:
 		var copia:=original.duplicate() as StaticBody3D
 		exterior.add_child(copia);copia.global_transform=original.global_transform
 		copia.global_position-=desplazamiento
+	for original: MeshInstance3D in borde.find_children("*","MeshInstance3D",true,false):
+		var copia:=MeshInstance3D.new();copia.mesh=original.mesh;copia.material_override=original.material_override
+		for i in original.mesh.get_surface_count():copia.set_surface_override_material(i,original.get_surface_override_material(i))
+		exterior.add_child(copia);copia.global_transform=original.global_transform;copia.global_position-=desplazamiento
 	var punto: Vector3=distribuir(Vector3(-40,0,-135))
 	acceso.position=Vector3(punto.x-.6,get_parent().get_node("Terreno").altura_en(punto.x-.6,punto.z),punto.z)
 	get_parent().get_node("RetornoDeAlbor").position=Vector3(punto.x-4,get_parent().get_node("Terreno").altura_en(punto.x-4,punto.z)+.15,punto.z)

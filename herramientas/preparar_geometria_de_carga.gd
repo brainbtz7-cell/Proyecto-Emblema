@@ -12,6 +12,8 @@ func generar(escena: Node3D,solo_urbano := false) -> void:
 		datos.malla=terreno._malla.mesh.duplicate()
 		datos.forma=terreno._colision.shape.duplicate()
 		if terreno is TerrenoSalbruma:
+			var ruta:="res://mundo/albor/geografia_compartida.gd"
+			datos.fuentes[ruta]=datos.huella_fuente(ruta)
 			datos.extras["camino"]=terreno._mascara.duplicate()
 			var costa:=Image.create(terreno.celdas+1,terreno.celdas+1,false,Image.FORMAT_R8)
 			for j in terreno.celdas+1:
