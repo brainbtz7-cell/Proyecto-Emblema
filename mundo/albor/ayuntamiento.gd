@@ -4,6 +4,7 @@ var intriga: Node3D
 var distribucion: Resource
 var terreno: Terreno
 var techo: Node3D
+var interior: Node3D
 var medio := Vector2.ZERO
 var _jugador: Node3D
 var _dentro := false
@@ -17,20 +18,29 @@ func _ready() -> void:
 			cima = maxf(cima,terreno.altura_en(centro.x+x,centro.y+z)+intriga.ALTO_DEL_MURO)
 	position = distribucion.distribuir(Vector3(centro.x,cima-3.465,centro.y))
 	var suelo: float=cima-intriga.ALTO_DEL_MURO+distribucion.elevacion_civica-position.y
-	techo = preload("res://mundo/albor/modelos/catalogo_meshy.gd").edificio("fachada_civica",Vector2(medio.y*2,medio.x*2),5.4,suelo,3.0)
+	techo = preload("res://mundo/albor/modelos/catalogo_meshy.gd").edificio("fachada_civica",Vector2(medio.y*2,medio.x*2),6.2,suelo,3.0)
 	techo.name = "ExteriorCivicoMeshy"
 	techo.rotation.y=PI/2
 	add_child(techo)
 	_pavimento(cima-intriga.ALTO_DEL_MURO+distribucion.elevacion_civica)
+	interior=preload("res://mundo/albor/interior_habitable.gd").new()
+	interior.name="InteriorCivicoActualizado"
+	interior.planta=Vector2(medio.y*2,medio.x*2)
+	interior.rotation.y=PI/2
+	interior.suelo=suelo;interior.altura=2.75;interior.alto_acceso=2.65
+	interior.ancho_acceso=intriga.ANCHO_DEL_PORTON*distribucion.separacion.y
+	interior.civico=true;interior.seguir_jugador=false;interior.modelo=techo
+	add_child(interior)
 	add_to_group("interiores")
 	_muros_interiores(false)
 
 func _muros_interiores(activos: bool) -> void:
 	for cuerpo: Node in intriga.get_children():
 		if not str(cuerpo.name).begins_with("Muro"):continue
-		for vista: MeshInstance3D in cuerpo.find_children("*","MeshInstance3D",true,false):vista.visible=activos
+		for vista: MeshInstance3D in cuerpo.find_children("*","MeshInstance3D",true,false):vista.visible=false
 	for ruta: String in ["PavimentoCivico","RampaDelPorton"]:
-		for vista: MeshInstance3D in get_node(ruta).find_children("*","MeshInstance3D",true,false):vista.visible=activos
+		for vista: MeshInstance3D in get_node(ruta).find_children("*","MeshInstance3D",true,false):vista.visible=activos if ruta=="RampaDelPorton" else false
+	if interior:interior.mostrar(activos)
 
 func _pavimento(cota: float) -> void:
 	var base:=StaticBody3D.new()

@@ -26,7 +26,7 @@ func correr() -> void:
 	var casas: Array[Node3D]=[]
 	for casa: Node3D in mundo.get_node("Elementos").get_children():
 		if casa.get_meta("poblado_visual","")=="Albor":casas.append(casa)
-	verificar(casas.size()==5,"conserva las cinco viviendas y sus tamaños")
+	verificar(casas.size()==5,"conserva las cinco viviendas")
 	await revisar_modulos(casas)
 	verificar(albor.get_meta("pueblo_unificado") and albor.get_meta("calles_del_plano").size()==5,"ciudad única con cinco calles coherentes en mapa y suelo")
 	var posada: Node3D=mundo.get_node("DescansoAlbor")
@@ -61,7 +61,7 @@ func correr() -> void:
 	verificar(posada.contiene(jugador.global_position),"servicio de descanso conserva el interior visitable")
 	await tramo(Vector2(-11,-154),Vector2(-26,-154),"portón y rampa cívica")
 	verificar(ayuntamiento.contiene(jugador.global_position),"patio del líder visitable tras la investigación")
-	verificar(not ayuntamiento.techo.visible and ayuntamiento.get_node("PavimentoCivico").get_child(1).visible,"interior revela el patio completo y evita superponer ambos suelos")
+	verificar(not ayuntamiento.techo.visible and ayuntamiento.interior.sala.visible and not ayuntamiento.get_node("PavimentoCivico").get_child(1).visible,"interior cívico actualizado visible, sin recuperar el pavimento anterior")
 	await tramo(Vector2(-11,-145),Vector2(-11,-160),"plaza al ramal de Praderas")
 	verificar(ayuntamiento.techo.visible and not ayuntamiento.get_node("PavimentoCivico").get_child(1).visible,"exterior recupera cubierta sin duplicar pavimentos")
 	var camino: Node3D=albor.get_node("SenderoDeSalidaAPraderas")

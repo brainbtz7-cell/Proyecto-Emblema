@@ -144,3 +144,28 @@ static func _caras_del_respaldo(plano: PackedVector2Array) -> Array[Vector3i]:
 		var cierre:=Geometry2D.triangulate_polygon(poligono)
 		for j in range(0,cierre.size(),3):caras.append(Vector3i(ciclo[cierre[j]],ciclo[cierre[j+1]],ciclo[cierre[j+2]]))
 	return caras
+
+static func vivienda_habitable(planta: Vector2) -> Node3D:
+	var firma:=firma_habitable(planta)
+	var ruta:=ruta_habitable(planta)
+	if ResourceLoader.exists(ruta):
+		var preparada: Resource=load(ruta)
+		if preparada.firma==firma and preparada.escena!=null:
+			var lista:=preparada.escena.instantiate() as Node3D
+			var referencia:=crear("vivienda_pescadores")
+			for pieza: MeshInstance3D in lista.find_children("*","MeshInstance3D",true,false):
+				var original:=referencia.find_child(str(pieza.name),true,false) as MeshInstance3D
+				if original==null:continue
+				for i in pieza.mesh.get_surface_count():pieza.set_surface_override_material(i,original.get_active_material(i))
+			referencia.free()
+			lista.set_meta("fachada_habitable_preparada",true)
+			return lista
+	var modelo:=edificio("vivienda_pescadores",planta,6.5)
+	preload("res://mundo/albor/apertura_de_puerta.gd").abrir(modelo,AABB(Vector3(-1.15,.27,planta.y*.5-1.1),Vector3(2.3,2.6,4.3)))
+	modelo.set_meta("fachada_habitable_preparada",false)
+	return modelo
+static func ruta_habitable(planta: Vector2) -> String:
+	return RUTA+"habitable_%.3f_%.3f.res"%[planta.x,planta.y]
+static func firma_habitable(planta: Vector2) -> String:
+	var huella:=preload("res://mundo/geometria_terreno_preparada.gd")
+	return (str(planta)+huella.huella_fuente("res://mundo/albor/modelos/catalogo_meshy.gd")+huella.huella_fuente("res://mundo/albor/apertura_de_puerta.gd")).sha256_text()
