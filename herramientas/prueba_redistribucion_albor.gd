@@ -102,7 +102,9 @@ func revisar_modulos(casas: Array[Node3D]) -> void:
 		for pieza: MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):
 			for s in pieza.mesh.get_surface_count():
 				var material: BaseMaterial3D=pieza.mesh.surface_get_material(s)
-				if material.albedo_texture!=null:
+				if str(pieza.name).begins_with("RespaldoDePaja"):
+					texturas_ok=texturas_ok and material.albedo_texture!=null and material.normal_texture!=null and material.roughness>.9
+				elif material.albedo_texture!=null:
 					hay_pbr=true
 					for textura: Texture2D in [material.albedo_texture,material.normal_texture,material.roughness_texture]:
 						texturas_ok=texturas_ok and textura!=null and textura.get_size()==Vector2(2048,2048)

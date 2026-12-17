@@ -1,0 +1,538 @@
+{
+	"capturas": 11,
+	"controles": 13,
+	"fallos": 0,
+	"fotogramas_movimiento": 53,
+	"muestras": [
+		{
+			"bardo": "(-32.72, 2.050323, 1361.64)",
+			"bardo_visible": true,
+			"cuadro": 1,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-31.17, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-32.27, 2.05033, 1359.24)"
+		},
+		{
+			"bardo": "(-32.56654, 2.050323, 1361.509)",
+			"bardo_visible": true,
+			"cuadro": 2,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-30.06999, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-32.24122, 2.051315, 1359.266)"
+		},
+		{
+			"bardo": "(-32.17609, 2.050323, 1361.176)",
+			"bardo_visible": true,
+			"cuadro": 3,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-29.33666, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-32.04554, 2.051208, 1359.444)"
+		},
+		{
+			"bardo": "(-31.71458, 2.050323, 1360.783)",
+			"bardo_visible": true,
+			"cuadro": 4,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-28.60332, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-31.66569, 2.051208, 1359.79)"
+		},
+		{
+			"bardo": "(-31.16846, 2.050323, 1360.455)",
+			"bardo_visible": true,
+			"cuadro": 5,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-27.86998, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-31.08313, 2.051208, 1360.233)"
+		},
+		{
+			"bardo": "(-30.51788, 2.050339, 1360.326)",
+			"bardo_visible": true,
+			"cuadro": 6,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-27.13664, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-30.32048, 2.051208, 1360.531)"
+		},
+		{
+			"bardo": "(-29.82865, 2.050339, 1360.271)",
+			"bardo_visible": true,
+			"cuadro": 7,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-26.40331, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-29.47639, 2.051208, 1360.595)"
+		},
+		{
+			"bardo": "(-29.12002, 2.050323, 1360.252)",
+			"bardo_visible": true,
+			"cuadro": 8,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-25.66997, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-28.59182, 2.051208, 1360.423)"
+		},
+		{
+			"bardo": "(-28.40081, 2.050323, 1360.244)",
+			"bardo_visible": true,
+			"cuadro": 9,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-24.93663, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-27.72605, 2.051208, 1360.277)"
+		},
+		{
+			"bardo": "(-27.6756, 2.050323, 1360.241)",
+			"bardo_visible": true,
+			"cuadro": 10,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-24.20329, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-26.92714, 2.051208, 1360.25)"
+		},
+		{
+			"bardo": "(-26.94695, 2.050323, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 11,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-23.46996, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-26.16096, 2.051208, 1360.243)"
+		},
+		{
+			"bardo": "(-26.2163, 2.050323, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 12,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-22.73662, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-25.41125, 2.051208, 1360.241)"
+		},
+		{
+			"bardo": "(-25.48452, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 13,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-22.00328, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-24.66974, 2.051208, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 14,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-24.03835, 2.051208, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 15,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.65382, 2.051208, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 16,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.51203, 2.051208, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 17,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.46794, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 18,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.44596, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 19,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.43501, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 20,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42954, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 21,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42682, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 22,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42546, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 23,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42484, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 24,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42484, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 25,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42484, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 26,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42484, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": true,
+			"cuadro": 27,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-21.77411, 2.050509, 1360.24)",
+			"nehemias": "(-617.0, 1.25, -619.0)",
+			"nehemias_siguiendo": false,
+			"whiskerwolf": "(-23.42484, 2.051207, 1360.24)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 28,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2130.441, 1.250868, -600.0)",
+			"nehemias": "(-2128.6, 1.25, -598.3)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2130.75, 1.25, -601.0)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 29,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2131.265, 1.250868, -600.0)",
+			"nehemias": "(-2128.829, 1.25, -598.5114)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2130.75, 1.25, -601.0)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 30,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2132.272, 1.250868, -600.0)",
+			"nehemias": "(-2129.388, 1.25, -599.0273)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2130.685, 1.250877, -600.8375)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 31,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2133.005, 1.250868, -600.0)",
+			"nehemias": "(-2129.859, 1.25, -599.4619)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2130.534, 1.250877, -600.4512)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 32,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2133.737, 1.250868, -600.0)",
+			"nehemias": "(-2130.418, 1.25, -599.7935)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2130.52, 1.250877, -600.0018)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 33,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2134.47, 1.250868, -600.0)",
+			"nehemias": "(-2131.079, 1.25, -599.913)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2130.732, 1.250877, -599.6443)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 34,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2135.202, 1.250868, -600.0)",
+			"nehemias": "(-2131.772, 1.25, -599.9697)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2131.107, 1.250877, -599.469)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 35,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2135.935, 1.250868, -600.0)",
+			"nehemias": "(-2132.482, 1.25, -599.9882)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2131.546, 1.250877, -599.5297)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 36,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2136.667, 1.250868, -600.0)",
+			"nehemias": "(-2133.202, 1.25, -599.9956)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2132.107, 1.250877, -599.7913)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 37,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2137.399, 1.250868, -600.0)",
+			"nehemias": "(-2133.927, 1.25, -599.9983)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2132.889, 1.250877, -600.0661)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 38,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2138.132, 1.250868, -600.0)",
+			"nehemias": "(-2134.656, 1.25, -599.9993)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2133.833, 1.250877, -600.162)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 39,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2138.864, 1.250868, -600.0)",
+			"nehemias": "(-2135.386, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2134.895, 1.250877, -600.0592)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 40,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2139.597, 1.250868, -600.0)",
+			"nehemias": "(-2136.117, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2136.026, 1.250877, -600.0094)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 41,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2140.329, 1.250868, -600.0)",
+			"nehemias": "(-2136.849, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2137.157, 1.250981, -600.0016)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 42,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2141.062, 1.250868, -600.0)",
+			"nehemias": "(-2137.582, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2138.148, 1.250984, -600.0005)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 43,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2141.779, 1.250868, -600.0)",
+			"nehemias": "(-2138.313, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2139.007, 1.250984, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 44,
+			"estado_whiskerwolf": "carrera",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2139.687, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 45,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.117, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 46,
+			"estado_whiskerwolf": "caminar",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.299, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 47,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 48,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 49,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 50,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 51,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 52,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		},
+		{
+			"bardo": "(-24.93352, 2.050339, 1360.24)",
+			"bardo_visible": false,
+			"cuadro": 53,
+			"estado_whiskerwolf": "reposo",
+			"jugador": "(-2141.932, 1.250868, -600.0)",
+			"nehemias": "(-2138.76, 1.25, -599.9998)",
+			"nehemias_siguiendo": true,
+			"whiskerwolf": "(-2140.306, 1.250986, -600.0002)"
+		}
+	]
+}
