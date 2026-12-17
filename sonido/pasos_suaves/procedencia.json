@@ -1,0 +1,90 @@
+{
+  "fuente": "Sintesis original, ruido filtrado sin tonos ni golpes agudos",
+  "frecuencia": 22050,
+  "muestras": [
+    {
+      "archivo": "paso_pasto_1.tres",
+      "duracion": 0.16,
+      "pico": 0.26,
+      "rms": 0.044881666091774484,
+      "corte_hz": 620
+    },
+    {
+      "archivo": "paso_pasto_2.tres",
+      "duracion": 0.16,
+      "pico": 0.26,
+      "rms": 0.042741245158248294,
+      "corte_hz": 620
+    },
+    {
+      "archivo": "paso_pasto_3.tres",
+      "duracion": 0.16,
+      "pico": 0.26,
+      "rms": 0.04103901424124108,
+      "corte_hz": 620
+    },
+    {
+      "archivo": "paso_arena_1.tres",
+      "duracion": 0.18,
+      "pico": 0.25,
+      "rms": 0.05203460317218299,
+      "corte_hz": 480
+    },
+    {
+      "archivo": "paso_arena_2.tres",
+      "duracion": 0.18,
+      "pico": 0.25,
+      "rms": 0.04200606740386585,
+      "corte_hz": 480
+    },
+    {
+      "archivo": "paso_arena_3.tres",
+      "duracion": 0.18,
+      "pico": 0.25,
+      "rms": 0.04096856732111036,
+      "corte_hz": 480
+    },
+    {
+      "archivo": "paso_roca_1.tres",
+      "duracion": 0.13,
+      "pico": 0.24,
+      "rms": 0.04155991448447276,
+      "corte_hz": 760
+    },
+    {
+      "archivo": "paso_roca_2.tres",
+      "duracion": 0.13,
+      "pico": 0.24,
+      "rms": 0.03973970795973546,
+      "corte_hz": 760
+    },
+    {
+      "archivo": "paso_roca_3.tres",
+      "duracion": 0.13,
+      "pico": 0.24,
+      "rms": 0.04124159260581854,
+      "corte_hz": 760
+    },
+    {
+      "archivo": "paso_agua_1.tres",
+      "duracion": 0.22,
+      "pico": 0.24,
+      "rms": 0.045479844360841924,
+      "corte_hz": 680
+    },
+    {
+      "archivo": "paso_agua_2.tres",
+      "duracion": 0.22,
+      "pico": 0.24,
+      "rms": 0.0387858427103921,
+      "corte_hz": 680
+    },
+    {
+      "archivo": "paso_agua_3.tres",
+      "duracion": 0.22,
+      "pico": 0.24,
+      "rms": 0.03279717749948694,
+      "corte_hz": 680
+    }
+  ]
+}

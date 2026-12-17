@@ -1,0 +1,35 @@
+{
+  "fecha": "2026-12-17",
+  "controles": 221,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "prueba_hud_compacto.log",
+      "marca": "HUD_COMPACTO_FINAL",
+      "controles": 31
+    },
+    {
+      "registro": "prueba_montaje_bardo_revision.log",
+      "marca": "BARDO_REVISION_VISUAL_FINAL",
+      "controles": 171
+    },
+    {
+      "registro": "prueba_detalles_visuales_albor.log",
+      "marca": "DETALLES_VISUALES_ALBOR_FINAL",
+      "controles": 10
+    },
+    {
+      "registro": "visual.log",
+      "marca": "HUD_VISUAL_FINAL",
+      "controles": 9
+    }
+  ],
+  "capturas_finales": 6,
+  "motor": "Godot 4.7.2, Vulkan/Forward+, Radeon RX 580, 1280x720",
+  "preparacion": "Copia aislada; incorporar solo después de las comprobaciones y revisión visual.",
+  "partida_habitual_modificada": false,
+  "modelos_fuente_y_clips_modificados": false,
+  "creditos_meshy": 0,
+  "pasos": "12 variantes originales PCM mono 22.05 kHz, pico 0.24–0.26 y ganancia 8 dB menor; sin los sonidos anteriores en desplazamiento.",
+  "retrato": "Copia estática de la figura real; render inicial y detenido, sin animación continua."
+}

@@ -15,7 +15,7 @@ const VARIANTES := {&"paso_pasto": 3, &"paso_arena": 3, &"paso_roca": 3, &"paso_
 ## Volumen general de los efectos, en decibeles.
 static var volumen_efectos := -4.0
 ## Ajuste de los pasos propios, estable aunque se acerque la cámara al saltar.
-static var volumen_pasos := -6.0
+static var volumen_pasos := -14.0
 ## Ajuste general del ambiente, añadido a los volúmenes del recurso ambiente_salbruma.tres.
 static var volumen_ambiente := 0.0
 ## Apaga todo el sonido (por ejemplo, en las pruebas automáticas).
@@ -85,6 +85,6 @@ static func _cargar(nombre: StringName) -> AudioStream:
 	if VARIANTES.has(nombre):
 		archivo += "_%d" % randi_range(1, VARIANTES[nombre])
 	if not _cache.has(archivo):
-		var ruta := CARPETA + archivo + ".wav"
+		var ruta := CARPETA + ("pasos_suaves/"+archivo+".tres" if VARIANTES.has(nombre) else archivo+".wav")
 		_cache[archivo] = load(ruta) if ResourceLoader.exists(ruta) else null
 	return _cache[archivo]

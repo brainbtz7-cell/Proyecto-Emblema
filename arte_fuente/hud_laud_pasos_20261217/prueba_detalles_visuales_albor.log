@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DETALLE_VISUAL los compañeros recuperan espacio personal = true
+DETALLE_VISUAL separarse no reinicia la persecución ni provoca oscilación = true
+DETALLE_VISUAL cubierta inferior encontrada: fachada_civica = true
+DETALLE_VISUAL respaldo con textura y material de paja: fachada_civica = true
+DETALLE_VISUAL cubierta inferior encontrada: vivienda_pescadores = true
+DETALLE_VISUAL respaldo con textura y material de paja: vivienda_pescadores = true
+DETALLE_VISUAL cubierta inferior encontrada: cobertizo_trabajo = true
+DETALLE_VISUAL respaldo con textura y material de paja: cobertizo_trabajo = true
+DETALLE_VISUAL transporte del laúd acercado al cuerpo = true
+DETALLE_VISUAL montaje musical sin desplazamiento adicional = true
+DETALLES_VISUALES_ALBOR_FINAL controles=10 fallos=0
