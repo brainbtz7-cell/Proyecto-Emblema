@@ -7,6 +7,10 @@ especie = 1
 articulaciones = {"Cuerpo":"Bone_000", "Cabeza":"Bone_023", "RasgoCabeza":"Bone_023", "Cola":"Bone_010"}
 plantas = Array[String](["Bone_020", "Bone_017", "Bone_011", "Bone_014"])
 region_plantas = 0.14
+velocidad_marcha = 0.22265625
+velocidad_carrera = 0.7556818181818182
+maximo_ritmo = 7.0
+umbral_carrera = 1.4
 metadata/modelo_recibido = "escarion_especial"
 [node name="Visual" parent="." instance=ExtResource("visual")]
 rotation = Vector3(0,3.14159265,0)

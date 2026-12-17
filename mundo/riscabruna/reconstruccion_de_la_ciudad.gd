@@ -4,8 +4,8 @@ signal cambiado
 const ACCION := preload("res://mundo/riscabruna/accion_de_obra.gd")
 const ALDEANO := preload("res://personajes/aldeano.tscn")
 const IDS := ["mandamas","almacenes","cazadores","minerales","relevo","manos","union","ecos","regreso","remanente","cobros","nidal","taller","verdad"]
-## Identidad por oficio hasta que el creador elija su nombre propio.
-@export var nombre := "Maestro de obras"
+## Nombre propuesto por el creador; oficio conservado en los encargos.
+@export var nombre := "Nehemías"
 ## Viñetas de ensayo separadas de la lógica de encargos y guardado.
 @export_file("*.json") var archivo_de_guion := "res://mundo/riscabruna/guion_reconstruccion.json"
 ## Puestos: encargo, identidad, solar, nombre y texto; las posiciones se calculan desde el edificio.
@@ -28,6 +28,10 @@ var _ocupado := false
 var _listo := false
 var _reloj := 0.0
 var _puesto := ""
+var seguimiento:=preload("res://personajes/seguimiento_de_personaje.gd").new()
+## Trabajo compartido; recados, caza, recolección y conversaciones quedan fuera.
+@export var misiones_con_compania: Array[String]=["mandamas","almacenes","union","ecos","regreso","remanente","cobros"]
+var acompanando := false
 var _planos_base: Array[Array] = []
 var _jefe_transform := Transform3D.IDENTITY
 @onready var ciudad: Node3D = get_parent()
@@ -124,6 +128,16 @@ func _actualizar() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not _listo or Guardado._restaurando:return
+	var seguir:=debe_acompanar() and not Interfaz.combate.visible and not Interfaz.en_travesia
+	if seguir:
+		constructor.visible=true
+		constructor.collision_layer=0
+		seguimiento.retiro=Vector3(1.4,0,1.7)
+		seguimiento.avanzar(constructor,jugador,delta)
+	elif acompanando:
+		seguimiento.detener(constructor)
+		_puesto=""
+	acompanando=seguir
 	_reloj -= delta
 	if _reloj>0:return
 	_reloj=.25
@@ -141,7 +155,23 @@ func _physics_process(delta: float) -> void:
 	elif cerca and entregada("almacenes") and not escenas.has("convocar"):_escena.call_deferred("convocar")
 	elif cerca and entregada("verdad") and not escenas.has("cierre"):_escena.call_deferred("cierre")
 
+func debe_acompanar() -> bool:
+	if vinculo_roto:return false
+	var en_ciudad: bool=ciudad.etapas.any(func(d: Node3D) -> bool:return d.contiene(jugador.global_position))
+	var en_canteras:=false
+	for ruta: String in ["BordesClausurados","TerrazasRotas","FrenteProfundo","BocaDeMina","GaleriasDeRescate","CamaraDelRemanente","VetaHerida"]:
+		var zona:=ciudad.get_node_or_null(ruta)
+		if zona!=null and zona.contiene(jugador.global_position):en_canteras=true
+	if not en_ciudad and not en_canteras:return false
+	if unido:return true
+	for id: String in misiones_con_compania:
+		if Encargos.estado_de(ficha(id))!=Encargos.Estado.ACTIVO:continue
+		if id in ["mandamas","ecos","remanente"] and en_canteras:return true
+		if id in ["almacenes","union","regreso","cobros"] and en_ciudad:return true
+	return false
+
 func _colocar_constructor() -> void:
+	if acompanando:return
 	var p: Vector3 = ciudad.etapas[0].to_global(Vector3(83,1.25,-19))
 	var puesto := "registro"
 	if abierta():

@@ -58,3 +58,12 @@ personas con ayuda de varias IA a la vez. Estas reglas valen para todas.
     "$G" --headless --path . -s herramientas/captura.gd -- <carpeta_salida> encargo  # encargos, sin capturas
 
 Los modos y lo que imprime cada uno están en `TRASPASO.md`.
+
+## Versión jugable protegida · 17/12/2026
+
+- El creador necesita ejecutar el juego mientras se trabaja. No editar código en curso en la carpeta que usa su acceso directo.
+- Preparar cambios en una copia de trabajo aislada. Comprobar el arranque y los contratos afectados antes de trasladar una revisión completa.
+- Usar `herramientas/verificar_revision.ps1` con perfil temporal: el código de salida de Godot no basta. Rechazar errores de scripts, errores del motor y comprobaciones fallidas. Solo se admite el aviso conocido del almacén de certificados raíz de Windows.
+- No considerar aprobado un comprobador que terminó por `--quit-after` sin su marcador final.
+- Conservar un commit estable identificable antes de actualizar la carpeta jugable; no publicar cambios parciales ni iniciar importaciones globales en su lanzador habitual.
+- Mantener la autorización previa para abrir ventanas o realizar pruebas pesadas. La copia aislada no implica permiso para interferir con otros procesos.

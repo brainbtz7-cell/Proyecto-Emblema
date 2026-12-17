@@ -37,7 +37,7 @@ func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String,basico := fa
 		efectos.append("Rastreado" if restante(actor)>0 else "Inmune a Rastreado")
 	motor.historial.back()["efectos_estado"]=efectos
 	if not efectos.is_empty():motor.ultimo_mensaje+=" · "+", ".join(efectos)
-	if not (basico or id in KitDomador.ORDENES) or not vinculo or respuesta_en_turno==actor.turno or rival.pv<=0:return
+	if not (basico or id=="marca_rastreo" or id in KitDomador.ORDENES) or not vinculo or respuesta_en_turno==actor.turno or rival.pv<=0:return
 	respuesta_en_turno=actor.turno
 	var calculado := maxi(0,roundi(dano_latigo*kit.factor_acoso))
 	if calculado<=0:return

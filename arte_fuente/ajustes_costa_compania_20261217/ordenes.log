@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ORDENES: cuatro cacerías de ejemplares únicos = true
+ORDENES: ID único y escena presente: uscita_especial_bajios = true
+ORDENES: ID único y escena presente: escarion_especial_marismas = true
+ORDENES: ID único y escena presente: krabchio_especial_cayo = true
+ORDENES: ID único y escena presente: desgarracarnes_especial_canteras = true
+ORDENES: una cacería no saltea su hito regional = true
+ORDENES: premio histórico del Uscita conservado = true
+ORDENES: ni fauna común ni otra especie reemplazan al especial = true
+ORDENES: una victoria especial enseña una única orden = true
+ORDENES: el hito permite cazar sin adelantar el nivel de uso = true
+ORDENES: N3 habilita su recompensa = true
+ORDENES: carga JSON conserva los premios exactos = true
+ORDENES: guardado anterior no recibe otras cacerías gratis = true
+ORDENES: reordenar el catálogo no pierde recibos guardados = true
+ORDENES: N2 equipa solo las órdenes habilitadas = true
+ORDENES: N3 equipa las tres órdenes sin sustituir Marca = true
+ORDENES: sin Rastreado no consume acción ni CD = true
+ORDENES: Marca habilita las órdenes aprendidas = true
+ORDENES: látigo y respuesta ocupan una principal = true
+ORDENES: Tambaleo no aturde inmediatamente = true
+ORDENES: el rival todavía realiza su acción tras recibir Tambaleo = true
+ORDENES: el básico confirma Aturdimiento y su único Acoso no repite el estado = true
+ORDENES: se omite exactamente una acción enemiga = true
+ORDENES: repetir Impacto no prepara un segundo Aturdimiento = true
+ORDENES: fallar el seguimiento no aturde = true
+ORDENES: Ceguera prepara Desventaja sin quitar turno = true
+ORDENES: el siguiente intento rival consume Ceguera = true
+ORDENES: Desgarro aplica el Sangrado editable = true
+ORDENES: Sangrado se ejecuta al cerrar la ronda = true
+ORDENES: respeta inmunidad: tambaleo = true
+ORDENES: respeta inmunidad: ceguera = true
+ORDENES: respeta inmunidad: sangrado = true
+ORDENES: respeta inmunidad al seguimiento = true
+ORDENES: el seguimiento no cancela la preparación no interrumpible de Serrabeak = true
+ORDENES: inmune a Rastreado conserva el daño pero bloquea órdenes = true
+ORDENES: el Acoso de una orden no duplica el ajuste por nivel = true
+ORDENES: N4 conserva los tres turnos solicitados = true
+ORDENES: reinicio limpia solo los estados de encuentro = true
+ORDENES_DOMADOR_FINAL: 38 comprobaciones; 0 fallos

@@ -21,6 +21,11 @@ var ultima_posicion := Vector3.ZERO
 var nadando := false
 var _atasco := 0.0
 var _colocacion_pendiente := true
+var _siguiendo := false
+## Margen para volver a caminar después de detenerse junto al jugador.
+@export var margen_reanudacion := .6
+## Radio de llegada a cada huella: evita órbitas alrededor de un punto pequeño.
+@export var radio_de_huella := .55
 
 func _ready() -> void:
 	jugador = get_parent() as CharacterBody3D
@@ -63,6 +68,7 @@ func reunirse() -> void:
 	recorrido.clear()
 	velocity = Vector3.ZERO
 	_atasco = 0.0
+	_siguiendo = false
 	reset_physics_interpolation()
 
 func _physics_process(delta: float) -> void:
@@ -79,14 +85,20 @@ func _physics_process(delta: float) -> void:
 		if recorrido.size()>80:recorrido.pop_front()
 	var distancia := Vector2(global_position.x-jugador.global_position.x,global_position.z-jugador.global_position.z).length()
 	var direccion := Vector3.ZERO
-	while recorrido.size()>1 and Vector2(recorrido[0].x-global_position.x,recorrido[0].z-global_position.z).length()<.25:recorrido.pop_front()
+	while recorrido.size()>1 and Vector2(recorrido[0].x-global_position.x,recorrido[0].z-global_position.z).length()<radio_de_huella:recorrido.pop_front()
 	var largo_recorrido := 0.0
 	var anterior := global_position
 	for punto: Vector3 in recorrido:
 		largo_recorrido += Vector2(punto.x-anterior.x,punto.z-anterior.z).length()
 		anterior = punto
 	largo_recorrido += Vector2(jugador.global_position.x-anterior.x,jugador.global_position.z-anterior.z).length()
-	if not Interfaz.ocupada() and not recorrido.is_empty() and largo_recorrido>distancia_de_seguimiento:
+	if distancia<=distancia_de_seguimiento and jugador.get_real_velocity().length()<.15:
+		recorrido.clear()
+		_siguiendo=false
+		largo_recorrido=0
+	if not _siguiendo and largo_recorrido>distancia_de_seguimiento+margen_reanudacion:_siguiendo=true
+	if largo_recorrido<=distancia_de_seguimiento:_siguiendo=false
+	if not Interfaz.ocupada() and not recorrido.is_empty() and _siguiendo:
 		direccion = recorrido[0]-global_position
 		direccion.y = 0.0
 		direccion = direccion.normalized()
@@ -103,6 +115,7 @@ func _physics_process(delta: float) -> void:
 		global_position.y = nivel
 		velocity.y = 0.0
 	var rapidez := minf(velocidad_maxima,maxf(0,largo_recorrido-distancia_de_seguimiento)*respuesta_seguimiento)
+	if not recorrido.is_empty():rapidez=minf(rapidez,Vector2(recorrido[0].x-global_position.x,recorrido[0].z-global_position.z).length()/maxf(delta,.001))
 	if nadando:rapidez = minf(rapidez,jugador.velocidad_de_nado+.4)
 	var horizontal := Vector3(velocity.x,0,velocity.z).move_toward(direccion*rapidez,aceleracion_seguimiento*delta)
 	velocity.x = horizontal.x
@@ -114,8 +127,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if direccion.length_squared()>.01:
 		rotation.y = lerp_angle(rotation.y,atan2(-direccion.x,-direccion.z),1.0-exp(-10.0*delta))
-		_atasco = _atasco+delta if global_position.distance_to(antes)<.01 else 0.0
-		if _atasco>3.0 and distancia>5.0:reunirse()
+		_atasco = _atasco+delta if global_position.distance_to(antes)<.0005 else 0.0
+		if _atasco>1.5:
+			if distancia>5.0:reunirse()
+			else:
+				recorrido.clear()
+				_siguiendo=false
+				velocity.x=0
+				velocity.z=0
 	else:_atasco = 0.0
 	var real := get_real_velocity()
 	figura.locomocion(Vector2(real.x,real.z).length(),nadando)

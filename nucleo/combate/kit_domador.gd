@@ -7,10 +7,10 @@ extends "res://nucleo/combate/kit_explorador.gd"
 @export var caras := 6
 ## Daño fijo provisional antes del modificador de Agilidad.
 @export var dano_fijo := 3
-## Parte del daño del látigo de Rastreo: certero y menor que un básico, sin Acoso.
+## Parte del daño del látigo de Rastreo: certero y menor que un básico.
 @export_range(0.05,1.0,.05) var factor_rastreo := .5
 ## Turnos propios durante los que el objetivo permanece Rastreado.
-@export var duracion_rastreo := 2
+@export var duracion_rastreo := 3
 ## Parte del daño efectivo del látigo que aporta Acoso; no vuelve a aplicar el ritmo de nivel.
 @export_range(0.0,1.0,.05) var factor_acoso := .5
 ## Coeficientes del látigo en cada orden, antes del ajuste compartido por nivel.
@@ -42,8 +42,8 @@ func habilidad(id: String,slot: int) -> Dictionary:
 	return {"id":id,"label":nombres()[id],"slot":slot,"actionType":"attack","cooldownOwnTurns":0 if id==insignia() else int(cd_ordenes[id]),"descripcion":descripcion(id)}
 func descripcion(id: String) -> String:
 	if id=="vinculo_persecucion":
-		return "Al acertar un básico, el compañero golpea por %d %% del daño efectivo del látigo y se renueva Rastreado por %d turnos propios. También responde a las órdenes. Una respuesta por turno, sin tirada, turno ni Salud propios. Rastreo no provoca Acoso."%[roundi(factor_acoso*100),duracion_rastreo]
-	if id==insignia():return "No puede fallar: látigo con %d %% de su daño, sin Acoso. Deja Rastreado %d turnos propios. No puede usarse mientras el rival siga Rastreado; vuelve al vencer el efecto, sin otro enfriamiento. Sin turno de preparación."%[roundi(factor_rastreo*100),duracion_rastreo]
+		return "Al acertar un básico, el compañero golpea por %d %% del daño efectivo del látigo y se renueva Rastreado por %d turnos propios. También responde a Rastreo y a las órdenes. Una respuesta por turno, sin tirada, turno ni Salud propios. Rastreo también provoca Acoso tras aprender el Vínculo."%[roundi(factor_acoso*100),duracion_rastreo]
+	if id==insignia():return "No puede fallar: látigo con %d %% de su daño. Deja Rastreado %d turnos propios. No puede usarse mientras el rival siga Rastreado; vuelve al vencer el efecto, sin otro enfriamiento. Con Vínculo, el compañero ataca en esta misma acción. Sin turno de preparación."%[roundi(factor_rastreo*100),duracion_rastreo]
 	var efecto := ""
 	match id:
 		"orden_impacto":efecto="La respuesta deja Tambaleo hasta finalizar tu próximo turno. No aturde de inmediato: el siguiente látigo acertado puede anular una acción rival. Máximo %d por pelea, respetando inmunidades y cargas no interrumpibles."%maximos_aturdimientos
