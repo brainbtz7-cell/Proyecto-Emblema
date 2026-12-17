@@ -45,6 +45,6 @@ La integración carga Salbruma, verifica NPC/tablón/colina y modelo azul, libra
 
 Registros en `arte_fuente/maestro_y_veto_20261216`. Sin errores de script en las ejecuciones finales; permanece el aviso conocido de certificados de Windows. La primera ejecución de la herramienta se corrigió porque comprobaba como booleano un método de prueba sin retorno; no fue un fallo del flujo jugable. Sin abrir debugger, modificar la partida habitual o gastar créditos. Sin publicación remota.
 
-## Albor: siguiente revisión
+## Albor: revisión posterior incorporada
 
-[Plano y presupuesto para revisar](PROPUESTA_ALBOR_Y_PASO_20261216.md): redistribución de plaza, servicios, patio, muelle y salida independiente a Praderas; biblioteca local primero y cuatro módulos opcionales en Meshy, estimados en 84 créditos. **No están generados ni aplicados.** Saldo consultado: 480 créditos. Revalidar costos y aprobar las láminas antes de consumirlos.
+[Redistribución aplicada tras aprobar el plano](REDISTRIBUCION_ALBOR_20261216.md), conservando este arco narrativo. Cuatro láminas de módulos preparadas para revisar; los modelos Meshy todavía no se generaron. Presupuesto previo de 84 créditos estimados, a revalidar antes de generar.

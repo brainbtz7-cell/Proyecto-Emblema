@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-16",
+  "version_geografica": 9,
+  "perfil_aislado": true,
+  "ventanas_abiertas": false,
+  "revision_artistica_en_pantalla": false,
+  "comprobaciones": {
+    "redistribucion": 37,
+    "maestro_veto_cache": 46,
+    "geometria_preparada": 42
+  },
+  "total": 125,
+  "fallos": 0,
+  "aviso_conocido": "Failed to read the root certificate store",
+  "laminas_generadas": 4,
+  "modelos_meshy_generados": 0,
+  "creditos_meshy_consumidos": 0,
+  "pendiente": "Aprobar cuatro láminas antes de generar modelos Meshy"
+}

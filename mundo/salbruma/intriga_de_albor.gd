@@ -32,7 +32,7 @@ const TOON := preload("res://shaders/toon.gdshader")
 @export var figura_del_jefe: PackedScene = preload("res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn")
 @export var figuras_de_la_entrada: Array[PackedScene] = [preload("res://personajes/modelos/habitantes/animados/civil_gris.tscn"),preload("res://personajes/modelos/habitantes/animados/salvia.tscn"),preload("res://personajes/modelos/habitantes/animados/mostaza.tscn")]
 ## Centro y medio tamaño del patio del líder, al oeste del pueblo (provisional).
-const PATIO := TrazadoSalbruma.PUERTO_ALBOR+Vector2(-29,-3)
+var patio: Vector2=preload("res://mundo/albor/distribucion_espacial.tres").patio
 const MEDIO_PATIO := Vector2(6.5, 6.0)
 ## Ancho del portón que da al pueblo.
 const ANCHO_DEL_PORTON := 4.0
@@ -72,7 +72,7 @@ var _ultima_huella := Vector3.ZERO
 
 func _ready() -> void:
 	_vecino = _persona("HabitanteDesconfiado", "Habitante desconfiado", TrazadoSalbruma.PUERTO_ALBOR+Vector2(-4,-3))
-	_lider = _persona("LiderAlbor", "Líder de Puerto Albor", PATIO + Vector2(-1.5, 2.0))
+	_lider = _persona("LiderAlbor", "Líder de Puerto Albor", patio + Vector2(-1.5, 2.0))
 	# La víctima es el mismo habitante desconfiado, tendido junto a la orilla.
 	_cuerpo = _persona("Testigo", "Habitante desconfiado", TrazadoSalbruma.CAYO+Vector2(3,4), "Examinar el cuerpo", false)
 	_sin_cuerpo(_cuerpo)
@@ -111,7 +111,7 @@ func _ready() -> void:
 	_construir_patio()
 	# Los tres habitantes se plantan frente al portón del patio.
 	for i in 3:
-		var sitio := Vector2(PATIO.x + MEDIO_PATIO.x + 1.9, PATIO.y + 1.6 * (i - 1))
+		var sitio := Vector2(patio.x + MEDIO_PATIO.x + 1.9, patio.y + 1.6 * (i - 1))
 		_bloqueadores.append(_persona("Entrada%d" % i, "Habitante de la entrada", sitio))
 	acusacion = preload("res://mundo/salbruma/acusacion_y_huida_albor.gd").new()
 	acusacion.name = "AcusacionYHuida"
@@ -281,7 +281,7 @@ func _actualizar_rivales() -> void:
 		zona_sicario.usado.disconnect(_sicario.entrar_en_combate)
 		zona_sicario.usado.connect(_enfrentar_sicario)
 	if _activo(ROSTRO) and not is_instance_valid(_profeta):
-		_profeta = _rival("Profeta", PATIO + Vector2(-3.0, -2.0), ROSTRO, &"profeta", FICHA_PROFETA.salud, 5, VISUAL_PROFETA)
+		_profeta = _rival("Profeta", patio + Vector2(-3.0, -2.0), ROSTRO, &"profeta", FICHA_PROFETA.salud, 5, VISUAL_PROFETA)
 		_profeta.limite_de_turnos = 15
 		_profeta.experiencia_incluida_en_hito = true
 		_profeta.estilo_de_combate = ManiobrasDeCombate.Estilo.CAPITAN
@@ -431,19 +431,19 @@ func _interaccion(padre: Node3D, nombre: String, accion: String, usado: Callable
 # Patio cerrado del líder con un portón hacia el pueblo. El portón ("PasoAlLider")
 # desaparece al completar Echa luz sobre tanta oscuridad.
 func _construir_patio() -> void:
-	var oeste := PATIO.x - MEDIO_PATIO.x
-	var este := PATIO.x + MEDIO_PATIO.x
-	var norte := PATIO.y - MEDIO_PATIO.y
-	var sur := PATIO.y + MEDIO_PATIO.y
+	var oeste := patio.x - MEDIO_PATIO.x
+	var este := patio.x + MEDIO_PATIO.x
+	var norte := patio.y - MEDIO_PATIO.y
+	var sur := patio.y + MEDIO_PATIO.y
 	var porton := ANCHO_DEL_PORTON * 0.5
 	# Los mismos colores que las casas de Albor: muro marfil con remate de teja.
 	var marfil := Color("d5bd91")
 	_pared("MuroNorte", Vector2(oeste, norte), Vector2(este, norte), marfil)
 	_pared("MuroSur", Vector2(oeste, sur), Vector2(este, sur), marfil)
 	_pared("MuroOeste", Vector2(oeste, norte), Vector2(oeste, sur), marfil)
-	_pared("MuroEsteNorte", Vector2(este, norte), Vector2(este, PATIO.y - porton), marfil)
-	_pared("MuroEsteSur", Vector2(este, PATIO.y + porton), Vector2(este, sur), marfil)
-	_paso = _pared("PasoAlLider", Vector2(este, PATIO.y - porton), Vector2(este, PATIO.y + porton), Color("785743"), 0.4, false)
+	_pared("MuroEsteNorte", Vector2(este, norte), Vector2(este, patio.y - porton), marfil)
+	_pared("MuroEsteSur", Vector2(este, patio.y + porton), Vector2(este, sur), marfil)
+	_paso = _pared("PasoAlLider", Vector2(este, patio.y - porton), Vector2(este, patio.y + porton), Color("785743"), 0.4, false)
 
 
 # Muro de "desde" a "hasta" que sigue la pendiente: se hunde bajo el punto más bajo
@@ -497,7 +497,10 @@ func _material(color: Color) -> ShaderMaterial:
 
 
 func _suelo(sitio: Vector2) -> Vector3:
-	return _posicion_de_albor(Vector3(sitio.x, _terreno.altura_en(sitio.x, sitio.y) + 0.05, sitio.y))
+	var altura := _terreno.altura_en(sitio.x,sitio.y)+.05
+	if absf(sitio.x-patio.x)<MEDIO_PATIO.x and absf(sitio.y-patio.y)<MEDIO_PATIO.y:
+		altura=_mundo.get_node("Albor").distribucion.altura_civica(_terreno,MEDIO_PATIO)+.05
+	return _posicion_de_albor(Vector3(sitio.x,altura,sitio.y))
 
 
 func _activo(encargo: Encargo) -> bool:

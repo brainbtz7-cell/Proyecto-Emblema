@@ -101,6 +101,7 @@ func _ready() -> void:
 	valla.material_override=madera
 	add_child(valla)
 	_crear_fondo()
+	_senal_de_ruta()
 	Encargos.cambiado.connect(actualizar)
 	actualizar()
 	var plano: Array=albor.get_meta("puntos_del_plano",[])
@@ -115,6 +116,30 @@ func punto_en(z: float) -> Vector3:
 	var t := clampf((punto.z-inicio.z)/(final.z-inicio.z),0,1)
 	punto.y=lerpf(inicio.y,final.y,t)
 	return punto
+
+func _senal_de_ruta() -> void:
+	var senal:=Node3D.new()
+	senal.name="SenalAPraderas"
+	senal.position=albor.to_local(punto_en(-164))+Vector3(2.7,0,0)
+	add_child(senal)
+	var madera:=StandardMaterial3D.new()
+	madera.albedo_color=Color("795c3f")
+	for pieza: Vector4 in [Vector4(.14,1.8,.14,.9),Vector4(2.3,.65,.12,1.55)]:
+		var visual:=MeshInstance3D.new()
+		var caja:=BoxMesh.new()
+		caja.size=Vector3(pieza.x,pieza.y,pieza.z)
+		visual.mesh=caja
+		visual.position.y=pieza.w
+		visual.material_override=madera
+		senal.add_child(visual)
+	var texto:=Label3D.new()
+	texto.text="PRADERAS DE PIEDRA\nHacia Riscabruna"
+	texto.font_size=32
+	texto.pixel_size=.003
+	texto.position=Vector3(0,1.55,.075)
+	texto.modulate=Color("eee0b8")
+	texto.outline_size=2
+	senal.add_child(texto)
 
 func actualizar() -> void:
 	var abierto := Encargos.cadena_completa(CADENA)

@@ -6,7 +6,7 @@ const TESTIGO := preload("res://encargos/puerto_albor_testigo_silenciado.tres")
 ## Texto provisional editable: la acusación falsa pedida por el creador.
 @export_multiline var acusacion := "¡Ese forastero asesinó a nuestro vecino! ¡No permitamos que siga entre nosotros! ¡Fuera de Puerto Albor!"
 ## Coordenadas nativas de Albor, por la vía del muelle y la calle central.
-@export var ruta: Array[Vector2] = [Vector2(13,-142),Vector2(4,-140),Vector2(-18,-140),Vector2(-20,-138),Vector2(-27,-138),Vector2(-34,-135)]
+@export var ruta: Array[Vector2] = [Vector2(13,-142),Vector2(4,-140),Vector2(-6,-141.5),Vector2(-17,-142.5),Vector2(-27,-139),Vector2(-34,-135)]
 ## Distancia para considerar alcanzado un punto, menor que el ancho de la salida.
 @export var radio_llegada := .45
 ## Se baja caminando del muelle antes de la acusación; no atraviesa a los acusadores.

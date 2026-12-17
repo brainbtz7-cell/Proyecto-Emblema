@@ -1,6 +1,8 @@
 # Albor y el camino a Riscabruna · propuesta para revisar
 
-Estado: diseño previo. **No se han movido casas, misiones ni salidas de Albor en este pase. No se han gastado créditos.**
+**Actualización:** plano aprobado por el creador y redistribución incorporada con recursos existentes. Ver [implementación y pruebas](REDISTRIBUCION_ALBOR_20261216.md). Las cuatro láminas siguen pendientes de revisión antes de generar modelos en Meshy; cero créditos consumidos.
+
+El documento inferior conserva la propuesta que dio origen al pase.
 
 [Plano esquemático de la propuesta](arte_diseno/albor/plano_albor_propuesto_20261216.svg). Norte arriba; composición orientativa, no mapa a escala. La ciudad conserva una sola etapa visitable; los interiores y los cambios de escenario conservan sus fundidos.
 

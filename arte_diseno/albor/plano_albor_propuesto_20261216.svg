@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
 <defs><pattern id="agua" width="55" height="35" patternUnits="userSpaceOnUse"><path d="M3 18q12-6 24 0t24 0" fill="none" stroke="#56848b" stroke-width="2"/></pattern><style>text{font-family:Georgia,serif;fill:#eee4c6}.s{font-family:Arial,sans-serif;font-size:16px}.n{font-family:Arial,sans-serif;font-size:15px;fill:#263631}.casa{fill:#b9a47b;stroke:#5a5541;stroke-width:4}.techo{fill:#947b55;stroke:#4f4738;stroke-width:3}.camino{fill:none;stroke:#d6c49f;stroke-width:35;stroke-linecap:round;stroke-linejoin:round}.roca{fill:#85897b;stroke:#5d6a61;stroke-width:2}.flecha{fill:none;stroke:#e4b961;stroke-width:4;marker-end:url(#punta)}</style><marker id="punta" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#e4b961"/></marker></defs>
 <rect width="1200" height="900" fill="#182c30"/>
-<text x="54" y="58" font-size="32">PUERTO ALBOR · plano propuesto</text><text class="s" x="55" y="88">Composición para revisar · una sola etapa · no está aplicada al juego · sin escala</text>
+<text x="54" y="58" font-size="32">PUERTO ALBOR · plano propuesto</text><text class="s" x="55" y="88">Plano aprobado · una sola etapa · aplicado con biblioteca actual · sin escala</text>
 <rect x="50" y="115" width="1100" height="650" rx="12" fill="#788471"/>
 <path d="M865 115Q830 310 872 500T850 765H1150V115Z" fill="#315f6c"/><path d="M865 115Q830 310 872 500T850 765H1150V115Z" fill="url(#agua)"/>
 <path d="M1106 115Q1080 310 1125 515L1100 765H1150V115Z" fill="#586b5b"/>

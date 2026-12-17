@@ -10,7 +10,7 @@ var _dentro := false
 
 func _ready() -> void:
 	medio = intriga.MEDIO_PATIO*distribucion.separacion
-	var centro: Vector2 = intriga.PATIO
+	var centro: Vector2 = intriga.patio
 	var cima := -INF
 	for x: float in [-intriga.MEDIO_PATIO.x,intriga.MEDIO_PATIO.x]:
 		for z: float in [-intriga.MEDIO_PATIO.y,intriga.MEDIO_PATIO.y]:
@@ -20,9 +20,61 @@ func _ready() -> void:
 	techo = modelo.find_child("Techo",true,false).duplicate() as Node3D
 	techo.name = "CubiertaCompleta"
 	modelo.free()
-	techo.scale = Vector3((medio.x*2+2)/14.0,1,(medio.y*2+2)/8.0)
+	techo.scale = Vector3((medio.y*2+2)/14.0,1,(medio.x*2+2)/8.0)
+	techo.rotation.y=PI/2
+	techo.position.y+=distribucion.elevacion_civica
 	add_child(techo)
+	_pavimento(cima-intriga.ALTO_DEL_MURO+distribucion.elevacion_civica)
 	add_to_group("interiores")
+
+func _pavimento(cota: float) -> void:
+	var base:=StaticBody3D.new()
+	base.name="PavimentoCivico"
+	var bajo:=INF
+	for x: float in [-intriga.MEDIO_PATIO.x,intriga.MEDIO_PATIO.x]:
+		for z: float in [-intriga.MEDIO_PATIO.y,intriga.MEDIO_PATIO.y]:bajo=minf(bajo,terreno.altura_en(intriga.patio.x+x,intriga.patio.y+z))
+	var espesor:=maxf(.2,cota-bajo+.1)
+	base.position.y=cota-position.y-espesor*.5
+	var forma:=CollisionShape3D.new()
+	var caja:=BoxShape3D.new()
+	caja.size=Vector3(medio.x*2-.3,espesor,medio.y*2-.3)
+	forma.shape=caja
+	base.add_child(forma)
+	var malla:=MeshInstance3D.new()
+	var bloque:=BoxMesh.new()
+	bloque.size=caja.size
+	malla.mesh=bloque
+	var piedra:=StandardMaterial3D.new()
+	piedra.albedo_color=Color("b6aa8a")
+	piedra.albedo_texture=preload("res://mundo/junco_muestra/texturas/piedra_color.png")
+	piedra.uv1_triplanar=true
+	piedra.roughness=.93
+	malla.material_override=piedra
+	base.add_child(malla)
+	add_child(base)
+	var rampa:=StaticBody3D.new()
+	rampa.name="RampaDelPorton"
+	var solido:=ConvexPolygonShape3D.new()
+	var puntos:=PackedVector3Array()
+	for z in [-1.8,1.8]:
+		for x in [medio.x-.5,medio.x+3.0]:
+			var nativo: Vector3=distribucion.invertir(position+Vector3(x,0,z))
+			var alto: float=(cota if x<medio.x else terreno.altura_en(nativo.x,nativo.z)+.01)-position.y
+			puntos.append(Vector3(x,alto,z))
+			puntos.append(Vector3(x,alto-.16,z))
+	solido.points=puntos
+	var colision:=CollisionShape3D.new()
+	colision.shape=solido
+	rampa.add_child(colision)
+	var visual:=MeshInstance3D.new()
+	var superficie:=SurfaceTool.new()
+	superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for indice in [0,4,2,2,4,6]:superficie.add_vertex(puntos[indice])
+	superficie.generate_normals()
+	visual.mesh=superficie.commit()
+	visual.material_override=piedra
+	rampa.add_child(visual)
+	add_child(rampa)
 
 func contiene(p: Vector3) -> bool:
 	var q := to_local(p)

@@ -43,7 +43,7 @@ func _ready() -> void:
 	set_meta("ambiente",ambiente)
 	set_meta("origen_plano",convertir(Vector3(0,0,-142)))
 	set_meta("plano_rect",Rect2(Vector2(-47,-30)*distribucion.separacion,Vector2(86,58)*distribucion.separacion))
-	set_meta("calles_del_plano",[{"id":"calle_de_albor","ancho":5,"puntos":[[-35*distribucion.separacion.x,0],[27*distribucion.separacion.x,0]]}])
+	_registrar_calles()
 	set_meta("puntos_del_plano",[{"posicion":Vector2(-34,7)*distribucion.separacion,"nombre":"Salida al sendero"},{"posicion":Vector2(26,7)*distribucion.separacion,"nombre":"Barca al Cayo"},{"posicion":Vector2(-11,-19)*distribucion.separacion,"nombre":"Praderas · montaña"}])
 	preparar.call_deferred()
 	var ingreso := preload("res://mundo/albor/control_de_ingreso.gd").new()
@@ -133,6 +133,17 @@ func _suelo() -> void:
 	material.set_shader_parameter("desfase",Vector2(desplazamiento.x,desplazamiento.z))
 	var esquina := distribuir(Vector3(recinto.position.x,0,recinto.position.y))
 	material.set_shader_parameter("recinto",Vector4(esquina.x,esquina.z,recinto.size.x*distribucion.separacion.x,recinto.size.y*distribucion.separacion.y))
+	var tramos:=PackedVector4Array()
+	for calle: PackedVector2Array in distribucion.calles:
+		for i in range(1,calle.size()):
+			var a:=distribuir(Vector3(calle[i-1].x,0,calle[i-1].y))
+			var b:=distribuir(Vector3(calle[i].x,0,calle[i].y))
+			tramos.append(Vector4(a.x,a.z,b.x,b.z))
+	material.set_shader_parameter("cantidad_caminos",tramos.size())
+	tramos.resize(20)
+	material.set_shader_parameter("caminos",tramos)
+	var plaza:=distribuir(Vector3(distribucion.plaza.x,0,distribucion.plaza.y))
+	material.set_shader_parameter("centro_plaza",Vector2(plaza.x,plaza.z))
 	visual.material_override = material
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(visual)
@@ -158,15 +169,27 @@ func _ambientar() -> void:
 	# Solamente bordes: calle, vecinos, patio del líder, salida y embarque quedan despejados.
 	for i in matas:
 		var p := Vector2(azar.randf_range(-19,11),azar.randf_range(-159.5,-156.8) if i%2 else azar.randf_range(-124.3,-121.2))
+		if _reservado(p):continue
 		_prop("Juncal" if i%4==0 else "Matorral",p,azar.randf_range(.55,1.0),azar.randf()*TAU,vegetacion)
-	for p in [Vector2(-19,-159),Vector2(-12,-160),Vector2(7,-160),Vector2(10,-122)]:
+	for p in [Vector2(-35,-162),Vector2(-37,-116),Vector2(15,-161),Vector2(17,-119)]:
 		_prop("ArbolCostero",p,azar.randf_range(1.15,1.45),azar.randf()*TAU,vegetacion)
 	for i in 20:
 		var p := Vector2(azar.randf_range(15,18),azar.randf_range(-157,-149) if i%2 else azar.randf_range(-133,-124))
 		_prop("Roca",p,azar.randf_range(.65,1.3),azar.randf()*TAU,rocas)
-	_prop("SecaderoDeRed",Vector2(9,-129),.65,.2,oficios)
-	_prop("Cargas",Vector2(-17,-128),.8,.15,oficios)
-	_prop("Cargas",Vector2(6,-155),.8,-.35,oficios)
+	_prop("SecaderoDeRed",Vector2(17,-131),.65,.2,oficios)
+	_prop("Cargas",Vector2(13,-147),.8,.15,oficios)
+	_prop("Cargas",Vector2(14,-151),.8,-.35,oficios)
+
+func _reservado(p: Vector2) -> bool:
+	if Rect2(distribucion.patio-Vector2(8,7.5),Vector2(16,15)).has_point(p):return true
+	for casa: Vector2 in distribucion.solares.values():
+		if absf(p.x-casa.x)<5 and absf(p.y-casa.y)<5.5:return true
+	var posada: Vector2=distribucion.actores["DescansoAlbor"]
+	if absf(p.x-posada.x)<5 and absf(p.y-posada.y)<6:return true
+	for calle: PackedVector2Array in distribucion.calles:
+		for i in range(1,calle.size()):
+			if Geometry2D.get_closest_point_to_segment(p,calle[i-1],calle[i]).distance_to(p)<4:return true
+	return false
 
 func distribuir(p: Vector3) -> Vector3:
 	return distribucion.distribuir(p)
@@ -195,10 +218,12 @@ func _trasladar_recinto() -> void:
 				construccion.free()
 				continue
 			var antes := Vector2(construccion.position.x,construccion.position.z)
-			for origen: Vector2 in distribucion.solares:
+			var traslados: Dictionary=distribucion.solares.merged(distribucion.utileria)
+			for origen: Vector2 in traslados:
 				if antes.distance_to(origen)>.1:continue
-				var destino: Vector2 = distribucion.solares[origen]
+				var destino: Vector2 = traslados[origen]
 				construccion.position += Vector3(destino.x-antes.x,_terreno.altura_en(destino.x,destino.y)-_terreno.altura_en(antes.x,antes.y),destino.y-antes.y)
+				if distribucion.giros.has(origen):construccion.rotation.y=distribucion.giros[origen]
 			construccion.position = convertir(construccion.position)
 			fuentes.append(construccion)
 	for nombre in ["HabitanteDeAlbor","Barquero","Pescadora","InstructorAlbor","MercaderAlbor","DescansoAlbor","BoteAlCayo","LlegadaAlbor","PuertoAlbor","PobladoAlbor"]:
@@ -218,7 +243,7 @@ func _trasladar_recinto() -> void:
 		actor.global_position = convertir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+.05,p.y))
 	fuentes.append(mundo.get_node("DescansoAlbor/Exterior"))
 	for hijo in mundo.get_node("IntrigaAlbor").get_children():
-		if hijo is StaticBody3D:fuentes.append(hijo)
+		if hijo is StaticBody3D and (str(hijo.name).begins_with("Muro") or hijo.name=="PasoAlLider"):fuentes.append(hijo)
 	var ayuntamiento := preload("res://mundo/albor/ayuntamiento.gd").new()
 	ayuntamiento.name = "Ayuntamiento"
 	ayuntamiento.intriga = mundo.get_node("IntrigaAlbor")
@@ -226,13 +251,24 @@ func _trasladar_recinto() -> void:
 	ayuntamiento.terreno = _terreno as Terreno
 	add_child(ayuntamiento)
 	fuentes.append(ayuntamiento)
-	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,fuentes,-desplazamiento)
+	# Los habitantes llegaron antes que la plataforma; renovar su apoyo en el pavimento cívico.
+	mundo.get_node("IntrigaAlbor")._lider._apoyar_en_el_suelo()
+	for vecino: Node3D in mundo.get_node("IntrigaAlbor")._bloqueadores:vecino._apoyar_en_el_suelo()
+	var vista:=preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,fuentes,-desplazamiento)
+	var suelo:=get_node("SueloVisualSinColision") as MeshInstance3D
+	var copia:=suelo.duplicate() as MeshInstance3D
+	copia.name="SueloDeLaVistaExterior"
+	copia.material_override=suelo.material_override.duplicate()
+	copia.material_override.set_shader_parameter("desfase",Vector2.ZERO)
+	vista.add_child(copia)
+	copia.global_transform=suelo.global_transform
+	copia.global_position-=desplazamiento
 	# La vista exterior ya está en coordenadas continentales: se guarda bajo el mundo.
 	get_node("VistaExteriorSinInteracciones").reparent(mundo,true)
 	mundo.get_node("DescansoAlbor").terreno_local = terreno
 	preload("res://mundo/costa/agua_de_recinto.gd").crear(self,terreno,mundo.get_node("Jugador"),Rect2(-196,1304,392,392))
 	var montaje := preload("res://mundo/pueblos/presentacion_de_pueblo.gd")
-	var llegada := montaje.entrada(self,"EntradaDesdeSendero",distribuir(Vector3(-26,_terreno.altura_en(-26,-136)+.15,-136)))
+	var llegada := montaje.entrada(self,"EntradaDesdeSendero",distribuir(Vector3(-29,_terreno.altura_en(-29,-140)+.15,-140)))
 	var retorno := montaje.entrada(mundo,"RetornoDeAlbor",Vector3(-44,_terreno.altura_en(-44,-132)+.15,-132))
 	acceso = montaje.paso(mundo,"EntradaAPuertoAlbor",Vector3(-38,_terreno.altura_en(-38,-132),-132),-PI/2,llegada,"Puerto Albor")
 	acceso.cadena_requerida = preload("res://encargos/cadenas/puerto_junco.tres")
@@ -247,6 +283,17 @@ func _trasladar_recinto() -> void:
 	entrada_norte.cadena_requerida = salida_norte.cadena_requerida
 	entrada_norte._actualizar()
 
+func _registrar_calles() -> void:
+	var calles: Array[Dictionary]=[]
+	var origen:=distribuir(Vector3(0,0,-142))
+	for i in distribucion.calles.size():
+		var puntos: Array=[]
+		for p: Vector2 in distribucion.calles[i]:
+			var q:=distribuir(Vector3(p.x,0,p.y))-origen
+			puntos.append([q.x,q.z])
+		calles.append({"id":"albor_calle_%d"%i,"ancho":5 if i==0 else 4,"puntos":puntos})
+	set_meta("calles_del_plano",calles)
+
 func _physics_process(_delta: float) -> void:
 	if not preparada:return
 	var jugador := get_parent().get_node("Jugador") as CharacterBody3D
@@ -256,8 +303,8 @@ func _bordes_del_recinto() -> void:
 	var borde := _grupo("BordesNaturales")
 	for lado in [-1,1]:
 		for i in 24:
-			var p := Vector2(-40+i*2.8,-142+lado*22)
-			if lado==-1 and absf(p.x+11)<3:continue
+			var p := Vector2(-40+i*2.8,-164 if lado==-1 else -117)
+			if lado==-1 and absf(p.x+11)<4.8:continue
 			var nodo := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
 			nodo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)-.1,p.y))
 			nodo.scale = Vector3(1.6,2.5,1.3)
@@ -271,15 +318,16 @@ func _bordes_del_recinto() -> void:
 			forma.shape = caja
 			cuerpo.add_child(forma)
 			borde.add_child(cuerpo)
-	for z in range(-159,-122,3):
+	for z in range(-159,-117,3):
 		if absf(z+135)<4:continue
 		var p := Vector2(-40,z)
 		_prop("Valla",p,1,PI/2,borde)
 		var cuerpo := StaticBody3D.new()
-		cuerpo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+.65,p.y))
+		cuerpo.add_to_group("sin_superficie_de_apoyo")
+		cuerpo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+3.0,p.y))
 		var forma := CollisionShape3D.new()
 		var caja := BoxShape3D.new()
-		caja.size = Vector3(.18,1.3,3.0*distribucion.separacion.y)
+		caja.size = Vector3(.18,8.0,3.0*distribucion.separacion.y)
 		forma.shape = caja
 		cuerpo.add_child(forma)
 		borde.add_child(cuerpo)

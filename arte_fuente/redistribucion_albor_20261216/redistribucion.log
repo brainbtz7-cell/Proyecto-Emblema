@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+REVISION: conserva las cinco viviendas y sus tamaños = true
+REVISION: ciudad única con cinco calles coherentes en mapa y suelo = true
+REVISION: taberna al suroeste con su interior = true
+REVISION: ayuntamiento y sus actores comparten el solar noroeste = true
+REVISION: cubierta completa y pavimento con acceso sin salto = true
+REVISION: líder apoyado sobre el pavimento = true
+REVISION: aldeano del portón apoyado sobre la rampa: Entrada0 = true
+REVISION: aldeano del portón apoyado sobre la rampa: Entrada1 = true
+REVISION: aldeano del portón apoyado sobre la rampa: Entrada2 = true
+REVISION: NPC accesible fuera de casas y utilería: HabitanteDeAlbor = true
+REVISION: NPC accesible fuera de casas y utilería: InstructorAlbor = true
+REVISION: NPC accesible fuera de casas y utilería: MercaderAlbor = true
+REVISION: NPC accesible fuera de casas y utilería: IntrigaAlbor/HabitanteDesconfiado = true
+REVISION: NPC accesible fuera de casas y utilería: IntrigaAlbor/TablonAlbor = true
+REVISION: NPC accesible fuera de casas y utilería: Barquero = true
+REVISION: NPC accesible fuera de casas y utilería: Pescadora = true
+REVISION: preview conserva calles y arena del recinto = true
+REVISION: preview sin interacciones o colisiones duplicadas = true
+REVISION: camina sin salto: entrada y tablón = true
+REVISION: camina sin salto: plaza hacia río = true
+REVISION: camina sin salto: sube al muelle sin saltar = true
+REVISION: camina sin salto: entra a taberna sin saltar = true
+REVISION: servicio de descanso conserva el interior visitable = true
+REVISION: camina sin salto: portón y rampa cívica = true
+REVISION: patio del líder visitable tras la investigación = true
+REVISION: camina sin salto: plaza al ramal de Praderas = true
+REVISION: camina sin salto: ramal independiente hacia Riscabruna = true
+REVISION: guardia separado de la última casa y del centro = true
+REVISION: camina sin salto: huida tramo 1 = true
+REVISION: camina sin salto: huida tramo 2 = true
+REVISION: camina sin salto: huida tramo 3 = true
+REVISION: camina sin salto: huida tramo 4 = true
+REVISION: camina sin salto: huida tramo 5 = true
+REVISION: guardado anterior sale de solares movidos hacia la entrada segura = true
+REVISION: huida antigua retoma el último tramo de salida = true
+REVISION: migración no modifica el diccionario original = true
+REVISION: guardado del nuevo trazado conserva la campaña = true
+REDISTRIBUCION_ALBOR_FINAL controles=37 fallos=0

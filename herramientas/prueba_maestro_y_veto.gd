@@ -52,6 +52,7 @@ func correr() -> void:
 	await scene_changed
 	enlazar()
 	await esperar(func() -> bool:return leyendas._lista and veto._lista,"Maestro y entradas preparados en la aventura")
+	verificar(mundo.get_node("Terreno").preparado_en_uso and mundo.get_node("Junco/Terreno").preparado_en_uso and mundo.get_node("Albor/Terreno").preparado_en_uso,"tres terrenos siguen usando geometría preparada tras la redistribución")
 	jugador.get_node("AvistamientoDeFauna").set_physics_process(false)
 	verificar(leyendas.maestro.global_position.distance_to(mundo.get_node("Tablon").global_position)<7,"Maestro junto al tablón de Junco")
 	var cadena: Resource=load("res://encargos/cadenas/puerto_junco.tres")

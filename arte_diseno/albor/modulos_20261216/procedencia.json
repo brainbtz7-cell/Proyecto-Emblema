@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-16",
+  "herramienta": "image_gen integrada",
+  "creditos_meshy": 0,
+  "estado": "propuestas pendientes de revisión",
+  "archivos": [
+    {
+      "archivo": "01_fachada_civica_v1.png",
+      "ancho": 1672,
+      "alto": 941,
+      "sha256": "1ea6ce54353e6cf57261fc3ac02cf54d3cc37e193edf6eafd2bd6571bb9edbc3"
+    },
+    {
+      "archivo": "02_vivienda_pescadores_v1.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "sha256": "bd1d3ed0b9e678ba137d444588b82d1d5c8253f74b7a36237eb0022a56853ae1"
+    },
+    {
+      "archivo": "03_cobertizo_trabajo_v1.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "sha256": "da4e649b9216a9a4aacbea1cb94ffa31fc3945e559642f207b9f595a5c83130f"
+    },
+    {
+      "archivo": "04_roca_talud_v1.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "sha256": "edb7ffec2badd5c01f6be3bfe5fe256516ee19337dbbd05c1c89475e504a6569"
+    }
+  ]
+}
