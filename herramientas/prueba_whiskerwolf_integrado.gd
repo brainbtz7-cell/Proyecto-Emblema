@@ -139,6 +139,10 @@ func correr() -> void:
 	verificar(get_nodes_in_group("acompanantes_domador").size()==1,"restaurar Domador no duplica compañero")
 	var cacerias: CaceriasDelExplorador = jugador.estilo_de_pelea.cacerias
 	var primera: Resource = cacerias.kit.primera_caceria()
+	# Respeta el hito y la asignación actuales del Maestro antes de simular la victoria.
+	var gestor:=root.get_node("Encargos")
+	gestor.desde_diccionario({"encargos":[{"id":str(primera.encargo_de_desbloqueo),"estado":gestor.Estado.COMPLETADO}]})
+	verificar(cacerias.asignar(str(primera.clave),jugador.nivel_de_prueba),"el Maestro asigna la cacería tras el primer encargo de Junco")
 	cacerias.avistar(str(primera.especie))
 	cacerias.registrar_victoria(str(primera.especie),jugador.nivel_de_prueba,str(primera.clave))
 	verificar(cacerias.vinculo,"la cacería habitual sigue desbloqueando Vínculo")

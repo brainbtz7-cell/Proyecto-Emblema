@@ -1,0 +1,304 @@
+{
+  "imagenes": [
+    {
+      "archivo": "01_albor_conjunto.png",
+      "sha256": "f81eafa8d48101d3c5f706e9c22f9a3ae3e49272b4bf1bee217c9f62082c6409"
+    },
+    {
+      "archivo": "02_albor_plaza_camara_jugable.png",
+      "sha256": "afcd28be301010756fbb28661c69ce3690a905ff4089aca61bc4280b5e2f4dff"
+    },
+    {
+      "archivo": "03_ayuntamiento_rampa.png",
+      "sha256": "2f7f0f7159964b74008e5818ba8fefdcf94230a375a9cf830126ca1375fce25e"
+    },
+    {
+      "archivo": "04_viviendas_taberna.png",
+      "sha256": "c36257fb449c9e448ac5b2c47e9e962359f4ce7dbddde1557549baebbd3738da"
+    },
+    {
+      "archivo": "05_muelle_cobertizo.png",
+      "sha256": "dc1f0b4d5a0966dc4e1fb4db1b70173d048d675173069ad3adb1341190e20621"
+    },
+    {
+      "archivo": "06_ramal_praderas.png",
+      "sha256": "47f87a8a7f644d3126cfb079a33e4e49688d6cb7ee83bf70778d199d4fa406c7"
+    },
+    {
+      "archivo": "07_bardo_whiskerwolf_reposo.png",
+      "sha256": "391441c067a53de6bfb46f664471c93214b9930215e6c9aacdf42d4749637f01"
+    },
+    {
+      "archivo": "08_nehemias_inspeccion.png",
+      "sha256": "601d7a122124f9c3e6c9335b7fa287063e75cf7913fa0138c9bdeb6e9df63f3b"
+    },
+    {
+      "archivo": "09_nehemias_apoyo.png",
+      "sha256": "38778b992dc9b0352422012bd5d44558a4b0c14b75c23e5b12b90a350a2811a4"
+    },
+    {
+      "archivo": "10_bardo_apoyo.png",
+      "sha256": "ff8b11de59fe0eb97ff7a1252f5ecb529cd29f3d776276e8c5c80aa5538c03f6"
+    },
+    {
+      "archivo": "11_whiskerwolf_apoyo.png",
+      "sha256": "f1f896b2d2d2db1fe1cca0f1f14f9dfbc45d7c2db8315ed4a48febf24a89290e"
+    },
+    {
+      "archivo": "antes/01_albor_conjunto.png",
+      "sha256": "d8c12ef2186a66f42079139fdebee5dceaba9a892c450ef2f1b08b968ad91d08"
+    },
+    {
+      "archivo": "antes/02_albor_plaza_camara_jugable.png",
+      "sha256": "89317411eb357c689ead4d073aa704038f2f7e4d499a6afca5d91a0c5ef10821"
+    },
+    {
+      "archivo": "antes/03_ayuntamiento_rampa.png",
+      "sha256": "c4dca57d04565bcb0345fe8611ebf0e4604755a178ad294010032944019019c2"
+    },
+    {
+      "archivo": "antes/04_viviendas_taberna.png",
+      "sha256": "60829c5878b252fef1712491bfc1d584154b20fa84f3dbe28786e16f0ce96572"
+    },
+    {
+      "archivo": "antes/05_muelle_cobertizo.png",
+      "sha256": "3f2f8bbf668a68013f67fb7ea066957a856842f7dd236f5db3eda67d10aa4110"
+    },
+    {
+      "archivo": "antes/06_ramal_praderas.png",
+      "sha256": "d1d6f7fdf29d2aa33a2b8562ac456e793746c568bf2346dcf70d101d9d52d245"
+    },
+    {
+      "archivo": "antes/07_bardo_whiskerwolf_reposo.png",
+      "sha256": "ecd9f8f71af65f1b690258f09b4812e27161816c8d3635cad667b41a722c43e0"
+    },
+    {
+      "archivo": "antes/08_nehemias_inspeccion.png",
+      "sha256": "3212746c1f844334a0fb5c78bb94d624d06edc656a3e19be8a6695d06eba1027"
+    },
+    {
+      "archivo": "antes/09_nehemias_apoyo.png",
+      "sha256": "03de8eeebe162ad15942f9672c1a9d4ad450e131c22e8c190a523a98b3a02f95"
+    },
+    {
+      "archivo": "antes/10_bardo_apoyo.png",
+      "sha256": "1313bb86f0723939f7734a9e225a965bd7e239f46bba4071e862f2ec789b2281"
+    },
+    {
+      "archivo": "antes/11_whiskerwolf_apoyo.png",
+      "sha256": "3b3e433690e6c6cf2de99dd580bfbb5e036e6cfaaa4bc01f96dd8f27da606801"
+    },
+    {
+      "archivo": "movimiento/0000.png",
+      "sha256": "af1c6b4348b57a25f61b1289e7e21ef645286f0f269974afe4b73212deae2042"
+    },
+    {
+      "archivo": "movimiento/0001.png",
+      "sha256": "f53db98368837a0940a2f8a9824ec1cf2ed6ced6abdda725e842f1c112e21358"
+    },
+    {
+      "archivo": "movimiento/0002.png",
+      "sha256": "84afff26f41d1e73bfc9c904e4a75eac800f8008e886e81889316fa9a77df255"
+    },
+    {
+      "archivo": "movimiento/0003.png",
+      "sha256": "9461039adc2b8a5bf7ab68cf0a19047140cdd68e248f37a3e08cf6aaf60ba54a"
+    },
+    {
+      "archivo": "movimiento/0004.png",
+      "sha256": "c118ace2f8936141f3828127d3bbcb7cdadad52757409d6379dcd00d7e94e5e1"
+    },
+    {
+      "archivo": "movimiento/0005.png",
+      "sha256": "b8c5d27bbd98270969086b55581b2c901e3d4aa4b64f81a4d5f1b91eaf6d0e65"
+    },
+    {
+      "archivo": "movimiento/0006.png",
+      "sha256": "3825f8f4a6f047902c8219c27deeb313d7249958fc839b0adb9c0d95f42cf7b2"
+    },
+    {
+      "archivo": "movimiento/0007.png",
+      "sha256": "50a369e2bc8588616183cd45932d60f6f19c64fb08e2468d16d8899775094171"
+    },
+    {
+      "archivo": "movimiento/0008.png",
+      "sha256": "e633263d0212bdf6845ffb081bf4f33bb4c7e9a115837f75d02e1b7bb20781d0"
+    },
+    {
+      "archivo": "movimiento/0009.png",
+      "sha256": "122dac4aea2a18d09a4472f74d57f3a7f870eb4b37cbf895e81aa05e62f82fda"
+    },
+    {
+      "archivo": "movimiento/0010.png",
+      "sha256": "e3245201204c44cb9fcf6c4eabaf1d2dcabad4d7b7eea2831440c5e3632e09e1"
+    },
+    {
+      "archivo": "movimiento/0011.png",
+      "sha256": "3e0367c41516b2bd83f3ecf35474f7ac4f5602b37f9cdb38e9cf4f26f77af493"
+    },
+    {
+      "archivo": "movimiento/0012.png",
+      "sha256": "846c416c66c78385f3e44ca3d3e8a32ec8b988a61505a750a534f2852b0276e0"
+    },
+    {
+      "archivo": "movimiento/0013.png",
+      "sha256": "20fde615d4939bd6e7f4d175e1dc6945f8b35b6b9444bc8a512e7e2fdfa24fe0"
+    },
+    {
+      "archivo": "movimiento/0014.png",
+      "sha256": "04bdc8818198a403d30c159d7a7a830b479470d06660bd1534e186dd3a69ded8"
+    },
+    {
+      "archivo": "movimiento/0015.png",
+      "sha256": "cbbcc7010f9e2c36fd3da80334c4f50c995edebefdfaf02dd86029500a43a260"
+    },
+    {
+      "archivo": "movimiento/0016.png",
+      "sha256": "4af786e8c31e990cf603b0f77c79cb4f0dc9f0cab2c3c64e239102825b2966c7"
+    },
+    {
+      "archivo": "movimiento/0017.png",
+      "sha256": "4533c8236db5a7d1428f6a110e7c86380c319d9e2da84f971764aa9abaa1b4d5"
+    },
+    {
+      "archivo": "movimiento/0018.png",
+      "sha256": "92f90039520ffd8982608566f5f5cb652deb49446d9395edb68f0d59c5814a99"
+    },
+    {
+      "archivo": "movimiento/0019.png",
+      "sha256": "b4e65abb726b17bb7c18ea902212407dc9d1ed80ba6ac50d38dd6fd018712d63"
+    },
+    {
+      "archivo": "movimiento/0020.png",
+      "sha256": "86d62bdf1d8277d631086a86d69bea9c1fb4bfe6f40f59d0e9a3e76c7d1de85b"
+    },
+    {
+      "archivo": "movimiento/0021.png",
+      "sha256": "f79b00b2ce2c83aea15e216c1fc8bc72ef4234ac80085f0c1394d3a42872c9fa"
+    },
+    {
+      "archivo": "movimiento/0022.png",
+      "sha256": "7557b87f594fc7e1977671c9e499b8ec0a453b54fefc9fcd0a83ccbf78a92d7a"
+    },
+    {
+      "archivo": "movimiento/0023.png",
+      "sha256": "bc53a0d5722bfc7f9c60f02319f61ddf51ff6117dc24faad76cad3e53e8bfe38"
+    },
+    {
+      "archivo": "movimiento/0024.png",
+      "sha256": "ee301efa66177cb33a71c24d31042919a666d04d6955513983518e0a88c2d713"
+    },
+    {
+      "archivo": "movimiento/0025.png",
+      "sha256": "aad1deabbcddc91d2a7fd163ad9ee8a83781c088098082ee947126f4b584c874"
+    },
+    {
+      "archivo": "movimiento/0026.png",
+      "sha256": "4420308ec16fb94f646d93e9f8e30d7ee2d2e881635e4658f256cba4b40cd453"
+    },
+    {
+      "archivo": "movimiento/0027.png",
+      "sha256": "d9d70ed1d914462ec4bab808d08c70681d2af4aabb0dc217451e61205fb6dcfd"
+    },
+    {
+      "archivo": "movimiento/0028.png",
+      "sha256": "aedbefe26b35e5c55b5330e4840adecc0c5837a773dfcb0291ce77231e68c0b8"
+    },
+    {
+      "archivo": "movimiento/0029.png",
+      "sha256": "b17473c501dc498d8987bc1d6d532a3e5939ee1452152dc9a6d6d1bbe21038c2"
+    },
+    {
+      "archivo": "movimiento/0030.png",
+      "sha256": "b475a6f352cd453a7078efaec0f5b15cd4fc22e3b0d42894bcb64171aa40fc74"
+    },
+    {
+      "archivo": "movimiento/0031.png",
+      "sha256": "bc338b12747bd6bd297d23adcb46cb05722f1d9d7e490609f909c7dbbca99f0c"
+    },
+    {
+      "archivo": "movimiento/0032.png",
+      "sha256": "3e10cb8a9239a5d37fc776f481fb31f18f8094e34400c5495130e78b3dad3d70"
+    },
+    {
+      "archivo": "movimiento/0033.png",
+      "sha256": "cf5885473a7da65add0a15ee9f1e33437cbc20ef2cfb63946dce202ae71b0eeb"
+    },
+    {
+      "archivo": "movimiento/0034.png",
+      "sha256": "1f0fe6d8877bcfada4322dc4df7e336c2feff00191af96b8ac6deb6b57746f7f"
+    },
+    {
+      "archivo": "movimiento/0035.png",
+      "sha256": "5df6c47bf21c30501104a2b186e149fea38b558ba4560bf8d40cca45acc51fc7"
+    },
+    {
+      "archivo": "movimiento/0036.png",
+      "sha256": "a64f61e52a3df2826af835c08cf3af25433c69cecd83c040583d64a313186ea9"
+    },
+    {
+      "archivo": "movimiento/0037.png",
+      "sha256": "10f66478a06199232feac3fe7f08381d6b213dafb7ccb7c8dcfbd74b6023190a"
+    },
+    {
+      "archivo": "movimiento/0038.png",
+      "sha256": "d9a83d21bf3bcdbd20238c8301b67b560e663fc0cfe8937321a2238634b6a685"
+    },
+    {
+      "archivo": "movimiento/0039.png",
+      "sha256": "90bfc7c666a6b826a54093b228ece79bfae27abc7a86d427dc548f29e5cb24d6"
+    },
+    {
+      "archivo": "movimiento/0040.png",
+      "sha256": "f0ece2f450d3e0fe52db9e6a233ea32a8588208dddc472c68f5780cbcc90d301"
+    },
+    {
+      "archivo": "movimiento/0041.png",
+      "sha256": "0837a7853ab91b02ff0fc568c01b2fd99186449a8cfd36ec8c30d71142ffeae6"
+    },
+    {
+      "archivo": "movimiento/0042.png",
+      "sha256": "d88b6830f3b73c8af2abcad6421828c63654b9a0b3826ccded09c0ff39ae5d8e"
+    },
+    {
+      "archivo": "movimiento/0043.png",
+      "sha256": "0b2ca07068a30cdd7c56b2253ad3067855c19a620da1ef1971acdc1c219bc33c"
+    },
+    {
+      "archivo": "movimiento/0044.png",
+      "sha256": "9bd35bcddff7b7af7de4fe3089dcf55b0341f6a35db0c4cca1297136678bd993"
+    },
+    {
+      "archivo": "movimiento/0045.png",
+      "sha256": "5ec9e770381dfbeff355c88c06547ea1b86fcb56da9da9fcbf5808ee647d0e2d"
+    },
+    {
+      "archivo": "movimiento/0046.png",
+      "sha256": "0b22eed233eaf203e0d7d3fd47ab0c9041e2001afea2d3bddccecfad7d15d411"
+    },
+    {
+      "archivo": "movimiento/0047.png",
+      "sha256": "ac60e0e52c19132ae1db9cfa4b4e2da6adfd02d94936c71a240813283ac64398"
+    },
+    {
+      "archivo": "movimiento/0048.png",
+      "sha256": "aecdde9b8fd5ee0efe06545f661a0743fc4436f282eaf899f7f3d00f529dde1c"
+    },
+    {
+      "archivo": "movimiento/0049.png",
+      "sha256": "c3c59ad752535c3449605709c6c20a10a1dc9ddc2b78797b41070dda4e2adcb0"
+    },
+    {
+      "archivo": "movimiento/0050.png",
+      "sha256": "c072f891e1dfd0aa08db65711c6b000cbc6070ea85be8706fa77e76cb02c0edc"
+    },
+    {
+      "archivo": "movimiento/0051.png",
+      "sha256": "cfe832b2e915eb7e2693877a89812ab219fe64096ab22e3befe603c6e5c1dd2f"
+    },
+    {
+      "archivo": "movimiento/0052.png",
+      "sha256": "96c473b46a677e7b820ac6b569420d0a76d732ffa7e01777bbb0f8f6d392591e"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-17",
+  "controles": 250,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "visual_final.log",
+      "controles": 13,
+      "fallos": 0
+    },
+    {
+      "registro": "detalles.log",
+      "controles": 10,
+      "fallos": 0
+    },
+    {
+      "registro": "bardo.log",
+      "controles": 171,
+      "fallos": 0
+    },
+    {
+      "registro": "albor.log",
+      "controles": 56,
+      "fallos": 0
+    }
+  ],
+  "capturas_finales": 11,
+  "fotogramas_movimiento": 53,
+  "png_verificados": 75,
+  "renderizado": "Vulkan 1.3.260, Forward+, AMD Radeon RX 580, 1280x720",
+  "entorno": "aventura real en copia aislada, perfil temporal y ventana fuera del escritorio",
+  "version_jugable": "5f19ecd",
+  "version_jugable_modificada": false,
+  "partida_habitual_modificada": false,
+  "procesos_de_prueba_cerrados": true,
+  "fps_medidos": false,
+  "creditos_meshy": 0,
+  "pendientes": [
+    "Cruces breves entre compañeros durante la marcha por la misma huella.",
+    "Juntas y recortes de borde de la malla original de los techos."
+  ]
+}

@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WHISKERWOLF: nueva partida Domador crea un solo compañero = true
+WHISKERWOLF: sin duplicados = true
+WHISKERWOLF: no bloquea al protagonista ni activa interacciones = true
+WHISKERWOLF: el modelo no regala Vínculo ni cambia cacerías = true
+WHISKERWOLF: Tab incluye la ficha del compañero = true
+WHISKERWOLF: sin mensaje contradictorio de grupo vacío = true
+WHISKERWOLF: clip importado: dog_walk = true
+WHISKERWOLF: clip importado: dog_run = true
+WHISKERWOLF: clip importado: horse_Swim_Forward = true
+WHISKERWOLF: clip importado: leopard_skill2 = true
+WHISKERWOLF: clip importado: leopard_skill_feipu = true
+WHISKERWOLF: clip importado: leopard_skill_shuaiwei = true
+WHISKERWOLF: importación conserva claves intermedias a 240 = true
+WHISKERWOLF: caminar original con apoyo dinámico sobre el piso = true
+WHISKERWOLF: un ciclo completo de marcha conserva contacto, sin elevación fija = true
+WHISKERWOLF: reposo propio animado en lugar de congelar caminar = true
+WHISKERWOLF: movimiento suave de cola en reposo = true
+WHISKERWOLF: carrera corregida = true
+WHISKERWOLF: las animaciones conservan su velocidad = true
+WHISKERWOLF: el rostro apunta hacia delante en la aventura = true
+WHISKERWOLF: seguimiento físico por el recorrido del jugador = true
+WHISKERWOLF: apoyo sobre el terreno = true
+WHISKERWOLF: transiciones lo sitúan al costado, sin rutas antiguas ni superposición con el jugador = true
+WHISKERWOLF: poza profunda selecciona el nado original = true
+WHISKERWOLF: origen sobre agua; el clip sumerge el cuerpo una sola vez = true
+WHISKERWOLF: la copia de exploración se oculta durante el duelo = true
+WHISKERWOLF: vuelve al terminar el duelo = true
+WHISKERWOLF: la arena habitual muestra Whiskerwolf junto al Domador = true
+WHISKERWOLF: Acoso anima al animal y muestra un único impacto = true
+WHISKERWOLF: regresa a su sitio al terminar = true
+WHISKERWOLF: orden enlazada a ataque corregido: orden_impacto = true
+WHISKERWOLF: orden enlazada a ataque corregido: orden_cegadora = true
+WHISKERWOLF: orden enlazada a ataque corregido: orden_desgarro = true
+WHISKERWOLF: la limpieza de combate retira su copia = true
+WHISKERWOLF: restaurar Domador no duplica compañero = true
+WHISKERWOLF: el Maestro asigna la cacería tras el primer encargo de Junco = true
+WHISKERWOLF: la cacería habitual sigue desbloqueando Vínculo = true
+WHISKERWOLF: continuar conserva progreso y compañero sin duplicarlo = true
+WHISKERWOLF: sin otra copia de estado o salud en el guardado = true
+WHISKERWOLF: Cazador no recibe compañero del Domador = true
+WHISKERWOLF: restaurar una partida Domador crea su compañero desde otra clase inicial = true
+WHISKERWOLF: otras clases conservadas = true
+WHISKERWOLF_INTEGRADO_FINAL: true · 42 controles

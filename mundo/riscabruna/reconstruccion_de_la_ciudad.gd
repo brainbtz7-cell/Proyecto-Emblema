@@ -134,6 +134,9 @@ func _physics_process(delta: float) -> void:
 		constructor.collision_layer=0
 		seguimiento.retiro=Vector3(1.4,0,1.7)
 		seguimiento.avanzar(constructor,jugador,delta)
+		var encargo:=constructor._encargo_actual()
+		var entrega_pendiente:=encargo!=null and Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO
+		if not entrega_pendiente and not puede_resolver_maniobra() and not puede_decidir_respaldo():constructor.get_node("Globo").hide()
 	elif acompanando:
 		seguimiento.detener(constructor)
 		_puesto=""
