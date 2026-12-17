@@ -123,7 +123,6 @@ func _suelo() -> void:
 	var original: MeshInstance3D = _terreno.get("_malla")
 	var datos := original.mesh.surface_get_arrays(0)
 	var vertices: PackedVector3Array = datos[Mesh.ARRAY_VERTEX]
-	for i in vertices.size():vertices[i].y=_terreno.altura_en(vertices[i].x,vertices[i].z)
 	var superficie := SurfaceTool.new()
 	superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(0,vertices.size(),3):
@@ -131,7 +130,9 @@ func _suelo() -> void:
 		if not recinto.grow(3).has_point(Vector2(centro.x,centro.z)):continue
 		for k in range(i,i+3):
 			superficie.set_uv(Vector2(vertices[k].x,vertices[k].z))
-			superficie.add_vertex(distribuir(vertices[k])+Vector3.UP*.012)
+			var punto:=vertices[k]
+			punto.y=_terreno.altura_en(punto.x,punto.z)
+			superficie.add_vertex(distribuir(punto)+Vector3.UP*.012)
 	superficie.generate_normals()
 	superficie.generate_tangents()
 	var visual := MeshInstance3D.new()
@@ -241,7 +242,17 @@ func _trasladar_recinto() -> void:
 				var alto:=2.8
 				for cuerpo: CollisionShape3D in construccion.find_children("*","CollisionShape3D",true,false):
 					if cuerpo.shape is BoxShape3D and cuerpo.shape.size.y>1.5:alto=cuerpo.shape.size.y
-				construccion.add_child(MODULOS.edificio("vivienda_pescadores",construccion.get_meta("planta"),alto+1.6))
+				var planta: Vector2=construccion.get_meta("planta")*1.12
+				construccion.set_meta("planta",planta)
+				for cuerpo: CollisionShape3D in construccion.find_children("*","CollisionShape3D",true,false):
+					if cuerpo.get_parent().get_parent()==construccion:cuerpo.get_parent().queue_free()
+				var galeria_anterior:=construccion.get_node_or_null("GaleriaDeJunco")
+				if galeria_anterior:galeria_anterior.free()
+				var modelo:=MODULOS.vivienda_habitable(planta)
+				construccion.add_child(modelo)
+				var interior:=preload("res://mundo/albor/interior_habitable.gd").new()
+				interior.name="InteriorHabitable";interior.planta=planta;interior.modelo=modelo
+				construccion.add_child(interior)
 			var traslados: Dictionary=distribucion.solares.merged(distribucion.utileria)
 			for origen: Vector2 in traslados:
 				if antes.distance_to(origen)>.1:continue
@@ -298,8 +309,11 @@ func _trasladar_recinto() -> void:
 	var retorno := montaje.entrada(mundo,"RetornoDeAlbor",Vector3(-44,_terreno.altura_en(-44,-132)+.15,-132))
 	acceso = montaje.paso(mundo,"EntradaAPuertoAlbor",Vector3(-38,_terreno.altura_en(-38,-132),-132),-PI/2,llegada,"Puerto Albor")
 	acceso.cadena_requerida = preload("res://encargos/cadenas/puerto_junco.tres")
+	(acceso._forma_cerco.shape as BoxShape3D).size.y=10
+	acceso._forma_cerco.position.y=4
 	acceso._actualizar()
-	montaje.paso(self,"SalidaAlSendero",distribuir(Vector3(-34,_terreno.altura_en(-34,-135),-135)),PI/2,retorno,"Sendero de los Faros")
+	var salida_sendero:=montaje.paso(self,"SalidaAlSendero",distribuir(Vector3(-40,_terreno.altura_en(-40,-135),-135)),PI/2,retorno,"Sendero de los Faros")
+	(salida_sendero._limite.get_child(0).shape as BoxShape3D).size.x=6.0
 	var llegada_norte := montaje.entrada(self,"EntradaDesdePraderas",distribuir(Vector3(-11,_terreno.altura_en(-11,-158)+.15,-158)))
 	var retorno_norte := montaje.entrada(mundo,"RetornoDeAlborAPraderas",Vector3(-48,_terreno.altura_en(-48,-160)+.15,-160))
 	var salida_norte := montaje.paso(self,"SalidaAPraderas",distribuir(Vector3(-11,_terreno.altura_en(-11,-161),-161)),0,retorno_norte,"Praderas de Piedra")
@@ -403,7 +417,7 @@ func _bordes_del_recinto() -> void:
 	var borde := _grupo("BordesNaturales")
 	for lado in [-1,1]:
 		for i in 24:
-			var p := Vector2(-40+i*2.8,-164 if lado==-1 else -117)
+			var p := Vector2(-40+i*2.8,-169 if lado==-1 else -117)
 			if lado==-1 and absf(p.x+11)<4.8:continue
 			var nodo := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
 			nodo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)-.1,p.y))
@@ -411,23 +425,24 @@ func _bordes_del_recinto() -> void:
 			nodo.rotation.y = i*.73
 			borde.add_child(nodo)
 			var cuerpo := StaticBody3D.new()
-			cuerpo.position = nodo.position+Vector3.UP*.6
+			cuerpo.add_to_group("sin_superficie_de_apoyo")
+			cuerpo.position = nodo.position+Vector3.UP*4.5
 			var forma := CollisionShape3D.new()
 			var caja := BoxShape3D.new()
-			caja.size = Vector3(3.2*distribucion.separacion.x,2.2,1.6)
+			caja.size = Vector3(3.2*distribucion.separacion.x,12.0,1.6)
 			forma.shape = caja
 			cuerpo.add_child(forma)
 			borde.add_child(cuerpo)
-	for z in range(-159,-117,3):
-		if absf(z+135)<4:continue
-		var p := Vector2(-40,z)
-		_prop("Valla",p,1,PI/2,borde)
-		var cuerpo := StaticBody3D.new()
-		cuerpo.add_to_group("sin_superficie_de_apoyo")
-		cuerpo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)+3.0,p.y))
-		var forma := CollisionShape3D.new()
-		var caja := BoxShape3D.new()
-		caja.size = Vector3(.18,8.0,3.0*distribucion.separacion.y)
-		forma.shape = caja
-		cuerpo.add_child(forma)
-		borde.add_child(cuerpo)
+	var limite:=preload("res://mundo/albor/limite_del_sendero.gd").new()
+	limite.name="CercoDeAccesoAlSendero"
+	limite.albor=self
+	borde.add_child(limite)
+	# La vista exterior comparte el cierre físico, sin convertir sus casas en otra ciudad visitable.
+	var exterior:=Node3D.new();exterior.name="CierresDeVistaAlbor";get_parent().add_child(exterior)
+	for original: StaticBody3D in borde.find_children("*","StaticBody3D",true,false):
+		var copia:=original.duplicate() as StaticBody3D
+		exterior.add_child(copia);copia.global_transform=original.global_transform
+		copia.global_position-=desplazamiento
+	var punto: Vector3=distribuir(Vector3(-40,0,-135))
+	acceso.position=Vector3(punto.x-.6,get_parent().get_node("Terreno").altura_en(punto.x-.6,punto.z),punto.z)
+	get_parent().get_node("RetornoDeAlbor").position=Vector3(punto.x-4,get_parent().get_node("Terreno").altura_en(punto.x-4,punto.z)+.15,punto.z)

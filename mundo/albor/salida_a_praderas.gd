@@ -20,34 +20,33 @@ func _ready() -> void:
 	var nativo: Terreno=albor.get("_terreno")
 	inicio=albor.convertir(Vector3(-11,nativo.altura_en(-11,-158),-158))
 	final=albor.convertir(Vector3(extremo.x,altura_final,extremo.y-3))
-	var piso := StaticBody3D.new()
-	piso.name="CaminoFirme"
-	piso.position=albor.to_local(inicio.lerp(final,.5))-Vector3.UP*.15
-	piso.rotation.x=atan2(final.y-inicio.y,absf(final.z-inicio.z))
-	var largo := inicio.distance_to(final)
-	var forma := CollisionShape3D.new()
-	var caja := BoxShape3D.new()
-	caja.size=Vector3(ancho,.3,largo)
-	forma.shape=caja
-	piso.add_child(forma)
-	var vista := MeshInstance3D.new()
-	var malla := BoxMesh.new()
-	malla.size=caja.size
-	vista.mesh=malla
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color=Color("b4aa83")
-	mat.albedo_texture=preload("res://mundo/junco_muestra/texturas/suelo_color.png")
-	mat.uv1_triplanar=true
-	mat.uv1_scale=Vector3.ONE*.4
-	vista.material_override=mat
-	piso.add_child(vista)
-	add_child(piso)
+	var piso:=Node3D.new();piso.name="CaminoFirme"
+	var superficie:=SurfaceTool.new();superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# La franja sigue la terraza física y termina en bordes suaves, sin una tabla inclinada.
+	for j in 32:
+		for i in 8:
+			var puntos: Array[Vector3]=[]
+			for paso: Vector2i in [Vector2i(i,j),Vector2i(i+1,j),Vector2i(i,j+1),Vector2i(i+1,j+1)]:
+				var z:=lerpf(-158,extremo.y-3,paso.y/32.0)
+				var x: float=-11+lerpf(-ancho*.5,ancho*.5,paso.x/8.0)/albor.distribucion.separacion.x
+				puntos.append(albor.distribuir(Vector3(x,nativo.altura_en(x,z)+.015,z)))
+			for indice in [0,1,2,1,3,2]:
+				var p:=puntos[indice];superficie.set_uv(Vector2(p.x,p.z)*.24);superficie.add_vertex(p)
+	superficie.generate_normals();superficie.generate_tangents()
+	var vista:=MeshInstance3D.new();vista.mesh=superficie.commit()
+	var mat:=ShaderMaterial.new();mat.shader=preload("res://mundo/albor/suelo_del_ramal.gdshader")
+	mat.set_shader_parameter("textura",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
+	mat.set_shader_parameter("desfase",Vector2(albor.desplazamiento.x,albor.desplazamiento.z))
+	mat.set_shader_parameter("centro_x",inicio.x)
+	vista.material_override=mat;vista.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	piso.add_child(vista);add_child(piso)
+	var largo:=inicio.distance_to(final)
 	for lado in [-1,1]:
 		for i in 12:
 			var p := inicio.lerp(final,i/11.0)+Vector3(lado*(ancho*.5+1),-.1,0)
 			var roca := ROCA.instantiate() as Node3D
 			roca.position=albor.to_local(p)
-			roca.scale=Vector3(1.5,2.2,1.9)
+			roca.scale=Vector3(1.2,1.5,1.4)
 			roca.rotation.y=i*.71
 			add_child(roca)
 		var cierre := StaticBody3D.new()
@@ -113,8 +112,7 @@ func _ready() -> void:
 
 func punto_en(z: float) -> Vector3:
 	var punto: Vector3=albor.convertir(Vector3(-11,0,z))
-	var t := clampf((punto.z-inicio.z)/(final.z-inicio.z),0,1)
-	punto.y=lerpf(inicio.y,final.y,t)
+	punto.y=albor.get("_terreno").altura_en(-11,z)
 	return punto
 
 func _senal_de_ruta() -> void:
@@ -171,9 +169,9 @@ func _crear_fondo() -> void:
 	superficie.generate_normals()
 	var visual := MeshInstance3D.new()
 	visual.mesh=superficie.commit()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color=Color("92916c")
-	mat.albedo_texture=preload("res://mundo/junco_muestra/texturas/suelo_color.png")
+	var mat := ShaderMaterial.new()
+	mat.shader=preload("res://mundo/albor/fondo_de_praderas.gdshader")
+	mat.set_shader_parameter("textura",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
 	visual.material_override=mat
 	fondo.add_child(visual)
 	for i in 14:
@@ -186,5 +184,8 @@ func _crear_fondo() -> void:
 		fondo.add_child(arbol)
 
 func _altura_fondo(x: float,z: float) -> float:
-	if z>0:return (inicio.y-final.y)*z/(inicio.z-final.z)-.07+smoothstep(7,30,absf(x))*4
-	return minf(absf(z)*.075,7)+smoothstep(8,35,absf(x))*4+sin(x*.16)*sin(z*.11)*minf(absf(z)*.025,1.4)
+	var p: Vector3=albor.distribucion.invertir(albor.to_local(final)+Vector3(x,0,z))
+	var continuo: float=albor.get("_terreno").altura_en(p.x,p.z)-final.y+.02
+	var avance:=maxf(-z,0)
+	var horizonte:=minf(avance*.075,7)+smoothstep(8,35,absf(x))*4+sin(x*.16)*sin(z*.11)*minf(avance*.025,1.4)
+	return lerpf(continuo,horizonte,smoothstep(-10,22,-z))

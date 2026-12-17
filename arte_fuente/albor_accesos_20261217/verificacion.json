@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-17",
+  "controles": 149,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "accesos.log",
+      "marca_final": "REDISTRIBUCION_ALBOR_FINAL",
+      "controles": 81
+    },
+    {
+      "registro": "maestro_veto.log",
+      "marca_final": "MAESTRO_VETO_FINAL",
+      "controles": 46
+    },
+    {
+      "registro": "visual.log",
+      "marca_final": "ALBOR_ACCESOS_VISUAL_FINAL",
+      "controles": 16
+    },
+    {
+      "registro": "montana.log",
+      "marca_final": "ALBOR_MONTANA_VISUAL_FINAL",
+      "controles": 6
+    }
+  ],
+  "capturas": 9,
+  "png_verificados": 9,
+  "firma_sha256": "huellas.json",
+  "renderizado": "Godot 4.7.2, Vulkan Forward+, Radeon RX 580, 1280x720",
+  "colina_leyenda": [
+    -150,
+    -25
+  ],
+  "viviendas_visitables": 5,
+  "fachadas_preparadas_bytes": 1563647,
+  "texturas_originales_compartidas": true,
+  "partida_habitual_modificada": false,
+  "creditos_meshy": 0,
+  "fps_medidos": false,
+  "base_estable_anterior": "2cb1f5f"
+}
