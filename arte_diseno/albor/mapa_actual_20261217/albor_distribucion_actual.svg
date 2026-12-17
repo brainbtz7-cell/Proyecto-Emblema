@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1360" viewBox="0 0 2200 1360">
+<rect x="0" y="0" width="2200" height="1360" fill="#14282d" stroke="none"/>
+<text x="62" y="88" font-family="Georgia" font-size="48" font-weight="normal" fill="#f2e5c7">PUERTO ALBOR</text>
+<text x="64" y="129" font-family="Arial" font-size="25" font-weight="normal" fill="#c8d6ce">Distribución implementada · norte arriba · una sola etapa</text>
+<text x="64" y="166" font-family="Arial" font-size="19" font-weight="normal" fill="#a6bbb3">Posiciones leídas del proyecto. Agua y vegetación representadas de forma esquemática.</text>
+<rect x="54" y="198" width="1365" height="1000" fill="#96a18a" stroke="#b0b99d"/>
+<polygon points="446.44,210.00 448.65,233.52 459.50,257.04 478.99,280.56 498.48,304.08 517.97,327.60 537.46,351.12 556.94,374.64 576.43,398.16 595.92,421.68 615.41,445.20 634.90,468.72 654.38,492.24 673.87,515.76 693.36,539.28 712.85,562.80 732.34,586.32 751.82,609.84 771.31,633.36 790.80,656.88 803.79,680.40 816.78,703.92 829.78,727.44 842.77,750.96 855.76,774.48 868.75,798.00 881.74,821.52 881.42,845.04 867.78,868.56 854.14,892.08 840.49,915.60 826.85,939.12 813.21,962.64 799.57,986.16 785.93,1009.68 772.29,1033.20 758.64,1056.72 745.00,1080.24 731.36,1103.76 717.72,1127.28 733.55,1150.80 749.39,1174.32 1090.43,1174.32 1074.59,1150.80 1058.76,1127.28 1072.40,1103.76 1086.04,1080.24 1099.68,1056.72 1113.33,1033.20 1126.97,1009.68 1140.61,986.16 1154.25,962.64 1167.89,939.12 1181.53,915.60 1195.18,892.08 1208.82,868.56 1222.46,845.04 1222.78,821.52 1209.79,798.00 1196.80,774.48 1183.81,750.96 1170.82,727.44 1157.82,703.92 1144.83,680.40 1131.84,656.88 1112.35,633.36 1092.86,609.84 1073.38,586.32 1053.89,562.80 1034.40,539.28 1014.91,515.76 995.42,492.24 975.94,468.72 956.45,445.20 936.96,421.68 917.47,398.16 897.98,374.64 878.50,351.12 859.01,327.60 839.52,304.08 820.03,280.56 800.54,257.04 789.69,233.52 787.48,210.00" fill="#426f7a" stroke="#7fa3a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="595.02,257.04 618.02,254.04 642.02,257.04 665.02,254.04" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="643.74,315.84 666.74,312.84 690.74,315.84 713.74,312.84" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="692.46,374.64 715.46,371.64 739.46,374.64 762.46,371.64" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="741.18,433.44 764.18,430.44 788.18,433.44 811.18,430.44" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="789.90,492.24 812.90,489.24 836.90,492.24 859.90,489.24" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="838.62,551.04 861.62,548.04 885.62,551.04 908.62,548.04" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="887.34,609.84 910.34,606.84 934.34,609.84 957.34,606.84" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="932.82,668.64 955.82,665.64 979.82,668.64 1002.82,665.64" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="965.30,727.44 988.30,724.44 1012.30,727.44 1035.30,724.44" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="997.78,786.24 1020.78,783.24 1044.78,786.24 1067.78,783.24" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1016.94,845.04 1039.94,842.04 1063.94,845.04 1086.94,842.04" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="982.84,903.84 1005.84,900.84 1029.84,903.84 1052.84,900.84" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="948.73,962.64 971.73,959.64 995.73,962.64 1018.73,959.64" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="914.63,1021.44 937.63,1018.44 961.63,1021.44 984.63,1018.44" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="880.52,1080.24 903.52,1077.24 927.52,1080.24 950.52,1077.24" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="861.16,1139.04 884.16,1136.04 908.16,1139.04 931.16,1136.04" fill="none" stroke="#608b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1222" y="876" font-family="Georgia" font-size="26" font-weight="normal" fill="#e0ebe0">RÍO</text>
+<text x="1158" y="609" font-family="Arial" font-size="19" font-weight="normal" fill="#263f39">Otra ribera</text>
+<polygon points="133.08,551.04 449.76,551.04 754.26,574.56 790.80,680.40 802.98,798.00 790.80,915.60 766.44,1080.24 145.26,1103.76" fill="#c7b993" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="133.08,233.52 133.08,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="254.88,233.52 254.88,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="376.68,233.52 376.68,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="498.48,233.52 498.48,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="620.28,233.52 620.28,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="742.08,233.52 742.08,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="863.88,233.52 863.88,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="985.68,233.52 985.68,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1107.48,233.52 1107.48,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1229.28,233.52 1229.28,1115.52" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,245.28 1338.90,245.28" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,362.88 1338.90,362.88" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,480.48 1338.90,480.48" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,598.08 1338.90,598.08" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,715.68 1338.90,715.68" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,833.28 1338.90,833.28" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,950.88 1338.90,950.88" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.54,1068.48 1338.90,1068.48" fill="none" stroke="#a5ac91" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="449.55,245.28 523.05,245.28 523.05,621.60 449.55,621.60" fill="#c6b792" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="206.16,892.08 267.06,833.28 522.84,833.28 729.90,809.76" fill="none" stroke="#e1cda3" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="486.30,833.28 486.30,621.60" fill="none" stroke="#e1cda3" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="486.30,668.64 425.40,668.64" fill="none" stroke="#e1cda3" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="401.04,833.28 401.04,903.84" fill="none" stroke="#e1cda3" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="522.84,833.28 632.46,880.32" fill="none" stroke="#e1cda3" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="522.8399999999999" cy="833.2800000000001" rx="92.0" ry="73.0" fill="#ddc9a2" stroke="none"/>
+<text x="474.12" y="781.72" font-family="Georgia" font-size="19" font-weight="normal" fill="#74623e">PLAZA</text>
+<polygon points="284.55,1048.78 221.70,1044.38 225.21,994.10 288.06,998.50" fill="#a78d5e" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242.88" y="1027.44" font-family="Arial" font-size="17" font-weight="bold" fill="#fff0ce">V1</text>
+<polygon points="779.12,1012.98 722.97,1005.09 729.40,959.34 785.55,967.23" fill="#a78d5e" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="742.2599999999999" y="992.16" font-family="Arial" font-size="17" font-weight="bold" fill="#fff0ce">V2</text>
+<polygon points="553.06,628.95 618.01,633.49 614.42,684.81 549.47,680.27" fill="#a78d5e" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="571.74" y="662.88" font-family="Arial" font-size="17" font-weight="bold" fill="#fff0ce">V3</text>
+<polygon points="677.49,643.41 755.09,639.34 757.95,693.87 680.35,697.94" fill="#a78d5e" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="705.7199999999999" y="674.6400000000001" font-family="Arial" font-size="17" font-weight="bold" fill="#fff0ce">V4</text>
+<polygon points="633.44,1049.37 575.37,1040.17 582.76,993.51 640.83,1002.71" fill="#a78d5e" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="596.0999999999999" y="1027.44" font-family="Arial" font-size="17" font-weight="bold" fill="#fff0ce">V5</text>
+<polygon points="363.60,950.70 434.82,945.72 438.48,998.10 367.26,1003.08" fill="#a67b4e" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="369.03999999999996" y="979.4000000000001" font-family="Arial" font-size="13" font-weight="bold" fill="#fff0ce">TABERNA</text>
+<polygon points="260.97,598.08 419.31,598.08 419.31,739.20 260.97,739.20" fill="#c3ae7c" stroke="#62553e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275.14" y="658.6400000000001" font-family="Arial" font-size="17" font-weight="bold" fill="#433c2d">AYUNTAMIENTO</text>
+<text x="288.14" y="688.6400000000001" font-family="Arial" font-size="17" font-weight="normal" fill="#433c2d">Patio del líder</text>
+<ellipse cx="442.45199999999994" cy="649.8240000000001" rx="4.0" ry="4.0" fill="#755041" stroke="none"/>
+<ellipse cx="442.45199999999994" cy="668.6400000000001" rx="4.0" ry="4.0" fill="#755041" stroke="none"/>
+<ellipse cx="442.45199999999994" cy="687.456" rx="4.0" ry="4.0" fill="#755041" stroke="none"/>
+<polyline points="419.31,668.64 449.76,668.64" fill="none" stroke="#9d8e6c" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="729.90,809.76 827.34,809.76" fill="none" stroke="#66533b" stroke-width="43.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="729.90,809.76 827.34,809.76" fill="none" stroke="#b19b70" stroke-width="39.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="827.34,809.76 949.14,809.76" fill="none" stroke="#66533b" stroke-width="43.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="827.34,809.76 949.14,809.76" fill="none" stroke="#b19b70" stroke-width="39.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="936.96,715.68 936.96,903.84" fill="none" stroke="#66533b" stroke-width="30.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="936.96,715.68 936.96,903.84" fill="none" stroke="#b19b70" stroke-width="26.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="973.50,847.56 984.50,858.56 984.50,883.56 973.50,890.56 962.50,883.56 962.50,858.56" fill="#805c3e" stroke="#dbc18a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="894.33,724.08 905.33,735.08 905.33,760.08 894.33,767.08 883.33,760.08 883.33,735.08" fill="#805c3e" stroke="#dbc18a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="340.14" cy="845.0400000000001" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<ellipse cx="742.0799999999999" cy="774.48" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<ellipse cx="754.2599999999999" cy="880.32" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<ellipse cx="632.4599999999999" cy="903.8400000000001" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<ellipse cx="608.0999999999999" cy="786.24" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<ellipse cx="547.2" cy="868.5600000000001" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<ellipse cx="486.29999999999995" cy="833.2800000000001" rx="5.0" ry="5.0" fill="#755041" stroke="#f6e2b0"/>
+<polygon points="120.08,548.04 127.08,540.04 144.08,545.04 147.08,557.04 125.08,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="120.08,1100.76 127.08,1092.76 144.08,1097.76 147.08,1109.76 125.08,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="154.18,548.04 161.18,540.04 178.18,545.04 181.18,557.04 159.18,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="154.18,1100.76 161.18,1092.76 178.18,1097.76 181.18,1109.76 159.18,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="188.29,548.04 195.29,540.04 212.29,545.04 215.29,557.04 193.29,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="188.29,1100.76 195.29,1092.76 212.29,1097.76 215.29,1109.76 193.29,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="222.39,548.04 229.39,540.04 246.39,545.04 249.39,557.04 227.39,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="222.39,1100.76 229.39,1092.76 246.39,1097.76 249.39,1109.76 227.39,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="256.50,548.04 263.50,540.04 280.50,545.04 283.50,557.04 261.50,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="256.50,1100.76 263.50,1092.76 280.50,1097.76 283.50,1109.76 261.50,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="290.60,548.04 297.60,540.04 314.60,545.04 317.60,557.04 295.60,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="290.60,1100.76 297.60,1092.76 314.60,1097.76 317.60,1109.76 295.60,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="324.70,548.04 331.70,540.04 348.70,545.04 351.70,557.04 329.70,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="324.70,1100.76 331.70,1092.76 348.70,1097.76 351.70,1109.76 329.70,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="358.81,548.04 365.81,540.04 382.81,545.04 385.81,557.04 363.81,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="358.81,1100.76 365.81,1092.76 382.81,1097.76 385.81,1109.76 363.81,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="392.91,548.04 399.91,540.04 416.91,545.04 419.91,557.04 397.91,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="392.91,1100.76 399.91,1092.76 416.91,1097.76 419.91,1109.76 397.91,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="427.02,1100.76 434.02,1092.76 451.02,1097.76 454.02,1109.76 432.02,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="461.12,1100.76 468.12,1092.76 485.12,1097.76 488.12,1109.76 466.12,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="495.22,1100.76 502.22,1092.76 519.22,1097.76 522.22,1109.76 500.22,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="529.33,1100.76 536.33,1092.76 553.33,1097.76 556.33,1109.76 534.33,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="563.43,548.04 570.43,540.04 587.43,545.04 590.43,557.04 568.43,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="563.43,1100.76 570.43,1092.76 587.43,1097.76 590.43,1109.76 568.43,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="597.54,548.04 604.54,540.04 621.54,545.04 624.54,557.04 602.54,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="597.54,1100.76 604.54,1092.76 621.54,1097.76 624.54,1109.76 602.54,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="631.64,548.04 638.64,540.04 655.64,545.04 658.64,557.04 636.64,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="631.64,1100.76 638.64,1092.76 655.64,1097.76 658.64,1109.76 636.64,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="665.74,548.04 672.74,540.04 689.74,545.04 692.74,557.04 670.74,560.04" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="665.74,1100.76 672.74,1092.76 689.74,1097.76 692.74,1109.76 670.74,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="699.85,1100.76 706.85,1092.76 723.85,1097.76 726.85,1109.76 704.85,1112.76" fill="#80877a" stroke="#6e786b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="486.29999999999995" cy="833.2800000000001" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="479.29999999999995" y="841.2800000000001" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">1</text>
+<ellipse cx="608.0999999999999" cy="786.24" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="601.0999999999999" y="794.24" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">2</text>
+<ellipse cx="632.4599999999999" cy="903.8400000000001" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="625.4599999999999" y="911.8400000000001" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">3</text>
+<ellipse cx="340.14" cy="986.16" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="333.14" y="994.16" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">4</text>
+<ellipse cx="279.24" cy="574.5600000000001" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="272.24" y="582.5600000000001" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">5</text>
+<ellipse cx="924.78" cy="903.8400000000001" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="917.78" y="911.8400000000001" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">6</text>
+<ellipse cx="486.29999999999995" cy="398.16" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="479.29999999999995" y="406.16" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">7</text>
+<ellipse cx="206.15999999999997" cy="892.08" rx="17.0" ry="17.0" fill="#c39b50" stroke="#f9edcf"/>
+<text x="199.15999999999997" y="900.08" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">8</text>
+<polyline points="443.67,374.64 528.93,374.64" fill="none" stroke="#8f553f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="486.30,280.56 486.30,245.28" fill="none" stroke="#e8c983" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="486.30,231.28 477.30,247.28 495.30,247.28" fill="#e8c983" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206.15999999999997" y="254.52" font-family="Arial" font-size="21" font-weight="bold" fill="#223d37">A PRADERAS DE PIEDRA</text>
+<text x="206.15999999999997" y="281.92" font-family="Arial" font-size="19" font-weight="normal" fill="#29473f">Después: Bardo → Riscabruna</text>
+<text x="230.51999999999998" y="343.6" font-family="Arial" font-size="16" font-weight="normal" fill="#42534a">Fundido al salir del recinto</text>
+<text x="120.9" y="956.1200000000001" font-family="Arial" font-size="17" font-weight="normal" fill="#354d42">Al Sendero</text>
+<text x="120.9" y="981.992" font-family="Arial" font-size="17" font-weight="normal" fill="#354d42">de los Faros</text>
+<rect x="1450" y="198" width="690" height="1000" fill="#1e363a" stroke="#526e69"/>
+<text x="1485" y="259" font-family="Georgia" font-size="29" font-weight="normal" fill="#f0dfb8">REFERENCIAS</text>
+<ellipse cx="1502.0" cy="308.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="316" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">1</text>
+<text x="1540" y="314" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Tablón de encargos</text>
+<text x="1540" y="342" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Visible desde la llegada.</text>
+<ellipse cx="1502.0" cy="393.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="401" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">2</text>
+<text x="1540" y="399" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Mercader</text>
+<text x="1540" y="427" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Junto a la plaza, al norte.</text>
+<ellipse cx="1502.0" cy="478.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="486" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">3</text>
+<text x="1540" y="484" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Instructor</text>
+<text x="1540" y="512" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Espacio de práctica al sureste.</text>
+<ellipse cx="1502.0" cy="563.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="571" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">4</text>
+<text x="1540" y="569" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Taberna</text>
+<text x="1540" y="597" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Interior y descanso conservados.</text>
+<ellipse cx="1502.0" cy="648.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="656" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">5</text>
+<text x="1540" y="654" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Ayuntamiento</text>
+<text x="1540" y="682" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Líder y acceso con tres aldeanos.</text>
+<ellipse cx="1502.0" cy="733.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="741" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">6</text>
+<text x="1540" y="739" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Muelle y bote al Cayo</text>
+<text x="1540" y="767" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Tierra firme hasta la pasarela.</text>
+<ellipse cx="1502.0" cy="818.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="826" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">7</text>
+<text x="1540" y="824" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Guardia de Praderas</text>
+<text x="1540" y="852" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">Bloquea el ramal hasta entregar</text>
+<text x="1540" y="877" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">los siete encargos de Albor.</text>
+<ellipse cx="1502.0" cy="915.0" rx="17.0" ry="17.0" fill="#c39b50" stroke="none"/>
+<text x="1495" y="923" font-family="Arial" font-size="22" font-weight="bold" fill="#182c30">8</text>
+<text x="1540" y="921" font-family="Arial" font-size="23" font-weight="bold" fill="#f0dfb8">Entrada / salida oeste</text>
+<text x="1540" y="949" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">El guardia del veto está en el</text>
+<text x="1540" y="974" font-family="Arial" font-size="19" font-weight="normal" fill="#c0d1c6">acceso exterior al pueblo.</text>
+<text x="1485" y="1065" font-family="Arial" font-size="20" font-weight="normal" fill="#e6d7b4">V1–V5  ·  Las cinco viviendas existentes</text>
+<text x="1485" y="1102" font-family="Arial" font-size="20" font-weight="normal" fill="#c0d1c6">●  Vecinos y puestos habituales</text>
+<text x="1485" y="1140" font-family="Arial" font-size="20" font-weight="normal" fill="#c0d1c6">El pueblo conserva una sola etapa.</text>
+<polyline points="1340.00,320.00 1340.00,248.00" fill="none" stroke="#eee0b7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1340.00,233.00 1330.00,253.00 1350.00,253.00" fill="#eee0b7" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1329" y="228" font-family="Arial" font-size="23" font-weight="bold" fill="#eee0b7">N</text>
+<polyline points="76.00,1240.00 286.00,1240.00" fill="none" stroke="#e4d3ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="76.00,1233.00 76.00,1247.00" fill="none" stroke="#e4d3ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="286.00,1233.00 286.00,1247.00" fill="none" stroke="#e4d3ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="1279" font-family="Arial" font-size="19" font-weight="normal" fill="#c7d4c8">20 m · escala de posiciones</text>
+<text x="445" y="1246" font-family="Arial" font-size="22" font-weight="normal" fill="#e6dbc0">No es una captura: plano documental de la versión implementada.</text>
+<text x="445" y="1282" font-family="Arial" font-size="20" font-weight="normal" fill="#b4c7bd">Edificios actuales; las cuatro fachadas propuestas para Meshy aún no están generadas.</text>
+</svg>

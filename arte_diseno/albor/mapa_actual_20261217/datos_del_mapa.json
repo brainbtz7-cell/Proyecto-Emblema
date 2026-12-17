@@ -1,0 +1,180 @@
+{
+  "fecha": "2026-12-17",
+  "fuentes": {
+    "mundo/albor/distribucion_espacial.gd": "3c14969851c254a6177a7480e5f201985086c59fb5ab8e2444dae6e0d8a4e1c6",
+    "mundo/albor/distribucion_espacial.tres": "b6b79720aad3b5d521ef38d5500bda96c2ef7a8c6b4dc2da4d50778e22298543",
+    "mundo/albor/albor.gd": "f80ade8c35b16d3283c8eb5437363ac2a447f2b24d3a57b551ec2e9cc7bc3ce0",
+    "mundo/albor/salida_a_praderas.gd": "f6bca9386bfed0dd51e57d9a0c36bf81c3d6f7a06d9b4c48f0524a6577749980",
+    "mundo/salbruma/elementos_de_salbruma.gd": "b85dbbaa374438ce8599a8ce11407011f3e1095fbb77aba470800310e59adb27",
+    "mundo/salbruma/trazado_salbruma.gd": "19acce06dfc2972e8fe4ef08804e7469541e9076c01dcedcd63c511553e850c4"
+  },
+  "solares": [
+    {
+      "id": "V1",
+      "posicion": [
+        -30.0,
+        -124.0
+      ],
+      "planta": [
+        6.0,
+        4.8
+      ],
+      "giro": 176.0
+    },
+    {
+      "id": "V2",
+      "posicion": [
+        11.0,
+        -127.0
+      ],
+      "planta": [
+        5.4,
+        4.4
+      ],
+      "giro": 172.0
+    },
+    {
+      "id": "V3",
+      "posicion": [
+        -3.0,
+        -155.0
+      ],
+      "planta": [
+        6.2,
+        4.9
+      ],
+      "giro": -4.0
+    },
+    {
+      "id": "V4",
+      "posicion": [
+        8.0,
+        -154.0
+      ],
+      "planta": [
+        7.4,
+        5.2
+      ],
+      "giro": 3.0
+    },
+    {
+      "id": "V5",
+      "posicion": [
+        -1.0,
+        -124.0
+      ],
+      "planta": [
+        5.6,
+        4.5
+      ],
+      "giro": 171.0
+    }
+  ],
+  "actores": {
+    "HabitanteDeAlbor": [
+      -23.0,
+      -139.0
+    ],
+    "Barquero": [
+      10.0,
+      -145.0
+    ],
+    "Pescadora": [
+      11.0,
+      -136.0
+    ],
+    "InstructorAlbor": [
+      1.0,
+      -134.0
+    ],
+    "MercaderAlbor": [
+      -1.0,
+      -144.0
+    ],
+    "DescansoAlbor": [
+      -18.0,
+      -128.0
+    ],
+    "IntrigaAlbor/HabitanteDesconfiado": [
+      -6.0,
+      -137.0
+    ],
+    "IntrigaAlbor/TablonAlbor": [
+      -11.0,
+      -140.0
+    ]
+  },
+  "patio": [
+    -23.0,
+    -154.0
+  ],
+  "plaza": [
+    -8.0,
+    -140.0
+  ],
+  "calles": [
+    [
+      [
+        -34.0,
+        -135.0
+      ],
+      [
+        -29.0,
+        -140.0
+      ],
+      [
+        -8.0,
+        -140.0
+      ],
+      [
+        9.0,
+        -142.0
+      ]
+    ],
+    [
+      [
+        -11.0,
+        -140.0
+      ],
+      [
+        -11.0,
+        -158.0
+      ]
+    ],
+    [
+      [
+        -11.0,
+        -154.0
+      ],
+      [
+        -16.0,
+        -154.0
+      ]
+    ],
+    [
+      [
+        -18.0,
+        -140.0
+      ],
+      [
+        -18.0,
+        -134.0
+      ]
+    ],
+    [
+      [
+        -8.0,
+        -140.0
+      ],
+      [
+        1.0,
+        -136.0
+      ]
+    ]
+  ],
+  "separacion": [
+    1.16,
+    1.12
+  ],
+  "nota": "Posiciones reales; costa, rocas y vegetación son una representación esquemática. Recinto técnico Z+1500 omitido."
+}

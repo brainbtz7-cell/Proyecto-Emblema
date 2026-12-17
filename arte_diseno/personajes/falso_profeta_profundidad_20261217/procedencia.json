@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-17",
+  "herramienta": "image_gen integrada",
+  "referencias": [
+    {
+      "ruta": "arte_diseno/personajes/bardo_profeta_meshy_20261216/falso_profeta/01_frente.png",
+      "sha256": "2893e112c52fc231b10b9aa43773758aa25f19346153bbd66efa3a63d8fbefe2"
+    },
+    {
+      "ruta": "C:/Users/Emi/Desktop/Emblema/Emblema_Imagenes/04_Personajes_y_Habitantes/Falso Profeta.png",
+      "sha256": "7eab0863f99f75b05d542cc3931106b5f9ae9cf9202bc3c277237d86a304f15c"
+    }
+  ],
+  "salida": {
+    "archivo": "arte_diseno/personajes/falso_profeta_profundidad_20261217/05_detalle_desde_abajo_cabeza_v1.png",
+    "ancho": 1199,
+    "alto": 1312,
+    "sha256": "2bc00b77e65f41330d8fd2957b5e3d3c119c77dc9caf4a83228bd5aac17035b8",
+    "crc_png_correctos": true
+  },
+  "creditos_meshy": 0,
+  "modelo_3d_modificado": false
+}
