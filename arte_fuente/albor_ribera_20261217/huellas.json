@@ -1,0 +1,38 @@
+[
+  {
+    "archivo": "01_sendero_y_suelo_exterior.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "cf24b6b8f4b716c3150d90c33ace09c7fcf660645ba91383f54e149dfc944188"
+  },
+  {
+    "archivo": "02_casas_desde_ribera.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "4d11c6237d20ba19161a45b630eaae1a2a5d1b6e1e900f006938f26fb55dce44"
+  },
+  {
+    "archivo": "03_rio_cayo_y_perimetro.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "9875468c18b2a44865f7004b0566b41883686f7ce43720ee9f7fcd694d616523"
+  },
+  {
+    "archivo": "04_acceso_desde_dentro.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "af0cc89f4542d0f6285cc6ec02788611f18384a3b8521f008b97e37d0a09495f"
+  },
+  {
+    "archivo": "05_ribera_desde_dentro.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "0a20af369df533310fbfd0c10e696775ab09461daa9829c14239a27d1c45d5e9"
+  },
+  {
+    "archivo": "06_ladera_y_praderas.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "19bc0a157bedd40c9fa5cedf8008b26d1ef85619dd766b895f2b7d7e9369fdcc"
+  }
+]

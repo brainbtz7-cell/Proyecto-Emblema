@@ -33,7 +33,7 @@ func _ready() -> void:
 			for indice in [0,1,2,1,3,2]:
 				var p:=puntos[indice];superficie.set_uv(Vector2(p.x,p.z)*.24);superficie.add_vertex(p)
 	superficie.generate_normals();superficie.generate_tangents()
-	var vista:=MeshInstance3D.new();vista.mesh=superficie.commit()
+	var vista:=MeshInstance3D.new();vista.mesh=superficie.commit();vista.visible=false
 	var mat:=ShaderMaterial.new();mat.shader=preload("res://mundo/albor/suelo_del_ramal.gdshader")
 	mat.set_shader_parameter("textura",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
 	mat.set_shader_parameter("desfase",Vector2(albor.desplazamiento.x,albor.desplazamiento.z))
@@ -172,6 +172,7 @@ func _crear_fondo() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader=preload("res://mundo/albor/fondo_de_praderas.gdshader")
 	mat.set_shader_parameter("textura",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
+	mat.set_shader_parameter("desfase",Vector2(albor.desplazamiento.x,albor.desplazamiento.z))
 	visual.material_override=mat
 	fondo.add_child(visual)
 	for i in 14:

@@ -344,6 +344,7 @@ func _bote(posicion: Vector3, giro: float) -> void:
 	if albor_definido and Rect2(-38,-161,72,38).has_point(Vector2(posicion.x,posicion.z)):
 		var visual := (preload("res://mundo/junco_muestra/modelos/BarcaCostera.glb") as PackedScene).instantiate() as Node3D
 		visual.position = posicion
+		visual.set_meta("flotante",true)
 		visual.rotation.y = giro+PI/2
 		visual.scale = Vector3.ONE*.65
 		add_child(visual)

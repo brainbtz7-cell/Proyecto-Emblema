@@ -90,9 +90,9 @@ func _calcular_altura(ruido: FastNoiseLite,x: float,z: float) -> float:
 	var distancia := TRAZADO.distancia_al_rio(p)-14.0
 	var ensanche := (((p-TRAZADO.CAYO)/Vector2(31,23)).length()-1)*20
 	distancia = minf(distancia,ensanche)+detalle*.7
-	if distancia<0: return lerpf(-5.6,0,smoothstep(-12,0,distancia))
-	h *= smoothstep(0,lerpf(12,4,maxf(albor,junco)),distancia)
-	return h
+	if distancia<0:h=lerpf(-5.6,0,smoothstep(-12,0,distancia))
+	else:h *= smoothstep(0,lerpf(12,4,maxf(albor,junco)),distancia)
+	return preload("res://mundo/albor/geografia_compartida.gd").altura(p,h)
 
 func _nivelar(p: Vector2,h: float,camino: Array[Vector2],nivel: float,interior: float,exterior: float) -> float:
 	return lerpf(h,nivel,1-smoothstep(interior,exterior,TRAZADO.distancia_a_tramo(p,camino)))
@@ -126,3 +126,9 @@ func _guardar_traza(punto: Vector2, peso: float) -> void:
 	var celda := ((punto / tamano + Vector2.ONE * 0.5) * float(celdas)).round()
 	var indice := int(celda.y) * (celdas + 1) + int(celda.x)
 	_mascara[indice] = int(peso * 255.0)
+
+func _obtener_preparado() -> Resource:
+	var datos:=super._obtener_preparado()
+	var ruta:="res://mundo/albor/geografia_compartida.gd"
+	if datos==null or datos.fuentes.get(ruta,"")!=preload("res://mundo/geometria_terreno_preparada.gd").huella_fuente(ruta):return null
+	return datos

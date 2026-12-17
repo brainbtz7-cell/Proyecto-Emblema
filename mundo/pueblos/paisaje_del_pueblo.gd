@@ -35,6 +35,8 @@ static func ambientar_albor(pueblo: Node3D,terreno: Terreno) -> void:
 	for i in 180:
 		var p := Vector2(azar.randf_range(-105,99),azar.randf_range(-186,-75))
 		if Rect2(-48,-170,88,55).has_point(p):continue
+		var q: Vector3=pueblo.distribucion.invertir(Vector3(p.x,0,p.y))
+		if absf(q.x+11)<5.5 and q.z< -156 and q.z> -195:continue
 		if trazado.distancia_a_camino(p)<5:continue
 		var mundial := p+Vector2(0,1500)
 		var altura := terreno.altura_en(mundial.x,mundial.y)
