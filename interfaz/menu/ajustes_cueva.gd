@@ -8,6 +8,8 @@ extends Resource
 ## Título ambiental independiente de las opciones; la roca lo oculta mediante su contorno.
 @export var titulo_habilitado := true
 @export var texto_titulo := "Salvation"
+## Espacios visuales entre letras; el nombre original se conserva sin separadores.
+@export_range(0,4,1) var espacios_entre_letras := 2
 @export var fuente_titulo: Font=preload("res://interfaz/fuentes/cormorant_garamond.ttf")
 ## Centro del texto en la ilustración original, antes de acercamiento y recorte.
 @export var centro_titulo := Vector2(.51,.215)

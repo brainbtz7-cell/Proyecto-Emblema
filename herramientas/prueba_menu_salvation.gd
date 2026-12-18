@@ -40,7 +40,7 @@ func crear_partida_temporal() -> String:
 func correr() -> void:
 	Sonido.silencio=true;guardado=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://salvation_prueba.json"
 	var menu:=await crear_menu()
-	verificar(menu._fondo_cueva.titulo.text=="Salvation" and menu._fondo_cueva.ajustes.tamano_titulo==134,"título provisional y tamaño reducido un veinte por ciento")
+	verificar(menu._fondo_cueva.ajustes.texto_titulo=="Salvation" and menu._fondo_cueva.titulo.text=="S  a  l  v  a  t  i  o  n" and menu._fondo_cueva.ajustes.tamano_titulo==134,"título provisional y tamaño reducido un veinte por ciento")
 	verificar(not menu._preparacion.solicitada,"la portada no prepara la aventura")
 	await menu._abrir_menu();await cuadros(12)
 	verificar(menu._inicio.visible and menu._acciones.visible,"Comenzar aventura abre las opciones")
