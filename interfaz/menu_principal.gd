@@ -2,8 +2,17 @@ extends Control
 
 ## Tipografía exclusiva del menú inicial, su selector y sus controles.
 @export var tipografia: Resource=preload("res://interfaz/menu/tipografia_menu.tres")
-## Inicio de las opciones respecto del alto de pantalla; el título pertenece al fondo.
-@export_range(.35,.65,.01) var eje_opciones := .52
+## Distancia igual a los bordes izquierdo e inferior, en la referencia de 1280 × 720.
+@export_range(48,200,4) var margen_esquina := 140.0
+## Fundidos consecutivos al comenzar una partida nueva.
+@export_range(.2,4,.1) var duracion_salida_menu := 1.5
+@export_range(.2,5,.1) var duracion_salida_entorno := 1.8
+@export_range(0,3,.05) var pausa_en_negro := .4
+## Punto para enlazar una futura apertura narrativa antes de entrar en la aventura actual.
+signal pantalla_en_negro
+signal fase_de_apertura(fase: StringName)
+var fase_salida: StringName=&""
+var _capa_negra: ColorRect
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
 var _selector_clase: OptionButton
@@ -35,7 +44,9 @@ func _ready() -> void:
 	_inicio.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	$Inicio/Columna/Titulo.hide()
 	$Inicio/Columna/Division.hide()
-	for boton: Button in _acciones.get_children():boton.custom_minimum_size.y=36
+	for boton: Button in _acciones.get_children():
+		boton.custom_minimum_size.y=36
+		boton.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	_crear_fondo()
 	Interfaz.establecer_en_menu_principal(true)
 	tree_exiting.connect(Interfaz.establecer_en_menu_principal.bind(false))
@@ -55,7 +66,10 @@ func _ready() -> void:
 	_selector_clase=_seleccion.clases
 	_seleccion.comenzar.connect(_confirmar_seleccion)
 	_seleccion.volver.connect(_cancelar_borrado)
+	_seleccion.paso_actualizado.connect(_acomodar_menu.call_deferred)
+	_seleccion.minimum_size_changed.connect(_acomodar_menu.call_deferred)
 	_crear_portada()
+	_crear_fundido()
 	_conectar_respuestas(self)
 	resized.connect(_acomodar_menu)
 	_acomodar_menu.call_deferred()
@@ -120,26 +134,25 @@ func _crear_fondo() -> void:
 	velo.name="VeloDeLectura"
 	velo.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var material:=ShaderMaterial.new()
-	material.shader=preload("res://interfaz/menu/velo_menu.gdshader")
-	velo.material=material
+	velo.color=Color.TRANSPARENT
 	$Fondo.add_child(velo)
 	_velo_lectura=velo
 
 func _acomodar_menu() -> void:
-	if _zona_seleccion!=null and _seleccion.visible:
-		# Desplaza la selección cuando el texto no cabe para mantener accesibles sus botones.
-		var alto_fijo: float=_inicio.get_theme_stylebox("panel").get_minimum_size().y
-		_zona_seleccion.custom_minimum_size=Vector2(420,minf(_seleccion.get_combined_minimum_size().y,maxf(80,size.y-32-alto_fijo)))
-	var margen:=maxf(20,size.x*.045)
-	var minimo:=_inicio.get_combined_minimum_size()
-	var ancho:=minf(maxf(460,minimo.x),maxf(1,size.x-margen*2))
-	var alto:=maxf(1,minimo.y)
+	var escala:=clampf(minf(size.x/1280.0,size.y/720.0),.45,1.5)
+	var margen:=minf(margen_esquina*escala,size.y*.25)
+	var eligiendo:=_seleccion!=null and _seleccion.visible
+	if eligiendo or _confirmacion.visible:margen=minf(margen,maxf(20,size.y*.075))
+	var disponible:=maxf(1,size.x-margen*2)
+	var ancho:=minf(880 if eligiendo else 460 if _confirmacion.visible else 300,disponible)
+	if eligiendo:
+		_seleccion.adaptar(ancho)
+		_seleccion.custom_minimum_size.x=ancho
+		_zona_seleccion.custom_minimum_size=Vector2(ancho,minf(maxf(430,_seleccion.get_combined_minimum_size().y),maxf(80,size.y-margen*2)))
+	var alto:=maxf(1,_inicio.get_combined_minimum_size().y)
 	_inicio.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_inicio.size=Vector2(ancho,alto)
-	_inicio.position=Vector2(margen,maxf(16,(size.y-alto)*.5)) if size.x>=950 else Vector2(maxf(10,(size.x-ancho)*.5),maxf(10,(size.y-alto)*.5))
-	if not _seleccion.visible and not _confirmacion.visible:
-		_inicio.position.y=clampf(size.y*eje_opciones,16,maxf(16,size.y-alto-16))
+	_inicio.position=Vector2(margen,maxf(margen,size.y-margen-alto))
 	if _comenzar!=null:
 		var ancho_entrada:=minf(480,maxf(1,size.x-32))
 		_comenzar.size=Vector2(ancho_entrada,76)
@@ -150,6 +163,8 @@ func _conectar_respuestas(nodo: Node) -> void:
 	for hijo in nodo.get_children():
 		if hijo is Button:
 			hijo.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+			preload("res://interfaz/menu/niebla_de_opcion.gd").aplicar(hijo)
+			if hijo is OptionButton:_estilizar_desplegable(hijo)
 			for senal: String in ["mouse_entered","mouse_exited","focus_entered","focus_exited"]:hijo.connect(senal,_realzar.bind(hijo))
 		_conectar_respuestas(hijo)
 
@@ -198,6 +213,7 @@ func _pedir_partida_nueva() -> void:
 	_estado.hide()
 	_acciones.hide()
 	_confirmacion.hide()
+	_seleccion.reiniciar()
 	_seleccion.show()
 	_selector_clase.grab_focus()
 	_acomodar_menu.call_deferred()
@@ -216,7 +232,7 @@ func _confirmar_seleccion() -> void:
 	else:
 		Guardado.reiniciar_progreso()
 		_aplicar_clase_nueva()
-		_abrir_salbruma()
+		_abrir_salbruma(true)
 
 
 func _cancelar_borrado() -> void:
@@ -236,14 +252,14 @@ func _empezar_de_nuevo() -> void:
 		_mostrar_error(Guardado.ultimo_mensaje)
 		return
 	_aplicar_clase_nueva()
-	_abrir_salbruma()
+	_abrir_salbruma(true)
 
 func _aplicar_clase_nueva() -> void:
 	Guardado.clase_inicial = _seleccion.clase_elegida()
 	Guardado.subclase_inicial = _seleccion.subclase_elegida()
 
 
-func _abrir_salbruma() -> void:
+func _abrir_salbruma(nueva_aventura := false) -> void:
 	if _cargando_mundo:return
 	_cargando_mundo=true
 	var anteriores: Dictionary={}
@@ -251,9 +267,12 @@ func _abrir_salbruma() -> void:
 		anteriores[boton]=boton.disabled
 		boton.disabled=true
 	_estado.add_theme_color_override("font_color",Color("dedccc"))
-	_estado.show()
+	_estado.visible=not nueva_aventura
 	var error:=_preparacion.iniciar()
 	var arbol:=get_tree()
+	if nueva_aventura:
+		await _fundir_hacia_apertura()
+		if not is_inside_tree():return
 	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		_estado.text="Preparando Salbruma… %d %%"%roundi(_preparacion.progreso()*100)
 		await arbol.process_frame
@@ -270,6 +289,7 @@ func _abrir_salbruma() -> void:
 	for boton: Button in anteriores:
 		if is_instance_valid(boton):boton.disabled=anteriores[boton]
 	_cargando_mundo=false
+	_restaurar_tras_error()
 	_estado.remove_theme_color_override("font_color")
 	_mostrar_error("No se pudo preparar Salbruma. Podés volver a intentar.")
 
@@ -287,3 +307,45 @@ func _mostrar_controles(activos: bool) -> void:
 func _mostrar_error(mensaje: String) -> void:
 	_estado.text = mensaje
 	_estado.show()
+
+func _estilizar_desplegable(boton: OptionButton) -> void:
+	var popup:=boton.get_popup()
+	popup.theme=theme
+	popup.add_theme_font_override("font",tipografia.fuente)
+	popup.add_theme_font_size_override("font_size",22)
+	var fondo:=StyleBoxFlat.new();fondo.bg_color=Color(.025,.044,.052,.97)
+	fondo.set_corner_radius_all(8);fondo.set_content_margin_all(12)
+	popup.add_theme_stylebox_override("panel",fondo)
+	var foco:=StyleBoxFlat.new();foco.bg_color=Color(.12,.19,.20,.8);foco.set_corner_radius_all(5)
+	popup.add_theme_stylebox_override("hover",foco)
+	popup.add_theme_color_override("font_color",Color("e8e3d4"))
+	popup.add_theme_color_override("font_hover_color",Color("fff1c9"))
+
+func _crear_fundido() -> void:
+	_capa_negra=ColorRect.new();_capa_negra.name="NegroDeApertura"
+	_capa_negra.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_capa_negra.color=Color(0,0,0,0);_capa_negra.z_index=100
+	_capa_negra.mouse_filter=Control.MOUSE_FILTER_STOP;add_child(_capa_negra);_capa_negra.hide()
+
+func _fundir_hacia_apertura() -> void:
+	if _inicio.has_meta(&"entrada_de_interfaz"):
+		var entrada: Tween=_inicio.get_meta(&"entrada_de_interfaz")
+		if entrada and entrada.is_valid():entrada.kill()
+	fase_salida=&"menu";fase_de_apertura.emit(fase_salida)
+	var salida:=create_tween()
+	salida.tween_property(_inicio,"modulate:a",0.0,duracion_salida_menu).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await salida.finished
+	_inicio.hide();_controles.hide();_comenzar.hide()
+	fase_salida=&"entorno";fase_de_apertura.emit(fase_salida)
+	_capa_negra.color=Color(0,0,0,0);_capa_negra.show()
+	var oscuridad:=create_tween()
+	oscuridad.tween_property(_capa_negra,"color:a",1.0,duracion_salida_entorno).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await oscuridad.finished
+	$Fondo.hide()
+	fase_salida=&"negro";fase_de_apertura.emit(fase_salida);pantalla_en_negro.emit()
+	await get_tree().create_timer(pausa_en_negro).timeout
+
+func _restaurar_tras_error() -> void:
+	_capa_negra.hide();_capa_negra.color.a=0
+	$Fondo.show();_inicio.show();_inicio.modulate.a=1
+	fase_salida=&""

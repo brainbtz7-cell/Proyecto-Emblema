@@ -1,5 +1,7 @@
 # Menú · Cueva sumergida de La Voz · 13/12/2026
 
+**Salvation · menú progresivo · 18/12/2026:** título visible provisional y letra aproximadamente 20 % menor; opciones abajo/izquierda con márgenes iguales. Clase → ficha y subclase → información completa y Empezar aventura; ocho estilos conservados, diseño adaptable y niebla local sin degradé global. Fundidos consecutivos: menú **1,5 s**, entorno **1,8 s**, negro al menos **0,4 s**; punto preparado para futura narrativa, seguido por la aventura actual. **150 controles aprobados y diez capturas revisadas**, perfiles temporales y permiso gráfico vigente. Continuar, confirmación de reemplazo y partida habitual conservados. [Guía, parámetros y galería](SALVATION_MENU_20261218.md). Sin cambiar nombre interno/ruta de guardado, mundo, clases, combate o HUD. Sin créditos ni publicación remota.
+
 ## Versión vigente · noche abisal y encuadre distante, sin suelo visible
 
 **Mayor presencia del título · 14/12/2026:** por devolución del creador, opacidad exclusiva del texto 0,28→0,38 y refuerzo leve de trazo 0,15 mediante FontVariation. Se mantiene el marfil apagado, posición/escala adaptativa y máscara irregular que oculta letras. Las medidas usan ahora la fuente efectiva reforzada. Ilustración, luz del fondo, agua/cadencia y audio intactos. Ambos valores editables en ajustes de cueva; sin resplandor añadido.

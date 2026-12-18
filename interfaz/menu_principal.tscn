@@ -44,7 +44,7 @@ theme_override_constants/separation = 14
 [node name="Titulo" type="Label" parent="Inicio/Columna"]
 layout_mode = 2
 theme_type_variation = &"Titulo"
-text = "Proyecto Emblema"
+text = "Salvation"
 horizontal_alignment = 1
 
 [node name="Division" type="HSeparator" parent="Inicio/Columna"]

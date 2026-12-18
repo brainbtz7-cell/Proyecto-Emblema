@@ -2,75 +2,114 @@ class_name SeleccionDeClase
 extends VBoxContainer
 signal comenzar
 signal volver
+signal paso_actualizado
+## Tiempo de aparición de cada nueva sección; no añade esperas al seleccionar.
+@export_range(0,.8,.05) var duracion_despliegue:=.28
+const TEXTOS=preload("res://interfaz/menu/textos_de_seleccion.gd")
 var clases: OptionButton
 var subclases: OptionButton
 var descripcion: Label
 var aceptar: Button
+var _cuerpo: BoxContainer
+var _elecciones: VBoxContainer
+var _grupo_subclase: VBoxContainer
+var _ficha: PanelContainer
+var _titulo_ficha: Label
+var _subtitulo_ficha: Label
+var _encabezado: Label
+var _nota: Label
+var _acciones: HBoxContainer
+var _volver: Button
+var _apariciones: Dictionary={}
 
 func _ready() -> void:
-	add_theme_constant_override("separation",10)
-	_rotulo("Elegí clase y subclase")
-	_rotulo("Clase")
-	clases=OptionButton.new()
-	clases.custom_minimum_size.y=38
-	add_child(clases)
+	add_theme_constant_override("separation",20)
+	_encabezado=_rotulo("Elegí tu clase",self)
+	_encabezado.add_theme_font_size_override("font_size",30)
+	_cuerpo=BoxContainer.new();_cuerpo.add_theme_constant_override("separation",30);add_child(_cuerpo)
+	_elecciones=VBoxContainer.new();_elecciones.custom_minimum_size.x=300;_elecciones.size_flags_horizontal=SIZE_FILL
+	_elecciones.add_theme_constant_override("separation",12);_cuerpo.add_child(_elecciones)
+	_rotulo("Clase",_elecciones)
+	clases=OptionButton.new();clases.name="Clase";clases.custom_minimum_size.y=46;_elecciones.add_child(clases)
 	for clase: String in CatalogoDeClases.CLASES:
-		clases.add_item(clase)
-		clases.set_item_metadata(clases.item_count-1,clase)
-	_rotulo("Subclase")
-	subclases=OptionButton.new()
-	subclases.custom_minimum_size.y=38
-	add_child(subclases)
-	descripcion=_rotulo("")
-	descripcion.custom_minimum_size=Vector2(420,72)
-	descripcion.theme_type_variation=&"Secundario"
-	_rotulo("La clase queda fija durante la aventura.").theme_type_variation=&"Secundario"
-	aceptar=Button.new()
-	aceptar.text="Empezar aventura"
-	aceptar.custom_minimum_size.y=40
-	aceptar.pressed.connect(func() -> void:comenzar.emit())
-	add_child(aceptar)
-	var atras:=Button.new()
-	atras.text="Volver"
-	atras.custom_minimum_size.y=38
-	atras.pressed.connect(func() -> void:volver.emit())
-	add_child(atras)
-	clases.item_selected.connect(_al_elegir_clase)
-	subclases.item_selected.connect(_actualizar_descripcion)
-	var argumentos:=OS.get_cmdline_user_args()
-	if "--clerigo-muro" in argumentos or "--clerigo-asedio" in argumentos:clases.select(1)
-	if "--picaro-duelista" in argumentos or "--picaro-asesino" in argumentos:clases.select(2)
-	_al_elegir_clase(clases.selected)
-	if "--clerigo-asedio" in argumentos:
-		for i in subclases.item_count:
-			if subclases.get_item_metadata(i)=="asedio":subclases.select(i)
-		_actualizar_descripcion(subclases.selected)
-	if "--picaro-asesino" in argumentos:
-		for i in subclases.item_count:
-			if subclases.get_item_metadata(i)=="asesino":subclases.select(i)
-		_actualizar_descripcion(subclases.selected)
+		clases.add_item(clase);clases.set_item_metadata(clases.item_count-1,clase)
+	_grupo_subclase=VBoxContainer.new();_grupo_subclase.add_theme_constant_override("separation",12);_elecciones.add_child(_grupo_subclase)
+	_rotulo("Subclase",_grupo_subclase)
+	subclases=OptionButton.new();subclases.name="Subclase";subclases.custom_minimum_size.y=46;_grupo_subclase.add_child(subclases)
+	_nota=_rotulo("La clase queda fija durante la aventura.",_elecciones);_nota.theme_type_variation=&"Secundario"
+	_ficha=PanelContainer.new();_ficha.name="InformacionDeClase";_ficha.custom_minimum_size.x=350;_ficha.size_flags_horizontal=SIZE_EXPAND_FILL
+	_ficha.add_theme_stylebox_override("panel",StyleBoxEmpty.new());_cuerpo.add_child(_ficha)
+	preload("res://interfaz/menu/niebla_de_opcion.gd").aplicar(_ficha,.32)
+	var margen:=MarginContainer.new()
+	for lado: String in ["left","right","top","bottom"]:margen.add_theme_constant_override("margin_"+lado,20)
+	_ficha.add_child(margen)
+	var texto:=VBoxContainer.new();texto.add_theme_constant_override("separation",8);margen.add_child(texto)
+	_titulo_ficha=_rotulo("",texto);_titulo_ficha.add_theme_font_size_override("font_size",28)
+	_subtitulo_ficha=_rotulo("",texto);_subtitulo_ficha.add_theme_font_size_override("font_size",24);_subtitulo_ficha.add_theme_color_override("font_color",Color("c6d6d5"))
+	descripcion=_rotulo("",texto);descripcion.theme_type_variation=&"Secundario"
+	_acciones=HBoxContainer.new();_acciones.add_theme_constant_override("separation",28);add_child(_acciones)
+	_volver=Button.new();_volver.text="Volver";_volver.custom_minimum_size=Vector2(110,42);_volver.pressed.connect(func() -> void:volver.emit());_acciones.add_child(_volver)
+	aceptar=Button.new();aceptar.text="Empezar aventura";aceptar.custom_minimum_size=Vector2(240,42)
+	aceptar.pressed.connect(func() -> void:
+		if CatalogoDeClases.valida(clase_elegida(),subclase_elegida()):comenzar.emit())
+	_acciones.add_child(aceptar)
+	clases.item_selected.connect(_al_elegir_clase);subclases.item_selected.connect(_actualizar_descripcion)
+	reiniciar()
 	hide()
 
-func _rotulo(texto: String) -> Label:
-	var etiqueta:=Label.new()
-	etiqueta.text=texto
-	etiqueta.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	add_child(etiqueta)
-	return etiqueta
-
+func _rotulo(texto: String,padre: Node) -> Label:
+	var etiqueta:=Label.new();etiqueta.text=texto;etiqueta.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	padre.add_child(etiqueta);return etiqueta
+func reiniciar() -> void:
+	for animacion: Tween in _apariciones.values():
+		if animacion.is_valid():animacion.kill()
+	_apariciones.clear()
+	clases.select(-1);clases.text="Elegí una clase"
+	subclases.clear();subclases.select(-1);subclases.text="Elegí una subclase"
+	_grupo_subclase.hide();_ficha.hide();_nota.hide();aceptar.hide();aceptar.disabled=true
+	_encabezado.text="Elegí tu clase";descripcion.text=""
+	_aplicar_argumentos()
+	paso_actualizado.emit()
+func _aplicar_argumentos() -> void:
+	var argumentos:=OS.get_cmdline_user_args()
+	if "--clerigo-muro" in argumentos or "--clerigo-asedio" in argumentos:_elegir_por_argumento(1,"asedio" if "--clerigo-asedio" in argumentos else "muro")
+	if "--picaro-duelista" in argumentos or "--picaro-asesino" in argumentos:_elegir_por_argumento(2,"asesino" if "--picaro-asesino" in argumentos else "duelista")
+func adaptar(ancho: float) -> void:
+	_cuerpo.vertical=ancho<740
+	_elecciones.custom_minimum_size.x=0 if _cuerpo.vertical else 300
+	_elecciones.size_flags_horizontal=SIZE_EXPAND_FILL if _cuerpo.vertical else SIZE_FILL
+	_ficha.custom_minimum_size.x=0 if _cuerpo.vertical else 350
+	_acciones.add_theme_constant_override("separation",12 if ancho<500 else 28)
+	aceptar.custom_minimum_size.x=190 if ancho<500 else 240
 func clase_elegida() -> String:
-	return str(clases.get_item_metadata(clases.selected))
-
+	return str(clases.get_item_metadata(clases.selected)) if clases.selected>=0 else ""
 func subclase_elegida() -> String:
 	return str(subclases.get_item_metadata(subclases.selected)) if subclases.selected>=0 else ""
-
 func _al_elegir_clase(_indice: int) -> void:
+	var clase:=clase_elegida()
+	if not CatalogoDeClases.CLASES.has(clase):return
 	subclases.clear()
-	for id: String in CatalogoDeClases.CLASES[clase_elegida()]:
-		subclases.add_item(CatalogoDeClases.CLASES[clase_elegida()][id].nombre)
-		subclases.set_item_metadata(subclases.item_count-1,id)
-	subclases.select(0)
-	_actualizar_descripcion(0)
-
+	for id: String in CatalogoDeClases.CLASES[clase]:
+		subclases.add_item(CatalogoDeClases.CLASES[clase][id].nombre);subclases.set_item_metadata(subclases.item_count-1,id)
+	subclases.select(-1);subclases.text="Elegí una subclase"
+	aceptar.hide();aceptar.disabled=true
+	_titulo_ficha.text=clase;_subtitulo_ficha.hide();descripcion.text=TEXTOS.CLASES[clase]
+	_encabezado.text="Elegí tu subclase"
+	_revelar(_ficha);_revelar(_grupo_subclase);_revelar(_nota)
+	paso_actualizado.emit()
 func _actualizar_descripcion(_indice: int) -> void:
-	descripcion.text=CatalogoDeClases.CLASES[clase_elegida()][subclase_elegida()].descripcion
+	var clase:=clase_elegida();var subclase:=subclase_elegida()
+	if not CatalogoDeClases.valida(clase,subclase):return
+	_subtitulo_ficha.text=CatalogoDeClases.CLASES[clase][subclase].nombre;_subtitulo_ficha.show()
+	descripcion.text=TEXTOS.CLASES[clase]+"\n\n"+TEXTOS.SUBCLASES.get(subclase,CatalogoDeClases.CLASES[clase][subclase].descripcion)
+	_encabezado.text="Tu camino está elegido"
+	aceptar.disabled=false;_revelar(aceptar);paso_actualizado.emit()
+func _revelar(control: Control) -> void:
+	if _apariciones.has(control) and _apariciones[control].is_valid():_apariciones[control].kill()
+	control.show();control.modulate.a=0
+	var animacion:=create_tween();_apariciones[control]=animacion
+	animacion.tween_property(control,"modulate:a",1.0,duracion_despliegue).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+func _elegir_por_argumento(indice: int,subclase: String) -> void:
+	clases.select(indice);_al_elegir_clase(indice)
+	for i in subclases.item_count:
+		if subclases.get_item_metadata(i)==subclase:subclases.select(i);_actualizar_descripcion(i);break

@@ -1,0 +1,27 @@
+{
+  "controles_selector_y_fundidos": 68,
+  "controles_portada": 82,
+  "fallos": 0,
+  "capturas": 10,
+  "resoluciones_comprobadas": [
+    [
+      640,
+      480
+    ],
+    [
+      960,
+      540
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "partida_habitual_modificada": false,
+  "destino_de_prueba": "ligero, sin mundo 3D",
+  "base_jugable": "e564d71"
+}

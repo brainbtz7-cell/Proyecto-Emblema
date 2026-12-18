@@ -17,6 +17,8 @@ func correr() -> void:
 	var alto_anterior: int=pixelado.alto_interno
 	var escala_anterior: float=root.scaling_3d_scale
 	var menu: Control=load("res://interfaz/menu_principal.tscn").instantiate()
+	# Esta prueba revisa solo la portada: evita dejar cargas de la aventura pendientes al cerrar.
+	menu._preparacion=load("res://herramientas/prueba_menu_salvation.gd").PreparacionLigera.new()
 	menu.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	menu.size=Vector2(1280,720)
 	root.add_child(menu)
