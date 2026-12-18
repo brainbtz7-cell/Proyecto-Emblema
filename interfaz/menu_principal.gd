@@ -142,6 +142,8 @@ func _acomodar_menu() -> void:
 	var escala:=clampf(minf(size.x/1280.0,size.y/720.0),.45,1.5)
 	var margen:=minf(margen_esquina*escala,size.y*.25)
 	var eligiendo:=_seleccion!=null and _seleccion.visible
+	# En la ficha apilada el logo de fondo cede espacio a la lectura.
+	if _fondo_cueva!=null:_fondo_cueva.titulo.self_modulate.a=0.0 if eligiendo and size.x<740 else 1.0
 	if eligiendo or _confirmacion.visible:margen=minf(margen,maxf(20,size.y*.075))
 	var disponible:=maxf(1,size.x-margen*2)
 	var ancho:=minf(disponible if eligiendo else 460 if _confirmacion.visible else 300,disponible)
