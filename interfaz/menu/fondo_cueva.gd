@@ -23,7 +23,7 @@ class Burbujas extends Node2D:
 var sedimento: Sedimento
 var burbujas: Burbujas
 var algas: Node2D
-var titulo: Label
+var titulo: TextureRect
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0

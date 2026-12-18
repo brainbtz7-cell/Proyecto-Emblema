@@ -18,7 +18,7 @@ void vertex() {
 }
 
 void fragment() {
-	// UV pertenece al atlas de letras: la posición local proporciona las coordenadas de fondo.
+	// La posición local conserva el encuadre de la roca al recortar el atlas del logo.
 	vec2 local=pixel_local/max(tamano_etiqueta,vec2(1.0));
 	vec2 uv=region_imagen.xy+local*region_imagen.zw;
 	uv=coordenadas_cueva(uv,tiempo,velocidad_agua,distorsion);
