@@ -7,11 +7,11 @@ extends Resource
 @export_range(1,1.5,.01) var acercamiento := 1.24
 ## Título ambiental independiente de las opciones; la roca lo oculta mediante su contorno.
 @export var titulo_habilitado := true
-@export var texto_titulo := "Proyecto Emblema"
+@export var texto_titulo := "Salvation"
 @export var fuente_titulo: Font=preload("res://interfaz/fuentes/cormorant_garamond.ttf")
 ## Centro del texto en la ilustración original, antes de acercamiento y recorte.
 @export var centro_titulo := Vector2(.51,.215)
-@export_range(80,240,1) var tamano_titulo := 168
+@export_range(80,240,1) var tamano_titulo := 134
 ## Fracción del ancho visible que puede ocupar el texto en pantallas estrechas.
 @export_range(.6,.95,.01) var ancho_maximo_titulo := .88
 ## Limita la altura en formatos panorámicos para conservar el nombre dentro del encuadre.
