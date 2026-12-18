@@ -1,0 +1,62 @@
+[
+  {
+    "archivo": "01_portada_salvation.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "7bbf00efe71d2bcd69d7981d837566e941233d8b1262e41a661095b28d9985b7"
+  },
+  {
+    "archivo": "02_opciones_esquina.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "f90e573db9cd384c4fabd431f3e3bd1779277eab44263c3536911185fcac72ce"
+  },
+  {
+    "archivo": "03_elegir_clase.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "0f8462531e3ca8d8ef81d63228c9455a1936a8ae4ab794303cb642d4d875e927"
+  },
+  {
+    "archivo": "04_clase_y_ficha.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "15f96a4605d72b9425b6aabec41302706a17f14c8bc90fbf7117ba2e5cb1d251"
+  },
+  {
+    "archivo": "05_desplegable_subclase.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "ad4b97f9fbd53e61cc7d8c16454d15aca2298f9d3670b1d16c637e9b4372bbc6"
+  },
+  {
+    "archivo": "06_subclase_completa.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "c724642bd09b90c186b60ad3e08e0a9bb42c083b694ad98222a9963d98f847bd"
+  },
+  {
+    "archivo": "07_ventana_pequena.png",
+    "ancho": 640,
+    "alto": 480,
+    "sha256": "779018b8b8d0cdf41dcc7bfb8be338204b12654081e05848c79543092f440142"
+  },
+  {
+    "archivo": "08_fundido_del_menu.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "323b9241c5b8cd9a9bd9b9b1639515f18f809ec22e0bba47f742bc8e46474e89"
+  },
+  {
+    "archivo": "09_fundido_del_entorno.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "b91ba969511c2acc1e1c0be3a56a16cbd803d2451c952183c51f8f98665f7479"
+  },
+  {
+    "archivo": "10_negro_de_apertura.png",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "0b37fe2b760522c6101c70c0322547ae6c9dcca72424fd596870988e00b13196"
+  }
+]

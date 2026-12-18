@@ -144,7 +144,7 @@ func _acomodar_menu() -> void:
 	var eligiendo:=_seleccion!=null and _seleccion.visible
 	if eligiendo or _confirmacion.visible:margen=minf(margen,maxf(20,size.y*.075))
 	var disponible:=maxf(1,size.x-margen*2)
-	var ancho:=minf(880 if eligiendo else 460 if _confirmacion.visible else 300,disponible)
+	var ancho:=minf(disponible if eligiendo else 460 if _confirmacion.visible else 300,disponible)
 	if eligiendo:
 		_seleccion.adaptar(ancho)
 		_seleccion.custom_minimum_size.x=ancho

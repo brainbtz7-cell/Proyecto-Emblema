@@ -5,7 +5,7 @@ var region_imagen := Rect2()
 
 func configurar(configuracion: Resource) -> void:
 	ajustes=configuracion
-	text=ajustes.texto_titulo
+	text=" ".repeat(ajustes.espacios_entre_letras).join(ajustes.texto_titulo.split("",false))
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	focus_mode=Control.FOCUS_NONE
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR

@@ -1,5 +1,7 @@
 # Salvation · menú y apertura · 18/12/2026
 
+**Salvation · composición por tercios · 18/12/2026:** selector ampliado al ancho útil; elecciones en 1/3 y ficha en 2/3, con encabezados alineados arriba. Niebla ajustada y centrada en las palabras, con área de clic conservada. Título con dos espacios entre letras, fuente actual y ajustes reemplazables. **168 controles aprobados y diez capturas revisadas**, perfiles temporales y autorización gráfica vigente para este frente. [Guía, medidas y galería](SALVATION_COMPOSICION_20261218.md). Flujo, clases, fundidos y partida habitual conservados; reiniciar para ver la actualización. Sin créditos ni publicación remota.
+
 [Galería de las diez capturas](arte_fuente/menu_salvation_20261218/galeria.html).
 
 ## Presentación y selección
