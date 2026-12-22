@@ -1,5 +1,7 @@
 # Título aprobado EMBLEMA · 18/12/2026
 
+**Actualización vigente:** la primera visión aprobada ya reutiliza la cueva y la resonancia con nombre persistente; el logo del menú queda en 900 px de ancho base. Kharzun continúa pendiente. [Integración, límites y galería](PRIMERA_VISION_LA_VOZ_20261218.md).
+
 Sustituye el título tipográfico Salvation por el PNG metálico aportado por el creador. El original se conserva íntegro, con transparencia real y sin retoques. Se recortan únicamente sus márgenes transparentes mediante AtlasTexture, no modificando los píxeles del archivo.
 
 Se conserva el oro, atenuado al 65 % antes de la profundidad/oclusión existente, sin aclarar el fondo, sumar halos o cambiar el pulso de la cueva. El contorno de la roca continúa ocultando parcialmente las letras. Escalado proporcional y encuadre probado en 1280×720, 1920×1080, 960×540 y 640×480. En el selector apilado de ventanas menores de 740 px se oculta el logo de fondo para que no cruce las opciones; permanece en portada y opciones principales.

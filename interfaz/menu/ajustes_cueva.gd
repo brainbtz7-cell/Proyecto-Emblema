@@ -12,7 +12,7 @@ extends Resource
 @export var imagen_titulo: Texture2D=preload("res://interfaz/menu/arte/emblema_metalico_aprobado.png")
 @export var region_logo := Rect2(244,224,1730,290)
 ## Ancho sobre la ilustración original; se reduce automáticamente en pantallas estrechas.
-@export_range(400,1500,10) var ancho_logo := 1100.0
+@export_range(400,1500,10) var ancho_logo := 900.0
 ## Conserva el oro del original, atenuado para el entorno submarino.
 @export_range(.1,1,.01) var opacidad_logo := .65
 ## Espacios visuales entre letras; el nombre original se conserva sin separadores.

@@ -24,6 +24,8 @@ func crear_menu() -> Control:
 	var menu: Control=load("res://interfaz/menu_principal.tscn").instantiate()
 	root.add_child(menu);current_scene=menu
 	menu._preparacion=PreparacionLigera.new()
+	# Este contrato termina en el negro: la visión real se comprueba por separado.
+	menu.escena_primera_vision=null
 	menu.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT);menu.size=Vector2(1280,720)
 	await cuadros()
 	menu._acomodar_menu()

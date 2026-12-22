@@ -8,7 +8,10 @@ extends Control
 @export_range(.2,4,.1) var duracion_salida_menu := 1.5
 @export_range(.2,5,.1) var duracion_salida_entorno := 1.8
 @export_range(0,3,.05) var pausa_en_negro := .4
-## Punto para enlazar una futura apertura narrativa antes de entrar en la aventura actual.
+## Apertura Klaimyr independiente; reemplazable al incorporar los otros orígenes.
+@export var escena_primera_vision: PackedScene=preload("res://interfaz/narrativa/primera_vision.tscn")
+var _vision: Control
+## El negro completo precede siempre a la primera visión.
 signal pantalla_en_negro
 signal fase_de_apertura(fase: StringName)
 var fase_salida: StringName=&""
@@ -207,7 +210,7 @@ func _cargar_partida() -> void:
 	if not Guardado.cargar():
 		_mostrar_error(Guardado.ultimo_mensaje)
 		return
-	_abrir_salbruma()
+	_abrir_salbruma(not Guardado.primera_vision_completada)
 
 
 func _pedir_partida_nueva() -> void:
@@ -275,6 +278,14 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 	if nueva_aventura:
 		await _fundir_hacia_apertura()
 		if not is_inside_tree():return
+		if escena_primera_vision!=null:
+			_vision=escena_primera_vision.instantiate();_vision.z_index=110;add_child(_vision)
+			var continuar_aventura: bool=await _vision.terminada
+			_vision.queue_free();_vision=null
+			if not continuar_aventura:
+				for boton: Button in anteriores:
+					if is_instance_valid(boton):boton.disabled=anteriores[boton]
+				_cargando_mundo=false;_restaurar_tras_error();_cancelar_borrado();return
 	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		_estado.text="Preparando Salbruma… %d %%"%roundi(_preparacion.progreso()*100)
 		await arbol.process_frame

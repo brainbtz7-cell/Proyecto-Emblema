@@ -1,6 +1,6 @@
 # Propuesta de apertura: el primer llamado
 
-Estado: propuesta para revisar; no implementada y sin cambiar el canon.
+Estado actualizado: el creador aprobó e indicó implementar la primera visión y el nombre, dejando Kharzun para el siguiente paso. Ese alcance ya se realizó; [guía y pruebas](PRIMERA_VISION_LA_VOZ_20261218.md). El resto de este documento conserva la propuesta y sus fuentes como antecedente, sin declarar implementado el prólogo completo.
 
 ## Fuentes y precedencia
 

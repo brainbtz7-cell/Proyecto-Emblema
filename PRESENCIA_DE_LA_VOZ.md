@@ -1,5 +1,7 @@
 # Presencia de La Voz en la entrada · 14/12/2026
 
+**Actualización vigente:** la primera visión aprobada ya reutiliza la cueva y la resonancia con nombre persistente; el logo del menú queda en 900 px de ancho base. Kharzun continúa pendiente. [Integración, límites y galería](PRIMERA_VISION_LA_VOZ_20261218.md).
+
 ## Dirección aprobada
 
 El creador autorizó avanzar con la propuesta de temor reverente: profundidad desconocida, poder y una invitación a acercarse. Maestro v66, 2.1, describe a La Voz como origen creador, guía y portadora de verdad. La puesta en escena no añade una figura, palabras, símbolos, amenazas o revelaciones narrativas nuevas. La cueva sigue siendo el lugar de encuentro, no una representación física de La Voz.

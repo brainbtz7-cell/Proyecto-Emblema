@@ -24,6 +24,10 @@ var _bloqueado := false
 ## Se decide antes de crear la aventura. Las partidas cargadas restauran su propia clase.
 var clase_inicial := "Guerrero"
 var subclase_inicial := "especialista"
+## Identidad elegida en la primera visión; las partidas antiguas no requieren renombrarse.
+var nombre_protagonista := ""
+var primera_vision_completada := false
+const NOMBRE=preload("res://interfaz/narrativa/nombre_de_personaje.gd")
 
 
 func _ready() -> void:
@@ -74,6 +78,27 @@ func guardar() -> bool:
 	var ahora := Time.get_datetime_string_from_system(false, true)
 	var nuevos := {"version": VERSION, "fecha": ahora, "escenarios": escenarios,
 		"sistemas": {"encargos": Encargos.a_diccionario(), "fauna_anomala": FaunaAnomala.a_diccionario()}}
+	if not nombre_protagonista.is_empty():nuevos["inicio"]=_datos_de_inicio()
+	return _escribir_partida(nuevos)
+
+
+func _datos_de_inicio() -> Dictionary:
+	return {"nombre":nombre_protagonista,"vision_completada":primera_vision_completada,
+		"clase":clase_inicial,"subclase":subclase_inicial}
+
+
+## Punto de recuperación ligero: no necesita construir el mundo para conservar la identidad.
+func guardar_inicio() -> bool:
+	if not NOMBRE.es_valido(nombre_protagonista):return _informar(false,"Elegí un nombre válido.")
+	var nuevos:=_datos.duplicate(true)
+	if nuevos.is_empty():
+		nuevos={"version":VERSION,"escenarios":{},"sistemas":{"encargos":Encargos.a_diccionario(),"fauna_anomala":FaunaAnomala.a_diccionario()}}
+	nuevos["fecha"]=Time.get_datetime_string_from_system(false,true)
+	nuevos["inicio"]=_datos_de_inicio()
+	return _escribir_partida(nuevos)
+
+
+func _escribir_partida(nuevos: Dictionary) -> bool:
 	var archivo := FileAccess.open(ruta + ".tmp", FileAccess.WRITE)
 	if archivo == null:
 		return _informar(false, "No se pudo abrir el archivo de guardado.")
@@ -90,7 +115,7 @@ func guardar() -> bool:
 	if DirAccess.rename_absolute(ruta + ".tmp", ruta) != OK:
 		return _informar(false, "No se pudo reemplazar la partida anterior.")
 	_datos = nuevos
-	fecha = ahora
+	fecha = str(nuevos["fecha"])
 	_bloqueado = false
 	_pendiente = false
 	_tiempo_desde_guardado = 0.0
@@ -111,6 +136,11 @@ func cargar() -> bool:
 	_pendiente = false
 	_tiempo_desde_guardado = 0.0
 	_datos = datos
+	var inicio: Dictionary=datos.get("inicio",{})
+	nombre_protagonista=str(inicio.get("nombre",""))
+	primera_vision_completada=bool(inicio.get("vision_completada",true))
+	if CatalogoDeClases.valida(str(inicio.get("clase","")),str(inicio.get("subclase",""))):
+		clase_inicial=str(inicio.clase);subclase_inicial=str(inicio.subclase)
 	var sistemas: Dictionary = datos["sistemas"]
 	Encargos.desde_diccionario(sistemas["encargos"])
 	FaunaAnomala.desde_diccionario(sistemas["fauna_anomala"])
@@ -147,6 +177,8 @@ func borrar() -> bool:
 func reiniciar_progreso() -> void:
 	clase_inicial = "Guerrero"
 	subclase_inicial = "especialista"
+	nombre_protagonista=""
+	primera_vision_completada=false
 	_restaurando = true
 	Encargos.desde_diccionario({})
 	FaunaAnomala.desde_diccionario({})
@@ -173,6 +205,12 @@ func _leer(archivo: String) -> Dictionary:
 	var sistemas: Variant = datos.get("sistemas")
 	if not sistemas is Dictionary or not sistemas.get("encargos") is Dictionary or not sistemas.get("fauna_anomala") is Dictionary:
 		return {}
+	if datos.has("inicio"):
+		var inicio: Variant=datos["inicio"]
+		if not inicio is Dictionary:return {}
+		if not inicio.get("nombre") is String or not NOMBRE.es_valido(inicio.nombre):return {}
+		if not inicio.get("vision_completada") is bool:return {}
+		if not CatalogoDeClases.valida(str(inicio.get("clase","")),str(inicio.get("subclase",""))):return {}
 	# Cada nodo recibe únicamente su diccionario de datos.
 	for registros: Variant in datos["escenarios"].values():
 		if not registros is Dictionary:
