@@ -1,7 +1,7 @@
 extends "res://mundo/nivel_de_prueba.gd"
 ## La revisión local adapta las posiciones históricas sin alterar inventario o encargos.
 const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const REVISION := 9
+const REVISION := 10
 const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
 const FAROS_REVISION_1: Array[Vector2] = [Vector2(-33,-123),Vector2(-48,-126),Vector2(-62,-137),Vector2(-63,-149),Vector2(-54,-154),Vector2(-44,-153),Vector2(-32,-150),Vector2(-20,-154),Vector2(-10,-160),Vector2(0,-161),Vector2(9,-161)]
 
@@ -82,6 +82,10 @@ func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 			if int(huida.get("fase",0))==2:
 				huida["punto"]=5
 				nuevos["IntrigaAlbor/AcusacionYHuida"]=huida
+		if version<10 and preload("res://mundo/albor/limites_de_albor.tres").dentro_de_vista_cerrada(p,$Albor.distribucion):
+			# Recupera solamente guardados dentro de la maqueta exterior, nunca casas del recinto.
+			var salida: Vector3=$Albor.distribuir(Vector3(-40,0,-135))+Vector3.LEFT*4
+			p=Vector2(salida.x,salida.z)
 		if p!=original:
 			var region := Suelo.region_en($Jugador,Vector3(p.x,1.25,p.y))
 			var piso := region.get_node_or_null("Terreno") as Terreno if region else terreno
