@@ -1,0 +1,58 @@
+{
+  "estado": "pendiente de permiso para preparación pesada y revisión gráfica",
+  "fuentes": [
+    {
+      "id": "portavoz",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Animaciones protagonista portavoz klaimyr.zip",
+      "sha256": "34ef88bbe0cb2b3827eaf4ba74b5b60132858df7b2c1d359f600bde146ce19bc",
+      "geometrias": [
+        {
+          "nombre": "output_unwrapped::Geometry",
+          "vertices": 9918,
+          "poligonos": 9920
+        }
+      ],
+      "acciones": [
+        "Regular_Jump::AnimStack"
+      ]
+    },
+    {
+      "id": "roca_1",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Roca costera 1.zip",
+      "sha256": "67b201eb4e2e809f5f44c886bc14b234b33b1c66c95de37a5dac4d0cb4ca895d",
+      "geometrias": [
+        {
+          "nombre": "Mesh_0::Geometry",
+          "vertices": 1110000,
+          "poligonos": 2220000
+        }
+      ],
+      "acciones": []
+    },
+    {
+      "id": "roca_2",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Roca costera 2.zip",
+      "sha256": "173b50cac22c4c07040da8b557a7e58a90ea68705074cb62d37ec81cab24e373",
+      "geometrias": [
+        {
+          "nombre": "Mesh_0::Geometry",
+          "vertices": 1144227,
+          "poligonos": 2288450
+        }
+      ],
+      "acciones": []
+    }
+  ],
+  "rocas": {
+    "triangulos_objetivo_por_modelo": 15000,
+    "texturas_maximas": 2048,
+    "largo_maximo_metros": 2.8,
+    "colision": "simple e independiente de la malla visual"
+  },
+  "portavoz": {
+    "accion": "Regular_Jump",
+    "conservar": "malla, materiales, armadura, manos y locomoción actuales",
+    "salida": "biblioteca adicional de salto, no un protagonista sustituto"
+  },
+  "kharzun": "fuera de este pase"
+}

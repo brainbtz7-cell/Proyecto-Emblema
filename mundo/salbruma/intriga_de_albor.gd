@@ -497,8 +497,12 @@ func _material(color: Color) -> ShaderMaterial:
 
 
 func _suelo(sitio: Vector2) -> Vector3:
-	var referencia: Node3D=_mundo.get_node("Albor").get("_terreno")
-	var altura: float=(referencia.altura_en(sitio.x,sitio.y) if referencia!=null else preload("res://mundo/albor/perfil_del_suelo.gd").calcular(_terreno,sitio.x,sitio.y))+.05
+	var dentro_del_pueblo:=Rect2(-42,-165,76,46).has_point(sitio)
+	var altura: float=_terreno.altura_en(sitio.x,sitio.y)+.05
+	# El cayo conserva coordenadas continentales; solo Albor separa sus solares.
+	if dentro_del_pueblo:
+		var referencia: Node3D=_mundo.get_node("Albor").get("_terreno")
+		altura=(referencia.altura_en(sitio.x,sitio.y) if referencia!=null else preload("res://mundo/albor/perfil_del_suelo.gd").calcular(_terreno,sitio.x,sitio.y))+.05
 	if absf(sitio.x-patio.x)<MEDIO_PATIO.x and absf(sitio.y-patio.y)<MEDIO_PATIO.y:
 		altura=preload("res://mundo/albor/perfil_del_suelo.gd").calcular(_terreno,patio.x,patio.y)+_mundo.get_node("Albor").distribucion.elevacion_civica+.05
 	return _posicion_de_albor(Vector3(sitio.x,altura,sitio.y))

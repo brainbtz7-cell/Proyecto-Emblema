@@ -2,12 +2,13 @@ extends Node3D
 ## Acceso propio al camino montañoso: conserva los requisitos y viajes de Albor.
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 const ROCA := preload("res://mundo/junco_muestra/modelos/Roca.glb")
+const LIMITES=preload("res://mundo/albor/limites_de_albor.tres")
 const CADENA := preload("res://encargos/cadenas/puerto_albor.tres")
 ## Extremo del sendero en las coordenadas de diseño del pueblo.
 @export var extremo := Vector2(-11,-187)
 ## Altura final y ancho del sendero, independientes de las casas.
 @export var altura_final := 3.5
-@export var ancho := 7.0
+@export var ancho: float=LIMITES.ancho_ramal
 var guardia: Node3D
 var bloqueo: StaticBody3D
 var valla: MeshInstance3D
@@ -51,10 +52,10 @@ func _ready() -> void:
 			add_child(roca)
 		var cierre := StaticBody3D.new()
 		cierre.add_to_group("sin_superficie_de_apoyo")
-		cierre.position=albor.to_local(inicio.lerp(final,.5))+Vector3(lado*(ancho*.5+.7),4,0)
+		cierre.position=albor.to_local(inicio.lerp(final,.5))+Vector3(lado*(ancho*.5+LIMITES.separacion_lateral),4,0)
 		var solido := CollisionShape3D.new()
 		var pared := BoxShape3D.new()
-		pared.size=Vector3(1,12,largo+3)
+		pared.size=Vector3(LIMITES.grosor_lateral,14,largo+3)
 		solido.shape=pared
 		cierre.add_child(solido)
 		add_child(cierre)
@@ -66,10 +67,12 @@ func _ready() -> void:
 			p.x=inicio.x+(-1 if p.x<inicio.x else 1)*(ancho*.5+4)
 			planta.global_position=p
 	var paso: Node3D=albor.get_node("SalidaAPraderas")
+	LIMITES.ajustar_transicion(paso,ancho+2)
 	paso.position=albor.to_local(punto_en(extremo.y))
 	albor.get_node("EntradaDesdePraderas").position=albor.to_local(punto_en(extremo.y+5))+Vector3.UP*.18
 	var mundo := albor.get_parent()
 	var entrada: Node3D=mundo.get_node("EntradaAAlborDesdePraderas")
+	LIMITES.ajustar_transicion(entrada,6.0)
 	entrada.position=Vector3(-56,nativo.altura_en(-56,-166),-166)
 	mundo.get_node("RetornoDeAlborAPraderas").position=Vector3(-62,nativo.altura_en(-62,-166)+.18,-166)
 	guardia=preload("res://personajes/aldeano.tscn").instantiate()

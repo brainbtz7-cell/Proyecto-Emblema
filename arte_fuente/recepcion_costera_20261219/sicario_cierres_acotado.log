@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ALBOR_CIERRES: sicario usa altura continental exacta del cayo = true
+ALBOR_CIERRES: el caso detecta la diferencia con el suelo separado de Albor = true
+ALBOR_CIERRES: los vecinos del pueblo conservan su suelo y recinto = true
+ALBOR_CIERRES: no aparece antes de examinar el cuerpo = true
+ALBOR_CIERRES: el evento real de examinar crea al sicario = true
+ALBOR_CIERRES: su hogar queda sobre el cayo desde ready = true
+ALBOR_CIERRES: interacción conectada al diálogo y combate existentes = true
+ALBOR_CIERRES: repetir la actualización no duplica el encuentro = true
+ALBOR_CIERRES: continuar tras examinar restaura el encuentro en el apoyo correcto = true
+ALBOR_CIERRES: victoria guardada no repite el premio ni el rival = true
+ALBOR_CIERRES: el vano norte queda dentro de las paredes, sin rendijas laterales = true
+ALBOR_CIERRES: física cierra la unión lateral norte: -14.2534479141235 = true
+ALBOR_CIERRES: física cierra la unión lateral norte: -7.74655160903931 = true
+ALBOR_CIERRES: el camino norte visitable conserva su paso central = true
+ALBOR_CIERRES: la vista exterior bloquea el hueco norte sin transición = true
+ALBOR_CIERRES: el muelle real conserva su acceso = true
+ALBOR_CIERRES: la maqueta exterior cierra la entrada falsa por el muelle = true
+ALBOR_CIERRES: transición cubre laterales, salto y nado: 6.0 = true
+ALBOR_CIERRES: bloqueo y disparador comparten altura: 6.0 = true
+ALBOR_CIERRES: transición cubre laterales, salto y nado: 9.0 = true
+ALBOR_CIERRES: bloqueo y disparador comparten altura: 9.0 = true
+ALBOR_CIERRES: se identifica un guardado atrapado en la maqueta = true
+ALBOR_CIERRES: la recuperación excluye la ciudad real y el cayo = true
+ALBOR_CIERRES: compila el enlace real: res://mundo/albor/albor.gd = true
+ALBOR_CIERRES: compila el enlace real: res://mundo/albor/salida_a_praderas.gd = true
+ALBOR_CIERRES: compila el enlace real: res://mundo/salbruma/salbruma.gd = true
+SICARIO_CIERRES_FINAL controles=26 fallos=0

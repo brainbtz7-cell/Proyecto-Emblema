@@ -316,7 +316,7 @@ func _trasladar_recinto() -> void:
 	acceso._forma_cerco.position.y=4
 	acceso._actualizar()
 	var salida_sendero:=montaje.paso(self,"SalidaAlSendero",distribuir(Vector3(-40,_terreno.altura_en(-40,-135),-135)),PI/2,retorno,"Sendero de los Faros")
-	(salida_sendero._limite.get_child(0).shape as BoxShape3D).size.x=6.0
+	preload("res://mundo/albor/limites_de_albor.tres").ajustar_transicion(salida_sendero,6.0)
 	var llegada_norte := montaje.entrada(self,"EntradaDesdePraderas",distribuir(Vector3(-11,_terreno.altura_en(-11,-158)+.15,-158)))
 	var retorno_norte := montaje.entrada(mundo,"RetornoDeAlborAPraderas",Vector3(-48,_terreno.altura_en(-48,-160)+.15,-160))
 	var salida_norte := montaje.paso(self,"SalidaAPraderas",distribuir(Vector3(-11,_terreno.altura_en(-11,-161),-161)),0,retorno_norte,"Praderas de Piedra")
@@ -444,6 +444,10 @@ func _bordes_del_recinto() -> void:
 		var copia:=MeshInstance3D.new();copia.mesh=original.mesh;copia.material_override=original.material_override
 		for i in original.mesh.get_surface_count():copia.set_surface_override_material(i,original.get_surface_override_material(i))
 		exterior.add_child(copia);copia.global_transform=original.global_transform;copia.global_position-=desplazamiento
+	var sellos:=preload("res://mundo/albor/limite_del_sendero.gd").new()
+	sellos.name="SellosDeLaVistaExterior";sellos.albor=self;sellos.solo_sellos_exteriores=true
+	exterior.add_child(sellos)
 	var punto: Vector3=distribuir(Vector3(-40,0,-135))
+	preload("res://mundo/albor/limites_de_albor.tres").ajustar_transicion(acceso,6.0)
 	acceso.position=Vector3(punto.x-.6,get_parent().get_node("Terreno").altura_en(punto.x-.6,punto.z),punto.z)
 	get_parent().get_node("RetornoDeAlbor").position=Vector3(punto.x-4,get_parent().get_node("Terreno").altura_en(punto.x-4,punto.z)+.15,punto.z)

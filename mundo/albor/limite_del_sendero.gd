@@ -1,16 +1,24 @@
 extends Node3D
 ## Cerco de todo el perímetro, con aberturas solo para Sendero, Praderas y muelle.
 var albor: Node3D
+## La maqueta exterior solo deja abierto el acceso que tiene transición real.
+var solo_sellos_exteriores:=false
+const LIMITES=preload("res://mundo/albor/limites_de_albor.tres")
 ## Alineación del acceso oeste y paso libre, en metros de juego.
 @export var x:=-40.0
 @export var centro:=-135.0
 @export var ancho:=5.0
 func _ready() -> void:
+	var norte:=LIMITES.abertura_norte(albor.distribucion)
+	if solo_sellos_exteriores:
+		_segmento(Vector2(norte.x,-169),Vector2(norte.y,-169))
+		_segmento(Vector2(21,-147),Vector2(21,-138))
+		return
 	var mitad: float=ancho/(2*albor.distribucion.separacion.y)
 	_segmento(Vector2(x,-169),Vector2(x,centro-mitad))
 	_segmento(Vector2(x,centro+mitad),Vector2(x,-117))
-	_segmento(Vector2(x,-169),Vector2(-15.8,-169))
-	_segmento(Vector2(-6.2,-169),Vector2(21,-169))
+	_segmento(Vector2(x,-169),Vector2(norte.x,-169))
+	_segmento(Vector2(norte.y,-169),Vector2(21,-169))
 	_segmento(Vector2(21,-169),Vector2(21,-147))
 	_segmento(Vector2(21,-138),Vector2(21,-125))
 	_segmento(Vector2(x,-117),Vector2(0,-117))
