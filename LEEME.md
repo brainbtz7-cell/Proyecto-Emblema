@@ -1,5 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Primera visión de La Voz · nombre y título reducido:** primera visión aprobada incorporada tras el negro del menú, sin título ni HUD, con cueva/atmósfera existentes y nombre persistente. Compatible con partidas anteriores; puntos de recuperación y autoguardado de 120 s conservados. Logo aproximadamente 18 % menor. **154 controles aprobados y diez capturas revisadas** en copia aislada. [Guía, pruebas y galería](PRIMERA_VISION_LA_VOZ_20261218.md). **Kharzun pendiente** por pedido del creador; cierre con acceso provisional explícito a Salbruma. Sin créditos, cambios a la partida habitual ni publicación remota. **Qué es provisional:** tiempos ajustables y enlace final a Salbruma hasta construir Kharzun; no se da ese prólogo por ocurrido.
+
+
 **EMBLEMA · título aprobado y propuesta del primer llamado · 18/12/2026:** PNG metálico reemplaza Salvation; oro atenuado, proporción conservada y rocas por delante, sin aclarar el fondo. Selector compacto sin superposición. **180 controles y diez capturas aprobados** en copia aislada con perfiles temporales. [Integración y galería](EMBLEMA_TITULO_20261218.md). [Propuesta narrativa basada en Maestro v66](PROPUESTA_APERTURA_LA_VOZ_20261218.md), todavía sin implementar: primera visión, nombre y continuidad hacia el origen Klaimyr. Partida, aventura y fundidos conservados; sin créditos ni publicación remota.
 
 
