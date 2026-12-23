@@ -21,7 +21,7 @@ Ajustes en el Inspector: `jugador/perfil_animaciones_meshy.gd`, biblioteca, fase
 
 Reducción conjunta del 99,33 % en triángulos; texturas PBR de hasta 2K y normales sin compresión JPEG. Pivote apoyado y pequeña penetración ajustable para evitar que floten. El casco físico se prepara una sola vez, sin escanear la malla al cargar el mundo.
 
-Escenas recolocables: `mundo/costa/modelos/roca_costera_1.tscn` y `roca_costera_2.tscn`. Variante, tamaño, hundimiento y colisión editables. El catálogo comparte modelos/materiales. Se reemplazan 13 ubicaciones existentes: siete en Bajíos, dos junto al Cayo y cuatro en el borde de Albor. No aumenta la densidad de obstáculos; los cierres técnicos de Albor se conservan y sus rocas nuevas son decorativas.
+Escenas recolocables: `mundo/costa/modelos/roca_costera_1.tscn` y `roca_costera_2.tscn`. Variante, tamaño, hundimiento y colisión editables. El catálogo comparte modelos/materiales. Antes de cargar registra únicamente los seis identificadores de sus texturas si aún no están en la caché del motor; así se pueden trasladar importaciones puntuales sin avisos de UID ni una importación global. La comprobación final en la carpeta jugable no presenta avisos de recursos. Se reemplazan 13 ubicaciones existentes: siete en Bajíos, dos junto al Cayo y cuatro en el borde de Albor. No aumenta la densidad de obstáculos; los cierres técnicos de Albor se conservan y sus rocas nuevas son decorativas.
 
 ## Comprobaciones y evidencia
 
