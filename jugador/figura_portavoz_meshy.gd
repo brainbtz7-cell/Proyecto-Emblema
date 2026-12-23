@@ -8,6 +8,9 @@ var _clip_forzado: StringName = &""
 var _velocidad_clip := 1.0
 var _brazos_del_clip := false
 var _en_suelo := true
+var _salto_visual:=preload("res://jugador/salto_visual_meshy.gd").new()
+var _salto_del_clip:=false
+var _velocidad_vertical:=0.0
 var _portado := 0.0
 var _bases_portado: Dictionary[String,Basis] = {}
 var _polos_portado: Dictionary[String,Vector3] = {}
@@ -46,10 +49,14 @@ func _ready() -> void:
 		var biblioteca := animador.get_animation_library(nombre).duplicate(true) as AnimationLibrary
 		animador.remove_animation_library(nombre)
 		animador.add_animation_library(nombre,biblioteca)
+	if perfil.biblioteca_salto!=null:
+		for nombre in perfil.biblioteca_salto.get_animation_list():
+			animador.get_animation_library(&"").add_animation(nombre,perfil.biblioteca_salto.get_animation(nombre).duplicate(true))
 	for nombre in animador.get_animation_list():
 		var animacion := animador.get_animation(nombre)
 		animacion.loop_mode = Animation.LOOP_LINEAR if nombre in [perfil.reposo,perfil.caminar,perfil.correr] else Animation.LOOP_NONE
 		_normalizar_avance(animacion)
+	if animador.has_animation(perfil.salto):_salto_visual.quitar_altura_del_clip(animador.get_animation(perfil.salto),esqueleto)
 	_crear_reposo_neutro()
 	_reproducir(perfil.reposo,1.0,0.0)
 	animador.advance(0)
@@ -145,6 +152,7 @@ func _rotaciones_de_reposo() -> Dictionary[int,Quaternion]:
 
 func animar(delta: float,velocidad: Vector3,velocidad_maxima: float,en_el_suelo: bool,direccion: Vector3,carrera := 0.0) -> void:
 	_en_suelo = en_el_suelo
+	_velocidad_vertical=velocidad.y
 	super.animar(delta,velocidad,velocidad_maxima,en_el_suelo,direccion,carrera)
 
 func _reproducir(nombre: StringName,ritmo: float,mezcla := -1.0) -> void:
@@ -196,8 +204,15 @@ func _process(delta: float) -> void:
 		_avance_de_la_vuelta = minf(1,_avance_de_la_vuelta+delta/duracion_de_la_vuelta)
 		_giro.rotation.y = TAU*ease(_avance_de_la_vuelta,.4)
 	else:_giro.rotation.y = 0
+	_salto_del_clip=false
 	if _clip_forzado.is_empty():
-		if nadando or not _en_suelo:
+		if animador.has_animation(perfil.salto):_salto_del_clip=_salto_visual.actualizar(delta,_velocidad_vertical,_en_suelo,nadando,perfil)
+		if _salto_del_clip:
+			_estado_locomocion="reposo"
+			# El reloj lo gobierna la física: una mezcla con tiempo detenido no termina nunca.
+			_reproducir(perfil.salto,0.0,0.0)
+			animador.seek(_salto_visual.fase*animador.get_animation(perfil.salto).length,true)
+		elif nadando or not _en_suelo:
 			_estado_locomocion = "reposo"
 			_reproducir(perfil.caminar,0.0)
 			animador.seek(0.0,true)
@@ -212,7 +227,7 @@ func _process(delta: float) -> void:
 	if _brazos_del_clip:
 		_capturar_mano_del_clip()
 		if _corte_hacha_en_curso:_actualizar_rumbo_hacha((esqueleto.global_basis*_mano_del_clip.basis.x).normalized(),delta)
-	if nadando or not _en_suelo:
+	if (nadando or not _en_suelo) and not _salto_del_clip:
 		for sufijo: String in ["Derecho","Izquierdo"]:
 			var lado := 1.0 if sufijo == "Derecho" else -1.0
 			_rotar("Muslo"+sufijo,Vector3.RIGHT,sin(_ritmo+lado)*.25 if nadando else -.18)
@@ -246,7 +261,7 @@ func _process(delta: float) -> void:
 		if arma != null:arma_desde_animacion(arma)
 	else:
 		for sufijo: String in ["Derecho","Izquierdo"]:
-			if arma == null and not nadando and _en_suelo:continue
+			if _salto_del_clip or (arma == null and not nadando and _en_suelo):continue
 			var brazo: Node3D = _brazo_derecho if sufijo == "Derecho" else _brazo_izquierdo
 			if arma == null or nadando:
 				var lado := 1.0 if sufijo == "Derecho" else -1.0
@@ -545,11 +560,16 @@ func animar_caida(segundos: float) -> void:
 
 func al_saltar() -> void:
 	_en_suelo = false
+	var actor:=get_parent() as CharacterBody3D
+	var inicial: float=actor.velocity.y if actor!=null else perfil.velocidades_salto_sin_controlador.x
+	var caida: float=2*actor.get("altura_de_salto")/maxf(.01,actor.get("tiempo_de_caida")) if actor!=null else perfil.velocidades_salto_sin_controlador.y
+	_salto_visual.iniciar(inicial,caida,perfil)
 
 func al_doble_salto() -> void:
-	_en_suelo = false
+	al_saltar()
 	_avance_de_la_vuelta = 0
 
 func al_aterrizar() -> void:
 	_en_suelo = true
+	_salto_visual.aterrizar(perfil)
 	Sonido.efecto(&"aterrizaje")

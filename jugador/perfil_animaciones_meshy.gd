@@ -38,6 +38,17 @@ extends Resource
 @export var caminar: StringName = &"Walking"
 @export var correr: StringName = &"Running"
 @export var muerte: StringName = &"Dead"
+## Acción recibida por separado: nunca sustituye el modelo ni los clips de locomoción.
+@export var biblioteca_salto: AnimationLibrary=preload("res://jugador/modelos/salto_recibido.res")
+@export var salto: StringName=&"Salto_meshy"
+## Fracciones medidas del clip: despegue, ápice y primer apoyo de aterrizaje.
+@export var fases_salto:=Vector3(.275,.44,.60)
+## Recuperación visual sobre el suelo, sin frenar los controles del personaje.
+@export_range(.08,.5,.01) var recuperacion_salto:=.22
+## Referencia visual cuando la figura se revisa sin controlador físico.
+@export var velocidades_salto_sin_controlador:=Vector2(8.33,10.0)
+## Velocidad máxima del cambio de pose; amortigua el recorte al soltar Saltar.
+@export_range(.5,6,.1) var respuesta_fase_salto:=2.5
 ## Velocidades de referencia para acompasar los pasos al controlador existente.
 @export var velocidad_de_marcha := 5.5
 @export var velocidad_de_carrera := 7.81

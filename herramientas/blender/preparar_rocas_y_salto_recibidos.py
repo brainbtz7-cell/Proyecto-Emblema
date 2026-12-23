@@ -51,9 +51,21 @@ for ficha in plan['fuentes']:
         bpy.ops.object.mode_set(mode='OBJECT');rig.name='EsqueletoMeshy'
         # Una malla mínima conserva el contenedor Skeleton3D al exportar; nunca reemplaza al personaje.
         malla=bpy.data.meshes.new('SoporteDeExportacion');malla.from_pydata([(0,0,0),(.001,0,0),(0,.001,0)],[],[(0,1,2)])
-        soporte=bpy.data.objects.new('SoporteDeExportacion',malla);bpy.context.collection.objects.link(soporte)
+        soporte=bpy.data.objects.new('SoporteDeExportacion',malla);bpy.context.collection.objects.link(soporte);soporte.parent=rig
         soporte.vertex_groups.new(name='Pelvis').add([0,1,2],1,'REPLACE');soporte.modifiers.new('Rig','ARMATURE').object=rig
         destino=trabajo/'salto_meshy.glb'
+        duracion_fuente=json.loads((raiz/'arte_fuente/recepcion_costera_20261219/portavoz_inspeccion.json').read_text(encoding='utf-8'))['animaciones'][0]['duracion_segundos']
+        for accion in bpy.data.actions:
+            primero,ultimo=accion.frame_range
+            factor=duracion_fuente*60/max(.001,ultimo-primero)
+            for capa in accion.layers:
+                for franja in capa.strips:
+                    for canal in franja.channelbags:
+                        for curva in canal.fcurves:
+                            for punto in curva.keyframe_points:
+                                punto.co.x=primero+(punto.co.x-primero)*factor
+                                punto.handle_left.x=primero+(punto.handle_left.x-primero)*factor
+                                punto.handle_right.x=primero+(punto.handle_right.x-primero)*factor
         bpy.context.scene.render.fps=60
         bpy.ops.export_scene.gltf(filepath=str(destino),export_format='GLB',export_animation_mode='ACTIONS',export_frame_range=False,export_def_bones=False,export_cameras=False,export_lights=False)
         informes.append({'id':ficha['id'],'salida':str(destino),'huesos':list(nombres.values()),'acciones':[a.name for a in bpy.data.actions]})

@@ -1,5 +1,5 @@
 {
-  "estado": "pendiente de permiso para preparación pesada y revisión gráfica",
+  "estado": "preparado, verificado e incorporado al juego principal",
   "fuentes": [
     {
       "id": "portavoz",
@@ -47,12 +47,36 @@
     "triangulos_objetivo_por_modelo": 15000,
     "texturas_maximas": 2048,
     "largo_maximo_metros": 2.8,
-    "colision": "simple e independiente de la malla visual"
+    "colision": "simple e independiente de la malla visual",
+    "triangulos_reales_por_modelo": [
+      15000,
+      15000
+    ],
+    "puntos_colision_por_modelo": [
+      25,
+      26
+    ],
+    "ubicaciones_reemplazadas": 13,
+    "texturas_maximas_reales": 2048
   },
   "portavoz": {
     "accion": "Regular_Jump",
     "conservar": "malla, materiales, armadura, manos y locomoción actuales",
-    "salida": "biblioteca adicional de salto, no un protagonista sustituto"
+    "salida": "biblioteca adicional de salto, no un protagonista sustituto",
+    "biblioteca": "res://jugador/modelos/salto_recibido.res",
+    "duracion_en_motor": 1.883333333333,
+    "pistas": 105,
+    "sincronizacion": "velocidad vertical física; mezcla sin reloj detenida retirada"
   },
-  "kharzun": "fuera de este pase"
+  "kharzun": "fuera de este pase",
+  "verificacion": {
+    "sin_ventanas": 75,
+    "mundo_grafico": 43,
+    "incluye_capturas": true,
+    "capturas_principales": 13,
+    "fotogramas_secuencia": 21,
+    "galeria": "arte_fuente/salto_rocas_costas_20261219/galeria.html",
+    "perfil_habitual": "intacto",
+    "carpeta_jugable": "arranque limpio y 25 controles específicos aprobados tras incorporar los recursos preparados"
+  }
 }

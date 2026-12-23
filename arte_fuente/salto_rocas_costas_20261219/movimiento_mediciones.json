@@ -1,0 +1,170 @@
+[
+	{
+		"altura": 1.8805114030838,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.275000005960464,
+		"fotograma": 1,
+		"velocidad_y": 8.33333301544189
+	},
+	{
+		"altura": 2.62948250770569,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.323888780129399,
+		"fotograma": 2,
+		"velocidad_y": 5.86419486999512
+	},
+	{
+		"altura": 2.90520262718201,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.348333209700056,
+		"fotograma": 3,
+		"velocidad_y": 4.62962532043457
+	},
+	{
+		"altura": 3.11507892608643,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.372777639270714,
+		"fotograma": 4,
+		"velocidad_y": 3.39505672454834
+	},
+	{
+		"altura": 3.25911164283752,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.397222068841371,
+		"fotograma": 5,
+		"velocidad_y": 2.16048908233643
+	},
+	{
+		"altura": 3.3373007774353,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.421666498412028,
+		"fotograma": 6,
+		"velocidad_y": 0.925921380519867
+	},
+	{
+		"altura": 3.09939885139465,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.503999947071065,
+		"fotograma": 7,
+		"velocidad_y": -4.00000524520874
+	},
+	{
+		"altura": 2.8327317237854,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.532444814099264,
+		"fotograma": 8,
+		"velocidad_y": -5.77778387069702
+	},
+	{
+		"altura": 2.47125005722046,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.56088910892278,
+		"fotograma": 9,
+		"velocidad_y": -7.5555624961853
+	},
+	{
+		"altura": 2.01495337486267,
+		"clip": "Salto_meshy",
+		"en_suelo": false,
+		"fase": 0.589333396116899,
+		"fotograma": 10,
+		"velocidad_y": -9.33334064483643
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Salto_meshy",
+		"en_suelo": true,
+		"fase": 0.697620624083822,
+		"fotograma": 11,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Salto_meshy",
+		"en_suelo": true,
+		"fase": 0.798660860485597,
+		"fotograma": 12,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Salto_meshy",
+		"en_suelo": true,
+		"fase": 0.900476854416891,
+		"fotograma": 13,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Salto_meshy",
+		"en_suelo": true,
+		"fase": 0.991275636883649,
+		"fotograma": 14,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Salto_meshy",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 15,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Reposo_neutro",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 16,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Reposo_neutro",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 17,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Reposo_neutro",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 18,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Reposo_neutro",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 19,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Reposo_neutro",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 20,
+		"velocidad_y": 0.0
+	},
+	{
+		"altura": 1.74200177192688,
+		"clip": "Reposo_neutro",
+		"en_suelo": true,
+		"fase": 1.0,
+		"fotograma": 21,
+		"velocidad_y": 0.0
+	}
+]

@@ -427,7 +427,9 @@ func _bordes_del_recinto() -> void:
 			var z: float=-173 if lado==-1 else -113
 			var alto: float=_terreno.altura_en(x,z)
 			if alto<.1:continue
-			var nodo: Node3D=(preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate()
+			var nodo: Node3D
+			if i%3==0:nodo=preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(Vector3(2.0,1.25,1.8),i%2,false)
+			else:nodo=(preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate()
 			nodo.position=distribuir(Vector3(x,alto-.08,z));nodo.scale=Vector3(1.0,1.1,.85);nodo.rotation.y=i*.73
 			borde.add_child(nodo)
 	var limite:=preload("res://mundo/albor/limite_del_sendero.gd").new()

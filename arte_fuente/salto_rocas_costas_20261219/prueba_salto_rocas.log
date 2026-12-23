@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SALTO_ROCAS: controlador real apoyado antes del salto = true
+SALTO_ROCAS: biblioteca adicional presente en el protagonista = true
+SALTO_ROCAS: esqueleto, cola y ajustes de manos conservados = true
+SALTO_ROCAS: duración preservada y canales constantes completos = true
+SALTO_ROCAS: la raíz visual no suma otra parábola a la física = true
+SALTO_ROCAS: cada figura usa su propia copia de la acción = true
+SALTO_ROCAS: rodillas cambian su pose real durante el salto: 2.30521249771118 = true
+SALTO_ROCAS: brazos participan del clip, sin quedar congelados: 1.23739051818848 = true
+SALTO_ROCAS: el clip acompaña subida y caída reales = true
+SALTO_ROCAS: altura física habitual sin duplicación: 1.57110953330994 = true
+SALTO_ROCAS: pies próximos al apoyo durante aterrizaje: -0.0301102232188 = true
+SALTO_ROCAS: todas las articulaciones mantienen rotaciones válidas = true
+SALTO_ROCAS: recuperación vuelve al reposo sin bloquear movimiento = true
+SALTO_ROCAS: armas permanecen ocultas durante y después del salto = true
+SALTO_ROCAS: caminar y detenerse siguen funcionando tras aterrizar = true
+SALTO_ROCAS: doble salto reinicia la presentación conservando el controlador = true
+SALTO_ROCAS: el nado conserva su presentación previa = true
+SALTO_ROCAS: presupuesto de triángulos de roca 1: 15000 = true
+SALTO_ROCAS: materiales PBR y normales a 2K: 1 = true
+SALTO_ROCAS: colisión simple preparada: 1 = true
+SALTO_ROCAS: roca apoya físicamente y no es una decoración atravesable: 1 = true
+SALTO_ROCAS: presupuesto de triángulos de roca 2: 15000 = true
+SALTO_ROCAS: materiales PBR y normales a 2K: 2 = true
+SALTO_ROCAS: colisión simple preparada: 2 = true
+SALTO_ROCAS: roca apoya físicamente y no es una decoración atravesable: 2 = true
+SALTO_ROCAS_FINAL controles=25 fallos=0

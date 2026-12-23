@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SALTO_ROCAS: controlador real apoyado antes del salto = true
+SALTO_ROCAS: biblioteca adicional presente en el protagonista = true
+SALTO_ROCAS: esqueleto, cola y ajustes de manos conservados = true
+SALTO_ROCAS: duración preservada y canales constantes completos = true
+SALTO_ROCAS: la raíz visual no suma otra parábola a la física = true
+SALTO_ROCAS: cada figura usa su propia copia de la acción = true
+SALTO_ROCAS: rodillas cambian su pose real durante el salto: 2.30521249771118 = true
+SALTO_ROCAS: brazos participan del clip, sin quedar congelados: 1.23739051818848 = true
+SALTO_ROCAS: el clip acompaña subida y caída reales = true
+SALTO_ROCAS: altura física habitual sin duplicación: 1.57110953330994 = true
+SALTO_ROCAS: pies próximos al apoyo durante aterrizaje: -0.030129192397 = true
+SALTO_ROCAS: todas las articulaciones mantienen rotaciones válidas = true
+SALTO_ROCAS: recuperación vuelve al reposo sin bloquear movimiento = true
+SALTO_ROCAS: armas permanecen ocultas durante y después del salto = true
+SALTO_ROCAS: caminar y detenerse siguen funcionando tras aterrizar = true
+SALTO_ROCAS: doble salto reinicia la presentación conservando el controlador = true
+SALTO_ROCAS: el nado conserva su presentación previa = true
+SALTO_ROCAS: presupuesto de triángulos de roca 1: 15000 = true
+SALTO_ROCAS: materiales PBR y normales a 2K: 1 = true
+SALTO_ROCAS: colisión simple preparada: 1 = true
+SALTO_ROCAS: roca apoya físicamente y no es una decoración atravesable: 1 = true
+SALTO_ROCAS: presupuesto de triángulos de roca 2: 15000 = true
+SALTO_ROCAS: materiales PBR y normales a 2K: 2 = true
+SALTO_ROCAS: colisión simple preparada: 2 = true
+SALTO_ROCAS: roca apoya físicamente y no es una decoración atravesable: 2 = true
+SALTO_ROCAS_FINAL controles=25 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+WARNING: 'res://mundo/costa/modelos/roca_costera_1.glb': In external resource #0, invalid UID: 'uid://bd2i4e6t2ggq3' - using text path instead: 'res://mundo/costa/modelos/roca_costera_1_Image_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] correr (res://herramientas/prueba_salto_y_rocas_recibidos.gd:75)
+       [1] cuadros (res://herramientas/prueba_salto_y_rocas_recibidos.gd:13)
+WARNING: 'res://mundo/costa/modelos/roca_costera_1.glb': In external resource #1, invalid UID: 'uid://cqoy4dnn4o7bf' - using text path instead: 'res://mundo/costa/modelos/roca_costera_1_texture_0_metallic-texture_0_roughness.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] correr (res://herramientas/prueba_salto_y_rocas_recibidos.gd:75)
+       [1] cuadros (res://herramientas/prueba_salto_y_rocas_recibidos.gd:13)
+WARNING: 'res://mundo/costa/modelos/roca_costera_1.glb': In external resource #2, invalid UID: 'uid://btpic7ttwju6n' - using text path instead: 'res://mundo/costa/modelos/roca_costera_1_Image_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] correr (res://herramientas/prueba_salto_y_rocas_recibidos.gd:75)
+       [1] cuadros (res://herramientas/prueba_salto_y_rocas_recibidos.gd:13)
+WARNING: 'res://mundo/costa/modelos/roca_costera_2.glb': In external resource #0, invalid UID: 'uid://4kmkbpq4sv5i' - using text path instead: 'res://mundo/costa/modelos/roca_costera_2_Image_0.jpg'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] correr (res://herramientas/prueba_salto_y_rocas_recibidos.gd:75)
+       [1] cuadros (res://herramientas/prueba_salto_y_rocas_recibidos.gd:13)
+WARNING: 'res://mundo/costa/modelos/roca_costera_2.glb': In external resource #1, invalid UID: 'uid://dmappwep5ex8c' - using text path instead: 'res://mundo/costa/modelos/roca_costera_2_texture_0_metallic-texture_0_roughness.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] correr (res://herramientas/prueba_salto_y_rocas_recibidos.gd:75)
+       [1] cuadros (res://herramientas/prueba_salto_y_rocas_recibidos.gd:13)
+WARNING: 'res://mundo/costa/modelos/roca_costera_2.glb': In external resource #2, invalid UID: 'uid://caxe16cbyojt1' - using text path instead: 'res://mundo/costa/modelos/roca_costera_2_Image_2.png'.
+   at: open (core/io/resource_format_binary.cpp:1025)
+   GDScript backtrace (most recent call first):
+       [0] correr (res://herramientas/prueba_salto_y_rocas_recibidos.gd:75)
+       [1] cuadros (res://herramientas/prueba_salto_y_rocas_recibidos.gd:13)

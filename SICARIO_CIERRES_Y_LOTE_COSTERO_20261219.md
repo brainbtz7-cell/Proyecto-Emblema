@@ -1,5 +1,7 @@
 # Sicario, cierres de Albor y lote recibido
 
+**Actualización posterior:** salto y rocas preparados y revisados en el mundo; [resultado actual](SALTO_Y_ROCAS_COSTERAS_20261219.md). El permiso gráfico/pesado fue concedido y la revisión del sicario/cierres se completó.
+
 ## Correcciones jugables
 
 El cálculo de apoyo de `IntrigaAlbor` consultaba la referencia de Albor incluso para sitios continentales. Esa referencia redistribuye X/Z para separar los solares del pueblo; aplicada al cayo obtiene la altura de otro punto. El sicario podía nacer bajo el suelo y caer, aunque el encargo hubiera contado correctamente la inspección del cuerpo. Ahora solo los sitios del pueblo usan esa referencia; cuerpo, nota y sicario del cayo consultan sus coordenadas continentales reales. Se conservan modelo, estadísticas, diálogo, combate y claves de misión. El hogar del rival queda establecido en la posición correcta antes de su `_ready`.
