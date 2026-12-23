@@ -1,6 +1,9 @@
 extends Node3D
 ## Primer bloque del origen, construido solo en la copia aislada.
 @export var ajustes: Resource = preload("res://mundo/kharzun/ajustes_kharzun.tres")
+## Encuentro y textos editables; Antico todavía usa una figura provisional.
+@export var ajustes_antico: Resource = preload("res://mundo/kharzun/ajustes_antico.tres")
+var encuentro_antico: Node
 const CONSTRUCCION = preload("res://mundo/kharzun/construccion_kharzun.gd")
 const PUESTO = preload("res://mundo/kharzun/puesto_kharzun.gd")
 var jugador: Jugador
@@ -33,7 +36,7 @@ func _ready() -> void:
 	set_meta("pueblo_unificado",true);set_meta("color_plano",Color("9e825e"))
 	var piezas := CONSTRUCCION.construir(self);interior=piezas.interior
 	habitacion=preload("res://mundo/kharzun/habitacion_del_protagonista.gd").construir(self,piezas.materiales)
-	estado=preload("res://mundo/kharzun/estado_bloque.gd").new();estado.name="ProgresoDelOrigen";add_child(estado)
+	estado=preload("res://mundo/kharzun/estado_bloque.gd").new();estado.ajustes_antico=ajustes_antico;estado.name="ProgresoDelOrigen";add_child(estado)
 	_ambientes()
 	jugador=preload("res://jugador/jugador.tscn").instantiate()
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
@@ -50,12 +53,17 @@ func _ready() -> void:
 	_crear_viaje(Vector3(-72,0,12.6),ajustes.aparicion_habitacion,"Entrar en tu habitación")
 	_crear_sedimento()
 	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new();ambiente_sumergido.ajustes=ajustes;add_child(ambiente_sumergido)
+	_crear_encuentro_antico()
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")
 	jugador.camara.distancia=ajustes.distancia_camara_exterior;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior;jugador.camara.brazo.rotation.x=deg_to_rad(ajustes.inclinacion_camara_exterior)
 	_actualizar();preparados=true
 	_registrar_ambientes.call_deferred()
+
+func _crear_encuentro_antico() -> void:
+	encuentro_antico=preload("res://mundo/kharzun/encuentro_antico.gd").new()
+	encuentro_antico.name="EncuentroConAntico";encuentro_antico.ciudad=self;add_child(encuentro_antico)
 
 func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
 	var npc:=PUESTO.new();npc.name=titulo.validate_node_name();npc.titulo=titulo;npc.position=p;npc.accion=accion;add_child(npc);return npc
@@ -137,7 +145,8 @@ func _crear_hud() -> void:
 func _actualizar() -> void:
 	if not is_instance_valid(_objetivo):return
 	var materiales:=int(estado.origen.hitos.has("duelo_0"))+int(estado.origen.hitos.has("duelo_1"))
-	_objetivo.text="Kharzun · Prueba de ingreso\n"+estado.objetivo()
+	var titulo: String="Kharzun · "+ajustes_antico.titulo_encargo if estado.origen.paso in ["mision_antico","cueva"] else "Kharzun · Prueba de ingreso"
+	_objetivo.text=titulo+"\n"+estado.objetivo()
 	if en_habitacion(jugador.global_position) and estado.origen.paso=="armamento" and not estado.origen.hitos.has("encargo_forja"):_objetivo.text="Kharzun · Tu habitación\nSalí de tu habitación y buscá al forjador."
 	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
 	for i in duelos.size():duelos[i].habilitar(estado.puede_duelo(i))

@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+KHARZUN_PROGRESO: partida anterior no inicia ni fuerza el prólogo = true
+KHARZUN_PROGRESO: una partida anterior no avanza por una señal tardía = true
+KHARZUN_PROGRESO: nueva continuidad comienza después de la primera visión = true
+KHARZUN_PROGRESO: no se saltea la preparación del armamento = true
+KHARZUN_PROGRESO: una señal repetida no duplica un hito = true
+KHARZUN_PROGRESO: la instantánea no comparte hitos mutables = true
+KHARZUN_PROGRESO: doble confirmación no saltea el coliseo = true
+KHARZUN_PROGRESO: recupera el punto mediante el formato real JSON = true
+KHARZUN_PROGRESO: dato inválido conserva el último punto válido = true
+KHARZUN_PROGRESO: hitos inválidos no aplican una restauración parcial = true
+KHARZUN_PROGRESO: continuidad canónica: coliseo = true
+KHARZUN_PROGRESO: continuidad canónica: segunda_vision = true
+KHARZUN_PROGRESO: continuidad canónica: mision_antico = true
+KHARZUN_PROGRESO: continuidad canónica: cueva = true
+KHARZUN_PROGRESO: continuidad canónica: salvacion = true
+KHARZUN_PROGRESO: continuidad canónica: posada = true
+KHARZUN_PROGRESO: continuidad canónica: huida = true
+KHARZUN_PROGRESO: el prólogo terminado no se repite ni avanza fuera del arco = true
+KHARZUN_PROGRESO_FINAL controles=18 fallos=0

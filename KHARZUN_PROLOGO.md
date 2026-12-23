@@ -1,5 +1,7 @@
 # Kharzun: preparación del prólogo
 
+> Actualización: el bloque de [Antico](KHARZUN_ENCUENTRO_ANTICO.md) ya está implementado y probado sin ventanas en la copia aislada. El acceso a la cueva sigue pendiente; las entradas inferiores conservan el estado y alcance anteriores.
+
 > Estado actual: [revisión de continuidad](KHARZUN_REVISION_DE_CONTINUIDAD.md). El bloque implementado llega hasta la segunda visión y espera a Antico; las entradas inferiores conservan decisiones y estados históricos.
 
 **La Voz · nombre previo y once viñetas en copia aislada:** clase/subclase → nombre sobre el mismo fondo → fundidos → seis llamadas/respuestas (dos por fila) → cinco paneles de despertar, ojos y coliseo. Nombre retirado de las viñetas; control inicial en habitación inundada junto al lecho, salida E hacia la posada/forja. Visión posterior al coliseo conservada. **187 controles sin ventanas aprobados**, con guardado previo recuperable, viaje físico y cámara. [Guía](APERTURA_NOMBRE_Y_ONCE_VINETAS.md) · [galería V2](arte_fuente/apertura_nombre_previo_v2/index.html). Habitación de prueba pendiente de revisión gráfica; juego habitual `a0edef3` y partida intactos. Sin debugger, imágenes nuevas, créditos o publicación remota. Reemplaza el nombre en la tercera viñeta y la primera página anterior; antecedentes conservados.

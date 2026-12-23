@@ -2,6 +2,7 @@ extends Node
 signal cambiado
 const PROGRESO = preload("res://mundo/kharzun/progreso_del_origen.gd")
 var origen := PROGRESO.new()
+var ajustes_antico: Resource = preload("res://mundo/kharzun/ajustes_antico.tres")
 func _ready() -> void:
 	add_to_group("persistentes");origen.iniciar()
 func a_diccionario() -> Dictionary:return origen.a_diccionario()
@@ -19,12 +20,18 @@ func aplicar(accion: String) -> bool:
 		"forjar":
 			if origen.paso!="armamento" or not origen.hitos.has_all(["duelo_0","duelo_1"]):return false
 			origen.registrar_hito("arma_forjada");return origen.completar("armamento")
+		"marca_reconocida":
+			return origen.registrar_hito(accion) if origen.paso=="mision_antico" else false
+		"encargo_antico":
+			if origen.paso!="mision_antico" or not origen.hitos.has("marca_reconocida"):return false
+			origen.registrar_hito(accion);return origen.completar("mision_antico")
 		"segunda_vision":return origen.completar("segunda_vision")
 		"coliseo":return origen.completar("coliseo") if puede_duelo(2) else false
 	return false
 func objetivo() -> String:
 	if origen.paso=="segunda_vision":return "Escuchá el nuevo llamado desde la cueva."
-	if origen.paso=="mision_antico":return "La segunda visión terminó. El encuentro con Antico será el próximo tramo."
+	if origen.paso=="mision_antico":return ajustes_antico.objetivo_consejero
+	if origen.paso=="cueva":return ajustes_antico.objetivo_patrulla+"\n"+ajustes_antico.aviso_continuacion
 	if origen.paso=="coliseo":return "Presentate en el coliseo y superá la prueba del veterano."
 	if not origen.hitos.has("encargo_forja"):return "Entrá en la forja y hablá con el forjador."
 	if not origen.hitos.has("duelo_0"):return "Completá el primer duelo de instrucción."
