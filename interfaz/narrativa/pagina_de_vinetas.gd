@@ -28,17 +28,23 @@ func cargar_pagina(nueva: String) -> void:
 	for fila: Dictionary in _dialogos:fila.caja.hide();fila.caja.queue_free()
 	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;modulate.a=1;_error_visible=false;tipo=nueva
 	datos=JSON.parse_string(FileAccess.get_file_as_string("res://interfaz/narrativa/paginas_vinetas.json"))[tipo]
+	var compartidas: Dictionary={}
 	for panel: Dictionary in datos.paneles:
 		var textura: Texture2D
+		if panel.get("fondo_negro",false):_texturas.append(null);_progresos.append(0.0);continue
+		if compartidas.has(panel.imagen):_texturas.append(compartidas[panel.imagen]);_progresos.append(0.0);continue
 		if FileAccess.file_exists(str(panel.imagen)+".import"):textura=load(panel.imagen)
 		else:
 			var imagen:=Image.new();var error:=imagen.load_png_from_buffer(FileAccess.get_file_as_bytes(panel.imagen))
-			if error==OK:textura=ImageTexture.create_from_image(imagen)
-		_texturas.append(textura);_progresos.append(0.0)
+			if error==OK:imagen.convert(Image.FORMAT_RGBA8);textura=ImageTexture.create_from_image(imagen)
+		compartidas[panel.imagen]=textura;_texturas.append(textura);_progresos.append(0.0)
 	for dialogo: Dictionary in datos.dialogos:
 		var habla: String=str(dialogo.habla).replace("{nombre}",Guardado.nombre_protagonista)
 		var texto: String=str(dialogo.texto).replace("{nombre}",Guardado.nombre_protagonista)
-		var caja:=cartela(habla,texto);add_child(caja);_dialogos.append({"caja":caja,"panel":int(dialogo.panel),"rect":dialogo.rect})
+		var caja:=cartela(habla,texto)
+		if dialogo.get("sobre_negro",false):
+			var estilo:=caja.get_theme_stylebox("panel").duplicate() as StyleBoxFlat;estilo.bg_color=Color.BLACK;estilo.border_color=Color.BLACK;caja.add_theme_stylebox_override("panel",estilo)
+		add_child(caja);_dialogos.append({"caja":caja,"panel":int(dialogo.panel),"rect":dialogo.rect})
 	_dimensionar();actualizar_ui()
 
 func cartela(habla: String,texto: String) -> Panel:
@@ -95,6 +101,7 @@ func _draw() -> void:
 		var foco:=Vector2(float(panel.foco[0]),float(panel.foco[1]));var inicio:=Vector2(clampf(foco.x-ancho_uv*.5,0,1-ancho_uv),clampf(foco.y-alto_uv*.5,0,1-alto_uv));var uvs:=PackedVector2Array()
 		for p: Vector2 in puntos:uvs.append(inicio+(p-marco.position)/marco.size*Vector2(ancho_uv,alto_uv))
 		var alfa: float=smoothstep(0,1,_progresos[i])*(1 if ultimo else 1-expansion)
-		draw_polygon(puntos,PackedColorArray([Color(1,1,1,alfa)]),uvs,textura)
+		var luz: float=clampf(float(panel.get("luminosidad",1.0)),0,1)
+		draw_polygon(puntos,PackedColorArray([Color(luz,luz,luz,alfa)]),uvs,textura)
 	if expansion<=0:
 		for borde: Array in datos.bordes:draw_line(Vector2(float(borde[0][0])/1600*size.x,float(borde[0][1])/1400*size.y),Vector2(float(borde[1][0])/1600*size.x,float(borde[1][1])/1400*size.y),Color("071116"),maxf(3,size.y/175),true)

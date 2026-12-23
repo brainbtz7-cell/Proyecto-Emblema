@@ -46,6 +46,14 @@ func correr() -> void:
 	for i in 6:
 		verificar(v.pagina._dialogos[i].caja.get_child(0).get_child(1).text==esperados[i],"texto personalizado y orden de lectura "+str(i+1))
 		var p: Dictionary=v.pagina.datos.paneles[i];verificar(is_equal_approx(float(p.poligono[0][0]),(i%2)*800.0) and is_equal_approx(float(p.poligono[0][1]),floori(i/2.0)*1400.0/3),"dos columnas por fila "+str(i+1))
+	var anterior_luz:=0.0
+	for i in [0,2,4]:
+		var panel: Dictionary=v.pagina.datos.paneles[i]
+		verificar(panel.imagen==v.pagina.datos.paneles[0].imagen and panel.foco==v.pagina.datos.paneles[0].foco and panel.marco[2]==v.pagina.datos.paneles[0].marco[2] and panel.marco[3]==v.pagina.datos.paneles[0].marco[3],"mismo encuadre de cueva en llamado "+str(i+1))
+		verificar(float(panel.luminosidad)>anterior_luz,"cueva progresivamente más visible "+str(i+1));anterior_luz=float(panel.luminosidad)
+	for i in [1,3,5]:
+		var estilo: StyleBoxFlat=v.pagina._dialogos[i].caja.get_theme_stylebox("panel")
+		verificar(v.pagina._texturas[i]==null and estilo.bg_color==Color.BLACK and estilo.border_color==Color.BLACK,"respuesta del protagonista sobre negro puro "+str(i+1))
 	await comprobar_textos(v)
 	siguiente(v);verificar(v.fase==&"cambio_pagina" and v.pagina.tipo=="primera","el cambio de página requiere interacción")
 	v.avanzar_tiempo(v.ajustes.cambio_de_pagina*.5);verificar(v.pagina.modulate.a>0 and v.pagina.modulate.a<1,"página anterior desaparece gradualmente")

@@ -1,0 +1,67 @@
+{
+  "capturas": [
+    "01_clase_y_estilo.png",
+    "02_nombre_sobre_la_cueva.png",
+    "03_negro_antes_del_llamado.png",
+    "04_llamado_1.png",
+    "05_llamado_2.png",
+    "06_llamado_3.png",
+    "07_llamado_4.png",
+    "08_llamado_5.png",
+    "09_llamado_6.png",
+    "10_primera_pagina_completa.png",
+    "12_despertar_8.png",
+    "13_despertar_9.png",
+    "14_despertar_10.png",
+    "15_despertar_11.png",
+    "17_habitacion_camara_inicial.png",
+    "18_habitacion_borde_1.png",
+    "19_habitacion_borde_2.png",
+    "20_habitacion_borde_3.png",
+    "21_puerta_habitacion.png",
+    "22_salida_a_kharzun.png",
+    "23_hacia_la_forja.png",
+    "24_forja_camara_seca.png"
+  ],
+  "controles": 44,
+  "fallos": 0,
+  "observaciones": [
+    {
+      "luz_llamados": [
+        0.00939906677844494,
+        0.0246529949489393,
+        0.0467581668951673
+      ]
+    },
+    {
+      "brazo": 4.54835224151611,
+      "camara": "despertar",
+      "posicion": "(-1.6, 3.610031, 5.225601)"
+    },
+    {
+      "brazo": 3.63525485992432,
+      "camara": "borde 1",
+      "posicion": "(-6.499972, 3.086517, -1.761611)"
+    },
+    {
+      "brazo": 3.515625,
+      "camara": "borde 2",
+      "posicion": "(6.499819, 3.017921, -1.864534)"
+    },
+    {
+      "brazo": 5.0,
+      "camara": "borde 3",
+      "posicion": "(2.825294, 3.86927, 1.387645)"
+    }
+  ],
+  "reloj_asistido_por_perdida_de_foco": false,
+  "revision_grafica": true,
+  "ritmo_de_prueba_acelerado": true,
+  "observacion_cierre": "El motor informa 7 RefCounted retenidos al cerrar la pasada acelerada. Cierre con observación pendiente; no se considera libre de avisos.",
+  "verificacion_sin_ventanas": {
+    "controles": 51,
+    "fallos": 0,
+    "registro": "funcional.log"
+  },
+  "formato_texturas": "Las imágenes PNG del lector ahora se preparan como RGBA8 antes de subir a GPU; controles sin ventanas repetidos tras ese ajuste."
+}

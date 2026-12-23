@@ -32,7 +32,9 @@
         "foco": [
           0.5,
           0.5
-        ]
+        ],
+        "fondo_negro": false,
+        "luminosidad": 0.18
       },
       {
         "poligono": [
@@ -53,7 +55,7 @@
             466.6666666666667
           ]
         ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_cercana.png",
+        "imagen": "",
         "marco": [
           800,
           0.0,
@@ -63,7 +65,9 @@
         "foco": [
           0.5,
           0.5
-        ]
+        ],
+        "fondo_negro": true,
+        "luminosidad": 0
       },
       {
         "poligono": [
@@ -84,7 +88,7 @@
             933.3333333333334
           ]
         ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_general.png",
         "marco": [
           0,
           466.6666666666667,
@@ -94,7 +98,9 @@
         "foco": [
           0.5,
           0.5
-        ]
+        ],
+        "fondo_negro": false,
+        "luminosidad": 0.48
       },
       {
         "poligono": [
@@ -115,7 +121,7 @@
             933.3333333333334
           ]
         ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_cercana.png",
+        "imagen": "",
         "marco": [
           800,
           466.6666666666667,
@@ -125,7 +131,9 @@
         "foco": [
           0.5,
           0.5
-        ]
+        ],
+        "fondo_negro": true,
+        "luminosidad": 0
       },
       {
         "poligono": [
@@ -143,42 +151,44 @@
           ],
           [
             0,
-            1400.0
-          ]
-        ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
-        "marco": [
-          0,
-          933.3333333333334,
-          800,
-          466.6666666666667
-        ],
-        "foco": [
-          0.5,
-          0.5
-        ]
-      },
-      {
-        "poligono": [
-          [
-            800,
-            933.3333333333334
-          ],
-          [
-            1600,
-            933.3333333333334
-          ],
-          [
-            1600,
-            1400.0
-          ],
-          [
-            800,
             1400.0
           ]
         ],
         "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_general.png",
         "marco": [
+          0,
+          933.3333333333334,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ],
+        "fondo_negro": false,
+        "luminosidad": 0.9
+      },
+      {
+        "poligono": [
+          [
+            800,
+            933.3333333333334
+          ],
+          [
+            1600,
+            933.3333333333334
+          ],
+          [
+            1600,
+            1400.0
+          ],
+          [
+            800,
+            1400.0
+          ]
+        ],
+        "imagen": "",
+        "marco": [
           800,
           933.3333333333334,
           800,
@@ -187,7 +197,9 @@
         "foco": [
           0.5,
           0.5
-        ]
+        ],
+        "fondo_negro": true,
+        "luminosidad": 0
       }
     ],
     "dialogos": [
@@ -200,7 +212,8 @@
           300.0,
           724,
           142
-        ]
+        ],
+        "sobre_negro": false
       },
       {
         "panel": 1,
@@ -211,7 +224,8 @@
           300.0,
           724,
           142
-        ]
+        ],
+        "sobre_negro": true
       },
       {
         "panel": 2,
@@ -222,7 +236,8 @@
           766.6666666666667,
           724,
           142
-        ]
+        ],
+        "sobre_negro": false
       },
       {
         "panel": 3,
@@ -233,7 +248,8 @@
           766.6666666666667,
           724,
           142
-        ]
+        ],
+        "sobre_negro": true
       },
       {
         "panel": 4,
@@ -244,7 +260,8 @@
           1233.3333333333335,
           724,
           142
-        ]
+        ],
+        "sobre_negro": false
       },
       {
         "panel": 5,
@@ -255,7 +272,8 @@
           1233.3333333333335,
           724,
           142
-        ]
+        ],
+        "sobre_negro": true
       }
     ],
     "bordes": [
