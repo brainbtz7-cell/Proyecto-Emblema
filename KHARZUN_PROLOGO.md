@@ -1,5 +1,7 @@
 # Kharzun: preparación del prólogo
 
+**Kharzun · revisión 3D autorizada completada en copia aislada:** circuito forja → dos duelos → arma → coliseo transitado físicamente y tres victorias con acciones reales del motor actual. Fachadas y materiales originales con relieve; forjador apartado del yunque, cámara interior con recuperación de espacio y HUD propio sin referencias a Junco/Isla de pruebas. Agua parda, cámara seca y caminar/nadar conservados. **98 controles aprobados** (50 gráficos de recorrido, 9 de cámara/HUD y 39 sin ventanas). [Guía y veinte capturas](KHARZUN_REVISION_3D.md). Juego habitual `a0edef3` y partida intactos; solo acceso `Probar_Kharzun_Aislado.cmd`. Ventanas cerradas. Arquitectura/habitantes provisionales, mapa local y segunda visión pendientes. Sin créditos ni publicación remota.
+
 **Estado vigente:** el creador aprobó V2 e indicó construir el primer bloque en la copia aislada. [Construcción y pruebas](KHARZUN_CONSTRUCCION_INICIAL.md). El agua también debe ser parda; cámara seca y caminar/nadar al esprintar confirmados. Los estados anteriores de solo planos quedan como antecedentes.
 
 **Dirección vigente V2:** [láminas y escala urbana](arte_diseno/kharzun/planos_y_vinetas_v2/index.html), marrones minerales y superficie comparable a Riscabruna. Forja seca y caminar/nadar al esprintar confirmados por el creador; las indicaciones previas de que esas decisiones estaban pendientes quedan como antecedente histórico.

@@ -1,7 +1,7 @@
 extends RefCounted
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
-static func material(color: Color) -> StandardMaterial3D:
-	var m:=StandardMaterial3D.new();m.albedo_color=color;m.roughness=.92;return m
+static func material(color: Color) -> ShaderMaterial:
+	var m:=ShaderMaterial.new();m.shader=preload("res://mundo/kharzun/piedra_y_arcilla.gdshader");m.set_shader_parameter("tono",color);return m
 static func bloque(padre: Node3D,nombre: String,p: Vector3,t: Vector3,m: Material,solido := true,giro := 0.0) -> MeshInstance3D:
 	var vista:=MeshInstance3D.new();vista.name=nombre;var caja:=BoxMesh.new();caja.size=t;vista.mesh=caja;vista.material_override=m;vista.position=p;vista.rotation.y=giro;padre.add_child(vista)
 	if solido:
@@ -30,6 +30,7 @@ static func edificio(padre: Node3D,nombre: String,p: Vector3,t: Vector3,m: Dicti
 		lote.bloque(Vector3(lado*t.x*.32,2.8,t.z*.5+.04),Vector3(1.4,1.8,.06),m.oscura)
 		lote.bloque(Vector3(lado*t.x*.32,2.8,t.z*.5+.08),Vector3(.75,1.3,.04),m.brillo)
 	lote.terminar(casa,"Fachada")
+	preload("res://mundo/kharzun/detalle_arquitectonico.gd").fachada(casa,t,m)
 	return casa
 static func construir(ciudad: Node3D) -> Dictionary:
 	var a: Resource=ciudad.ajustes
@@ -85,7 +86,7 @@ static func construir(ciudad: Node3D) -> Dictionary:
 		bloque(ciudad,"Muralla",Vector3(lado*129,1.2,0),Vector3(1,2.4,112),m.piedra)
 		limite=bloque(ciudad,"LimiteTecnico",Vector3(lado*129.4,5,0),Vector3(.35,10,112),m.oscura);limite.visible=false
 
-	var kelp:=TALLER.new();var vegetal:=material(Color("716540"));vegetal.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var kelp:=TALLER.new();var vegetal:=StandardMaterial3D.new();vegetal.albedo_color=Color("716540");vegetal.cull_mode=BaseMaterial3D.CULL_DISABLED
 	for j in 32:
 		var lado: float=-1.0 if j%2 else 1.0
 		var base:=Vector3(-122+(j/2)*15.2,0,lado*53)
@@ -98,11 +99,13 @@ static func construir(ciudad: Node3D) -> Dictionary:
 	var interior:=Node3D.new();interior.name="CamaraSeca";interior.position=Vector3(0,-100,0);ciudad.add_child(interior)
 	bloque(interior,"Piso",Vector3(0,-.15,0),Vector3(14,.3,12),m.clara)
 	for lado in [-1.0,1.0]:
-		bloque(interior,"Muro",Vector3(lado*7,3.5,0),Vector3(.5,7,12),m.arcilla)
-		bloque(interior,"Muro",Vector3(0,3.5,lado*6),Vector3(14,7,.5),m.piedra)
-	bloque(interior,"Techo",Vector3(0,7,0),Vector3(14,.4,12),m.piedra)
+		bloque(interior,"Muro",Vector3(lado*7,3.5,0),Vector3(.5,7,12),m.arcilla).get_child(0).collision_layer=129
+		bloque(interior,"Muro",Vector3(0,3.5,lado*6),Vector3(14,7,.5),m.piedra).get_child(0).collision_layer=129
+	bloque(interior,"Techo",Vector3(0,7,0),Vector3(14,.4,12),m.piedra).get_child(0).collision_layer=129
 	bloque(interior,"BancoDeForja",Vector3(0,.65,-3),Vector3(4,1.3,1.6),m.oscura)
 	bloque(interior,"Yunque",Vector3(0,1.6,-3),Vector3(1.7,.6,.65),m.piedra)
 	bloque(interior,"Horno",Vector3(-4,1.2,-4),Vector3(2,2.4,2),m.arcilla)
 	var luz:=OmniLight3D.new();luz.position=Vector3(0,5,-1);luz.omni_range=17;luz.light_energy=2;luz.light_color=Color("ffe2b3");interior.add_child(luz)
+	preload("res://mundo/kharzun/detalle_arquitectonico.gd").espacio(ciudad,m)
+	preload("res://mundo/kharzun/detalle_arquitectonico.gd").taller(interior,m)
 	return {"materiales":m,"interior":interior,"coliseo":coliseo}

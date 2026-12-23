@@ -1,0 +1,162 @@
+[
+  {
+    "archivo": "20_fachada_forja_vista_arquitectonica.png",
+    "titulo": "Forja y calle principal",
+    "detalle": "Vista de arquitectura; cámara adicional dentro de Godot.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "0febd56e37e2679b9a025dabcdd079f6f4174f239422c51957e84ec2d3babc5a"
+  },
+  {
+    "archivo": "02_forja_camara_seca.png",
+    "titulo": "Taller seco",
+    "detalle": "Cámara de juego: banco, horno, estantes y forjador apartado del yunque.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "083d3869b474264c93d5ce92c06633aeef34f779728d86336cef847ca03a31c0"
+  },
+  {
+    "archivo": "21_patio_vista_arquitectonica.png",
+    "titulo": "Patio: los dos duelos",
+    "detalle": "Vista de arquitectura; conserva las dos entradas abiertas por el sur.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "790034d15281c9d6a8c712180665d30de11f01e9aa4c7515ebc91ffa6cccbbdb"
+  },
+  {
+    "archivo": "22_coliseo_vista_arquitectonica.png",
+    "titulo": "Coliseo de ingreso",
+    "detalle": "Vista de arquitectura; puerta oeste y gradas de la prueba individual.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "280bddffe14cde08ab0a663754cc92149b679cee7f38c48e81b3db101868e1fe"
+  },
+  {
+    "archivo": "06_panorama_arquitectonico.png",
+    "titulo": "Huella de la capital",
+    "detalle": "Vista de arquitectura con la misma niebla parda; dimensiones de trabajo 260 × 112 m.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "1407bc5e3356a9fc15e0433b4e254fe32774ffe77a1db9e3064c38f0b12e4246"
+  },
+  {
+    "archivo": "07_llegada_camara_de_juego.png",
+    "titulo": "Llegada a Kharzun",
+    "detalle": "Cámara de juego. Agua parda representada por el volumen de niebla y sedimento, sin superficie visible.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "2be99ca3eca812d73f35c1dbbbffe9f3583789860955238659ad37074bb691a3"
+  },
+  {
+    "archivo": "08_forja_acceso_real.png",
+    "titulo": "Entrada por E",
+    "detalle": "Cámara de juego durante el recorrido físico; viaje con fundido a la cámara seca.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "f08996511e5a4f66f17cfaf40ad748ef1d1358af40c1654d9f7b249061cfa5b3"
+  },
+  {
+    "archivo": "10_encargo_de_forja.png",
+    "titulo": "Encargo del forjador",
+    "detalle": "Interacción real. Modelo y diálogo provisionales.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "cdbd8b2e90e087c1b2e1bd19d464133e37d2908104178df56c7d97719273004f"
+  },
+  {
+    "archivo": "11_patio_primer_aspirante.png",
+    "titulo": "Primer aspirante",
+    "detalle": "Cámara de juego antes del primer duelo.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "c3050ed810f1775d30251ea48e9a4e3ddfe27688c5c12a548915ee6a1fc5b566"
+  },
+  {
+    "archivo": "12_segundo_aspirante.png",
+    "titulo": "Segundo aspirante",
+    "detalle": "Se habilita al ganar el primero, dentro de la misma ciudad.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "66af70f7871621773f06371405d73b05994b0469f609e61755ccef39e68faed3"
+  },
+  {
+    "archivo": "15_combate_aspirante_1.png",
+    "titulo": "Primer combate",
+    "detalle": "Interfaz y motor actuales; victoria con ataques reales, sin forzar el resultado.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "b7a96bea75ae1b4aa2c2b8c1f17f48f6b9a4a151c14bb17d4292b23f413a0804"
+  },
+  {
+    "archivo": "16_combate_aspirante_2.png",
+    "titulo": "Segundo combate",
+    "detalle": "Victoria con ataques reales y retorno automático a la exploración.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "6d161d21f97912997ac6420b7f4727081ed119baf498eacd10e42b423bace256"
+  },
+  {
+    "archivo": "13_coliseo_desde_la_calle.png",
+    "titulo": "Acceso al coliseo",
+    "detalle": "Cámara de juego desde el oeste; recorrido transitado sin teletransportar al personaje.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "6597242e4d9b69be39fc372fb6a30a41cf86c9be9fc1b7fdf062910b4a4af6fd"
+  },
+  {
+    "archivo": "17_combate_coliseo.png",
+    "titulo": "Combate del veterano",
+    "detalle": "Interfaz vigente en el entorno del coliseo. Victoria real en esta ejecución de revisión.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "f1cc0f6d16b8682f3c873ee3b8cb3ebea3ae9eab46f9edc916615f51d3341bb0"
+  },
+  {
+    "archivo": "18_prueba_de_ingreso_superada.png",
+    "titulo": "Fin del bloque",
+    "detalle": "La segunda visión todavía queda pendiente; no se simula una continuación inexistente.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "0f0eeded11a18f5559ef50bdd2d5f10cb398b16f4281c1655f64c817359de518"
+  },
+  {
+    "archivo": "19_nado_sumergido.png",
+    "titulo": "Nado de desplazamiento",
+    "detalle": "Esprintar cambia al nado existente; al soltar vuelve al apoyo en el suelo.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "b519fc3271103828b47d787e11a51cec23cade7a01835410c7ee4f362195f3b6"
+  },
+  {
+    "archivo": "camara_limite_3.png",
+    "titulo": "Cámara: pared de salida",
+    "detalle": "Corrección local de cámara para recuperar espacio sin atravesar el cerramiento.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "f81d76cda74ce41940c1f061e058f567b5266d0987c2d89f15461895f95af620"
+  },
+  {
+    "archivo": "camara_limite_5.png",
+    "titulo": "Cámara: lateral derecho",
+    "detalle": "Comprueba espacio frente a estantes y pared.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "aeb864f07477bbad425267f9497aa506cf6d9bdbc33d5acb2aab68a27b64e4f5"
+  },
+  {
+    "archivo": "camara_limite_7.png",
+    "titulo": "Cámara: lateral izquierdo",
+    "detalle": "Comprueba espacio frente a estantes y pared.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "55783f6620be37ade555aface385dd2209cf2ddf058b7a78df6eae2794efa62f"
+  },
+  {
+    "archivo": "camara_limite_9.png",
+    "titulo": "Cámara: fondo del taller",
+    "detalle": "Comprueba que el banco no fuerce un primer plano del protagonista.",
+    "ancho": 1280,
+    "alto": 720,
+    "sha256": "1939013a7c239950b569d6cd114bd1685b0a2f95048754b0ad3ceaebd55f97ca"
+  }
+]

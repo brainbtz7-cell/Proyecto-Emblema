@@ -1,5 +1,7 @@
 # Kharzun: primer bloque construido en la copia aislada
 
+**Actualización posterior:** revisión gráfica autorizada y completada; [correcciones, tres combates reales y capturas](KHARZUN_REVISION_3D.md). Las restricciones de no ejecutar ventanas que se describen más abajo corresponden a la construcción anterior a ese permiso.
+
 Estado: escena recorrible y primer circuito jugable preparados exclusivamente en `C:/Users/Emi/.codex/worktrees/ajustes-companeros/EmblemaGodot-Revision`. El juego habitual sigue en `a0edef3`; no se trasladó esta construcción a su carpeta ni se publicó en GitHub. Falta revisión gráfica autorizada para valorar el acabado y la cámara frente a los planos.
 
 ## Abrir esta copia
@@ -46,6 +48,6 @@ Las puertas y calzadas se mantienen a nivel; bordes de patio abiertos y coliseo 
 
 Marcadores finales y ausencia de errores/avisos de recursos comprobados; solo se admite el aviso conocido del almacén de certificados de Windows. [Registros](arte_fuente/kharzun_bloque_inicial/verificacion.json).
 
-No se realizaron capturas, revisión gráfica, simulaciones masivas o calibración estadística de los tres rivales. El resultado de coliseo se controla en el motor para verificar la conexión y persistencia, no se presenta como una victoria jugada manualmente. Las cifras son provisionales y el objetivo de duración de combates conserva el criterio ya acordado.
+Durante la construcción inicial no se realizaron capturas o revisión gráfica. La revisión posterior sí recorrió y capturó el bloque con permiso; no se realizaron simulaciones masivas o calibración estadística de los tres rivales. El resultado de coliseo se controla en el motor para verificar la conexión y persistencia, no se presenta como una victoria jugada manualmente. Las cifras son provisionales y el objetivo de duración de combates conserva el criterio ya acordado.
 
-Quedan por revisar en pantalla: fachadas y materiales frente a las láminas, agua parda y visibilidad, cámara del interior y armas/animación del nado. Forjador/aspirantes/veterano usan provisionalmente el modelo Klaimyr existente; sus diseños propios y animaciones de oficio no se inventaron. No se gastaron créditos ni se incorporaron assets o paquetes externos.
+La revisión posterior comprobó fachadas/materiales, agua parda, visibilidad, cámara interior y nado en el recorrido real; su guía distingue el acabado provisional del contenido terminado. Forjador/aspirantes/veterano usan provisionalmente el modelo Klaimyr existente; sus diseños propios y animaciones de oficio no se inventaron. No se gastaron créditos ni se incorporaron assets o paquetes externos.

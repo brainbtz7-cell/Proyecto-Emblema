@@ -1,0 +1,83 @@
+extends RefCounted
+## Ornamentación original agrupada por material; no añade colisiones al paso.
+const TALLER = preload("res://mundo/mallas_de_entorno.gd")
+static func fachada(casa: Node3D,t: Vector3,m: Dictionary) -> void:
+	var lote:=TALLER.new()
+	var frente:=t.z*.5+.42
+	for lado in [-1.0,1.0]:
+		for z in [-t.z*.5,frente-.15]:
+			var x: float=lado*(t.x*.5-.6)
+			lote.bloque(Vector3(x,.32,z),Vector3(1.8,.64,1.8),m.piedra)
+			lote.viga(Vector3(x+lado*.4,.6,z+.25),Vector3(x,t.y-.25,z),.85,m.piedra)
+			lote.bloque(Vector3(x,t.y-.12,z),Vector3(1.6,.6,1.5),m.clara)
+		var x: float=lado*2.65
+		lote.bloque(Vector3(x,1.9,frente),Vector3(.52,3.8,.58),m.piedra)
+		lote.bloque(Vector3(x,.18,frente),Vector3(.8,.36,.85),m.clara)
+		lote.viga(Vector3(0,5.45,frente+.05),Vector3(lado*3.1,3.95,frente+.05),.32,m.clara)
+		lote.viga(Vector3(0,5.05,frente+.08),Vector3(lado*1.85,4.15,frente+.08),.12,m.oscura)
+		# Banderolas de arcilla oscura, sin emblemas narrativos nuevos.
+		var bandera:=Vector3(lado*4.05,3.3,frente)
+		lote.bloque(bandera,Vector3(.85,2.15,.08),m.arcilla)
+		lote.viga(bandera+Vector3(-.36,1.15,0),bandera+Vector3(.36,1.15,0),.07,m.clara)
+		lote.viga(bandera+Vector3(-.24,.2,.07),bandera+Vector3(0,-.22,.07),.055,m.clara)
+		lote.viga(bandera+Vector3(0,-.22,.07),bandera+Vector3(.24,.2,.07),.055,m.clara)
+		for r in [-.3,0.0,.3]:
+			lote.bloque(Vector3(lado*t.x*.32+r,2.8,t.z*.5+.115),Vector3(.055,1.4,.055),m.oscura)
+		lote.bloque(Vector3(lado*t.x*.32,2.8,t.z*.5+.13),Vector3(1.5,.07,.08),m.oscura)
+		for z in [-t.z*.25,t.z*.12]:
+			lote.bloque(Vector3(lado*(t.x*.5+.03),2.6,z),Vector3(.12,1.5,1),m.oscura)
+			lote.bloque(Vector3(lado*(t.x*.5+.1),2.6,z),Vector3(.07,1.1,.62),m.brillo)
+	# Batientes y travesaños contenidos dentro del marco.
+	for lado in [-1.0,1.0]:
+		lote.bloque(Vector3(lado*.78,1.8,t.z*.5+.17),Vector3(1.45,3.4,.12),m.oscura)
+		for y in [1.0,2.6]:
+			lote.viga(Vector3(lado*1.4,y-.6,t.z*.5+.27),Vector3(lado*.12,y+.6,t.z*.5+.27),.10,m.clara)
+		lote.bloque(Vector3(lado*.17,1.8,t.z*.5+.3),Vector3(.07,.3,.07),m.brillo)
+	for lado in [-1.0,1.0]:
+		lote.bloque(Vector3(0,.35,lado*t.z*.5),Vector3(t.x+1,.35,1.1),m.piedra)
+	lote.terminar(casa,"Relieves")
+static func espacio(ciudad: Node3D,m: Dictionary) -> void:
+	var lote:=TALLER.new()
+	for x in [-104.0,-80.0,-60.0,-25.0,31.0,97.0,121.0]:
+		for z in [-22.6,48.6]:
+			lote.bloque(Vector3(x,.4,z),Vector3(1,.8,1),m.piedra)
+			lote.bloque(Vector3(x,1.2,z),Vector3(.65,.8,.65),m.arcilla)
+			lote.bloque(Vector3(x,1.7,z),Vector3(1,.2,1),m.clara)
+	for x in [-10.0,19.0]:
+		lote.bloque(Vector3(x,.46,27.2),Vector3(3.6,.4,1),m.piedra)
+		for lado in [-1.0,1.0]:lote.bloque(Vector3(x+lado*1.5,.22,27.2),Vector3(.5,.44,.8),m.arcilla)
+	for i in 20:
+		var angulo:=TAU*i/20
+		var p:=Vector3(64+cos(angulo)*18.7,2.7,18+sin(angulo)*18.7)
+		if p.x<47:continue
+		lote.bloque(p,Vector3(.9,5.4,1.4),m.piedra,Vector3(0,-angulo,0))
+	lote.terminar(ciudad,"DetalleUrbano")
+	# Rocas de borde reutilizables, fuera de la calzada y sin tapar la circulación.
+	var rocas:=TALLER.new()
+	for i in 30:
+		var x: float=-126+(i/2)*17.5
+		var z: float=60.5 if i%2 else -60.5
+		var piedra:=SphereMesh.new();piedra.radius=1;piedra.height=2;piedra.radial_segments=9;piedra.rings=5
+		var escala:=Vector3(2.4+(i%3)*.7,2.0+(i%4)*.6,2.8)
+		rocas.agregar(piedra,Transform3D(Basis.from_euler(Vector3(.2,i*.7,.3)).scaled(escala),Vector3(x,.1,z)),m.oscura)
+	rocas.terminar(ciudad,"RocaPerimetral")
+static func reserva_de_camara(interior: Node3D,p: Vector3,t: Vector3) -> void:
+	var cuerpo:=StaticBody3D.new();cuerpo.name="ReservaDeCamara";cuerpo.position=p;cuerpo.collision_layer=128;cuerpo.collision_mask=0
+	var forma:=CollisionShape3D.new();var caja:=BoxShape3D.new();caja.size=t;forma.shape=caja;cuerpo.add_child(forma);interior.add_child(cuerpo)
+static func taller(interior: Node3D,m: Dictionary) -> void:
+	var lote:=TALLER.new()
+	for lado in [-1.0,1.0]:
+		for z in [-4.8,0.0,4.8]:
+			lote.bloque(Vector3(lado*6.65,3,z),Vector3(.6,6,.6),m.clara)
+			reserva_de_camara(interior,Vector3(lado*6.65,3,z),Vector3(.65,6,.65))
+		lote.bloque(Vector3(lado*4.8,.7,0),Vector3(1.2,1.4,2.5),m.oscura)
+		reserva_de_camara(interior,Vector3(lado*5.5,1.8,-2),Vector3(2.1,3.1,3.1))
+		reserva_de_camara(interior,Vector3(lado*4.8,.7,0),Vector3(1.25,1.4,2.55))
+		for y in [1.5,2.25,3.0]:lote.bloque(Vector3(lado*5.5,y,-2),Vector3(2,.13,3),m.piedra)
+	for z in [-4.8,0.0,4.8]:lote.bloque(Vector3(0,6.3,z),Vector3(13.5,.45,.6),m.piedra)
+	lote.bloque(Vector3(-4,1.3,-2.96),Vector3(1.35,1.45,.08),m.oscura)
+	lote.bloque(Vector3(-4,.9,-2.89),Vector3(1.0,.45,.08),m.brillo)
+	lote.viga(Vector3(1.3,1.4,-2.5),Vector3(2.0,1.4,-2.4),.10,m.oscura)
+	lote.bloque(Vector3(1.3,1.48,-2.5),Vector3(.36,.22,.22),m.piedra)
+	lote.terminar(interior,"OficioYRelieves")
+	var horno:=OmniLight3D.new();horno.position=Vector3(-4,1.3,-2.5);horno.omni_range=5;horno.light_color=Color("eaa45e");horno.light_energy=.8;interior.add_child(horno)

@@ -7,6 +7,16 @@ extends Resource
 @export var color_piedra := Color("897354")
 @export var color_arena := Color("b59c70")
 @export var color_arcilla := Color("815338")
+@export_group("Camara y luz")
+@export_range(6,13,.1) var distancia_camara_exterior := 10.0
+@export_range(-60,-10,1) var inclinacion_camara_exterior := -22.0
+@export_range(40,70,1) var apertura_camara_exterior := 48.0
+@export_range(3,7,.1) var distancia_camara_interior := 5.0
+@export_range(-60,-20,1) var inclinacion_camara_interior := -35.0
+@export_range(40,70,1) var apertura_camara_interior := 60.0
+@export_range(.1,1,.05) var luz_ambiente := .42
+@export_range(.1,2,.05) var luz_filtrada := .85
+@export_group("Nado")
 ## Nado de desplazamiento al esprintar; valores iniciales reemplazables.
 @export_range(.2,1.4,.05) var altura_nado := .7
 @export_range(5,10,.1) var velocidad_nado := 7.8

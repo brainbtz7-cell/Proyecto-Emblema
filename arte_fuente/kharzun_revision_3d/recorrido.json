@@ -1,0 +1,126 @@
+{
+	"controles": 50,
+	"fallos": 0,
+	"tramos": [
+		{
+			"alcanzado": true,
+			"desde": "(-72.0, 0.001389, 42.0)",
+			"hasta": "(-44.94784, 0.001389, 40.99807)",
+			"tramo": "llegada a la forja"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(0.0, -100.0, -0.5)",
+			"hasta": "(2.683904, -100.0, -1.075122)",
+			"tramo": "acercamiento al forjador"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(2.683904, -100.0, -1.075122)",
+			"hasta": "(0.053199, -100.0, 3.213278)",
+			"tramo": "salida del taller"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-45.0, 0.001562, 42.0)",
+			"hasta": "(-21.96237, 0.001562, 42.0)",
+			"tramo": "avenida hacia el patio"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-21.96237, 0.001562, 42.0)",
+			"hasta": "(-22.00013, 0.001562, 28.95409)",
+			"tramo": "calle lateral del patio"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-22.00013, 0.001562, 28.95409)",
+			"hasta": "(-3.912661, 0.001562, 29.00022)",
+			"tramo": "entrada sur de los duelos"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-3.912661, 0.001562, 29.00022)",
+			"hasta": "(-4.000228, 0.001562, 14.76294)",
+			"tramo": "primer círculo transitable"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-4.000228, 0.001562, 14.76294)",
+			"hasta": "(-3.999999, 0.001562, 21.02547)",
+			"tramo": "salida del primer círculo"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-3.999999, 0.001562, 21.02547)",
+			"hasta": "(13.07914, 0.001562, 20.99988)",
+			"tramo": "entre ambos círculos"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(13.07914, 0.001562, 20.99988)",
+			"hasta": "(12.99921, 0.001562, 14.73787)",
+			"tramo": "segundo círculo transitable"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(12.99921, 0.001562, 14.73787)",
+			"hasta": "(13.0, 0.001562, 29.06711)",
+			"tramo": "retorno desde el patio"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(13.0, 0.001562, 29.06711)",
+			"hasta": "(-22.04579, 0.001562, 28.99991)",
+			"tramo": "retorno por calle lateral"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-22.04579, 0.001562, 28.99991)",
+			"hasta": "(-21.99984, 0.001562, 42.04576)",
+			"tramo": "retorno a la avenida"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-21.99984, 0.001562, 42.04576)",
+			"hasta": "(-45.0135, 0.001562, 40.99938)",
+			"tramo": "retorno a la forja"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(0.0, -100.0, -0.5)",
+			"hasta": "(2.683904, -100.0, -1.075122)",
+			"tramo": "entrega de materiales"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(2.683904, -100.0, -1.075122)",
+			"hasta": "(0.053199, -100.0, 3.213278)",
+			"tramo": "salida con armamento"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(-45.0, 0.001562, 42.0)",
+			"hasta": "(36.0627, 0.001562, 42.0)",
+			"tramo": "avenida de la prueba de ingreso"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(36.0627, 0.001562, 42.0)",
+			"hasta": "(35.99988, 0.001562, 17.95403)",
+			"tramo": "acceso oeste al coliseo"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(35.99988, 0.001562, 17.95403)",
+			"hasta": "(62.24586, 0.001562, 18.00008)",
+			"tramo": "puerta y gradas del coliseo"
+		},
+		{
+			"alcanzado": true,
+			"desde": "(62.24586, 0.001562, 18.00008)",
+			"hasta": "(59.99722, 0.001562, 8.988873)",
+			"tramo": "salida de la arena"
+		}
+	]
+}

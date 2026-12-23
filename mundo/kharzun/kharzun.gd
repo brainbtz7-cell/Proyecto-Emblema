@@ -32,17 +32,19 @@ func _ready() -> void:
 	jugador=preload("res://jugador/jugador.tscn").instantiate()
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
 	jugador.name="Jugador";jugador.position=Vector3(-72,.05,42);jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
-	forjador=_puesto("Forjador",Vector3(0,-100,-4.8),"Hablar con el forjador")
+	forjador=_puesto("Forjador",Vector3(2.8,-100,-3.8),"Hablar con el forjador")
 	forjador.zona.position.z=1.8;forjador.usado.connect(_hablar_forjador)
 	for i in 3:
 		var p: Vector3=[Vector3(-4,0,13),Vector3(13,0,13),Vector3(64,0,18)][i]
 		var puesto:=_puesto(["Primer aspirante","Segundo aspirante","Veterano del coliseo"][i],p,"Iniciar prueba")
 		puesto.usado.connect(_iniciar_duelo.bind(i));duelos.append(puesto)
-	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,2),"Entrar en la forja")
+	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,-.5),"Entrar en la forja")
 	_crear_viaje(Vector3(0,-100,4.5),Vector3(-45,.05,42),"Salir a Kharzun")
 	_crear_sedimento()
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
+	Interfaz.establecer_ubicacion("Kharzun","")
+	jugador.camara.distancia=ajustes.distancia_camara_exterior;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior;jugador.camara.brazo.rotation.x=deg_to_rad(ajustes.inclinacion_camara_exterior)
 	_actualizar();preparados=true
 	_registrar_ambientes.call_deferred()
 
@@ -50,15 +52,15 @@ func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
 	var npc:=PUESTO.new();npc.name=titulo.validate_node_name();npc.titulo=titulo;npc.position=p;npc.accion=accion;add_child(npc);return npc
 
 func _ambiente(color: Color,densidad: float) -> Environment:
-	var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=color*.65
-	e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;e.ambient_light_color=Color("c8ad80");e.ambient_light_energy=.65
+	var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=color*.42
+	e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;e.ambient_light_color=Color("c8ad80");e.ambient_light_energy=ajustes.luz_ambiente
 	e.fog_enabled=true;e.fog_light_color=color;e.fog_density=densidad;e.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	return e
 func _ambientes() -> void:
 	ambiente_exterior=_ambiente(ajustes.color_agua,ajustes.densidad_agua)
 	ambiente_interior=_ambiente(Color("59462e"),.001)
 	var mundo:=WorldEnvironment.new();mundo.name="AguaParda";mundo.environment=ambiente_exterior;add_child(mundo)
-	var luz:=DirectionalLight3D.new();luz.name="LuzFiltrada";luz.rotation_degrees=Vector3(-48,-35,0);luz.light_color=Color("ecd6ae");luz.light_energy=1.15;luz.shadow_enabled=true;add_child(luz)
+	var luz:=DirectionalLight3D.new();luz.name="LuzFiltrada";luz.rotation_degrees=Vector3(-48,-35,0);luz.light_color=Color("ecd6ae");luz.light_energy=ajustes.luz_filtrada;luz.shadow_enabled=true;add_child(luz)
 func _registrar_ambientes() -> void:
 	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,ambiente_exterior,240.0)
 	preload("res://mundo/perfil_visual_regional.gd").registrar(interior,en_camara_seca,ambiente_interior,35.0)
@@ -66,16 +68,45 @@ func _registrar_ambientes() -> void:
 	interior.set_meta("nombre_escenario","Kharzun · Cámara seca de la forja")
 func contiene(p: Vector3) -> bool:return p.y>-30 and ajustes.recinto.has_point(Vector2(p.x,p.z))
 func en_camara_seca(p: Vector3) -> bool:return p.y<-80
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not preparados:return
 	var seco:=en_camara_seca(jugador.global_position)
 	if seco!=_interior_anterior:
 		_interior_anterior=seco
-		if seco:jugador.camara.entrar_en_edificio(interior,5.0,-55.0)
-		else:jugador.camara.salir_de_edificio(interior)
+		if seco:
+			jugador.camara.entrar_en_edificio(interior,ajustes.distancia_camara_interior,ajustes.inclinacion_camara_interior)
+			# Esta sala tiene cerramiento completo: el brazo evita atravesar sus muros.
+			jugador.camara.brazo.collision_mask=129;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_interior
+		else:
+			jugador.camara.salir_de_edificio(interior);jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior
+	if seco and jugador.camara.brazo.get_hit_length()<3.5:_recuperar_espacio_de_camara(delta)
 	_sedimento.emitting=not seco
 	_sedimento.position=jugador.position+Vector3.UP*4
 	_hud.visible=not Interfaz.ocupada()
+	# El prólogo tiene su objetivo propio y aún no dispone de un mapa local.
+	Interfaz.get_node("Seguimiento").hide()
+	Interfaz.brujula.hide()
+
+## Busca espacio real a los costados: el centro puede estar ocupado por el banco.
+func _recuperar_espacio_de_camara(delta: float) -> void:
+	var camara: Node3D=jugador.camara
+	var mejor_giro:=camara.rotation.y
+	var mejor_valor:=-INF
+	var inclinacion: float=camara.brazo.rotation.x
+	var espacio:=get_world_3d().direct_space_state
+	for i in 16:
+		var giro:=TAU*i/16
+		var direccion:=Vector3(sin(giro)*cos(inclinacion),-sin(inclinacion),cos(giro)*cos(inclinacion))
+		var costado:=Vector3(cos(giro),0,-sin(giro))*.25
+		var libre: float=ajustes.distancia_camara_interior
+		for desplazamiento: Vector3 in [Vector3.ZERO,costado,-costado]:
+			var desde:=camara.global_position+desplazamiento
+			var consulta:=PhysicsRayQueryParameters3D.create(desde,desde+direccion*ajustes.distancia_camara_interior,129)
+			var choque:=espacio.intersect_ray(consulta)
+			if not choque.is_empty():libre=minf(libre,desde.distance_to(choque.position))
+		var valor:=libre-absf(angle_difference(camara.rotation.y,giro))*.12
+		if valor>mejor_valor:mejor_valor=valor;mejor_giro=giro
+	camara.rotation.y=lerp_angle(camara.rotation.y,mejor_giro,1-exp(-5*delta))
 
 func _crear_viaje(posicion: Vector3,llegada: Vector3,accion: String) -> void:
 	var entrada:=Marker3D.new();entrada.position=llegada;add_child(entrada)
@@ -84,7 +115,7 @@ func _crear_viaje(posicion: Vector3,llegada: Vector3,accion: String) -> void:
 
 func _crear_hud() -> void:
 	var capa:=CanvasLayer.new();capa.name="ObjetivoDelOrigen";add_child(capa)
-	_hud=PanelContainer.new();_hud.position=Vector2(24,134);_hud.custom_minimum_size=Vector2(330,0)
+	_hud=PanelContainer.new();_hud.position=Vector2(24,24);_hud.custom_minimum_size=Vector2(330,0)
 	var estilo:=StyleBoxFlat.new();estilo.bg_color=Color(.11,.085,.05,.8);estilo.set_content_margin_all(12);_hud.add_theme_stylebox_override("panel",estilo);capa.add_child(_hud)
 	_objetivo=Label.new();_objetivo.custom_minimum_size.x=330;_objetivo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_objetivo.add_theme_font_override("font",preload("res://interfaz/fuentes/cormorant_garamond.ttf"));_objetivo.add_theme_font_size_override("font_size",22);_hud.add_child(_objetivo)
 func _actualizar() -> void:

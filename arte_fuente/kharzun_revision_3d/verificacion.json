@@ -1,0 +1,25 @@
+{
+  "motor": "Godot 4.7.2 / Vulkan Forward+ / RX 580",
+  "perfil": "temporal e independiente",
+  "controles": 98,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "recorrido_visual.log",
+      "marca": "KHARZUN_RECORRIDO_FINAL controles=50 fallos=0",
+      "controles": 50
+    },
+    {
+      "registro": "camara_visual.log",
+      "marca": "KHARZUN_CAMARA_FINAL controles=9 fallos=0",
+      "controles": 9
+    },
+    {
+      "registro": "bloque_revision_3d.log",
+      "marca": "KHARZUN_BLOQUE_FINAL controles=39 fallos=0",
+      "controles": 39
+    }
+  ],
+  "alcance": "Especialista en el recorrido gráfico; ocho contratos de arma en prueba acotada. No es calibración estadística ni arte final.",
+  "juego_principal": "a0edef3, sin cambios"
+}
