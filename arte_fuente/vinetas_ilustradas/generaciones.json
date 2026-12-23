@@ -1,0 +1,121 @@
+{
+  "herramienta": "image_gen integrada",
+  "archivos": [
+    {
+      "nombre": "cueva_general",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-ce739113-e61a-4dd0-96d5-d9e47ba533fa.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/cueva_general.png",
+      "sha256": "bec8c3225ff7af2ab7b3d675eb26ffa5fc526f10f548b2c4d8cf8c446aa9f048"
+    },
+    {
+      "nombre": "rostro_cerrado",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-a8a61742-a900-4697-8dc8-e2da202c726d.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/rostro_cerrado.png",
+      "sha256": "eb5cb9347d54196785b2053a8bfefecd20c6ed10703e09fc17e82bed7bc0e416"
+    },
+    {
+      "nombre": "rostro_abierto",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-a02f4846-7173-4191-baad-b769aaef4696.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/rostro_abierto.png",
+      "sha256": "782503e100ced649facb992a88e1657ad5229e3b2ee5a5f794459ee8846a4be4"
+    },
+    {
+      "nombre": "cueva_cercana",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-6be5c8c7-cb05-48dd-85e6-735eac874f33.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/cueva_cercana.png",
+      "sha256": "25e73f779a11ee8afbf823f073bcd9f83f3f03b96a1e880a66c60b714a735f59"
+    },
+    {
+      "nombre": "cueva_interior",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-a1d7311b-14b4-42a5-845d-ede05ed67f5d.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/cueva_interior.png",
+      "sha256": "bf5cbdf7cdeba25e0ec529acfc069e7c317566abbf89951197c84fdfd98a492d"
+    },
+    {
+      "nombre": "coliseo_general",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-abbdcc3f-e301-4204-8484-b59149888308.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/coliseo_general.png",
+      "sha256": "b7074e6dc04bb3ac0ac64ad4fd1da0262bdaa75af106986a6531105411d56854"
+    },
+    {
+      "nombre": "coliseo_regreso",
+      "ruta": "C:\\Users\\Emi\\.codex\\generated_images\\01a103f5-d2c2-7ef0-99d7-90ce65e68e03\\exec-6b3c2a2c-545b-43f4-8dbd-6c415ae36bd6.png",
+      "recurso": "interfaz/narrativa/arte_vinetas/coliseo_regreso.png",
+      "sha256": "e6f9be4ff361feb9893ee709dd33e460e7c47afa07fec57e26863166d7324801"
+    }
+  ],
+  "prompts": [
+    {
+      "nombre": "rostro_abierto",
+      "prompt": "Use case: identity-preserve. Edit target: the supplied approved generated closed-eyes portrait. Make one precise change only: OPEN BOTH EYES naturally. Match the original identity reference's narrow amber/gold reptilian eyes with vertical dark pupils, no supernatural glow. Preserve absolutely the same face, skull, short muzzle, every scale, fin crest, neck, shoulders, expression, lighting, background, framing and image dimensions. This is the same moment a fraction of a second later, not a new portrait, no pose change. Keep serious calm dignified expression. No lettering or borders.",
+      "referenced_image_paths": [
+        "C:/Users/Emi/.codex/generated_images/01a103f5-d2c2-7ef0-99d7-90ce65e68e03/exec-a8a61742-a900-4697-8dc8-e2da202c726d.png"
+      ],
+      "transparent_background": false
+    },
+    {
+      "nombre": "cueva_cercana",
+      "prompt": "Use case: illustration-story. Create ONE landscape 16:9 painted cinematic graphic novel illustration, with no text, numbers, panels or borders. Reference image is the approved underwater cave artwork. Show a closer approach to the SAME irregular cave entrance, offset viewpoint with a large layered rock face in the left foreground and the immense black tunnel to the right. Carefully defined mineral planes, submerged navy charcoal shadows, minimal cool ivory reflection tracing the rock's form from deep inside. Subtle particles, near-black surroundings. Deep, isolated, sacred mystery and truthful guiding presence, no monster. No floor, sea surface, sun rays, torches, divine body, eyes, lightning bolt, magical glyphs, characters or architecture. Detailed atmospheric painted fantasy comic quality consistent with reference, no low-poly geometry. The cave is a place of encounter, never a face.",
+      "referenced_image_paths": [
+        "C:/Users/Emi/.codex/generated_images/01a103f5-d2c2-7ef0-99d7-90ce65e68e03/exec-ce739113-e61a-4dd0-96d5-d9e47ba533fa.png"
+      ],
+      "transparent_background": false
+    },
+    {
+      "nombre": "cueva_interior",
+      "prompt": "Use case: illustration-story. ONE landscape 16:9 painterly cinematic fantasy graphic novel illustration, no text or panel borders. Reference: the approved cave where La Voz speaks. A view into the same vast deeply submerged cave, layers of irregular stone framing a remote faint ivory-cool reflection in deep black water. More inward and closer than the reference, abstract readable rock planes at left and upper edges, deep soft darkness in center. Quiet mysterious authority and reassurance, not a threatening creature. Restrained near-black navy, charcoal and muted mineral highlights. Light is reflected on rock, not a lightning-shaped line. No humanoid being, face, eyes, symbols, surface, floor, torches, temple, stairs, characters or glowing artifact. No plot revelations. Leave broad dark readable regions for later overlay text.",
+      "referenced_image_paths": [
+        "C:/Users/Emi/.codex/generated_images/01a103f5-d2c2-7ef0-99d7-90ce65e68e03/exec-ce739113-e61a-4dd0-96d5-d9e47ba533fa.png"
+      ],
+      "transparent_background": false
+    },
+    {
+      "nombre": "coliseo_general",
+      "prompt": "Use case: illustration-story. ONE panoramic painted fantasy graphic novel illustration 16:9, no text, lettering, panels or borders. Supporting reference 1: exact current Kharzun coliseum and city layout, small round open-roof stone training arena, four concentric stepped rows and a simple west entry flanked by heavy stone posts, surrounding low flat terraced clay/mineral buildings. Identity reference 2: orange reptilian Klaimyr protagonist. Depict a wide elevated establishing view of the arena immediately after his individual admission trial. Only this protagonist is standing in the arena, small in the scene, hands relaxed, no visible weapon, no companions or other new characters. Respect simple existing buildings, no huge Roman amphitheatre, no towers or columns from other civilizations. City FULLY UNDERWATER in brown sediment-hazed water, sandstone/clay/rock palette, sparse olive kelp at edges and a few rising bubbles. No water surface or sky visible. Refined painted comic detail, mineral texture, subdued sandy brown lighting, little gold, serious regal/military coastal-reptilian identity. No celebration, trophies, glowing body mark or revealed antagonist.",
+      "referenced_image_paths": [
+        "C:/Users/Emi/.codex/worktrees/ajustes-companeros/EmblemaGodot-Revision/arte_fuente/kharzun_revision_3d/22_coliseo_vista_arquitectonica.png",
+        "C:/Users/Emi/Desktop/Emblema/Emblema_Imagenes/06_Portavoz_Pose_T/Portavoz reptiliano en pose T frontal.png"
+      ],
+      "transparent_background": false
+    },
+    {
+      "nombre": "coliseo_regreso",
+      "prompt": "Use case: illustration-story. ONE panoramic landscape 16:9 painted fantasy graphic novel illustration, no text, borders or panels. Setting reference 1: existing Kharzun round small training coliseum, four stepped rings and a west entrance with two plain heavy stone jambs/lintel; clay stone city buildings behind. Identity reference 2: approved orange reptilian Klaimyr protagonist, mature angular head, burnt orange cranial fins, orange scales, pale throat, two legs and a SHORT tapered pointed tail (the old reference's large tail fin must not be shown). View at ground level from behind him, upper body or near full body centered low foreground, relaxed awake stance looking toward the same arena entrance after receiving La Voz's warning. No visible weapon, additional person, crowds or companion. Keep the exact understated mineral architecture, not Roman marble monuments. Entire city is underwater in brown hazy water, olive kelp near side stones and subtle suspended bubbles, no water surface, sunlight beams or sky. Warm clay/sand palette with restrained desaturated light, crisp elegant painterly comic detail consistent with earlier artwork. No glowing marks or supernatural entity. This returns to the SAME coliseum location, not a new destination.",
+      "referenced_image_paths": [
+        "C:/Users/Emi/.codex/worktrees/ajustes-companeros/EmblemaGodot-Revision/arte_fuente/kharzun_revision_3d/22_coliseo_vista_arquitectonica.png",
+        "C:/Users/Emi/Desktop/Emblema/Emblema_Imagenes/06_Portavoz_Pose_T/Portavoz reptiliano en pose T frontal.png"
+      ],
+      "transparent_background": false
+    }
+  ],
+  "uso": "Ilustraciones narrativas de Proyecto Emblema; composiciones V4 aprobadas. Sin texto incrustado.",
+  "referencias": [
+    {
+      "rol": "identidad aprobada del protagonista",
+      "archivo": "C:/Users/Emi/Desktop/Emblema/Emblema_Imagenes/06_Portavoz_Pose_T/Portavoz reptiliano en pose T frontal.png",
+      "condicion": "Cabeza triangular, hocico corto, escamas naranja; la antigua aleta grande de cola no se reproduce."
+    },
+    {
+      "rol": "atmósfera de La Voz",
+      "archivo": "interfaz/menu/arte/cueva_abisal_siluetas_v3.png",
+      "condicion": "Cueva sumergida oscura; presencia sin cuerpo, rostro ni símbolos."
+    },
+    {
+      "rol": "arquitectura existente",
+      "archivo": "arte_fuente/kharzun_revision_3d/22_coliseo_vista_arquitectonica.png",
+      "condicion": "Coliseo pequeño, piedra y arcilla, agua parda."
+    }
+  ],
+  "resumenes_de_prompts_iniciales": [
+    {
+      "nombre": "cueva_general",
+      "registro": "Resumen reconstruido del encargo; no transcripción literal.",
+      "prompt": "Ilustración narrativa apaisada 16:9, cómic fantástico pintado. Conservar la cueva irregular aprobada, profundamente sumergida y aislada en oscuridad casi negra, reflejo marfil frío tenue siguiendo la roca desde el interior. Sin suelo, superficie del mar, cuerpo, cara, ojos, rayos dibujados, símbolos, personajes, arquitectura, texto ni bordes."
+    },
+    {
+      "nombre": "rostro_cerrado",
+      "registro": "Resumen reconstruido del encargo; no transcripción literal.",
+      "prompt": "Retrato frontal apaisado 4:3 de cabeza y hombros en cómic fantástico pintado. Preservar exactamente la identidad del Klaimyr aprobado: cara triangular definida, hocico corto, escamas naranja, mandíbula y garganta crema, aletas craneales naranja oscuro, ojos completamente cerrados, expresión seria tranquila. Fondo difuso pardo submarino de Kharzun. Sin cama, superficie, armas, marcas ni equipo específico de clase; encuadre idéntico a la versión de ojos abiertos."
+    }
+  ]
+}

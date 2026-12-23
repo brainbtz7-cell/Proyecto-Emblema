@@ -8,6 +8,8 @@ var estado: Node
 var duelos: Array[Node3D] = []
 var forjador: Node3D
 var interior: Node3D
+var segunda_vision: Control
+var _segunda_intentada := false
 var preparados := false
 var guardando := false
 var combatiendo := false
@@ -89,6 +91,7 @@ func _process(delta: float) -> void:
 	# El prólogo tiene su objetivo propio y aún no dispone de un mapa local.
 	Interfaz.get_node("Seguimiento").hide()
 	Interfaz.brujula.hide()
+	if estado.origen.paso=="segunda_vision" and not _segunda_intentada and not combatiendo and not Interfaz.ocupada():_abrir_segunda_vision.call_deferred()
 
 ## Busca espacio real a los costados: el centro puede estar ocupado por el banco.
 func _recuperar_espacio_de_camara(delta: float) -> void:
@@ -127,6 +130,7 @@ func _actualizar() -> void:
 	_objetivo.text="Kharzun · Prueba de ingreso\n"+estado.objetivo()
 	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
 	for i in duelos.size():duelos[i].habilitar(estado.puede_duelo(i))
+	if estado.origen.paso=="segunda_vision":duelos[2].zona.accion="Continuar la visión";duelos[2].habilitar(true)
 
 ## Una fase se confirma solo después de escribir el punto completo; el fallo restaura el anterior.
 func confirmar_accion(accion: String) -> bool:
@@ -157,6 +161,7 @@ func _hablar_forjador(_actor: Jugador) -> void:
 	conversando=false
 
 func _iniciar_duelo(actor: Jugador,indice: int) -> void:
+	if indice==2 and estado.origen.paso=="segunda_vision":_abrir_segunda_vision();return
 	if combatiendo or conversando or not estado.puede_duelo(indice):return
 	conversando=true
 	var texto: String=ajustes.aviso_coliseo if indice==2 else ajustes.aviso_duelo
@@ -187,7 +192,18 @@ func _cerrar_duelo(victoria: bool,indice: int) -> void:
 		if confirmar_accion("coliseo" if indice==2 else "duelo_"+str(indice)):
 			Interfaz.mostrar_aviso_contextual("Prueba superada" if indice==2 else "Duelo superado",estado.objetivo())
 	else:_actualizar()
+func _abrir_segunda_vision() -> void:
+	if is_instance_valid(segunda_vision) or estado.origen.paso!="segunda_vision" or Interfaz.ocupada():return
+	_segunda_intentada=true;Interfaz.en_secuencia=true
+	var capa:=CanvasLayer.new();capa.name="VisionDeLaVoz";capa.layer=120;add_child(capa)
+	segunda_vision=preload("res://interfaz/narrativa/segunda_vision.gd").new()
+	segunda_vision.confirmar_cierre=func() -> bool:return confirmar_accion("segunda_vision")
+	segunda_vision.terminada.connect(func(_completa: bool) -> void:
+		segunda_vision=null;capa.queue_free();Interfaz.en_secuencia=false;_actualizar())
+	capa.add_child(segunda_vision)
+
 func _exit_tree() -> void:
+	if is_instance_valid(segunda_vision):Interfaz.en_secuencia=false
 	if is_instance_valid(Interfaz):Interfaz.establecer_mapa_disponible(true)
 
 func _crear_sedimento() -> void:

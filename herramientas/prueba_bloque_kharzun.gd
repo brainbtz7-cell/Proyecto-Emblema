@@ -58,6 +58,18 @@ func correr() -> void:
 	var archivo: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(guardado.ruta))
 	verificar(archivo.inicio.origen_kharzun and archivo.inicio.nombre=="Prueba Kharzun","checkpoint conserva origen y nombre")
 	verificar(archivo.escenarios[ciudad.scene_file_path].ProgresoDelOrigen.paso=="segunda_vision","fase final persistida en el guardado real")
+	verificar(is_instance_valid(ciudad.segunda_vision) and ui.en_secuencia,"segunda visión abre tras el coliseo y bloquea la aventura")
+	var segunda: Control=ciudad.segunda_vision
+	segunda.set_process(false)
+	var cancelar:=InputEventAction.new();cancelar.action=&"ui_cancel";cancelar.pressed=true;segunda._unhandled_input(cancelar);await cuadros(3)
+	verificar(not is_instance_valid(ciudad.segunda_vision) and not ui.en_secuencia and ciudad.estado.origen.paso=="segunda_vision","cancelar conserva la visión pendiente sin repetirla en bucle")
+	verificar(ciudad.duelos[2].zona.disponible and ciudad.duelos[2].zona.accion=="Continuar la visión","punto de reanudación disponible en el coliseo")
+	ciudad._iniciar_duelo(jugador,2);segunda=ciudad.segunda_vision;segunda.set_process(false)
+	for i in 5:segunda.avanzar_tiempo(2);segunda._avanzar()
+	var ruta_real: String=guardado.ruta;guardado.ruta="user://no_existe/segunda.json";segunda.avanzar_tiempo(segunda.duracion_cierre)
+	verificar(segunda.fase=="error" and ciudad.estado.origen.paso=="segunda_vision","fallo al guardar no completa la segunda visión")
+	guardado.ruta=ruta_real;segunda.avanzar_tiempo(2);segunda._avanzar();await cuadros(4)
+	verificar(ciudad.estado.origen.paso=="mision_antico" and not ui.en_secuencia and not is_instance_valid(ciudad.segunda_vision),"visión confirmada devuelve el control sin iniciar una misión todavía no construida")
 	# Movimiento real: nado al esprintar y regreso al apoyo sin modificar el controlador global.
 	jugador.teletransportar(Vector3(-72,.03,42));await cuadros(16)
 	Input.action_press("mover_derecha");Input.action_press("correr");await cuadros(30)
@@ -80,7 +92,7 @@ func correr() -> void:
 	verificar(guardado.cargar(),"recuperación real solicitada desde el punto guardado")
 	await scene_changed
 	ciudad=current_scene;await cuadros(20)
-	verificar(ciudad.estado.origen.paso=="segunda_vision" and ciudad.estado.origen.hitos.has("arma_forjada"),"recargar reconstruye la fase y conserva materiales ya usados")
+	verificar(ciudad.estado.origen.paso=="mision_antico" and ciudad.estado.origen.hitos.has("arma_forjada"),"recargar reconstruye la fase y conserva materiales ya usados")
 	verificar(not ciudad.estado.puede_duelo(0) and not ciudad.estado.puede_duelo(2),"al recargar no reaparecen recompensas o pruebas completadas")
 	ciudad.queue_free();current_scene=null;await cuadros(4)
 	print("KHARZUN_BLOQUE_FINAL controles=",controles," fallos=",fallos);quit(fallos)

@@ -1,0 +1,75 @@
+{
+  "alcance": "Copia aislada; versión habitual a0edef3 sin modificaciones",
+  "controles": 152,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "registro": "vinetas_funcional.log",
+      "controles": 32,
+      "fallos": 0
+    },
+    {
+      "registro": "bloque_vinetas.log",
+      "controles": 44,
+      "fallos": 0
+    },
+    {
+      "registro": "vinetas_primera_vision.log",
+      "controles": 8,
+      "fallos": 0
+    },
+    {
+      "registro": "vinetas_menu_salvation.log",
+      "controles": 68,
+      "fallos": 0
+    }
+  ],
+  "ilustraciones": [
+    {
+      "archivo": "coliseo_general.png",
+      "ancho": 1672,
+      "alto": 941,
+      "sha256": "b7074e6dc04bb3ac0ac64ad4fd1da0262bdaa75af106986a6531105411d56854"
+    },
+    {
+      "archivo": "coliseo_regreso.png",
+      "ancho": 1672,
+      "alto": 941,
+      "sha256": "e6f9be4ff361feb9893ee709dd33e460e7c47afa07fec57e26863166d7324801"
+    },
+    {
+      "archivo": "cueva_cercana.png",
+      "ancho": 1672,
+      "alto": 941,
+      "sha256": "25e73f779a11ee8afbf823f073bcd9f83f3f03b96a1e880a66c60b714a735f59"
+    },
+    {
+      "archivo": "cueva_general.png",
+      "ancho": 1672,
+      "alto": 941,
+      "sha256": "bec8c3225ff7af2ab7b3d675eb26ffa5fc526f10f548b2c4d8cf8c446aa9f048"
+    },
+    {
+      "archivo": "cueva_interior.png",
+      "ancho": 1672,
+      "alto": 941,
+      "sha256": "bf5cbdf7cdeba25e0ec529acfc069e7c317566abbf89951197c84fdfd98a492d"
+    },
+    {
+      "archivo": "rostro_abierto.png",
+      "ancho": 1448,
+      "alto": 1086,
+      "sha256": "782503e100ced649facb992a88e1657ad5229e3b2ee5a5f794459ee8846a4be4"
+    },
+    {
+      "archivo": "rostro_cerrado.png",
+      "ancho": 1448,
+      "alto": 1086,
+      "sha256": "eb5cb9347d54196785b2053a8bfefecd20c6ed10703e09fc17e82bed7bc0e416"
+    }
+  ],
+  "ventanas_abiertas": false,
+  "revision_grafica_en_godot": false,
+  "montajes": "Inspeccionados como láminas; no son capturas de ejecución",
+  "siguiente_pendiente": "Antico"
+}
