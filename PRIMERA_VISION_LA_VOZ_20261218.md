@@ -1,5 +1,7 @@
 # Primera visión de La Voz y nombre del protagonista
 
+**Dirección nueva del creador:** viñetas acumulativas de a una, cuatro o cinco hasta completar pantalla, también posibles antes del nombre. [Guía y propuesta](GUIA_VINETAS_LA_VOZ.md). El arte/montaje están para revisar; la escena jugable descrita debajo conserva por ahora su ejecución anterior.
+
 ## Implementado
 
 Por aprobación del creador se incorporó únicamente la primera visión del origen Klaimyr: negro/silencio → aparición gradual de la cueva → «Escucha» / «¿Quién está ahí?» / «Te he llamado» → nombre → «Me llamo…» → «Hay algo que debes ver» → cierre en negro. No se muestra un cuerpo de La Voz, Marca nueva, rostro, revelación de la trama o HUD de aventura.

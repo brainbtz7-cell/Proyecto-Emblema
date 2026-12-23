@@ -1,0 +1,50 @@
+{
+  "png": [
+    {
+      "archivo": "00_kharzun_plano_general_v1.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "5c495f529e39c9df04355b564168fc53116e5bccb24fd3e69f034fc05f4f9980"
+    },
+    {
+      "archivo": "01_kharzun_llegada_forja_v1.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "005f9dbbfa791cb65896a8d9d6fa78874318fabb3c5bb227f1a3a76b84025e56"
+    },
+    {
+      "archivo": "02_kharzun_patio_instruccion_v1.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "fd2892dd7371942fd0f2f8223bbd55a69b435a2f43edc5995db98b3e6515f0ef"
+    },
+    {
+      "archivo": "03_kharzun_coliseo_v1.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "0839acef80eec2dec076a99d83a74c23499d4d919e04ee16b19c89fcfaf78a80"
+    },
+    {
+      "archivo": "la_voz_cinco_vinetas_v1.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "baccf2ae24c1d867c024d44620e704438ce85057b318c2abea57190a8bba928b"
+    }
+  ],
+  "referencias_locales": 13,
+  "sintaxis_javascript": "aprobada con node --check",
+  "svg": "XML válido",
+  "json": "válidos",
+  "ejecucion_grafica": "no realizada",
+  "integracion_godot": "no realizada: láminas para revisión"
+}

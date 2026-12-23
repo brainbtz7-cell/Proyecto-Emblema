@@ -1,5 +1,7 @@
 # Presencia de La Voz en la entrada · 14/12/2026
 
+**Dirección nueva del creador:** viñetas acumulativas de a una, cuatro o cinco hasta completar pantalla, también posibles antes del nombre. [Guía y propuesta](GUIA_VINETAS_LA_VOZ.md). El arte/montaje están para revisar; la escena jugable descrita debajo conserva por ahora su ejecución anterior.
+
 **Actualización vigente:** la primera visión aprobada ya reutiliza la cueva y la resonancia con nombre persistente; el logo del menú queda en 900 px de ancho base. Kharzun continúa pendiente. [Integración, límites y galería](PRIMERA_VISION_LA_VOZ_20261218.md).
 
 ## Dirección aprobada

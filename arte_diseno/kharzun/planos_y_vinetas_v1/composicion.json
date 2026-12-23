@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "estado": "propuesta de composición para revisión",
+  "decisiones_aprobadas": {
+    "capital": "Kharzun",
+    "medio": "submarina",
+    "bloque": "forja, dos duelos de instrucción, arma de clase, coliseo sin acompañantes; sin EXP extra y reintento tras derrota",
+    "prioridad": "diagramar antes de construir",
+    "voz": "viñetas acumulativas de a una hasta completar cuatro o cinco paneles"
+  },
+  "sectores": [
+    {
+      "id": "A",
+      "nombre": "Llegada y forja",
+      "plano": "01_kharzun_llegada_forja_v1.png"
+    },
+    {
+      "id": "B",
+      "nombre": "Patio de instrucción",
+      "plano": "02_kharzun_patio_instruccion_v1.png"
+    },
+    {
+      "id": "C",
+      "nombre": "Coliseo",
+      "plano": "03_kharzun_coliseo_v1.png"
+    }
+  ],
+  "recorrido": [
+    "forja_encargo",
+    "duelo_1",
+    "duelo_2",
+    "forja_armamento",
+    "coliseo"
+  ],
+  "conectividad": "una ciudad continua; no etapas ni pantallas de carga nuevas entre A/B/C",
+  "sin_escala_metrica": true,
+  "pendientes": [
+    "aprobación de las fachadas propuestas",
+    "funcionamiento físico/interior de la forja submarina",
+    "movimiento y respiración del protagonista en la capital",
+    "diseño propio del forjador/instructor/veterano",
+    "composición final de viñetas y eventuales textos informativos nuevos"
+  ]
+}
