@@ -1,0 +1,20 @@
+{
+  "estado": "propuesta de composición V4; sin integración",
+  "disposiciones_distintas": true,
+  "primer_sueno_conservado": true,
+  "texto_interior": "medido al renderizar; todos los textos asignados a su panel",
+  "paginas": [
+    {
+      "pagina": "01_primer_sueno_comic",
+      "area_cubierta": 2240000.0,
+      "superposiciones": 0,
+      "sha256": "fc791337f0fef86a58c9e8730379b0ddaeedb4d6eda7e20e446623973acdeef0"
+    },
+    {
+      "pagina": "02_segunda_vision_comic",
+      "area_cubierta": 2240000.0,
+      "superposiciones": 0,
+      "sha256": "78c2bfad164fc56ed723f0abd3db28452bcd4d6c7a2bed262c782d07dfd28498"
+    }
+  ]
+}

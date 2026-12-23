@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1400" viewBox="0 0 1600 1400">
+<title>02_segunda_vision_comic</title>
+<rect x="0" y="0" width="1600" height="1400" fill="#102027" stroke="none" stroke-width="1"/>
+<defs><clipPath id="encuadre1"><polygon points="0,0 1600,0 1600,290 0,290"/></clipPath></defs><g clip-path="url(#encuadre1)">
+<defs><clipPath id="encuadre2"><rect x="0" y="0" width="1600" height="290"/></clipPath></defs><g clip-path="url(#encuadre2)">
+<rect x="0" y="0" width="1600" height="290" fill="#4c4335" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1600" height="290" fill="#6d6047" stroke="none" stroke-width="1"/>
+<ellipse cx="800.0" cy="160.95" rx="672.0" ry="108.75" fill="#887455" stroke="#b59b6d" stroke-width="3"/>
+<ellipse cx="800.0" cy="162.4" rx="600.0" ry="89.9" fill="#887455" stroke="#b59b6d" stroke-width="3"/>
+<ellipse cx="799.9999999999999" cy="163.85" rx="527.9999999999999" ry="71.05" fill="#887455" stroke="#b59b6d" stroke-width="3"/>
+<ellipse cx="800.0" cy="165.3" rx="455.99999999999994" ry="52.199999999999996" fill="#887455" stroke="#b59b6d" stroke-width="3"/>
+<ellipse cx="800.0" cy="185.6" rx="384.0" ry="52.199999999999996" fill="#a18b64" stroke="none" stroke-width="1"/>
+<polygon points="768.00,162.40 784.00,113.10 848.00,113.10 864.00,162.40 944.00,188.50 832.00,185.60 768.00,203.00 688.00,194.30" fill="#503d2c" stroke="none" stroke-width="1"/>
+<polyline points="800.00,159.50 768.00,208.80 720.00,255.20" fill="none" stroke="#503d2c" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<ellipse cx="49.0" cy="44.0" rx="19.0" ry="19.0" fill="#15242a" stroke="#a6afa0" stroke-width="1"/>
+<text x="42" y="50.6" font-family="Segoe UI" font-size="24" fill="#e6ddc7">1</text>
+</g>
+<defs><clipPath id="encuadre3"><polygon points="0,290 590,290 730,1040 0,1040"/></clipPath></defs><g clip-path="url(#encuadre3)">
+<defs><clipPath id="encuadre4"><rect x="0" y="290" width="730" height="750"/></clipPath></defs><g clip-path="url(#encuadre4)">
+<rect x="0" y="290" width="730" height="750" fill="#172a30" stroke="none" stroke-width="1"/>
+<polygon points="0.00,290.00 730.00,290.00 730.00,1040.00 642.40,927.50 547.50,537.50 438.00,395.00 313.90,380.00 197.10,530.00 87.60,912.50 0.00,1040.00" fill="#233a40" stroke="none" stroke-width="1"/>
+<polygon points="0.00,290.00 730.00,290.00 730.00,1040.00 629.26,927.50 534.36,551.00 438.00,408.50 313.90,393.50 210.24,543.50 100.74,912.50 0.00,1040.00" fill="#1c3037" stroke="none" stroke-width="1"/>
+<polygon points="0.00,290.00 730.00,290.00 730.00,1040.00 616.12,927.50 521.22,564.50 438.00,422.00 313.90,407.00 223.38,557.00 113.88,912.50 0.00,1040.00" fill="#15272e" stroke="none" stroke-width="1"/>
+<polygon points="0.00,290.00 730.00,290.00 730.00,1040.00 602.98,927.50 508.08,578.00 438.00,435.50 313.90,420.50 236.52,570.50 127.02,912.50 0.00,1040.00" fill="#101c22" stroke="none" stroke-width="1"/>
+<polygon points="0.00,290.00 730.00,290.00 730.00,1040.00 589.84,927.50 494.94,591.50 438.00,449.00 313.90,434.00 249.66,584.00 140.16,912.50 0.00,1040.00" fill="#0b141b" stroke="none" stroke-width="1"/>
+<polygon points="0.00,290.00 189.80,290.00 248.20,357.50 153.30,470.00 197.10,590.00 102.20,657.50 138.70,807.50 51.10,995.00 0.00,1040.00" fill="#28383a" stroke="none" stroke-width="1"/>
+<polygon points="730.00,290.00 569.40,290.00 496.40,402.50 569.40,522.50 503.70,612.50 613.20,717.50 605.90,875.00 708.10,1040.00 730.00,1040.00" fill="#233236" stroke="none" stroke-width="1"/>
+<polyline points="116.80,785.00 182.50,582.50 219.00,500.00 321.20,417.50 430.70,425.00 511.00,530.00" fill="none" stroke="#6c807f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="503.70,545.00 547.50,702.50 576.70,852.50" fill="none" stroke="#465e63" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="313.90,575.00 343.10,530.00 386.90,537.50 408.80,575.00" fill="none" stroke="#889e9d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<ellipse cx="49.0" cy="341.0" rx="19.0" ry="19.0" fill="#15242a" stroke="#a6afa0" stroke-width="1"/>
+<text x="42" y="347.6" font-family="Segoe UI" font-size="24" fill="#e6ddc7">2</text>
+</g>
+<defs><clipPath id="encuadre5"><polygon points="590,290 1600,290 1600,680 662.8,680"/></clipPath></defs><g clip-path="url(#encuadre5)">
+<defs><clipPath id="encuadre6"><rect x="590" y="290" width="1010" height="390"/></clipPath></defs><g clip-path="url(#encuadre6)">
+<rect x="590" y="290" width="1010" height="390" fill="#172a30" stroke="none" stroke-width="1"/>
+<polygon points="590.00,290.00 1600.00,290.00 1600.00,680.00 1478.80,621.50 1347.50,418.70 1196.00,344.60 1024.30,336.80 862.70,414.80 711.20,613.70 590.00,680.00" fill="#233a40" stroke="none" stroke-width="1"/>
+<polygon points="590.00,290.00 1600.00,290.00 1600.00,680.00 1460.62,621.50 1329.32,425.72 1196.00,351.62 1024.30,343.82 880.88,421.82 729.38,613.70 590.00,680.00" fill="#1c3037" stroke="none" stroke-width="1"/>
+<polygon points="590.00,290.00 1600.00,290.00 1600.00,680.00 1442.44,621.50 1311.14,432.74 1196.00,358.64 1024.30,350.84 899.06,428.84 747.56,613.70 590.00,680.00" fill="#15272e" stroke="none" stroke-width="1"/>
+<polygon points="590.00,290.00 1600.00,290.00 1600.00,680.00 1424.26,621.50 1292.96,439.76 1196.00,365.66 1024.30,357.86 917.24,435.86 765.74,613.70 590.00,680.00" fill="#101c22" stroke="none" stroke-width="1"/>
+<polygon points="590.00,290.00 1600.00,290.00 1600.00,680.00 1406.08,621.50 1274.78,446.78 1196.00,372.68 1024.30,364.88 935.42,442.88 783.92,613.70 590.00,680.00" fill="#0b141b" stroke="none" stroke-width="1"/>
+<polygon points="590.00,290.00 852.60,290.00 933.40,325.10 802.10,383.60 862.70,446.00 731.40,481.10 781.90,559.10 660.70,656.60 590.00,680.00" fill="#28383a" stroke="none" stroke-width="1"/>
+<polygon points="1600.00,290.00 1377.80,290.00 1276.80,348.50 1377.80,410.90 1286.90,457.70 1438.40,512.30 1428.30,594.20 1569.70,680.00 1600.00,680.00" fill="#233236" stroke="none" stroke-width="1"/>
+<polyline points="751.60,547.40 842.50,442.10 893.00,399.20 1034.40,356.30 1185.90,360.20 1297.00,414.80" fill="none" stroke="#6c807f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1286.90,422.60 1347.50,504.50 1387.90,582.50" fill="none" stroke="#465e63" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1024.30,438.20 1064.70,414.80 1125.30,418.70 1155.60,438.20" fill="none" stroke="#889e9d" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="590.00,329.00 761.70,309.50 842.50,391.40 802.10,473.30 882.90,574.70 731.40,680.00 590.00,680.00" fill="#33413e" stroke="none" stroke-width="1"/>
+<polyline points="771.80,344.60 812.20,407.00 771.80,477.20" fill="none" stroke="#71817c" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<ellipse cx="819.0" cy="341.0" rx="19.0" ry="19.0" fill="#15242a" stroke="#a6afa0" stroke-width="1"/>
+<text x="812" y="347.6" font-family="Segoe UI" font-size="24" fill="#e6ddc7">3</text>
+<rect x="800" y="422" width="680" height="88" fill="#13232a" stroke="#84928b" stroke-width="1.5"/>
+<text x="822" y="451.1" font-family="Segoe UI" font-size="19" fill="#b7c4b6">LA VOZ</text>
+<text x="822" y="501.6" font-family="Georgia" font-size="44" fill="#e9e1cb">No temas.</text>
+</g>
+<defs><clipPath id="encuadre7"><polygon points="662.8,680 1600,680 1600,1040 730,1040"/></clipPath></defs><g clip-path="url(#encuadre7)">
+<defs><clipPath id="encuadre8"><rect x="350" y="530" width="1500" height="650"/></clipPath></defs><g clip-path="url(#encuadre8)">
+<rect x="350" y="530" width="1500" height="650" fill="#4c4335" stroke="none" stroke-width="1"/>
+<rect x="410.0" y="673.0" width="240.0" height="454.99999999999994" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="392.0" y="647.0" width="277.5" height="39.0" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="755.0" y="673.0" width="240.0" height="454.99999999999994" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="737.0" y="647.0" width="277.5" height="39.0" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1100.0" y="673.0" width="240.0" height="454.99999999999994" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1082.0" y="647.0" width="277.5" height="39.0" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1445.0000000000002" y="673.0" width="240.0" height="454.99999999999994" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1427.0000000000002" y="647.0" width="277.5" height="39.0" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1790.0" y="673.0" width="240.0" height="454.99999999999994" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1772.0" y="647.0" width="277.5" height="39.0" fill="#746349" stroke="none" stroke-width="1"/>
+<polygon points="725.00,1180.00 860.00,1037.00 980.00,978.50 1220.00,978.50 1340.00,1037.00 1475.00,1180.00" fill="#402e24" stroke="none" stroke-width="1"/>
+<polygon points="950.00,972.00 995.00,1147.50 1220.00,1147.50 1265.00,972.00" fill="#8a512f" stroke="none" stroke-width="1"/>
+<polygon points="770.00,738.00 740.00,627.50 875.00,660.00 875.00,556.00 1010.00,627.50 1085.00,530.00 1160.00,614.50 1295.00,543.00 1295.00,653.50 1445.00,614.50 1400.00,751.00 1385.00,933.00 1265.00,1030.50 935.00,1030.50 800.00,926.50" fill="#633c29" stroke="none" stroke-width="1"/>
+<polygon points="875.00,666.50 995.00,608.00 1205.00,608.00 1325.00,666.50 1355.00,803.00 1265.00,978.50 1175.00,1069.50 1025.00,1069.50 935.00,978.50 845.00,803.00" fill="#a35e33" stroke="#422f27" stroke-width="3"/>
+<polygon points="875.00,679.50 995.00,634.00 1100.00,666.50 1025.00,770.50 860.00,809.50" fill="#b97541" stroke="none" stroke-width="1"/>
+<polygon points="1325.00,679.50 1205.00,634.00 1100.00,666.50 1175.00,770.50 1340.00,809.50" fill="#90502d" stroke="none" stroke-width="1"/>
+<polygon points="950.00,835.50 1100.00,803.00 1250.00,835.50 1220.00,972.00 1100.00,1017.50 980.00,972.00" fill="#c19161" stroke="#6a4730" stroke-width="2"/>
+<polygon points="1055.00,829.00 1100.00,809.50 1145.00,829.00 1130.00,868.00 1070.00,868.00" fill="#573a2c" stroke="none" stroke-width="1"/>
+<polyline points="1002.50,952.50 1100.00,965.50 1197.50,952.50" fill="none" stroke="#624333" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="878.00,771.80 996.50,764.00 1011.50,784.15 897.50,793.25" fill="#c7a65e" stroke="#3b2d25" stroke-width="2"/>
+<polyline points="942.50,770.50 942.50,788.05" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="867.50,752.30 1017.50,738.65" fill="none" stroke="#6b3e2a" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1193.00,771.80 1311.50,764.00 1326.50,784.15 1212.50,793.25" fill="#c7a65e" stroke="#3b2d25" stroke-width="2"/>
+<polyline points="1257.50,770.50 1257.50,788.05" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1182.50,752.30 1332.50,738.65" fill="none" stroke="#6b3e2a" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<ellipse cx="819.0" cy="733.0" rx="19.0" ry="19.0" fill="#15242a" stroke="#a6afa0" stroke-width="1"/>
+<text x="812" y="739.6" font-family="Segoe UI" font-size="24" fill="#e6ddc7">4</text>
+</g>
+<defs><clipPath id="encuadre9"><polygon points="0,1040 1600,1040 1600,1400 0,1400"/></clipPath></defs><g clip-path="url(#encuadre9)">
+<rect x="0" y="1040" width="1600" height="360" fill="#665c47" stroke="none" stroke-width="1"/>
+<ellipse cx="800.0" cy="1195.0" rx="620.0" ry="120.0" fill="#827052" stroke="#ad956d" stroke-width="3"/>
+<ellipse cx="800.0" cy="1196.0" rx="575.0" ry="105.0" fill="#827052" stroke="#ad956d" stroke-width="3"/>
+<ellipse cx="800.0" cy="1197.0" rx="530.0" ry="90.0" fill="#827052" stroke="#ad956d" stroke-width="3"/>
+<ellipse cx="800.0" cy="1198.0" rx="485.0" ry="75.0" fill="#827052" stroke="#ad956d" stroke-width="3"/>
+<polygon points="0.00,1400.00 550.00,1180.00 1050.00,1180.00 1600.00,1400.00" fill="#a18b64" stroke="none" stroke-width="1"/>
+<rect x="470" y="1064" width="70" height="300" fill="#a38c61" stroke="none" stroke-width="1"/>
+<rect x="1060" y="1064" width="70" height="300" fill="#a38c61" stroke="none" stroke-width="1"/>
+<rect x="460" y="1054" width="680" height="45" fill="#b09a70" stroke="none" stroke-width="1"/>
+<ellipse cx="801.5" cy="1202.5" rx="26.5" ry="32.5" fill="#a56237" stroke="none" stroke-width="1"/>
+<polygon points="780.00,1232.00 760.00,1330.00 840.00,1330.00 825.00,1232.00" fill="#864e2e" stroke="none" stroke-width="1"/>
+<polyline points="775.00,1320.00 765.00,1390.00" fill="none" stroke="#5f3d2c" stroke-width="12" stroke-linejoin="round"/>
+<polyline points="827.00,1320.00 842.00,1390.00" fill="none" stroke="#5f3d2c" stroke-width="12" stroke-linejoin="round"/>
+<ellipse cx="49.0" cy="1089.0" rx="19.0" ry="19.0" fill="#15242a" stroke="#a6afa0" stroke-width="1"/>
+<text x="42" y="1095.6" font-family="Segoe UI" font-size="24" fill="#e6ddc7">5</text>
+</g>
+<polyline points="0.00,290.00 1600.00,290.00" fill="none" stroke="#071116" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="590.00,290.00 730.00,1040.00" fill="none" stroke="#071116" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="662.80,680.00 1600.00,680.00" fill="none" stroke="#071116" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="0.00,1040.00 1600.00,1040.00" fill="none" stroke="#071116" stroke-width="8" stroke-linejoin="round"/>
+<rect x="4" y="4" width="1592" height="1392" fill="none" stroke="#071116" stroke-width="8"/>
+</svg>
