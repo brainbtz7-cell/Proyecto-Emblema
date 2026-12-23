@@ -1,0 +1,12 @@
+FBX version: 7400
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+20:55:17 | INFO: Starting glTF 2.0 export
+20:55:17 | INFO: Extracting primitive: SoporteDeExportacion
+20:55:17 | INFO: Primitives created: 1
+20:55:18 | INFO: Finished glTF 2.0 export in 0.42186570167541504 s
+
+LOTE_RECIBIDO_PREPARADO [{"id": "portavoz", "salida": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Portavoz_Rocas_Albor_20261219\\preparados\\salto_meshy.glb", "huesos": ["Pelvis", "Columna", "ColumnaAlta", "Torax", "Cuello", "Cabeza", "Corona", "Frente", "ClaviculaIzquierdo", "BrazoIzquierdo", "AntebrazoIzquierdo", "ManoIzquierdo", "PuntaManoIzquierdo", "ClaviculaDerecho", "BrazoDerecho", "AntebrazoDerecho", "ManoDerecho", "PuntaManoDerecho", "MusloIzquierdo", "PiernaIzquierdo", "PieIzquierdo", "DedosPieIzquierdo", "PuntaPieIzquierdo", "MusloDerecho", "PiernaDerecho", "PieDerecho", "DedosPieDerecho", "PuntaPieDerecho"], "acciones": ["Salto_meshy"]}]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

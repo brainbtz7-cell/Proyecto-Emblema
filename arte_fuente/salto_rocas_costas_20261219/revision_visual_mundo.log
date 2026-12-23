@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+REVISION_MUNDO_CARGADO ms=32147
+REVISION: rocas recibidas presentes en las costas y bordes de Albor = true
+REVISION: captura 01_rocas_llegada_costera = true
+REVISION: captura 02_bajios_sendero_despejado = true
+REVISION: captura 03_portavoz_reposo = true
+REVISION: captura 04_marcha_manos_libres = true
+REVISION: captura movimiento/000 = true
+REVISION: captura 05_salto_subida = true
+REVISION: captura movimiento/001 = true
+REVISION: captura movimiento/002 = true
+REVISION: captura movimiento/003 = true
+REVISION: captura movimiento/004 = true
+REVISION: captura movimiento/005 = true
+REVISION: captura 05b_salto_apice_brazos_y_rodillas = true
+REVISION: captura 06_salto_caida = true
+REVISION: captura movimiento/006 = true
+REVISION: captura movimiento/007 = true
+REVISION: captura movimiento/008 = true
+REVISION: captura movimiento/009 = true
+REVISION: captura movimiento/010 = true
+REVISION: captura movimiento/011 = true
+REVISION: captura movimiento/012 = true
+REVISION: captura movimiento/013 = true
+REVISION: captura movimiento/014 = true
+REVISION: captura movimiento/015 = true
+REVISION: captura movimiento/016 = true
+REVISION: captura movimiento/017 = true
+REVISION: captura movimiento/018 = true
+REVISION: captura movimiento/019 = true
+REVISION: captura movimiento/020 = true
+REVISION: captura 07_apoyo_tras_aterrizaje = true
+REVISION: brazos se mueven realmente en el salto dentro del mundo = true
+REVISION: salto real completo observado con manos libres = true
+REVISION: sicario real aparece y permanece apoyado tras examinar el cuerpo = true
+REVISION: cota real del sicario coincide con el cayo = true
+REVISION: captura 08_sicario_junto_al_cuerpo = true
+REVISION: captura 09_rocas_del_cayo = true
+REVISION: cerco exterior impide entrar a la maqueta por el hueco norte = true
+REVISION: captura 10_cierre_exterior_norte = true
+REVISION: salida real de Albor al Sendero conserva el fundido = true
+REVISION: retorno por la entrada real del pueblo = true
+REVISION: captura 11_albor_borde_y_paso = true
+REVISION: paso norte completo lleva a Praderas = true
+REVISION: captura 12_praderas_salida_valida = true
+COSTA_SALTO_VISUAL_FINAL controles=43 fallos=0

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "portavoz",
+    "salida": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Portavoz_Rocas_Albor_20261219\\preparados\\salto_meshy.glb",
+    "huesos": [
+      "Pelvis",
+      "Columna",
+      "ColumnaAlta",
+      "Torax",
+      "Cuello",
+      "Cabeza",
+      "Corona",
+      "Frente",
+      "ClaviculaIzquierdo",
+      "BrazoIzquierdo",
+      "AntebrazoIzquierdo",
+      "ManoIzquierdo",
+      "PuntaManoIzquierdo",
+      "ClaviculaDerecho",
+      "BrazoDerecho",
+      "AntebrazoDerecho",
+      "ManoDerecho",
+      "PuntaManoDerecho",
+      "MusloIzquierdo",
+      "PiernaIzquierdo",
+      "PieIzquierdo",
+      "DedosPieIzquierdo",
+      "PuntaPieIzquierdo",
+      "MusloDerecho",
+      "PiernaDerecho",
+      "PieDerecho",
+      "DedosPieDerecho",
+      "PuntaPieDerecho"
+    ],
+    "acciones": [
+      "Salto_meshy"
+    ]
+  }
+]
