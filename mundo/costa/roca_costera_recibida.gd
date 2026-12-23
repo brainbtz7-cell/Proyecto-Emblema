@@ -6,6 +6,7 @@ extends Node3D
 @export var solida:=true
 @export_range(0,.3,.01) var hundimiento:=.07
 func _ready() -> void:
+	preload("res://mundo/costa/perfil_rocas_recibidas.gd").registrar_texturas()
 	var perfil: Resource=load("res://mundo/costa/rocas_recibidas.tres")
 	var caja: AABB=perfil.cajas[variante]
 	var factor:=tamano/caja.size
