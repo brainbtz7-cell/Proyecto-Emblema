@@ -1,5 +1,5 @@
 {
-  "estado": "preparado y verificado en copia aislada; revisión completa lista para incorporar al juego principal",
+  "estado": "preparado, verificado e incorporado al juego principal",
   "fuentes": [
     {
       "id": "portavoz",
@@ -76,6 +76,7 @@
     "capturas_principales": 13,
     "fotogramas_secuencia": 21,
     "galeria": "arte_fuente/salto_rocas_costas_20261219/galeria.html",
-    "perfil_habitual": "intacto"
+    "perfil_habitual": "intacto",
+    "carpeta_jugable": "arranque limpio y 25 controles específicos aprobados tras incorporar los recursos preparados"
   }
 }

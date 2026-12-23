@@ -31,6 +31,8 @@ Escenas recolocables: `mundo/costa/modelos/roca_costera_1.tscn` y `roca_costera_
 - [Galería y secuencia de 21 fotogramas](arte_fuente/salto_rocas_costas_20261219/galeria.html). Trece capturas principales. La secuencia se capturó a velocidad reducida para inspección y no mide FPS del juego.
 - Registros y medidas junto a la galería; procedencia y huellas en `arte_fuente/recepcion_costera_20261219` y `huellas_salidas.json`.
 
+Tras incorporar el conjunto, la carpeta jugable pasó de nuevo el arranque y las 25 comprobaciones específicas de salto/rocas, usando las importaciones puntuales ya preparadas. Base estable anterior: `1bf0efafed920d1b35e6bfdc43cc81da9fd9dc5b`.
+
 Los verificadores usan perfiles temporales; no se abrió ni escribió la partida habitual. Se comprueban salida y marcadores finales, no solo el código de proceso. No se regeneró el terreno ni se cambiaron misiones, recompensas, clases o guardados. Las pruebas no garantizan todos los casos posibles de terreno o combate.
 
 ## Para probar

@@ -1,0 +1,9 @@
+{
+  "base_estable_anterior": "1bf0efafed920d1b35e6bfdc43cc81da9fd9dc5b",
+  "comprobacion_arranque": "aprobada",
+  "marca_prueba": "SALTO_ROCAS_FINAL controles=25 fallos=0",
+  "caches_puntuales_copiados": 16,
+  "importacion_global_en_juego_principal": false,
+  "partida_habitual": "no se leyó ni modificó",
+  "kharzun": "siguiente paso, no implementado"
+}
