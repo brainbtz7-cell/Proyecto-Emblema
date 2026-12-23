@@ -86,16 +86,6 @@ static func construir(ciudad: Node3D) -> Dictionary:
 		bloque(ciudad,"Muralla",Vector3(lado*129,1.2,0),Vector3(1,2.4,112),m.piedra)
 		limite=bloque(ciudad,"LimiteTecnico",Vector3(lado*129.4,5,0),Vector3(.35,10,112),m.oscura);limite.visible=false
 
-	var kelp:=TALLER.new();var vegetal:=StandardMaterial3D.new();vegetal.albedo_color=Color("716540");vegetal.cull_mode=BaseMaterial3D.CULL_DISABLED
-	for j in 32:
-		var lado: float=-1.0 if j%2 else 1.0
-		var base:=Vector3(-122+(j/2)*15.2,0,lado*53)
-		for hoja in 3:
-			var alto: float=1.8+((j+hoja)%5)*.42
-			var raiz:=base+Vector3(hoja*.18,0,0)
-			kelp.viga(raiz,raiz+Vector3(.3+hoja*.12,alto,0),.10,vegetal)
-			kelp.bloque(raiz+Vector3(.35,alto*.6,0),Vector3(.46,alto*.56,.025),vegetal,Vector3(0,0,.22-hoja*.15))
-	kelp.terminar(ciudad,"AlgasDeBorde")
 	var interior:=Node3D.new();interior.name="CamaraSeca";interior.position=Vector3(0,-100,0);ciudad.add_child(interior)
 	bloque(interior,"Piso",Vector3(0,-.15,0),Vector3(14,.3,12),m.clara)
 	for lado in [-1.0,1.0]:

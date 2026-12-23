@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+KHARZUN_AMBIENTE: ambiente presente en la ciudad real = true
+KHARZUN_AMBIENTE: grupos de algas de borde y rincones urbanos = true
+KHARZUN_AMBIENTE: algas agrupadas en una sola malla = true
+KHARZUN_AMBIENTE: material de movimiento de algas disponible = true
+KHARZUN_AMBIENTE: diez focos de burbujas y suspensión cercana activos = true
+KHARZUN_AMBIENTE: presupuesto predeterminado acotado a 128 burbujas = true
+KHARZUN_AMBIENTE: las burbujas quedan en el agua sin arrastrarse con el personaje = true
+KHARZUN_AMBIENTE: vegetación y partículas sin colisiones de jugador = true
+KHARZUN_AMBIENTE: círculos de duelo y accesos libres de plantas = true
+KHARZUN_AMBIENTE: entrada real a la forja conservada = true
+KHARZUN_AMBIENTE: cámara seca sin burbujas, algas o sedimento visibles = true
+KHARZUN_AMBIENTE: focos submarinos detenidos dentro del taller = true
+KHARZUN_AMBIENTE: regreso al exterior reactiva el ambiente = true
+KHARZUN_AMBIENTE: marcha y apoyo conservados con vegetación = true
+KHARZUN_AMBIENTE: suspensión acompaña el área de cámara sin trasladar partículas emitidas = true
+KHARZUN_AMBIENTE_FINAL controles=15 fallos=0

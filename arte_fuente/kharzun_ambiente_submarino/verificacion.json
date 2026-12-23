@@ -1,0 +1,61 @@
+{
+  "controles": 69,
+  "fallos": 0,
+  "perfil": "Temporal e independiente",
+  "motor": "Godot 4.7.2 / Vulkan Forward+",
+  "pruebas": [
+    {
+      "registro": "ambiente_acotado.log",
+      "marca": "KHARZUN_AMBIENTE_FINAL controles=15 fallos=0",
+      "controles": 15
+    },
+    {
+      "registro": "ambiente_visual.log",
+      "marca": "KHARZUN_AMBIENTE_FINAL controles=15 fallos=0",
+      "controles": 15
+    },
+    {
+      "registro": "bloque_ambiente.log",
+      "marca": "KHARZUN_BLOQUE_FINAL controles=39 fallos=0",
+      "controles": 39
+    }
+  ],
+  "capturas": [
+    {
+      "archivo": "01_llegada_bajo_el_agua.png",
+      "titulo": "Llegada: burbujas y vegetación de borde",
+      "sha256": "2cb027fbce863e95fad221e88e7c807c770a6f018318dafbb6adc4ec9ac94c46"
+    },
+    {
+      "archivo": "02_forja_algas_y_burbujas.png",
+      "titulo": "Acceso despejado a la forja",
+      "sha256": "019fac4324360dd2bf1fbaab8c4d416c70c53c774085896e2e45ff64f36d29a8"
+    },
+    {
+      "archivo": "03_taller_seco_conservado.png",
+      "titulo": "Interior seco: sin efectos submarinos",
+      "sha256": "348598342df7ba23e7e3741bb34da2a81d8559ec6f00c78c2cb6cfdaad60c97b"
+    },
+    {
+      "archivo": "04_patio_sumergido.png",
+      "titulo": "Patio de pruebas libre",
+      "sha256": "4737086a881194bf83253bc95d330289c3cf06d7582850874ace99acc09c9db6"
+    },
+    {
+      "archivo": "05_coliseo_sumergido.png",
+      "titulo": "Acceso al coliseo",
+      "sha256": "a7f7fc82b4fcc254308ec2143f79aa1bccce01c844fb0267e084cfcd923b09d8"
+    },
+    {
+      "archivo": "06_algas_corriente_a.png",
+      "titulo": "Detalle: algas y burbujas",
+      "sha256": "847cb9fed5f05761bebc273369a89f2e672b1977552b7a0152201a59da3ce7ff"
+    },
+    {
+      "archivo": "07_algas_corriente_b.png",
+      "titulo": "Mismo encuadre dos segundos después",
+      "sha256": "9730fbe69b9059a7eac0ff385122900ff1f552703135caf596f5a4cedcfb97f1"
+    }
+  ],
+  "limites": "Sin medición extensa de FPS; efectos visuales provisionales. Partida habitual y código principal intactos."
+}

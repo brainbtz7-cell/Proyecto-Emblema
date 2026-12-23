@@ -16,6 +16,7 @@ var _interior_anterior := false
 var _hud: PanelContainer
 var _objetivo: Label
 var _sedimento: CPUParticles3D
+var ambiente_sumergido: Node3D
 var ambiente_exterior: Environment
 var ambiente_interior: Environment
 
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,-.5),"Entrar en la forja")
 	_crear_viaje(Vector3(0,-100,4.5),Vector3(-45,.05,42),"Salir a Kharzun")
 	_crear_sedimento()
+	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new();ambiente_sumergido.ajustes=ajustes;add_child(ambiente_sumergido)
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")
@@ -80,6 +82,7 @@ func _process(delta: float) -> void:
 		else:
 			jugador.camara.salir_de_edificio(interior);jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior
 	if seco and jugador.camara.brazo.get_hit_length()<3.5:_recuperar_espacio_de_camara(delta)
+	ambiente_sumergido.actualizar(jugador.position,not seco)
 	_sedimento.emitting=not seco
 	_sedimento.position=jugador.position+Vector3.UP*4
 	_hud.visible=not Interfaz.ocupada()

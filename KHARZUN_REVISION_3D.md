@@ -1,5 +1,7 @@
 # Kharzun · revisión 3D de la construcción inicial
 
+**Actualización posterior:** [algas en corriente y burbujas incorporadas](KHARZUN_AMBIENTE_SUBMARINO.md), con siete capturas nuevas. Esta galería anterior conserva el estado de construcción previo a los efectos.
+
 Revisión gráfica expresamente autorizada por el creador, realizada en la copia aislada `ajustes-companeros/EmblemaGodot-Revision`. El juego habitual permanece en `a0edef3`, sin cambios de código o guardado. No se incorporaron paquetes, modelos externos o gastos Meshy.
 
 ## Resultado visible

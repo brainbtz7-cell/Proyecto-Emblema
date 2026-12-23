@@ -7,6 +7,14 @@ extends Resource
 @export var color_piedra := Color("897354")
 @export var color_arena := Color("b59c70")
 @export var color_arcilla := Color("815338")
+@export_group("Ambiente submarino")
+## Presupuesto local de burbujas; valores moderados para no tapar al personaje.
+@export_range(8,64,1) var burbujas_cercanas := 28
+@export_range(4,20,1) var burbujas_por_foco := 10
+## Balanceo de las hojas en metros y velocidad de la corriente visual.
+@export_range(.05,.5,.01) var amplitud_corriente := .26
+@export_range(.2,1.2,.05) var velocidad_corriente := .65
+@export_range(.6,1.4,.05) var escala_algas := 1.0
 @export_group("Camara y luz")
 @export_range(6,13,.1) var distancia_camara_exterior := 10.0
 @export_range(-60,-10,1) var inclinacion_camara_exterior := -22.0
