@@ -1,0 +1,223 @@
+{
+  "estado": "secuencias base aceptadas; composición contigua V3 propuesta para revisar, sin integración",
+  "decision_del_creador": "Composición similar a la referencia de cómic: textos dentro de viñetas; ventanas tocándose, sin atravesarse.",
+  "reglas": {
+    "revelacion": "una por vez; se reserva la geometría de las futuras viñetas desde el principio y se mantiene estable toda la página",
+    "cantidad_por_pagina": 5,
+    "rostro": "Usar el modelo aprobado del personaje elegido; los dibujos solo indican encuadre.",
+    "nombre": "propuesta: entrada y confirmación después de la viñeta 3, antes del despertar",
+    "cierre": "página completa; por acción del jugador la quinta se expande y encadena a la escena 3D",
+    "composicion": "dos viñetas superiores con corte diagonal, una central panorámica con borde inferior inclinado y dos inferiores; cero separación entre polígonos",
+    "texto": "todo dentro del panel correspondiente; solo diálogos y campo de nombre en la página"
+  },
+  "primer_sueno": [
+    {
+      "n": 1,
+      "plano": "cueva distante",
+      "texto": "Escucha.",
+      "habla": "La Voz"
+    },
+    {
+      "n": 2,
+      "plano": "roca más cercana, protagonista fuera de cuadro",
+      "texto": "¿Quién está ahí?",
+      "habla": "Protagonista"
+    },
+    {
+      "n": 3,
+      "plano": "profundidad con luz contenida",
+      "texto": "Te he llamado.",
+      "habla": "La Voz",
+      "interaccion": "elegir, validar y confirmar nombre; Me llamo {nombre}."
+    },
+    {
+      "n": 4,
+      "plano": "rostro elegido, ojos cerrados; fondo del sueño cede a Kharzun",
+      "texto": "Hay algo que debes ver.",
+      "habla": "La Voz"
+    },
+    {
+      "n": 5,
+      "plano": "idéntico rostro y encuadre, ojos abiertos naturales",
+      "texto": "",
+      "cierre": "expandir y encadenar a cámara jugable de Kharzun"
+    }
+  ],
+  "segunda_vision": [
+    {
+      "n": 1,
+      "plano": "Kharzun, coliseo al terminar la prueba",
+      "texto": ""
+    },
+    {
+      "n": 2,
+      "plano": "la cueva como lugar de encuentro, sin cuerpo de La Voz",
+      "texto": ""
+    },
+    {
+      "n": 3,
+      "plano": "roca revelada por la luz",
+      "texto_propuesto": "No temas.",
+      "canon": "mensaje de no temer; frase exacta para revisar"
+    },
+    {
+      "n": 4,
+      "plano": "rostro despierto, escucha",
+      "texto": ""
+    },
+    {
+      "n": 5,
+      "plano": "mismo lugar del coliseo en que comenzó la visión",
+      "texto": "",
+      "cierre": "volver al control; continuación posterior hacia Antico"
+    }
+  ],
+  "fuentes": [
+    "Maestro v66 §§2.1, 9.2; prevalece sobre orden antiguo de Misiones y Escenarios",
+    "ajustes_primera_vision.gd: textos existentes",
+    "Pedido actual del creador: encuadres variados, ojos cerrados/abiertos al final del primer sueño"
+  ],
+  "pendientes_de_revision": [
+    "Ubicar la elección del nombre tras el panel 3, reemplazando el antiguo cierre tras completar toda la página.",
+    "Composición 3+2 y expansión del último panel.",
+    "Texto exacto de la segunda visión y enlace escénico a Antico."
+  ],
+  "geometria": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          965,
+          0
+        ],
+        [
+          855,
+          360
+        ],
+        [
+          0,
+          360
+        ]
+      ],
+      [
+        [
+          965,
+          0
+        ],
+        [
+          1600,
+          0
+        ],
+        [
+          1600,
+          360
+        ],
+        [
+          855,
+          360
+        ]
+      ],
+      [
+        [
+          0,
+          360
+        ],
+        [
+          1600,
+          360
+        ],
+        [
+          1600,
+          755
+        ],
+        [
+          0,
+          970
+        ]
+      ],
+      [
+        [
+          0,
+          970
+        ],
+        [
+          860,
+          854.4375
+        ],
+        [
+          860,
+          1400
+        ],
+        [
+          0,
+          1400
+        ]
+      ],
+      [
+        [
+          860,
+          854.4375
+        ],
+        [
+          1600,
+          755
+        ],
+        [
+          1600,
+          1400
+        ],
+        [
+          860,
+          1400
+        ]
+      ]
+    ],
+    "bordes_compartidos": [
+      [
+        [
+          965,
+          0
+        ],
+        [
+          855,
+          360
+        ]
+      ],
+      [
+        [
+          0,
+          360
+        ],
+        [
+          1600,
+          360
+        ]
+      ],
+      [
+        [
+          0,
+          970
+        ],
+        [
+          1600,
+          755
+        ]
+      ],
+      [
+        [
+          860,
+          854.4375
+        ],
+        [
+          860,
+          1400
+        ]
+      ]
+    ]
+  }
+}

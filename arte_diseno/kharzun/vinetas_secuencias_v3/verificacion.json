@@ -1,0 +1,97 @@
+{
+  "estado": "maqueta V3 sin integración en Godot",
+  "area_pagina": 2240000,
+  "area_cubierta": 2240000.0,
+  "sin_huecos": true,
+  "pares": [
+    {
+      "vinetas": [
+        1,
+        2
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        1,
+        3
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        1,
+        4
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        1,
+        5
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        2,
+        3
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        2,
+        4
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        2,
+        5
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        3,
+        4
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        3,
+        5
+      ],
+      "area_superpuesta": 0.0
+    },
+    {
+      "vinetas": [
+        4,
+        5
+      ],
+      "area_superpuesta": 0.0
+    }
+  ],
+  "textos": "Asignados a viñetas y contenidos comprobados con la medida tipográfica local al renderizar",
+  "archivos": [
+    {
+      "archivo": "01_primer_sueno_comic.png",
+      "dimensiones": [
+        1600,
+        1400
+      ],
+      "sha256": "fc791337f0fef86a58c9e8730379b0ddaeedb4d6eda7e20e446623973acdeef0"
+    },
+    {
+      "archivo": "02_segunda_vision_comic.png",
+      "dimensiones": [
+        1600,
+        1400
+      ],
+      "sha256": "7822fc9855c71e6c0ad2e3f88920716d61d8123548275407334bf2d1b016d4c1"
+    }
+  ]
+}

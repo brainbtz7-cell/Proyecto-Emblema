@@ -1,5 +1,7 @@
 # La Voz: dirección de viñetas acumulativas
 
+**Composición vigente para revisión V3:** [páginas contiguas](arte_diseno/kharzun/vinetas_secuencias_v3/index.html), según la referencia del creador: texto interior, bordes compartidos y ausencia de cruces entre ventanas. Secuencias V2 conservadas; en la futura revelación se reservan las posiciones desde el comienzo para mantener estable la página. Las notas exteriores de las antiguas láminas V2 eran de producción y no pertenecen a esta nueva página de cómic. Todavía sin integración en Godot.
+
 **Propuesta actual V2, para revisar:** [dos secuencias diagramadas](arte_diseno/kharzun/vinetas_secuencias_v2/index.html) incorporan el pedido de variar escenarios y cerrar el primer sueño con el personaje elegido de ojos cerrados a abiertos. El nombre tras el panel 3 y la composición 3 + 2 son propuestas. No se implementaron; la maqueta V1 inferior se conserva como antecedente.
 
 ## Pedido confirmado
