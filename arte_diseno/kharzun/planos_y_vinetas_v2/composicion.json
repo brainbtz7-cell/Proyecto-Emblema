@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "estado": "propuesta de composición para revisión",
+  "decisiones_aprobadas": {
+    "capital": "Kharzun",
+    "medio": "submarina",
+    "bloque": "forja, dos duelos de instrucción, arma de clase, coliseo sin acompañantes; sin EXP extra y reintento tras derrota",
+    "prioridad": "diagramar antes de construir",
+    "voz": "viñetas acumulativas de a una hasta completar cuatro o cinco paneles",
+    "paleta": "arcilla, roca y arena; predominio marrón",
+    "escala_ciudad": "comparable a Riscabruna",
+    "forja": "cámara seca",
+    "movimiento": "caminar apoyado en calles; nadar al esprintar"
+  },
+  "sectores": [
+    {
+      "id": "A",
+      "nombre": "Llegada y forja",
+      "plano": "01_kharzun_llegada_forja_v2.png"
+    },
+    {
+      "id": "B",
+      "nombre": "Patio de instrucción",
+      "plano": "02_kharzun_patio_instruccion_v2.png"
+    },
+    {
+      "id": "C",
+      "nombre": "Coliseo",
+      "plano": "03_kharzun_coliseo_v2.png"
+    }
+  ],
+  "recorrido": [
+    "forja_encargo",
+    "duelo_1",
+    "duelo_2",
+    "forja_armamento",
+    "coliseo"
+  ],
+  "conectividad": "una ciudad continua; no etapas ni pantallas de carga nuevas entre A/B/C",
+  "sin_escala_metrica": true,
+  "pendientes": [
+    "aprobación de las fachadas propuestas y medidas de trabajo",
+    "mecanismo de acceso a la cámara seca",
+    "altura y transición del nado al esprintar y regreso al apoyo",
+    "diseños propios de forjador/instructor/veterano",
+    "composición final de viñetas y eventuales textos informativos nuevos"
+  ],
+  "huella_de_trabajo_propuesta": {
+    "x": 260,
+    "z": 112,
+    "unidades": "metros",
+    "area_m2": 29120,
+    "fuente_comparacion": "comparacion_escala.json"
+  },
+  "escala_laminas": "ilustrativas: la dimensión de trabajo se fija en el plano y JSON, no en los píxeles"
+}

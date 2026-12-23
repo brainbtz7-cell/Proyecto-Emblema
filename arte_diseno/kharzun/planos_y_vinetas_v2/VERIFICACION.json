@@ -1,0 +1,50 @@
+{
+  "png": [
+    {
+      "archivo": "00_kharzun_capital_v2.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "c6598f7323b6646294cfb1cbd45f05ac7ba6327f931020226e57ad9068305c08"
+    },
+    {
+      "archivo": "01_kharzun_llegada_forja_v2.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "2f3924cebc9c8350539f26e262b238f999324c2b1e60ebaad7233a0bc79c1cbe"
+    },
+    {
+      "archivo": "02_kharzun_patio_instruccion_v2.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "1571cfa4eb0f760b984f8dc2c805ede62366524cb4394c15c477c0be6d8f8d4f"
+    },
+    {
+      "archivo": "03_kharzun_coliseo_v2.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "292238b400c53b71bd65756efa076bddb21d4e77fbd4378c041fa6b053175cde"
+    },
+    {
+      "archivo": "la_voz_cinco_vinetas_v1.png",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256": "baccf2ae24c1d867c024d44620e704438ce85057b318c2abea57190a8bba928b"
+    }
+  ],
+  "enlaces_locales": 16,
+  "svg_json": "válidos",
+  "dimensiones": "Riscabruna 28.990 m²; Kharzun propuesta 29.120 m² (+0,45%)",
+  "plantas_reservas_sin_cruces_con_calles": true,
+  "nota": "comprobación del esquema 2D; no verifica físicas, cámara, colisiones 3D ni movimiento submarino",
+  "ejecucion_godot_o_navegador": false
+}

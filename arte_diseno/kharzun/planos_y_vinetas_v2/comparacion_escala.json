@@ -1,0 +1,43 @@
+{
+  "riscabruna": {
+    "fuente": "mundo/riscabruna_ciudad/distrito_urbano.gd:22",
+    "recintos": [
+      {
+        "distrito": "Carga y Oficios",
+        "dimensiones": [
+          130,
+          115
+        ],
+        "area_m2": 14950
+      },
+      {
+        "distrito": "Canteros y Anclajes",
+        "dimensiones": [
+          130,
+          108
+        ],
+        "area_m2": 14040
+      }
+    ],
+    "area_total_m2": 28990,
+    "sha256_fuente": "f821b0f2b16df1a6b46f6c3df5d1dde2bde9fe24793c4fc6f88e9d7531d1fd69"
+  },
+  "kharzun": {
+    "estado": "dimensiones de trabajo propuestas para revisar",
+    "dimensiones": [
+      260,
+      112
+    ],
+    "area_m2": 29120,
+    "diferencia_relativa_porcentaje": 0.448,
+    "ciudad_continua": true,
+    "ilustracion_a_escala": false
+  },
+  "reglas_confirmadas": {
+    "medio": "submarino",
+    "paleta": "marrones de arcilla, roca y arena; azul contenido en la profundidad del agua",
+    "forja": "cámara seca dentro del edificio",
+    "desplazamiento_calle": "caminar apoyado; nadar al esprintar"
+  },
+  "se_preserva": "primer bloque forja/dos duelos/arma de clase/coliseo; resto del prólogo y misiones sin añadir contenido nuevo"
+}

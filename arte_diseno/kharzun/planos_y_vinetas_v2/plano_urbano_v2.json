@@ -1,0 +1,242 @@
+{
+  "unidades": "metros de trabajo propuestos, no dimensiones canónicas",
+  "recinto": [
+    -130,
+    -56,
+    260,
+    112
+  ],
+  "avenidas": [
+    {
+      "puntos": [
+        [
+          -124,
+          -18
+        ],
+        [
+          124,
+          -18
+        ]
+      ],
+      "ancho": 8
+    },
+    {
+      "puntos": [
+        [
+          -124,
+          44
+        ],
+        [
+          124,
+          44
+        ]
+      ],
+      "ancho": 8
+    }
+  ],
+  "calles_secundarias": [
+    {
+      "puntos": [
+        [
+          -95,
+          -49
+        ],
+        [
+          -95,
+          44
+        ]
+      ],
+      "ancho": 4
+    },
+    {
+      "puntos": [
+        [
+          -58,
+          -49
+        ],
+        [
+          -58,
+          44
+        ]
+      ],
+      "ancho": 4
+    },
+    {
+      "puntos": [
+        [
+          -22,
+          -49
+        ],
+        [
+          -22,
+          44
+        ]
+      ],
+      "ancho": 4
+    },
+    {
+      "puntos": [
+        [
+          30,
+          -49
+        ],
+        [
+          30,
+          44
+        ]
+      ],
+      "ancho": 4
+    },
+    {
+      "puntos": [
+        [
+          100,
+          -49
+        ],
+        [
+          100,
+          44
+        ]
+      ],
+      "ancho": 4
+    }
+  ],
+  "reservas_urbanas": [
+    [
+      -124,
+      -49,
+      23,
+      22
+    ],
+    [
+      -89,
+      -49,
+      24,
+      22
+    ],
+    [
+      -52,
+      -49,
+      24,
+      22
+    ],
+    [
+      -16,
+      -49,
+      38,
+      22
+    ],
+    [
+      36,
+      -49,
+      27,
+      22
+    ],
+    [
+      69,
+      -49,
+      24,
+      22
+    ],
+    [
+      105,
+      -49,
+      20,
+      22
+    ],
+    [
+      -124,
+      -8,
+      20,
+      17
+    ],
+    [
+      -124,
+      19,
+      20,
+      17
+    ],
+    [
+      105,
+      -8,
+      20,
+      17
+    ],
+    [
+      105,
+      19,
+      20,
+      17
+    ]
+  ],
+  "nucleo_prologo": {
+    "posada": {
+      "rect": [
+        -82,
+        -5,
+        20,
+        16
+      ],
+      "puerta": [
+        -72,
+        11
+      ]
+    },
+    "forja": {
+      "rect": [
+        -55,
+        22,
+        20,
+        16
+      ],
+      "puerta": [
+        -45,
+        38
+      ],
+      "interior": "cámara seca"
+    },
+    "patio": {
+      "rect": [
+        -18,
+        0,
+        47,
+        26
+      ],
+      "duelos": [
+        [
+          -4,
+          13,
+          4.8
+        ],
+        [
+          13,
+          13,
+          4.8
+        ]
+      ],
+      "acceso": [
+        5,
+        26
+      ]
+    },
+    "coliseo": {
+      "centro": [
+        64,
+        18
+      ],
+      "radio_exterior": 18,
+      "acceso": [
+        46,
+        18
+      ]
+    }
+  },
+  "recorrido": [
+    "forja",
+    "duelo_1",
+    "duelo_2",
+    "forja",
+    "coliseo"
+  ],
+  "leyenda": "reservas urbanas no fijan nuevos encargos, personajes o condiciones de acceso"
+}

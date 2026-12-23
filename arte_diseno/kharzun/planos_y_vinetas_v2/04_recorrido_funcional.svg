@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 970" role="img" aria-labelledby="t d">
+<title id="t">Kharzun: recorrido funcional del primer bloque</title><desc id="d">Capital submarina. Llegada y forja a la izquierda, dos duelos al centro y coliseo a la derecha. La forja se visita antes y después del patio. Todo el distrito es continuo.</desc>
+<defs><pattern id="agua" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 44L44 0" stroke="#80694d" stroke-width=".6" opacity=".2"/></pattern><marker id="flecha" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#e3c485"/></marker><marker id="retorno" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#bd9b6a"/></marker></defs>
+<rect width="1600" height="970" fill="#211e19"/><rect x="34" y="170" width="1532" height="640" rx="22" fill="url(#agua)" stroke="#8b7457"/>
+<g font-family="Georgia,serif" fill="#eee5cc"><text x="68" y="76" font-size="39">KHARZUN · RECORRIDO DEL ASPIRANTE</text><text x="70" y="119" font-size="21" fill="#bdaa8e">Capital submarina · Plano de composición sin escala métrica</text></g>
+<path d="M100 225H1475V755H100Z" fill="#504a3f" stroke="#899488" stroke-width="3"/>
+<path d="M105 535H1090M280 400V535M660 480V535M900 480V535M300 535V575" stroke="#b6a88c" stroke-width="58" fill="none" stroke-linecap="round"/>
+<path d="M130 535H1090" stroke="#d0c2a3" stroke-width="2" stroke-dasharray="10 14" fill="none"/>
+<g fill="#555b5a" stroke="#baaa8e" stroke-width="3"><rect x="148" y="247" width="260" height="153" rx="6"/><rect x="148" y="575" width="300" height="155" rx="6"/></g>
+<g fill="#e6d7b5" font-family="Georgia,serif" text-anchor="middle"><text x="278" y="302" font-size="29">POSADA</text><text x="278" y="338" font-size="18">Contexto y continuidad futura</text><text x="298" y="635" font-size="29">FORJA</text><text x="298" y="672" font-size="18">Encargo → regreso con materiales</text><text x="298" y="701" font-size="18">Arma según clase y estilo</text></g>
+<g fill="#a58e69" stroke="#ebd7a9" stroke-width="3"><circle cx="660" cy="390" r="91"/><circle cx="900" cy="390" r="91"/></g>
+<g fill="#332b22" stroke="#e5d5ae" stroke-width="3"><rect x="756" y="252" width="145" height="58" rx="4"/></g>
+<g fill="#f4e6c8" font-family="Georgia,serif" text-anchor="middle"><text x="660" y="380" font-size="23">DUELO 1</text><text x="660" y="413" font-size="17">Material de práctica</text><text x="900" y="380" font-size="23">DUELO 2</text><text x="900" y="413" font-size="17">Material de práctica</text><text x="828" y="288" font-size="20">Instructor</text><text x="790" y="214" font-size="23">PATIO DE INSTRUCCIÓN</text></g>
+<ellipse cx="1266" cy="510" rx="177" ry="195" fill="#736d5e" stroke="#d4bd91" stroke-width="8"/>
+<ellipse cx="1266" cy="510" rx="139" ry="153" fill="#9b8b6c" stroke="#c9b58d" stroke-width="3"/>
+<ellipse cx="1266" cy="510" rx="102" ry="115" fill="#c1ab81"/>
+<path d="M1084 510H1168" stroke="#b6a88c" stroke-width="60"/>
+<g fill="#f7ead2" font-family="Georgia,serif" text-anchor="middle"><text x="1266" y="292" font-size="29">COLISEO</text><text x="1266" y="492" font-size="23" fill="#17242a">Prueba individual</text><text x="1266" y="527" font-size="18" fill="#17242a">Sin acompañantes</text><text x="1266" y="561" font-size="18" fill="#17242a">Reintento tras derrota</text></g>
+<g fill="none" stroke="#e3c485" stroke-width="5" marker-end="url(#flecha)"><path d="M120 510H271"/><path d="M340 510H660V459"/><path d="M697 490H900V459"/><path d="M370 555H1045"/></g>
+<path d="M880 579V676H485" fill="none" stroke="#bd9b6a" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#retorno)"/>
+<g fill="#eee5cc" font-family="Georgia,serif" font-size="20"><text x="110" y="475">Llegada</text><text x="560" y="633" fill="#e0bd82">Regresar a la forja</text><text x="555" y="725">Una sola ciudad continua: A / B / C son sectores de diseño.</text></g>
+<g font-family="Georgia,serif" fill="#eee5cc"><text x="70" y="861" font-size="23">Orden: Forja → Duelo 1 → Duelo 2 → Forja → Coliseo</text><text x="70" y="901" font-size="20" fill="#cabba0">Prioridad de construcción: caminos despejados, umbrales transitables y accesos amplios.</text><text x="70" y="936" font-size="18" fill="#cabba0">Forja en cámara seca. Calles inundadas: caminar apoyado; al esprintar, nadar.</text></g></svg>

@@ -1,5 +1,7 @@
 # Kharzun: preparación del prólogo
 
+**Dirección vigente V2:** [láminas y escala urbana](arte_diseno/kharzun/planos_y_vinetas_v2/index.html), marrones minerales y superficie comparable a Riscabruna. Forja seca y caminar/nadar al esprintar confirmados por el creador; las indicaciones previas de que esas decisiones estaban pendientes quedan como antecedente histórico.
+
 Estado: primer bloque aprobado por el creador, con prioridad de diagramar antes de construir. Kharzun es una capital submarina. Preparación aislada; todavía no conectada al menú ni trasladada a la versión jugable. La primera visión, el nombre, los guardados existentes y Salbruma permanecen como estaban.
 
 ## Fuentes rectoras
@@ -41,3 +43,17 @@ El interior de la forja y su funcionamiento submarino siguen abiertos. No incorp
 La Voz debe mostrar información o escenas en cuatro o cinco viñetas acumulativas, reveladas de una en una, hasta completar la pantalla. También puede usarlo el intercambio previo al nombre. Las anteriores permanecen y se avanza por acción del jugador. El montaje propuesto conserva las frases aprobadas y dos pausas visuales; no inventa historia cosmológica. Detalle en `GUIA_VINETAS_LA_VOZ.md`.
 
 La entrega para el creador se encuentra además en `Codex/Entregas/Kharzun_Planos_y_LaVoz_v1/index.html`. Cinco PNG validados por firma/dimensiones/CRC, enlaces locales, SVG/XML, JSON y sintaxis de JavaScript comprobados. No se ejecutó la maqueta en navegador ni el juego, no se tocaron escenas/guardados, no hubo créditos Meshy ni publicación remota.
+
+## V2: revisión de paleta, tamaño y dos reglas confirmadas
+
+El creador corrigió el exceso de azul: predominan arcilla, roca marrón y arena; el agua profunda conserva una tonalidad más fría sin teñir todas las fachadas. Se mantiene la capital submarina, regia y militar, con poco dorado, según Razas y Naciones/Biblia Visual.
+
+El tamaño se debe comparar con Riscabruna. Se inspeccionó `mundo/riscabruna_ciudad/distrito_urbano.gd:22`: recintos de 130 × 115 m y 130 × 108 m; superficie conjunta 28.990 m². Se propone Kharzun como recinto de 260 × 112 m, 29.120 m² (+0,45 %). Esa forma y medida son valores de trabajo, todavía para revisar. La ilustración no es métrica; la referencia numérica queda en `comparacion_escala.json` y el esquema `05_escala_urbana_v2.svg`, con plantas/calles en `plano_urbano_v2.json`.
+
+La vista general amplía el tejido de la capital alrededor del circuito de forja/patio/coliseo. Las reservas urbanas no fijan el número de edificios ni añaden personajes, encargos, servicios o reglas de acceso. A/B/C siguen siendo detalles del núcleo de un mismo escenario urbano. No se trasladan a Kharzun los catorce encargos o el desbloqueo entre distritos de Riscabruna.
+
+Decisiones adicionales expresas: el interior de la forja será una cámara seca; en las calles inundadas el protagonista camina apoyado y nada al esprintar. Quedan para diseñar la transición hacia esa cámara, altura del nado exterior y retorno al apoyo, sus límites/colisiones, respiración si se necesita y los NPC. No inferir un medidor de oxígeno, acceso mágico o animación definitiva. No se implementó todavía ninguna de estas mecánicas.
+
+Las viñetas, la cueva y el guion de La Voz conservan sus imágenes/comportamiento de maqueta V1, sin recolorearlos. Se mantienen las escenas de la versión jugable. V1 conservada; la entrega vigente para revisar es `Codex/Entregas/Kharzun_Planos_y_LaVoz_v2/index.html`.
+
+Verificados archivos PNG/CRC/dimensiones, vínculos locales, SVG/XML, JSON, comparación de superficie y plantas de edificios/reservas fuera de las avenidas del esquema; JavaScript comprobado por sintaxis. Es revisión 2D, no comprobación de físicas o cámara 3D. Sin Godot, navegador, pruebas pesadas, créditos, cambios al guardado o publicación remota.
