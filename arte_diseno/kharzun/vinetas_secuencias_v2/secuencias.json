@@ -1,0 +1,83 @@
+{
+  "estado": "propuesta para revisar; sin integración en Godot",
+  "decision_del_creador": "Las viñetas pueden cambiar de escenario. El primer sueño puede cerrar con el personaje elegido de ojos cerrados a abiertos.",
+  "reglas": {
+    "revelacion": "manual, una por vez; las anteriores permanecen",
+    "cantidad_por_pagina": 5,
+    "rostro": "Usar el modelo aprobado del personaje elegido; los dibujos solo indican encuadre.",
+    "nombre": "propuesta: entrada y confirmación después de la viñeta 3, antes del despertar",
+    "cierre": "página completa; por acción del jugador la quinta se expande y encadena a la escena 3D"
+  },
+  "primer_sueno": [
+    {
+      "n": 1,
+      "plano": "cueva distante",
+      "texto": "Escucha.",
+      "habla": "La Voz"
+    },
+    {
+      "n": 2,
+      "plano": "roca más cercana, protagonista fuera de cuadro",
+      "texto": "¿Quién está ahí?",
+      "habla": "Protagonista"
+    },
+    {
+      "n": 3,
+      "plano": "profundidad con luz contenida",
+      "texto": "Te he llamado.",
+      "habla": "La Voz",
+      "interaccion": "elegir, validar y confirmar nombre; Me llamo {nombre}."
+    },
+    {
+      "n": 4,
+      "plano": "rostro elegido, ojos cerrados; fondo del sueño cede a Kharzun",
+      "texto": "Hay algo que debes ver.",
+      "habla": "La Voz"
+    },
+    {
+      "n": 5,
+      "plano": "idéntico rostro y encuadre, ojos abiertos naturales",
+      "texto": "",
+      "cierre": "expandir y encadenar a cámara jugable de Kharzun"
+    }
+  ],
+  "segunda_vision": [
+    {
+      "n": 1,
+      "plano": "Kharzun, coliseo al terminar la prueba",
+      "texto": ""
+    },
+    {
+      "n": 2,
+      "plano": "la cueva como lugar de encuentro, sin cuerpo de La Voz",
+      "texto": ""
+    },
+    {
+      "n": 3,
+      "plano": "roca revelada por la luz",
+      "texto_propuesto": "No temas.",
+      "canon": "mensaje de no temer; frase exacta para revisar"
+    },
+    {
+      "n": 4,
+      "plano": "rostro despierto, escucha",
+      "texto": ""
+    },
+    {
+      "n": 5,
+      "plano": "mismo lugar del coliseo en que comenzó la visión",
+      "texto": "",
+      "cierre": "volver al control; continuación posterior hacia Antico"
+    }
+  ],
+  "fuentes": [
+    "Maestro v66 §§2.1, 9.2; prevalece sobre orden antiguo de Misiones y Escenarios",
+    "ajustes_primera_vision.gd: textos existentes",
+    "Pedido actual del creador: encuadres variados, ojos cerrados/abiertos al final del primer sueño"
+  ],
+  "pendientes_de_revision": [
+    "Ubicar la elección del nombre tras el panel 3, reemplazando el antiguo cierre tras completar toda la página.",
+    "Composición 3+2 y expansión del último panel.",
+    "Texto exacto de la segunda visión y enlace escénico a Antico."
+  ]
+}

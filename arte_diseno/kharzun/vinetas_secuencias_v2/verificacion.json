@@ -1,0 +1,32 @@
+{
+  "estado": "propuesta, sin implementación en Godot",
+  "paginas": 2,
+  "vinetas_por_pagina": 5,
+  "comprobado": [
+    "PNG y dimensiones",
+    "SVG XML",
+    "recortes por encuadre",
+    "orden de lectura",
+    "nombre antes del despertar",
+    "ojos cerrados y abiertos",
+    "textos de la primera visión conservados"
+  ],
+  "archivos": [
+    {
+      "archivo": "01_primer_sueno.png",
+      "dimensiones": [
+        1900,
+        1300
+      ],
+      "sha256": "6219abafe8a8c0bf266a6526f2de885d4885b3622572ea5242a375dda860cf6b"
+    },
+    {
+      "archivo": "02_segunda_vision.png",
+      "dimensiones": [
+        1900,
+        1300
+      ],
+      "sha256": "4f3a79368d79e8c2ec1d158efcb17b458b84eb8fcf4dafde3578d97789ed3b35"
+    }
+  ]
+}

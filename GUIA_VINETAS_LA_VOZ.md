@@ -1,5 +1,7 @@
 # La Voz: dirección de viñetas acumulativas
 
+**Propuesta actual V2, para revisar:** [dos secuencias diagramadas](arte_diseno/kharzun/vinetas_secuencias_v2/index.html) incorporan el pedido de variar escenarios y cerrar el primer sueño con el personaje elegido de ojos cerrados a abiertos. El nombre tras el panel 3 y la composición 3 + 2 son propuestas. No se implementaron; la maqueta V1 inferior se conserva como antecedente.
+
 ## Pedido confirmado
 
 Cuando La Voz informa o muestra algo, utilizar cuatro o cinco partes que se revelan de a una y permanecen hasta completar la pantalla. La interacción previa al nombre puede adoptar este formato. Este pedido define el comportamiento; el arte y el montaje adjuntos son una propuesta para revisar.
@@ -10,7 +12,7 @@ Maestro v66 §2.1: origen creador, guía, verdad sin explicación completa, posi
 
 Conservar la oscuridad, profundidad indeterminada, reflejo marfil/frío y ritmo pausado ya aprobados. No añadir rostro, ojos, cuerpo divino, símbolos, rayo dibujado, contenido nuevo de la Tableta o adelantos del antagonista. El «no temer» pertenece a la segunda visión.
 
-## Primera visión propuesta
+## Antecedente V1: primera visión propuesta
 
 [Maqueta y lámina](arte_diseno/kharzun/planos_y_vinetas_v1/index.html#voz). Cinco paneles: tres superiores y dos inferiores. El tamaño de los dos últimos deja respirar la roca y la profundidad. Cada panel se revela suavemente por una acción del jugador; los anteriores permanecen. Dos pausas de silencio completan el montaje sin agregar hechos.
 

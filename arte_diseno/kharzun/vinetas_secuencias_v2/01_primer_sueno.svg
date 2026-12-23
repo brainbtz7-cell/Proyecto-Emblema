@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1300" viewBox="0 0 1900 1300">
+<title>01_primer_sueno</title>
+<rect x="0" y="0" width="1900" height="1300" fill="#e9e2d2" stroke="none" stroke-width="1"/>
+<text x="60" y="76.4" font-family="Georgia" font-size="46" fill="#23363a">PRIMER SUEÑO · EL LLAMADO</text>
+<text x="61" y="124.4" font-family="Segoe UI" font-size="26" fill="#52615d">Propuesta para revisar · Cinco viñetas acumulativas · Cierre en el rostro del personaje elegido</text>
+<polyline points="60.00,141.00 1840.00,141.00" fill="none" stroke="#b6b3a1" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="186.2" font-family="Georgia" font-size="28" fill="#263f44">1 · El llamado</text>
+<defs><clipPath id="encuadre1"><rect x="60" y="200" width="560" height="275"/></clipPath></defs><g clip-path="url(#encuadre1)">
+<rect x="60" y="200" width="560" height="275" fill="#172a30" stroke="none" stroke-width="1"/>
+<polygon points="60.00,200.00 620.00,200.00 620.00,475.00 552.80,433.75 480.00,290.75 396.00,238.50 300.80,233.00 211.20,288.00 127.20,428.25 60.00,475.00" fill="#233a40" stroke="none" stroke-width="1"/>
+<polygon points="60.00,200.00 620.00,200.00 620.00,475.00 542.72,433.75 469.92,295.70 396.00,243.45 300.80,237.95 221.28,292.95 137.28,428.25 60.00,475.00" fill="#1c3037" stroke="none" stroke-width="1"/>
+<polygon points="60.00,200.00 620.00,200.00 620.00,475.00 532.64,433.75 459.84,300.65 396.00,248.40 300.80,242.90 231.36,297.90 147.36,428.25 60.00,475.00" fill="#15272e" stroke="none" stroke-width="1"/>
+<polygon points="60.00,200.00 620.00,200.00 620.00,475.00 522.56,433.75 449.76,305.60 396.00,253.35 300.80,247.85 241.44,302.85 157.44,428.25 60.00,475.00" fill="#101c22" stroke="none" stroke-width="1"/>
+<polygon points="60.00,200.00 620.00,200.00 620.00,475.00 512.48,433.75 439.68,310.55 396.00,258.30 300.80,252.80 251.52,307.80 167.52,428.25 60.00,475.00" fill="#0b141b" stroke="none" stroke-width="1"/>
+<polygon points="60.00,200.00 205.60,200.00 250.40,224.75 177.60,266.00 211.20,310.00 138.40,334.75 166.40,389.75 99.20,458.50 60.00,475.00" fill="#28383a" stroke="none" stroke-width="1"/>
+<polygon points="620.00,200.00 496.80,200.00 440.80,241.25 496.80,285.25 446.40,318.25 530.40,356.75 524.80,414.50 603.20,475.00 620.00,475.00" fill="#233236" stroke="none" stroke-width="1"/>
+<polyline points="149.60,381.50 200.00,307.25 228.00,277.00 306.40,246.75 390.40,249.50 452.00,288.00" fill="none" stroke="#6c807f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="446.40,293.50 480.00,351.25 502.40,406.25" fill="none" stroke="#465e63" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300.80,304.50 323.20,288.00 356.80,290.75 373.60,304.50" fill="none" stroke="#889e9d" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<rect x="60" y="200" width="560" height="275" fill="none" stroke="#748078" stroke-width="2"/>
+<rect x="78" y="421" width="524" height="40" fill="#132228" stroke="none" stroke-width="1"/>
+<text x="92" y="449.6" font-family="Georgia" font-size="24" fill="#f1ead6">La Voz: «Escucha.»</text>
+<text x="60" y="510.7" font-family="Segoe UI" font-size="23" fill="#3e5355">Cueva distante, casi en silueta.</text>
+<text x="60" y="540.7" font-family="Segoe UI" font-size="23" fill="#3e5355">Un pulso lento revela la entrada.</text>
+<text x="670" y="186.2" font-family="Georgia" font-size="28" fill="#263f44">2 · La respuesta</text>
+<defs><clipPath id="encuadre2"><rect x="670" y="200" width="560" height="275"/></clipPath></defs><g clip-path="url(#encuadre2)">
+<rect x="670" y="200" width="560" height="275" fill="#172a30" stroke="none" stroke-width="1"/>
+<polygon points="670.00,200.00 1230.00,200.00 1230.00,475.00 1162.80,433.75 1090.00,290.75 1006.00,238.50 910.80,233.00 821.20,288.00 737.20,428.25 670.00,475.00" fill="#233a40" stroke="none" stroke-width="1"/>
+<polygon points="670.00,200.00 1230.00,200.00 1230.00,475.00 1152.72,433.75 1079.92,295.70 1006.00,243.45 910.80,237.95 831.28,292.95 747.28,428.25 670.00,475.00" fill="#1c3037" stroke="none" stroke-width="1"/>
+<polygon points="670.00,200.00 1230.00,200.00 1230.00,475.00 1142.64,433.75 1069.84,300.65 1006.00,248.40 910.80,242.90 841.36,297.90 757.36,428.25 670.00,475.00" fill="#15272e" stroke="none" stroke-width="1"/>
+<polygon points="670.00,200.00 1230.00,200.00 1230.00,475.00 1132.56,433.75 1059.76,305.60 1006.00,253.35 910.80,247.85 851.44,302.85 767.44,428.25 670.00,475.00" fill="#101c22" stroke="none" stroke-width="1"/>
+<polygon points="670.00,200.00 1230.00,200.00 1230.00,475.00 1122.48,433.75 1049.68,310.55 1006.00,258.30 910.80,252.80 861.52,307.80 777.52,428.25 670.00,475.00" fill="#0b141b" stroke="none" stroke-width="1"/>
+<polygon points="670.00,200.00 815.60,200.00 860.40,224.75 787.60,266.00 821.20,310.00 748.40,334.75 776.40,389.75 709.20,458.50 670.00,475.00" fill="#28383a" stroke="none" stroke-width="1"/>
+<polygon points="1230.00,200.00 1106.80,200.00 1050.80,241.25 1106.80,285.25 1056.40,318.25 1140.40,356.75 1134.80,414.50 1213.20,475.00 1230.00,475.00" fill="#233236" stroke="none" stroke-width="1"/>
+<polyline points="759.60,381.50 810.00,307.25 838.00,277.00 916.40,246.75 1000.40,249.50 1062.00,288.00" fill="none" stroke="#6c807f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1056.40,293.50 1090.00,351.25 1112.40,406.25" fill="none" stroke="#465e63" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="910.80,304.50 933.20,288.00 966.80,290.75 983.60,304.50" fill="none" stroke="#889e9d" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="670.00,227.50 765.20,213.75 810.00,271.50 787.60,329.25 832.40,400.75 748.40,475.00 670.00,475.00" fill="#33413e" stroke="none" stroke-width="1"/>
+<polyline points="770.80,238.50 793.20,282.50 770.80,332.00" fill="none" stroke="#71817c" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<rect x="670" y="200" width="560" height="275" fill="none" stroke="#748078" stroke-width="2"/>
+<rect x="688" y="421" width="524" height="40" fill="#132228" stroke="none" stroke-width="1"/>
+<text x="702" y="449.6" font-family="Georgia" font-size="24" fill="#f1ead6">«¿Quién está ahí?»</text>
+<text x="670" y="510.7" font-family="Segoe UI" font-size="23" fill="#3e5355">Otro encuadre de roca y profundidad.</text>
+<text x="670" y="540.7" font-family="Segoe UI" font-size="23" fill="#3e5355">La respuesta llega fuera de cuadro.</text>
+<text x="1280" y="186.2" font-family="Georgia" font-size="28" fill="#263f44">3 · El nombre</text>
+<defs><clipPath id="encuadre3"><rect x="1280" y="200" width="560" height="275"/></clipPath></defs><g clip-path="url(#encuadre3)">
+<rect x="1280" y="200" width="560" height="275" fill="#172a30" stroke="none" stroke-width="1"/>
+<polygon points="1280.00,200.00 1840.00,200.00 1840.00,475.00 1772.80,433.75 1700.00,290.75 1616.00,238.50 1520.80,233.00 1431.20,288.00 1347.20,428.25 1280.00,475.00" fill="#233a40" stroke="none" stroke-width="1"/>
+<polygon points="1280.00,200.00 1840.00,200.00 1840.00,475.00 1762.72,433.75 1689.92,295.70 1616.00,243.45 1520.80,237.95 1441.28,292.95 1357.28,428.25 1280.00,475.00" fill="#1c3037" stroke="none" stroke-width="1"/>
+<polygon points="1280.00,200.00 1840.00,200.00 1840.00,475.00 1752.64,433.75 1679.84,300.65 1616.00,248.40 1520.80,242.90 1451.36,297.90 1367.36,428.25 1280.00,475.00" fill="#15272e" stroke="none" stroke-width="1"/>
+<polygon points="1280.00,200.00 1840.00,200.00 1840.00,475.00 1742.56,433.75 1669.76,305.60 1616.00,253.35 1520.80,247.85 1461.44,302.85 1377.44,428.25 1280.00,475.00" fill="#101c22" stroke="none" stroke-width="1"/>
+<polygon points="1280.00,200.00 1840.00,200.00 1840.00,475.00 1732.48,433.75 1659.68,310.55 1616.00,258.30 1520.80,252.80 1471.52,307.80 1387.52,428.25 1280.00,475.00" fill="#0b141b" stroke="none" stroke-width="1"/>
+<polygon points="1280.00,200.00 1425.60,200.00 1470.40,224.75 1397.60,266.00 1431.20,310.00 1358.40,334.75 1386.40,389.75 1319.20,458.50 1280.00,475.00" fill="#28383a" stroke="none" stroke-width="1"/>
+<polygon points="1840.00,200.00 1716.80,200.00 1660.80,241.25 1716.80,285.25 1666.40,318.25 1750.40,356.75 1744.80,414.50 1823.20,475.00 1840.00,475.00" fill="#233236" stroke="none" stroke-width="1"/>
+<polyline points="1369.60,381.50 1420.00,307.25 1448.00,277.00 1526.40,246.75 1610.40,249.50 1672.00,288.00" fill="none" stroke="#6c807f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1666.40,293.50 1700.00,351.25 1722.40,406.25" fill="none" stroke="#465e63" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1520.80,304.50 1543.20,288.00 1576.80,290.75 1593.60,304.50" fill="none" stroke="#889e9d" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1336.0" y="384.25" width="448.0" height="60.5" fill="#1e3035" stroke="#aeb8a9" stroke-width="1"/>
+<text x="1358.4" y="416.85" font-family="Segoe UI" font-size="24" fill="#e8e2cd">Tu nombre  |</text>
+</g>
+<rect x="1280" y="200" width="560" height="275" fill="none" stroke="#748078" stroke-width="2"/>
+<text x="1280" y="510.7" font-family="Segoe UI" font-size="23" fill="#3e5355">La Voz: «Te he llamado.»</text>
+<text x="1280" y="540.7" font-family="Segoe UI" font-size="23" fill="#3e5355">Nombre → «Me llamo {nombre}.»</text>
+<text x="60" y="619.3" font-family="Segoe UI" font-size="27" fill="#8a5538">1 → 2 → 3 → ELEGIR Y CONFIRMAR EL NOMBRE → 4 → 5</text>
+<text x="60" y="696.2" font-family="Georgia" font-size="28" fill="#263f44">4 · La visión se retira</text>
+<defs><clipPath id="encuadre4"><rect x="60" y="710" width="865" height="320"/></clipPath></defs><g clip-path="url(#encuadre4)">
+<rect x="60" y="710" width="865" height="320" fill="#4c4335" stroke="none" stroke-width="1"/>
+<rect x="94.6" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="84.22" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="293.55" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="283.17" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="492.5" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="482.12" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="691.45" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="681.07" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="890.4000000000001" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="880.0200000000001" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<polygon points="276.25,1030.00 354.10,959.60 423.30,930.80 561.70,930.80 630.90,959.60 708.75,1030.00" fill="#402e24" stroke="none" stroke-width="1"/>
+<polygon points="406.00,927.60 431.95,1014.00 561.70,1014.00 587.65,927.60" fill="#8a512f" stroke="none" stroke-width="1"/>
+<polygon points="302.20,812.40 284.90,758.00 362.75,774.00 362.75,722.80 440.60,758.00 483.85,710.00 527.10,751.60 604.95,716.40 604.95,770.80 691.45,751.60 665.50,818.80 656.85,908.40 587.65,956.40 397.35,956.40 319.50,905.20" fill="#633c29" stroke="none" stroke-width="1"/>
+<polygon points="362.75,777.20 431.95,748.40 553.05,748.40 622.25,777.20 639.55,844.40 587.65,930.80 535.75,975.60 449.25,975.60 397.35,930.80 345.45,844.40" fill="#a35e33" stroke="#422f27" stroke-width="3"/>
+<polygon points="362.75,783.60 431.95,761.20 492.50,777.20 449.25,828.40 354.10,847.60" fill="#b97541" stroke="none" stroke-width="1"/>
+<polygon points="622.25,783.60 553.05,761.20 492.50,777.20 535.75,828.40 630.90,847.60" fill="#90502d" stroke="none" stroke-width="1"/>
+<polygon points="406.00,860.40 492.50,844.40 579.00,860.40 561.70,927.60 492.50,950.00 423.30,927.60" fill="#c19161" stroke="#6a4730" stroke-width="2"/>
+<polygon points="466.55,857.20 492.50,847.60 518.45,857.20 509.80,876.40 475.20,876.40" fill="#573a2c" stroke="none" stroke-width="1"/>
+<polyline points="436.27,918.00 492.50,924.40 548.72,918.00" fill="none" stroke="#624333" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="367.08,833.52 391.30,837.36 417.25,835.76 438.87,831.28" fill="none" stroke="#3c2d26" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="358.43,819.44 444.93,812.72" fill="none" stroke="#6b3e2a" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="548.72,833.52 572.94,837.36 598.89,835.76 620.52,831.28" fill="none" stroke="#3c2d26" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="540.07,819.44 626.58,812.72" fill="none" stroke="#6b3e2a" stroke-width="5" stroke-linejoin="round"/>
+<text x="78" y="737.4" font-family="Segoe UI" font-size="16" fill="#c8bca3">ENCUADRE · ROSTRO ESQUEMÁTICO</text>
+</g>
+<rect x="60" y="710" width="865" height="320" fill="none" stroke="#748078" stroke-width="2"/>
+<rect x="78" y="976" width="829" height="40" fill="#132228" stroke="none" stroke-width="1"/>
+<text x="92" y="1004.6" font-family="Georgia" font-size="24" fill="#f1ead6">La Voz: «Hay algo que debes ver.»</text>
+<text x="60" y="1065.7" font-family="Segoe UI" font-size="23" fill="#3e5355">Primer plano del Klaimyr con los ojos cerrados.</text>
+<text x="60" y="1095.7" font-family="Segoe UI" font-size="23" fill="#3e5355">La cueva cede al fondo pardo de Kharzun.</text>
+<text x="975" y="696.2" font-family="Georgia" font-size="28" fill="#263f44">5 · El despertar</text>
+<defs><clipPath id="encuadre5"><rect x="975" y="710" width="865" height="320"/></clipPath></defs><g clip-path="url(#encuadre5)">
+<rect x="975" y="710" width="865" height="320" fill="#4c4335" stroke="none" stroke-width="1"/>
+<rect x="1009.6" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="999.22" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1208.55" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1198.1699999999998" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1407.5" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1397.12" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1606.45" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1596.07" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<rect x="1805.4" y="780.4" width="138.4" height="224.0" fill="#59523f" stroke="none" stroke-width="1"/>
+<rect x="1795.02" y="767.6" width="160.025" height="19.2" fill="#746349" stroke="none" stroke-width="1"/>
+<polygon points="1191.25,1030.00 1269.10,959.60 1338.30,930.80 1476.70,930.80 1545.90,959.60 1623.75,1030.00" fill="#402e24" stroke="none" stroke-width="1"/>
+<polygon points="1321.00,927.60 1346.95,1014.00 1476.70,1014.00 1502.65,927.60" fill="#8a512f" stroke="none" stroke-width="1"/>
+<polygon points="1217.20,812.40 1199.90,758.00 1277.75,774.00 1277.75,722.80 1355.60,758.00 1398.85,710.00 1442.10,751.60 1519.95,716.40 1519.95,770.80 1606.45,751.60 1580.50,818.80 1571.85,908.40 1502.65,956.40 1312.35,956.40 1234.50,905.20" fill="#633c29" stroke="none" stroke-width="1"/>
+<polygon points="1277.75,777.20 1346.95,748.40 1468.05,748.40 1537.25,777.20 1554.55,844.40 1502.65,930.80 1450.75,975.60 1364.25,975.60 1312.35,930.80 1260.45,844.40" fill="#a35e33" stroke="#422f27" stroke-width="3"/>
+<polygon points="1277.75,783.60 1346.95,761.20 1407.50,777.20 1364.25,828.40 1269.10,847.60" fill="#b97541" stroke="none" stroke-width="1"/>
+<polygon points="1537.25,783.60 1468.05,761.20 1407.50,777.20 1450.75,828.40 1545.90,847.60" fill="#90502d" stroke="none" stroke-width="1"/>
+<polygon points="1321.00,860.40 1407.50,844.40 1494.00,860.40 1476.70,927.60 1407.50,950.00 1338.30,927.60" fill="#c19161" stroke="#6a4730" stroke-width="2"/>
+<polygon points="1381.55,857.20 1407.50,847.60 1433.45,857.20 1424.80,876.40 1390.20,876.40" fill="#573a2c" stroke="none" stroke-width="1"/>
+<polyline points="1351.28,918.00 1407.50,924.40 1463.72,918.00" fill="none" stroke="#624333" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1279.48,829.04 1347.82,825.20 1356.46,835.12 1290.72,839.60" fill="#c7a65e" stroke="#3b2d25" stroke-width="2"/>
+<polyline points="1316.67,828.40 1316.67,837.04" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1273.42,819.44 1359.92,812.72" fill="none" stroke="#6b3e2a" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1461.13,829.04 1529.47,825.20 1538.12,835.12 1472.38,839.60" fill="#c7a65e" stroke="#3b2d25" stroke-width="2"/>
+<polyline points="1498.32,828.40 1498.32,837.04" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1455.07,819.44 1541.58,812.72" fill="none" stroke="#6b3e2a" stroke-width="5" stroke-linejoin="round"/>
+<text x="993" y="737.4" font-family="Segoe UI" font-size="16" fill="#c8bca3">ENCUADRE · ROSTRO ESQUEMÁTICO</text>
+</g>
+<rect x="975" y="710" width="865" height="320" fill="none" stroke="#748078" stroke-width="2"/>
+<text x="975" y="1065.7" font-family="Segoe UI" font-size="23" fill="#3e5355">Mismo encuadre: abre los ojos, sin brillo mágico.</text>
+<text x="975" y="1095.7" font-family="Segoe UI" font-size="23" fill="#3e5355">La quinta viñeta se expande hacia la escena 3D.</text>
+<polyline points="60.00,1155.00 1840.00,1155.00" fill="none" stroke="#b6b3a1" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="1202.5" font-family="Segoe UI" font-size="25" fill="#263f44">PÁGINA COMPLETA → EXPANDIR VIÑETA 5 → ENCADENAR A KHARZUN → ENTREGAR EL CONTROL</text>
+<text x="60" y="1249.8" font-family="Segoe UI" font-size="22" fill="#52615d">Las anteriores permanecen. Avance manual. Rostro final: el modelo aprobado, adaptado a la elección del jugador.</text>
+</svg>
