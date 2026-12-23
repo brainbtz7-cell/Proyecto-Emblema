@@ -1,0 +1,108 @@
+extends RefCounted
+const TALLER = preload("res://mundo/mallas_de_entorno.gd")
+static func material(color: Color) -> StandardMaterial3D:
+	var m:=StandardMaterial3D.new();m.albedo_color=color;m.roughness=.92;return m
+static func bloque(padre: Node3D,nombre: String,p: Vector3,t: Vector3,m: Material,solido := true,giro := 0.0) -> MeshInstance3D:
+	var vista:=MeshInstance3D.new();vista.name=nombre;var caja:=BoxMesh.new();caja.size=t;vista.mesh=caja;vista.material_override=m;vista.position=p;vista.rotation.y=giro;padre.add_child(vista)
+	if solido:
+		var cuerpo:=StaticBody3D.new();var forma:=CollisionShape3D.new();var fisica:=BoxShape3D.new();fisica.size=t;forma.shape=fisica;cuerpo.add_child(forma);vista.add_child(cuerpo)
+	return vista
+static func rotulo(padre: Node3D,texto: String,p: Vector3) -> void:
+	var l:=Label3D.new();l.text=texto;l.position=p;l.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");l.font_size=55;l.pixel_size=.014;l.billboard=BaseMaterial3D.BILLBOARD_ENABLED;padre.add_child(l)
+static func edificio(padre: Node3D,nombre: String,p: Vector3,t: Vector3,m: Dictionary) -> Node3D:
+	var casa:=Node3D.new();casa.name=nombre;casa.position=p;padre.add_child(casa)
+	bloque(casa,"Cimiento",Vector3(0,.08,0),Vector3(t.x+.6,.16,t.z+.6),m.piedra)
+	bloque(casa,"Cuerpo",Vector3(0,t.y*.5,0),t,m.arcilla)
+	var lote:=TALLER.new()
+	for lado in [-1.0,1.0]:
+		for z in [-t.z*.5,t.z*.5]:lote.bloque(Vector3(lado*(t.x*.5-.5),t.y*.5,z),Vector3(1,t.y,.85),m.piedra)
+		lote.bloque(Vector3(0,t.y+.25,lado*t.z*.5),Vector3(t.x+1,.5,.65),m.clara)
+	lote.bloque(Vector3(0,t.y+.2,0),Vector3(t.x+.8,.4,t.z+.8),m.piedra)
+	lote.bloque(Vector3(0,t.y+.6,0),Vector3(t.x-1,.4,t.z-1),m.arcilla)
+	lote.bloque(Vector3(0,t.y+.9,0),Vector3(t.x-2,.2,t.z-2),m.clara)
+	# La fachada permanece completa. La puerta usa el viaje existente hacia la cámara seca.
+	lote.bloque(Vector3(0,1.8,t.z*.5+.08),Vector3(3.2,3.6,.13),m.oscura)
+	for lado in [-1.0,1.0]:lote.bloque(Vector3(lado*1.9,2.0,t.z*.5+.15),Vector3(.6,4,.6),m.clara)
+	lote.bloque(Vector3(0,4.1,t.z*.5+.12),Vector3(4.5,.45,.7),m.piedra)
+	for i in range(1,int(t.y/1.4)):
+		lote.bloque(Vector3(0,i*1.4,t.z*.5+.03),Vector3(t.x-.4,.05,.05),m.oscura)
+	for lado in [-1.0,1.0]:
+		lote.bloque(Vector3(lado*t.x*.32,2.8,t.z*.5+.04),Vector3(1.4,1.8,.06),m.oscura)
+		lote.bloque(Vector3(lado*t.x*.32,2.8,t.z*.5+.08),Vector3(.75,1.3,.04),m.brillo)
+	lote.terminar(casa,"Fachada")
+	return casa
+static func construir(ciudad: Node3D) -> Dictionary:
+	var a: Resource=ciudad.ajustes
+	var m: Dictionary={"piedra":material(a.color_piedra),"clara":material(a.color_arena),"arcilla":material(a.color_arcilla),"oscura":material(Color("493c2c")),"brillo":material(Color("b68b4a"))}
+	var suelo: Node3D=load("res://mundo/kharzun/suelo_kharzun.gd").new();suelo.name="Terreno";ciudad.add_child(suelo)
+	bloque(suelo,"PlataformaContinua",Vector3(0,-.2,0),Vector3(a.recinto.size.x,.4,a.recinto.size.y),m.piedra)
+	bloque(ciudad,"LechoRocoso",Vector3(0,-3,0),Vector3(340,4,190),m.oscura,false)
+	var calles:=TALLER.new()
+	for z in [-18.0,44.0]:calles.bloque(Vector3(0,.013,z),Vector3(248,.02,8),m.clara)
+	for x in [-95.0,-58.0,-22.0,30.0,100.0]:calles.bloque(Vector3(x,.026,-2.5),Vector3(4,.02,93),m.clara)
+	calles.bloque(Vector3(-72,.04,27.5),Vector3(3,.02,33),m.clara)
+	calles.bloque(Vector3(-45,.04,41),Vector3(4,.02,6),m.clara)
+	calles.bloque(Vector3(5,.04,35),Vector3(5,.02,18),m.clara)
+	calles.bloque(Vector3(36,.04,31),Vector3(5,.02,26),m.clara)
+	calles.bloque(Vector3(42,.04,18),Vector3(12,.02,5),m.clara)
+	calles.terminar(ciudad,"Calzadas")
+	edificio(ciudad,"Posada",Vector3(-72,0,3),Vector3(20,9,16),m)
+	edificio(ciudad,"ForjaExterior",Vector3(-45,0,30),Vector3(20,6,16),m)
+	rotulo(ciudad,"Posada",Vector3(-72,4.7,11.8));rotulo(ciudad,"Forja",Vector3(-45,4.7,38.8))
+	# Reservas de la capital según las plantas V2; no generan encargos o habitantes nuevos.
+	var plano: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://arte_diseno/kharzun/planos_y_vinetas_v2/plano_urbano_v2.json"))
+	var i:=0
+	for r: Array in plano.reservas_urbanas:
+		i+=1;edificio(ciudad,"ReservaUrbana%02d"%i,Vector3(float(r[0])+float(r[2])/2,0,float(r[1])+float(r[3])/2),Vector3(float(r[2]),5.0+(i%3)*2.1,float(r[3])),m)
+	var patio:=Node3D.new();patio.name="PatioDeInstruccion";ciudad.add_child(patio)
+	bloque(patio,"SueloPatio",Vector3(5.5,.04,13),Vector3(47,.06,26),m.clara,false)
+	for centro in [Vector3(-4,0,13),Vector3(13,0,13)]:
+		var aro:=MeshInstance3D.new();var anillo:=TorusMesh.new();anillo.inner_radius=4.65;anillo.outer_radius=4.8;anillo.rings=32;anillo.ring_segments=6;aro.mesh=anillo;aro.material_override=m.arcilla;aro.position=centro+Vector3.UP*.1;patio.add_child(aro)
+		for j in 12:
+			var angulo:=TAU*j/12
+			if j in [2,3,4]:continue
+			bloque(patio,"Poste",centro+Vector3(cos(angulo)*4.9,.4,sin(angulo)*4.9),Vector3(.16,.8,.16),m.oscura)
+	for x in [-15.0,25.0]:bloque(patio,"BordePatio",Vector3(x,.45,26),Vector3(8,.9,.7),m.piedra)
+	bloque(patio,"MesaInstructor",Vector3(5,.6,1),Vector3(3,1.2,1.1),m.arcilla)
+	var coliseo:=Node3D.new();coliseo.name="Coliseo";coliseo.position=Vector3(64,0,18);ciudad.add_child(coliseo)
+	for j in 32:
+		var angulo:=TAU*j/32
+		if absf(wrapf(angulo-PI,-PI,PI))<.22:continue
+		var p:=Vector3(cos(angulo)*18,2.6,sin(angulo)*18)
+		bloque(coliseo,"Muro%02d"%j,p,Vector3(3.7,5.2,1.0),m.arcilla,true,-angulo+PI*.5)
+		bloque(coliseo,"Remate%02d"%j,p+Vector3.UP*2.7,Vector3(3.9,.4,1.3),m.clara,false,-angulo+PI*.5)
+		for grada in 4:
+			var radio:=13.4+grada
+			bloque(coliseo,"Grada",Vector3(cos(angulo)*radio,.25+grada*.45,sin(angulo)*radio),Vector3(2.9,.5+grada*.9,1),m.piedra,true,-angulo+PI*.5)
+	for z in [-4.2,4.2]:bloque(coliseo,"Jamba",Vector3(-18,2.8,z),Vector3(1.1,5.6,1.1),m.clara)
+	bloque(coliseo,"Dintel",Vector3(-18,5.8,0),Vector3(1.4,.6,9.6),m.piedra)
+	var arena:=MeshInstance3D.new();var disco:=CylinderMesh.new();disco.top_radius=11.7;disco.bottom_radius=11.7;disco.height=.05;disco.radial_segments=48;arena.mesh=disco;arena.position.y=.04;arena.material_override=m.clara;coliseo.add_child(arena)
+	rotulo(coliseo,"Coliseo de la prueba",Vector3(-18,6.8,0))
+	# Cerco visible y volumen técnico alto: ni el salto ni el nado cruzan el perímetro.
+	for lado in [-1.0,1.0]:
+		bloque(ciudad,"Muralla",Vector3(0,1.2,lado*55),Vector3(260,2.4,1),m.piedra)
+		var limite:=bloque(ciudad,"LimiteTecnico",Vector3(0,5,lado*55.4),Vector3(260,10,.35),m.oscura);limite.visible=false
+		bloque(ciudad,"Muralla",Vector3(lado*129,1.2,0),Vector3(1,2.4,112),m.piedra)
+		limite=bloque(ciudad,"LimiteTecnico",Vector3(lado*129.4,5,0),Vector3(.35,10,112),m.oscura);limite.visible=false
+
+	var kelp:=TALLER.new();var vegetal:=material(Color("716540"));vegetal.cull_mode=BaseMaterial3D.CULL_DISABLED
+	for j in 32:
+		var lado: float=-1.0 if j%2 else 1.0
+		var base:=Vector3(-122+(j/2)*15.2,0,lado*53)
+		for hoja in 3:
+			var alto: float=1.8+((j+hoja)%5)*.42
+			var raiz:=base+Vector3(hoja*.18,0,0)
+			kelp.viga(raiz,raiz+Vector3(.3+hoja*.12,alto,0),.10,vegetal)
+			kelp.bloque(raiz+Vector3(.35,alto*.6,0),Vector3(.46,alto*.56,.025),vegetal,Vector3(0,0,.22-hoja*.15))
+	kelp.terminar(ciudad,"AlgasDeBorde")
+	var interior:=Node3D.new();interior.name="CamaraSeca";interior.position=Vector3(0,-100,0);ciudad.add_child(interior)
+	bloque(interior,"Piso",Vector3(0,-.15,0),Vector3(14,.3,12),m.clara)
+	for lado in [-1.0,1.0]:
+		bloque(interior,"Muro",Vector3(lado*7,3.5,0),Vector3(.5,7,12),m.arcilla)
+		bloque(interior,"Muro",Vector3(0,3.5,lado*6),Vector3(14,7,.5),m.piedra)
+	bloque(interior,"Techo",Vector3(0,7,0),Vector3(14,.4,12),m.piedra)
+	bloque(interior,"BancoDeForja",Vector3(0,.65,-3),Vector3(4,1.3,1.6),m.oscura)
+	bloque(interior,"Yunque",Vector3(0,1.6,-3),Vector3(1.7,.6,.65),m.piedra)
+	bloque(interior,"Horno",Vector3(-4,1.2,-4),Vector3(2,2.4,2),m.arcilla)
+	var luz:=OmniLight3D.new();luz.position=Vector3(0,5,-1);luz.omni_range=17;luz.light_energy=2;luz.light_color=Color("ffe2b3");interior.add_child(luz)
+	return {"materiales":m,"interior":interior,"coliseo":coliseo}

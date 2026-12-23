@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTOGUARDADO: intervalo inicial de dos minutos = true
+AUTOGUARDADO: muchos eventos no escriben inmediatamente = true
+AUTOGUARDADO: no guarda antes de dos minutos = true
+AUTOGUARDADO: el intervalo guarda los datos actuales = true
+AUTOGUARDADO: cambios posteriores esperan el siguiente intervalo = true
+AUTOGUARDADO: segundo intervalo guarda sin perder cambios = true
+AUTOGUARDADO: guardado manual inmediato y reinicia el reloj = true
+AUTOGUARDADO: el manual evita otro autoguardado enseguida = true
+AUTOGUARDADO: también guarda posición/estado sin una señal nueva = true
+AUTOGUARDADO: no cuenta tiempo en el menú sin aventura = true
+AUTOGUARDADO: las herramientas sin autoguardado no cuentan tiempo = true
+AUTOGUARDADO: un archivo bloqueado no se sobrescribe automáticamente = true
+AUTOGUARDADO: suspender la aplicación conserva el guardado de seguridad = true
+AUTOGUARDADO: un fallo de disco no reintenta en cada cuadro = true
+AUTOGUARDADO_FINAL controles=14 fallos=0

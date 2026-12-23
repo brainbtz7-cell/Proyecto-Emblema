@@ -1,0 +1,19 @@
+extends Node3D
+signal usado(jugador: Jugador)
+@export var titulo := "Instructor"
+@export var accion := "Hablar"
+var zona: Interactuable
+var rotulo: Label3D
+var figura: Node3D
+func _ready() -> void:
+	add_to_group("personajes_con_nombre")
+	figura=load("res://personajes/modelos/klaimyr/bandido_robusto_jugable.tscn").instantiate()
+	figura.name="Modelo";figura.rotation.y=PI;add_child(figura)
+	zona=Interactuable.new();zona.name="Interactuable";zona.accion=accion
+	var forma:=CollisionShape3D.new();var esfera:=SphereShape3D.new();esfera.radius=1.4;forma.shape=esfera;forma.position.y=.8;zona.add_child(forma);add_child(zona)
+	zona.usado.connect(func(jugador: Jugador) -> void:usado.emit(jugador))
+	rotulo=Label3D.new();rotulo.text=titulo;rotulo.position.y=2.5;rotulo.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");rotulo.font_size=40;rotulo.pixel_size=.008;rotulo.billboard=BaseMaterial3D.BILLBOARD_ENABLED;add_child(rotulo)
+func _process(delta: float) -> void:
+	if figura.has_method("animar"):figura.animar(delta,Vector3.ZERO,5.5,true,Vector3.BACK)
+func habilitar(valor: bool) -> void:
+	zona.disponible=valor;rotulo.text=("! " if valor else "")+titulo

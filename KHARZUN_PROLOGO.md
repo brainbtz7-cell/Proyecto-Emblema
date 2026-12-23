@@ -1,5 +1,7 @@
 # Kharzun: preparación del prólogo
 
+**Estado vigente:** el creador aprobó V2 e indicó construir el primer bloque en la copia aislada. [Construcción y pruebas](KHARZUN_CONSTRUCCION_INICIAL.md). El agua también debe ser parda; cámara seca y caminar/nadar al esprintar confirmados. Los estados anteriores de solo planos quedan como antecedentes.
+
 **Dirección vigente V2:** [láminas y escala urbana](arte_diseno/kharzun/planos_y_vinetas_v2/index.html), marrones minerales y superficie comparable a Riscabruna. Forja seca y caminar/nadar al esprintar confirmados por el creador; las indicaciones previas de que esas decisiones estaban pendientes quedan como antecedente histórico.
 
 Estado: primer bloque aprobado por el creador, con prioridad de diagramar antes de construir. Kharzun es una capital submarina. Preparación aislada; todavía no conectada al menú ni trasladada a la versión jugable. La primera visión, el nombre, los guardados existentes y Salbruma permanecen como estaban.

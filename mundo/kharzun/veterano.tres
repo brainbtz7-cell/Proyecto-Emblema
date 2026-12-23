@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "Veterano de Kharzun"
+disposicion = "neutral"
+permite_retirada = false
+nivel = 2
+salud = 28
+fuerza = 12
+agilidad = 8
+armadura = 1
+defensa_base = 8
+precision = 1
+dado_dano = 6
+dano_fijo = 0
+id_arma = "arma_de_practica"
+arma = "Arma de práctica"
+patron = Array[String](["golpe", "guardia", "golpe"])

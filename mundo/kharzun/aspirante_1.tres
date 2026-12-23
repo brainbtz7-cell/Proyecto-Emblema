@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://nucleo/combate/ficha_rival.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "Aspirante · primer duelo"
+disposicion = "neutral"
+permite_retirada = false
+nivel = 2
+salud = 22
+fuerza = 10
+agilidad = 6
+armadura = 0
+defensa_base = 8
+precision = 1
+dado_dano = 4
+dano_fijo = 0
+id_arma = "arma_de_practica"
+arma = "Arma de práctica"
+patron = Array[String](["golpe", "guardia", "golpe"])

@@ -29,6 +29,7 @@ var _en_portada := true
 var _transicion_entrada := false
 var _preparacion:=preload("res://interfaz/menu/preparacion_de_escena.gd").new(SALBRUMA)
 var _cargando_mundo:=false
+var fabrica_de_preparacion: Callable
 
 @onready var _inicio: PanelContainer = $Inicio
 @onready var _acciones: VBoxContainer = $Inicio/Columna/Acciones
@@ -273,6 +274,9 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 		boton.disabled=true
 	_estado.add_theme_color_override("font_color",Color("dedccc"))
 	_estado.visible=not nueva_aventura
+	var destino:=Guardado.escena_de_entrada()
+	var nombre_destino: String="Kharzun" if Guardado.origen_kharzun else "Salbruma"
+	_preparacion=fabrica_de_preparacion.call(destino) if fabrica_de_preparacion.is_valid() else preload("res://interfaz/menu/preparacion_de_escena.gd").new(destino)
 	var error:=_preparacion.iniciar()
 	var arbol:=get_tree()
 	if nueva_aventura:
@@ -287,12 +291,12 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 					if is_instance_valid(boton):boton.disabled=anteriores[boton]
 				_cargando_mundo=false;_restaurar_tras_error();_cancelar_borrado();return
 	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		_estado.text="Preparando Salbruma… %d %%"%roundi(_preparacion.progreso()*100)
+		_estado.text="Preparando %s… %d %%"%[nombre_destino,roundi(_preparacion.progreso()*100)]
 		await arbol.process_frame
 		if not is_inside_tree():return
 	var escena: PackedScene=_preparacion.recoger() if error==OK else null
 	if escena!=null:
-		_estado.text="Entrando a Salbruma…"
+		_estado.text="Entrando a %s…"%nombre_destino
 		await arbol.process_frame
 		if not is_inside_tree():return
 		Interfaz.reiniciar_avisos_de_encargos()
@@ -304,7 +308,7 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 	_cargando_mundo=false
 	_restaurar_tras_error()
 	_estado.remove_theme_color_override("font_color")
-	_mostrar_error("No se pudo preparar Salbruma. Podés volver a intentar.")
+	_mostrar_error("No se pudo preparar %s. Podés volver a intentar."%nombre_destino)
 
 
 func _mostrar_controles(activos: bool) -> void:

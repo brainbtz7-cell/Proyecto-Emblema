@@ -1,0 +1,32 @@
+{
+  "estado": "primer bloque construido solo en copia aislada",
+  "total_controles": 164,
+  "pruebas": [
+    {
+      "registro": "bloque.log",
+      "controles": 39,
+      "fallos": 0
+    },
+    {
+      "registro": "vision.log",
+      "controles": 43,
+      "fallos": 0
+    },
+    {
+      "registro": "menu.log",
+      "controles": 68,
+      "fallos": 0
+    },
+    {
+      "registro": "autoguardado.log",
+      "controles": 14,
+      "fallos": 0
+    }
+  ],
+  "resultado_coliseo": "controlado en el motor para verificar retorno, recompensa y persistencia; no una prueba de balance aleatorio",
+  "revision_grafica": "no realizada: requiere permiso",
+  "partida_habitual": "no leída ni modificada",
+  "juego_principal": "a0edef3, sin cambios",
+  "fuente_plan": "arte_diseno/kharzun/planos_y_vinetas_v2/plano_urbano_v2.json",
+  "agua": "parda, con sedimento; corrección posterior sustituye el azul de las láminas V2"
+}

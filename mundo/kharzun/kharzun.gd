@@ -1,0 +1,163 @@
+extends Node3D
+## Primer bloque del origen, construido solo en la copia aislada.
+@export var ajustes: Resource = preload("res://mundo/kharzun/ajustes_kharzun.tres")
+const CONSTRUCCION = preload("res://mundo/kharzun/construccion_kharzun.gd")
+const PUESTO = preload("res://mundo/kharzun/puesto_kharzun.gd")
+var jugador: Jugador
+var estado: Node
+var duelos: Array[Node3D] = []
+var forjador: Node3D
+var interior: Node3D
+var preparados := false
+var guardando := false
+var combatiendo := false
+var conversando := false
+var _interior_anterior := false
+var _hud: PanelContainer
+var _objetivo: Label
+var _sedimento: CPUParticles3D
+var ambiente_exterior: Environment
+var ambiente_interior: Environment
+
+func _ready() -> void:
+	# Reiniciar desde pausa también vuelve a la identidad antes de crear el origen.
+	if Guardado.nombre_protagonista.is_empty():
+		get_tree().change_scene_to_file.call_deferred("res://interfaz/menu_principal.tscn");return
+	set_meta("nombre_escenario","Kharzun · Distrito de la prueba")
+	set_meta("plano_rect",ajustes.recinto);set_meta("origen_plano",global_position)
+	set_meta("pueblo_unificado",true);set_meta("color_plano",Color("9e825e"))
+	var piezas := CONSTRUCCION.construir(self);interior=piezas.interior
+	estado=preload("res://mundo/kharzun/estado_bloque.gd").new();estado.name="ProgresoDelOrigen";add_child(estado)
+	_ambientes()
+	jugador=preload("res://jugador/jugador.tscn").instantiate()
+	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
+	jugador.name="Jugador";jugador.position=Vector3(-72,.05,42);jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
+	forjador=_puesto("Forjador",Vector3(0,-100,-4.8),"Hablar con el forjador")
+	forjador.zona.position.z=1.8;forjador.usado.connect(_hablar_forjador)
+	for i in 3:
+		var p: Vector3=[Vector3(-4,0,13),Vector3(13,0,13),Vector3(64,0,18)][i]
+		var puesto:=_puesto(["Primer aspirante","Segundo aspirante","Veterano del coliseo"][i],p,"Iniciar prueba")
+		puesto.usado.connect(_iniciar_duelo.bind(i));duelos.append(puesto)
+	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,2),"Entrar en la forja")
+	_crear_viaje(Vector3(0,-100,4.5),Vector3(-45,.05,42),"Salir a Kharzun")
+	_crear_sedimento()
+	_crear_hud();estado.cambiado.connect(_actualizar)
+	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
+	_actualizar();preparados=true
+	_registrar_ambientes.call_deferred()
+
+func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
+	var npc:=PUESTO.new();npc.name=titulo.validate_node_name();npc.titulo=titulo;npc.position=p;npc.accion=accion;add_child(npc);return npc
+
+func _ambiente(color: Color,densidad: float) -> Environment:
+	var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=color*.65
+	e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;e.ambient_light_color=Color("c8ad80");e.ambient_light_energy=.65
+	e.fog_enabled=true;e.fog_light_color=color;e.fog_density=densidad;e.tonemap_mode=Environment.TONE_MAPPER_FILMIC
+	return e
+func _ambientes() -> void:
+	ambiente_exterior=_ambiente(ajustes.color_agua,ajustes.densidad_agua)
+	ambiente_interior=_ambiente(Color("59462e"),.001)
+	var mundo:=WorldEnvironment.new();mundo.name="AguaParda";mundo.environment=ambiente_exterior;add_child(mundo)
+	var luz:=DirectionalLight3D.new();luz.name="LuzFiltrada";luz.rotation_degrees=Vector3(-48,-35,0);luz.light_color=Color("ecd6ae");luz.light_energy=1.15;luz.shadow_enabled=true;add_child(luz)
+func _registrar_ambientes() -> void:
+	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,ambiente_exterior,240.0)
+	preload("res://mundo/perfil_visual_regional.gd").registrar(interior,en_camara_seca,ambiente_interior,35.0)
+	# El interior se usa solo para diálogo/forja; no alberga combates.
+	interior.set_meta("nombre_escenario","Kharzun · Cámara seca de la forja")
+func contiene(p: Vector3) -> bool:return p.y>-30 and ajustes.recinto.has_point(Vector2(p.x,p.z))
+func en_camara_seca(p: Vector3) -> bool:return p.y<-80
+func _process(_delta: float) -> void:
+	if not preparados:return
+	var seco:=en_camara_seca(jugador.global_position)
+	if seco!=_interior_anterior:
+		_interior_anterior=seco
+		if seco:jugador.camara.entrar_en_edificio(interior,5.0,-55.0)
+		else:jugador.camara.salir_de_edificio(interior)
+	_sedimento.emitting=not seco
+	_sedimento.position=jugador.position+Vector3.UP*4
+	_hud.visible=not Interfaz.ocupada()
+
+func _crear_viaje(posicion: Vector3,llegada: Vector3,accion: String) -> void:
+	var entrada:=Marker3D.new();entrada.position=llegada;add_child(entrada)
+	var viaje:=BoteDeViaje.new();viaje.name=accion.validate_node_name();viaje.position=posicion;viaje.destino=entrada;viaje.accion=accion;viaje.efecto_de_travesia=&""
+	var zona:=Interactuable.new();zona.name="Interactuable";var forma:=CollisionShape3D.new();var esfera:=SphereShape3D.new();esfera.radius=1.25;forma.shape=esfera;forma.position.y=.8;zona.add_child(forma);viaje.add_child(zona);add_child(viaje)
+
+func _crear_hud() -> void:
+	var capa:=CanvasLayer.new();capa.name="ObjetivoDelOrigen";add_child(capa)
+	_hud=PanelContainer.new();_hud.position=Vector2(24,134);_hud.custom_minimum_size=Vector2(330,0)
+	var estilo:=StyleBoxFlat.new();estilo.bg_color=Color(.11,.085,.05,.8);estilo.set_content_margin_all(12);_hud.add_theme_stylebox_override("panel",estilo);capa.add_child(_hud)
+	_objetivo=Label.new();_objetivo.custom_minimum_size.x=330;_objetivo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_objetivo.add_theme_font_override("font",preload("res://interfaz/fuentes/cormorant_garamond.ttf"));_objetivo.add_theme_font_size_override("font_size",22);_hud.add_child(_objetivo)
+func _actualizar() -> void:
+	if not is_instance_valid(_objetivo):return
+	var materiales:=int(estado.origen.hitos.has("duelo_0"))+int(estado.origen.hitos.has("duelo_1"))
+	_objetivo.text="Kharzun · Prueba de ingreso\n"+estado.objetivo()
+	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
+	for i in duelos.size():duelos[i].habilitar(estado.puede_duelo(i))
+
+## Una fase se confirma solo después de escribir el punto completo; el fallo restaura el anterior.
+func confirmar_accion(accion: String) -> bool:
+	if guardando:return false
+	var antes: Dictionary=estado.a_diccionario()
+	if not estado.aplicar(accion):return false
+	guardando=true
+	var ok:=Guardado.guardar()
+	guardando=false
+	if not ok:
+		estado.desde_diccionario(antes);Interfaz.mostrar_aviso_contextual("No se pudo guardar","El objetivo sigue pendiente. Podés volver a intentar.");return false
+	estado.cambiado.emit();return true
+
+func _hablar_forjador(_actor: Jugador) -> void:
+	if conversando or combatiendo:return
+	conversando=true
+	var arma: String=jugador.estilo_de_pelea.nombre_de_arma(jugador.estilo_de_pelea.arma)
+	if not estado.origen.hitos.has("encargo_forja"):
+		await Interfaz.dialogo.decir("Forjador",ajustes.saludo_forjador%arma)
+		Interfaz.dialogo.cerrar();confirmar_accion("encargo_forja")
+	elif estado.origen.paso=="armamento" and estado.origen.hitos.has_all(["duelo_0","duelo_1"]):
+		await Interfaz.dialogo.decir("Forjador",ajustes.antes_de_forjar%arma)
+		Interfaz.dialogo.cerrar()
+		if confirmar_accion("forjar"):
+			await Interfaz.dialogo.decir("Forjador",ajustes.arma_terminada%arma);Interfaz.dialogo.cerrar()
+	else:
+		await Interfaz.dialogo.decir("Forjador",estado.objetivo());Interfaz.dialogo.cerrar()
+	conversando=false
+
+func _iniciar_duelo(actor: Jugador,indice: int) -> void:
+	if combatiendo or conversando or not estado.puede_duelo(indice):return
+	conversando=true
+	var texto: String=ajustes.aviso_coliseo if indice==2 else ajustes.aviso_duelo
+	var aceptar: int=await Interfaz.dialogo.preguntar(duelos[indice].titulo,texto,["Comenzar la prueba","Todavía no"],1)
+	Interfaz.dialogo.cerrar();conversando=false
+	if aceptar!=0 or not is_inside_tree():return
+	await get_tree().create_timer(.22).timeout
+	if not is_inside_tree():return
+	abrir_duelo(indice)
+
+func abrir_duelo(indice: int) -> bool:
+	if combatiendo or not estado.puede_duelo(indice) or Interfaz.combate.visible:return false
+	combatiendo=true
+	jugador.nadando=false;jugador.modelo.nadando=false;jugador.regresando_al_apoyo=false;jugador.velocity=Vector3.ZERO
+	# Práctica sin daño persistente: cada prueba comienza con la vida completa.
+	jugador.pv_actuales=jugador.salud_maxima()
+	var ficha: FichaRival=[ajustes.aspirante_1,ajustes.aspirante_2,ajustes.veterano][indice]
+	jugador.encarar(duelos[indice].global_position);jugador.camara.encuadrar_combate(duelos[indice])
+	Interfaz.combate.terminado.connect(_cerrar_duelo.bind(indice),CONNECT_ONE_SHOT)
+	Interfaz.combate.iniciar(jugador.modelo,duelos[indice].figura,ficha.nombre,ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ficha,{"nivel":ficha.nivel,"repetible":false,"incluido_en_hito":true,"clave":"kharzun:"+str(indice)})
+	# La arena comparte el motor actual; en estas pruebas la copia del compañero se retira.
+	var arena: ArenaDeCombate=Interfaz.combate.arena
+	if is_instance_valid(arena.companero_domador):arena.companero_domador.queue_free();arena.companero_domador=null
+	return true
+func _cerrar_duelo(victoria: bool,indice: int) -> void:
+	combatiendo=false;jugador.camara.restaurar_exploracion();jugador.pv_actuales=jugador.salud_maxima()
+	if victoria:
+		if confirmar_accion("coliseo" if indice==2 else "duelo_"+str(indice)):
+			Interfaz.mostrar_aviso_contextual("Prueba superada" if indice==2 else "Duelo superado",estado.objetivo())
+	else:_actualizar()
+func _exit_tree() -> void:
+	if is_instance_valid(Interfaz):Interfaz.establecer_mapa_disponible(true)
+
+func _crear_sedimento() -> void:
+	_sedimento=CPUParticles3D.new();_sedimento.name="SedimentoSuspendido";_sedimento.amount=48;_sedimento.lifetime=18;_sedimento.preprocess=3
+	_sedimento.emission_shape=CPUParticles3D.EMISSION_SHAPE_BOX;_sedimento.emission_box_extents=Vector3(14,7,14);_sedimento.gravity=Vector3.ZERO;_sedimento.direction=Vector3(.15,.8,.1);_sedimento.initial_velocity_min=.04;_sedimento.initial_velocity_max=.12
+	var esfera:=SphereMesh.new();esfera.radius=.018;esfera.height=.036;esfera.radial_segments=6;esfera.rings=3
+	var material:=StandardMaterial3D.new();material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;material.albedo_color=Color(.68,.56,.36,.17);esfera.material=material;_sedimento.mesh=esfera;add_child(_sedimento)

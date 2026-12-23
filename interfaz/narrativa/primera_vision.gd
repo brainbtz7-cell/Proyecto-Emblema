@@ -49,7 +49,7 @@ func _ready() -> void:
 	confirmar=_boton("Confirmar nombre",_identidad);confirmar.pressed.connect(_confirmar_nombre);nombre.text_submitted.connect(func(_texto: String) -> void:_confirmar_nombre())
 	avanzar=_boton("Continuar",_columna);avanzar.pressed.connect(_avanzar)
 	_salida=BoxContainer.new();_salida.alignment=BoxContainer.ALIGNMENT_CENTER;_salida.add_theme_constant_override("separation",24);_columna.add_child(_salida)
-	seguir=_boton("Continuar a Salbruma",_salida);seguir.pressed.connect(_terminar.bind(true))
+	seguir=_boton("Continuar a Kharzun" if Guardado.origen_kharzun else "Continuar a Salbruma",_salida);seguir.pressed.connect(_terminar.bind(true))
 	var volver:=_boton("Volver al menú",_salida);volver.pressed.connect(_terminar.bind(false))
 	regreso=_boton("Volver al menú",self);regreso.position=Vector2(24,20);regreso.pressed.connect(_terminar.bind(false))
 	omitir=_boton("Omitir visión",self);omitir.pressed.connect(_iniciar_cierre)

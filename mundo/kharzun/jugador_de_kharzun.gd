@@ -1,0 +1,41 @@
+extends "res://jugador/jugador.gd"
+## El controlador general permanece intacto: esta regla solo existe en Kharzun.
+var regresando_al_apoyo := false
+func _actualizar_acompanante_domador() -> void:
+	pass # La admisión se realiza sin acompañantes.
+func _physics_process(delta: float) -> void:
+	var ciudad := get_parent()
+	var seco: bool = ciudad.en_camara_seca(global_position)
+	var entrada := Input.get_vector("mover_izquierda","mover_derecha","mover_adelante","mover_atras") if not Interfaz.ocupada() else Vector2.ZERO
+	var esprintando := not seco and Input.is_action_pressed("correr") and entrada.length_squared()>.01
+	if esprintando or (regresando_al_apoyo and not seco):
+		_desplazamiento_sumergido(delta,entrada,esprintando)
+	else:
+		nadando=false;modelo.nadando=false;regresando_al_apoyo=false
+		super._physics_process(delta)
+func _desplazamiento_sumergido(delta: float,entrada: Vector2,esprintando: bool) -> void:
+	var ajustes: Resource=get_parent().ajustes
+	var direccion := Vector3(entrada.x,0,entrada.y).rotated(Vector3.UP,camara.rotation.y)
+	var piso := Suelo.altura_en(self,global_position.x,global_position.z,[get_rid()])
+	# El rayo superior puede encontrar un techo: se consulta desde los pies para apoyar.
+	var consulta := PhysicsRayQueryParameters3D.create(global_position+Vector3.UP*.12,global_position-Vector3.UP*3,1)
+	consulta.exclude=[get_rid()]
+	var apoyo := get_world_3d().direct_space_state.intersect_ray(consulta)
+	if not apoyo.is_empty():piso=apoyo.position.y
+	if not is_finite(piso) or piso>global_position.y+.3:piso=0.0
+	var destino_y: float=piso+(ajustes.altura_nado if esprintando else 0)
+	var horizontal := Vector3(velocity.x,0,velocity.z).move_toward(direccion*ajustes.velocidad_nado,aceleracion*delta)
+	velocity=Vector3(horizontal.x,clampf((destino_y-global_position.y)*ajustes.respuesta_nado,-3,3),horizontal.z)
+	if not esprintando:velocity.y=minf(-.15,velocity.y)
+	move_and_slide()
+	regresando_al_apoyo=esprintando or (not is_on_floor() and global_position.y>piso+.04)
+	nadando=regresando_al_apoyo;modelo.nadando=nadando
+	modelo.animar(delta,velocity,ajustes.velocidad_nado,is_on_floor(),direccion,1.0 if esprintando else 0.0)
+	if is_on_floor():_ultimo_lugar_seguro=global_position
+func _levantar_polvo() -> void:
+	if get_parent().en_camara_seca(global_position):super._levantar_polvo()
+func configurar_duelo(datos: Dictionary) -> void:
+	super.configurar_duelo(datos)
+	datos.player["bonos_companero"]={}
+	if not get_parent().estado.origen.hitos.has("arma_forjada"):
+		datos.player.weapon.displayName += " · de práctica"

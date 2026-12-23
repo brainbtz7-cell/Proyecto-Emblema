@@ -27,6 +27,8 @@ var subclase_inicial := "especialista"
 ## Identidad elegida en la primera visión; las partidas antiguas no requieren renombrarse.
 var nombre_protagonista := ""
 var primera_vision_completada := false
+## Campo opcional: las partidas anteriores conservan su entrada a Salbruma.
+var origen_kharzun := false
 const NOMBRE=preload("res://interfaz/narrativa/nombre_de_personaje.gd")
 
 
@@ -84,7 +86,7 @@ func guardar() -> bool:
 
 func _datos_de_inicio() -> Dictionary:
 	return {"nombre":nombre_protagonista,"vision_completada":primera_vision_completada,
-		"clase":clase_inicial,"subclase":subclase_inicial}
+		"clase":clase_inicial,"subclase":subclase_inicial,"origen_kharzun":origen_kharzun}
 
 
 ## Punto de recuperación ligero: no necesita construir el mundo para conservar la identidad.
@@ -139,6 +141,7 @@ func cargar() -> bool:
 	var inicio: Dictionary=datos.get("inicio",{})
 	nombre_protagonista=str(inicio.get("nombre",""))
 	primera_vision_completada=bool(inicio.get("vision_completada",true))
+	origen_kharzun=bool(inicio.get("origen_kharzun",false))
 	if CatalogoDeClases.valida(str(inicio.get("clase","")),str(inicio.get("subclase",""))):
 		clase_inicial=str(inicio.clase);subclase_inicial=str(inicio.subclase)
 	var sistemas: Dictionary = datos["sistemas"]
@@ -179,6 +182,7 @@ func reiniciar_progreso() -> void:
 	subclase_inicial = "especialista"
 	nombre_protagonista=""
 	primera_vision_completada=false
+	origen_kharzun=true
 	_restaurando = true
 	Encargos.desde_diccionario({})
 	FaunaAnomala.desde_diccionario({})
@@ -210,6 +214,7 @@ func _leer(archivo: String) -> Dictionary:
 		if not inicio is Dictionary:return {}
 		if not inicio.get("nombre") is String or not NOMBRE.es_valido(inicio.nombre):return {}
 		if not inicio.get("vision_completada") is bool:return {}
+		if inicio.has("origen_kharzun") and not inicio.origen_kharzun is bool:return {}
 		if not CatalogoDeClases.valida(str(inicio.get("clase","")),str(inicio.get("subclase",""))):return {}
 	# Cada nodo recibe únicamente su diccionario de datos.
 	for registros: Variant in datos["escenarios"].values():
@@ -277,3 +282,7 @@ func _informar(correcto: bool, mensaje: String) -> bool:
 ## Equipo y progresión marcan cambios; se guardan juntos al cumplir el intervalo.
 func solicitar_guardado() -> void:
 	_programar_guardado()
+
+
+func escena_de_entrada() -> String:
+	return "res://mundo/kharzun/kharzun.tscn" if origen_kharzun else "res://mundo/salbruma/salbruma.tscn"

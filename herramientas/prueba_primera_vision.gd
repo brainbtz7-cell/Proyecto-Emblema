@@ -65,7 +65,7 @@ func correr() -> void:
 	verificar(vision.fase==&"reintentar_cierre" and not guardado.primera_vision_completada,"fallo al cerrar conserva el punto pendiente y permite reintentar")
 	guardado.ruta=ruta_previa;vision.avanzar_tiempo(vision.ajustes.pausa_de_lectura);vision._avanzar()
 	verificar(vision.fase==&"final" and guardado.primera_vision_completada and not vision.fondo.visible,"cierre guardado y negro completo")
-	verificar(vision.seguir.text=="Continuar a Salbruma" and vision._salida.visible,"puente explícito a la aventura actual sin construir Kharzun")
+	verificar(vision.seguir.text=="Continuar a Kharzun" and vision._salida.visible,"nuevas partidas enlazan la visión con Kharzun")
 	for medida: Vector2 in [Vector2(1280,720),Vector2(1920,1080),Vector2(640,480)]:
 		vision.size=medida;vision._dimensionar();await cuadros(5)
 		verificar(vision.seguir.get_global_rect().position.x>=0 and vision.seguir.get_global_rect().end.x<=medida.x,"salida dentro de pantalla: "+str(medida))
@@ -111,5 +111,6 @@ func correr() -> void:
 	var datos_antiguos:={"version":1,"fecha":"prueba","escenarios":{},"sistemas":{"encargos":{},"fauna_anomala":{}}}
 	var archivo:=FileAccess.open(guardado.ruta,FileAccess.WRITE);archivo.store_string(JSON.stringify(datos_antiguos));archivo.close()
 	verificar(guardado.cargar() and guardado.primera_vision_completada and guardado.nombre_protagonista=="","partida anterior sin identidad carga sin obligar a repetir la introducción")
+	verificar(not guardado.origen_kharzun and guardado.escena_de_entrada().contains("salbruma"),"partida anterior conserva Salbruma y no recibe el origen retroactivamente")
 	borrar_archivos();guardado.automatico=false
 	print("PRIMERA_VISION_FINAL controles=",total," fallos=",fallos);quit(fallos)

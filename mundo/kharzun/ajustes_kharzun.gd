@@ -1,0 +1,23 @@
+extends Resource
+## Huella aprobada a partir del plano V2, comparable con los recintos de Riscabruna.
+@export var recinto := Rect2(-130,-56,260,112)
+## La distancia de niebla mantiene legibles las fachadas bajo el agua parda.
+@export var color_agua := Color("594b37")
+@export_range(.001,.04,.001) var densidad_agua := .009
+@export var color_piedra := Color("897354")
+@export var color_arena := Color("b59c70")
+@export var color_arcilla := Color("815338")
+## Nado de desplazamiento al esprintar; valores iniciales reemplazables.
+@export_range(.2,1.4,.05) var altura_nado := .7
+@export_range(5,10,.1) var velocidad_nado := 7.8
+@export_range(1,12,.5) var respuesta_nado := 5.0
+@export var aspirante_1: Resource = preload("res://mundo/kharzun/aspirante_1.tres")
+@export var aspirante_2: Resource = preload("res://mundo/kharzun/aspirante_2.tres")
+@export var veterano: Resource = preload("res://mundo/kharzun/veterano.tres")
+
+## Diálogos de admisión provisionales; no anticipan la segunda visión ni a Antico.
+@export_multiline var saludo_forjador := "Para confeccionar tu %s necesito dos materiales de práctica. Ganá los dos duelos del patio y volvé conmigo. En las pruebas usarás equipo de instrucción."
+@export_multiline var antes_de_forjar := "Trajiste ambos materiales. Voy a confeccionar tu %s para la prueba de ingreso."
+@export_multiline var arma_terminada := "Tu %s está listo. Presentate en el coliseo; el veterano te espera."
+@export_multiline var aviso_duelo := "Es una prueba de instrucción. Comenzarás con la vida completa y no recibirás experiencia adicional. Si perdés, podés reintentar."
+@export_multiline var aviso_coliseo := "La prueba de ingreso es individual y sin acompañantes. Empezarás con la vida completa. ¿Estás listo?"
