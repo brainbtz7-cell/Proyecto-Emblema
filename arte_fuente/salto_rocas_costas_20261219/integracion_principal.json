@@ -5,5 +5,7 @@
   "caches_puntuales_copiados": 16,
   "importacion_global_en_juego_principal": false,
   "partida_habitual": "no se leyó ni modificó",
-  "kharzun": "siguiente paso, no implementado"
+  "kharzun": "siguiente paso, no implementado",
+  "avisos_de_recursos_en_comprobacion_final": 0,
+  "identificadores_de_texturas": "registro puntual en carga, sin reimportación global"
 }

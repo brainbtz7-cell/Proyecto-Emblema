@@ -72,7 +72,6 @@ func correr() -> void:
 	figura.nadando=true;figura.animar(.016,Vector3.ZERO,5.5,false,Vector3.ZERO);figura._process(.016)
 	verificar(not figura._salto_del_clip and figura._clip==figura.perfil.caminar,"el nado conserva su presentación previa")
 	figura.nadando=false
-	var perfil: Resource=load("res://mundo/costa/rocas_recibidas.tres")
 	for i in [0,1]:
 		var roca: Node3D=load("res://mundo/costa/modelos/roca_costera_%d.tscn"%(i+1)).instantiate();roca.position=Vector3(12+i*5,0,0);mundo.add_child(roca)
 		var geometria:=0;var texturas_ok:=true;var normales:=true
