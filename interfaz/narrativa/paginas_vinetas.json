@@ -205,7 +205,7 @@
     "dialogos": [
       {
         "panel": 0,
-        "habla": "...",
+        "habla": "Voz en la cueva",
         "texto": "{nombre}.",
         "rect": [
           38,
@@ -230,7 +230,7 @@
       },
       {
         "panel": 2,
-        "habla": "...",
+        "habla": "Voz en la cueva",
         "texto": "{nombre}.",
         "rect": [
           38,

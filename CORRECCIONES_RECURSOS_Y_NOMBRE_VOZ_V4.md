@@ -1,5 +1,7 @@
 # Correcciones de recursos y nombre de la presencia · V4
 
+> Decisión posterior del creador: [«Voz en la cueva» desde el primer llamado, bordes y nueva entrada](VINETAS_BORDES_Y_ENTRADA.md). Sustituye los dos «...» descritos abajo; revelación por el Bardo y persistencia conservadas.
+
 > Seguimiento: el creador autorizó la reparación de Overwolf, pero está lejos de la PC. Falta la confirmación local de administrador; el intento terminó sin modificar las dos entradas. Ver [continuidad y punto de reanudación](KHARZUN_REVISION_DE_CONTINUIDAD.md).
 
 Trabajo sobre `761efcc`, exclusivamente en `codex/ajustes-companeros-20261217`. La revisión gráfica estaba autorizada. Versión habitual `a0edef3`, partida real y lanzador habitual conservados. Sin unión de ramas, publicación remota, imágenes nuevas ni créditos.

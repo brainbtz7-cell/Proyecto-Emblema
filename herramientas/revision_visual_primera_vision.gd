@@ -12,8 +12,8 @@ func correr() -> void:
 	menu.hide()
 	var vision:=nueva_vision();await foto("02_negro_inicial")
 	vision.avanzar_tiempo(vision.ajustes.silencio_inicial)
-	vision.avanzar_tiempo(vision.ajustes.revelacion*.6);await foto("03_revelacion")
-	vision.avanzar_tiempo(vision.ajustes.revelacion*.4);vision.avanzar_tiempo(2)
+	vision.avanzar_tiempo(vision.pagina.duracion_aparicion*.6);await foto("03_revelacion")
+	vision.avanzar_tiempo(vision.pagina.duracion_aparicion*.4);vision.avanzar_tiempo(2)
 	vision.fondo._azar_luz.seed=86137;vision.fondo.avanzar_animacion(.9);vision.fondo.avanzar_animacion(1.3);await foto("04_escucha")
 	for i in 3:
 		vision.avanzar_tiempo(vision.ajustes.pausa_de_lectura);vision._avanzar()

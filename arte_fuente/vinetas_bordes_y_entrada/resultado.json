@@ -1,0 +1,12 @@
+{
+  "controles": 149,
+  "fallos": 0,
+  "ventanas_abiertas": false,
+  "revision_visual_nueva": false,
+  "espera_primera_vineta_segundos": 1.0,
+  "bordes_visibles_antes_de_completar_pagina": false,
+  "entrada_borde_segundos": 0.45,
+  "nombre_inicial": "Voz en la cueva",
+  "revelacion_de_La_Voz": "Bardo al aceptar su compañía",
+  "version_habitual_modificada": false
+}

@@ -1,8 +1,6 @@
 extends Resource
-## Silencio después del negro del menú, antes de revelar la visión.
-@export_range(0,8,.1) var silencio_inicial := 2.5
-## Aparición pausada del entorno aprobado, sin elevar su exposición.
-@export_range(.1,20,.1) var revelacion := 10.0
+## Espera al abrir esta pantalla antes de iniciar la aparición de la primera viñeta.
+@export_range(0,8,.1) var silencio_inicial := 1.0
 ## Evita saltar dos intervenciones con una pulsación repetida.
 @export_range(0,5,.1) var pausa_de_lectura := 1.8
 ## Cierre pausado de la cueva tras la invitación.

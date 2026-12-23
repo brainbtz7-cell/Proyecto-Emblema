@@ -27,7 +27,7 @@ func correr() -> void:
 	verificar(not identidad.conocida() and identidad.nombre_visible()=="Voz en la cueva","nueva partida desconoce el nombre")
 	var pagina: Control=load("res://interfaz/narrativa/pagina_de_vinetas.gd").new();root.add_child(pagina)
 	pagina.cargar_pagina("primera");await cuadros()
-	verificar(encabezado(pagina,0)=="..." and encabezado(pagina,2)=="..." and encabezado(pagina,4)=="Voz en la cueva","tres llamadas: misterio, misterio y voz en la cueva")
+	verificar(encabezado(pagina,0)=="Voz en la cueva" and encabezado(pagina,2)=="Voz en la cueva" and encabezado(pagina,4)=="Voz en la cueva","tres llamadas con Voz en la cueva desde la primera")
 	for tipo: String in ["despertar","segunda"]:
 		pagina.cargar_pagina(tipo);await cuadros()
 		verificar(encabezado(pagina,0)=="Voz en la cueva","nombre reservado en "+tipo)

@@ -2,7 +2,7 @@ extends "res://herramientas/prueba_menu_salvation.gd"
 ## Entrada/salida del cómic real desde el menú, con destino mínimo y perfil temporal.
 func terminar_comic(vision: Control) -> void:
 	vision.set_process(false);vision.fondo.set_process(false)
-	vision.avanzar_tiempo(vision.ajustes.silencio_inicial);vision.avanzar_tiempo(vision.ajustes.revelacion)
+	vision.avanzar_tiempo(vision.ajustes.silencio_inicial)
 	for i in 6:vision.avanzar_tiempo(2);vision._avanzar()
 	vision.avanzar_tiempo(vision.ajustes.cambio_de_pagina)
 	for i in 5:vision.avanzar_tiempo(2);vision._avanzar()

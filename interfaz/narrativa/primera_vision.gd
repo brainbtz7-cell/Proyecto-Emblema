@@ -24,9 +24,7 @@ func avanzar_tiempo(delta: float) -> void:
 	tiempo_fase+=maxf(0,delta);pagina.avanzar_tiempo(delta)
 	match fase:
 		&"silencio":
-			if tiempo_fase>=ajustes.silencio_inicial:_cambiar_fase(&"revelacion")
-		&"revelacion":
-			if tiempo_fase>=ajustes.revelacion:_mostrar_siguiente()
+			if tiempo_fase>=ajustes.silencio_inicial:_mostrar_siguiente()
 		&"dialogo",&"reintentar_cierre":
 			var bloqueado:=avanzar.disabled;avanzar.disabled=tiempo_fase<ajustes.pausa_de_lectura or not pagina.terminada_aparicion()
 			if bloqueado and not avanzar.disabled:avanzar.grab_focus()

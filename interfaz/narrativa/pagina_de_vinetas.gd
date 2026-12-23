@@ -5,6 +5,11 @@ signal solicitar_avance
 @export var tipo := "primera"
 ## Tiempo de aparición de cada viñeta.
 @export_range(.1,2,.05) var duracion_aparicion := .7
+## El entramado aparece después de terminar la última viñeta, nunca anticipa la composición.
+@export var estilo_borde: Resource = preload("res://interfaz/narrativa/borde_metalico.tres")
+@export_range(.1,1,.05) var duracion_entrada_borde := .45
+var _tiempo_borde := 0.0
+var _malla_borde: ArrayMesh
 var datos: Dictionary
 var mostradas := 0
 var expansion := 0.0
@@ -26,7 +31,7 @@ func _ready() -> void:
 
 func cargar_pagina(nueva: String) -> void:
 	for fila: Dictionary in _dialogos:fila.caja.hide();fila.caja.queue_free()
-	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;modulate.a=1;_error_visible=false;tipo=nueva
+	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;modulate.a=1;_error_visible=false;_tiempo_borde=0;tipo=nueva
 	datos=JSON.parse_string(FileAccess.get_file_as_string("res://interfaz/narrativa/paginas_vinetas.json"))[tipo]
 	var compartidas: Dictionary={}
 	for panel: Dictionary in datos.paneles:
@@ -68,14 +73,22 @@ func _dimensionar() -> void:
 		fila.caja.get_child(0).get_child(0).add_theme_font_size_override("font_size",maxi(13,letra-8));fila.caja.get_child(0).get_child(1).add_theme_font_size_override("font_size",letra)
 	_colocar(_mensaje_error,datos.get("error",[70,1090,1100,250]))
 	_mensaje_error.get_child(0).get_child(0).add_theme_font_size_override("font_size",maxi(13,tamano-8));_mensaje_error.get_child(0).get_child(1).add_theme_font_size_override("font_size",tamano)
+	_malla_borde=estilo_borde.crear_malla(datos.bordes,size)
 	queue_redraw()
 
 func revelar(indice: int) -> void:
 	if indice!=mostradas or indice>=_progresos.size():return
 	mostradas+=1;actualizar_ui();queue_redraw()
 func avanzar_tiempo(delta: float) -> void:
+	var completa_antes:=todas_aparecieron()
 	for i in mostradas:_progresos[i]=minf(1,_progresos[i]+maxf(0,delta)/duracion_aparicion)
+	if completa_antes:_tiempo_borde+=maxf(0,delta)
 	actualizar_ui();queue_redraw()
+func todas_aparecieron() -> bool:
+	return not _progresos.is_empty() and mostradas==_progresos.size() and _progresos.all(func(p: float) -> bool:return p>=1.0)
+func opacidad_borde() -> float:
+	if expansion>0 or not todas_aparecieron():return 0.0
+	return smoothstep(0,1,clampf(_tiempo_borde/duracion_entrada_borde,0,1))
 func terminada_aparicion() -> bool:return mostradas>0 and _progresos[mostradas-1]>=1
 func mostrar_error(texto: String) -> void:
 	expansion=0;modulate.a=1;_error_visible=true;_mensaje_error.get_child(0).get_child(1).text=texto;actualizar_ui();avanzar.grab_focus()
@@ -104,5 +117,5 @@ func _draw() -> void:
 		var alfa: float=smoothstep(0,1,_progresos[i])*(1 if ultimo else 1-expansion)
 		var luz: float=clampf(float(panel.get("luminosidad",1.0)),0,1)
 		draw_polygon(puntos,PackedColorArray([Color(luz,luz,luz,alfa)]),uvs,textura)
-	if expansion<=0:
-		for borde: Array in datos.bordes:draw_line(Vector2(float(borde[0][0])/1600*size.x,float(borde[0][1])/1400*size.y),Vector2(float(borde[1][0])/1600*size.x,float(borde[1][1])/1400*size.y),Color("071116"),maxf(3,size.y/175),true)
+	var alfa_borde:=opacidad_borde()
+	if alfa_borde>0 and _malla_borde!=null:draw_mesh(_malla_borde,null,Transform2D.IDENTITY,Color(1,1,1,alfa_borde))

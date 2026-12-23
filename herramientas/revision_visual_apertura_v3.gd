@@ -85,7 +85,7 @@ func correr() -> void:
 	if not await esperar(func() -> bool:return menu._vision!=null):verificar(false,"apertura del sueño tras los fundidos");finalizar();return
 	var vision: Control=menu._vision;vision_actual=vision
 	if "--revision-rapida" in OS.get_cmdline_user_args():
-		vision.ajustes=vision.ajustes.duplicate();vision.ajustes.silencio_inicial=.1;vision.ajustes.revelacion=.1;vision.ajustes.pausa_de_lectura=.05;vision.ajustes.fundido_final=.3;vision.ajustes.cambio_de_pagina=.1;vision.pagina.duracion_aparicion=.03
+		vision.ajustes=vision.ajustes.duplicate();vision.ajustes.silencio_inicial=.1;vision.ajustes.pausa_de_lectura=.05;vision.ajustes.fundido_final=.3;vision.ajustes.cambio_de_pagina=.1;vision.pagina.duracion_aparicion=.03
 	await foto("03_negro_antes_del_llamado")
 	if not await esperar(func() -> bool:return vision.pagina.mostradas==1 and not vision.avanzar.disabled):verificar(false,"primer llamado disponible");finalizar();return
 	for i in 6:

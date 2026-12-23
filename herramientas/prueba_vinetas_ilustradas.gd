@@ -29,7 +29,7 @@ func correr() -> void:
 	var v: Control=recurso.instantiate();root.add_child(v);v.set_process(false);v.fondo.set_process(false);v.terminada.connect(func(_x: bool) -> void:salidas+=1)
 	verificar(v.fase==&"silencio" and v.pagina.mostradas==0,"inicio en negro sin viñetas")
 	verificar(v.pagina.datos.paneles.size()==6 and v.pagina.find_children("*","LineEdit").is_empty(),"seis paneles sin campo de nombre")
-	v.avanzar_tiempo(v.ajustes.silencio_inicial);v.avanzar_tiempo(v.ajustes.revelacion)
+	v.avanzar_tiempo(v.ajustes.silencio_inicial)
 	verificar(v.pagina.mostradas==1,"solo primera viñeta al comenzar")
 	v._avanzar();verificar(v.pagina.mostradas==1,"pulsación temprana bloqueada")
 	v.avanzar_tiempo(.3);verificar(v.pagina._progresos[0]>0 and v.pagina._progresos[0]<1,"aparición gradual")
