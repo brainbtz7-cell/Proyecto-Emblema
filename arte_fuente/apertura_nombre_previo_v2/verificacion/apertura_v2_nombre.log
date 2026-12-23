@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SALVATION: clase y subclase llevan al nombre antes del fundido = true
+SALVATION: mismo fondo de cueva durante el nombre = true
+SALVATION: nombre inválido no inicia ni escribe:  = true
+SALVATION: nombre inválido no inicia ni escribe:    = true
+SALVATION: nombre inválido no inicia ni escribe: <mal> = true
+SALVATION: nombre inválido no inicia ni escribe: 123 = true
+SALVATION: campo limita el nombre a veinticuatro caracteres = true
+SALVATION: volver conserva las elecciones de clase = true
+SALVATION: volver conserva el borrador del nombre = true
+SALVATION: nombre legible dentro de pantalla: (1280.0, 720.0) = true
+SALVATION: nombre legible dentro de pantalla: (640.0, 480.0) = true
+SALVATION: nombre legible dentro de pantalla: (1920.0, 1080.0) = true
+SALVATION: fallo de escritura permite corregir o reintentar = true
+SALVATION: fallo conserva identidad, progreso y archivo anteriores = true
+SALVATION: confirmación de reemplazo después del nombre sin modificar la partida = true
+SALVATION: cancelar no reemplaza la partida = true
+SALVATION: nombre normalizado y clase guardados antes de la primera viñeta = true
+SALVATION: partida nueva limpia con respaldo de la anterior = true
+SALVATION: pulsación repetida no sustituye identidad durante el fundido = true
+SALVATION: nombre confirmado deja continuar al destino = true
+NOMBRE_PREVIO_FINAL controles=20 fallos=0

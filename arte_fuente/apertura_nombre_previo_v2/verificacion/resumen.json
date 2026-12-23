@@ -1,0 +1,43 @@
+{
+  "base": "f0d22a9",
+  "controles": 187,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "archivo": "apertura_v2_vinetas.log",
+      "controles": 42,
+      "fallos": 0
+    },
+    {
+      "archivo": "apertura_v2_nombre.log",
+      "controles": 20,
+      "fallos": 0
+    },
+    {
+      "archivo": "apertura_v2_habitacion.log",
+      "controles": 49,
+      "fallos": 0
+    },
+    {
+      "archivo": "apertura_v2_integracion.log",
+      "controles": 8,
+      "fallos": 0
+    },
+    {
+      "archivo": "apertura_v2_menu.log",
+      "controles": 68,
+      "fallos": 0
+    }
+  ],
+  "disposicion_sueno": [
+    6,
+    5
+  ],
+  "nombre": "Elegido antes del sueño, después de clase y subclase",
+  "inicio_jugable": "Habitación del protagonista en Kharzun",
+  "ilustraciones": "Se reutilizan las siete ilustraciones de la entrega anterior",
+  "ventanas_abiertas": false,
+  "revision_grafica_habitacion": false,
+  "juego_habitual": "a0edef3, sin cambios",
+  "pendiente": "Revisión gráfica de la habitación; Antico continúa pendiente"
+}

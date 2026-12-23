@@ -34,6 +34,8 @@ func crear_menu() -> Control:
 func elegir(panel: SeleccionDeClase,clase: int,subclase: int) -> void:
 	panel.clases.select(clase);panel.clases.item_selected.emit(clase)
 	panel.subclases.select(subclase);panel.subclases.item_selected.emit(subclase)
+func completar_nombre(menu: Control,texto: String="Luz") -> void:
+	menu._identidad.campo.text=texto;menu._identidad.aceptar.pressed.emit()
 func anotar_fase(fase: StringName) -> void:fases.append({"fase":str(fase),"tiempo":Time.get_ticks_msec()})
 func crear_partida_temporal() -> String:
 	var datos:={"version":1,"fecha":"prueba","escenarios":{},"sistemas":{"encargos":{},"fauna_anomala":{}}}
@@ -80,12 +82,12 @@ func correr() -> void:
 	menu.size=Vector2(1280,720);menu._acomodar_menu();await cuadros()
 	guardado.automatico=true
 	var archivo_antes:=crear_partida_temporal()
-	panel.aceptar.pressed.emit()
+	panel.aceptar.pressed.emit();completar_nombre(menu)
 	verificar(menu._confirmacion.visible and not menu._cargando_mundo,"partida existente pide confirmación antes del fundido")
 	menu._cancelar.pressed.emit()
 	verificar(FileAccess.get_file_as_string(guardado.ruta)==archivo_antes,"cancelar conserva íntegra la partida temporal")
 	menu._pedir_partida_nueva();elegir(panel,1,1);await cuadros(12)
-	panel.aceptar.pressed.emit();menu.get_node("Inicio/Columna/Confirmacion/Confirmar").pressed.emit()
+	panel.aceptar.pressed.emit();completar_nombre(menu);menu.get_node("Inicio/Columna/Confirmacion/Confirmar").pressed.emit()
 	menu.fase_de_apertura.connect(anotar_fase)
 	# La primera fase se emitió en la misma pulsación; registrar su instante inicial.
 	fases.append({"fase":"menu","tiempo":Time.get_ticks_msec()})
@@ -114,7 +116,7 @@ func correr() -> void:
 	guardado.automatico=false
 	menu=await crear_menu();menu._preparacion.fallar=true
 	menu._en_portada=false;menu._inicio.show();menu._comenzar.hide();menu._pedir_partida_nueva();elegir(menu._seleccion,0,0);await cuadros()
-	menu._seleccion.aceptar.pressed.emit();await create_timer(4.1).timeout
+	menu._seleccion.aceptar.pressed.emit();completar_nombre(menu);await create_timer(4.1).timeout
 	verificar(not menu._cargando_mundo and not menu._capa_negra.visible and menu._inicio.visible and menu._estado.visible,"fallo de carga vuelve a un menú utilizable")
 	menu.free();current_scene=null
 	for archivo: String in [guardado.ruta,guardado.ruta+".bak",guardado.ruta+".tmp"]:

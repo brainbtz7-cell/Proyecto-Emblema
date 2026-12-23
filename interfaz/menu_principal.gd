@@ -20,6 +20,8 @@ var _capa_negra: ColorRect
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
 var _selector_clase: OptionButton
 var _seleccion: SeleccionDeClase
+var _identidad: VBoxContainer
+var _nombre_elegido := ""
 var _zona_seleccion: ScrollContainer
 var _fondo_cueva: TextureRect
 var _respuestas: Dictionary = {}
@@ -72,6 +74,8 @@ func _ready() -> void:
 	_seleccion.volver.connect(_cancelar_borrado)
 	_seleccion.paso_actualizado.connect(_acomodar_menu.call_deferred)
 	_seleccion.minimum_size_changed.connect(_acomodar_menu.call_deferred)
+	_identidad=preload("res://interfaz/menu/eleccion_de_nombre.gd").new();_identidad.name="EleccionDeNombre";$Inicio/Columna.add_child(_identidad)
+	_identidad.confirmado.connect(_confirmar_nombre);_identidad.volver.connect(_volver_a_clase)
 	_crear_portada()
 	_crear_fundido()
 	_conectar_respuestas(self)
@@ -148,9 +152,9 @@ func _acomodar_menu() -> void:
 	var eligiendo:=_seleccion!=null and _seleccion.visible
 	# En la ficha apilada el logo de fondo cede espacio a la lectura.
 	if _fondo_cueva!=null:_fondo_cueva.titulo.self_modulate.a=0.0 if eligiendo and size.x<740 else 1.0
-	if eligiendo or _confirmacion.visible:margen=minf(margen,maxf(20,size.y*.075))
+	if eligiendo or _confirmacion.visible or (_identidad!=null and _identidad.visible):margen=minf(margen,maxf(20,size.y*.075))
 	var disponible:=maxf(1,size.x-margen*2)
-	var ancho:=minf(disponible if eligiendo else 460 if _confirmacion.visible else 300,disponible)
+	var ancho:=minf(disponible if eligiendo else 460 if _confirmacion.visible or (_identidad!=null and _identidad.visible) else 300,disponible)
 	if eligiendo:
 		_seleccion.adaptar(ancho)
 		_seleccion.custom_minimum_size.x=ancho
@@ -190,6 +194,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 		_mostrar_controles(false)
 	elif _confirmacion.visible:
 		_cancelar_borrado()
+	elif _identidad.visible:
+		_volver_a_clase()
 	elif _seleccion.visible:
 		_cancelar_borrado()
 	else:
@@ -211,6 +217,8 @@ func _cargar_partida() -> void:
 	if not Guardado.cargar():
 		_mostrar_error(Guardado.ultimo_mensaje)
 		return
+	if not Guardado.primera_vision_completada and Guardado.nombre_protagonista.is_empty():
+		_mostrar_error("Esta apertura necesita un nombre. Iniciá una nueva partida.");return
 	_abrir_salbruma(not Guardado.primera_vision_completada)
 
 
@@ -219,6 +227,7 @@ func _pedir_partida_nueva() -> void:
 	_estado.hide()
 	_acciones.hide()
 	_confirmacion.hide()
+	_identidad.hide();_identidad.reiniciar();_nombre_elegido=""
 	_seleccion.reiniciar()
 	_seleccion.show()
 	_selector_clase.grab_focus()
@@ -227,24 +236,32 @@ func _pedir_partida_nueva() -> void:
 func _confirmar_seleccion() -> void:
 	if _cargando_mundo:return
 	if not CatalogoDeClases.valida(_seleccion.clase_elegida(),_seleccion.subclase_elegida()):return
+	_seleccion.hide();_identidad.show();_identidad.campo.grab_focus();_acomodar_menu.call_deferred()
+
+func _volver_a_clase() -> void:
+	if _cargando_mundo:return
+	_identidad.hide();_seleccion.show();_seleccion.aceptar.grab_focus();_acomodar_menu.call_deferred()
+
+func _confirmar_nombre(elegido: String) -> void:
+	if _cargando_mundo or not _identidad.visible:return
+	if not preload("res://interfaz/narrativa/nombre_de_personaje.gd").es_valido(elegido):return
+	_nombre_elegido=elegido
 	if _hay_partida():
 		_estado.hide()
 		_acciones.hide()
-		_seleccion.hide()
+		_seleccion.hide();_identidad.hide()
 		_confirmacion.show()
 		$Inicio/Columna/Confirmacion/Advertencia.text="¿Empezar como %s · %s? Se reemplazará tu partida actual y su progreso."%[_seleccion.clase_elegida(),_seleccion.subclases.get_item_text(_seleccion.subclases.selected)]
 		_cancelar.grab_focus()
 		_acomodar_menu.call_deferred()
 	else:
-		Guardado.reiniciar_progreso()
-		_aplicar_clase_nueva()
-		_abrir_salbruma(true)
+		_empezar_de_nuevo()
 
 
 func _cancelar_borrado() -> void:
 	if _cargando_mundo:return
 	_confirmacion.hide()
-	_seleccion.hide()
+	_seleccion.hide();_identidad.hide()
 	_acciones.show()
 	_continuar.disabled = not _hay_partida()
 	_nueva.grab_focus()
@@ -253,16 +270,9 @@ func _cancelar_borrado() -> void:
 
 func _empezar_de_nuevo() -> void:
 	if _cargando_mundo:return
-	if not Guardado.borrar():
-		_cancelar_borrado()
-		_mostrar_error(Guardado.ultimo_mensaje)
-		return
-	_aplicar_clase_nueva()
+	if not Guardado.iniciar_nueva_partida(_seleccion.clase_elegida(),_seleccion.subclase_elegida(),_nombre_elegido):
+		_confirmacion.hide();_identidad.show();_identidad.aviso.text=Guardado.ultimo_mensaje;_identidad.campo.grab_focus();_acomodar_menu.call_deferred();return
 	_abrir_salbruma(true)
-
-func _aplicar_clase_nueva() -> void:
-	Guardado.clase_inicial = _seleccion.clase_elegida()
-	Guardado.subclase_inicial = _seleccion.subclase_elegida()
 
 
 func _abrir_salbruma(nueva_aventura := false) -> void:

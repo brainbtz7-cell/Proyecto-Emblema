@@ -7,8 +7,5 @@ extends Resource
 @export_range(0,5,.1) var pausa_de_lectura := 1.8
 ## Cierre pausado de la cueva tras la invitación.
 @export_range(.1,15,.1) var fundido_final := 8.0
-## Guion de esta primera visión; el mensaje «no temer» pertenece a la segunda.
-@export var primer_llamado: Array[String]=["Escucha.","¿Quién está ahí?","Te he llamado."]
-@export var interlocutores: Array[String]=["La Voz","Vos","La Voz"]
-@export var invitacion := "Hay algo que debes ver."
-@export var respuesta_nombre := "Me llamo %s."
+## Fundido breve entre las dos páginas del sueño; cada panel sigue requiriendo interacción.
+@export_range(.1,2,.05) var cambio_de_pagina := .8

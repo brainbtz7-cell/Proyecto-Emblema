@@ -1,0 +1,739 @@
+{
+  "primera": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      {
+        "poligono": [
+          [
+            0,
+            0.0
+          ],
+          [
+            800,
+            0.0
+          ],
+          [
+            800,
+            466.6666666666667
+          ],
+          [
+            0,
+            466.6666666666667
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_general.png",
+        "marco": [
+          0,
+          0.0,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            0.0
+          ],
+          [
+            1600,
+            0.0
+          ],
+          [
+            1600,
+            466.6666666666667
+          ],
+          [
+            800,
+            466.6666666666667
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_cercana.png",
+        "marco": [
+          800,
+          0.0,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            466.6666666666667
+          ],
+          [
+            800,
+            466.6666666666667
+          ],
+          [
+            800,
+            933.3333333333334
+          ],
+          [
+            0,
+            933.3333333333334
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "marco": [
+          0,
+          466.6666666666667,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            466.6666666666667
+          ],
+          [
+            1600,
+            466.6666666666667
+          ],
+          [
+            1600,
+            933.3333333333334
+          ],
+          [
+            800,
+            933.3333333333334
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_cercana.png",
+        "marco": [
+          800,
+          466.6666666666667,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            933.3333333333334
+          ],
+          [
+            800,
+            933.3333333333334
+          ],
+          [
+            800,
+            1400.0
+          ],
+          [
+            0,
+            1400.0
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "marco": [
+          0,
+          933.3333333333334,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            933.3333333333334
+          ],
+          [
+            1600,
+            933.3333333333334
+          ],
+          [
+            1600,
+            1400.0
+          ],
+          [
+            800,
+            1400.0
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_general.png",
+        "marco": [
+          800,
+          933.3333333333334,
+          800,
+          466.6666666666667
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "panel": 0,
+        "habla": "La Voz",
+        "texto": "{nombre}.",
+        "rect": [
+          38,
+          300.0,
+          724,
+          142
+        ]
+      },
+      {
+        "panel": 1,
+        "habla": "{nombre}",
+        "texto": "¿Eh?",
+        "rect": [
+          838,
+          300.0,
+          724,
+          142
+        ]
+      },
+      {
+        "panel": 2,
+        "habla": "La Voz",
+        "texto": "{nombre}.",
+        "rect": [
+          38,
+          766.6666666666667,
+          724,
+          142
+        ]
+      },
+      {
+        "panel": 3,
+        "habla": "{nombre}",
+        "texto": "¿Quién anda ahí?",
+        "rect": [
+          838,
+          766.6666666666667,
+          724,
+          142
+        ]
+      },
+      {
+        "panel": 4,
+        "habla": "La Voz",
+        "texto": "{nombre}.",
+        "rect": [
+          38,
+          1233.3333333333335,
+          724,
+          142
+        ]
+      },
+      {
+        "panel": 5,
+        "habla": "{nombre}",
+        "texto": "¿Qué quieres de mí?",
+        "rect": [
+          838,
+          1233.3333333333335,
+          724,
+          142
+        ]
+      }
+    ],
+    "bordes": [
+      [
+        [
+          800,
+          0
+        ],
+        [
+          800,
+          1400
+        ]
+      ],
+      [
+        [
+          0,
+          466.6666666666667
+        ],
+        [
+          1600,
+          466.6666666666667
+        ]
+      ],
+      [
+        [
+          0,
+          933.3333333333334
+        ],
+        [
+          1600,
+          933.3333333333334
+        ]
+      ]
+    ]
+  },
+  "segunda": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      {
+        "poligono": [
+          [
+            0,
+            0
+          ],
+          [
+            1600,
+            0
+          ],
+          [
+            1600,
+            290
+          ],
+          [
+            0,
+            290
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/coliseo_general.png",
+        "marco": [
+          0,
+          0,
+          1600,
+          290
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            290
+          ],
+          [
+            590,
+            290
+          ],
+          [
+            730,
+            1040
+          ],
+          [
+            0,
+            1040
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_general.png",
+        "marco": [
+          0,
+          290,
+          730,
+          750
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            590,
+            290
+          ],
+          [
+            1600,
+            290
+          ],
+          [
+            1600,
+            680
+          ],
+          [
+            662.8,
+            680
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "marco": [
+          590,
+          290,
+          1010,
+          390
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            662.8,
+            680
+          ],
+          [
+            1600,
+            680
+          ],
+          [
+            1600,
+            1040
+          ],
+          [
+            730,
+            1040
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/rostro_abierto.png",
+        "marco": [
+          350,
+          530,
+          1500,
+          650
+        ],
+        "foco": [
+          0.5,
+          0.42
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            1040
+          ],
+          [
+            1600,
+            1040
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            0,
+            1400
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/coliseo_regreso.png",
+        "marco": [
+          0,
+          1040,
+          1600,
+          360
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "bordes": [
+      [
+        [
+          0,
+          290
+        ],
+        [
+          1600,
+          290
+        ]
+      ],
+      [
+        [
+          590,
+          290
+        ],
+        [
+          730,
+          1040
+        ]
+      ],
+      [
+        [
+          662.8,
+          680
+        ],
+        [
+          1600,
+          680
+        ]
+      ],
+      [
+        [
+          0,
+          1040
+        ],
+        [
+          1600,
+          1040
+        ]
+      ]
+    ],
+    "dialogos": [
+      {
+        "panel": 2,
+        "rect": [
+          800,
+          390,
+          680,
+          210
+        ],
+        "habla": "La Voz",
+        "texto": "No temas."
+      }
+    ],
+    "error": [
+      70,
+      1090,
+      1100,
+      250
+    ]
+  },
+  "despertar": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      {
+        "poligono": [
+          [
+            0,
+            0
+          ],
+          [
+            800,
+            0
+          ],
+          [
+            800,
+            400
+          ],
+          [
+            0,
+            400
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "marco": [
+          0,
+          0,
+          800,
+          400
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            0
+          ],
+          [
+            1600,
+            0
+          ],
+          [
+            1600,
+            400
+          ],
+          [
+            800,
+            400
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_cercana.png",
+        "marco": [
+          800,
+          0,
+          800,
+          400
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            400
+          ],
+          [
+            800,
+            400
+          ],
+          [
+            800,
+            1050
+          ],
+          [
+            0,
+            1050
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/rostro_cerrado.png",
+        "marco": [
+          0,
+          350,
+          800,
+          800
+        ],
+        "foco": [
+          0.5,
+          0.42
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            400
+          ],
+          [
+            1600,
+            400
+          ],
+          [
+            1600,
+            1050
+          ],
+          [
+            800,
+            1050
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/rostro_abierto.png",
+        "marco": [
+          800,
+          350,
+          800,
+          800
+        ],
+        "foco": [
+          0.5,
+          0.42
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            1050
+          ],
+          [
+            1600,
+            1050
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            0,
+            1400
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/coliseo_general.png",
+        "marco": [
+          0,
+          1050,
+          1600,
+          350
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "panel": 0,
+        "habla": "La Voz",
+        "texto": "Hay algo que debes ver.",
+        "rect": [
+          40,
+          220,
+          720,
+          150
+        ]
+      },
+      {
+        "panel": 1,
+        "habla": "La Voz",
+        "texto": "¡Despierta!",
+        "rect": [
+          840,
+          220,
+          720,
+          150
+        ]
+      }
+    ],
+    "bordes": [
+      [
+        [
+          800,
+          0
+        ],
+        [
+          800,
+          1050
+        ]
+      ],
+      [
+        [
+          0,
+          400
+        ],
+        [
+          1600,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          1050
+        ],
+        [
+          1600,
+          1050
+        ]
+      ]
+    ],
+    "error": [
+      70,
+      1090,
+      1100,
+      250
+    ]
+  }
+}

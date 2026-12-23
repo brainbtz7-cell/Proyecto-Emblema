@@ -24,7 +24,7 @@ var _bloqueado := false
 ## Se decide antes de crear la aventura. Las partidas cargadas restauran su propia clase.
 var clase_inicial := "Guerrero"
 var subclase_inicial := "especialista"
-## Identidad elegida en la primera visión; las partidas antiguas no requieren renombrarse.
+## Identidad elegida después de la clase; las partidas antiguas no requieren renombrarse.
 var nombre_protagonista := ""
 var primera_vision_completada := false
 ## Campo opcional: las partidas anteriores conservan su entrada a Salbruma.
@@ -174,6 +174,23 @@ func borrar() -> bool:
 			return _informar(false, "No se pudo borrar la partida.")
 	reiniciar_progreso()
 	return _informar(true, "Partida borrada. Empezás de nuevo.")
+
+
+## Sustituye el comienzo solo si pudo escribirlo; el fallo conserva partida y sistemas anteriores.
+func iniciar_nueva_partida(clase: String,subclase: String,nombre: String) -> bool:
+	if not CatalogoDeClases.valida(clase,subclase) or not NOMBRE.es_valido(nombre):return _informar(false,"Completá la clase, subclase y un nombre válido.")
+	var anterior:=_datos.duplicate(true);var identidad:=_datos_de_inicio();var fecha_anterior:=fecha
+	var encargos_anteriores:=Encargos.a_diccionario().duplicate(true);var fauna_anterior:=FaunaAnomala.a_diccionario().duplicate(true)
+	var pendiente_anterior:=_pendiente;var bloqueado_anterior:=_bloqueado;var tiempo_anterior:=_tiempo_desde_guardado
+	reiniciar_progreso();clase_inicial=clase;subclase_inicial=subclase;nombre_protagonista=nombre
+	if guardar_inicio():return true
+	var motivo:=ultimo_mensaje
+	_restaurando=true;_datos=anterior;fecha=fecha_anterior
+	clase_inicial=identidad.clase;subclase_inicial=identidad.subclase;nombre_protagonista=identidad.nombre
+	primera_vision_completada=identidad.vision_completada;origen_kharzun=identidad.origen_kharzun
+	Encargos.desde_diccionario(encargos_anteriores);FaunaAnomala.desde_diccionario(fauna_anterior)
+	_pendiente=pendiente_anterior;_bloqueado=bloqueado_anterior;_tiempo_desde_guardado=tiempo_anterior;_restaurando=false
+	return _informar(false,motivo)
 
 
 ## Nueva partida en memoria, aunque no haya archivo previo. No borra ningún archivo.

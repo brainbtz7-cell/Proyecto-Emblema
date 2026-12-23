@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,struct,html,shutil
-r=Path.cwd();d=r/'arte_fuente/vinetas_ilustradas';datos=json.loads((r/'interfaz/narrativa/paginas_vinetas.json').read_text(encoding='utf-8'))
+r=Path.cwd();d=r/'arte_fuente/vinetas_ilustradas';datos=json.loads((d/'paginas_v1.json').read_text(encoding='utf-8'))
 for clave,nombre in [('primera','01_primera_vision'),('segunda','02_segunda_vision')]:
  pagina=datos[clave];objetos=[];svg=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1400" viewBox="0 0 1600 1400">','<rect width="1600" height="1400" fill="#000000"/>']
  for i,p in enumerate(pagina['paneles']):

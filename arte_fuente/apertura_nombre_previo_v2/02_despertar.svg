@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1400" viewBox="0 0 1600 1400">
+<rect width="1600" height="1400" fill="#000000"/>
+<defs><clipPath id="p0"><polygon points="0,0 800,0 800,400 0,400"/></clipPath></defs><g data-panel="1" clip-path="url(#p0)"><image x="0.0" y="-25.119617224880376" width="800.0" height="450.2392344497608" preserveAspectRatio="none" xlink:href="imagenes/cueva_interior.png"/></g>
+<defs><clipPath id="p1"><polygon points="800,0 1600,0 1600,400 800,400"/></clipPath></defs><g data-panel="2" clip-path="url(#p1)"><image x="800.0" y="-25.119617224880376" width="800.0" height="450.2392344497608" preserveAspectRatio="none" xlink:href="imagenes/cueva_cercana.png"/></g>
+<defs><clipPath id="p2"><polygon points="0,400 800,400 800,1050 0,1050"/></clipPath></defs><g data-panel="3" clip-path="url(#p2)"><image x="-133.33333333333334" y="350.0" width="1066.6666666666667" height="800.0" preserveAspectRatio="none" xlink:href="imagenes/rostro_cerrado.png"/></g>
+<defs><clipPath id="p3"><polygon points="800,400 1600,400 1600,1050 800,1050"/></clipPath></defs><g data-panel="4" clip-path="url(#p3)"><image x="666.6666666666666" y="350.0" width="1066.6666666666667" height="800.0" preserveAspectRatio="none" xlink:href="imagenes/rostro_abierto.png"/></g>
+<defs><clipPath id="p4"><polygon points="0,1050 1600,1050 1600,1400 0,1400"/></clipPath></defs><g data-panel="5" clip-path="url(#p4)"><image x="0.0" y="774.7607655502393" width="1600.0" height="900.4784688995214" preserveAspectRatio="none" xlink:href="imagenes/coliseo_general.png"/></g>
+<line x1="800" y1="0" x2="800" y2="1050" stroke="#071116" stroke-width="8"/>
+<line x1="0" y1="400" x2="1600" y2="400" stroke="#071116" stroke-width="8"/>
+<line x1="0" y1="1050" x2="1600" y2="1050" stroke="#071116" stroke-width="8"/>
+<g data-panel="1" clip-path="url(#p0)"><rect x="40" y="220" width="720" height="150" fill="#13232a" fill-opacity=".94" stroke="#89958b"/><text x="55" y="251" font-size="23" fill="#c2cbb9" font-family="Georgia">La Voz</text><text x="55" y="300" font-size="35" fill="#eee6d2" font-family="Georgia">Hay algo que debes ver.</text></g>
+<g data-panel="2" clip-path="url(#p1)"><rect x="840" y="220" width="720" height="150" fill="#13232a" fill-opacity=".94" stroke="#89958b"/><text x="855" y="251" font-size="23" fill="#c2cbb9" font-family="Georgia">La Voz</text><text x="855" y="300" font-size="35" fill="#eee6d2" font-family="Georgia">¡Despierta!</text></g>
+</svg>

@@ -8,6 +8,8 @@ var estado: Node
 var duelos: Array[Node3D] = []
 var forjador: Node3D
 var interior: Node3D
+var habitacion: Node3D
+var _sala_de_camara: Node3D
 var segunda_vision: Control
 var _segunda_intentada := false
 var preparados := false
@@ -30,11 +32,12 @@ func _ready() -> void:
 	set_meta("plano_rect",ajustes.recinto);set_meta("origen_plano",global_position)
 	set_meta("pueblo_unificado",true);set_meta("color_plano",Color("9e825e"))
 	var piezas := CONSTRUCCION.construir(self);interior=piezas.interior
+	habitacion=preload("res://mundo/kharzun/habitacion_del_protagonista.gd").construir(self,piezas.materiales)
 	estado=preload("res://mundo/kharzun/estado_bloque.gd").new();estado.name="ProgresoDelOrigen";add_child(estado)
 	_ambientes()
 	jugador=preload("res://jugador/jugador.tscn").instantiate()
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
-	jugador.name="Jugador";jugador.position=Vector3(-72,.05,42);jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
+	jugador.name="Jugador";jugador.position=ajustes.aparicion_habitacion;jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
 	forjador=_puesto("Forjador",Vector3(2.8,-100,-3.8),"Hablar con el forjador")
 	forjador.zona.position.z=1.8;forjador.usado.connect(_hablar_forjador)
 	for i in 3:
@@ -43,6 +46,8 @@ func _ready() -> void:
 		puesto.usado.connect(_iniciar_duelo.bind(i));duelos.append(puesto)
 	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,-.5),"Entrar en la forja")
 	_crear_viaje(Vector3(0,-100,4.5),Vector3(-45,.05,42),"Salir a Kharzun")
+	_crear_viaje(Vector3(0,-50,4.5),ajustes.salida_habitacion,"Salir de la habitación")
+	_crear_viaje(Vector3(-72,0,12.6),ajustes.aparicion_habitacion,"Entrar en tu habitación")
 	_crear_sedimento()
 	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new();ambiente_sumergido.ajustes=ajustes;add_child(ambiente_sumergido)
 	_crear_hud();estado.cambiado.connect(_actualizar)
@@ -70,22 +75,27 @@ func _registrar_ambientes() -> void:
 	preload("res://mundo/perfil_visual_regional.gd").registrar(interior,en_camara_seca,ambiente_interior,35.0)
 	# El interior se usa solo para diálogo/forja; no alberga combates.
 	interior.set_meta("nombre_escenario","Kharzun · Cámara seca de la forja")
-func contiene(p: Vector3) -> bool:return p.y>-30 and ajustes.recinto.has_point(Vector2(p.x,p.z))
+	habitacion.set_meta("nombre_escenario","Kharzun · Habitación")
+	preload("res://mundo/perfil_visual_regional.gd").registrar(habitacion,en_habitacion,ambiente_exterior,35.0)
+func contiene(p: Vector3) -> bool:return en_habitacion(p) or (p.y>-30 and ajustes.recinto.has_point(Vector2(p.x,p.z)))
+func en_habitacion(p: Vector3) -> bool:return p.y>-55 and p.y<-40 and absf(p.x)<8 and absf(p.z)<7
 func en_camara_seca(p: Vector3) -> bool:return p.y<-80
 func _process(delta: float) -> void:
 	if not preparados:return
 	var seco:=en_camara_seca(jugador.global_position)
-	if seco!=_interior_anterior:
-		_interior_anterior=seco
-		if seco:
-			jugador.camara.entrar_en_edificio(interior,ajustes.distancia_camara_interior,ajustes.inclinacion_camara_interior)
-			# Esta sala tiene cerramiento completo: el brazo evita atravesar sus muros.
+	var dentro_habitacion:=en_habitacion(jugador.global_position)
+	var sala: Node3D=habitacion if dentro_habitacion else interior if seco else null
+	if sala!=_sala_de_camara:
+		if is_instance_valid(_sala_de_camara):jugador.camara.salir_de_edificio(_sala_de_camara)
+		_sala_de_camara=sala;_interior_anterior=seco
+		if sala!=null:
+			jugador.camara.entrar_en_edificio(sala,ajustes.distancia_camara_interior,ajustes.inclinacion_camara_interior)
 			jugador.camara.brazo.collision_mask=129;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_interior
-		else:
-			jugador.camara.salir_de_edificio(interior);jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior
-	if seco and jugador.camara.brazo.get_hit_length()<3.5:_recuperar_espacio_de_camara(delta)
-	ambiente_sumergido.actualizar(jugador.position,not seco)
-	_sedimento.emitting=not seco
+		else:jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior
+		_actualizar()
+	if sala!=null and jugador.camara.brazo.get_hit_length()<3.5:_recuperar_espacio_de_camara(delta)
+	ambiente_sumergido.actualizar(jugador.position,not seco and not dentro_habitacion)
+	_sedimento.emitting=not seco and not dentro_habitacion
 	_sedimento.position=jugador.position+Vector3.UP*4
 	_hud.visible=not Interfaz.ocupada()
 	# El prólogo tiene su objetivo propio y aún no dispone de un mapa local.
@@ -128,6 +138,7 @@ func _actualizar() -> void:
 	if not is_instance_valid(_objetivo):return
 	var materiales:=int(estado.origen.hitos.has("duelo_0"))+int(estado.origen.hitos.has("duelo_1"))
 	_objetivo.text="Kharzun · Prueba de ingreso\n"+estado.objetivo()
+	if en_habitacion(jugador.global_position) and estado.origen.paso=="armamento" and not estado.origen.hitos.has("encargo_forja"):_objetivo.text="Kharzun · Tu habitación\nSalí de tu habitación y buscá al forjador."
 	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
 	for i in duelos.size():duelos[i].habilitar(estado.puede_duelo(i))
 	if estado.origen.paso=="segunda_vision":duelos[2].zona.accion="Continuar la visión";duelos[2].habilitar(true)

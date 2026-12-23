@@ -1,5 +1,7 @@
 # La Voz: viñetas ilustradas y revelación jugable
 
+**La Voz · nombre previo y once viñetas en copia aislada:** clase/subclase → nombre sobre el mismo fondo → fundidos → seis llamadas/respuestas (dos por fila) → cinco paneles de despertar, ojos y coliseo. Nombre retirado de las viñetas; control inicial en habitación inundada junto al lecho, salida E hacia la posada/forja. Visión posterior al coliseo conservada. **187 controles sin ventanas aprobados**, con guardado previo recuperable, viaje físico y cámara. [Guía](APERTURA_NOMBRE_Y_ONCE_VINETAS.md) · [galería V2](arte_fuente/apertura_nombre_previo_v2/index.html). Habitación de prueba pendiente de revisión gráfica; juego habitual `a0edef3` y partida intactos. Sin debugger, imágenes nuevas, créditos o publicación remota. Reemplaza el nombre en la tercera viñeta y la primera página anterior; antecedentes conservados.
+
 Implementado en la copia aislada `codex/ajustes-companeros-20261217`, partiendo de `b70531b`. La carpeta jugable habitual permanece en `a0edef3`, sin modificaciones.
 
 ## Cómo revisar

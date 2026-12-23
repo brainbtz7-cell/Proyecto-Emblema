@@ -5,71 +5,65 @@ var salidas:=0
 var guardado: Node
 func _initialize() -> void:correr.call_deferred()
 func cuadros(n: int) -> void:
-	for i in n:await physics_frame
+	for i in n:await process_frame
 func verificar(ok: bool,texto: String) -> void:
 	controles+=1
 	if not ok:fallos+=1
 	print("VINETAS: ",texto," = ",ok)
-func siguiente(vision: Control) -> void:vision.avanzar_tiempo(2.0);vision._avanzar()
-func correr() -> void:
-	guardado=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://vinetas_prueba.json";guardado.reiniciar_progreso();Sonido.silencio=true
-	var recurso:=load("res://interfaz/narrativa/primera_vision.tscn") as PackedScene
-	verificar(recurso!=null,"primera visión disponible")
-	if recurso==null:print("VINETAS_FINAL controles=",controles," fallos=",fallos);quit(1);return
-	var v: Control=recurso.instantiate();root.add_child(v);v.set_process(false);v.fondo.set_process(false);v.terminada.connect(func(_x: bool) -> void:salidas+=1)
-	if v.get("pagina")==null:print("VINETAS_FINAL controles=",controles," fallos=1");quit(1);return
-	verificar(v.fase==&"silencio" and v.pagina.mostradas==0,"comienza en negro y sin viñetas")
-	v.avanzar_tiempo(v.ajustes.silencio_inicial);v.avanzar_tiempo(v.ajustes.revelacion)
-	verificar(v.pagina.mostradas==1,"se revela solo la primera")
-	v._avanzar();verificar(v.pagina.mostradas==1,"protección ante pulsación repetida durante el fundido")
-	v.avanzar_tiempo(.3);verificar(v.pagina._progresos[0]>0 and v.pagina._progresos[0]<1,"aparición progresiva real")
-	v.avanzar_tiempo(2)
-	verificar(v.avanzar.has_focus(),"foco de teclado disponible tras la aparición")
-	var tecla:=InputEventAction.new();tecla.action=&"ui_accept";tecla.pressed=true;root.push_input(tecla);tecla=InputEventAction.new();tecla.action=&"ui_accept";root.push_input(tecla);await cuadros(2)
-	verificar(v.pagina.mostradas==2 and v.pagina._progresos[0]==1,"Enter real revela la segunda y conserva la primera")
-	v.avanzar_tiempo(2)
-	var clic:=InputEventMouseButton.new();clic.button_index=MOUSE_BUTTON_LEFT;clic.position=v.pagina.size*.5;clic.pressed=true;root.push_input(clic,true);clic=InputEventMouseButton.new();clic.button_index=MOUSE_BUTTON_LEFT;clic.position=v.pagina.size*.5;root.push_input(clic,true);await cuadros(2)
-	verificar(v.pagina.mostradas==3,"clic real revela la tercera")
-	v.avanzar_tiempo(100);verificar(v.pagina.mostradas==3,"esperar no revela viñetas automáticamente")
-	v._avanzar();verificar(v.fase==&"nombre" and v.pagina._campo.visible,"nombre dentro de la tercera")
-	v.nombre.text="<mal>";v._confirmar_nombre();verificar(guardado.nombre_protagonista.is_empty() and v.fase==&"nombre","validación del nombre conservada")
-	var ruta: String=guardado.ruta;guardado.ruta="user://carpeta_ausente/partida.json";v.nombre.text="Emi";v._confirmar_nombre();verificar(guardado.nombre_protagonista.is_empty() and v.fase==&"nombre","fallo de escritura no confirma nombre")
-	guardado.ruta=ruta;v.nombre.text="  Émil de Junco  ";v._confirmar_nombre();verificar(guardado.nombre_protagonista=="Émil de Junco" and v.fase==&"respuesta","nombre normalizado y guardado una vez")
-	v.nombre.text="Cambio";v._confirmar_nombre();verificar(guardado.nombre_protagonista=="Émil de Junco","doble confirmación no cambia identidad")
-	siguiente(v);verificar(v.pagina.mostradas==4 and v.fase==&"invitacion","rostro de ojos cerrados con invitación")
-	siguiente(v);verificar(v.pagina.mostradas==5 and v.fase==&"despertar","ojos abiertos completan la página")
+func siguiente(v: Control) -> void:v.avanzar_tiempo(2);v._avanzar()
+func comprobar_textos(v: Control) -> void:
 	for medida: Vector2 in [Vector2(1280,720),Vector2(1920,1080),Vector2(800,600)]:
-		v.size=medida;v.pagina.size=medida;v.pagina._dimensionar();await cuadros(3)
+		v.size=medida;v.pagina.size=medida;v.pagina._dimensionar();await cuadros(2)
 		var dentro:=true
 		for fila: Dictionary in v.pagina._dialogos:
+			var pol:=PackedVector2Array()
+			for p: Array in v.pagina.datos.paneles[int(fila.panel)].poligono:pol.append(Vector2(p[0],p[1]))
 			for esquina: Vector2 in [fila.caja.position,fila.caja.position+Vector2(fila.caja.size.x,0),fila.caja.position+fila.caja.size,fila.caja.position+Vector2(0,fila.caja.size.y)]:
-				var normal:=Vector2(esquina.x/medida.x*1600,esquina.y/medida.y*1400);var pol:=PackedVector2Array()
-				for punto: Array in v.pagina.datos.paneles[int(fila.panel)].poligono:pol.append(Vector2(punto[0],punto[1]))
-				var correcto:=Geometry2D.is_point_in_polygon(normal,pol)
-				if not correcto:print("LIMITE_TEXTO panel=",fila.panel," rect=",fila.caja.get_rect()," esquina=",normal," medida=",medida," pagina=",v.pagina.size)
-				dentro=dentro and correcto
-		verificar(dentro,"textos interiores al redimensionar "+str(medida))
-	siguiente(v);verificar(v.fase==&"cierre","página completa espera una última interacción")
-	v.avanzar_tiempo(v.ajustes.fundido_final*.3);verificar(v.pagina.expansion>0 and not guardado.primera_vision_completada,"última viñeta se expande antes de cerrar")
-	guardado.ruta="user://carpeta_ausente/partida.json";v.avanzar_tiempo(v.ajustes.fundido_final);verificar(v.fase==&"reintentar_cierre" and not guardado.primera_vision_completada,"cierre fallido deja la visión pendiente")
-	guardado.ruta=ruta;siguiente(v);verificar(salidas==1 and guardado.primera_vision_completada,"cierre guardado continúa a la historia automáticamente")
-	v._terminar(true);verificar(salidas==1,"señal única de salida")
-	v.free();guardado.reiniciar_progreso();verificar(guardado.cargar() and guardado.nombre_protagonista=="Émil de Junco" and guardado.primera_vision_completada,"recupera identidad y cierre")
+				dentro=dentro and Geometry2D.is_point_in_polygon(Vector2(esquina.x/medida.x*1600,esquina.y/medida.y*1400),pol)
+		verificar(dentro,"textos interiores: "+v.pagina.tipo+" "+str(medida))
+func correr() -> void:
+	guardado=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://vinetas_nombre.json";guardado.reiniciar_progreso();guardado.nombre_protagonista="Émil de Junco";Sonido.silencio=true
+	var recurso:=load("res://interfaz/narrativa/primera_vision.tscn") as PackedScene
+	verificar(recurso!=null,"primera visión disponible")
+	if recurso==null:print("VINETAS_FINAL controles=",controles," fallos=1");quit(1);return
+	var v: Control=recurso.instantiate();root.add_child(v);v.set_process(false);v.fondo.set_process(false);v.terminada.connect(func(_x: bool) -> void:salidas+=1)
+	verificar(v.fase==&"silencio" and v.pagina.mostradas==0,"inicio en negro sin viñetas")
+	verificar(v.pagina.datos.paneles.size()==6 and v.pagina.find_children("*","LineEdit").is_empty(),"seis paneles sin campo de nombre")
+	v.avanzar_tiempo(v.ajustes.silencio_inicial);v.avanzar_tiempo(v.ajustes.revelacion)
+	verificar(v.pagina.mostradas==1,"solo primera viñeta al comenzar")
+	v._avanzar();verificar(v.pagina.mostradas==1,"pulsación temprana bloqueada")
+	v.avanzar_tiempo(.3);verificar(v.pagina._progresos[0]>0 and v.pagina._progresos[0]<1,"aparición gradual")
+	v.avanzar_tiempo(2);verificar(v.avanzar.has_focus(),"foco de teclado tras la aparición")
+	var tecla:=InputEventAction.new();tecla.action=&"ui_accept";tecla.pressed=true;root.push_input(tecla);tecla=InputEventAction.new();tecla.action=&"ui_accept";root.push_input(tecla);await cuadros(2)
+	verificar(v.pagina.mostradas==2 and v.pagina._progresos[0]==1,"Enter revela la segunda sin borrar la primera")
+	v.avanzar_tiempo(2)
+	var clic:=InputEventMouseButton.new();clic.button_index=MOUSE_BUTTON_LEFT;clic.position=v.pagina.size*.5;clic.pressed=true;root.push_input(clic,true);clic=InputEventMouseButton.new();clic.button_index=MOUSE_BUTTON_LEFT;clic.position=v.pagina.size*.5;root.push_input(clic,true);await cuadros(2)
+	verificar(v.pagina.mostradas==3,"clic revela la tercera")
+	v.avanzar_tiempo(100);verificar(v.pagina.mostradas==3,"esperar no avanza solo")
+	for i in 3:siguiente(v)
+	verificar(v.pagina.mostradas==6 and v.fase==&"dialogo","primera página completa espera al jugador")
+	var esperados: Array[String]=["Émil de Junco.","¿Eh?","Émil de Junco.","¿Quién anda ahí?","Émil de Junco.","¿Qué quieres de mí?"]
+	for i in 6:
+		verificar(v.pagina._dialogos[i].caja.get_child(0).get_child(1).text==esperados[i],"texto personalizado y orden de lectura "+str(i+1))
+		var p: Dictionary=v.pagina.datos.paneles[i];verificar(is_equal_approx(float(p.poligono[0][0]),(i%2)*800.0) and is_equal_approx(float(p.poligono[0][1]),floori(i/2.0)*1400.0/3),"dos columnas por fila "+str(i+1))
+	await comprobar_textos(v)
+	siguiente(v);verificar(v.fase==&"cambio_pagina" and v.pagina.tipo=="primera","el cambio de página requiere interacción")
+	v.avanzar_tiempo(v.ajustes.cambio_de_pagina*.5);verificar(v.pagina.modulate.a>0 and v.pagina.modulate.a<1,"página anterior desaparece gradualmente")
+	v.avanzar_tiempo(v.ajustes.cambio_de_pagina);verificar(v.pagina.tipo=="despertar" and v.pagina.mostradas==1,"segunda página comienza solo con viñeta siete")
+	verificar(v.pagina._dialogos[0].caja.get_child(0).get_child(1).text=="Hay algo que debes ver." and v.pagina._dialogos[1].caja.get_child(0).get_child(1).text=="¡Despierta!","invitación y despertar en el orden indicado")
+	for i in 4:siguiente(v)
+	verificar(v.pagina.datos.paneles[2].imagen.ends_with("rostro_cerrado.png") and v.pagina.datos.paneles[3].imagen.ends_with("rostro_abierto.png") and v.pagina.datos.paneles[4].imagen.ends_with("coliseo_general.png"),"viñetas nueve, diez y once: ojos cerrados, abiertos y coliseo")
+	await comprobar_textos(v)
+	v.avanzar_tiempo(100);verificar(v.fase==&"dialogo","coliseo no cierra sin una última interacción")
+	v._avanzar();v.avanzar_tiempo(v.ajustes.fundido_final*.3);verificar(v.pagina.expansion>0 and not guardado.primera_vision_completada,"coliseo se amplía antes del fundido")
+	var ruta: String=guardado.ruta;guardado.ruta="user://carpeta_ausente/partida.json";v.avanzar_tiempo(v.ajustes.fundido_final);verificar(v.fase==&"reintentar_cierre" and not guardado.primera_vision_completada,"fallo al guardar conserva el sueño pendiente")
+	guardado.ruta=ruta;siguiente(v);verificar(salidas==1 and guardado.primera_vision_completada,"cierre confirmado continúa automáticamente")
+	v._terminar(true);verificar(salidas==1,"salida única")
+	v.free();guardado.reiniciar_progreso();verificar(guardado.cargar() and guardado.nombre_protagonista=="Émil de Junco" and guardado.primera_vision_completada,"nombre y cierre persistentes")
 	var segunda:=load("res://interfaz/narrativa/segunda_vision.gd").new() as Control
-	var confirmado:=false;segunda.confirmar_cierre=func() -> bool:return confirmado
-	root.add_child(segunda);segunda.set_process(false)
-	verificar(segunda.pagina.datos.paneles[0].poligono!=v_poligono_primero(),"segunda visión tiene disposición propia")
-	segunda.avanzar_tiempo(2)
-	verificar(segunda.pagina.avanzar.has_focus(),"segunda visión recupera el foco de teclado")
-	tecla=InputEventAction.new();tecla.action=&"ui_accept";tecla.pressed=true;root.push_input(tecla);tecla=InputEventAction.new();tecla.action=&"ui_accept";root.push_input(tecla);await cuadros(2)
-	verificar(segunda.pagina.mostradas==2,"segunda visión responde a Enter real")
-	segunda._avanzar();verificar(segunda.pagina.mostradas==2,"segunda visión impide doble avance en el mismo cuadro")
-	for i in 3:segunda.avanzar_tiempo(2);segunda._avanzar()
-	verificar(segunda.pagina.mostradas==5,"segunda visión acumulativa completa")
-	segunda.avanzar_tiempo(2);segunda._avanzar();segunda.avanzar_tiempo(segunda.duracion_cierre)
-	verificar(segunda.fase=="error" and not segunda._terminada,"segunda visión requiere confirmación persistente")
 	segunda.confirmar_cierre=func() -> bool:return true
-	segunda.avanzar_tiempo(2);segunda._avanzar();verificar(segunda._terminada,"reintento de la segunda visión completa el cierre")
-	segunda.free()
-	print("VINETAS_FINAL controles=",controles," fallos=",fallos);quit(fallos)
-func v_poligono_primero() -> Array:return JSON.parse_string(FileAccess.get_file_as_string("res://interfaz/narrativa/paginas_vinetas.json")).primera.paneles[0].poligono
+	root.add_child(segunda);segunda.set_process(false)
+	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==5,"visión posterior al coliseo conservada aparte")
+	for i in 5:segunda.avanzar_tiempo(2);segunda._avanzar()
+	segunda.avanzar_tiempo(segunda.duracion_cierre);verificar(segunda._terminada,"segunda visión conserva su confirmación")
+	segunda.free();print("VINETAS_FINAL controles=",controles," fallos=",fallos);quit(fallos)

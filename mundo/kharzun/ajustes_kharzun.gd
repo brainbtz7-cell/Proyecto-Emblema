@@ -7,6 +7,11 @@ extends Resource
 @export var color_piedra := Color("897354")
 @export var color_arena := Color("b59c70")
 @export var color_arcilla := Color("815338")
+@export_group("Habitacion inicial")
+## Punto inicial de partidas sin una posición previa guardada; junto al lecho.
+@export var aparicion_habitacion := Vector3(-1.6,-49.95,1.5)
+## Llegada exterior frente a la posada, conectada con las calles existentes.
+@export var salida_habitacion := Vector3(-72,.05,13.5)
 @export_group("Ambiente submarino")
 ## Presupuesto local de burbujas; valores moderados para no tapar al personaje.
 @export_range(8,64,1) var burbujas_cercanas := 28

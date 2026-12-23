@@ -22,6 +22,14 @@ func correr() -> void:
 		verificar(false,"construcción completa de la escena");print("KHARZUN_BLOQUE_FINAL controles=",controles," fallos=",fallos);quit(1);return
 	var jugador: CharacterBody3D=ciudad.jugador
 	verificar(ciudad.preparados and jugador.is_on_floor(),"escena real construida y protagonista apoyado")
+	verificar(ciudad.en_habitacion(jugador.global_position) and not ciudad.en_camara_seca(jugador.global_position),"nuevo comienzo en la habitación inundada, junto al lecho")
+	verificar(ciudad._objetivo.text.contains("Tu habitación") and is_instance_valid(ciudad._sala_de_camara),"objetivo y cámara interior aplicados al despertar")
+	jugador.teletransportar(Vector3(0,-49.95,4.4));await cuadros(15)
+	var puerta: Area3D=jugador.get_node("Alcance")._a_mano
+	verificar(puerta!=null and puerta.accion=="Salir de la habitación","puerta inicial alcanzable sin atravesar mobiliario")
+	var usar:=InputEventAction.new();usar.action=&"interactuar";usar.pressed=true;root.push_input(usar);usar=InputEventAction.new();usar.action=&"interactuar";root.push_input(usar);await cuadros(95)
+	verificar(not ciudad.en_habitacion(jugador.global_position) and jugador.global_position.distance_to(ciudad.ajustes.salida_habitacion)<.3 and jugador.is_on_floor(),"salir por E llega físicamente a la calle frente a la posada")
+	verificar(ciudad._sala_de_camara==null,"cámara exterior recuperada al salir de la habitación")
 	verificar(ciudad.ajustes.recinto.size==Vector2(260,112),"huella del plano V2 conservada")
 	verificar(ciudad.ajustes.color_agua.r>ciudad.ajustes.color_agua.b,"agua parda, sin predominio azul")
 	verificar(not ciudad.estado.puede_duelo(0) and not ciudad.estado.puede_duelo(2),"duelos y coliseo cerrados antes de hablar con el forjador")

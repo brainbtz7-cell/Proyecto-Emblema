@@ -3,15 +3,15 @@ extends "res://herramientas/prueba_menu_salvation.gd"
 func terminar_comic(vision: Control) -> void:
 	vision.set_process(false);vision.fondo.set_process(false)
 	vision.avanzar_tiempo(vision.ajustes.silencio_inicial);vision.avanzar_tiempo(vision.ajustes.revelacion)
-	for i in 3:vision.avanzar_tiempo(2);vision._avanzar()
-	if vision.fase==&"nombre":vision.nombre.text="Luz";vision._confirmar_nombre()
-	for i in 3:vision.avanzar_tiempo(2);vision._avanzar()
+	for i in 6:vision.avanzar_tiempo(2);vision._avanzar()
+	vision.avanzar_tiempo(vision.ajustes.cambio_de_pagina)
+	for i in 5:vision.avanzar_tiempo(2);vision._avanzar()
 	vision.avanzar_tiempo(vision.ajustes.fundido_final)
 func correr() -> void:
 	Sonido.silencio=true;guardado=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://menu_comic.json";guardado.reiniciar_progreso()
 	var vision_recurso:=load("res://interfaz/narrativa/primera_vision.tscn") as PackedScene
 	var menu:=await crear_menu();menu.escena_primera_vision=vision_recurso;menu.duracion_salida_menu=.01;menu.duracion_salida_entorno=.01;menu.pausa_en_negro=.01
-	await menu._abrir_menu();menu._pedir_partida_nueva();elegir(menu._seleccion,1,1);await cuadros(8);menu._seleccion.aceptar.pressed.emit()
+	await menu._abrir_menu();menu._pedir_partida_nueva();elegir(menu._seleccion,1,1);await cuadros(8);menu._seleccion.aceptar.pressed.emit();completar_nombre(menu)
 	for i in 90:
 		if menu._vision!=null:break
 		await create_timer(.01).timeout

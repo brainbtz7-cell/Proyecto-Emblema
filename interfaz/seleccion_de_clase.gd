@@ -51,7 +51,7 @@ func _ready() -> void:
 	descripcion=_rotulo("",texto);descripcion.theme_type_variation=&"Secundario"
 	_acciones=BoxContainer.new();_acciones.size_flags_horizontal=SIZE_SHRINK_BEGIN;_acciones.add_theme_constant_override("separation",28);add_child(_acciones)
 	_volver=Button.new();_volver.text="Volver";_volver.custom_minimum_size=Vector2(90,42);_volver.pressed.connect(func() -> void:volver.emit());_acciones.add_child(_volver)
-	aceptar=Button.new();aceptar.text="Empezar aventura";aceptar.custom_minimum_size=Vector2(240,42)
+	aceptar=Button.new();aceptar.text="Continuar";aceptar.custom_minimum_size=Vector2(240,42)
 	aceptar.pressed.connect(func() -> void:
 		if CatalogoDeClases.valida(clase_elegida(),subclase_elegida()):comenzar.emit())
 	_acciones.add_child(aceptar)
