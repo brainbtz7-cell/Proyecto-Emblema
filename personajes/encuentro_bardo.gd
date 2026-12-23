@@ -6,6 +6,8 @@ extends CharacterBody3D
 @export var encargo_requerido: Encargo
 ## Texto de prueba basado en el sueño y reconocimiento de la Marca definidos.
 @export_multiline var presentacion := "Soñé con una Tableta, vista desde este mismo lugar. Por eso vine hasta aquí. Al ver tu Marca, comprendí que quería acompañarte."
+## Primera explicación del nombre; solo se escucha al aceptar su compañía.
+@export_multiline var explicacion_de_la_voz := "A esa presencia que te guía la llamamos La Voz."
 ## Nombres descriptivos y cifras revisables; no ocupa una habilidad del Guerrero.
 @export var canciones: CancionesDelBardo = preload("res://nucleo/canciones_bardo_prueba.tres")
 var unido := false
@@ -38,7 +40,8 @@ func _conversar(_quien: Node3D) -> void:
 	else:
 		var opcion: int = await Interfaz.dialogo.preguntar(nombre,presentacion,["Acompañame","Ahora no"],1)
 		if opcion==0:
-			unido = true
+			await Interfaz.dialogo.decir(nombre,explicacion_de_la_voz,true)
+			unido = true;Guardado.voz_reconocida=true
 			Interfaz.dialogo.cerrar()
 			Interfaz.mostrar_aviso_contextual("Compañero incorporado","El Bardo te acompaña. Cambiá su canción desde Tab → Compañeros.")
 			Guardado.solicitar_guardado()

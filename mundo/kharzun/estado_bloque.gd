@@ -23,7 +23,7 @@ func aplicar(accion: String) -> bool:
 		"coliseo":return origen.completar("coliseo") if puede_duelo(2) else false
 	return false
 func objetivo() -> String:
-	if origen.paso=="segunda_vision":return "Escuchá el nuevo llamado de La Voz."
+	if origen.paso=="segunda_vision":return "Escuchá el nuevo llamado desde la cueva."
 	if origen.paso=="mision_antico":return "La segunda visión terminó. El encuentro con Antico será el próximo tramo."
 	if origen.paso=="coliseo":return "Presentate en el coliseo y superá la prueba del veterano."
 	if not origen.hitos.has("encargo_forja"):return "Entrá en la forja y hablá con el forjador."

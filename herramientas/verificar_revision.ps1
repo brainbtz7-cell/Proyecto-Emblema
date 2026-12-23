@@ -1,4 +1,4 @@
-﻿param(
+param(
     [Parameter(Mandatory=$true)][string]$Motor,
     [string]$Proyecto='' ,
     [string]$Registro='',
@@ -38,7 +38,7 @@ try {
     $procesoRevision.Dispose()
     $textoRevision=Get-Content -LiteralPath $Registro -Raw
     $erroresRevision=@(Get-Content -LiteralPath $Registro | Where-Object {
-        ($_ -match 'SCRIPT ERROR:|ERROR:|= false|fallos=[1-9]|; [1-9][0-9]* fallos') -and
+        ($_ -match 'SCRIPT ERROR:|ERROR:|WARNING:|= false|fallos=[1-9]|; [1-9][0-9]* fallos') -and
         ($_ -notmatch '^ERROR: Failed to read the root certificate store\.$')
     })
     if ($salidaRevision -ne 0 -or $erroresRevision.Count -gt 0 -or ($Marca -and !$textoRevision.Contains($Marca))) {
@@ -47,7 +47,7 @@ try {
         Write-Host ('Registro: '+$Registro)
         exit 1
     }
-    Write-Host 'Revisión correcta: arranque sin errores de scripts y perfil de prueba independiente.'
+    Write-Host 'Revisión correcta: sin errores ni avisos del motor, con perfil de prueba independiente.'
     exit 0
 } finally {
     $env:APPDATA=$revisionAppData

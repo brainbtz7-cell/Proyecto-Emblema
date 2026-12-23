@@ -205,7 +205,7 @@
     "dialogos": [
       {
         "panel": 0,
-        "habla": "La Voz",
+        "habla": "...",
         "texto": "{nombre}.",
         "rect": [
           38,
@@ -213,7 +213,8 @@
           724,
           142
         ],
-        "sobre_negro": false
+        "sobre_negro": false,
+        "entidad": "voz"
       },
       {
         "panel": 1,
@@ -229,7 +230,7 @@
       },
       {
         "panel": 2,
-        "habla": "La Voz",
+        "habla": "...",
         "texto": "{nombre}.",
         "rect": [
           38,
@@ -237,7 +238,8 @@
           724,
           142
         ],
-        "sobre_negro": false
+        "sobre_negro": false,
+        "entidad": "voz"
       },
       {
         "panel": 3,
@@ -253,7 +255,7 @@
       },
       {
         "panel": 4,
-        "habla": "La Voz",
+        "habla": "Voz en la cueva",
         "texto": "{nombre}.",
         "rect": [
           38,
@@ -261,7 +263,8 @@
           724,
           142
         ],
-        "sobre_negro": false
+        "sobre_negro": false,
+        "entidad": "voz"
       },
       {
         "panel": 5,
@@ -520,8 +523,9 @@
           680,
           210
         ],
-        "habla": "La Voz",
-        "texto": "No temas."
+        "habla": "Voz en la cueva",
+        "texto": "No temas.",
+        "entidad": "voz"
       }
     ],
     "error": [
@@ -694,25 +698,27 @@
     "dialogos": [
       {
         "panel": 0,
-        "habla": "La Voz",
+        "habla": "Voz en la cueva",
         "texto": "Hay algo que debes ver.",
         "rect": [
           40,
           220,
           720,
           150
-        ]
+        ],
+        "entidad": "voz"
       },
       {
         "panel": 1,
-        "habla": "La Voz",
+        "habla": "Voz en la cueva",
         "texto": "¡Despierta!",
         "rect": [
           840,
           220,
           720,
           150
-        ]
+        ],
+        "entidad": "voz"
       }
     ],
     "bordes": [

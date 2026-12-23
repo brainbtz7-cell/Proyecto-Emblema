@@ -27,6 +27,8 @@ var subclase_inicial := "especialista"
 ## Identidad elegida después de la clase; las partidas antiguas no requieren renombrarse.
 var nombre_protagonista := ""
 var primera_vision_completada := false
+## El Bardo explica este nombre al aceptar su compañía.
+var voz_reconocida := false
 ## Campo opcional: las partidas anteriores conservan su entrada a Salbruma.
 var origen_kharzun := false
 const NOMBRE=preload("res://interfaz/narrativa/nombre_de_personaje.gd")
@@ -79,7 +81,7 @@ func guardar() -> bool:
 	escenarios[escena.scene_file_path] = nodos
 	var ahora := Time.get_datetime_string_from_system(false, true)
 	var nuevos := {"version": VERSION, "fecha": ahora, "escenarios": escenarios,
-		"sistemas": {"encargos": Encargos.a_diccionario(), "fauna_anomala": FaunaAnomala.a_diccionario()}}
+		"sistemas": {"encargos": Encargos.a_diccionario(), "fauna_anomala": FaunaAnomala.a_diccionario(), "relato":{"voz_reconocida":voz_reconocida}}}
 	if not nombre_protagonista.is_empty():nuevos["inicio"]=_datos_de_inicio()
 	return _escribir_partida(nuevos)
 
@@ -96,6 +98,7 @@ func guardar_inicio() -> bool:
 	if nuevos.is_empty():
 		nuevos={"version":VERSION,"escenarios":{},"sistemas":{"encargos":Encargos.a_diccionario(),"fauna_anomala":FaunaAnomala.a_diccionario()}}
 	nuevos["fecha"]=Time.get_datetime_string_from_system(false,true)
+	nuevos["sistemas"]["relato"]={"voz_reconocida":voz_reconocida}
 	nuevos["inicio"]=_datos_de_inicio()
 	return _escribir_partida(nuevos)
 
@@ -145,6 +148,7 @@ func cargar() -> bool:
 	if CatalogoDeClases.valida(str(inicio.get("clase","")),str(inicio.get("subclase",""))):
 		clase_inicial=str(inicio.clase);subclase_inicial=str(inicio.subclase)
 	var sistemas: Dictionary = datos["sistemas"]
+	voz_reconocida=_conocimiento_guardado(datos)
 	Encargos.desde_diccionario(sistemas["encargos"])
 	FaunaAnomala.desde_diccionario(sistemas["fauna_anomala"])
 	# Recargar reconstruye también defensas, rivales y presencias desde el progreso.
@@ -179,7 +183,7 @@ func borrar() -> bool:
 ## Sustituye el comienzo solo si pudo escribirlo; el fallo conserva partida y sistemas anteriores.
 func iniciar_nueva_partida(clase: String,subclase: String,nombre: String) -> bool:
 	if not CatalogoDeClases.valida(clase,subclase) or not NOMBRE.es_valido(nombre):return _informar(false,"Completá la clase, subclase y un nombre válido.")
-	var anterior:=_datos.duplicate(true);var identidad:=_datos_de_inicio();var fecha_anterior:=fecha
+	var anterior:=_datos.duplicate(true);var identidad:=_datos_de_inicio();var fecha_anterior:=fecha;var voz_anterior:=voz_reconocida
 	var encargos_anteriores:=Encargos.a_diccionario().duplicate(true);var fauna_anterior:=FaunaAnomala.a_diccionario().duplicate(true)
 	var pendiente_anterior:=_pendiente;var bloqueado_anterior:=_bloqueado;var tiempo_anterior:=_tiempo_desde_guardado
 	reiniciar_progreso();clase_inicial=clase;subclase_inicial=subclase;nombre_protagonista=nombre
@@ -187,7 +191,7 @@ func iniciar_nueva_partida(clase: String,subclase: String,nombre: String) -> boo
 	var motivo:=ultimo_mensaje
 	_restaurando=true;_datos=anterior;fecha=fecha_anterior
 	clase_inicial=identidad.clase;subclase_inicial=identidad.subclase;nombre_protagonista=identidad.nombre
-	primera_vision_completada=identidad.vision_completada;origen_kharzun=identidad.origen_kharzun
+	primera_vision_completada=identidad.vision_completada;origen_kharzun=identidad.origen_kharzun;voz_reconocida=voz_anterior
 	Encargos.desde_diccionario(encargos_anteriores);FaunaAnomala.desde_diccionario(fauna_anterior)
 	_pendiente=pendiente_anterior;_bloqueado=bloqueado_anterior;_tiempo_desde_guardado=tiempo_anterior;_restaurando=false
 	return _informar(false,motivo)
@@ -198,7 +202,7 @@ func reiniciar_progreso() -> void:
 	clase_inicial = "Guerrero"
 	subclase_inicial = "especialista"
 	nombre_protagonista=""
-	primera_vision_completada=false
+	primera_vision_completada=false;voz_reconocida=false
 	origen_kharzun=true
 	_restaurando = true
 	Encargos.desde_diccionario({})
@@ -209,6 +213,16 @@ func reiniciar_progreso() -> void:
 	_bloqueado = false
 	_tiempo_desde_guardado = 0.0
 	_restaurando = false
+
+
+func _conocimiento_guardado(datos: Dictionary) -> bool:
+	var sistemas: Dictionary=datos.get("sistemas",{})
+	if sistemas.has("relato"):return bool(sistemas.relato.get("voz_reconocida",false))
+	# Compatibilidad: una partida anterior con el Bardo incorporado ya conoce el nombre.
+	for nodos: Dictionary in datos.get("escenarios",{}).values():
+		for ruta_nodo: String in nodos:
+			if "bardo" in ruta_nodo.to_lower() and nodos[ruta_nodo].get("unido",false)==true:return true
+	return false
 
 
 func _leer(archivo: String) -> Dictionary:
@@ -226,6 +240,8 @@ func _leer(archivo: String) -> Dictionary:
 	var sistemas: Variant = datos.get("sistemas")
 	if not sistemas is Dictionary or not sistemas.get("encargos") is Dictionary or not sistemas.get("fauna_anomala") is Dictionary:
 		return {}
+	if sistemas.has("relato"):
+		if not sistemas.relato is Dictionary or not sistemas.relato.get("voz_reconocida",false) is bool:return {}
 	if datos.has("inicio"):
 		var inicio: Variant=datos["inicio"]
 		if not inicio is Dictionary:return {}

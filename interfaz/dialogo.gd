@@ -70,8 +70,8 @@ func _ready() -> void:
 
 ## Muestra un texto y espera a que el jugador lo pase.
 ## Con "quien" vacío se muestra como aviso del juego, sin nombre.
-func decir(quien: String, texto: String) -> void:
-	_mostrar(quien, texto)
+func decir(quien: String, texto: String, revela_nombre_de_la_voz := false) -> void:
+	_mostrar(quien, texto, revela_nombre_de_la_voz)
 	await _avanzado
 
 
@@ -150,7 +150,7 @@ func _seguir_dialogo() -> void:
 		_avanzado.emit()
 
 
-func _mostrar(quien: String, texto: String) -> void:
+func _mostrar(quien: String, texto: String, revela_nombre_de_la_voz := false) -> void:
 	if not abierto:
 		abierto = true
 		visible = true
@@ -160,7 +160,7 @@ func _mostrar(quien: String, texto: String) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_retrato.texture = retratos.get(quien)
 	_retrato.visible = _retrato.texture!=null
-	_nombre.text = quien
+	_nombre.text = preload("res://nucleo/conocimiento_de_la_voz.gd").nombre_visible() if quien==NOMBRE_DE_LA_VOZ else quien
 	_nombre.visible = quien != ""
 	var de_la_voz := quien == NOMBRE_DE_LA_VOZ
 	_banda.text = ("Manifestación ante los tres" if manifestacion_publica else "Solo vos escuchás esta voz") if de_la_voz else "Conversación" if quien in ["Bardo","Bardo viajero","Maestro de obras"] else ""
@@ -173,7 +173,7 @@ func _mostrar(quien: String, texto: String) -> void:
 	_nombre.theme_type_variation = &"NombreDeLaVoz" if de_la_voz else &"Nombre"
 	_texto.theme_type_variation = &"TextoDeLaVoz" if de_la_voz else &"Label"
 	_salida = -1
-	_texto.text = texto
+	_texto.text = preload("res://nucleo/conocimiento_de_la_voz.gd").texto_visible(texto,revela_nombre_de_la_voz)
 	_texto.visible_characters = 0
 	_letras = 0.0
 	_escribiendo = true

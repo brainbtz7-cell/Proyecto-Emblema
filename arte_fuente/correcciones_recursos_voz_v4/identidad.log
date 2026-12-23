@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+IDENTIDAD_VOZ: nueva partida desconoce el nombre = true
+IDENTIDAD_VOZ: tres llamadas: misterio, misterio y voz en la cueva = true
+IDENTIDAD_VOZ: nombre reservado en despertar = true
+IDENTIDAD_VOZ: nombre reservado en segunda = true
+IDENTIDAD_VOZ: diálogo y prosa no adelantan el nombre = true
+IDENTIDAD_VOZ: identidad interna y carácter privado conservados = true
+IDENTIDAD_VOZ: diario no adelanta el nombre = true
+IDENTIDAD_VOZ: oferta de compañía disponible = true
+IDENTIDAD_VOZ: rechazar compañía no revela el nombre = true
+IDENTIDAD_VOZ: oferta de compañía disponible = true
+IDENTIDAD_VOZ: el Bardo explica el nombre antes de confirmar la incorporación = true
+IDENTIDAD_VOZ: compañía aceptada revela el nombre = true
+IDENTIDAD_VOZ: diálogos posteriores usan el nombre conocido = true
+IDENTIDAD_VOZ: diario posterior usa el nombre conocido = true
+IDENTIDAD_VOZ: conocimiento guardado con la identidad = true
+IDENTIDAD_VOZ: recarga conserva la revelación = true
+IDENTIDAD_VOZ: fallo de nueva partida restaura el conocimiento = true
+IDENTIDAD_VOZ: nueva partida válida reinicia el misterio = true
+IDENTIDAD_VOZ: partida anterior con Bardo conserva el nombre conocido = true
+IDENTIDAD_VOZ: partida anterior sin Bardo conserva el misterio = true
+IDENTIDAD_VOZ: dato narrativo inválido rechazado = true
+IDENTIDAD_VOZ_FINAL controles=21 fallos=0

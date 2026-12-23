@@ -40,6 +40,7 @@ func cargar_pagina(nueva: String) -> void:
 		compartidas[panel.imagen]=textura;_texturas.append(textura);_progresos.append(0.0)
 	for dialogo: Dictionary in datos.dialogos:
 		var habla: String=str(dialogo.habla).replace("{nombre}",Guardado.nombre_protagonista)
+		if dialogo.get("entidad","")=="voz":habla=preload("res://nucleo/conocimiento_de_la_voz.gd").nombre_visible(habla)
 		var texto: String=str(dialogo.texto).replace("{nombre}",Guardado.nombre_protagonista)
 		var caja:=cartela(habla,texto)
 		if dialogo.get("sobre_negro",false):

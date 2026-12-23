@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SALVATION: menú abre el cómic después del negro completo = true
+SALVATION: clase y estilo elegidos conservados = true
+SALVATION: última viñeta enlaza automáticamente con la aventura = true
+SALVATION: cierre persistente antes de entrar = true
+SALVATION: Continuar no repite un sueño terminado = true
+SALVATION: Continuar reanuda una visión pendiente = true
+SALVATION: cancelar permite volver al menú = true
+SALVATION: partidas antiguas conservan Salbruma sin repetir el prólogo = true
+PRIMERA_VISION_FINAL controles=8 fallos=0

@@ -1,0 +1,611 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Accessibility: AccessKit driver loaded.
+Accessibility: window 0 adapter created.
+Devices:
+  #0: AMD Radeon RX 580 Series - Supported, Discrete
+Optional Vulkan device extension VK_KHR_fragment_shading_rate not found
+Optional Vulkan device extension VK_EXT_fragment_density_map not found
+Optional Vulkan device extension VK_EXT_fragment_density_map2 not found
+Optional Vulkan device extension VK_QCOM_fragment_density_map_offset not found
+Optional Vulkan device extension VK_EXT_astc_decode_mode not found
+Optional Vulkan device extension VK_EXT_texture_compression_astc_hdr not found
+Optional Vulkan device extension VK_KHR_acceleration_structure not found
+Optional Vulkan device extension VK_KHR_deferred_host_operations not found
+Optional Vulkan device extension VK_KHR_ray_tracing_pipeline not found
+Optional Vulkan device extension VK_NV_ray_tracing_validation not found
+Optional Vulkan device extension VK_KHR_external_memory_fd not found
+Optional Vulkan device extension VK_EXT_debug_marker not found
+- Vulkan Variable Rate Shading not supported
+- Vulkan Fragment Density Map not supported
+- Vulkan multiview supported:
+  max view count: 6
+  max instances: 4294967295
+- Vulkan subgroup:
+  size: 64
+  min size: 64
+  max size: 64
+  stages: STAGE_VERTEX, STAGE_TESSELLATION_CONTROL, STAGE_TESSELLATION_EVALUATION, STAGE_GEOMETRY, STAGE_FRAGMENT, STAGE_COMPUTE
+  supported ops: FEATURE_BASIC, FEATURE_VOTE, FEATURE_ARITHMETIC, FEATURE_BALLOT, FEATURE_SHUFFLE, FEATURE_SHUFFLE_RELATIVE, FEATURE_CLUSTERED, FEATURE_QUAD
+  quad operations in all stages
+- Vulkan Acceleration Structure not supported
+- Vulkan Raytracing not supported
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+Startup PSO cache (0.0 MiB)
+SDL: Init OK!
+Using "winink" pen tablet driver...
+Creating VMA small objects pool for memory type index 0
+Shader 'CanvasSdfShaderRD' (group 0) SHA256: a4f6d732dba9a4cc0c37a1ca52936369e2ee148e9d03efe1b81bfed822adb1eb
+Shader cache miss for CanvasSdfShaderRD/a4f6d732dba9a4cc0c37a1ca52936369e2ee148e9d03efe1b81bfed822adb1eb/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SkeletonShaderRD' (group 0) SHA256: e6bc641e2a094416c99b1294ac5e453c55d24e0b62c1da47c8f7f93ae7877bfa
+Shader cache miss for SkeletonShaderRD/e6bc641e2a094416c99b1294ac5e453c55d24e0b62c1da47c8f7f93ae7877bfa/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SortShaderRD' (group 0) SHA256: d8d77897b86870d358bf870233e14233981c2db9ff06641cd8f405379ac8872f
+Shader cache miss for SortShaderRD/d8d77897b86870d358bf870233e14233981c2db9ff06641cd8f405379ac8872f/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ParticlesShaderRD' (group 0) SHA256: f645828ab356b17f1478c77373935ecd2417e1c227a96b62417396293d13970e
+Shader cache miss for ParticlesShaderRD/f645828ab356b17f1478c77373935ecd2417e1c227a96b62417396293d13970e/07b5904b662900d90454c39c46885098de79aa4c
+Shader 'ParticlesCopyShaderRD' (group 0) SHA256: ce2b95c8a6b9e21f14c989c3ca095de77d9bb5e86213ae4180fb97cbd2c02a10
+Shader cache miss for ParticlesCopyShaderRD/ce2b95c8a6b9e21f14c989c3ca095de77d9bb5e86213ae4180fb97cbd2c02a10/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CanvasShaderRD' (group 0) SHA256: 5454ca85157b6953b76bf324ebe90594c466e36301bf1b3e6adcce117d705c79
+Shader cache miss for CanvasShaderRD/5454ca85157b6953b76bf324ebe90594c466e36301bf1b3e6adcce117d705c79/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CanvasOcclusionShaderRD' (group 0) SHA256: 606df5c981910bc4bc719cf497719273e80d1f314f65e68820bf8e2111368cdb
+Shader cache miss for CanvasOcclusionShaderRD/606df5c981910bc4bc719cf497719273e80d1f314f65e68820bf8e2111368cdb/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader cache miss for CanvasShaderRD/5454ca85157b6953b76bf324ebe90594c466e36301bf1b3e6adcce117d705c79/89e0c5a264d1558e7bc2ca0dc3d0afd834fbe7b6
+Shader cache miss for CanvasShaderRD/5454ca85157b6953b76bf324ebe90594c466e36301bf1b3e6adcce117d705c79/8f9335de72e837eeead40640cc01fddc5baf5a7c
+Shader 'TexBlitShaderRD' (group 0) SHA256: fd9c885eab1da0d330a04ebfd7796019cde57f82208202f3bfc96cae74155212
+Shader cache miss for TexBlitShaderRD/fd9c885eab1da0d330a04ebfd7796019cde57f82208202f3bfc96cae74155212/1e8995c9eb0e9b0b053035999de68595c521a33e
+Shader 'ClusterRenderShaderRD' (group 0) SHA256: 092c9f39b8c42523662d45db394a8d4f7f068d617876866d55d9fd69e5afb357
+Shader cache miss for ClusterRenderShaderRD/092c9f39b8c42523662d45db394a8d4f7f068d617876866d55d9fd69e5afb357/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ClusterStoreShaderRD' (group 0) SHA256: 77e74456f71eccced2f4bd06086f33d4ae56a013ce717690f960759226272eb4
+Shader cache miss for ClusterStoreShaderRD/77e74456f71eccced2f4bd06086f33d4ae56a013ce717690f960759226272eb4/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ClusterDebugShaderRD' (group 0) SHA256: 25eb5280da03a5dfefcf122ab21c9f6184c2a0d8edfb398d0b9e784c99ede8d6
+Shader cache miss for ClusterDebugShaderRD/25eb5280da03a5dfefcf122ab21c9f6184c2a0d8edfb398d0b9e784c99ede8d6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SceneForwardClusteredShaderRD' (group 0) SHA256: cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6
+Shader 'SceneForwardClusteredShaderRD' (group 1) SHA256: 073f74b951c9d31091a21a83f7ed2a449ca9faa4f0b5a7052db58dd352175ef7
+Shader 'SceneForwardClusteredShaderRD' (group 2) SHA256: 0e2560bbe3adf526b738f6b3c67897e10ea21a0e17c56f7a5ecbf6797f8e6991
+Shader 'SceneForwardClusteredShaderRD' (group 3) SHA256: 6cb1159e6a2acf7ea3d926a7f1b088c77adebfa34de42d2b2b3c59641632a4d3
+Shader cache miss for SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/b600e18e20b53d8932999d48838b29553c586934
+Shader cache miss for SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/347259af253e6bbec7ad5c69332af5ca731015aa
+Shader cache miss for SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/a784797763b72ce058effad41b273eb697df9814
+Shader 'BestFitNormalShaderRD' (group 0) SHA256: c4b1d2e5a1d6f84559f49734aae94706b402e2be89eae7753b8b413800d96d42
+Shader cache miss for BestFitNormalShaderRD/c4b1d2e5a1d6f84559f49734aae94706b402e2be89eae7753b8b413800d96d42/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'IntegrateDfgShaderRD' (group 0) SHA256: 4d699e26d43b88b86cb33c2b829767ea8e935055bb48dea880f66eb29760577a
+Shader cache miss for IntegrateDfgShaderRD/4d699e26d43b88b86cb33c2b829767ea8e935055bb48dea880f66eb29760577a/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'TaaResolveShaderRD' (group 0) SHA256: a1ca2d745847530de0720910ad5bfa2466e0ab33647b7a631f2900d7b4617a60
+Shader cache miss for TaaResolveShaderRD/a1ca2d745847530de0720910ad5bfa2466e0ab33647b7a631f2900d7b4617a60/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'Fsr2DepthClipPassShaderRD' (group 0) SHA256: 4a735c315dc3644fbdbbe70afdfe9bce327e4a10441982ebb38e87c22d502c41
+Shader 'Fsr2ReconstructPreviousDepthPassShaderRD' (group 0) SHA256: c41c89f4fe2f3dc313a48a2ae22a3c88e6ce5e90f5f660b5484d53a3360ab28d
+Shader 'Fsr2LockPassShaderRD' (group 0) SHA256: ba10724396561abfafe1196b0531eeb403087c1e05c5656de71d642bab4d8d3b
+Shader 'Fsr2AccumulatePassShaderRD' (group 0) SHA256: cb0552a6babfc28ea4bdf33f963848da4261ac9b71b063ca392b2e970b4e0680
+Shader 'Fsr2RcasPassShaderRD' (group 0) SHA256: f03d67b5589dcb7ff3abc9fb2a85d5345f179d8e38be7157a9ea142344aa89b1
+Shader 'Fsr2ComputeLuminancePyramidPassShaderRD' (group 0) SHA256: 57b9d245efe60faebf93a8eee4616627480b31f632f2022b12f9fa7b9cf988af
+Shader 'Fsr2AutogenReactivePassShaderRD' (group 0) SHA256: 5aebe0a8d7f2d8328a9a028998145d3b09c1e863870f7b14623d7b876278e897
+Shader 'Fsr2TcrAutogenPassShaderRD' (group 0) SHA256: 5e552f2c8d02cc61ac623cb99ef41218c906a66d96895d32e0e33d953ec53436
+Shader 'SsEffectsDownsampleShaderRD' (group 0) SHA256: d2ccd37f99a0b00eca4ba6f53cddf8d03f02119a69a0b02dc777026129561703
+Shader cache miss for SsEffectsDownsampleShaderRD/d2ccd37f99a0b00eca4ba6f53cddf8d03f02119a69a0b02dc777026129561703/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsilShaderRD' (group 0) SHA256: 17c51ec55574b54c0834b41688f478d19599eb3f90a1230981e06d74d89473e1
+Shader cache miss for SsilShaderRD/17c51ec55574b54c0834b41688f478d19599eb3f90a1230981e06d74d89473e1/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsilImportanceMapShaderRD' (group 0) SHA256: bf370911d6b5be81e5fbf6014d236deb74697ee1b3e2eeb870f5140913d9bee6
+Shader cache miss for SsilImportanceMapShaderRD/bf370911d6b5be81e5fbf6014d236deb74697ee1b3e2eeb870f5140913d9bee6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsilBlurShaderRD' (group 0) SHA256: 4f0d60ba5581090f5efc9941b040e46832bf6864d77d52e8631cea227b5d8279
+Shader cache miss for SsilBlurShaderRD/4f0d60ba5581090f5efc9941b040e46832bf6864d77d52e8631cea227b5d8279/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsilInterleaveShaderRD' (group 0) SHA256: 0f78dde6bc33a0264706f9a466ae77f41b24641381aa171c2b1ee40923f6547c
+Shader cache miss for SsilInterleaveShaderRD/0f78dde6bc33a0264706f9a466ae77f41b24641381aa171c2b1ee40923f6547c/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsaoShaderRD' (group 0) SHA256: 40091d5cef6924b0632dfb92dbf5a6c61f97edd6dd653d20e2c7662009912eed
+Shader cache miss for SsaoShaderRD/40091d5cef6924b0632dfb92dbf5a6c61f97edd6dd653d20e2c7662009912eed/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsaoImportanceMapShaderRD' (group 0) SHA256: 72382d26e5b22e99ee9ed29670565e78ff7ee01c960072119a5be86db2ee0fc8
+Shader cache miss for SsaoImportanceMapShaderRD/72382d26e5b22e99ee9ed29670565e78ff7ee01c960072119a5be86db2ee0fc8/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsaoBlurShaderRD' (group 0) SHA256: 379e714dbee2f412e6657f0557a56dd9f4a00c93ed1aef7af78b047b59ef4bcb
+Shader cache miss for SsaoBlurShaderRD/379e714dbee2f412e6657f0557a56dd9f4a00c93ed1aef7af78b047b59ef4bcb/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SsaoInterleaveShaderRD' (group 0) SHA256: cb27e637ffea15e2c6c4ae1b2c90deac962dae9481ef866601d8ecb863d6a9b6
+Shader cache miss for SsaoInterleaveShaderRD/cb27e637ffea15e2c6c4ae1b2c90deac962dae9481ef866601d8ecb863d6a9b6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ScreenSpaceReflectionDownsampleShaderRD' (group 0) SHA256: f6b46656954490c0153a8a5200455cc0834ec5881821ec7bf328b4c688fc4f6f
+Shader cache miss for ScreenSpaceReflectionDownsampleShaderRD/f6b46656954490c0153a8a5200455cc0834ec5881821ec7bf328b4c688fc4f6f/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ScreenSpaceReflectionHizShaderRD' (group 0) SHA256: 4c407c9b5cd4f954c012a0de78629e18a5e9268536eb1d78853c8a247ef0a772
+Shader cache miss for ScreenSpaceReflectionHizShaderRD/4c407c9b5cd4f954c012a0de78629e18a5e9268536eb1d78853c8a247ef0a772/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ScreenSpaceReflectionShaderRD' (group 0) SHA256: a2d0cb08973e8562ed3b82d74b6f0f1ecf1dbd2ac788049eaa06925ad6c28bed
+Shader cache miss for ScreenSpaceReflectionShaderRD/a2d0cb08973e8562ed3b82d74b6f0f1ecf1dbd2ac788049eaa06925ad6c28bed/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ScreenSpaceReflectionFilterShaderRD' (group 0) SHA256: fda60a18cb83e7ff26ce7ee2f43dce1d37326b2767d06922b0e5f9356abd1a1e
+Shader cache miss for ScreenSpaceReflectionFilterShaderRD/fda60a18cb83e7ff26ce7ee2f43dce1d37326b2767d06922b0e5f9356abd1a1e/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ScreenSpaceReflectionResolveShaderRD' (group 0) SHA256: b29422945b4d1600883d0fcf89124633e34efb678505e5bcb9fdb6623fbfb8d4
+Shader cache miss for ScreenSpaceReflectionResolveShaderRD/b29422945b4d1600883d0fcf89124633e34efb678505e5bcb9fdb6623fbfb8d4/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SubsurfaceScatteringShaderRD' (group 0) SHA256: 4870fb4fc36514a7031473d566046fc2841628db992f9421056a8dfbc0830d97
+Shader cache miss for SubsurfaceScatteringShaderRD/4870fb4fc36514a7031473d566046fc2841628db992f9421056a8dfbc0830d97/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SkyShaderRD' (group 0) SHA256: 25c4162ba5ed1f15e722f73bf07201837a6ae7b301288dd32ff9f71634118d9c
+Shader cache miss for SkyShaderRD/25c4162ba5ed1f15e722f73bf07201837a6ae7b301288dd32ff9f71634118d9c/0fa1946a11e1cca806ebfe4b3b4ac7f723d8b701
+Shader cache miss for SkyShaderRD/25c4162ba5ed1f15e722f73bf07201837a6ae7b301288dd32ff9f71634118d9c/ff1961ca0c4c55a79eb12f819a7b6345801bbbaf
+Shader 'VoxelGiShaderRD' (group 0) SHA256: cf478b2dd85c8c4b0519274ac94659b26ee34e27a1714122915056a7010b4b7c
+Shader cache miss for VoxelGiShaderRD/cf478b2dd85c8c4b0519274ac94659b26ee34e27a1714122915056a7010b4b7c/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'VoxelGiDebugShaderRD' (group 0) SHA256: e7afc074bea566006e261dd7312ae8e5c1a6a22e1eab6aa29b590ca925df679b
+Shader cache miss for VoxelGiDebugShaderRD/e7afc074bea566006e261dd7312ae8e5c1a6a22e1eab6aa29b590ca925df679b/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SdfgiPreprocessShaderRD' (group 0) SHA256: 548b5bca0563ad9662e1e9577ac4921dfc156154487ba331733b0283ce26fcb9
+Shader cache miss for SdfgiPreprocessShaderRD/548b5bca0563ad9662e1e9577ac4921dfc156154487ba331733b0283ce26fcb9/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SdfgiDirectLightShaderRD' (group 0) SHA256: 59245d18d90efd79551ef5eda25bbda9867cb893341a1d23b0f75db5d4490716
+Shader cache miss for SdfgiDirectLightShaderRD/59245d18d90efd79551ef5eda25bbda9867cb893341a1d23b0f75db5d4490716/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SdfgiIntegrateShaderRD' (group 0) SHA256: f20a6d93247c8e2db82979d4e6477fa070ed91e03db2b1320e32dffabdb4ff23
+Shader cache miss for SdfgiIntegrateShaderRD/f20a6d93247c8e2db82979d4e6477fa070ed91e03db2b1320e32dffabdb4ff23/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'GiShaderRD' (group 0) SHA256: 3fa2391092c717dea4bdf7f4f65ccf42ffd4018c158c431a4e234d9fa17737a6
+Shader 'GiShaderRD' (group 1) SHA256: 87dc8f2e3eb0653ed625d759392e8a08fcd79fe90d61dcc8f6ce34a8cfe35f7f
+Shader cache miss for GiShaderRD/3fa2391092c717dea4bdf7f4f65ccf42ffd4018c158c431a4e234d9fa17737a6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SdfgiDebugShaderRD' (group 0) SHA256: 365142e07e83cbbda433d4ed971a1c8413d3a400e8646e2ed2a0f7dda127068a
+Shader cache miss for SdfgiDebugShaderRD/365142e07e83cbbda433d4ed971a1c8413d3a400e8646e2ed2a0f7dda127068a/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SdfgiDebugProbesShaderRD' (group 0) SHA256: 05e9a03efe957bf14f0a60730a97ab25e037f5a3f347b3427feb9723fd82fb1c
+Shader cache miss for SdfgiDebugProbesShaderRD/05e9a03efe957bf14f0a60730a97ab25e037f5a3f347b3427feb9723fd82fb1c/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'VolumetricFogShaderRD' (group 0) SHA256: 69e78fd970058cf62da4f8df24a6d7f3acd2d0effbade0dc171226be830ee241
+Shader 'VolumetricFogShaderRD' (group 1) SHA256: fa6cfa14ca66356dd4818ce06073abdefc4058f2531727ea90fe9ea340cc66e5
+Shader 'VolumetricFogShaderRD' (group 2) SHA256: 8454dc7c2a5c9574b6123e01388a4c83969bb236ab7422fd0eb06b91dd9f7449
+Shader 'VolumetricFogShaderRD' (group 3) SHA256: d5ef183ef6e53033bfb50eb7047a431514f4d6533e95530b67e06839ff9676a1
+Shader cache miss for VolumetricFogShaderRD/8454dc7c2a5c9574b6123e01388a4c83969bb236ab7422fd0eb06b91dd9f7449/3377d4ca9d0fc2e16f62596ee37d619e8e7e3f54
+Shader 'VolumetricFogProcessShaderRD' (group 0) SHA256: ee9496dfb3b0e489158503ab6e3539129bf5f78706cdb7c9ed4d8701f17f14ec
+Shader 'VolumetricFogProcessShaderRD' (group 1) SHA256: 9828e14ae2e94efc4823f8b077ba661a03ef3ba9726264ff7e359144a9b1214b
+Shader 'VolumetricFogProcessShaderRD' (group 2) SHA256: 7ac17802c709a8ec8fb2d47fade023ddd95a3c675451c8e53ce81469b4ce8b5d
+Shader 'VolumetricFogProcessShaderRD' (group 3) SHA256: c75a607ad6ee761bd49d7318ec8f4a39798fcc3822b7360641394f5dc36f0c2a
+Shader cache miss for VolumetricFogProcessShaderRD/7ac17802c709a8ec8fb2d47fade023ddd95a3c675451c8e53ce81469b4ce8b5d/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'BokehDofShaderRD' (group 0) SHA256: 8c692c9cd2f46f54f2c82d9a4a12be5f889d873a3c9698546a6eb5ec0c263647
+Shader cache miss for BokehDofShaderRD/8c692c9cd2f46f54f2c82d9a4a12be5f889d873a3c9698546a6eb5ec0c263647/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CopyShaderRD' (group 0) SHA256: c374588e7ae9bf64919d0186bea3104b4f721cc0691d284a9998e1e7d06c5eb8
+Shader cache miss for CopyShaderRD/c374588e7ae9bf64919d0186bea3104b4f721cc0691d284a9998e1e7d06c5eb8/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CopyToFbShaderRD' (group 0) SHA256: 72456b3a82af4da12c412275d4c8ffa4a6a5447d9daffeeef86bc16965803813
+Shader cache miss for CopyToFbShaderRD/72456b3a82af4da12c412275d4c8ffa4a6a5447d9daffeeef86bc16965803813/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CubeToDpShaderRD' (group 0) SHA256: da14e2c9b701a4bd7336b87667bf4f3b4f645de09781824763d2bbceead56c83
+Shader cache miss for CubeToDpShaderRD/da14e2c9b701a4bd7336b87667bf4f3b4f645de09781824763d2bbceead56c83/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CubeToOctmapShaderRD' (group 0) SHA256: 7a5a6871c4fae131d3fef2e125ac23cbe81a1a042028f8c294461282de463c9a
+Shader cache miss for CubeToOctmapShaderRD/7a5a6871c4fae131d3fef2e125ac23cbe81a1a042028f8c294461282de463c9a/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'OctmapDownsamplerShaderRD' (group 0) SHA256: 17404978f453a0a0388dfb81b2d08f173476d2c3b680e2e6aa35bcf438e24f11
+Shader cache miss for OctmapDownsamplerShaderRD/17404978f453a0a0388dfb81b2d08f173476d2c3b680e2e6aa35bcf438e24f11/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'OctmapFilterShaderRD' (group 0) SHA256: cd03c4ea34362e2724f4d4536156039ee5ca21c31167b8840dfc65dad2d6bb11
+Shader cache miss for OctmapFilterShaderRD/cd03c4ea34362e2724f4d4536156039ee5ca21c31167b8840dfc65dad2d6bb11/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'OctmapRoughnessShaderRD' (group 0) SHA256: 8470960c68b74292e24251e3b7e41d28e9a5054dce0cd1d77c2a2a865a10af43
+Shader cache miss for OctmapRoughnessShaderRD/8470960c68b74292e24251e3b7e41d28e9a5054dce0cd1d77c2a2a865a10af43/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SpecularMergeShaderRD' (group 0) SHA256: 70920fc883de48dd253fbc2503dd8f4e65941df0da07e074541df12df090de98
+Shader cache miss for SpecularMergeShaderRD/70920fc883de48dd253fbc2503dd8f4e65941df0da07e074541df12df090de98/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ShadowFrustumShaderRD' (group 0) SHA256: 248bc9deb54d10af912f2da1bd4b006bc43cfe08659a206fa573baf48e4050e0
+Shader cache miss for ShadowFrustumShaderRD/248bc9deb54d10af912f2da1bd4b006bc43cfe08659a206fa573baf48e4050e0/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'MotionVectorsShaderRD' (group 0) SHA256: 4d3ba0c01e8b64c74a0f2f0fd20ddc8099d56cfbb3ee9e7dbe6dc3c54c174725
+Shader cache miss for MotionVectorsShaderRD/4d3ba0c01e8b64c74a0f2f0fd20ddc8099d56cfbb3ee9e7dbe6dc3c54c174725/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'LuminanceReduceShaderRD' (group 0) SHA256: c759f2761a12e9ff1fa625818963f94aa0ff511eb314a313ea89c615c37dd078
+Shader cache miss for LuminanceReduceShaderRD/c759f2761a12e9ff1fa625818963f94aa0ff511eb314a313ea89c615c37dd078/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SmaaEdgeDetectionShaderRD' (group 0) SHA256: 8879d099a2601bd01d4582b1e86a091c5f89a7bc46aecc9e805410f75bcda245
+Shader cache miss for SmaaEdgeDetectionShaderRD/8879d099a2601bd01d4582b1e86a091c5f89a7bc46aecc9e805410f75bcda245/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SmaaWeightCalculationShaderRD' (group 0) SHA256: de1d49d5ff947e8b8382f43a79f57c4cceb02eed6f86d5175093ca63e94052bf
+Shader cache miss for SmaaWeightCalculationShaderRD/de1d49d5ff947e8b8382f43a79f57c4cceb02eed6f86d5175093ca63e94052bf/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SmaaBlendingShaderRD' (group 0) SHA256: d7b7c8cec00f24f9aa8db356b4df88c5fe032d38ce38673bd520c280c936fb80
+Shader cache miss for SmaaBlendingShaderRD/d7b7c8cec00f24f9aa8db356b4df88c5fe032d38ce38673bd520c280c936fb80/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'TonemapShaderRD' (group 0) SHA256: 1b9049fef136690ef56085339cc9ad699de6d63e5d3afa1677201c6dedd6f2a8
+Shader cache miss for TonemapShaderRD/1b9049fef136690ef56085339cc9ad699de6d63e5d3afa1677201c6dedd6f2a8/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'FsrUpscaleShaderRD' (group 0) SHA256: a8da3dfed3e309742ca78c4162d15f2ab08af4f694a51407089ecec1d1be54be
+Shader cache miss for FsrUpscaleShaderRD/a8da3dfed3e309742ca78c4162d15f2ab08af4f694a51407089ecec1d1be54be/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ResolveShaderRD' (group 0) SHA256: 58e536c56eaff31a31ef93f224579af7b242a06469b7b0a7736cdeb7e16898b6
+Shader cache miss for ResolveShaderRD/58e536c56eaff31a31ef93f224579af7b242a06469b7b0a7736cdeb7e16898b6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'BlitShaderRD' (group 0) SHA256: ae4daaa7a60bb17ebd7e9de5db9422fb448b52ad89776ae7aa53fee442f7cc60
+WASAPI: Activated output_device using IAudioClient3 interface
+WASAPI: wFormatTag = 65534
+WASAPI: nChannels = 2
+WASAPI: nSamplesPerSec = 48000
+WASAPI: nAvgBytesPerSec = 384000
+WASAPI: nBlockAlign = 8
+WASAPI: wBitsPerSample = 32
+WASAPI: cbSize = 22
+WASAPI: mix_rate = 48000
+WASAPI: fundamental_period_frames = 480
+WASAPI: min_period_frames = 480
+WASAPI: max_period_frames = 480
+WASAPI: selected a period frame size of 480
+WASAPI: detected 2 channels
+WASAPI: audio buffer frames: 480 calculated latency: 10ms
+
+Shader cache miss for BlitShaderRD/ae4daaa7a60bb17ebd7e9de5db9422fb448b52ad89776ae7aa53fee442f7cc60/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Shader cache miss for CanvasShaderRD/5454ca85157b6953b76bf324ebe90594c466e36301bf1b3e6adcce117d705c79/c2f7efc3419efdd79fabd056897820a83f2ac2c9
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://.godot/prueba_vulkan_aislado.gd remapped: res://.godot/prueba_vulkan_aislado.gd
+Completed load for: 'res://.godot/prueba_vulkan_aislado.gd' remapped 'res://.godot/prueba_vulkan_aislado.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://nucleo/pixelado.gd remapped: res://nucleo/pixelado.gd
+Completed load for: 'res://nucleo/pixelado.gd' remapped 'res://nucleo/pixelado.gd' at thread -1
+Loading resource: res://nucleo/encargos.gd remapped: res://nucleo/encargos.gd
+Loading resource: res://encargos/cadenas/catalogo_salbruma.tres remapped: res://encargos/cadenas/catalogo_salbruma.tres
+Loading resource: res://nucleo/catalogo_de_cadenas.gd remapped: res://nucleo/catalogo_de_cadenas.gd
+Completed load for: 'res://nucleo/catalogo_de_cadenas.gd' remapped 'res://nucleo/catalogo_de_cadenas.gd' at thread -1
+Loading resource: res://encargos/cadenas/puerto_junco.tres remapped: res://encargos/cadenas/puerto_junco.tres
+Completed load for: 'res://encargos/cadenas/puerto_junco.tres' remapped 'res://encargos/cadenas/puerto_junco.tres' at thread -1
+Loading resource: res://encargos/cadenas/puerto_albor.tres remapped: res://encargos/cadenas/puerto_albor.tres
+Completed load for: 'res://encargos/cadenas/puerto_albor.tres' remapped 'res://encargos/cadenas/puerto_albor.tres' at thread -1
+Loading resource: res://encargos/cadenas/riscabruna.tres remapped: res://encargos/cadenas/riscabruna.tres
+Completed load for: 'res://encargos/cadenas/riscabruna.tres' remapped 'res://encargos/cadenas/riscabruna.tres' at thread -1
+Completed load for: 'res://encargos/cadenas/catalogo_salbruma.tres' remapped 'res://encargos/cadenas/catalogo_salbruma.tres' at thread -1
+Completed load for: 'res://nucleo/encargos.gd' remapped 'res://nucleo/encargos.gd' at thread -1
+Loading resource: res://nucleo/guardado.gd remapped: res://nucleo/guardado.gd
+Loading resource: res://nucleo/combate/kit_guerrero_prueba.tres remapped: res://nucleo/combate/kit_guerrero_prueba.tres
+Loading resource: res://nucleo/combate/kit_guerrero.gd remapped: res://nucleo/combate/kit_guerrero.gd
+Completed load for: 'res://nucleo/combate/kit_guerrero.gd' remapped 'res://nucleo/combate/kit_guerrero.gd' at thread -1
+Completed load for: 'res://nucleo/combate/kit_guerrero_prueba.tres' remapped 'res://nucleo/combate/kit_guerrero_prueba.tres' at thread -1
+Loading resource: res://nucleo/combate/pasivas_guerrero_nivel_3.tres remapped: res://nucleo/combate/pasivas_guerrero_nivel_3.tres
+Loading resource: res://nucleo/combate/pasivas_guerrero.gd remapped: res://nucleo/combate/pasivas_guerrero.gd
+Completed load for: 'res://nucleo/combate/pasivas_guerrero.gd' remapped 'res://nucleo/combate/pasivas_guerrero.gd' at thread -1
+Completed load for: 'res://nucleo/combate/pasivas_guerrero_nivel_3.tres' remapped 'res://nucleo/combate/pasivas_guerrero_nivel_3.tres' at thread -1
+Loading resource: res://objetos/modelos/armas/catalogo_meshy.tres remapped: res://objetos/modelos/armas/catalogo_meshy.tres
+Loading resource: res://efectos/catalogo_armas_meshy.gd remapped: res://efectos/catalogo_armas_meshy.gd
+Loading resource: res://mundo/albor/distribucion_espacial.tres remapped: res://mundo/albor/distribucion_espacial.tres
+Loading resource: res://mundo/albor/distribucion_espacial.gd remapped: res://mundo/albor/distribucion_espacial.gd
+Completed load for: 'res://mundo/albor/distribucion_espacial.gd' remapped 'res://mundo/albor/distribucion_espacial.gd' at thread -1
+Completed load for: 'res://mundo/albor/distribucion_espacial.tres' remapped 'res://mundo/albor/distribucion_espacial.tres' at thread -1
+Completed load for: 'res://efectos/catalogo_armas_meshy.gd' remapped 'res://efectos/catalogo_armas_meshy.gd' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/lanza.glb remapped: res://objetos/modelos/armas/meshy/lanza.glb
+Loading resource: res://.godot/imported/lanza.glb-2b4771f76e2f19a47e759bddedc4f63a.scn remapped: res://.godot/imported/lanza.glb-2b4771f76e2f19a47e759bddedc4f63a.scn
+Loading resource: res://objetos/modelos/armas/meshy/lanza_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/lanza_Image_0.jpg
+Loading resource: res://.godot/imported/lanza_Image_0.jpg-682a7d5b09c40401cd25570ecbe3ddd1.ctex remapped: res://.godot/imported/lanza_Image_0.jpg-682a7d5b09c40401cd25570ecbe3ddd1.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/lanza_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/lanza_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/lanza_Image_1.png remapped: res://objetos/modelos/armas/meshy/lanza_Image_1.png
+Loading resource: res://.godot/imported/lanza_Image_1.png-4fc63047b45049ad0a36f8c70f4901a1.ctex remapped: res://.godot/imported/lanza_Image_1.png-4fc63047b45049ad0a36f8c70f4901a1.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/lanza_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/lanza_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/lanza_Image_2.png remapped: res://objetos/modelos/armas/meshy/lanza_Image_2.png
+Loading resource: res://.godot/imported/lanza_Image_2.png-47331a208555e605b19843672237d201.ctex remapped: res://.godot/imported/lanza_Image_2.png-47331a208555e605b19843672237d201.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/lanza_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/lanza_Image_2.png' at thread -1
+Shader cache miss for SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/a01bc778a4e2de9eecc0ae2b0dc7cf17d657cfb5
+Completed load for: 'res://objetos/modelos/armas/meshy/lanza.glb' remapped 'res://objetos/modelos/armas/meshy/lanza.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/tridente.glb remapped: res://objetos/modelos/armas/meshy/tridente.glb
+Loading resource: res://.godot/imported/tridente.glb-7d962449310d7308dadd51da47f92d05.scn remapped: res://.godot/imported/tridente.glb-7d962449310d7308dadd51da47f92d05.scn
+Loading resource: res://objetos/modelos/armas/meshy/tridente_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/tridente_Image_0.jpg
+Loading resource: res://.godot/imported/tridente_Image_0.jpg-1e05da666ff19635f84ae6a1f76fe619.ctex remapped: res://.godot/imported/tridente_Image_0.jpg-1e05da666ff19635f84ae6a1f76fe619.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/tridente_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/tridente_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/tridente_Image_1.png remapped: res://objetos/modelos/armas/meshy/tridente_Image_1.png
+Loading resource: res://.godot/imported/tridente_Image_1.png-22e8f720875502e5eeedd9a9c1c7b91a.ctex remapped: res://.godot/imported/tridente_Image_1.png-22e8f720875502e5eeedd9a9c1c7b91a.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/tridente_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/tridente_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/tridente_Image_2.png remapped: res://objetos/modelos/armas/meshy/tridente_Image_2.png
+Loading resource: res://.godot/imported/tridente_Image_2.png-3066da4ca4b501df3c60ca172e5020d4.ctex remapped: res://.godot/imported/tridente_Image_2.png-3066da4ca4b501df3c60ca172e5020d4.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/tridente_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/tridente_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/tridente.glb' remapped 'res://objetos/modelos/armas/meshy/tridente.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/mandoble.glb remapped: res://objetos/modelos/armas/meshy/mandoble.glb
+Loading resource: res://.godot/imported/mandoble.glb-90cc99cb1013993bb46bc3b760c10711.scn remapped: res://.godot/imported/mandoble.glb-90cc99cb1013993bb46bc3b760c10711.scn
+Loading resource: res://objetos/modelos/armas/meshy/mandoble_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/mandoble_Image_0.jpg
+Loading resource: res://.godot/imported/mandoble_Image_0.jpg-0863b8891946feafd659bfd68b2063dd.ctex remapped: res://.godot/imported/mandoble_Image_0.jpg-0863b8891946feafd659bfd68b2063dd.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/mandoble_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/mandoble_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/mandoble_Image_1.png remapped: res://objetos/modelos/armas/meshy/mandoble_Image_1.png
+Loading resource: res://.godot/imported/mandoble_Image_1.png-4ecab8aad8bcf9bf5a03ebe889a65d2a.ctex remapped: res://.godot/imported/mandoble_Image_1.png-4ecab8aad8bcf9bf5a03ebe889a65d2a.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/mandoble_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/mandoble_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/mandoble_Image_2.png remapped: res://objetos/modelos/armas/meshy/mandoble_Image_2.png
+Loading resource: res://.godot/imported/mandoble_Image_2.png-7c99373e67682e1de95f8a71c2fb0227.ctex remapped: res://.godot/imported/mandoble_Image_2.png-7c99373e67682e1de95f8a71c2fb0227.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/mandoble_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/mandoble_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/mandoble.glb' remapped 'res://objetos/modelos/armas/meshy/mandoble.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/hacha.glb remapped: res://objetos/modelos/armas/meshy/hacha.glb
+Loading resource: res://.godot/imported/hacha.glb-3447ead499d85189656ae0608f4a88eb.scn remapped: res://.godot/imported/hacha.glb-3447ead499d85189656ae0608f4a88eb.scn
+Loading resource: res://objetos/modelos/armas/meshy/hacha_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/hacha_Image_0.jpg
+Loading resource: res://.godot/imported/hacha_Image_0.jpg-73ef210d0c8ad6dd75bdd35be8bb4f38.ctex remapped: res://.godot/imported/hacha_Image_0.jpg-73ef210d0c8ad6dd75bdd35be8bb4f38.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/hacha_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/hacha_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/hacha_Image_1.png remapped: res://objetos/modelos/armas/meshy/hacha_Image_1.png
+Loading resource: res://.godot/imported/hacha_Image_1.png-193550084da2d13ad8d6b75042ea9344.ctex remapped: res://.godot/imported/hacha_Image_1.png-193550084da2d13ad8d6b75042ea9344.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/hacha_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/hacha_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/hacha_Image_2.png remapped: res://objetos/modelos/armas/meshy/hacha_Image_2.png
+Loading resource: res://.godot/imported/hacha_Image_2.png-42bfeaae7754b622cf83eff29202724c.ctex remapped: res://.godot/imported/hacha_Image_2.png-42bfeaae7754b622cf83eff29202724c.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/hacha_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/hacha_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/hacha.glb' remapped 'res://objetos/modelos/armas/meshy/hacha.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/maza.glb remapped: res://objetos/modelos/armas/meshy/maza.glb
+Loading resource: res://.godot/imported/maza.glb-dd0e73aa1cf71cf95213d39f63381ad6.scn remapped: res://.godot/imported/maza.glb-dd0e73aa1cf71cf95213d39f63381ad6.scn
+Loading resource: res://objetos/modelos/armas/meshy/maza_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/maza_Image_0.jpg
+Loading resource: res://.godot/imported/maza_Image_0.jpg-ea1118671826001cb97daeedbbf61930.ctex remapped: res://.godot/imported/maza_Image_0.jpg-ea1118671826001cb97daeedbbf61930.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/maza_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/maza_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/maza_Image_1.png remapped: res://objetos/modelos/armas/meshy/maza_Image_1.png
+Loading resource: res://.godot/imported/maza_Image_1.png-ce4dbe4de778a0732799c0b26e43b73f.ctex remapped: res://.godot/imported/maza_Image_1.png-ce4dbe4de778a0732799c0b26e43b73f.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/maza_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/maza_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/maza_Image_2.png remapped: res://objetos/modelos/armas/meshy/maza_Image_2.png
+Loading resource: res://.godot/imported/maza_Image_2.png-10f5785aa2d2ba0bc376d638dcd2e1f3.ctex remapped: res://.godot/imported/maza_Image_2.png-10f5785aa2d2ba0bc376d638dcd2e1f3.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/maza_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/maza_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/maza.glb' remapped 'res://objetos/modelos/armas/meshy/maza.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/vara.glb remapped: res://objetos/modelos/armas/meshy/vara.glb
+Loading resource: res://.godot/imported/vara.glb-af7d4f0aac82cb432fbc34e489f15500.scn remapped: res://.godot/imported/vara.glb-af7d4f0aac82cb432fbc34e489f15500.scn
+Loading resource: res://objetos/modelos/armas/meshy/vara_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/vara_Image_0.jpg
+Loading resource: res://.godot/imported/vara_Image_0.jpg-dea7043466e1a1901e444633f578b6c0.ctex remapped: res://.godot/imported/vara_Image_0.jpg-dea7043466e1a1901e444633f578b6c0.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/vara_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/vara_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/vara_Image_1.png remapped: res://objetos/modelos/armas/meshy/vara_Image_1.png
+Loading resource: res://.godot/imported/vara_Image_1.png-0771e1136b5bf2e91cff2a0ed1724cb6.ctex remapped: res://.godot/imported/vara_Image_1.png-0771e1136b5bf2e91cff2a0ed1724cb6.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/vara_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/vara_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/vara_Image_2.png remapped: res://objetos/modelos/armas/meshy/vara_Image_2.png
+Loading resource: res://.godot/imported/vara_Image_2.png-beb79c8d0a27acfea6fe9effff7ddeeb.ctex remapped: res://.godot/imported/vara_Image_2.png-beb79c8d0a27acfea6fe9effff7ddeeb.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/vara_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/vara_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/vara.glb' remapped 'res://objetos/modelos/armas/meshy/vara.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/escudo.glb remapped: res://objetos/modelos/armas/meshy/escudo.glb
+Loading resource: res://.godot/imported/escudo.glb-e9d53b6a109d1735c780e40b765b0fed.scn remapped: res://.godot/imported/escudo.glb-e9d53b6a109d1735c780e40b765b0fed.scn
+Loading resource: res://objetos/modelos/armas/meshy/escudo_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/escudo_Image_0.jpg
+Loading resource: res://.godot/imported/escudo_Image_0.jpg-75bd70041d37e386fbee99e1f9e628e5.ctex remapped: res://.godot/imported/escudo_Image_0.jpg-75bd70041d37e386fbee99e1f9e628e5.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/escudo_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/escudo_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/escudo_Image_1.png remapped: res://objetos/modelos/armas/meshy/escudo_Image_1.png
+Loading resource: res://.godot/imported/escudo_Image_1.png-786dbeafad8f38a06d1f43e14210d4d2.ctex remapped: res://.godot/imported/escudo_Image_1.png-786dbeafad8f38a06d1f43e14210d4d2.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/escudo_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/escudo_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/escudo_Image_2.png remapped: res://objetos/modelos/armas/meshy/escudo_Image_2.png
+Loading resource: res://.godot/imported/escudo_Image_2.png-3648e646038287483af63651c1990f7b.ctex remapped: res://.godot/imported/escudo_Image_2.png-3648e646038287483af63651c1990f7b.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/escudo_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/escudo_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/escudo.glb' remapped 'res://objetos/modelos/armas/meshy/escudo.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/espada_corta.glb remapped: res://objetos/modelos/armas/meshy/espada_corta.glb
+Loading resource: res://.godot/imported/espada_corta.glb-2cd7a34faf7db2249e0b3b912a0dda74.scn remapped: res://.godot/imported/espada_corta.glb-2cd7a34faf7db2249e0b3b912a0dda74.scn
+Loading resource: res://objetos/modelos/armas/meshy/espada_corta_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/espada_corta_Image_0.jpg
+Loading resource: res://.godot/imported/espada_corta_Image_0.jpg-34a2e7d383eb58a159f5a37d780aacdc.ctex remapped: res://.godot/imported/espada_corta_Image_0.jpg-34a2e7d383eb58a159f5a37d780aacdc.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/espada_corta_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/espada_corta_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/espada_corta_Image_1.png remapped: res://objetos/modelos/armas/meshy/espada_corta_Image_1.png
+Loading resource: res://.godot/imported/espada_corta_Image_1.png-aae8ba3a1dcae1398dc86dbec2bdb946.ctex remapped: res://.godot/imported/espada_corta_Image_1.png-aae8ba3a1dcae1398dc86dbec2bdb946.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/espada_corta_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/espada_corta_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/espada_corta_Image_2.png remapped: res://objetos/modelos/armas/meshy/espada_corta_Image_2.png
+Loading resource: res://.godot/imported/espada_corta_Image_2.png-9e44d499582ffda89bc78e7558ed2ab8.ctex remapped: res://.godot/imported/espada_corta_Image_2.png-9e44d499582ffda89bc78e7558ed2ab8.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/espada_corta_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/espada_corta_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/espada_corta.glb' remapped 'res://objetos/modelos/armas/meshy/espada_corta.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/daga.glb remapped: res://objetos/modelos/armas/meshy/daga.glb
+Loading resource: res://.godot/imported/daga.glb-3c08d820d3bbc6a1cd4411afb65f5f32.scn remapped: res://.godot/imported/daga.glb-3c08d820d3bbc6a1cd4411afb65f5f32.scn
+Loading resource: res://objetos/modelos/armas/meshy/daga_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/daga_Image_0.jpg
+Loading resource: res://.godot/imported/daga_Image_0.jpg-7f1ce12dd94b82be1d582b5af8c64a5b.ctex remapped: res://.godot/imported/daga_Image_0.jpg-7f1ce12dd94b82be1d582b5af8c64a5b.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/daga_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/daga_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/daga_Image_1.png remapped: res://objetos/modelos/armas/meshy/daga_Image_1.png
+Loading resource: res://.godot/imported/daga_Image_1.png-c226f3b4af7e3286c5a453fc70f29705.ctex remapped: res://.godot/imported/daga_Image_1.png-c226f3b4af7e3286c5a453fc70f29705.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/daga_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/daga_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/daga_Image_2.png remapped: res://objetos/modelos/armas/meshy/daga_Image_2.png
+Loading resource: res://.godot/imported/daga_Image_2.png-ea6026a46cf6ce561bd89f94135bb83c.ctex remapped: res://.godot/imported/daga_Image_2.png-ea6026a46cf6ce561bd89f94135bb83c.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/daga_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/daga_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/daga.glb' remapped 'res://objetos/modelos/armas/meshy/daga.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/mango_latigo.glb remapped: res://objetos/modelos/armas/meshy/mango_latigo.glb
+Loading resource: res://.godot/imported/mango_latigo.glb-c1080809065bce49d89a68b7a5ade751.scn remapped: res://.godot/imported/mango_latigo.glb-c1080809065bce49d89a68b7a5ade751.scn
+Loading resource: res://objetos/modelos/armas/meshy/mango_latigo_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/mango_latigo_Image_0.jpg
+Loading resource: res://.godot/imported/mango_latigo_Image_0.jpg-bb11aa4160f4069df92c28fd1f981c0f.ctex remapped: res://.godot/imported/mango_latigo_Image_0.jpg-bb11aa4160f4069df92c28fd1f981c0f.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/mango_latigo_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/mango_latigo_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/mango_latigo_Image_1.png remapped: res://objetos/modelos/armas/meshy/mango_latigo_Image_1.png
+Loading resource: res://.godot/imported/mango_latigo_Image_1.png-cadc6cbe22b9bf4ff0a540b644e6ff28.ctex remapped: res://.godot/imported/mango_latigo_Image_1.png-cadc6cbe22b9bf4ff0a540b644e6ff28.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/mango_latigo_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/mango_latigo_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/mango_latigo_Image_2.png remapped: res://objetos/modelos/armas/meshy/mango_latigo_Image_2.png
+Loading resource: res://.godot/imported/mango_latigo_Image_2.png-f2db495ae5bdb04af035fe34ff43bf1e.ctex remapped: res://.godot/imported/mango_latigo_Image_2.png-f2db495ae5bdb04af035fe34ff43bf1e.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/mango_latigo_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/mango_latigo_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/mango_latigo.glb' remapped 'res://objetos/modelos/armas/meshy/mango_latigo.glb' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/arco.glb remapped: res://objetos/modelos/armas/meshy/arco.glb
+Loading resource: res://.godot/imported/arco.glb-d48b93e1cfb3279689615718823e2901.scn remapped: res://.godot/imported/arco.glb-d48b93e1cfb3279689615718823e2901.scn
+Loading resource: res://objetos/modelos/armas/meshy/arco_Image_0.jpg remapped: res://objetos/modelos/armas/meshy/arco_Image_0.jpg
+Loading resource: res://.godot/imported/arco_Image_0.jpg-36245de103822ef8380a6e769c5025a5.ctex remapped: res://.godot/imported/arco_Image_0.jpg-36245de103822ef8380a6e769c5025a5.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/arco_Image_0.jpg' remapped 'res://objetos/modelos/armas/meshy/arco_Image_0.jpg' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/arco_Image_1.png remapped: res://objetos/modelos/armas/meshy/arco_Image_1.png
+Loading resource: res://.godot/imported/arco_Image_1.png-0be2f366a34a5b0fd4659d3e7f4f2f01.ctex remapped: res://.godot/imported/arco_Image_1.png-0be2f366a34a5b0fd4659d3e7f4f2f01.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/arco_Image_1.png' remapped 'res://objetos/modelos/armas/meshy/arco_Image_1.png' at thread -1
+Loading resource: res://objetos/modelos/armas/meshy/arco_Image_2.png remapped: res://objetos/modelos/armas/meshy/arco_Image_2.png
+Loading resource: res://.godot/imported/arco_Image_2.png-d123dd98d3b7c2f9e13c724775a83398.ctex remapped: res://.godot/imported/arco_Image_2.png-d123dd98d3b7c2f9e13c724775a83398.ctex
+Completed load for: 'res://objetos/modelos/armas/meshy/arco_Image_2.png' remapped 'res://objetos/modelos/armas/meshy/arco_Image_2.png' at thread -1
+Completed load for: 'res://objetos/modelos/armas/meshy/arco.glb' remapped 'res://objetos/modelos/armas/meshy/arco.glb' at thread -1
+Completed load for: 'res://objetos/modelos/armas/catalogo_meshy.tres' remapped 'res://objetos/modelos/armas/catalogo_meshy.tres' at thread -1
+Loading resource: res://shaders/toon.gdshader remapped: res://shaders/toon.gdshader
+Loading resource: res://shaders/luz_toon.gdshaderinc remapped: res://shaders/luz_toon.gdshaderinc
+Completed load for: 'res://shaders/luz_toon.gdshaderinc' remapped 'res://shaders/luz_toon.gdshaderinc' at thread -1
+Completed load for: 'res://shaders/toon.gdshader' remapped 'res://shaders/toon.gdshader' at thread -1
+Loading resource: res://nucleo/combate/kit_domador_prueba.tres remapped: res://nucleo/combate/kit_domador_prueba.tres
+Loading resource: res://nucleo/combate/kit_domador.gd remapped: res://nucleo/combate/kit_domador.gd
+Completed load for: 'res://nucleo/combate/kit_domador.gd' remapped 'res://nucleo/combate/kit_domador.gd' at thread -1
+Loading resource: res://nucleo/cacerias/uscita.tres remapped: res://nucleo/cacerias/uscita.tres
+Loading resource: res://nucleo/definicion_de_caceria.gd remapped: res://nucleo/definicion_de_caceria.gd
+Completed load for: 'res://nucleo/definicion_de_caceria.gd' remapped 'res://nucleo/definicion_de_caceria.gd' at thread -1
+Completed load for: 'res://nucleo/cacerias/uscita.tres' remapped 'res://nucleo/cacerias/uscita.tres' at thread -1
+Loading resource: res://nucleo/cacerias/escarion.tres remapped: res://nucleo/cacerias/escarion.tres
+Completed load for: 'res://nucleo/cacerias/escarion.tres' remapped 'res://nucleo/cacerias/escarion.tres' at thread -1
+Loading resource: res://nucleo/cacerias/krabchio.tres remapped: res://nucleo/cacerias/krabchio.tres
+Completed load for: 'res://nucleo/cacerias/krabchio.tres' remapped 'res://nucleo/cacerias/krabchio.tres' at thread -1
+Loading resource: res://nucleo/cacerias/desgarracarnes.tres remapped: res://nucleo/cacerias/desgarracarnes.tres
+Completed load for: 'res://nucleo/cacerias/desgarracarnes.tres' remapped 'res://nucleo/cacerias/desgarracarnes.tres' at thread -1
+Completed load for: 'res://nucleo/combate/kit_domador_prueba.tres' remapped 'res://nucleo/combate/kit_domador_prueba.tres' at thread -1
+Completed load for: 'res://nucleo/guardado.gd' remapped 'res://nucleo/guardado.gd' at thread -1
+Loading resource: res://interfaz/interfaz.tscn remapped: res://interfaz/interfaz.tscn
+Loading resource: res://interfaz/interfaz.gd remapped: res://interfaz/interfaz.gd
+Loading resource: res://interfaz/menu/tipografia_hud.tres remapped: res://interfaz/menu/tipografia_hud.tres
+Loading resource: res://interfaz/menu/tipografia_menu.gd remapped: res://interfaz/menu/tipografia_menu.gd
+Loading resource: res://interfaz/fuentes/cormorant_garamond.ttf remapped: res://interfaz/fuentes/cormorant_garamond.ttf
+Loading resource: res://.godot/imported/cormorant_garamond.ttf-bfad243f320a88ab8644e5a2e7dd3c3d.fontdata remapped: res://.godot/imported/cormorant_garamond.ttf-bfad243f320a88ab8644e5a2e7dd3c3d.fontdata
+Completed load for: 'res://interfaz/fuentes/cormorant_garamond.ttf' remapped 'res://interfaz/fuentes/cormorant_garamond.ttf' at thread -1
+Completed load for: 'res://interfaz/menu/tipografia_menu.gd' remapped 'res://interfaz/menu/tipografia_menu.gd' at thread -1
+Completed load for: 'res://interfaz/menu/tipografia_hud.tres' remapped 'res://interfaz/menu/tipografia_hud.tres' at thread -1
+Loading resource: res://interfaz/tema.tres remapped: res://interfaz/tema.tres
+Loading resource: res://interfaz/fuentes/pixelify_sans.ttf remapped: res://interfaz/fuentes/pixelify_sans.ttf
+Loading resource: res://.godot/imported/pixelify_sans.ttf-462c1c167c75b803db2253d54cf1499d.fontdata remapped: res://.godot/imported/pixelify_sans.ttf-462c1c167c75b803db2253d54cf1499d.fontdata
+Completed load for: 'res://interfaz/fuentes/pixelify_sans.ttf' remapped 'res://interfaz/fuentes/pixelify_sans.ttf' at thread -1
+Loading resource: res://interfaz/marcos/panel.png remapped: res://interfaz/marcos/panel.png
+Loading resource: res://.godot/imported/panel.png-23be8d43f2a85d808afe84831ad4f83b.ctex remapped: res://.godot/imported/panel.png-23be8d43f2a85d808afe84831ad4f83b.ctex
+Completed load for: 'res://interfaz/marcos/panel.png' remapped 'res://interfaz/marcos/panel.png' at thread -1
+Loading resource: res://interfaz/marcos/panel_hud.png remapped: res://interfaz/marcos/panel_hud.png
+Loading resource: res://.godot/imported/panel_hud.png-f312fb7730ab65b2074e8e63981b2d4f.ctex remapped: res://.godot/imported/panel_hud.png-f312fb7730ab65b2074e8e63981b2d4f.ctex
+Completed load for: 'res://interfaz/marcos/panel_hud.png' remapped 'res://interfaz/marcos/panel_hud.png' at thread -1
+Loading resource: res://interfaz/marcos/panel_voz.png remapped: res://interfaz/marcos/panel_voz.png
+Loading resource: res://.godot/imported/panel_voz.png-b018a820ff35fbbe91ec37df2c7acbcf.ctex remapped: res://.godot/imported/panel_voz.png-b018a820ff35fbbe91ec37df2c7acbcf.ctex
+Completed load for: 'res://interfaz/marcos/panel_voz.png' remapped 'res://interfaz/marcos/panel_voz.png' at thread -1
+Loading resource: res://interfaz/marcos/seguimiento.png remapped: res://interfaz/marcos/seguimiento.png
+Loading resource: res://.godot/imported/seguimiento.png-66d8f8104ec507c50c171a9a9fa30bbe.ctex remapped: res://.godot/imported/seguimiento.png-66d8f8104ec507c50c171a9a9fa30bbe.ctex
+Completed load for: 'res://interfaz/marcos/seguimiento.png' remapped 'res://interfaz/marcos/seguimiento.png' at thread -1
+Loading resource: res://interfaz/marcos/seguimiento_voz.png remapped: res://interfaz/marcos/seguimiento_voz.png
+Loading resource: res://.godot/imported/seguimiento_voz.png-8a88f08349b485aadf3b25b24bfd8697.ctex remapped: res://.godot/imported/seguimiento_voz.png-8a88f08349b485aadf3b25b24bfd8697.ctex
+Completed load for: 'res://interfaz/marcos/seguimiento_voz.png' remapped 'res://interfaz/marcos/seguimiento_voz.png' at thread -1
+Loading resource: res://interfaz/marcos/boton.png remapped: res://interfaz/marcos/boton.png
+Loading resource: res://.godot/imported/boton.png-0809a553ae4ae5feecfe2da8e226a16b.ctex remapped: res://.godot/imported/boton.png-0809a553ae4ae5feecfe2da8e226a16b.ctex
+Completed load for: 'res://interfaz/marcos/boton.png' remapped 'res://interfaz/marcos/boton.png' at thread -1
+Loading resource: res://interfaz/marcos/boton_sobre.png remapped: res://interfaz/marcos/boton_sobre.png
+Loading resource: res://.godot/imported/boton_sobre.png-6b7aa7846235b13e287a74a110bdc2fc.ctex remapped: res://.godot/imported/boton_sobre.png-6b7aa7846235b13e287a74a110bdc2fc.ctex
+Completed load for: 'res://interfaz/marcos/boton_sobre.png' remapped 'res://interfaz/marcos/boton_sobre.png' at thread -1
+Loading resource: res://interfaz/marcos/boton_presionado.png remapped: res://interfaz/marcos/boton_presionado.png
+Loading resource: res://.godot/imported/boton_presionado.png-d5823a3733696dafa0137b553c2b788f.ctex remapped: res://.godot/imported/boton_presionado.png-d5823a3733696dafa0137b553c2b788f.ctex
+Completed load for: 'res://interfaz/marcos/boton_presionado.png' remapped 'res://interfaz/marcos/boton_presionado.png' at thread -1
+Loading resource: res://interfaz/marcos/boton_inactivo.png remapped: res://interfaz/marcos/boton_inactivo.png
+Loading resource: res://.godot/imported/boton_inactivo.png-d45abb027bb1b48648db077a50f8c3d9.ctex remapped: res://.godot/imported/boton_inactivo.png-d45abb027bb1b48648db077a50f8c3d9.ctex
+Completed load for: 'res://interfaz/marcos/boton_inactivo.png' remapped 'res://interfaz/marcos/boton_inactivo.png' at thread -1
+Loading resource: res://interfaz/marcos/foco.png remapped: res://interfaz/marcos/foco.png
+Loading resource: res://.godot/imported/foco.png-2e25bbf3c39f21cf722916768f243b83.ctex remapped: res://.godot/imported/foco.png-2e25bbf3c39f21cf722916768f243b83.ctex
+Completed load for: 'res://interfaz/marcos/foco.png' remapped 'res://interfaz/marcos/foco.png' at thread -1
+Loading resource: res://interfaz/marcos/boton_principal.png remapped: res://interfaz/marcos/boton_principal.png
+Loading resource: res://.godot/imported/boton_principal.png-4a2d4baed3f4ec20302945d61b4e8ae8.ctex remapped: res://.godot/imported/boton_principal.png-4a2d4baed3f4ec20302945d61b4e8ae8.ctex
+Completed load for: 'res://interfaz/marcos/boton_principal.png' remapped 'res://interfaz/marcos/boton_principal.png' at thread -1
+Loading resource: res://interfaz/marcos/boton_principal_sobre.png remapped: res://interfaz/marcos/boton_principal_sobre.png
+Loading resource: res://.godot/imported/boton_principal_sobre.png-558771b1a377fceadcea63341e675f57.ctex remapped: res://.godot/imported/boton_principal_sobre.png-558771b1a377fceadcea63341e675f57.ctex
+Completed load for: 'res://interfaz/marcos/boton_principal_sobre.png' remapped 'res://interfaz/marcos/boton_principal_sobre.png' at thread -1
+Loading resource: res://interfaz/marcos/boton_principal_presionado.png remapped: res://interfaz/marcos/boton_principal_presionado.png
+Loading resource: res://.godot/imported/boton_principal_presionado.png-bdde2a7d994b1487147b87281fc4db8a.ctex remapped: res://.godot/imported/boton_principal_presionado.png-bdde2a7d994b1487147b87281fc4db8a.ctex
+Completed load for: 'res://interfaz/marcos/boton_principal_presionado.png' remapped 'res://interfaz/marcos/boton_principal_presionado.png' at thread -1
+Loading resource: res://interfaz/marcos/bitacora.png remapped: res://interfaz/marcos/bitacora.png
+Loading resource: res://.godot/imported/bitacora.png-7c7650bd3919914d023127fefbf5ce49.ctex remapped: res://.godot/imported/bitacora.png-7c7650bd3919914d023127fefbf5ce49.ctex
+Completed load for: 'res://interfaz/marcos/bitacora.png' remapped 'res://interfaz/marcos/bitacora.png' at thread -1
+Loading resource: res://interfaz/marcos/bitacora_voz.png remapped: res://interfaz/marcos/bitacora_voz.png
+Loading resource: res://.godot/imported/bitacora_voz.png-74fda820a3d6c40b08be5946f17a660f.ctex remapped: res://.godot/imported/bitacora_voz.png-74fda820a3d6c40b08be5946f17a660f.ctex
+Completed load for: 'res://interfaz/marcos/bitacora_voz.png' remapped 'res://interfaz/marcos/bitacora_voz.png' at thread -1
+Loading resource: res://interfaz/marcos/senal.png remapped: res://interfaz/marcos/senal.png
+Loading resource: res://.godot/imported/senal.png-7ef840b323ef399ebea71749cc93894d.ctex remapped: res://.godot/imported/senal.png-7ef840b323ef399ebea71749cc93894d.ctex
+Completed load for: 'res://interfaz/marcos/senal.png' remapped 'res://interfaz/marcos/senal.png' at thread -1
+Loading resource: res://interfaz/marcos/tecla.png remapped: res://interfaz/marcos/tecla.png
+Loading resource: res://.godot/imported/tecla.png-710cd7914b49ab91a6e000b83ecdf684.ctex remapped: res://.godot/imported/tecla.png-710cd7914b49ab91a6e000b83ecdf684.ctex
+Completed load for: 'res://interfaz/marcos/tecla.png' remapped 'res://interfaz/marcos/tecla.png' at thread -1
+Loading resource: res://interfaz/marcos/barra_fondo.png remapped: res://interfaz/marcos/barra_fondo.png
+Loading resource: res://.godot/imported/barra_fondo.png-6c439bba8c6348699ab05987893bf40c.ctex remapped: res://.godot/imported/barra_fondo.png-6c439bba8c6348699ab05987893bf40c.ctex
+Completed load for: 'res://interfaz/marcos/barra_fondo.png' remapped 'res://interfaz/marcos/barra_fondo.png' at thread -1
+Loading resource: res://interfaz/marcos/barra_llena.png remapped: res://interfaz/marcos/barra_llena.png
+Loading resource: res://.godot/imported/barra_llena.png-5f5c332b4ed3f7deee65cdb8e91a1269.ctex remapped: res://.godot/imported/barra_llena.png-5f5c332b4ed3f7deee65cdb8e91a1269.ctex
+Completed load for: 'res://interfaz/marcos/barra_llena.png' remapped 'res://interfaz/marcos/barra_llena.png' at thread -1
+Loading resource: res://interfaz/marcos/barra_voz.png remapped: res://interfaz/marcos/barra_voz.png
+Loading resource: res://.godot/imported/barra_voz.png-22a5c57e3e99e02afee0b8c9a29ebcfd.ctex remapped: res://.godot/imported/barra_voz.png-22a5c57e3e99e02afee0b8c9a29ebcfd.ctex
+Completed load for: 'res://interfaz/marcos/barra_voz.png' remapped 'res://interfaz/marcos/barra_voz.png' at thread -1
+Loading resource: res://interfaz/marcos/barra_rival.png remapped: res://interfaz/marcos/barra_rival.png
+Loading resource: res://.godot/imported/barra_rival.png-0dbbd8fa3a853aa3015700925de74385.ctex remapped: res://.godot/imported/barra_rival.png-0dbbd8fa3a853aa3015700925de74385.ctex
+Completed load for: 'res://interfaz/marcos/barra_rival.png' remapped 'res://interfaz/marcos/barra_rival.png' at thread -1
+Loading resource: res://interfaz/marcos/barra_desplazamiento.png remapped: res://interfaz/marcos/barra_desplazamiento.png
+Loading resource: res://.godot/imported/barra_desplazamiento.png-7c0bfa3c88ad0bcccb8b784e2cdd2192.ctex remapped: res://.godot/imported/barra_desplazamiento.png-7c0bfa3c88ad0bcccb8b784e2cdd2192.ctex
+Completed load for: 'res://interfaz/marcos/barra_desplazamiento.png' remapped 'res://interfaz/marcos/barra_desplazamiento.png' at thread -1
+Completed load for: 'res://interfaz/tema.tres' remapped 'res://interfaz/tema.tres' at thread -1
+Loading resource: res://interfaz/iconos/mapa.svg remapped: res://interfaz/iconos/mapa.svg
+Loading resource: res://.godot/imported/mapa.svg-037b6b2cc179a490a12c8081a00e74b4.ctex remapped: res://.godot/imported/mapa.svg-037b6b2cc179a490a12c8081a00e74b4.ctex
+Completed load for: 'res://interfaz/iconos/mapa.svg' remapped 'res://interfaz/iconos/mapa.svg' at thread -1
+Loading resource: res://interfaz/iconos/diario.svg remapped: res://interfaz/iconos/diario.svg
+Loading resource: res://.godot/imported/diario.svg-33afee210830a7e604f22fdee49ec0e6.ctex remapped: res://.godot/imported/diario.svg-33afee210830a7e604f22fdee49ec0e6.ctex
+Completed load for: 'res://interfaz/iconos/diario.svg' remapped 'res://interfaz/iconos/diario.svg' at thread -1
+Loading resource: res://interfaz/iconos/pausa.svg remapped: res://interfaz/iconos/pausa.svg
+Loading resource: res://.godot/imported/pausa.svg-1645af29b68d584e8e0afb62dcaa84c1.ctex remapped: res://.godot/imported/pausa.svg-1645af29b68d584e8e0afb62dcaa84c1.ctex
+Completed load for: 'res://interfaz/iconos/pausa.svg' remapped 'res://interfaz/iconos/pausa.svg' at thread -1
+Loading resource: res://nucleo/reglas_experiencia.tres remapped: res://nucleo/reglas_experiencia.tres
+Loading resource: res://nucleo/reglas_experiencia.gd remapped: res://nucleo/reglas_experiencia.gd
+Completed load for: 'res://nucleo/reglas_experiencia.gd' remapped 'res://nucleo/reglas_experiencia.gd' at thread -1
+Completed load for: 'res://nucleo/reglas_experiencia.tres' remapped 'res://nucleo/reglas_experiencia.tres' at thread -1
+Loading resource: res://interfaz/menu/tipografia_partida.tres remapped: res://interfaz/menu/tipografia_partida.tres
+Completed load for: 'res://interfaz/menu/tipografia_partida.tres' remapped 'res://interfaz/menu/tipografia_partida.tres' at thread -1
+Loading resource: res://nucleo/comercio/economia_prueba.tres remapped: res://nucleo/comercio/economia_prueba.tres
+Loading resource: res://nucleo/comercio/reglas_economia.gd remapped: res://nucleo/comercio/reglas_economia.gd
+Completed load for: 'res://nucleo/comercio/reglas_economia.gd' remapped 'res://nucleo/comercio/reglas_economia.gd' at thread -1
+Completed load for: 'res://nucleo/comercio/economia_prueba.tres' remapped 'res://nucleo/comercio/economia_prueba.tres' at thread -1
+Loading resource: res://encargos/puerto_junco_guardia_asaltantes.tres remapped: res://encargos/puerto_junco_guardia_asaltantes.tres
+Completed load for: 'res://encargos/puerto_junco_guardia_asaltantes.tres' remapped 'res://encargos/puerto_junco_guardia_asaltantes.tres' at thread -1
+Loading resource: res://interfaz/retrato_bardo.tres remapped: res://interfaz/retrato_bardo.tres
+Loading resource: res://interfaz/retratos/bardo_aprobado.png remapped: res://interfaz/retratos/bardo_aprobado.png
+Loading resource: res://.godot/imported/bardo_aprobado.png-f20324665bccad0e24d87d5354fe34d6.ctex remapped: res://.godot/imported/bardo_aprobado.png-f20324665bccad0e24d87d5354fe34d6.ctex
+Completed load for: 'res://interfaz/retratos/bardo_aprobado.png' remapped 'res://interfaz/retratos/bardo_aprobado.png' at thread -1
+Completed load for: 'res://interfaz/retrato_bardo.tres' remapped 'res://interfaz/retrato_bardo.tres' at thread -1
+Loading resource: res://interfaz/retrato_profeta.tres remapped: res://interfaz/retrato_profeta.tres
+Loading resource: res://interfaz/retratos/profeta_aprobado.png remapped: res://interfaz/retratos/profeta_aprobado.png
+Loading resource: res://.godot/imported/profeta_aprobado.png-03d7880c7697a3735a920b0788ca02eb.ctex remapped: res://.godot/imported/profeta_aprobado.png-03d7880c7697a3735a920b0788ca02eb.ctex
+Completed load for: 'res://interfaz/retratos/profeta_aprobado.png' remapped 'res://interfaz/retratos/profeta_aprobado.png' at thread -1
+Completed load for: 'res://interfaz/retrato_profeta.tres' remapped 'res://interfaz/retrato_profeta.tres' at thread -1
+Loading resource: res://nucleo/combate/reglas_especialista.tres remapped: res://nucleo/combate/reglas_especialista.tres
+Loading resource: res://nucleo/combate/reglas_de_combate.gd remapped: res://nucleo/combate/reglas_de_combate.gd
+Loading resource: res://nucleo/combate/ritmo_prueba.tres remapped: res://nucleo/combate/ritmo_prueba.tres
+Loading resource: res://nucleo/combate/ritmo_de_combate.gd remapped: res://nucleo/combate/ritmo_de_combate.gd
+Completed load for: 'res://nucleo/combate/ritmo_de_combate.gd' remapped 'res://nucleo/combate/ritmo_de_combate.gd' at thread -1
+Completed load for: 'res://nucleo/combate/ritmo_prueba.tres' remapped 'res://nucleo/combate/ritmo_prueba.tres' at thread -1
+Completed load for: 'res://nucleo/combate/reglas_de_combate.gd' remapped 'res://nucleo/combate/reglas_de_combate.gd' at thread -1
+Completed load for: 'res://nucleo/combate/reglas_especialista.tres' remapped 'res://nucleo/combate/reglas_especialista.tres' at thread -1
+Loading resource: res://interfaz/piel_salbruma.tres remapped: res://interfaz/piel_salbruma.tres
+Loading resource: res://interfaz/piel_de_combate.gd remapped: res://interfaz/piel_de_combate.gd
+Completed load for: 'res://interfaz/piel_de_combate.gd' remapped 'res://interfaz/piel_de_combate.gd' at thread -1
+Completed load for: 'res://interfaz/piel_salbruma.tres' remapped 'res://interfaz/piel_salbruma.tres' at thread -1
+Loading resource: res://nucleo/combate/kit_asedio_prueba.tres remapped: res://nucleo/combate/kit_asedio_prueba.tres
+Loading resource: res://nucleo/combate/kit_asedio.gd remapped: res://nucleo/combate/kit_asedio.gd
+Completed load for: 'res://nucleo/combate/kit_asedio.gd' remapped 'res://nucleo/combate/kit_asedio.gd' at thread -1
+Completed load for: 'res://nucleo/combate/kit_asedio_prueba.tres' remapped 'res://nucleo/combate/kit_asedio_prueba.tres' at thread -1
+Loading resource: res://nucleo/combate/kit_asesino_prueba.tres remapped: res://nucleo/combate/kit_asesino_prueba.tres
+Loading resource: res://nucleo/combate/kit_asesino.gd remapped: res://nucleo/combate/kit_asesino.gd
+Completed load for: 'res://nucleo/combate/kit_asesino.gd' remapped 'res://nucleo/combate/kit_asesino.gd' at thread -1
+Completed load for: 'res://nucleo/combate/kit_asesino_prueba.tres' remapped 'res://nucleo/combate/kit_asesino_prueba.tres' at thread -1
+Loading resource: res://nucleo/combate/kit_duelista_prueba.tres remapped: res://nucleo/combate/kit_duelista_prueba.tres
+Loading resource: res://nucleo/combate/kit_duelista.gd remapped: res://nucleo/combate/kit_duelista.gd
+Completed load for: 'res://nucleo/combate/kit_duelista.gd' remapped 'res://nucleo/combate/kit_duelista.gd' at thread -1
+Completed load for: 'res://nucleo/combate/kit_duelista_prueba.tres' remapped 'res://nucleo/combate/kit_duelista_prueba.tres' at thread -1
+Loading resource: res://nucleo/combate/kit_muro_prueba.tres remapped: res://nucleo/combate/kit_muro_prueba.tres
+Loading resource: res://nucleo/combate/kit_muro.gd remapped: res://nucleo/combate/kit_muro.gd
+Completed load for: 'res://nucleo/combate/kit_muro.gd' remapped 'res://nucleo/combate/kit_muro.gd' at thread -1
+Completed load for: 'res://nucleo/combate/kit_muro_prueba.tres' remapped 'res://nucleo/combate/kit_muro_prueba.tres' at thread -1
+Loading resource: res://interfaz/iconos/guardar.svg remapped: res://interfaz/iconos/guardar.svg
+Loading resource: res://.godot/imported/guardar.svg-fbf6979a337d782e9b73dfc5f05ef918.ctex remapped: res://.godot/imported/guardar.svg-fbf6979a337d782e9b73dfc5f05ef918.ctex
+Completed load for: 'res://interfaz/iconos/guardar.svg' remapped 'res://interfaz/iconos/guardar.svg' at thread -1
+Loading resource: res://encargos/puerto_junco_pescador_lomos.tres remapped: res://encargos/puerto_junco_pescador_lomos.tres
+Loading resource: res://objetos/armaduras/casco_sencillo.tres remapped: res://objetos/armaduras/casco_sencillo.tres
+Loading resource: res://interfaz/iconos/equipo/cabeza.svg remapped: res://interfaz/iconos/equipo/cabeza.svg
+Loading resource: res://.godot/imported/cabeza.svg-3e80651c5f4737eb3f6dbf67219f55a1.ctex remapped: res://.godot/imported/cabeza.svg-3e80651c5f4737eb3f6dbf67219f55a1.ctex
+Completed load for: 'res://interfaz/iconos/equipo/cabeza.svg' remapped 'res://interfaz/iconos/equipo/cabeza.svg' at thread -1
+Loading resource: res://objetos/modelos/armaduras/portavoz/casco_sencillo.glb remapped: res://objetos/modelos/armaduras/portavoz/casco_sencillo.glb
+Loading resource: res://.godot/imported/casco_sencillo.glb-0a081d1be46621572156fd60cdc93633.scn remapped: res://.godot/imported/casco_sencillo.glb-0a081d1be46621572156fd60cdc93633.scn
+Shader cache miss for SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/77e28fea868f1d640cf581ded2e966295b75d2d8
+Completed load for: 'res://objetos/modelos/armaduras/portavoz/casco_sencillo.glb' remapped 'res://objetos/modelos/armaduras/portavoz/casco_sencillo.glb' at thread -1
+Completed load for: 'res://objetos/armaduras/casco_sencillo.tres' remapped 'res://objetos/armaduras/casco_sencillo.tres' at thread -1
+Completed load for: 'res://encargos/puerto_junco_pescador_lomos.tres' remapped 'res://encargos/puerto_junco_pescador_lomos.tres' at thread -1
+Loading resource: res://interfaz/retrato_circular.gdshader remapped: res://interfaz/retrato_circular.gdshader
+Completed load for: 'res://interfaz/retrato_circular.gdshader' remapped 'res://interfaz/retrato_circular.gdshader' at thread -1
+Completed load for: 'res://interfaz/interfaz.gd' remapped 'res://interfaz/interfaz.gd' at thread -1
+Loading resource: res://interfaz/dialogo.tscn remapped: res://interfaz/dialogo.tscn
+Completed load for: 'res://interfaz/dialogo.tscn' remapped 'res://interfaz/dialogo.tscn' at thread -1
+Loading resource: res://interfaz/combate.tscn remapped: res://interfaz/combate.tscn
+Completed load for: 'res://interfaz/combate.tscn' remapped 'res://interfaz/combate.tscn' at thread -1
+Loading resource: res://interfaz/pausa.tscn remapped: res://interfaz/pausa.tscn
+Loading resource: res://interfaz/panel_de_controles.tscn remapped: res://interfaz/panel_de_controles.tscn
+Completed load for: 'res://interfaz/panel_de_controles.tscn' remapped 'res://interfaz/panel_de_controles.tscn' at thread -1
+Completed load for: 'res://interfaz/pausa.tscn' remapped 'res://interfaz/pausa.tscn' at thread -1
+Loading resource: res://interfaz/rotulos_de_personajes.gd remapped: res://interfaz/rotulos_de_personajes.gd
+Completed load for: 'res://interfaz/rotulos_de_personajes.gd' remapped 'res://interfaz/rotulos_de_personajes.gd' at thread -1
+Completed load for: 'res://interfaz/interfaz.tscn' remapped 'res://interfaz/interfaz.tscn' at thread -1
+Loaded system CA certificates
+Shader cache miss for SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/2437e70d0170ff8bb5719e2240323dedae7447ec
+Loading resource: res://efectos/gestos_cazador.gd remapped: res://efectos/gestos_cazador.gd
+Completed load for: 'res://efectos/gestos_cazador.gd' remapped 'res://efectos/gestos_cazador.gd' at thread -1
+Shader cache miss for CanvasShaderRD/5454ca85157b6953b76bf324ebe90594c466e36301bf1b3e6adcce117d705c79/fdcc5ebfabbcbed3983316cb33a4effce52783d5
+VULKAN_AISLADO_FINAL
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Freeing Default Tex_Blit Shader
+MultiUmaBuffer 'RENDER_LIST_OPAQUE' used a total of 1 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'RENDER_LIST_MOTION' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'RENDER_LIST_ALPHA' used a total of 1 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'RENDER_LIST_SECONDARY' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'CANVAS_INSTANCE_DATA' used a total of 1 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+Accessibility: window 0 adapter destroyed.
+Updated PSO cache (1.3 MiB)
+Orphan StringName: Vector2 (static: 0, total: 1)
+Orphan StringName: Vector3 (static: 0, total: 1)
+Orphan StringName: Vector4 (static: 0, total: 1)
+Orphan StringName: PackedVector4Array (static: 0, total: 1)
+Orphan StringName: RID (static: 0, total: 1)
+Orphan StringName: Color (static: 0, total: 1)
+Orphan StringName: PackedByteArray (static: 0, total: 1)
+Orphan StringName: Vector2i (static: 0, total: 1)
+Orphan StringName: Callable (static: 0, total: 1)
+Orphan StringName: Vector3i (static: 0, total: 1)
+Orphan StringName: Vector4i (static: 0, total: 1)
+Orphan StringName: PackedStringArray (static: 0, total: 1)
+Orphan StringName: Basis (static: 0, total: 1)
+Orphan StringName: int (static: 0, total: 1)
+Orphan StringName: PackedFloat32Array (static: 0, total: 1)
+Orphan StringName: Plane (static: 0, total: 1)
+Orphan StringName: PackedFloat64Array (static: 0, total: 1)
+Orphan StringName: NodePath (static: 0, total: 1)
+Orphan StringName: Signal (static: 0, total: 1)
+Orphan StringName: StringName (static: 0, total: 1)
+Orphan StringName: String (static: 0, total: 1)
+Orphan StringName: Transform2D (static: 0, total: 1)
+Orphan StringName: Transform3D (static: 0, total: 1)
+Orphan StringName: Array (static: 1, total: 2)
+Orphan StringName: Quaternion (static: 0, total: 1)
+Orphan StringName: bool (static: 0, total: 1)
+Orphan StringName: PackedColorArray (static: 0, total: 1)
+Orphan StringName: PackedVector2Array (static: 0, total: 1)
+Orphan StringName: Object (static: 1, total: 2)
+Orphan StringName: AABB (static: 0, total: 1)
+Orphan StringName: float (static: 0, total: 1)
+Orphan StringName: Dictionary (static: 1, total: 2)
+Orphan StringName: Projection (static: 0, total: 1)
+Orphan StringName: Rect2 (static: 0, total: 1)
+Orphan StringName: PackedVector3Array (static: 0, total: 1)
+Orphan StringName: PackedInt32Array (static: 0, total: 1)
+Orphan StringName: Rect2i (static: 0, total: 1)
+Orphan StringName: PackedInt64Array (static: 0, total: 1)
+StringName: 38 unclaimed string names at exit.

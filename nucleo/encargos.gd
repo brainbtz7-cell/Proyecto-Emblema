@@ -254,7 +254,7 @@ func siguiente_paso(encargo: Encargo) -> String:
 	return encargo.indicacion_para(avance_de(encargo))
 
 func region_de(encargo: Encargo) -> String:
-	if encargo.de_la_voz:return "La Voz"
+	if encargo.de_la_voz:return preload("res://nucleo/conocimiento_de_la_voz.gd").nombre_visible()
 	var cadena := cadena_de(encargo)
 	return cadena.nombre if cadena!=null else "Salbruma"
 

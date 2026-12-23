@@ -132,7 +132,6 @@ func _abrir_menu() -> void:
 	else:_continuar.grab_focus()
 	Interfaz.animar_entrada(_inicio)
 	_transicion_entrada=false
-	_preparacion.iniciar()
 
 func _crear_fondo() -> void:
 	_fondo_cueva=load("res://interfaz/menu/fondo_cueva.gd").new()
@@ -286,7 +285,8 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 	_estado.visible=not nueva_aventura
 	var destino:=Guardado.escena_de_entrada()
 	var nombre_destino: String="Kharzun" if Guardado.origen_kharzun else "Salbruma"
-	_preparacion=fabrica_de_preparacion.call(destino) if fabrica_de_preparacion.is_valid() else preload("res://interfaz/menu/preparacion_de_escena.gd").new(destino)
+	if fabrica_de_preparacion.is_valid():_preparacion=fabrica_de_preparacion.call(destino)
+	elif _preparacion.ruta!=destino:_preparacion=preload("res://interfaz/menu/preparacion_de_escena.gd").new(destino)
 	var error:=_preparacion.iniciar()
 	var arbol:=get_tree()
 	if nueva_aventura:
@@ -301,7 +301,7 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 					if is_instance_valid(boton):boton.disabled=anteriores[boton]
 				_cargando_mundo=false;_restaurar_tras_error();_cancelar_borrado();return
 	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		_estado.text="Preparando %s… %d %%"%[nombre_destino,roundi(_preparacion.progreso()*100)]
+		_estado.text="Preparando %s…"%nombre_destino
 		await arbol.process_frame
 		if not is_inside_tree():return
 	var escena: PackedScene=_preparacion.recoger() if error==OK else null

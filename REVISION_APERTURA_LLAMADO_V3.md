@@ -1,5 +1,7 @@
 # La Voz: cueva progresiva y revisión gráfica autorizada
 
+> Seguimiento: [V4](CORRECCIONES_RECURSOS_Y_NOMBRE_VOZ_V4.md) corrige la retención de recursos; la reparación de las referencias externas de Vulkan sigue pendiente de autorización. Este informe conserva los resultados históricos de V3.
+
 Cambio sobre `4ccb54f`, solamente en la copia `codex/ajustes-companeros-20261217`. El creador autorizó expresamente abrir una ejecución gráfica para revisar viñetas, habitación, cámara y salida a Kharzun.
 
 ## Ajuste del primer llamado
