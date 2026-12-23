@@ -1,5 +1,7 @@
 # Salvation · composición por tercios · 18/12/2026
 
+> Corrección posterior: [panel estable desde la primera subclase](SELECTOR_PANEL_ESTABLE.md), con altura reservada y desplazamiento interno. El reparto por tercios y su estética se conservan.
+
 [Diez capturas de la revisión](arte_fuente/menu_composicion_20261218/galeria.html).
 
 - El selector utiliza todo el ancho disponible entre los márgenes, en lugar del máximo anterior de 880 unidades.

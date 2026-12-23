@@ -4,6 +4,8 @@ extends Control
 @export var tipografia: Resource=preload("res://interfaz/menu/tipografia_menu.tres")
 ## Distancia igual a los bordes izquierdo e inferior, en la referencia de 1280 × 720.
 @export_range(48,200,4) var margen_esquina := 140.0
+## Altura reservada al selector; el contenido largo se desplaza sin mover todo el panel.
+@export_range(300,720,10) var altura_selector := 430.0
 ## Fundidos consecutivos al comenzar una partida nueva.
 @export_range(.2,4,.1) var duracion_salida_menu := 1.5
 @export_range(.2,5,.1) var duracion_salida_entorno := 1.8
@@ -63,6 +65,7 @@ func _ready() -> void:
 	_zona_seleccion.name="SeleccionDesplazable"
 	_zona_seleccion.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	_zona_seleccion.follow_focus=true
+	_zona_seleccion.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_RESERVE
 	$Inicio/Columna.add_child(_zona_seleccion)
 	_seleccion=SeleccionDeClase.new()
 	_seleccion.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -155,9 +158,10 @@ func _acomodar_menu() -> void:
 	var disponible:=maxf(1,size.x-margen*2)
 	var ancho:=minf(disponible if eligiendo else 460 if _confirmacion.visible or (_identidad!=null and _identidad.visible) else 300,disponible)
 	if eligiendo:
-		_seleccion.adaptar(ancho)
-		_seleccion.custom_minimum_size.x=ancho
-		_zona_seleccion.custom_minimum_size=Vector2(ancho,minf(maxf(430,_seleccion.get_combined_minimum_size().y),maxf(80,size.y-margen*2)))
+		var ancho_contenido:=maxf(1,ancho-_zona_seleccion.get_v_scroll_bar().get_combined_minimum_size().x)
+		_seleccion.adaptar(ancho_contenido)
+		_seleccion.custom_minimum_size.x=ancho_contenido
+		_zona_seleccion.custom_minimum_size=Vector2(ancho,minf(altura_selector,maxf(80,size.y-margen*2)))
 	var alto:=maxf(1,_inicio.get_combined_minimum_size().y)
 	_inicio.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_inicio.size=Vector2(ancho,alto)
