@@ -3,6 +3,9 @@ extends Node3D
 @export var ajustes: Resource = preload("res://mundo/kharzun/ajustes_kharzun.tres")
 ## Encuentro y textos editables; Antico todavía usa una figura provisional.
 @export var ajustes_antico: Resource = preload("res://mundo/kharzun/ajustes_antico.tres")
+## Acceso, cámara, figura, ficha y tiempos de la salvación, reemplazables desde el Inspector.
+@export var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres")
+var cueva: Node
 var salida_de_prueba: Node
 var encuentro_antico: Node
 const CONSTRUCCION = preload("res://mundo/kharzun/construccion_kharzun.gd")
@@ -60,6 +63,7 @@ func _ready() -> void:
 	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new();ambiente_sumergido.ajustes=ajustes;add_child(ambiente_sumergido)
 	_crear_encuentro_antico()
 	salida_de_prueba=preload("res://mundo/kharzun/salida_de_prueba.gd").new();salida_de_prueba.name="SalidaDePrueba";salida_de_prueba.ciudad=self;add_child(salida_de_prueba)
+	_crear_cueva()
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")
@@ -69,6 +73,9 @@ func _ready() -> void:
 	jugador.camara.distancia=ajustes.distancia_camara_exterior;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior;jugador.camara.brazo.rotation.x=deg_to_rad(ajustes.inclinacion_camara_exterior)
 	_actualizar();preparados=true
 	_registrar_ambientes.call_deferred()
+
+func _crear_cueva() -> void:
+	cueva=preload("res://mundo/kharzun/cueva/encuentro_cueva.gd").new();cueva.name="EncuentroEnLaCueva";cueva.ciudad=self;cueva.ajustes=ajustes_cueva;add_child(cueva)
 
 func _crear_encuentro_antico() -> void:
 	encuentro_antico=preload("res://mundo/kharzun/encuentro_antico.gd").new()
@@ -90,29 +97,32 @@ func _ambientes() -> void:
 func _registrar_ambientes() -> void:
 	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,ambiente_exterior,240.0)
 	preload("res://mundo/perfil_visual_regional.gd").registrar(interior,en_camara_seca,ambiente_interior,35.0)
+	if is_instance_valid(cueva):cueva._registrar_ambiente()
 	# El interior se usa solo para diálogo/forja; no alberga combates.
 	interior.set_meta("nombre_escenario","Kharzun · Cámara seca de la forja")
 	habitacion.set_meta("nombre_escenario","Kharzun · Habitación")
 	preload("res://mundo/perfil_visual_regional.gd").registrar(habitacion,en_habitacion,ambiente_exterior,35.0)
 func contiene(p: Vector3) -> bool:return en_habitacion(p) or (p.y>-30 and ajustes.recinto.has_point(Vector2(p.x,p.z)))
 func en_habitacion(p: Vector3) -> bool:return p.y>-55 and p.y<-40 and absf(p.x)<8 and absf(p.z)<7
-func en_camara_seca(p: Vector3) -> bool:return p.y<-80
+func en_camara_seca(p: Vector3) -> bool:return p.y>-110 and p.y<-90 and absf(p.x)<10 and absf(p.z)<9
+func en_cueva(p: Vector3) -> bool:return is_instance_valid(cueva) and cueva.recinto.contiene(p)
 func _process(delta: float) -> void:
 	if not preparados:return
 	var seco:=en_camara_seca(jugador.global_position)
 	var dentro_habitacion:=en_habitacion(jugador.global_position)
-	var sala: Node3D=habitacion if dentro_habitacion else interior if seco else null
+	var dentro_cueva:=en_cueva(jugador.global_position)
+	var sala: Node3D=cueva.recinto if dentro_cueva else habitacion if dentro_habitacion else interior if seco else null
 	if sala!=_sala_de_camara:
 		if is_instance_valid(_sala_de_camara):jugador.camara.salir_de_edificio(_sala_de_camara)
 		_sala_de_camara=sala;_interior_anterior=seco
 		if sala!=null:
-			jugador.camara.entrar_en_edificio(sala,ajustes.distancia_camara_interior,ajustes.inclinacion_camara_interior)
+			jugador.camara.entrar_en_edificio(sala,cueva.ajustes.distancia_camara if dentro_cueva else ajustes.distancia_camara_interior,cueva.ajustes.inclinacion_camara if dentro_cueva else ajustes.inclinacion_camara_interior)
 			jugador.camara.brazo.collision_mask=129;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_interior
 		else:jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior
 		_actualizar()
 	if sala!=null and jugador.camara.brazo.get_hit_length()<3.5:_recuperar_espacio_de_camara(delta)
-	ambiente_sumergido.actualizar(jugador.position,not seco and not dentro_habitacion)
-	_sedimento.emitting=not seco and not dentro_habitacion
+	ambiente_sumergido.actualizar(jugador.position,not seco and not dentro_habitacion and not dentro_cueva)
+	_sedimento.emitting=not seco and not dentro_habitacion and not dentro_cueva
 	_sedimento.position=jugador.position+Vector3.UP*4
 	_hud.visible=not Interfaz.ocupada()
 	# El objetivo del origen acompaña la brújula local; no muestra encargos de Salbruma.
@@ -155,6 +165,8 @@ func _actualizar() -> void:
 	if not is_instance_valid(_objetivo):return
 	var materiales:=int(estado.origen.hitos.has("duelo_0"))+int(estado.origen.hitos.has("duelo_1"))
 	var titulo: String="Kharzun · "+ajustes_antico.titulo_encargo if estado.origen.paso in ["mision_antico","cueva"] else "Kharzun · Prueba de ingreso"
+	if estado.origen.paso=="posada":titulo="Kharzun · Posada"
+	elif estado.origen.paso=="salvacion":titulo="Kharzun · La Marca"
 	_objetivo.text=titulo+"\n"+estado.objetivo()
 	if en_habitacion(jugador.global_position) and estado.origen.paso=="armamento" and not estado.origen.hitos.has("encargo_forja"):_objetivo.text="Kharzun · Tu habitación\nSalí de tu habitación y buscá al forjador."
 	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
@@ -238,8 +250,9 @@ func _abrir_segunda_vision() -> void:
 
 func datos_minimapa() -> Dictionary:
 	var p: Vector3=jugador.global_position
+	if en_cueva(p):return cueva.recinto.datos_minimapa(p,jugador.modelo.global_rotation.y,estado.origen.paso)
 	var habitacion_actual:=en_habitacion(p);var forja_actual:=en_camara_seca(p)
-	var objetivo:=preload("res://mundo/kharzun/guia_del_origen.gd").destino(estado,p,habitacion_actual,forja_actual,ajustes_antico.posicion)
+	var objetivo:=preload("res://mundo/kharzun/guia_del_origen.gd").destino(estado,p,habitacion_actual,forja_actual,ajustes_antico.posicion,ajustes_cueva.acceso_ciudad)
 	var calles: Array=[];var edificios: Array[Rect2]=[]
 	if not habitacion_actual and not forja_actual:
 		for via: Dictionary in _plano_minimapa.avenidas+_plano_minimapa.calles_secundarias:

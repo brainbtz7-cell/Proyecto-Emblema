@@ -1,5 +1,5 @@
 {
-  "estado": "Propuesta pendiente de revisión; no construida",
+  "estado": "Plano aprobado por el creador; construido funcionalmente en copia aislada. Acabado visual pendiente.",
   "acceso_propuesto_ciudad": [
     30,
     0,
@@ -61,11 +61,11 @@
     ]
   },
   "aprobado": [
+    "Plano V1 de vestíbulo, pasaje y cámara; construcción solicitada en copia aislada",
     "Combate actual de tres rondas y salvación por la Marca",
     "Huida narrada con viñetas"
   ],
   "pendiente": [
-    "Plano de la cueva",
     "Apariencia de El Marcado",
     "Diálogos concretos y medio de traslado a Bajíos"
   ],

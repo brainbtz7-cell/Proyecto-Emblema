@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FichaRival" load_steps=2 format=3]
+[ext_resource type="Script" path="res://mundo/kharzun/cueva/ficha_marcado.gd" id="ficha"]
+[resource]
+script = ExtResource("ficha")
+nombre = "El Marcado"
+disposicion = "hostile"
+es_jefe = true
+nivel = 1
+salud = 100
+fuerza = 16
+agilidad = 12
+armadura = 3
+dado_dano = 6
+dano_fijo = 1
+arma = "Golpe"
+patron = Array[String](["golpe"])
+rondas_narrativas = 3

@@ -25,6 +25,12 @@ func aplicar(accion: String) -> bool:
 		"encargo_antico":
 			if origen.paso!="mision_antico" or not origen.hitos.has("marca_reconocida"):return false
 			origen.registrar_hito(accion);return origen.completar("mision_antico")
+		"derrota_marcado":
+			if origen.paso!="cueva" or not origen.hitos.has("encargo_antico"):return false
+			origen.registrar_hito(accion);return origen.completar("cueva")
+		"salvacion_marca":
+			if origen.paso!="salvacion" or not origen.hitos.has("derrota_marcado"):return false
+			origen.registrar_hito(accion);return origen.completar("salvacion")
 		"segunda_vision":return origen.completar("segunda_vision")
 		"coliseo":return origen.completar("coliseo") if puede_duelo(2) else false
 	return false
@@ -32,6 +38,7 @@ func destino_actual() -> String:
 	if origen.paso=="segunda_vision":return "vision"
 	if origen.paso=="mision_antico":return "antico"
 	if origen.paso=="cueva":return "cueva"
+	if origen.paso in ["salvacion","posada"]:return origen.paso
 	if origen.paso=="coliseo":return "veterano"
 	if not origen.hitos.has("encargo_forja"):return "forjador"
 	if not origen.hitos.has("duelo_0"):return "aspirante_0"
@@ -39,6 +46,8 @@ func destino_actual() -> String:
 	return "forjar"
 func objetivo() -> String:
 	match destino_actual():
+		"salvacion":return "La Marca resplandece. La salvación está en curso."
+		"posada":return "Despertaste en la posada. La denuncia de Antico y la huida son la próxima continuación."
 		"vision":return "Escuchá el nuevo llamado desde la cueva."
 		"antico":return ajustes_antico.objetivo_consejero
 		"cueva":return ajustes_antico.objetivo_patrulla+"\n"+ajustes_antico.aviso_continuacion
