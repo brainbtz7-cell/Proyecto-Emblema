@@ -1,6 +1,22 @@
 extends "res://jugador/jugador.gd"
 ## El controlador general permanece intacto: esta regla solo existe en Kharzun.
 var regresando_al_apoyo := false
+func _init() -> void:nivel_de_prueba=1
+func _ready() -> void:
+	nivel_de_prueba=1
+	super._ready()
+	if modelo.has_method("activar_nado_horizontal"):modelo.activar_nado_horizontal()
+func datos_del_prologo(datos: Dictionary) -> Dictionary:
+	var adaptados:=datos.duplicate(true)
+	# Los guardados de esta muestra usaban nivel 2 por defecto. El prólogo no da EXP.
+	adaptados["nivel"]=1
+	var progreso_anterior: Variant=adaptados.get("progreso",{})
+	var anterior: Dictionary=progreso_anterior.duplicate(true) if progreso_anterior is Dictionary else {}
+	anterior["nivel"]=1;adaptados["progreso"]=anterior
+	return adaptados
+func desde_diccionario(datos: Dictionary) -> void:
+	super.desde_diccionario(datos_del_prologo(datos))
+	pv_actuales=clampi(pv_actuales,0,salud_maxima())
 func _actualizar_acompanante_domador() -> void:
 	pass # La admisión se realiza sin acompañantes.
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,16 @@
+extends RefCounted
+## La ubicación adapta el mismo objetivo del origen, sin adelantar un destino no construido.
+static func destino(estado: Node,p: Vector3,en_habitacion: bool,en_forja: bool,antico: Vector3) -> Dictionary:
+	if en_habitacion:return {"posicion":Vector2(0,4.5),"nombre":"Salida"}
+	var id: String=estado.destino_actual()
+	if en_forja:
+		return {"posicion":Vector2(2.8,-3.8),"nombre":"Forjador"} if id in ["forjador","forjar"] else {"posicion":Vector2(0,4.5),"nombre":"Salida"}
+	match id:
+		"forjador","forjar":return {"posicion":Vector2(-45,39),"nombre":"Forja"}
+		"aspirante_0":return {"posicion":Vector2(-4,13),"nombre":"Primer aspirante"}
+		"aspirante_1":return {"posicion":Vector2(13,13),"nombre":"Segundo aspirante"}
+		"veterano","vision":
+			if Vector2(p.x,p.z).distance_to(Vector2(64,18))>11:return {"posicion":Vector2(46,18),"nombre":"Entrada al coliseo"}
+			return {"posicion":Vector2(64,18),"nombre":"Veterano" if id=="veterano" else "Visión"}
+		"antico":return {"posicion":Vector2(antico.x,antico.z),"nombre":"Antico"}
+	return {}

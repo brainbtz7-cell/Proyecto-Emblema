@@ -20,3 +20,7 @@ func _process(delta: float) -> void:
 	if figura.has_method("animar"):figura.animar(delta,Vector3.ZERO,5.5,true,Vector3.BACK)
 func habilitar(valor: bool) -> void:
 	zona.disponible=valor;rotulo.text=("! " if valor else "")+titulo
+
+func mirar_hacia(destino: Vector3) -> void:
+	var punto:=Vector3(destino.x,figura.global_position.y,destino.z)
+	if figura.global_position.distance_squared_to(punto)>.001:figura.look_at(punto)

@@ -74,10 +74,10 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	var encuadre: Dictionary=rival.get_meta("encuadre_combate",{})
 	var camara_del_encuentro: Vector3=encuadre.get("camara",posicion_camara)
 	var mira_del_encuentro: Vector3=encuadre.get("mira",mira)
-	var centro := (propio.global_position + rival.global_position) * .5
+	var centro: Vector3=encuadre.get("centro",(propio.global_position+rival.global_position)*.5)
 	var puntos: Array[Vector3] = [centro + encuadre.get("propio",posicion_propia), centro + encuadre.get("rival",posicion_rival)]
 	entorno.radio = radio_de_entorno
-	entorno.preparar(propio, rival, vista, centro + camara_del_encuentro, puntos)
+	entorno.preparar(propio, rival, vista, centro + camara_del_encuentro, puntos,centro)
 	puntos[0].y = entorno.altura(puntos[0].x, puntos[0].z, centro.y)
 	puntos[1].y = entorno.altura(puntos[1].x, puntos[1].z, centro.y)
 	modelo_propio = propio.duplicate() as Node3D

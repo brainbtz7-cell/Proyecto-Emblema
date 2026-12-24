@@ -2,6 +2,10 @@ class_name FiguraPortavozMeshy
 extends FiguraPortavoz
 ## Anima el modelo del creador y conserva el contrato de exploración, armas y equipo.
 @export var perfil: PerfilAnimacionesMeshy = preload("res://jugador/modelos/animaciones_meshy.tres")
+## Solo Kharzun activa esta pose; el nado de superficie conserva su comportamiento.
+@export var nado_horizontal := false
+var _pose_nado: Resource=preload("res://jugador/nado_horizontal.gd").new()
+func activar_nado_horizontal() -> void:nado_horizontal=true
 var animador: AnimationPlayer
 var _clip: StringName = &""
 var _clip_forzado: StringName = &""
@@ -198,7 +202,8 @@ func _process(delta: float) -> void:
 	_tiempo += delta
 	_ritmo += delta*(.8+_esfuerzo*3)
 	scale = scale.lerp(Vector3.ONE,_hacia(11,delta))
-	_inclinacion.rotation.x = lerpf(_inclinacion.rotation.x,-.70 if nadando else 0.0,_hacia(8,delta))
+	var inclinacion_objetivo: float=deg_to_rad(-_pose_nado.inclinacion) if nado_horizontal else -.70
+	_inclinacion.rotation.x = lerpf(_inclinacion.rotation.x,inclinacion_objetivo if nadando else 0.0,_hacia(8,delta))
 	_inclinacion.position.y = 0
 	if _avance_de_la_vuelta < 1:
 		_avance_de_la_vuelta = minf(1,_avance_de_la_vuelta+delta/duracion_de_la_vuelta)
@@ -261,7 +266,7 @@ func _process(delta: float) -> void:
 		if arma != null:arma_desde_animacion(arma)
 	else:
 		for sufijo: String in ["Derecho","Izquierdo"]:
-			if _salto_del_clip or (arma == null and not nadando and _en_suelo):continue
+			if _salto_del_clip or (nadando and nado_horizontal) or (arma == null and not nadando and _en_suelo):continue
 			var brazo: Node3D = _brazo_derecho if sufijo == "Derecho" else _brazo_izquierdo
 			if arma == null or nadando:
 				var lado := 1.0 if sufijo == "Derecho" else -1.0
@@ -270,6 +275,8 @@ func _process(delta: float) -> void:
 			var objetivo := (brazo.get_node("Mano") as Node3D).global_position
 			if arma != null and not nadando:_resolver_agarre(sufijo,objetivo,arma)
 			else:_resolver_brazo(sufijo,objetivo)
+
+	if nado_horizontal and (nadando or absf(_inclinacion.rotation.x)>.01):_pose_nado.aplicar(self,delta)
 
 func _arma_actual() -> ArmaDelGuerrero:
 	for hijo in _torso.get_children():

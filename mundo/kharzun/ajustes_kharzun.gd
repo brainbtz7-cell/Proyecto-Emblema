@@ -13,6 +13,8 @@ extends Resource
 ## Llegada exterior frente a la posada, conectada con las calles existentes.
 @export var salida_habitacion := Vector3(-72,.05,13.5)
 @export_group("Ambiente submarino")
+## Altura exterior de la lámina vista desde abajo; queda por encima de las cubiertas.
+@export_range(14,30,1) var altura_superficie := 18.0
 ## Presupuesto local de burbujas; valores moderados para no tapar al personaje.
 @export_range(8,64,1) var burbujas_cercanas := 28
 @export_range(4,20,1) var burbujas_por_foco := 10
@@ -21,6 +23,8 @@ extends Resource
 @export_range(.2,1.2,.05) var velocidad_corriente := .65
 @export_range(.6,1.4,.05) var escala_algas := 1.0
 @export_group("Camara y luz")
+## Permite mirar la superficie desde abajo sin cambiar el ángulo inicial.
+@export_range(15,60,1) var mirada_hacia_superficie := 40.0
 @export_range(6,13,.1) var distancia_camara_exterior := 10.0
 @export_range(-60,-10,1) var inclinacion_camara_exterior := -22.0
 @export_range(40,70,1) var apertura_camara_exterior := 48.0

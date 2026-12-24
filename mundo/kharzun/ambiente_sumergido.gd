@@ -13,6 +13,8 @@ func _ready() -> void:
 	name="AmbienteSumergido"
 	_crear_algas()
 	_crear_burbujas()
+	_crear_superficie()
+	add_child(preload("res://mundo/kharzun/peces_de_ambiente.gd").new())
 
 func _crear_algas() -> void:
 	var azar:=RandomNumberGenerator.new();azar.seed=62212
@@ -81,3 +83,9 @@ func actualizar(posicion_jugador: Vector3,sumergido: bool) -> void:
 	elif sumergido and posicion_jugador.distance_squared_to(_posicion_anterior)>625:
 		burbujas_cercanas.restart()
 	_posicion_anterior=posicion_jugador
+
+func _crear_superficie() -> void:
+	var plano:=PlaneMesh.new();plano.size=Vector2(380,210);plano.subdivide_width=32;plano.subdivide_depth=20
+	var material:=ShaderMaterial.new();material.shader=preload("res://mundo/kharzun/superficie_vista_desde_abajo.gdshader")
+	var vista:=MeshInstance3D.new();vista.name="SuperficieDelAgua";vista.mesh=plano;vista.material_override=material;vista.position.y=ajustes.altura_superficie
+	vista.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(vista)

@@ -14,6 +14,7 @@ static func corresponde(actor) -> bool:
 func restante(actor) -> int:return maxi(0,rastreo_hasta-actor.turno)
 func tambaleo_activo(actor) -> bool:return tambaleo_hasta>actor.turno
 func puede(actor,opcion: Dictionary) -> bool:
+	if opcion.id=="marca_rastreo" and int(actor.datos.get("level",2))<kit.nivel_insignia:return false
 	return (opcion.id=="marca_rastreo" and restante(actor)==0) or (opcion.id in KitDomador.ORDENES and actor.datos.get("vinculo_persecucion",false) and restante(actor)>0)
 
 func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String,basico := false) -> void:

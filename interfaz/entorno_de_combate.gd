@@ -23,9 +23,9 @@ func limpiar() -> void:
 	piezas = 0
 
 func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
-		camara: Vector3, puntos: Array[Vector3]) -> void:
+		camara: Vector3, puntos: Array[Vector3],centro: Variant=null) -> void:
 	limpiar()
-	origen = (propio.global_position + rival.global_position) * .5
+	origen = centro if centro is Vector3 else (propio.global_position+rival.global_position)*.5
 	_camara_visual = camara
 	var ancestro: Node = propio
 	while ancestro != null:
@@ -74,7 +74,7 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 			var es_suelo := terreno.is_ancestor_of(nodo)
 			if not es_suelo and piezas >= maximo_piezas:
 				continue
-			if not es_suelo and nodo is MeshInstance3D and _tapa_combatiente(caja, camara, puntos):
+			if not es_suelo and nodo is MeshInstance3D and not nodo.get_meta("conservar_en_combate",false) and _tapa_combatiente(caja, camara, puntos):
 				continue
 			var copia: GeometryInstance3D
 			if nodo is MeshInstance3D:

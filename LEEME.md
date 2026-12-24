@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Kharzun · correcciones del prólogo en copia aislada:** puerta interior de la forja; brújula con calles, edificios, coliseo y destino de la misión; protagonistas y tres rivales en N1, con Rastreo del Domador reservado a N2. Las dos conversaciones exteriores abren combates dentro del coliseo; veterano visible tras la segunda victoria, orientado a la puerta. Seis niveles de gradas, seis espectadores provisionales, veinte peces pequeños y superficie de agua parda vista desde abajo. Nado local más horizontal, con compensación repartida de mirada. **109 controles ligeros sin ventanas aprobados y arranque limpio**; revisión visual de nado, agua y graderío pendiente de permiso. [Guía, alcance y pruebas](KHARZUN_CORRECCIONES_DEL_PROLOGO.md). Juego habitual `a0edef3`, partida y lanzador conservados. Sin ejecución gráfica, carga de la capital completa, créditos ni publicación remota.
+
 **Viñetas · bordes y entrada actualizados en copia aislada:** sin divisiones hasta que termine de aparecer toda la página; después entra un entramado de bronce envejecido, editable. Primera viñeta del sueño al **segundo de abrir su pantalla** y «Voz en la cueva» desde el primer llamado, hasta la explicación del Bardo. **149 controles sin ventanas aprobados**; lectura, composiciones, fundidos y guardado conservados. [Guía y configuración](VINETAS_BORDES_Y_ENTRADA.md). Sin revisión gráfica nueva, créditos, cambios al juego habitual `a0edef3` o Windows. Sustituye los dos rótulos «...» anteriores.
 
 **Kharzun · Antico implementado en copia aislada:** aparece después de la segunda visión, reconoce la Marca y ofrece buscar la supuesta patrulla en la cueva prohibida. Aplazar/aceptar, recordatorio, guardado real y recuperación sin duplicación; sin revelar la trampa ni el nombre de La Voz. **49 controles sin ventanas aprobados y arranque limpio**; pruebas acotadas sin cargar la capital completa. [Guía, textos, configuración y límites](KHARZUN_ENCUENTRO_ANTICO.md). Modelo de figurante provisional; cueva todavía sin acceso, indicada como continuación pendiente. Sin revisión gráfica nueva, créditos, cambios al juego habitual `a0edef3` o a Windows.
@@ -518,6 +520,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   atributos, experiencia ni objetos ordinarios.
 
 ## Qué es provisional
+
+Kharzun: los seis espectadores reutilizan el Klaimyr robusto existente como figurantes; los peces pequeños son geometría original simplificada de ambiente, sin especie canónica nueva. Altura y aspecto de la superficie, ritmo y amplitud del nado quedan ajustables y pendientes de revisión visual autorizada. No sustituyen modelos aprobados ni agregan reglas de combate.
 
 - Maestro de cacerías y guardias del veto reutilizan albatros/civil gris aprobados; no tienen láminas propias nuevas. Ficha del primer Uscita de leyenda N2/24 PV y diálogos de enlace editables. La redistribución del plano aprobado ya está aplicada con recursos existentes; sus cuatro láminas son propuestas pendientes de revisar antes de generar los modelos Meshy (84 créditos estimados).
 

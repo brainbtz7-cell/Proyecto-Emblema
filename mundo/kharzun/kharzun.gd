@@ -20,6 +20,7 @@ var guardando := false
 var combatiendo := false
 var conversando := false
 var _interior_anterior := false
+var _plano_minimapa: Dictionary
 var _hud: PanelContainer
 var _objetivo: Label
 var _sedimento: CPUParticles3D
@@ -40,6 +41,7 @@ func _ready() -> void:
 	_ambientes()
 	jugador=preload("res://jugador/jugador.tscn").instantiate()
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
+	jugador.nivel_de_prueba=1
 	jugador.name="Jugador";jugador.position=ajustes.aparicion_habitacion;jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
 	forjador=_puesto("Forjador",Vector3(2.8,-100,-3.8),"Hablar con el forjador")
 	forjador.zona.position.z=1.8;forjador.usado.connect(_hablar_forjador)
@@ -47,6 +49,8 @@ func _ready() -> void:
 		var p: Vector3=[Vector3(-4,0,13),Vector3(13,0,13),Vector3(64,0,18)][i]
 		var puesto:=_puesto(["Primer aspirante","Segundo aspirante","Veterano del coliseo"][i],p,"Iniciar prueba")
 		puesto.usado.connect(_iniciar_duelo.bind(i));duelos.append(puesto)
+		puesto.figura.set_meta("encuadre_combate",{"centro":Vector3(64,.05,18)})
+		if i==2:puesto.mirar_hacia(Vector3(46,0,18))
 	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,-.5),"Entrar en la forja")
 	_crear_viaje(Vector3(0,-100,4.5),Vector3(-45,.05,42),"Salir a Kharzun")
 	_crear_viaje(Vector3(0,-50,4.5),ajustes.salida_habitacion,"Salir de la habitación")
@@ -57,6 +61,9 @@ func _ready() -> void:
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")
+	_plano_minimapa=JSON.parse_string(FileAccess.get_file_as_string("res://arte_diseno/kharzun/planos_y_vinetas_v2/plano_urbano_v2.json"))
+	Interfaz.brujula.proveedor_local=datos_minimapa
+	jugador.camara.inclinacion_maxima=ajustes.mirada_hacia_superficie
 	jugador.camara.distancia=ajustes.distancia_camara_exterior;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior;jugador.camara.brazo.rotation.x=deg_to_rad(ajustes.inclinacion_camara_exterior)
 	_actualizar();preparados=true
 	_registrar_ambientes.call_deferred()
@@ -106,9 +113,9 @@ func _process(delta: float) -> void:
 	_sedimento.emitting=not seco and not dentro_habitacion
 	_sedimento.position=jugador.position+Vector3.UP*4
 	_hud.visible=not Interfaz.ocupada()
-	# El prólogo tiene su objetivo propio y aún no dispone de un mapa local.
+	# El objetivo del origen acompaña la brújula local; no muestra encargos de Salbruma.
 	Interfaz.get_node("Seguimiento").hide()
-	Interfaz.brujula.hide()
+
 	if estado.origen.paso=="segunda_vision" and not _segunda_intentada and not combatiendo and not Interfaz.ocupada():_abrir_segunda_vision.call_deferred()
 
 ## Busca espacio real a los costados: el centro puede estar ocupado por el banco.
@@ -149,7 +156,12 @@ func _actualizar() -> void:
 	_objetivo.text=titulo+"\n"+estado.objetivo()
 	if en_habitacion(jugador.global_position) and estado.origen.paso=="armamento" and not estado.origen.hitos.has("encargo_forja"):_objetivo.text="Kharzun · Tu habitación\nSalí de tu habitación y buscá al forjador."
 	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
+	actualizar_puestos()
+
+func actualizar_puestos() -> void:
 	for i in duelos.size():duelos[i].habilitar(estado.puede_duelo(i))
+	if duelos.size()<3:return
+	duelos[2].visible=estado.origen.hitos.has("duelo_1")
 	if estado.origen.paso=="segunda_vision":duelos[2].zona.accion="Continuar la visión";duelos[2].habilitar(true)
 
 ## Una fase se confirma solo después de escribir el punto completo; el fallo restaura el anterior.
@@ -222,7 +234,24 @@ func _abrir_segunda_vision() -> void:
 		segunda_vision=null;capa.queue_free();Interfaz.en_secuencia=false;_actualizar())
 	capa.add_child(segunda_vision)
 
+func datos_minimapa() -> Dictionary:
+	var p: Vector3=jugador.global_position
+	var habitacion_actual:=en_habitacion(p);var forja_actual:=en_camara_seca(p)
+	var objetivo:=preload("res://mundo/kharzun/guia_del_origen.gd").destino(estado,p,habitacion_actual,forja_actual,ajustes_antico.posicion)
+	var calles: Array=[];var edificios: Array[Rect2]=[]
+	if not habitacion_actual and not forja_actual:
+		for via: Dictionary in _plano_minimapa.avenidas+_plano_minimapa.calles_secundarias:
+			var puntos: Array[Vector2]=[]
+			for punto: Array in via.puntos:puntos.append(Vector2(punto[0],punto[1]))
+			calles.append(puntos)
+		for r: Array in _plano_minimapa.reservas_urbanas:edificios.append(Rect2(r[0],r[1],r[2],r[3]))
+		edificios.append_array([Rect2(-82,-5,20,16),Rect2(-55,22,20,16)])
+		calles.append([Vector2(36,44),Vector2(36,18),Vector2(64,18)])
+	else:edificios.append(Rect2(-7,-6,14,12))
+	return {"origen":Vector2(p.x,p.z),"radio":10.0 if habitacion_actual or forja_actual else 65.0,"objetivo":objetivo,"calles":calles,"edificios":edificios,"circulos":[] if habitacion_actual or forja_actual else [{"centro":Vector2(64,18),"radio":18.0}],"giro":jugador.modelo.global_rotation.y}
+
 func _exit_tree() -> void:
+	if is_instance_valid(Interfaz) and Interfaz.brujula.proveedor_local==datos_minimapa:Interfaz.brujula.proveedor_local=Callable()
 	if is_instance_valid(segunda_vision):Interfaz.en_secuencia=false
 	if is_instance_valid(Interfaz):Interfaz.establecer_mapa_disponible(true)
 

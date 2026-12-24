@@ -7,6 +7,7 @@ extends Control
 @export_range(0.1, 1.0) var opacidad := 0.58
 ## Intervalo entre consultas al relieve.
 @export var intervalo := 0.25
+var proveedor_local: Callable
 var jugador: Node3D
 var terreno: Node3D
 var _tiempo := 0.0
@@ -25,6 +26,7 @@ func _process(delta: float) -> void:
 	jugador = get_tree().get_first_node_in_group("protagonista") as Node3D
 	if not is_instance_valid(jugador) or not jugador.is_inside_tree():
 		return
+	if proveedor_local.is_valid():queue_redraw();return
 	var region := Suelo.region_en(jugador, jugador.global_position)
 	terreno = region.get_node_or_null("Terreno") if region != null else null
 	_tiempo -= delta
@@ -61,6 +63,8 @@ func _draw() -> void:
 	var centro := size * .5
 	var radio := size.x * .5 - 22.0
 	draw_circle(centro, radio + 5.0, Color(0.04, 0.10, 0.12, .52))
+	if proveedor_local.is_valid():
+		_dibujar_local(proveedor_local.call());_dibujar_marco();return
 	for muestra: Dictionary in _muestras:
 		var punto := _punto(muestra.posicion)
 		var lado := radio / 14.0 + .6
@@ -146,6 +150,11 @@ func _draw() -> void:
 		var punta := Vector2(-sin(giro), -cos(giro))
 		var lado := punta.orthogonal()
 		draw_colored_polygon(PackedVector2Array([centro + punta * 9, centro - punta * 5 + lado * 5, centro - punta * 5 - lado * 5]), Color("d2f2e7"))
+	_dibujar_marco()
+
+func _dibujar_marco() -> void:
+	var centro:=size*.5
+	var radio:=size.x*.5-22.0
 	draw_arc(centro, radio + 5, 0, TAU, 80, DORADO, 1.5, true)
 	draw_arc(centro, radio + 1, 0, TAU, 80, Color(.86, .76, .55, .4), 1, true)
 	for i in 16:
@@ -153,3 +162,36 @@ func _draw() -> void:
 		draw_line(centro + direccion * (radio + 7), centro + direccion * (radio + (12 if i % 4 == 0 else 9)), DORADO, 1)
 	for par: Array in [["N",Vector2(-5,-radio-14)],["S",Vector2(-4,radio+23)],["O",Vector2(-radio-21,5)],["E",Vector2(radio+14,5)]]:
 		draw_string(_fuente, centro + par[1], par[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, DORADO)
+
+func _dibujar_local(datos: Dictionary) -> void:
+	var origen: Vector2=datos.origen
+	var radio: float=datos.radio
+	var centro:=size*.5;var escala: float=(size.x*.5-24)/radio
+	var circulo:=PackedVector2Array()
+	for i in 32:circulo.append(centro+Vector2(cos(TAU*i/32),sin(TAU*i/32))*(size.x*.5-24))
+	for casa: Rect2 in datos.get("edificios",[]):
+		var r:=Rect2(centro+(casa.position-origen)*escala,casa.size*escala)
+		var poligono:=PackedVector2Array([r.position,r.position+Vector2(r.size.x,0),r.end,r.position+Vector2(0,r.size.y)])
+		for parte: PackedVector2Array in Geometry2D.intersect_polygons(poligono,circulo):draw_colored_polygon(parte,Color(.46,.36,.24,.5))
+	for calle: Array in datos.get("calles",[]):
+		for i in calle.size()-1:
+			var a: Vector2=calle[i]-origen;var b: Vector2=calle[i+1]-origen
+			for j in 25:
+				var p:=a.lerp(b,j/24.0)
+				if p.length()<radio-1:draw_circle(centro+p*escala,1.4,Color("b49a70"))
+	for recinto: Dictionary in datos.get("circulos",[]):
+		for i in 64:
+			var angulo:=TAU*i/64.0
+			if absf(wrapf(angulo-PI,-PI,PI))<.30:continue
+			var p: Vector2=recinto.centro+Vector2(cos(angulo),sin(angulo))*float(recinto.radio)-origen
+			if p.length()<radio-1:draw_circle(centro+p*escala,1.1,DORADO)
+	var objetivo: Dictionary=datos.get("objetivo",{})
+	if not objetivo.is_empty():
+		var hacia: Vector2=objetivo.posicion-origen
+		var punto:=centro+hacia.limit_length(radio-4)*escala
+		draw_circle(punto,5,DORADO);draw_string(_fuente,punto+Vector2(-2,4),"!",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("241c10"))
+		var texto: String=objetivo.nombre+" · %d m"%roundi(hacia.length())
+		draw_string(_fuente,centro+Vector2(-75,size.x*.29),texto,HORIZONTAL_ALIGNMENT_LEFT,150,14,DORADO)
+	var giro: float=datos.get("giro",0.0)
+	var frente:=Vector2(-sin(giro),-cos(giro));var lado:=frente.orthogonal()
+	draw_colored_polygon(PackedVector2Array([centro+frente*8,centro-frente*5+lado*4,centro-frente*5-lado*4]),Color("d2f2e7"))

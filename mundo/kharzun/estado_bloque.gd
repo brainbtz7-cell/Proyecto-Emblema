@@ -28,12 +28,22 @@ func aplicar(accion: String) -> bool:
 		"segunda_vision":return origen.completar("segunda_vision")
 		"coliseo":return origen.completar("coliseo") if puede_duelo(2) else false
 	return false
+func destino_actual() -> String:
+	if origen.paso=="segunda_vision":return "vision"
+	if origen.paso=="mision_antico":return "antico"
+	if origen.paso=="cueva":return "cueva"
+	if origen.paso=="coliseo":return "veterano"
+	if not origen.hitos.has("encargo_forja"):return "forjador"
+	if not origen.hitos.has("duelo_0"):return "aspirante_0"
+	if not origen.hitos.has("duelo_1"):return "aspirante_1"
+	return "forjar"
 func objetivo() -> String:
-	if origen.paso=="segunda_vision":return "Escuchá el nuevo llamado desde la cueva."
-	if origen.paso=="mision_antico":return ajustes_antico.objetivo_consejero
-	if origen.paso=="cueva":return ajustes_antico.objetivo_patrulla+"\n"+ajustes_antico.aviso_continuacion
-	if origen.paso=="coliseo":return "Presentate en el coliseo y superá la prueba del veterano."
-	if not origen.hitos.has("encargo_forja"):return "Entrá en la forja y hablá con el forjador."
-	if not origen.hitos.has("duelo_0"):return "Completá el primer duelo de instrucción."
-	if not origen.hitos.has("duelo_1"):return "Completá el segundo duelo de instrucción."
+	match destino_actual():
+		"vision":return "Escuchá el nuevo llamado desde la cueva."
+		"antico":return ajustes_antico.objetivo_consejero
+		"cueva":return ajustes_antico.objetivo_patrulla+"\n"+ajustes_antico.aviso_continuacion
+		"veterano":return "Presentate en el coliseo y superá la prueba del veterano."
+		"forjador":return "Entrá en la forja y hablá con el forjador."
+		"aspirante_0":return "Completá el primer duelo de instrucción."
+		"aspirante_1":return "Completá el segundo duelo de instrucción."
 	return "Regresá al forjador con los dos materiales de práctica."

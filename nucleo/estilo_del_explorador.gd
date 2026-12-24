@@ -23,6 +23,8 @@ func restaurar(datos: Dictionary) -> void:
 
 func aplicar_al_duelo(datos: Dictionary,nivel := 2) -> void:
 	super.aplicar_al_duelo(datos,nivel)
+	if _estilo=="domador" and nivel<kit.nivel_insignia:
+		datos.player.abilities=datos.player.abilities.filter(func(h: Dictionary) -> bool:return h.id!=kit.insignia())
 	var aprendidas := cacerias.recompensas_aprendidas(nivel)
 	datos.player["vinculo_persecucion"]="vinculo_persecucion" in aprendidas
 	for id: String in kit.pasivas_caceria():

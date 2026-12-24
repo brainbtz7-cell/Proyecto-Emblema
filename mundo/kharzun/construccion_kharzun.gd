@@ -72,9 +72,8 @@ static func construir(ciudad: Node3D) -> Dictionary:
 		var p:=Vector3(cos(angulo)*18,2.6,sin(angulo)*18)
 		bloque(coliseo,"Muro%02d"%j,p,Vector3(3.7,5.2,1.0),m.arcilla,true,-angulo+PI*.5)
 		bloque(coliseo,"Remate%02d"%j,p+Vector3.UP*2.7,Vector3(3.9,.4,1.3),m.clara,false,-angulo+PI*.5)
-		for grada in 4:
-			var radio:=13.4+grada
-			bloque(coliseo,"Grada",Vector3(cos(angulo)*radio,.25+grada*.45,sin(angulo)*radio),Vector3(2.9,.5+grada*.9,1),m.piedra,true,-angulo+PI*.5)
+	preload("res://mundo/kharzun/graderio.gd").construir(coliseo,m.piedra)
+	preload("res://mundo/kharzun/graderio.gd").espectadores(coliseo)
 	for z in [-4.2,4.2]:bloque(coliseo,"Jamba",Vector3(-18,2.8,z),Vector3(1.1,5.6,1.1),m.clara)
 	bloque(coliseo,"Dintel",Vector3(-18,5.8,0),Vector3(1.4,.6,9.6),m.piedra)
 	var arena:=MeshInstance3D.new();var disco:=CylinderMesh.new();disco.top_radius=11.7;disco.bottom_radius=11.7;disco.height=.05;disco.radial_segments=48;arena.mesh=disco;arena.position.y=.04;arena.material_override=m.clara;coliseo.add_child(arena)
@@ -90,12 +89,24 @@ static func construir(ciudad: Node3D) -> Dictionary:
 	bloque(interior,"Piso",Vector3(0,-.15,0),Vector3(14,.3,12),m.clara)
 	for lado in [-1.0,1.0]:
 		bloque(interior,"Muro",Vector3(lado*7,3.5,0),Vector3(.5,7,12),m.arcilla).get_child(0).collision_layer=129
-		bloque(interior,"Muro",Vector3(0,3.5,lado*6),Vector3(14,7,.5),m.piedra).get_child(0).collision_layer=129
+		if lado<0:bloque(interior,"Muro",Vector3(0,3.5,-6),Vector3(14,7,.5),m.piedra).get_child(0).collision_layer=129
+		else:
+			for costado in [-1.0,1.0]:bloque(interior,"MuroDeSalida",Vector3(costado*4.45,3.5,6),Vector3(5.1,7,.5),m.piedra).get_child(0).collision_layer=129
+			bloque(interior,"Sobrepuerta",Vector3(0,5.8,6),Vector3(3.8,2.4,.5),m.piedra).get_child(0).collision_layer=129
 	bloque(interior,"Techo",Vector3(0,7,0),Vector3(14,.4,12),m.piedra).get_child(0).collision_layer=129
 	bloque(interior,"BancoDeForja",Vector3(0,.65,-3),Vector3(4,1.3,1.6),m.oscura)
 	bloque(interior,"Yunque",Vector3(0,1.6,-3),Vector3(1.7,.6,.65),m.piedra)
 	bloque(interior,"Horno",Vector3(-4,1.2,-4),Vector3(2,2.4,2),m.arcilla)
 	var luz:=OmniLight3D.new();luz.position=Vector3(0,5,-1);luz.omni_range=17;luz.light_energy=2;luz.light_color=Color("ffe2b3");interior.add_child(luz)
+	_puerta_interior(interior,m)
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").espacio(ciudad,m)
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").taller(interior,m)
 	return {"materiales":m,"interior":interior,"coliseo":coliseo}
+
+static func _puerta_interior(interior: Node3D,m: Dictionary) -> void:
+	for lado in [-1.0,1.0]:bloque(interior,"MarcoPuerta",Vector3(lado*1.8,2.2,5.65),Vector3(.35,4.4,.5),m.clara)
+	bloque(interior,"DintelPuerta",Vector3(0,4.5,5.65),Vector3(4,.35,.5),m.clara)
+	bloque(interior,"PuertaSalida",Vector3(0,2.1,5.8),Vector3(3.25,4.2,.18),m.oscura)
+	for y in [1.0,3.1]:bloque(interior,"RefuerzoPuerta",Vector3(0,y,5.66),Vector3(3.15,.12,.08),m.brillo,false)
+	bloque(interior,"TiradorPuerta",Vector3(.8,1.8,5.55),Vector3(.10,.35,.15),m.brillo,false)
+	rotulo(interior,"Salida · E",Vector3(0,4.95,5.5))
