@@ -25,7 +25,7 @@ func _ready() -> void:
 	rival=Node3D.new();rival.name="ElMarcado";rival.position=ajustes.puesto_rival;rival.add_to_group("personajes_con_nombre");recinto.add_child(rival)
 	figura=ajustes.modelo_marcado.instantiate() if ajustes.modelo_marcado!=null else preload("res://mundo/kharzun/cueva/figura_provisional.gd").new()
 	figura.name="Modelo";rival.add_child(figura);figura.look_at(recinto.to_global(Vector3(16,0,9)))
-	figura.set_meta("encuadre_combate",{"centro":recinto.to_global(ajustes.centro_combate),"camara":Vector3(0,5.7,10),"mira":Vector3(0,.8,0)})
+	figura.set_meta("encuadre_combate",{"centro":recinto.to_global(ajustes.centro_combate),"camara":ajustes.camara_combate,"mira":ajustes.mira_combate})
 	zona=_zona(rival,"Acercarse a la presencia",2.0);zona.usado.connect(_encontrar)
 	ciudad.estado.cambiado.connect(_actualizar);_actualizar()
 func _registrar_ambiente() -> void:
@@ -74,6 +74,11 @@ func abrir_encuentro(actor: Jugador) -> bool:
 	Interfaz.combate.terminado.connect(_cerrar_encuentro,CONNECT_ONE_SHOT)
 	Interfaz.combate.iniciar(actor.modelo,figura,"El Marcado",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true})
 	var arena: ArenaDeCombate=Interfaz.combate.arena
+	# El copiador general omite luces locales. Este recinto conserva las suyas en el duelo.
+	var contexto:=arena.crear_contexto()
+	for foco: Node in recinto.get_children():
+		if foco is OmniLight3D:
+			var copia:=foco.duplicate() as OmniLight3D;contexto.add_child(copia);copia.global_transform=foco.global_transform
 	if is_instance_valid(arena.companero_domador):arena.companero_domador.queue_free();arena.companero_domador=null
 	_actualizar();return true
 func _cerrar_encuentro(victoria: bool) -> void:

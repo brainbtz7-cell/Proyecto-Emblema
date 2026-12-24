@@ -65,7 +65,7 @@ func construir() -> void:
 func _material(color: Color) -> ShaderMaterial:
 	var m:=ShaderMaterial.new();m.shader=preload("res://mundo/kharzun/cueva/roca_sumergida.gdshader");m.set_shader_parameter("tono",color);return m
 func _malla(padre: Node3D,nombre: String,malla: ArrayMesh,material: Material,capa: int) -> void:
-	var vista:=MeshInstance3D.new();vista.name=nombre;vista.mesh=malla;vista.material_override=material;padre.add_child(vista)
+	var vista:=MeshInstance3D.new();vista.name=nombre;vista.mesh=malla;vista.material_override=material;vista.set_meta("conservar_en_combate",capa==129);padre.add_child(vista)
 	var cuerpo:=StaticBody3D.new();cuerpo.collision_layer=capa;var forma:=CollisionShape3D.new();forma.shape=malla.create_trimesh_shape();forma.shape.backface_collision=capa==129;cuerpo.add_child(forma);vista.add_child(cuerpo)
 func datos_minimapa(p: Vector3,giro: float,paso: String) -> Dictionary:
 	var local:=to_local(p);var objetivo:=Vector2(ajustes.puesto_rival.x,ajustes.puesto_rival.z)

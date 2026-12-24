@@ -463,7 +463,7 @@ func _acomodar_cartel_bajo_experiencia() -> void:
 
 func _actualizar_experiencia() -> void:
 	var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
-	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or tablon.visible or inventario.visible or comercio.visible or dialogo.visible)
+	_panel_experiencia.visible = jugador != null and not (_en_menu_principal or mapa_abierto or _pausa.visible or tablon.visible or inventario.visible or comercio.visible or dialogo.visible or (en_secuencia and not combate.visible))
 	if jugador == null:
 		return
 	var progreso: ProgresoJugador = jugador.progreso

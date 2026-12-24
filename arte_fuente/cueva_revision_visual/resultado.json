@@ -1,0 +1,166 @@
+{
+  "base": "d940353",
+  "autorizacion": "Revisión gráfica, debugger y capturas en copia aislada, solicitados por el creador.",
+  "principal": "a6a5373; sin cambios",
+  "revisiones": [
+    {
+      "nombre": "visual_v1",
+      "controles": 53,
+      "fallos": 0,
+      "capturas_originales": 12,
+      "log_sha256": "1a7f2a2b4232118e9e1f1bb87c50a4460ebf7fcd4b4f4fbd1f4a9884238e2311",
+      "motor": "Vulkan Forward+ · AMD Radeon RX 580"
+    },
+    {
+      "nombre": "visual_v2",
+      "controles": 28,
+      "fallos": 0,
+      "capturas_originales": 8,
+      "log_sha256": "645ad3c6f342d8e862504e071a832f1e4b3de864fda9a5c9e5f7550f8e0c24f1",
+      "motor": "Vulkan Forward+ · AMD Radeon RX 580"
+    }
+  ],
+  "controles_graficos": 81,
+  "controles_ligeros_tras_correcciones": 35,
+  "ligeras": [
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\salvacion_tras_visual.log",
+      "controles": 29,
+      "fallos": 0,
+      "marcador": "SALVACION_FINAL controles=29 fallos=0",
+      "sha256": "8c907622fea743e525daac39aa166a86b637083204cc1fc73a89c2a656ea6980"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\cierre_tras_visual.log",
+      "controles": 6,
+      "fallos": 0,
+      "marcador": "CIERRE_UI_FINAL: 6 comprobaciones; 0 fallos",
+      "sha256": "8a4d4bd62af4e0de932859413ea262f41ffac14e7a9efbddb44f75dfc7b0fa83"
+    }
+  ],
+  "galeria": [
+    {
+      "archivo": "01_acceso_desde_kharzun.png",
+      "revision": "visual_v1",
+      "titulo": "Acceso desde Kharzun",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "e86e9e6364e398535e4b51c1ac7885aad43a0b243cc00abe41bf5a90c90d9188"
+    },
+    {
+      "archivo": "02_vestibulo_camara_de_juego.png",
+      "revision": "visual_v1",
+      "titulo": "Vestíbulo",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "3de6418d4cd8cb0c69e642d7c0d1454b1cbc73102058e6ac2d6d0a45e46abd49"
+    },
+    {
+      "archivo": "04_pasaje_1.png",
+      "revision": "visual_v1",
+      "titulo": "Pasaje",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "baaf791de8001d30734fde0443270a669df0ef3bd5f7e8c239076f6f5543dc79"
+    },
+    {
+      "archivo": "06_pasaje_3.png",
+      "revision": "visual_v1",
+      "titulo": "Llegada a la cámara",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "b06bc5321c6c7e29cf2652075469af5cb86c7ad53af377d4dde53a5dd25abb0a"
+    },
+    {
+      "archivo": "07_camara_del_marcado.png",
+      "revision": "visual_v2",
+      "titulo": "Cámara del encuentro",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "36fcafed0435b8cd77dada81fd04538930fe898ff648adc2f048700d284a0c6e"
+    },
+    {
+      "archivo": "08_dialogo_del_marcado.png",
+      "revision": "visual_v2",
+      "titulo": "Primer encuentro",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "aeaa0212232afbbc52403e2bc25707c13b4715da8203e7be898e243089192b5f"
+    },
+    {
+      "archivo": "09_combate_ronda_1.png",
+      "revision": "visual_v2",
+      "titulo": "Primera ronda",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "287bb1d63d4988a6a87127ac1689e0907d9ac70c3f82264cb27240db3404f244"
+    },
+    {
+      "archivo": "10_combate_ronda_2.png",
+      "revision": "visual_v2",
+      "titulo": "Segunda ronda",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "556e612e8dc53ba200f79750775faf171da71be4345997851afff705c92aa883"
+    },
+    {
+      "archivo": "11_combate_ronda_3.png",
+      "revision": "visual_v2",
+      "titulo": "Tercera ronda",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "c873b87e9b4ebfc00f51f7631d465b79cb77fc5264c1df44ded3c09abb10e22a"
+    },
+    {
+      "archivo": "12_marca_comienza_a_brillar.png",
+      "revision": "visual_v2",
+      "titulo": "La Marca comienza a brillar",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "f3eed97ee13414adc9ce9a95dbadd19fe68a9433af4d900ecee654e84385540d"
+    },
+    {
+      "archivo": "13_marca_resplandor.png",
+      "revision": "visual_v2",
+      "titulo": "Salvación por la Marca",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "9eea1ae2fd581d3c506407bcc3aeb1f256314a9e4a14b134612e472e54545f29"
+    },
+    {
+      "archivo": "14_despertar_en_la_posada.png",
+      "revision": "visual_v2",
+      "titulo": "Despertar",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "3b7a98a52f07766960d596dc910b49aed3e1a83b104078e03adfa32cb2154073"
+    }
+  ],
+  "acabado": "Base funcional; pendiente Blender y modelo definitivo de El Marcado.",
+  "ventanas_al_final": "cerradas por sus propias ejecuciones",
+  "creditos": 0
+}

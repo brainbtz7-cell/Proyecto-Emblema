@@ -6,6 +6,9 @@ extends Resource
 @export var llegada := Vector3(-27,.05,14)
 @export var puesto_rival := Vector3(28,0,-3)
 @export var centro_combate := Vector3(22,.05,3)
+## Encuadre propio del recinto: cuerpo completo por encima de la banda de acciones.
+@export var camara_combate := Vector3(0,7.2,12)
+@export var mira_combate := Vector3(0,-.15,0)
 @export var despertar := Vector3(-1.6,-49.95,1.5)
 @export_range(7,14,.5) var altura_techo := 10.0
 @export_range(4,8,.1) var distancia_camara := 6.0
