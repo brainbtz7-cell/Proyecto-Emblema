@@ -36,6 +36,14 @@ La prueba del traslado usa el diálogo y guardado reales con escenas mínimas. N
 
 Prueba nueva: `herramientas/prueba_salida_provisional_kharzun.gd`. Servicio: `mundo/kharzun/salida_de_prueba.gd`. Registros de trabajo en `Codex/Revisiones/IntegracionKharzun/`. Sin cambio a `project.godot`, escenas grandes, perfiles habituales, modelos, créditos o Windows.
 
+## Integración al acceso habitual
+
+Revisión `451576b` incorporada mediante avance directo a `codex/kharzun-principal-20261223`. En esa carpeta se repitieron los 19 controles del traslado y los 31 de Antico: **50 aprobados**, además del arranque sin ventanas. La copia aislada conserva 58 controles de preparación; el total no se presenta como cobertura gráfica.
+
+Base estable `a8111b5` conservada en `codex/respaldo-antes-salida-antico-20261224_024307`. Respaldos, huellas y registros en `C:/Users/Emi/Desktop/Emblema/Codex/Revisiones/SalidaProvisionalAntico_20261224_024307/`. Los archivos existentes de los perfiles principal/aislado conservaron sus huellas y los ausentes siguen ausentes. No se mezclaron perfiles ni se cambió el lanzador; «Proyecto Emblema - Jugar» mantiene el mismo destino.
+
+Marcador de transferencia retirado tras la validación. La entrada canónica a Salbruma sigue pendiente del bloque cueva/salvación/huida; este botón permite probar el Acto 1 entretanto.
+
 ## Fuentes y próximo paso
 
 Maestro v66 §§8.7 y 9.2, Misiones y Escenarios (Origen Klaimyr), [continuidad](KHARZUN_REVISION_DE_CONTINUIDAD.md) y decisiones posteriores del creador. Antico inventa la patrulla, El Marcado prepara la emboscada y la Marca salva al portador; no se invierte ese orden. Tras revisar la planta se construirá la cueva en la copia aislada; la salida temporal solo permite seguir probando el Acto 1 entretanto.

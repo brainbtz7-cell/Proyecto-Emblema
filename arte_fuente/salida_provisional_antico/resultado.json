@@ -1,0 +1,48 @@
+{
+  "revision_codigo": "451576b",
+  "alcance": "Traslado lógico y persistencia reales con destinos mínimos; sin revisión gráfica nueva ni carga del mundo completo.",
+  "ventanas_abiertas": false,
+  "guardados_originales": "existencia y SHA-256 sin cambios",
+  "registros": [
+    {
+      "copia": "aislada",
+      "controles": 19,
+      "fallos": 0,
+      "marcador": "SALIDA_PROVISIONAL_FINAL controles=19 fallos=0",
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\IntegracionKharzun\\salida_provisional_aislada.log",
+      "sha256": "1a0a1341077e4281b8e05861b353e7d0e17a4e829710df7d390947755742ba9f"
+    },
+    {
+      "copia": "aislada",
+      "controles": 31,
+      "fallos": 0,
+      "marcador": "ANTICO_FINAL controles=31 fallos=0",
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\IntegracionKharzun\\antico_salida_provisional.log",
+      "sha256": "9b59eec5306e98234f2b9b1b011eae1c600ce78fd668dd1d845e2bc343309536"
+    },
+    {
+      "copia": "aislada",
+      "controles": 8,
+      "fallos": 0,
+      "marcador": "PRIMERA_VISION_FINAL controles=8 fallos=0",
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\IntegracionKharzun\\vision_salida_provisional.log",
+      "sha256": "2bdeaff375daf1630fc771ed150ffc6a3c89880aa49f7a65513b0c0a3d35e81a"
+    },
+    {
+      "copia": "principal",
+      "controles": 19,
+      "fallos": 0,
+      "marcador": "SALIDA_PROVISIONAL_FINAL controles=19 fallos=0",
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SalidaProvisionalAntico_20261224_024307\\salida_principal.log",
+      "sha256": "1a0a1341077e4281b8e05861b353e7d0e17a4e829710df7d390947755742ba9f"
+    },
+    {
+      "copia": "principal",
+      "controles": 31,
+      "fallos": 0,
+      "marcador": "ANTICO_FINAL controles=31 fallos=0",
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SalidaProvisionalAntico_20261224_024307\\antico_principal.log",
+      "sha256": "9b59eec5306e98234f2b9b1b011eae1c600ce78fd668dd1d845e2bc343309536"
+    }
+  ]
+}
