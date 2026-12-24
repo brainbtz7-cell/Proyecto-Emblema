@@ -1,5 +1,7 @@
 # Entrada después de la visión
 
+> Actualización posterior: [Kharzun ya está integrado en el juego principal](KHARZUN_EN_JUEGO_PRINCIPAL.md). Nueva partida entra al prólogo desde el acceso habitual; las referencias de este registro a una copia exclusivamente aislada o a entrada nueva directa a Salbruma describen el estado anterior.
+
 Reparación acotada sobre la versión habitual `a0edef3`, solicitada por el creador al informar que «Proyecto Emblema - Jugar» no arrancaba después de la visión. No incorpora Kharzun ni cambia la partida, selección de clases, misiones, terreno o modelos del juego habitual.
 
 ## Hallazgo y reparación

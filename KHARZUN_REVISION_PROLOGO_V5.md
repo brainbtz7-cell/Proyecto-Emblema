@@ -1,5 +1,7 @@
 # Revisión gráfica del prólogo · V5
 
+> Actualización posterior: [Kharzun ya está integrado en el juego principal](KHARZUN_EN_JUEGO_PRINCIPAL.md). Nueva partida entra al prólogo desde el acceso habitual; las referencias de este registro a una copia exclusivamente aislada o a entrada nueva directa a Salbruma describen el estado anterior.
+
 El creador autorizó expresamente abrir la revisión 3D aislada y pidió capturas. También informó que «Proyecto Emblema - Jugar» no entraba después de la visión, y confirmó ese acceso al consultarlo. Trabajo sobre `8937617`, sin unir Kharzun al juego habitual ni modificar su partida.
 
 ## Resultado de la revisión

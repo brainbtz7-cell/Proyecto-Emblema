@@ -1,0 +1,25 @@
+{
+  "base_principal": "a4c9635",
+  "revision_integrada": "0252b3d",
+  "rama_principal": "codex/kharzun-principal-20261223",
+  "integracion_aislada": {
+    "controles": 19,
+    "fallos": 0
+  },
+  "integracion_principal": {
+    "controles": 19,
+    "fallos": 0
+  },
+  "reglas_principal": {
+    "controles": 30,
+    "fallos": 0
+  },
+  "antico_principal": {
+    "controles": 31,
+    "fallos": 0
+  },
+  "controles_principal": 80,
+  "ventanas_abiertas": false,
+  "importacion_global": false,
+  "guardados_originales_modificados": false
+}

@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INTEGRACION_KHARZUN: selección real de clase y subclase disponible = true
+INTEGRACION_KHARZUN: nueva partida elige Kharzun sin alterar el acceso = true
+INTEGRACION_KHARZUN: precarga real dirigida al prólogo, sin doble ni destino de prueba = true
+INTEGRACION_KHARZUN: ilustración de la visión disponible sin importación global = true
+INTEGRACION_KHARZUN: visión desemboca en habitación jugable con apoyo físico = true
+INTEGRACION_KHARZUN: identidad y cierre de visión persistidos = true
+INTEGRACION_KHARZUN: Domador seleccionado entra en nivel uno = true
+INTEGRACION_KHARZUN: combate real de N1 no equipa Rastreo = true
+INTEGRACION_KHARZUN: nado corregido y guía local conectados = true
+INTEGRACION_KHARZUN: puerta, peces y superficie incluidos en la escena principal = true
+INTEGRACION_KHARZUN: rivales N1 y veterano condicionado = true
+INTEGRACION_KHARZUN: E permite salir de la habitación a las calles de Kharzun = true
+INTEGRACION_KHARZUN: hito del prólogo se confirma mediante guardado real = true
+INTEGRACION_KHARZUN: solicitud de Continuar recupera la partida del prólogo = true
+INTEGRACION_KHARZUN: Continuar conserva escenario e hitos sin repetir la visión = true
+INTEGRACION_KHARZUN: Continuar conserva posición, identidad y nivel = true
+INTEGRACION_KHARZUN: partida anterior se puede leer desde una copia temporal = true
+INTEGRACION_KHARZUN: partidas anteriores mantienen su recorrido, sin forzar el prólogo = true
+INTEGRACION_KHARZUN: lectura conserva el contenido completo de la partida anterior = true
+INTEGRACION_KHARZUN_FINAL controles=19 fallos=0
