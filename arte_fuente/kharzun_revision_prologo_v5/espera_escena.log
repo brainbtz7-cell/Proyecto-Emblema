@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ESPERA_ESCENA: carga queda visible sobre el negro posterior a la visión = true
+ESPERA_ESCENA: destino y espera explícitos = true
+ESPERA_ESCENA: se distingue preparación de entrada real = true
+ESPERA_ESCENA: minimapa triangula contorno cerrado con vértice repetido = true
+ESPERA_ESCENA: minimapa descarta recorte sin área = true
+ESPERA_ESCENA: minimapa descarta puntos inválidos = true
+ESPERA_ESCENA_FINAL controles=6 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

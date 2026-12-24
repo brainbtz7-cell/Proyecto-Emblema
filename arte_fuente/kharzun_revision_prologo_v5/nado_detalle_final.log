@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+APERTURA_VISUAL: captura 20_nado_detalle_0 = true
+APERTURA_VISUAL: captura 21_nado_detalle_1 = true
+APERTURA_VISUAL: captura 22_nado_detalle_2 = true
+APERTURA_VISUAL: captura 23_nado_detalle_3 = true
+APERTURA_VISUAL: nado activo durante las cuatro fases de detalle = true
+APERTURA_VISUAL: reposo recuperado después del detalle = true
+APERTURA_VISUAL: captura 24_superficie_desde_camara_de_juego = true
+CARGA_NADO_VISUAL_FINAL controles=7 fallos=0

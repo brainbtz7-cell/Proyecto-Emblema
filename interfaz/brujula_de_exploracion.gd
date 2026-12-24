@@ -164,6 +164,7 @@ func _dibujar_marco() -> void:
 		draw_string(_fuente, centro + par[1], par[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, DORADO)
 
 func _dibujar_local(datos: Dictionary) -> void:
+	if size.x<=52.0 or float(datos.get("radio",0))<=0:return
 	var origen: Vector2=datos.origen
 	var radio: float=datos.radio
 	var centro:=size*.5;var escala: float=(size.x*.5-24)/radio
@@ -172,7 +173,10 @@ func _dibujar_local(datos: Dictionary) -> void:
 	for casa: Rect2 in datos.get("edificios",[]):
 		var r:=Rect2(centro+(casa.position-origen)*escala,casa.size*escala)
 		var poligono:=PackedVector2Array([r.position,r.position+Vector2(r.size.x,0),r.end,r.position+Vector2(0,r.size.y)])
-		for parte: PackedVector2Array in Geometry2D.intersect_polygons(poligono,circulo):draw_colored_polygon(parte,Color(.46,.36,.24,.5))
+		# El recorte puede devolver vértices coincidentes en los bordes tangentes.
+		# Enviar triángulos validados evita volver a triangular un contorno degenerado en el render.
+		for parte: PackedVector2Array in Geometry2D.intersect_polygons(poligono,circulo):
+			for triangulo: PackedVector2Array in triangulos_validos(parte):draw_primitive(triangulo,PackedColorArray([Color(.46,.36,.24,.5)]),PackedVector2Array())
 	for calle: Array in datos.get("calles",[]):
 		for i in calle.size()-1:
 			var a: Vector2=calle[i]-origen;var b: Vector2=calle[i+1]-origen
@@ -195,3 +199,18 @@ func _dibujar_local(datos: Dictionary) -> void:
 	var giro: float=datos.get("giro",0.0)
 	var frente:=Vector2(-sin(giro),-cos(giro));var lado:=frente.orthogonal()
 	draw_colored_polygon(PackedVector2Array([centro+frente*8,centro-frente*5+lado*4,centro-frente*5-lado*4]),Color("d2f2e7"))
+
+static func triangulos_validos(poligono: PackedVector2Array) -> Array[PackedVector2Array]:
+	var resultado: Array[PackedVector2Array]=[]
+	if poligono.size()<3:return resultado
+	var limpio:=PackedVector2Array()
+	for p in poligono:
+		if not p.is_finite():return resultado
+		if limpio.is_empty() or limpio[-1].distance_squared_to(p)>.000001:limpio.append(p)
+	if limpio.size()>1 and limpio[0].distance_squared_to(limpio[-1])<.000001:limpio.remove_at(limpio.size()-1)
+	if limpio.size()<3:return resultado
+	var indices:=Geometry2D.triangulate_polygon(limpio)
+	for i in range(0,indices.size(),3):
+		var a:=limpio[indices[i]];var b:=limpio[indices[i+1]];var c:=limpio[indices[i+2]]
+		if absf((b-a).cross(c-a))>.000001:resultado.append(PackedVector2Array([a,b,c]))
+	return resultado

@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PRECARGA_LIMPIA: precarga real iniciada = true
+PRECARGA_LIMPIA: repetir la solicitud no duplica el trabajador = true
+PRECARGA_LIMPIA: escena real disponible = true
+PRECARGA_LIMPIA: recogida estable y finalización real = true
+PRECARGA_LIMPIA: trabajador no instancia el mundo = true
+PRECARGA_LIMPIA: cancelar una precarga termina su trabajador sin añadir nodos = true
+PRECARGA_LIMPIA_FINAL controles=6 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

@@ -1,0 +1,18 @@
+{
+	"capturas": [
+		"20_nado_detalle_0.png",
+		"21_nado_detalle_1.png",
+		"22_nado_detalle_2.png",
+		"23_nado_detalle_3.png",
+		"24_superficie_desde_camara_de_juego.png",
+		"25_carga_salbruma_visible.png",
+		"26_salbruma_jugable.png"
+	],
+	"controles": 12,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"carga_salbruma_ms": 74174
+		}
+	]
+}

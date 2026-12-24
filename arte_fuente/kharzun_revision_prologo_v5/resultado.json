@@ -1,0 +1,47 @@
+{
+	"capturas": [
+		"00_primera_vision.png",
+		"01_despertar_completo.png",
+		"02_habitacion_tras_vision.png",
+		"03_minimapa_exterior.png",
+		"04_nado_lateral_a.png",
+		"05_nado_lateral_b.png",
+		"06_retorno_al_apoyo.png",
+		"07_peces_detalle.png",
+		"08_superficie_desde_abajo.png",
+		"09_forja_puerta_interior.png",
+		"10_salida_forja_por_e.png",
+		"12_combate_1.png",
+		"13_combate_2.png",
+		"15_coliseo_desde_acceso.png",
+		"16_gradas_y_veterano.png",
+		"14_combate_3.png"
+	],
+	"controles": 50,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"entrada_tras_vision_ms": 16156
+		},
+		{
+			"cabeza": "(-1.0578, -0.273175, 0.128281)",
+			"nado_inclinacion": -71.9999883432042
+		},
+		{
+			"ataques": 3,
+			"duelo": 0,
+			"victoria": true
+		},
+		{
+			"ataques": 3,
+			"duelo": 1,
+			"victoria": true
+		},
+		{
+			"ataques": 3,
+			"duelo": 2,
+			"victoria": true
+		}
+	],
+	"revision_grafica": true
+}

@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+APERTURA_VISUAL: captura 00_primera_vision = true
+APERTURA_VISUAL: captura 01_despertar_completo = true
+APERTURA_VISUAL: visión entrega control en habitación = true
+APERTURA_VISUAL: protagonista inicia N1 = true
+APERTURA_VISUAL: minimapa interior dirige a puerta = true
+APERTURA_VISUAL: veterano inicialmente ausente = true
+APERTURA_VISUAL: captura 02_habitacion_tras_vision = true
+APERTURA_VISUAL: marcha física: puerta de habitación = true
+APERTURA_VISUAL: salida E a la ciudad = true
+APERTURA_VISUAL: captura 03_minimapa_exterior = true
+APERTURA_VISUAL: esprint activa nado horizontal = true
+APERTURA_VISUAL: captura 04_nado_lateral_a = true
+APERTURA_VISUAL: captura 05_nado_lateral_b = true
+APERTURA_VISUAL: terminar nado recupera apoyo = true
+APERTURA_VISUAL: captura 06_retorno_al_apoyo = true
+APERTURA_VISUAL: captura 07_peces_detalle = true
+APERTURA_VISUAL: captura 08_superficie_desde_abajo = true
+APERTURA_VISUAL: superficie y peces presentes = true
+APERTURA_VISUAL: captura 09_forja_puerta_interior = true
+APERTURA_VISUAL: puerta visible y forja seca = true
+APERTURA_VISUAL: marcha física: forjador = true
+APERTURA_VISUAL: forjador accesible = true
+APERTURA_VISUAL: encargo habilita práctica = true
+APERTURA_VISUAL: marcha física: puerta visible de forja = true
+APERTURA_VISUAL: captura 10_salida_forja_por_e = true
+APERTURA_VISUAL: puerta interior devuelve a calle = true
+APERTURA_VISUAL: interacción exterior y aviso de prueba 0 = true
+APERTURA_VISUAL: duelo en el centro del coliseo 0 = true
+APERTURA_VISUAL: captura 12_combate_1 = true
+APERTURA_VISUAL: victoria y retorno de prueba 0 = true
+APERTURA_VISUAL: posición exterior conservada 0 = true
+APERTURA_VISUAL: veterano sigue ausente tras primera victoria = true
+APERTURA_VISUAL: interacción exterior y aviso de prueba 1 = true
+APERTURA_VISUAL: duelo en el centro del coliseo 1 = true
+APERTURA_VISUAL: captura 13_combate_2 = true
+APERTURA_VISUAL: victoria y retorno de prueba 1 = true
+APERTURA_VISUAL: posición exterior conservada 1 = true
+APERTURA_VISUAL: veterano aparece tras segunda victoria = true
+APERTURA_VISUAL: marcha física: entrega de materiales = true
+APERTURA_VISUAL: forja conserva desbloqueo del veterano = true
+APERTURA_VISUAL: captura 15_coliseo_desde_acceso = true
+APERTURA_VISUAL: marcha física: entrada libre al coliseo = true
+APERTURA_VISUAL: captura 16_gradas_y_veterano = true
+APERTURA_VISUAL: veterano mira hacia puerta = true
+APERTURA_VISUAL: interacción exterior y aviso de prueba 2 = true
+APERTURA_VISUAL: duelo en el centro del coliseo 2 = true
+APERTURA_VISUAL: captura 14_combate_3 = true
+APERTURA_VISUAL: victoria y retorno de prueba 2 = true
+APERTURA_VISUAL: posición exterior conservada 2 = true
+APERTURA_VISUAL: tres pruebas conservan continuidad = true
+PROLOGO_VISUAL_V5_FINAL controles=50 fallos=0

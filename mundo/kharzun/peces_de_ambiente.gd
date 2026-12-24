@@ -3,6 +3,7 @@ extends MultiMeshInstance3D
 var tiempo:=0.0
 var centros: Array[Vector3]=[Vector3(-100,4,-18),Vector3(-45,6,-18),Vector3(10,4,-18),Vector3(36,5,38),Vector3(91,5,21)]
 func _ready() -> void:
+	physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 	name="PecesPequenos";cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var superficie:=SurfaceTool.new();superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var v: Array[Vector3]=[Vector3(0,0,-.26),Vector3(.10,0,0),Vector3(0,.10,0),Vector3(-.10,0,0),Vector3(0,-.08,0),Vector3(0,0,.23),Vector3(.13,0,.34),Vector3(-.13,0,.34)]

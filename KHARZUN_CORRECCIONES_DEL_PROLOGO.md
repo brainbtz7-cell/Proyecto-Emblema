@@ -1,5 +1,7 @@
 # Kharzun · correcciones del prólogo
 
+> Actualización: la revisión visual posterior ya fue autorizada y completada. Ver [resultados V5, capturas y arreglo de arranque](KHARZUN_REVISION_PROLOGO_V5.md). El apartado de revisión pendiente al final conserva el estado previo.
+
 Revisión preparada exclusivamente en `codex/ajustes-companeros-20261217`, sobre `ab5c574`. La carpeta habitual, su partida y su lanzador siguen en `a0edef3`. Sin cambios en `project.godot`, escenas grandes, recursos de terceros, créditos o publicación en GitHub.
 
 ## Comportamiento incorporado
