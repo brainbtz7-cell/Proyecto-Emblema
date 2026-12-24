@@ -20,7 +20,7 @@ extends Resource
 @export_multiline var recordatorio := "Busca el rastro de la patrulla cerca de la cueva prohibida. Recuerda: tendrás que ir solo."
 @export_multiline var objetivo_consejero := "Hablá con Antico, el consejero, en la calzada al noroeste del coliseo."
 @export_multiline var objetivo_patrulla := "Buscá rastros de la patrulla cerca de la cueva prohibida."
-## El acceso todavía no existe: la muestra lo indica sin crear un destino falso.
-@export_multiline var aviso_continuacion := "Continuación todavía no disponible en esta muestra."
+## La cueva sigue pendiente; solo se ofrece el salto de pruebas autorizado.
+@export_multiline var aviso_continuacion := "Cueva pendiente en esta muestra. Para probar Salbruma, hablá otra vez con Antico."
 @export var titulo_encargo := "La patrulla desaparecida"
 @export_multiline var confirmacion := "Encargo de Antico guardado."

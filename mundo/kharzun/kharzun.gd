@@ -3,6 +3,7 @@ extends Node3D
 @export var ajustes: Resource = preload("res://mundo/kharzun/ajustes_kharzun.tres")
 ## Encuentro y textos editables; Antico todavía usa una figura provisional.
 @export var ajustes_antico: Resource = preload("res://mundo/kharzun/ajustes_antico.tres")
+var salida_de_prueba: Node
 var encuentro_antico: Node
 const CONSTRUCCION = preload("res://mundo/kharzun/construccion_kharzun.gd")
 const PUESTO = preload("res://mundo/kharzun/puesto_kharzun.gd")
@@ -58,6 +59,7 @@ func _ready() -> void:
 	_crear_sedimento()
 	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new();ambiente_sumergido.ajustes=ajustes;add_child(ambiente_sumergido)
 	_crear_encuentro_antico()
+	salida_de_prueba=preload("res://mundo/kharzun/salida_de_prueba.gd").new();salida_de_prueba.name="SalidaDePrueba";salida_de_prueba.ciudad=self;add_child(salida_de_prueba)
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")

@@ -1,5 +1,7 @@
 # Kharzun en el juego principal
 
+> Actualización posterior: [plano para revisar y salida temporal autorizada a Salbruma](KHARZUN_CUEVA_Y_SALIDA_PROVISIONAL.md). La cueva sigue sin construir; la opción de pruebas se ofrece al volver a hablar con Antico después de aceptar su encargo. Las referencias inferiores al antiguo límite son antecedentes.
+
 Integración solicitada expresamente por el creador para probar desde el acceso habitual. La carpeta `C:/Users/Emi/Desktop/Emblema/Codex/EmblemaGodot-Revision` está en `codex/kharzun-principal-20261223`; el lanzador y el acceso del escritorio conservan su ubicación y destino. Base de recuperación `a4c9635` en `codex/revision-github-2026-11-22`; bloque integrado y comprobador en `0252b3d`.
 
 ## Cómo probar

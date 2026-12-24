@@ -1,0 +1,101 @@
+{
+  "estado": "Propuesta pendiente de revisión; no construida",
+  "acceso_propuesto_ciudad": [
+    30,
+    0,
+    -53
+  ],
+  "recinto_propuesto_metros": [
+    -32,
+    -18,
+    74,
+    46
+  ],
+  "ambientes": [
+    {
+      "id": "entrada",
+      "centro": [
+        -23,
+        14
+      ],
+      "radio": [
+        8,
+        7
+      ]
+    },
+    {
+      "id": "pasaje",
+      "centro": [
+        -4,
+        6
+      ],
+      "radio": [
+        15,
+        4
+      ]
+    },
+    {
+      "id": "santuario",
+      "centro": [
+        24,
+        2
+      ],
+      "radio": [
+        16,
+        16
+      ]
+    }
+  ],
+  "encuentro_propuesto": {
+    "protagonista": [
+      16,
+      9
+    ],
+    "rival": [
+      28,
+      -3
+    ],
+    "centro": [
+      22,
+      3
+    ]
+  },
+  "aprobado": [
+    "Combate actual de tres rondas y salvación por la Marca",
+    "Huida narrada con viñetas"
+  ],
+  "pendiente": [
+    "Plano de la cueva",
+    "Apariencia de El Marcado",
+    "Diálogos concretos y medio de traslado a Bajíos"
+  ],
+  "patrulla_real": false,
+  "recompensas_adicionales": false,
+  "ruta_tentativa_metros": [
+    [
+      -27,
+      14
+    ],
+    [
+      -22,
+      12
+    ],
+    [
+      -7,
+      6
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      22,
+      3
+    ]
+  ],
+  "criterio_de_acceso": "Extremo norte de la calle X=30, aproximadamente 44 m desde Antico; pendiente de revisión del plano."
+}

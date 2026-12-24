@@ -86,6 +86,25 @@ func guardar() -> bool:
 	return _escribir_partida(nuevos)
 
 
+## Salida optativa de pruebas: conserva el origen pendiente y reutiliza la escritura atómica normal.
+func guardar_salida_provisional_del_origen(datos_jugador: Dictionary) -> bool:
+	var escena:=_escena_jugable()
+	if escena==null or escena.scene_file_path!="res://mundo/kharzun/kharzun.tscn" or datos_jugador.is_empty():return false
+	var estado:=escena.get_node_or_null("ProgresoDelOrigen")
+	if estado==null or estado.origen.paso!="cueva" or not estado.origen.hitos.has("encargo_antico"):return false
+	var destino:="res://mundo/salbruma/salbruma.tscn"
+	var escenarios: Dictionary=_datos.get("escenarios",{}).duplicate(true)
+	# Si ya se escribió el traslado y falló la apertura, reintentar no pisa el personaje de destino.
+	if not origen_kharzun:return escenarios.get(destino,{}).has("Jugador")
+	if escenarios.has(destino):return _informar(false,"Ya existe progreso en Salbruma; no se reemplazará con esta salida de prueba.")
+	var anteriores:=_datos.duplicate(true)
+	var llegada:=datos_jugador.duplicate(true);llegada.erase("posicion")
+	# Sin coordenadas heredadas: Salbruma coloca al personaje en su llegada normal de Bajíos.
+	escenarios[destino]={"Jugador":llegada};_datos["escenarios"]=escenarios;origen_kharzun=false
+	if guardar():return true
+	_datos=anteriores;origen_kharzun=true
+	return false
+
 func _datos_de_inicio() -> Dictionary:
 	return {"nombre":nombre_protagonista,"vision_completada":primera_vision_completada,
 		"clase":clase_inicial,"subclase":subclase_inicial,"origen_kharzun":origen_kharzun}

@@ -27,8 +27,11 @@ func _hablar(actor: Node3D) -> void:
 	en_dialogo=true;ciudad.conversando=true;Interfaz.en_secuencia=true
 	if actor!=null and actor.has_method("encarar"):actor.encarar(puesto.global_position)
 	if ciudad.estado.origen.paso=="cueva":
-		await Interfaz.dialogo.decir(ajustes.nombre,ajustes.recordatorio)
-		_terminar();return
+		if is_instance_valid(ciudad.salida_de_prueba):
+			_terminar();await ciudad.salida_de_prueba.ofrecer(actor)
+		else:
+			await Interfaz.dialogo.decir(ajustes.nombre,ajustes.recordatorio);_terminar()
+		return
 	if not ciudad.estado.origen.hitos.has("marca_reconocida"):
 		for texto: String in ajustes.reconocimiento:
 			await Interfaz.dialogo.decir(ajustes.nombre,texto)

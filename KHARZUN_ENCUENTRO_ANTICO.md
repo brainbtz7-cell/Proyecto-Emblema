@@ -1,5 +1,7 @@
 # Kharzun · encuentro con Antico
 
+> Actualización posterior: [plano para revisar y salida temporal autorizada a Salbruma](KHARZUN_CUEVA_Y_SALIDA_PROVISIONAL.md). La cueva sigue sin construir; la opción de pruebas se ofrece al volver a hablar con Antico después de aceptar su encargo. Las referencias inferiores al antiguo límite son antecedentes.
+
 El creador aprobó continuar con el reconocimiento de la Marca y la misión de la supuesta patrulla. Implementado sobre `0cdc13e`, únicamente en la copia aislada. La versión habitual `a0edef3` y su partida permanecen intactas. No se abrió juego, editor, debugger ni una ventana de captura; no hubo pruebas pesadas, recursos nuevos o créditos.
 
 ## Recorrido jugable

@@ -1,0 +1,56 @@
+extends Node
+## Puente temporal autorizado. No completa la cueva, la salvación ni la huida.
+var ciudad: Node3D
+var crear_preparacion: Callable
+var ocupado:=false
+var _cambiando:=false
+var _preparacion: RefCounted
+var _capa: CanvasLayer
+var _espera: Control
+@export_multiline var aviso:="El resto del prólogo está en preparación. Podés continuar las pruebas desde Bajíos conservando clase, equipo y progreso. La cueva y la huida seguirán pendientes."
+func disponible() -> bool:
+	return is_instance_valid(ciudad) and ciudad.estado.origen.paso=="cueva" and ciudad.estado.origen.hitos.has("encargo_antico")
+func ofrecer(actor: Node3D) -> void:
+	if ocupado or not disponible() or not is_instance_valid(actor) or not actor.has_method("a_diccionario") or Interfaz.ocupada():return
+	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true
+	var respuesta: int=await Interfaz.dialogo.preguntar("Continuar pruebas",ciudad.ajustes_antico.recordatorio+"\n\n"+aviso,["Continuar a Salbruma (prueba)","Seguir en Kharzun"],1)
+	Interfaz.dialogo.cerrar()
+	if respuesta!=0:_liberar();return
+	var datos: Dictionary=actor.a_diccionario()
+	await _viajar(datos)
+func _viajar(datos: Dictionary) -> void:
+	var destino:="res://mundo/salbruma/salbruma.tscn"
+	_preparacion=crear_preparacion.call(destino) if crear_preparacion.is_valid() else preload("res://interfaz/menu/preparacion_de_escena.gd").new(destino)
+	var error: Error=_preparacion.iniciar()
+	_capa=CanvasLayer.new();_capa.name="EsperaSalidaDePrueba";_capa.layer=150;Interfaz.add_child(_capa)
+	_espera=preload("res://interfaz/menu/espera_de_escena.gd").new();_capa.add_child(_espera);await _espera.mostrar("Salbruma")
+	var arbol:=get_tree()
+	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await arbol.process_frame
+		if not is_inside_tree():return
+	var escena: PackedScene=_preparacion.recoger() if error==OK else null
+	if escena==null:_fallar("No se pudo preparar Salbruma. Podés volver a intentarlo.");return
+	if not Guardado.guardar_salida_provisional_del_origen(datos):_fallar(Guardado.ultimo_mensaje);return
+	Interfaz.reiniciar_avisos_de_encargos()
+	_espera.entrando();await arbol.process_frame
+	if not is_inside_tree():return
+	var cierre:=terminar_traslado.bind(_capa)
+	arbol.scene_changed.connect(cierre,CONNECT_ONE_SHOT);_cambiando=true
+	error=arbol.change_scene_to_packed(escena)
+	if error!=OK:
+		_cambiando=false
+		if arbol.scene_changed.is_connected(cierre):arbol.scene_changed.disconnect(cierre)
+		_fallar("El traslado quedó guardado, pero no se pudo abrir la escena. Podés reintentar o usar Continuar.")
+static func terminar_traslado(capa: CanvasLayer) -> void:
+	Interfaz.en_secuencia=false
+	if is_instance_valid(capa):capa.queue_free()
+func _fallar(texto: String) -> void:
+	_liberar();Interfaz.mostrar_aviso_contextual("No se pudo continuar",texto)
+func _liberar() -> void:
+	ocupado=false
+	if is_instance_valid(ciudad):ciudad.conversando=false
+	if is_instance_valid(Interfaz):Interfaz.en_secuencia=false
+	if is_instance_valid(_capa):_capa.queue_free()
+	_capa=null;_espera=null;_preparacion=null
+func _exit_tree() -> void:
+	if not _cambiando and ocupado:_liberar()

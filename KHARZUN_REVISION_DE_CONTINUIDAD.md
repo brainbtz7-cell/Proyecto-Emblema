@@ -1,5 +1,7 @@
 # Kharzun · continuidad y siguiente tramo
 
+> Actualización posterior: [plano para revisar y salida temporal autorizada a Salbruma](KHARZUN_CUEVA_Y_SALIDA_PROVISIONAL.md). La cueva sigue sin construir; la opción de pruebas se ofrece al volver a hablar con Antico después de aceptar su encargo. Las referencias inferiores al antiguo límite son antecedentes.
+
 > Actualización: el bloque de [Antico](KHARZUN_ENCUENTRO_ANTICO.md) ya está implementado y probado sin ventanas en la copia aislada. El acceso a la cueva sigue pendiente; las entradas inferiores conservan el estado y alcance anteriores.
 
 Revisión de código y documentación sobre `7a18174`, en la copia aislada. No se abrió una ventana, no se cargó el mundo 3D y no se modificaron escenas, mecánicas, guardados reales ni el juego habitual.
