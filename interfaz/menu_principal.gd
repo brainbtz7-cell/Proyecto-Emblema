@@ -286,6 +286,8 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 				for boton: Button in anteriores:
 					if is_instance_valid(boton):boton.disabled=anteriores[boton]
 				_cargando_mundo=false;_restaurar_tras_error();_cancelar_borrado();return
+	var espera:=preload("res://interfaz/menu/espera_de_escena.gd").new()
+	add_child(espera);await espera.mostrar("Salbruma")
 	while error==OK and _preparacion.estado()==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		_estado.text="Preparando Salbruma… %d %%"%roundi(_preparacion.progreso()*100)
 		await arbol.process_frame
@@ -293,12 +295,14 @@ func _abrir_salbruma(nueva_aventura := false) -> void:
 	var escena: PackedScene=_preparacion.recoger() if error==OK else null
 	if escena!=null:
 		_estado.text="Entrando a Salbruma…"
+		espera.entrando()
 		await arbol.process_frame
 		if not is_inside_tree():return
 		Interfaz.reiniciar_avisos_de_encargos()
 		error=arbol.change_scene_to_packed(escena)
 	else:error=ERR_CANT_OPEN
 	if error==OK:return
+	espera.queue_free()
 	for boton: Button in anteriores:
 		if is_instance_valid(boton):boton.disabled=anteriores[boton]
 	_cargando_mundo=false
