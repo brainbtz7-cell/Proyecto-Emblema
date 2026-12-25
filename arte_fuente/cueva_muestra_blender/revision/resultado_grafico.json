@@ -1,0 +1,44 @@
+{
+  "capturas": [
+    "01_portada_en_reposo.png",
+    "02_corriente_y_burbujas.png",
+    "03_tres_respiraderos.png",
+    "04_forja_exterior.png",
+    "05_posada_exterior.png",
+    "06_coliseo_exterior.png",
+    "18_coliseo_interior.png",
+    "19_forja_camara_seca.png",
+    "07_camara_del_marcado.png",
+    "20_roca_y_sedimento.png",
+    "08_dialogo_del_marcado.png",
+    "09_combate_ronda_1.png",
+    "10_combate_ronda_2.png",
+    "11_combate_ronda_3.png",
+    "12_marca_comienza_a_brillar.png",
+    "13_marca_resplandor.png",
+    "14_despertar_en_la_posada.png"
+  ],
+  "controles": 46,
+  "fallos": 0,
+  "observaciones": [
+    {
+      "brazo": 6.0,
+      "camara": "acabado Blender",
+      "posicion_local": "(19.2574, 3.816673, 7.652772)"
+    },
+    {
+      "cierre": "posada",
+      "clase": "Guerrero Especialista N1",
+      "duracion_encuentro_ms": 22765,
+      "modelos": "protagonista real, El Marcado provisional",
+      "perfil": "temporal de revisión",
+      "rondas": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "principal_modificado": false,
+  "revision_grafica": true
+}

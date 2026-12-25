@@ -4,6 +4,7 @@ var ajustes: Resource
 var contorno:=PackedVector2Array()
 var plano: Dictionary
 var terreno: Node3D
+var muestra_blender: Node3D
 func _ready() -> void:
 	name="CuevaProhibida";position=ajustes.desplazamiento
 	plano=JSON.parse_string(FileAccess.get_file_as_string("res://arte_diseno/kharzun/cueva_v1/plano.json"))
@@ -62,6 +63,8 @@ func construir() -> void:
 	for p: Vector3 in [Vector3(-28,0,17),Vector3(-15,0,11),Vector3(12,0,-5),Vector3(33,0,12)]:
 		for i in 3:
 			var hoja:=MeshInstance3D.new();var m:=PrismMesh.new();m.size=Vector3(.25,.8+i*.25,.12);hoja.mesh=m;hoja.material_override=verde;hoja.position=p+Vector3(i*.25,.4+i*.12,0);hoja.rotation.z=(i-1)*.2;add_child(hoja)
+	if ajustes.muestra_blender:
+		muestra_blender=preload("res://mundo/kharzun/cueva/muestra_blender.gd").new();muestra_blender.recinto=self;add_child(muestra_blender)
 func _material(color: Color) -> ShaderMaterial:
 	var m:=ShaderMaterial.new();m.shader=preload("res://mundo/kharzun/cueva/roca_sumergida.gdshader");m.set_shader_parameter("tono",color);return m
 func _malla(padre: Node3D,nombre: String,malla: ArrayMesh,material: Material,capa: int) -> void:

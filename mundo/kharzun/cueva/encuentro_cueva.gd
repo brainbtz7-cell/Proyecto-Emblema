@@ -31,6 +31,8 @@ func _ready() -> void:
 func _registrar_ambiente() -> void:
 	var ambiente:=Environment.new();ambiente.background_mode=Environment.BG_COLOR;ambiente.background_color=Color("15110d")
 	ambiente.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;ambiente.ambient_light_color=Color("a38a62");ambiente.ambient_light_energy=.3
+	if ajustes.muestra_blender:
+		ambiente.ambient_light_color=Color("b6af9d");ambiente.ambient_light_energy=.45;ambiente.ssao_enabled=false # Evita oscurecimiento total de superficies en la RX 580.
 	ambiente.fog_enabled=true;ambiente.fog_light_color=ajustes.color_agua;ambiente.fog_density=.017;ambiente.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	recinto.set_meta("ambiente",ambiente)
 	preload("res://mundo/perfil_visual_regional.gd").registrar(recinto,recinto.contiene,ambiente,85.0)

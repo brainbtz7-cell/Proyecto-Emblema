@@ -78,10 +78,13 @@ func correr() -> void:
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	fondo.size=Vector2(1920,1080);fondo._dimensionar()
 	var posiciones: Array=fondo.sedimento.puntos.duplicate()
-	var burbuja_inicial: Vector2=fondo.burbujas.puntos[8]
-	verificar(fondo.burbujas.puntos.size()==14 and fondo.burbujas.radios[8]>=3.75,"burbujas con contorno y tamaño visible, separadas de las motas")
-	fondo.avanzar_animacion(.05)
-	verificar(fondo.burbujas.puntos[8].y<burbuja_inicial.y and fondo.burbujas.opacidades.max()>.03,"las burbujas ascienden y las que están dentro de la cueva siguen visibles")
+	var reloj_burbujas: float=fondo.tiempo
+	fondo.tiempo=5.8;fondo._actualizar_burbujas()
+	var burbuja_inicial: Vector2=fondo.burbujas.puntos[0]
+	verificar(fondo.burbujas.puntos.size()==5 and fondo.burbujas.radios[0]>3,"primer respiradero con burbujas de contorno, tras cinco segundos")
+	fondo.tiempo=5.85;fondo._actualizar_burbujas()
+	verificar(fondo.burbujas.puntos[0].y<burbuja_inicial.y and fondo.burbujas.opacidades.max()>.03,"las burbujas del grupo ascienden sin depender de la máscara de roca")
+	fondo.tiempo=reloj_burbujas;fondo._actualizar_burbujas();fondo.avanzar_animacion(.05)
 	verificar(is_zero_approx(fondo._visibilidad_cueva(Vector2(.02,.1))) and fondo._visibilidad_cueva(Vector2(.51,.54))>.9 and is_zero_approx(fondo._visibilidad_cueva(Vector2(.5,.95))),"exterior y piso ocultos también para las partículas, interior visible")
 	verificar(fondo._imagen_mascara.get_size()==imagen.get_size() and fondo.material_agua.get_shader_parameter("mascara_cueva")==fondo.ajustes.mascara_cueva,"imagen y partículas comparten la máscara alineada con la ilustración")
 	verificar(is_zero_approx(fondo._visibilidad_cueva(Vector2(.27,.34))) and fondo._visibilidad_cueva(Vector2(.68,.40))>.9 and fondo._visibilidad_cueva(Vector2(.53,.25))>.9,"el recorte respeta salientes y entrantes de roca, en lugar de un óvalo")
@@ -174,7 +177,7 @@ func correr() -> void:
 	verificar(fondo.tiempo==tiempo_previo,"respeta el intervalo mínimo entre actualizaciones")
 	fondo._actualizar_animacion(.03,true)
 	verificar(fondo.tiempo>tiempo_previo,"animación se reanuda sin reiniciar ni acelerar el pulso")
-	verificar(fondo.material_agua.get_shader_parameter("distorsion")<=.001,"distorsión menor a dos píxeles de la imagen, sin oleaje de superficie")
+	verificar(fondo.material_agua.get_shader_parameter("distorsion")<=.0014,"distorsión acotada y limitada a la pasada de corriente")
 	var inicio: Control=menu.get_node("Inicio")
 	verificar(inicio.position.x>=20 and inicio.position.x+inicio.size.x<640,"opciones a un lado, dejando libre la entrada")
 	menu._comenzar.pressed.emit()

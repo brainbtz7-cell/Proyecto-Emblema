@@ -1,4 +1,6 @@
 extends Resource
+## Materiales de piedra/arcilla y cantos modelados en Blender, reversibles.
+@export var acabado_definido := true
 ## Huella aprobada a partir del plano V2, comparable con los recintos de Riscabruna.
 @export var recinto := Rect2(-130,-56,260,112)
 ## La distancia de niebla mantiene legibles las fachadas bajo el agua parda.

@@ -1,0 +1,164 @@
+{
+  "controles_graficos": 46,
+  "fallos_graficos": 0,
+  "errores_motor": 0,
+  "principal": "a6a5373",
+  "principal_modificado": false,
+  "perfil": "temporal, separado de ambas partidas habituales",
+  "capturas": [
+    {
+      "archivo": "01_portada_en_reposo.png",
+      "sha256": "d63bf50bdf9549a15d03461d824852752baa2ddc25d598ec471c34a5427f5aeb",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\01_portada_en_reposo.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "02_corriente_y_burbujas.png",
+      "sha256": "0f29e1ed6da8a88d8bfd0e6d7560def39ee699924f6e857be1efe9e82478188b",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\02_corriente_y_burbujas.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "03_tres_respiraderos.png",
+      "sha256": "983a15582b169323eff8034390cc5fa3045e1809cd16068b94cb3934dd44e566",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\03_tres_respiraderos.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "04_forja_exterior.png",
+      "sha256": "62e275fba72492551e37ae014731367406f7cc7cdb5e2b05bdf33054321f5291",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\04_forja_exterior.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "05_posada_exterior.png",
+      "sha256": "a9a370c330c5c8d53b9aaa46c32d9bbbec038290bc73c3613104c5e1a17d5603",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\05_posada_exterior.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "06_coliseo_exterior.png",
+      "sha256": "471e2449663a1c5135d7b9212869d307f6d302983265667efa3e3ed3fe45e108",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\06_coliseo_exterior.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "18_coliseo_interior.png",
+      "sha256": "4173da503f4300d86d60af6d5b855d60431e99c5e9c483c8316385c9007fd8ed",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\18_coliseo_interior.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "19_forja_camara_seca.png",
+      "sha256": "7a66491e966d630f97572519b862eb6a3b33e9fc36fc394a129a39f43690ae06",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\19_forja_camara_seca.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "07_camara_del_marcado.png",
+      "sha256": "cb0114a311a60da7907ad8eeea968e8e41c085056fe2c9f22fee19a2cb81fb2d",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\07_camara_del_marcado.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "20_roca_y_sedimento.png",
+      "sha256": "f7ef2324fd313a190555c98665c50d1de02058884433026630766df2febcef6b",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\20_roca_y_sedimento.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "08_dialogo_del_marcado.png",
+      "sha256": "bfae3eb0ae0d21773b2ef9891aac282dbfe5c3a4094013ad72efaa9a73b82076",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\08_dialogo_del_marcado.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "09_combate_ronda_1.png",
+      "sha256": "92198303308c5f64922b76766ba053f7f6ef59205bc6ec39b5842cf336ff4ede",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\09_combate_ronda_1.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "10_combate_ronda_2.png",
+      "sha256": "8b0d4ef57bd2b4b51e13922cc162e0a7db137a6ee3b16d81fb5c1ae1037cb804",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\10_combate_ronda_2.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "11_combate_ronda_3.png",
+      "sha256": "4819031f32b5c5fc4cd3509c84872059bab45b2c06c32b361cba781224bfb2ea",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\11_combate_ronda_3.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "12_marca_comienza_a_brillar.png",
+      "sha256": "4518d18fb5d0c6b386b18a3adc25fbb6c928ef75827a40115f64bd595865d89c",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\12_marca_comienza_a_brillar.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "13_marca_resplandor.png",
+      "sha256": "1f6f63a0612d6e706849a8d02815a186464a21d7603a75836b491ab1ffe20a4b",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\13_marca_resplandor.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    },
+    {
+      "archivo": "14_despertar_en_la_posada.png",
+      "sha256": "90b911723e0892ae1d386afc970cd7cc81325b6b1a120a0dc4eed9aedf9d4e2d",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\visual_v2\\14_despertar_en_la_posada.png",
+      "camara": "Godot real, 1280 × 720; sin edición posterior"
+    }
+  ],
+  "pruebas_ligeras": [
+    {
+      "prueba": "prueba_portada_y_acabado",
+      "controles": 20,
+      "fallos": 0,
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\prueba_portada_y_acabado_final.log",
+      "sha256": "ad3b9bb9020fd397c4a99ec8e2e965a085692dfd58f438230819c83d9b22270f"
+    },
+    {
+      "prueba": "prueba_menu_cueva",
+      "controles": 82,
+      "fallos": 0,
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\prueba_menu_cueva_final.log",
+      "sha256": "47b0fb0b7d0b6cda054c127eb5681ba9bf5b8878cfdedf335440e619c9608a57"
+    },
+    {
+      "prueba": "prueba_composicion_menu",
+      "controles": 98,
+      "fallos": 0,
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\prueba_composicion_menu_final.log",
+      "sha256": "840a91f80ad7c7254d428a28d396b348ad61073ae64cc5ca84593ad9ed8c8489"
+    },
+    {
+      "prueba": "prueba_cueva_marcado",
+      "controles": 58,
+      "fallos": 0,
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\prueba_cueva_marcado_final.log",
+      "sha256": "c4debcb1cdec3e9bd1c56a6636687e8e8338d8c29067d48770d9a5d59499047c"
+    },
+    {
+      "prueba": "prueba_salvacion_marcado",
+      "controles": 29,
+      "fallos": 0,
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaBlender\\prueba_salvacion_marcado_final.log",
+      "sha256": "21a536f8353429ce9c50fc24cf09ef4d75fb51d5c59d8a55d0929c9e57915bf3"
+    }
+  ],
+  "controles_ligeros": 287,
+  "fuentes": {
+    "arte_fuente/cueva_muestra_blender/Camara_Final_Cueva.blend": {
+      "bytes": 7524418,
+      "sha256": "940c2169136c929aedfffd5e5bd80da6ec479c32424b0f4bebe204ea04a0e506"
+    },
+    "mundo/kharzun/cueva/muestra_blender/camara_final.scn": {
+      "bytes": 11898892,
+      "sha256": "8e331dd9af453d8c23d8619d9bf9576d0f3e15b8939c117f4ef0a38bf5b931da"
+    },
+    "arte_fuente/kharzun_acabado_blender/Bloque_Biselado.blend": {
+      "bytes": 88236,
+      "sha256": "edc51a530aa711ac239b533f97151146f69a4564bb580c6b55d25fd63306ef9e"
+    }
+  }
+}

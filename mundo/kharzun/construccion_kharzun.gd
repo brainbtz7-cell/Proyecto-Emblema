@@ -101,6 +101,7 @@ static func construir(ciudad: Node3D) -> Dictionary:
 	_puerta_interior(interior,m)
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").espacio(ciudad,m)
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").taller(interior,m)
+	if a.acabado_definido:preload("res://mundo/kharzun/acabado_visual.gd").aplicar(ciudad,m)
 	return {"materiales":m,"interior":interior,"coliseo":coliseo}
 
 static func _puerta_interior(interior: Node3D,m: Dictionary) -> void:

@@ -1,5 +1,7 @@
 extends Resource
 ## Recinto del plano aprobado; todas las cifras narrativas son de prueba y editables.
+## Muestra reversible; desactivar conserva el acabado funcional anterior.
+@export var muestra_blender := true
 @export var desplazamiento := Vector3(0,-130,0)
 @export var acceso_ciudad := Vector3(30,0,-53)
 @export var retorno_ciudad := Vector3(30,.05,-50)
