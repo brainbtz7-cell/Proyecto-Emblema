@@ -1,7 +1,7 @@
 extends Resource
 ## Continuación canónica de esta revisión; desactivar sirve solo para comprobar el bloque anterior.
 @export var habilitada := true
-@export var posicion_veterano := Vector3(2.8,-50,2.0)
+@export var posicion_veterano := Vector3(.8,-50,-.3)
 @export var posicion_coliseo := Vector3(64,0,18)
 ## Despedida breve de la habitación, sin cambiar colisiones o movimiento del jugador.
 @export_range(.1,3,.1) var salida_veterano := 1.6

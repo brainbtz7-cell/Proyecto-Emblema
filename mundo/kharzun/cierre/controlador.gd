@@ -38,9 +38,9 @@ func requiere_intervencion() -> bool:return activa() and not _etapa().is_empty()
 func texto_interaccion() -> String:return "Hablar con el Veterano" if _etapa() in ["intro","aviso"] else "Continuar la huida"
 func colocar_veterano() -> void:
 	if not activa() or ciudad.duelos.size()<3:return
-	if _despidiendo:ciudad.duelos[2].show();ciudad.duelos[2].habilitar(false);return
+	if _despidiendo:ciudad.duelos[2].show();ciudad.duelos[2].habilitar(false);ciudad.duelos[2].rotulo.hide();return
 	var v: Node3D=ciudad.duelos[2];var paso: String=ciudad.estado.origen.paso
-	v.titulo="Veterano de Guerra"
+	v.titulo="Veterano de Guerra";v.rotulo.show()
 	var en_cuarto:=_etapa()=="intro" or paso=="posada"
 	v.position=ajustes.posicion_veterano if en_cuarto else ajustes.posicion_coliseo
 	if en_cuarto:
