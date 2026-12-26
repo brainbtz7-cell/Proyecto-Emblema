@@ -1,4 +1,6 @@
 extends Resource
+## Módulos Meshy recibidos, optimizados y reversibles desde el Inspector.
+@export var modulos_recibidos: Resource = preload("res://mundo/kharzun/modulos/ajustes.tres")
 ## Materiales de piedra/arcilla y cantos modelados en Blender, reversibles.
 @export var acabado_definido := true
 ## Huella aprobada a partir del plano V2, comparable con los recintos de Riscabruna.
