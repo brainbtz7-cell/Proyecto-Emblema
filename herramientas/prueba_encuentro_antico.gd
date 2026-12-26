@@ -70,7 +70,7 @@ func correr() -> void:
 	verificar(ciudad.estado.origen.paso=="cueva" and ciudad.estado.origen.hitos.has("encargo_antico"),"aceptar confirma la búsqueda y avanza una sola fase")
 	verificar(not ciudad.confirmar_accion("encargo_antico") and not ciudad.confirmar_accion("marca_reconocida"),"interacciones repetidas no duplican hitos")
 	verificar(root.get_node("Encargos").a_diccionario()==encargos,"misión privada no altera encargos ni entrega premios del pueblo")
-	verificar(ciudad.estado.objetivo().contains("patrulla") and ciudad.estado.objetivo().contains("muestra"),"búsqueda concreta y límite de la muestra explícitos")
+	verificar(ciudad.estado.objetivo().contains("patrulla") and ciudad.estado.objetivo().contains("brújula"),"búsqueda concreta y guía al acceso construido explícitas")
 	verificar(ciudad.encuentro_antico.puesto.zona.disponible and not ciudad.encuentro_antico.puesto.rotulo.text.begins_with("!"),"recordatorio disponible sin símbolo de encargo nuevo")
 	verificar(guardado.cargar(),"recarga real tras aceptar")
 	await scene_changed;ciudad=current_scene;await cuadros()

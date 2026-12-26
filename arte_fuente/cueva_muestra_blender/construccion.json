@@ -1,0 +1,71 @@
+{
+  "blender": "5.2.2 LTS",
+  "fuente": "Camara_Final_Cueva.blend",
+  "semilla": 31983,
+  "inicio_muestra_x": 8.5,
+  "contorno_conservado": true,
+  "piso_visual": 0.009,
+  "mallas": {
+    "Roca_EstratosYBloques": {
+      "vertices": 11153,
+      "triangulos": 19888
+    },
+    "Arena_Lecho": {
+      "vertices": 111,
+      "triangulos": 37
+    },
+    "Alga_CintasMarinas": {
+      "vertices": 792,
+      "triangulos": 704
+    },
+    "ColisionRoca": {
+      "vertices": 952,
+      "triangulos": 1524
+    }
+  },
+  "texturas": {
+    "Arena_color.png": {
+      "sha256": "8ed1f9f0aa5161f8c7e0fd46555d741e986028905d2b2d67d2591390d4bf277d",
+      "resolucion": [
+        1024,
+        1024
+      ]
+    },
+    "Arena_normal.png": {
+      "sha256": "f9187940afb8b4eeca3cef9b9718000324348068e5a8adf67dbdde56b53b1d90",
+      "resolucion": [
+        1024,
+        1024
+      ]
+    },
+    "Arena_orm.png": {
+      "sha256": "5289c7d947ad80447eb835651ff081cf70a594a00ff5c4e40c6e1badf63b84e8",
+      "resolucion": [
+        1024,
+        1024
+      ]
+    },
+    "Roca_color.png": {
+      "sha256": "b515725eecca7a78c46fe8d296c1782eb952cc609547212794b80321323ed6dd",
+      "resolucion": [
+        1024,
+        1024
+      ]
+    },
+    "Roca_normal.png": {
+      "sha256": "2a19cedcede6659851f6a2ba2aad56c0f575af61c407337e1daba28aeb0e625a",
+      "resolucion": [
+        1024,
+        1024
+      ]
+    },
+    "Roca_orm.png": {
+      "sha256": "da2b26a987615739503081713e9a7db3f104a81ad8f3c2e538928e57e8bd3828",
+      "resolucion": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "referencia": "Huella aprobada exportada desde Godot; material y geometría originales."
+}

@@ -1,0 +1,26 @@
+extends Resource
+## Recinto del plano aprobado; todas las cifras narrativas son de prueba y editables.
+## Muestra reversible; desactivar conserva el acabado funcional anterior.
+@export var muestra_blender := true
+@export var desplazamiento := Vector3(0,-130,0)
+@export var acceso_ciudad := Vector3(30,0,-53)
+@export var retorno_ciudad := Vector3(30,.05,-50)
+@export var llegada := Vector3(-27,.05,14)
+@export var puesto_rival := Vector3(28,0,-3)
+@export var centro_combate := Vector3(22,.05,3)
+## Encuadre propio del recinto: cuerpo completo por encima de la banda de acciones.
+@export var camara_combate := Vector3(0,7.2,12)
+@export var mira_combate := Vector3(0,-.15,0)
+@export var despertar := Vector3(-1.6,-49.95,1.5)
+@export_range(7,14,.5) var altura_techo := 10.0
+@export_range(4,8,.1) var distancia_camara := 6.0
+@export_range(-45,-15,1) var inclinacion_camara := -28.0
+@export_range(.2,4,.1) var tiempo_resplandor := 1.8
+@export_range(.2,3,.1) var tiempo_fundido := 1.0
+@export var color_agua := Color("46392a")
+## Sin símbolo nuevo: luminosidad provisional hasta adaptar la Marca aprobada.
+@export var color_resplandor := Color("f0d6a2")
+@export var modelo_marcado: PackedScene
+@export var ficha: FichaRival = preload("res://mundo/kharzun/cueva/marcado_prueba.tres")
+## Frase del Maestro, sin revelar su identidad ancestral ni el acuerdo con Antico.
+@export_multiline var encuentro := "He visto generaciones enteras empuñar la misma espada contra mí. Ninguna aprendió de la anterior."

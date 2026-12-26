@@ -1,0 +1,30 @@
+{
+	"capturas": [
+		"07_camara_del_marcado.png",
+		"08_dialogo_del_marcado.png",
+		"09_combate_ronda_1.png",
+		"10_combate_ronda_2.png",
+		"11_combate_ronda_3.png",
+		"12_marca_comienza_a_brillar.png",
+		"13_marca_resplandor.png",
+		"14_despertar_en_la_posada.png"
+	],
+	"controles": 28,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"cierre": "posada",
+			"clase": "Guerrero Especialista N1",
+			"duracion_encuentro_ms": 16009,
+			"modelos": "protagonista real, El Marcado provisional",
+			"perfil": "temporal de revisión",
+			"rondas": [
+				1,
+				2,
+				3
+			]
+		}
+	],
+	"principal_modificado": false,
+	"revision_grafica": true
+}

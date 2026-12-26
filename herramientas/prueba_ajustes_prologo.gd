@@ -37,7 +37,8 @@ func correr() -> void:
 	estado.aplicar("coliseo");estado.aplicar("segunda_vision")
 	verificar(guia.destino(estado,Vector3.ZERO,false,false,Vector3(33,0,-9)).nombre=="Antico","guía al consejero")
 	estado.aplicar("marca_reconocida");estado.aplicar("encargo_antico")
-	verificar(guia.destino(estado,Vector3.ZERO,false,false,Vector3.ZERO).is_empty(),"no inventa un acceso a la cueva pendiente")
+	verificar(guia.destino(estado,Vector3.ZERO,false,false,Vector3.ZERO).posicion==Vector2(30,-53),"guía al acceso construido de la cueva aprobada")
+	verificar(guia.destino(estado,Vector3.ZERO,false,false,Vector3.ZERO,Vector3(31,0,-52)).posicion==Vector2(31,-52),"la brújula respeta la posición editable de la cueva")
 	var cuerpo:=Node3D.new();root.add_child(cuerpo)
 	var mat:=StandardMaterial3D.new();var materiales:={"clara":mat,"oscura":mat,"brillo":mat}
 	load("res://mundo/kharzun/construccion_kharzun.gd")._puerta_interior(cuerpo,materiales)

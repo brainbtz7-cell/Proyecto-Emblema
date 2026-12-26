@@ -1,0 +1,53 @@
+{
+  "base": "a6a5373",
+  "copia": "aislada",
+  "principal_modificado": false,
+  "ventanas_abiertas": false,
+  "creditos": 0,
+  "total": 174,
+  "limite": "Comprobaciones funcionales sin revisión gráfica ni carga de toda Kharzun. Figura de El Marcado provisional.",
+  "registros": [
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\cueva.log",
+      "marcador": "CUEVA_FINAL controles=58 fallos=0",
+      "controles": 58,
+      "fallos": 0,
+      "sha256": "73ee6c8b9195f809ca0cfae689210f4589d444549172257cfcd4deab31a0b1fd"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\salvacion.log",
+      "marcador": "SALVACION_FINAL controles=29 fallos=0",
+      "controles": 29,
+      "fallos": 0,
+      "sha256": "8c907622fea743e525daac39aa166a86b637083204cc1fc73a89c2a656ea6980"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\antico.log",
+      "marcador": "ANTICO_FINAL controles=31 fallos=0",
+      "controles": 31,
+      "fallos": 0,
+      "sha256": "1abe0656656b4aa7d6003a4c0ce2737e0837514e95b813037bbf7b8b00188484"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\prologo.log",
+      "marcador": "AJUSTES_PROLOGO_FINAL controles=31 fallos=0",
+      "controles": 31,
+      "fallos": 0,
+      "sha256": "773ad77da71049373d1bfc29dccbb31551142044cc47e18563ba379cac994f7f"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\cierre_ui.log",
+      "marcador": "CIERRE_UI_FINAL: 6 comprobaciones; 0 fallos",
+      "controles": 6,
+      "fallos": 0,
+      "sha256": "8a4d4bd62af4e0de932859413ea262f41ffac14e7a9efbddb44f75dfc7b0fa83"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\CuevaMarcado\\salida_prueba.log",
+      "marcador": "SALIDA_PROVISIONAL_FINAL controles=19 fallos=0",
+      "controles": 19,
+      "fallos": 0,
+      "sha256": "1a0a1341077e4281b8e05861b353e7d0e17a4e829710df7d390947755742ba9f"
+    }
+  ]
+}

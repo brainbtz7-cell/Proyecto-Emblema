@@ -346,7 +346,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 		datos.player.hpInitial = _jugador_explorando.pv_actuales
 		_jugador_explorando.configurar_duelo(datos)
 	datos.player["bonos_companero"] = CancionesDelBardo.bonos_en(get_tree())
-	motor = MotorDeCombate.new(reglas, datos)
+	motor = ficha.crear_motor(reglas,datos) if ficha!=null and ficha.has_method("crear_motor") else MotorDeCombate.new(reglas, datos)
 	arena.presentar(protagonista, rival, str(motor.jugador.datos.weapon.id))
 	_actualizar()
 	_animador.poner_vida(_barra_propia, motor.jugador.pv, int(motor.jugador.datos.hpMax), true)
@@ -362,6 +362,7 @@ func _actualizar() -> void:
 	if motor.fase == MotorDeCombate.Fase.VICTORIA:
 		_registrar_victoria()
 		_programar_retorno()
+	if motor.fase==MotorDeCombate.Fase.DERROTA and _premio.get("retorno_automatico_derrota",false):_programar_retorno()
 	var nombres := ["Tu turno", "Turno rival", "Resolviendo", "Victoria", "Derrota"]
 	_titulo.text = nombres[motor.fase]
 	if motor.fase == MotorDeCombate.Fase.JUGADOR and motor._muro_rival_primero:
@@ -369,7 +370,7 @@ func _actualizar() -> void:
 	var limite := int(motor.datos.rules.get("limiteTurnosPropios", 0))
 	if limite > 0: _titulo.text += " · %d/%d" % [motor.jugador.turno, limite]
 	_lugar.text = arena.entorno.nombre
-	_ciclo.visible=motor.encuentro!=null
+	_ciclo.visible=motor.encuentro!=null or motor.has_method("resumen_narrativo")
 	_despejar.visible=motor.encuentro!=null and motor.encuentro.obstaculo
 	_anclaje.visible=motor.puede_retirar_anclaje()
 	_despejar.disabled=_ocupado or not motor.puede_despejar()
@@ -377,6 +378,7 @@ func _actualizar() -> void:
 	if motor.encuentro!=null:
 		_ciclo.text=motor.encuentro.resumen()
 		_actualizar_obstaculo_visual()
+	if motor.has_method("resumen_narrativo"):_ciclo.text=motor.resumen_narrativo()
 	_postura.visible = not motor.jugador.postura_actual.is_empty()
 	_postura.text = str(EstiloDelGuerrero.POSTURAS.get(motor.jugador.postura_actual,{}).get("nombre",""))+" · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion(motor.jugador.postura_actual)
@@ -474,8 +476,8 @@ func _actualizar() -> void:
 		_preparadas_antes[i] = lista
 	if _ficha.visible:
 		_refrescar_ficha()
-	_reintentar.visible = motor.fase == MotorDeCombate.Fase.DERROTA
-	_volver.visible = motor.fase == MotorDeCombate.Fase.DERROTA
+	_reintentar.visible = motor.fase == MotorDeCombate.Fase.DERROTA and not _premio.get("retorno_automatico_derrota",false)
+	_volver.visible = motor.fase == MotorDeCombate.Fase.DERROTA and not _premio.get("retorno_automatico_derrota",false)
 
 func _preparacion_activa(id: String) -> bool:
 	for casilla: int in motor.jugador.preparados:
@@ -814,7 +816,7 @@ func _programar_retorno() -> void:
 	if _usando_legado:
 		if _legado.visible and _legado._victoria:
 			_legado._cerrar()
-	elif motor != null and motor.fase == MotorDeCombate.Fase.VICTORIA:
+	elif motor != null and (motor.fase == MotorDeCombate.Fase.VICTORIA or (motor.fase==MotorDeCombate.Fase.DERROTA and _premio.get("retorno_automatico_derrota",false))):
 		_cerrar()
 
 func _abrir_ficha(propia: bool) -> void:

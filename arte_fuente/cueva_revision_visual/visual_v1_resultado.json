@@ -1,0 +1,64 @@
+{
+	"capturas": [
+		"01_acceso_desde_kharzun.png",
+		"02_vestibulo_camara_de_juego.png",
+		"04_pasaje_1.png",
+		"06_pasaje_3.png",
+		"07_camara_del_marcado.png",
+		"08_dialogo_del_marcado.png",
+		"09_combate_ronda_1.png",
+		"10_combate_ronda_2.png",
+		"11_combate_ronda_3.png",
+		"12_marca_comienza_a_brillar.png",
+		"13_marca_resplandor.png",
+		"14_despertar_en_la_posada.png"
+	],
+	"controles": 53,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"brazo": 6.00000047683716,
+			"camara": "vestíbulo",
+			"posicion_local": "(-28.436, 3.816681, 14.0)"
+		},
+		{
+			"brazo": 6.00000047683716,
+			"camara": "tramo 1",
+			"posicion_local": "(-27.44434, 3.816696, 12.05878)"
+		},
+		{
+			"brazo": 6.00000047683716,
+			"camara": "tramo 2",
+			"posicion_local": "(-12.44772, 3.816681, 6.060134)"
+		},
+		{
+			"brazo": 6.0,
+			"camara": "tramo 3",
+			"posicion_local": "(-2.428821, 3.816673, 5.013702)"
+		},
+		{
+			"brazo": 6.0,
+			"camara": "tramo 4",
+			"posicion_local": "(9.567339, 3.816673, 7.966633)"
+		},
+		{
+			"brazo": 6.0,
+			"camara": "cámara del encuentro",
+			"posicion_local": "(19.2409, 3.816666, 7.66492)"
+		},
+		{
+			"cierre": "posada",
+			"clase": "Guerrero Especialista N1",
+			"duracion_encuentro_ms": 16057,
+			"modelos": "protagonista real, El Marcado provisional",
+			"perfil": "temporal de revisión",
+			"rondas": [
+				1,
+				2,
+				3
+			]
+		}
+	],
+	"principal_modificado": false,
+	"revision_grafica": true
+}

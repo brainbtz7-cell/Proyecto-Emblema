@@ -1,5 +1,7 @@
 # Menú actualizado en el juego principal
 
+> Actualización: este bloque ya está en el juego principal. Ver [integración completa y salida desde la posada](INTEGRACION_CUEVA_Y_KHARZUN_PRINCIPAL.md). Las referencias inferiores a trabajo aislado describen el momento de esa revisión.
+
 Integración solicitada por el creador, limitada a la portada. Origen `ab902a0` de la copia aislada; versión principal previa `a6a5373`, conservada en `codex/respaldo-menu-a6a5373` y con copia externa de los archivos reemplazados.
 
 ## Cambios visibles

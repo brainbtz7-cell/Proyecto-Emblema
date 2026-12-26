@@ -1,5 +1,7 @@
 # Cueva de Antico y salida provisional a Salbruma
 
+> Continuación posterior: el creador aprobó construir el plano. [Cueva y encuentro de tres rondas ya funcionales en copia aislada](CUEVA_MARCADO_V1.md). El juego principal conserva la salida temporal descrita aquí.
+
 ## Decisiones del creador
 
 Antes de construir, revisar el plano de la cueva. Para el encuentro se aprobó el motor de combate actual durante tres rondas, seguido de la derrota narrativa y la salvación por la Marca, sin perder objetos ni EXP; tiempos y cifras editables. La huida de Kharzun se contará mediante viñetas. El medio concreto de traslado sigue abierto.
