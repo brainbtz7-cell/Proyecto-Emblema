@@ -33,3 +33,9 @@ El Marcado mantiene su figura provisional; esta revisión valida su marca y no a
 
 1. Perspectivas coherentes de los personajes que ya tienen diseño aprobado, para que el creador los lleve a Meshy. Partir de las láminas aprobadas, no de los maniquíes de prueba.
 2. Diseños nuevos de Antico, el Veterano de Guerra y los habitantes, revisados antes de preparar sus vistas o generar modelos.
+
+## Incorporación al juego principal
+
+Correcciones trasladadas después de terminar la revisión gráfica y guardar su commit aislado `0cbfd8f`. **58 controles ligeros y arranque aprobados otra vez en el principal**, con perfiles temporales y sin ventanas. Respaldo estable: `codex/respaldo-aliento-visual-3ecc8fc`. Partidas habituales y sus copias, perfil aislado, proyecto y lanzadores idénticos por SHA-256. Mismo acceso «Proyecto Emblema - Jugar»; no hace falta iniciar una partida nueva para ver estas correcciones de la marca.
+
+Manifiesto de 25 archivos, respaldo y registros: `C:/Users/Emi/Desktop/Emblema/Codex/Revisiones/AlientoVisual/integracion`. Sin publicación remota.

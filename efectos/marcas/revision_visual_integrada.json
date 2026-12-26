@@ -1,0 +1,22 @@
+{
+  "base_principal": "3ecc8fc730052acf7dbb708e1283d9ec854cb5c5",
+  "fuente_aislada": "0cbfd8fbcaf73c01cae992f14f0117a490eb96d7",
+  "controles_principal": 58,
+  "pruebas": [
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AlientoVisual\\integracion\\prueba_marcas_aliento.log",
+      "controles": 27,
+      "sha256": "022f11177635ed38e9a4c090d8e95735593c1b7662ae49fe60d8d1ced14e7dac"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AlientoVisual\\integracion\\prueba_salvacion_marcado.log",
+      "controles": 31,
+      "sha256": "4990a6974c5b29172a7d007113dce7b8d9b699ffa5469bb0dfc709ce200047df"
+    }
+  ],
+  "arranque_sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6",
+  "protegidos_identicos": true,
+  "galeria": "res://arte_fuente/revision_aliento/index.html",
+  "graficos_aislados": 131,
+  "ventanas_cerradas": true
+}

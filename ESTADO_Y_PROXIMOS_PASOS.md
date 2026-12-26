@@ -1,5 +1,8 @@
 # Estado del frente Godot
 
+**Aliento revisado visualmente y correcciones incorporadas al principal:** tres trazos por encima del peto, orientación frontal aprobada y sin residuos de la cartela; inversión exacta en El Marcado provisional. Reposo, marcha, carrera, ataque, arena y salvación/despertar comprobados con figuras reales. **131 controles gráficos en la copia aislada y 58 ligeros más arranque en el principal**, sin errores; ocho capturas finales. [Galería y alcance](ALIENTO_REVISION_VISUAL.md). Partidas, perfiles y accesos conservados por SHA-256; base `3ecc8fc` respaldada. Ventanas cerradas. Sigue preparar perspectivas de personajes ya aprobados para Meshy; después diseñar Antico, Veterano y habitantes. Título y trama conservados. Las entradas inferiores que dejan las correcciones aisladas son antecedentes. Sin créditos ni publicación remota.
+
+
 **Revisión visual de Aliento completada en copia aislada:** corregidos peto que ocultaba dos trazos, lectura reflejada del Portavoz y dos residuos de la cartela sobre la piel del Marcado. Tres trazos legibles, misma inversión exacta, pesos conservados y luz que se apaga al despertar. **131 controles gráficos y 58 ligeros, más arranque, correctos**; ocho capturas finales sin editar. [Galería, alcance y límites](ALIENTO_REVISION_VISUAL.md). El Marcado sigue provisional; próximos pasos: perspectivas de diseños aprobados para Meshy, luego diseñar Antico, Veterano y habitantes. Ventanas cerradas. Principal `3ecc8fc` sin editar durante la revisión; correcciones preparadas para el traslado. Sin créditos ni publicación remota.
 
 
