@@ -18,6 +18,6 @@ Cancelar o fallar la carga deja al personaje en la posada. Un fallo al escribir 
 
 ## Validación aislada
 
-153 controles sin ventanas: 45 del recorrido de salvación, recarga real y nueva puerta (incluidos cancelación, salida a Kharzun, errores, archivo y personaje completos); 19 de la salida anterior de Antico; 31 de guía/prólogo/gradas; 58 de geometría y reglas del encuentro. Todos con perfiles temporales, marcador final y cero fallos o errores. El destino del traslado es un alojamiento ligero con el sistema real de recepción de guardado; no se abrió el mundo completo ni una ventana para esta prueba.
+153 controles sin ventanas: 45 del recorrido de salvación, recarga real y nueva puerta (incluidos cancelación, salida a Kharzun, errores, archivo y personaje completos); 19 de la salida anterior de Antico; 31 de guía/prólogo/gradas; 58 de geometría y reglas del encuentro. Todos con perfiles temporales, marcador final y cero fallos o errores. La pasada aprobada usa un destino ligero con el sistema real de recepción de guardado, sin cargar el mundo completo ni abrir ventanas.
 
 La revisión gráfica previa de cueva, Kharzun y portada se conserva en `CUEVA_KHARZUN_Y_PORTADA_ACABADO.md`. El nuevo diálogo de la puerta se comprobó por sus controles reales, sin abrir otra revisión gráfica. Textos del aviso de posada editables en `salida_de_prueba.gd`. Denuncia y huida canónicas siguen pendientes.
