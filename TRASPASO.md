@@ -1,5 +1,8 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Revisión visual de Aliento completada en copia aislada:** corregidos peto que ocultaba dos trazos, lectura reflejada del Portavoz y dos residuos de la cartela sobre la piel del Marcado. Tres trazos legibles, misma inversión exacta, pesos conservados y luz que se apaga al despertar. **131 controles gráficos y 58 ligeros, más arranque, correctos**; ocho capturas finales sin editar. [Galería, alcance y límites](ALIENTO_REVISION_VISUAL.md). El Marcado sigue provisional; próximos pasos: perspectivas de diseños aprobados para Meshy, luego diseñar Antico, Veterano y habitantes. Ventanas cerradas. Principal `3ecc8fc` sin editar durante la revisión; correcciones preparadas para el traslado. Sin créditos ni publicación remota.
+
+
 **Integrado al juego principal por autorización del creador:** Aliento en Portavoz y su inversión exacta en El Marcado provisional, prólogo ampliado con actividades/Veterano/forja/pruebas, viaje en cómic, salvación, denuncia y huida hasta Salbruma N2. Rescate único del Whiskerwolf para Domador; el Uscita especial mantiene el desbloqueo de su ataque coordinado. **165 controles y arranque correctos en el principal**, sin ventanas nuevas. Partidas, respaldos y accesos conservados por SHA-256; mismo acceso «Proyecto Emblema - Jugar». [Cómo probar y respaldo](INTEGRACION_PROLOGO_Y_ALIENTO.md) · [Marca y límites](MARCA_ALIENTO_PERSONAJES.md). Principal local `3ecc8fc`; base estable `d677ed4` conservada. La revisión visual previa del prólogo no incluye las marcas nuevas; título y segunda visión sin cambios. Las entradas inferiores que dejan la ampliación o las marcas pendientes de traslado son antecedentes. Sin publicación remota.
 
 

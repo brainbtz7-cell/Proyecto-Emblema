@@ -1,0 +1,88 @@
+{
+	"capturas": [
+		"01_portavoz_marca_reposo.png",
+		"02_portavoz_marca_caminar.png",
+		"03_portavoz_marca_correr.png",
+		"04_portavoz_marca_ataque.png",
+		"movimiento_Reposo_neutro.png",
+		"movimiento_Walking.png",
+		"movimiento_Running.png",
+		"05_portavoz_cuerpo_completo.png",
+		"06_marcado_marca_invertida.png",
+		"07_marcado_figura_provisional.png",
+		"08_arena_con_ambas_marcas.png",
+		"09_salvacion_inicio.png",
+		"10_salvacion_marca_encendida.png",
+		"11_salvacion_luz_maxima.png",
+		"12_marca_tras_despertar.png"
+	],
+	"checkpoint_preparado": "cueva; no se repitió todo el prólogo",
+	"controles": 131,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"marcas": [
+				{
+					"centro_pantalla": "(640.0, 473.5764)",
+					"diferencia_maxima": 0.392156884074211,
+					"etiqueta": "Portavoz en reposo",
+					"pixeles_con_diferencia": 2004
+				},
+				{
+					"diferencia": 0.305882349610329,
+					"etiqueta": "Portavoz en reposo",
+					"punto": "(637.8348, 451.7481)",
+					"trazo": 1,
+					"uv": "(0.498182, 0.219653)"
+				},
+				{
+					"diferencia": 0.356862738728523,
+					"etiqueta": "Portavoz en reposo",
+					"punto": "(662.4759, 476.0665)",
+					"trazo": 2,
+					"uv": "(0.68, 0.508671)"
+				},
+				{
+					"diferencia": 0.352941170334816,
+					"etiqueta": "Portavoz en reposo",
+					"punto": "(633.3729, 506.4048)",
+					"trazo": 3,
+					"uv": "(0.48, 0.861272)"
+				},
+				{
+					"centro_pantalla": "(640.0, 477.3604)",
+					"diferencia_maxima": 0.380392156541348,
+					"etiqueta": "Marcado",
+					"pixeles_con_diferencia": 3366
+				},
+				{
+					"diferencia": 0.380392156541348,
+					"etiqueta": "Marcado",
+					"punto": "(640.3475, 506.0401)",
+					"trazo": 1,
+					"uv": "(0.498182, 0.219653)"
+				},
+				{
+					"diferencia": 0.380392156541348,
+					"etiqueta": "Marcado",
+					"punto": "(605.4521, 476.5548)",
+					"trazo": 2,
+					"uv": "(0.68, 0.508671)"
+				},
+				{
+					"diferencia": 0.380392156541348,
+					"etiqueta": "Marcado",
+					"punto": "(643.8417, 440.2714)",
+					"trazo": 3,
+					"uv": "(0.48, 0.861272)"
+				}
+			],
+			"maximo_salvacion": 1.6,
+			"modelo_marcado": "provisional",
+			"rondas": 4
+		}
+	],
+	"perfil_temporal": "C:\\Users\\Emi\\AppData\\Local\\Temp\\EmblemaAlientoVisual_15520fe781a1492ab8f74ff84bd8a63d",
+	"principal_modificado": false,
+	"revision_grafica": true
+}

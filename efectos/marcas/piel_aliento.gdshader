@@ -10,8 +10,10 @@ uniform float resplandor : hint_range(0.0, 3.0) = 0.0;
 void fragment() {
  if (UV.x < 0.0 || UV.x > 1.0 || UV.y < 0.0 || UV.y > 1.0) { discard; }
  vec2 coordenada = invertida ? vec2(1.0) - UV : UV;
+ // En esta esquina está el final de la cartela Portavoz, fuera de los tres trazos.
+ if (coordenada.x < 0.24 && coordenada.y < 0.27) { discard; }
  vec3 muestra = texture(lamina, region.xy + coordenada * region.zw).rgb;
- float silueta = smoothstep(0.38, 0.54, muestra.r) * smoothstep(0.08, 0.16, muestra.r - muestra.b);
+ float silueta = smoothstep(0.55, 0.70, muestra.r) * smoothstep(0.08, 0.16, muestra.r - muestra.b);
  if (silueta < 0.04) { discard; }
  ALBEDO = pigmento.rgb;
  ROUGHNESS = 0.86;
