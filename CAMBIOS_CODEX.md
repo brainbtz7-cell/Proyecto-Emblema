@@ -1,5 +1,8 @@
 # Registro local de adaptación
 
+**Arte de Kharzun · propuestas nuevas preparadas para revisar:** Antico (consejero sobrio, no villano evidente) y ocho habitantes: Forjador, Trabajador, Vecino, Posadera propuesta, Guardia, Veterano y dos aspirantes. Tres láminas con anatomía Klaimyr de dos piernas y cola corta en punta, rasgos/volúmenes/ropa por oficio. [Entrega y estado de aprobación](DISENOS_KHARZUN_PERSONAJES_V1.md). Son propuestas, sin modelos 3D ni aprobación automática; sin tocar principal, partidas, canon o créditos Meshy. **Corrección artística vigente de El Marcado:** sus cuatro vistas v2 llevan Aliento invertida en el pecho, quemando el peto desde debajo, sin marca en el cuello; esa adaptación al personaje del juego queda pendiente de su modelo 3D. Próximo paso: revisión de estos diseños, luego vistas individuales para Meshy.
+
+
 **Aliento revisado visualmente y correcciones incorporadas al principal:** tres trazos por encima del peto, orientación frontal aprobada y sin residuos de la cartela; inversión exacta en El Marcado provisional. Reposo, marcha, carrera, ataque, arena y salvación/despertar comprobados con figuras reales. **131 controles gráficos en la copia aislada y 58 ligeros más arranque en el principal**, sin errores; ocho capturas finales. [Galería y alcance](ALIENTO_REVISION_VISUAL.md). Partidas, perfiles y accesos conservados por SHA-256; base `3ecc8fc` respaldada. Ventanas cerradas. Sigue preparar perspectivas de personajes ya aprobados para Meshy; después diseñar Antico, Veterano y habitantes. Título y trama conservados. Las entradas inferiores que dejan las correcciones aisladas son antecedentes. Sin créditos ni publicación remota.
 
 
