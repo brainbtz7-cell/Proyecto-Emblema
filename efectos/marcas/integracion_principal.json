@@ -1,0 +1,31 @@
+{
+  "base": "d677ed465a65a82dde8fd35b1a2ca53f933a5830",
+  "fuente": "bdefd160cdb37c1d9673ca02cf78d501380ba769",
+  "controles": 165,
+  "pruebas": [
+    {
+      "prueba": "prueba_marcas_aliento",
+      "controles": 27,
+      "sha256": "671f15560b265cf6abb0f6087946097716fcbba4042de37392b8d1c1d4e438ee"
+    },
+    {
+      "prueba": "prueba_prologo_ampliado",
+      "controles": 71,
+      "sha256": "e4300dfba3af0e9623706476638496d7d30ed1e80e91f4e7392f1a4171d30415"
+    },
+    {
+      "prueba": "prueba_cierre_kharzun",
+      "controles": 36,
+      "sha256": "286c788b601295d74e0f71a4366404fe713de8826cf8669c0073921196119d9f"
+    },
+    {
+      "prueba": "prueba_salvacion_marcado",
+      "controles": 31,
+      "sha256": "4990a6974c5b29172a7d007113dce7b8d9b699ffa5469bb0dfc709ce200047df"
+    }
+  ],
+  "arranque_sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6",
+  "protegidos_identicos": true,
+  "revision_grafica_nueva": false,
+  "archivos_trasladados": 81
+}

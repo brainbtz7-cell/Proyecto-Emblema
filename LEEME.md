@@ -1,5 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Integrado al juego principal por autorización del creador:** Aliento en Portavoz y su inversión exacta en El Marcado provisional, prólogo ampliado con actividades/Veterano/forja/pruebas, viaje en cómic, salvación, denuncia y huida hasta Salbruma N2. Rescate único del Whiskerwolf para Domador; el Uscita especial mantiene el desbloqueo de su ataque coordinado. **165 controles y arranque correctos en el principal**, sin ventanas nuevas. Partidas, respaldos y accesos conservados por SHA-256; mismo acceso «Proyecto Emblema - Jugar». [Cómo probar y respaldo](INTEGRACION_PROLOGO_Y_ALIENTO.md) · [Marca y límites](MARCA_ALIENTO_PERSONAJES.md). Principal local `3ecc8fc`; base estable `d677ed4` conservada. La revisión visual previa del prólogo no incluye las marcas nuevas; título y segunda visión sin cambios. Las entradas inferiores que dejan la ampliación o las marcas pendientes de traslado son antecedentes. Sin publicación remota.
+
+
 **Aliento aprobado y aplicado en copia aislada:** Portavoz con marca ligada a los pesos de su piel; El Marcado con el mismo glifo invertido 180° sobre el cuello visible de su figura provisional. Resplandor unido a la salvación, sin pulso permanente ni cambiar el título. **27 controles de marcas y 138 del prólogo/cierre/salvación correctos**, sin ventanas. [Aplicación, ajustes y límites](MARCA_ALIENTO_PERSONAJES.md). Preparado para incorporar junto con el prólogo ampliado, viaje en cómic, llegada N2 y rescate único del Whiskerwolf. La revisión gráfica anterior no incluye estas marcas nuevas. Principal todavía `d677ed4`; partidas y accesos intactos.
 
 
