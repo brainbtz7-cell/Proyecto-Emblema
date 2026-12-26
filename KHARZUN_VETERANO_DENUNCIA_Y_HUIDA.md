@@ -59,7 +59,7 @@ Estas láminas fuente **no son capturas del juego ni su disposición final**. An
 
 ## Verificación realizada
 
-**420 controles ligeros aprobados**, ejecutados sin ventanas y con perfiles temporales:
+**360 controles ligeros aprobados**, ejecutados sin ventanas y con perfiles temporales:
 
 | Prueba | Controles |
 | --- | ---: |

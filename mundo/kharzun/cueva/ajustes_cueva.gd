@@ -1,4 +1,6 @@
 extends Resource
+## Módulos Meshy recibidos, optimizados y reversibles desde el Inspector.
+@export var modulos_recibidos: Resource = preload("res://mundo/kharzun/modulos/ajustes.tres")
 ## Recinto del plano aprobado; todas las cifras narrativas son de prueba y editables.
 ## Muestra reversible; desactivar conserva el acabado funcional anterior.
 @export var muestra_blender := true

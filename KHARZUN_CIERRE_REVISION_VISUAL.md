@@ -25,7 +25,7 @@ Se prepararon explícitamente los hitos anteriores a la salvación para inspecci
 
 La primera pasada detectó dos encuadres fallidos; se descartó como resultado final. La segunda terminó con `CIERRE_VISUAL_FINAL controles=42 fallos=0`, sin errores, avisos ni recursos retenidos al cerrar. Los originales de ambas pasadas permanecen fuera del proyecto en `Codex/Revisiones/CierreNarrativo`; la galería usa la segunda pasada para viñetas/llegada y la tercera para las cuatro capturas del Veterano. La tercera comprobó específicamente su retirada sin rótulo y su restauración en el coliseo: `CIERRE_VISUAL_FINAL controles=13 fallos=0`. No volvió a cargar Salbruma.
 
-Después de ajustar las cartelas se aprobaron **63 controles ligeros** de composición/legibilidad a 640×480, 1280×720 y 1920×1080; la continuidad y recuperación se vuelven a verificar con los **35 controles** del cierre. Esos 98 controles son verificaciones enfocadas posteriores, no una repetición íntegra de los 420 del bloque inicial.
+Después de ajustar las cartelas se aprobaron **63 controles ligeros** de composición/legibilidad a 640×480, 1280×720 y 1920×1080; la continuidad y recuperación se vuelven a verificar con los **35 controles** del cierre. Esos 98 controles son verificaciones enfocadas posteriores, no una repetición íntegra de los 360 del bloque inicial.
 
 ## Límites y siguiente paso
 

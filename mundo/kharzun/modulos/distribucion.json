@@ -1,0 +1,94 @@
+{
+  "fachadas": [
+    {
+      "edificio": "Posada",
+      "altura": 9.4,
+      "frente": 8.0
+    },
+    {
+      "edificio": "ForjaExterior",
+      "altura": 6.7,
+      "frente": 8.0
+    }
+  ],
+  "coliseo": {
+    "portico_posicion": [
+      -18.0,
+      0.0,
+      0.0
+    ],
+    "portico_giro": -90,
+    "portico_altura": 7.8,
+    "radio_gradas": 14.7,
+    "escala_gradas": [
+      1.05,
+      0.79,
+      1.05
+    ],
+    "sectores": [
+      0,
+      45,
+      90,
+      135,
+      225,
+      270,
+      315
+    ],
+    "asiento_z": -1.5,
+    "asiento_altura": 3.21884417533875
+  },
+  "cueva": {
+    "paredes": [
+      {
+        "posicion": [
+          -30.5,
+          0,
+          14
+        ],
+        "giro": 90
+      },
+      {
+        "posicion": [
+          -23,
+          0,
+          20.8
+        ],
+        "giro": 0
+      },
+      {
+        "posicion": [
+          -5,
+          0,
+          2.2
+        ],
+        "giro": 0
+      },
+      {
+        "posicion": [
+          -4,
+          0,
+          9.6
+        ],
+        "giro": 0
+      }
+    ],
+    "bovedas": [
+      {
+        "posicion": [
+          -23,
+          4,
+          14
+        ],
+        "giro": 0
+      },
+      {
+        "posicion": [
+          -5,
+          4,
+          6
+        ],
+        "giro": 0
+      }
+    ]
+  }
+}

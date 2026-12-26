@@ -1,0 +1,452 @@
+[
+	{
+		"archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ModulosKharzunRecibidos\\optimizados\\pared_cueva.glb",
+		"bytes": 16997132.0,
+		"caja": [
+			-4.99484395980835,
+			0.00114732410293072,
+			-0.763294041156769,
+			9.99450874328613,
+			6.52275609970093,
+			1.52764928340912
+		],
+		"cortes": [
+			{
+				"altura_fraccion": 0.1,
+				"ocupacion_frontal": ".###########################################################."
+			},
+			{
+				"altura_fraccion": 0.25,
+				"ocupacion_frontal": ".###########################################################."
+			},
+			{
+				"altura_fraccion": 0.45,
+				"ocupacion_frontal": ".###########################################################."
+			},
+			{
+				"altura_fraccion": 0.65,
+				"ocupacion_frontal": ".###########################################################."
+			}
+		],
+		"escena": "res://mundo/kharzun/modulos/preparados/pared_cueva.scn",
+		"fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Pared de cueva.zip",
+		"id": "pared_cueva",
+		"metalico": 0.0,
+		"minimo_godot": [
+			-4.99484395980835,
+			0.00114732410293072,
+			-0.763294041156769
+		],
+		"segundos": 38.1880532000214,
+		"sha256_zip": "c3d3ff9592c78b80b15e04fae3e5dd8601852d01378b71b4b43a6ad8ce0865d3",
+		"tamano_fuente_blender": [
+			1.90250110626221,
+			0.291374981403351,
+			1.24140799045563
+		],
+		"tamano_normalizado_godot": [
+			9.99450922012329,
+			6.52275604580063,
+			1.52764928340912
+		],
+		"texturas": [
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "color"
+			},
+			{
+				"fuente": [
+					2048.0,
+					2048.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "rugosidad"
+			},
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "normal"
+			}
+		],
+		"triangulos_finales": 16000.0,
+		"triangulos_fuente": 1708676.0,
+		"triangulos_nativos": 16000,
+		"triangulos_objetivo": 16000.0
+	},
+	{
+		"archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ModulosKharzunRecibidos\\optimizados\\boveda_cueva.glb",
+		"bytes": 18094012.0,
+		"caja": [
+			-4.99980783462524,
+			0.000277251412626356,
+			-2.55768609046936,
+			10.0021781921387,
+			6.03229904174805,
+			5.11448287963867
+		],
+		"cortes": [
+			{
+				"altura_fraccion": 0.1,
+				"ocupacion_frontal": "..#######...........................................########."
+			},
+			{
+				"altura_fraccion": 0.25,
+				"ocupacion_frontal": ".###############..............................##############."
+			},
+			{
+				"altura_fraccion": 0.45,
+				"ocupacion_frontal": ".#############################.......#######################."
+			},
+			{
+				"altura_fraccion": 0.65,
+				"ocupacion_frontal": "...#######################################################..."
+			}
+		],
+		"escena": "res://mundo/kharzun/modulos/preparados/boveda_cueva.scn",
+		"fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Bóveda de cueva.zip",
+		"id": "boveda_cueva",
+		"metalico": 0.0,
+		"minimo_godot": [
+			-4.99980783462524,
+			0.00027725141262635,
+			-2.55768609046936
+		],
+		"segundos": 35.6780061000027,
+		"sha256_zip": "15649af0219ce18253590b6b6c58e98f4f87336882e64231b7378c0b43719c63",
+		"tamano_fuente_blender": [
+			1.90443897247314,
+			0.973260045051575,
+			1.1492440700531
+		],
+		"tamano_normalizado_godot": [
+			10.0021777153015,
+			6.03229883272434,
+			5.11448264122009
+		],
+		"texturas": [
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "color"
+			},
+			{
+				"fuente": [
+					2048.0,
+					2048.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "rugosidad"
+			},
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "normal"
+			}
+		],
+		"triangulos_finales": 20000.0,
+		"triangulos_fuente": 1599026.0,
+		"triangulos_nativos": 20000,
+		"triangulos_objetivo": 20000.0
+	},
+	{
+		"archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ModulosKharzunRecibidos\\optimizados\\fachada_capital.glb",
+		"bytes": 17730816.0,
+		"caja": [
+			-4.99967336654663,
+			0.000886976020410657,
+			-1.75745952129364,
+			9.99910545349121,
+			9.34230327606201,
+			3.51558828353882
+		],
+		"cortes": [
+			{
+				"altura_fraccion": 0.1,
+				"ocupacion_frontal": ".##################.......................##################."
+			},
+			{
+				"altura_fraccion": 0.25,
+				"ocupacion_frontal": ".##################.......................##################."
+			},
+			{
+				"altura_fraccion": 0.45,
+				"ocupacion_frontal": ".##################.......................##################."
+			},
+			{
+				"altura_fraccion": 0.65,
+				"ocupacion_frontal": ".###########################################################."
+			}
+		],
+		"escena": "res://mundo/kharzun/modulos/preparados/fachada_capital.scn",
+		"fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Fachada de Kharzun.zip",
+		"id": "fachada_capital",
+		"metalico": 0.0,
+		"minimo_godot": [
+			-4.99967336654663,
+			0.00088697602041065,
+			-1.75745952129364
+		],
+		"segundos": 30.8482848000713,
+		"sha256_zip": "00b52702cb2fcdb536fcc61f07bb2c7b1a86f6c89cf1672e9d09344321ad3fd0",
+		"tamano_fuente_blender": [
+			1.90402102470398,
+			0.66952908039093,
+			1.77906799316406
+		],
+		"tamano_normalizado_godot": [
+			9.99910593032837,
+			9.34230321715586,
+			3.51558816432953
+		],
+		"texturas": [
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "color"
+			},
+			{
+				"fuente": [
+					2048.0,
+					2048.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "rugosidad"
+			},
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "normal"
+			}
+		],
+		"triangulos_finales": 24000.0,
+		"triangulos_fuente": 1347844.0,
+		"triangulos_nativos": 24000,
+		"triangulos_objetivo": 24000.0
+	},
+	{
+		"archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ModulosKharzunRecibidos\\optimizados\\portico_coliseo.glb",
+		"bytes": 18375784.0,
+		"caja": [
+			-4.96250200271606,
+			0.000255080027272925,
+			-2.02938628196716,
+			9.92472839355469,
+			9.99919509887695,
+			4.05972671508789
+		],
+		"cortes": [
+			{
+				"altura_fraccion": 0.1,
+				"ocupacion_frontal": ".#################.........................#################."
+			},
+			{
+				"altura_fraccion": 0.25,
+				"ocupacion_frontal": "...###############.........................###############..."
+			},
+			{
+				"altura_fraccion": 0.45,
+				"ocupacion_frontal": "...###############.........................###############..."
+			},
+			{
+				"altura_fraccion": 0.65,
+				"ocupacion_frontal": "...###############.........................###############..."
+			}
+		],
+		"escena": "res://mundo/kharzun/modulos/preparados/portico_coliseo.scn",
+		"fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Entrada al coliseo.zip",
+		"id": "portico_coliseo",
+		"metalico": 0.0,
+		"minimo_godot": [
+			-4.96250200271606,
+			0.00025508002727292,
+			-2.02938628196716
+		],
+		"segundos": 27.7436406000052,
+		"sha256_zip": "b57a2d6cf7f65f20ca140f21c5caa9e01b19f7b6b1b7125ce5deda7cd0a1fe35",
+		"tamano_fuente_blender": [
+			1.88979995250702,
+			0.773270964622498,
+			1.90405893325806
+		],
+		"tamano_normalizado_godot": [
+			9.92472791671753,
+			9.99919464989216,
+			4.05972647666931
+		],
+		"texturas": [
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "color"
+			},
+			{
+				"fuente": [
+					2048.0,
+					2048.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "rugosidad"
+			},
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "normal"
+			}
+		],
+		"triangulos_finales": 24000.0,
+		"triangulos_fuente": 1173672.0,
+		"triangulos_nativos": 24000,
+		"triangulos_objetivo": 24000.0
+	},
+	{
+		"archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ModulosKharzunRecibidos\\optimizados\\gradas_coliseo.glb",
+		"bytes": 18896260.0,
+		"caja": [
+			-5.00127553939819,
+			0.00029398498008959,
+			-1.79341757297516,
+			10.0015106201172,
+			3.23054718971252,
+			3.58726406097412
+		],
+		"cortes": [
+			{
+				"altura_fraccion": 0.1,
+				"ocupacion_frontal": ".###########################################################."
+			},
+			{
+				"altura_fraccion": 0.25,
+				"ocupacion_frontal": ".###########################################################."
+			},
+			{
+				"altura_fraccion": 0.45,
+				"ocupacion_frontal": ".###########################################################."
+			},
+			{
+				"altura_fraccion": 0.65,
+				"ocupacion_frontal": ".###########################################################."
+			}
+		],
+		"escena": "res://mundo/kharzun/modulos/preparados/gradas_coliseo.scn",
+		"fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Gradas Coliseo.zip",
+		"id": "gradas_coliseo",
+		"metalico": 0.0,
+		"minimo_godot": [
+			-5.00127553939819,
+			0.00029398498008958,
+			-1.79341757297516
+		],
+		"segundos": 22.0185249999631,
+		"sha256_zip": "7bfb3615a018df2c9b77a73e111537060604a215b90efa81dd6834fbd8570a76",
+		"tamano_fuente_blender": [
+			1.90342593193054,
+			0.682821035385132,
+			0.614889025688171
+		],
+		"tamano_normalizado_godot": [
+			10.0015106201172,
+			3.23054717484047,
+			3.58726418018341
+		],
+		"texturas": [
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "color"
+			},
+			{
+				"fuente": [
+					2048.0,
+					2048.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "rugosidad"
+			},
+			{
+				"fuente": [
+					4096.0,
+					4096.0
+				],
+				"salida": [
+					2048.0,
+					2048.0
+				],
+				"tipo": "normal"
+			}
+		],
+		"triangulos_finales": 18000.0,
+		"triangulos_fuente": 898182.0,
+		"triangulos_nativos": 18000,
+		"triangulos_objetivo": 18000.0
+	}
+]
