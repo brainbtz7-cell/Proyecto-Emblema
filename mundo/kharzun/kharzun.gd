@@ -139,7 +139,7 @@ func _process(delta: float) -> void:
 			jugador.camara.brazo.collision_mask=129;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_interior
 		else:jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior
 		_actualizar()
-	if sala!=null and jugador.camara.brazo.get_hit_length()<3.5:_recuperar_espacio_de_camara(delta)
+	if (sala!=null and jugador.camara.brazo.get_hit_length()<3.5) or (sala==null and not combatiendo and jugador.camara.brazo.get_hit_length()<minf(ajustes.espacio_minimo_camara_exterior,jugador.camara.distancia*.8)):_recuperar_espacio_de_camara(delta)
 	ambiente_sumergido.actualizar(jugador.position,not seco and not dentro_habitacion and not dentro_cueva)
 	_sedimento.emitting=not seco and not dentro_habitacion and not dentro_cueva
 	_sedimento.position=jugador.position+Vector3.UP*4
@@ -156,14 +156,15 @@ func _recuperar_espacio_de_camara(delta: float) -> void:
 	var mejor_valor:=-INF
 	var inclinacion: float=camara.brazo.rotation.x
 	var espacio:=get_world_3d().direct_space_state
+	var alcance: float=ajustes.distancia_camara_interior if is_instance_valid(_sala_de_camara) else ajustes.distancia_camara_exterior
 	for i in 16:
 		var giro:=TAU*i/16
 		var direccion:=Vector3(sin(giro)*cos(inclinacion),-sin(inclinacion),cos(giro)*cos(inclinacion))
 		var costado:=Vector3(cos(giro),0,-sin(giro))*.25
-		var libre: float=ajustes.distancia_camara_interior
+		var libre: float=alcance
 		for desplazamiento: Vector3 in [Vector3.ZERO,costado,-costado]:
 			var desde:=camara.global_position+desplazamiento
-			var consulta:=PhysicsRayQueryParameters3D.create(desde,desde+direccion*ajustes.distancia_camara_interior,129)
+			var consulta:=PhysicsRayQueryParameters3D.create(desde,desde+direccion*alcance,129)
 			var choque:=espacio.intersect_ray(consulta)
 			if not choque.is_empty():libre=minf(libre,desde.distance_to(choque.position))
 		var valor:=libre-absf(angle_difference(camara.rotation.y,giro))*.12

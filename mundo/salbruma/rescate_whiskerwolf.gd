@@ -86,9 +86,17 @@ func confirmar_victoria() -> bool:
 func _acercarse(jugador: Jugador) -> void:
 	if ocupado or fase!="vencido" or not pendiente(jugador) or Interfaz.ocupada():return
 	actor=jugador;ocupado=true;Interfaz.en_secuencia=true
+	actor.encarar(companero.global_position)
+	var giro_anterior: float=actor.camara.rotation.y;var follaje_anterior: float=actor.camara.ventana_en_el_follaje
+	var hacia: Vector3=companero.global_position-actor.global_position
+	var giro_dialogo:=atan2(hacia.z,-hacia.x)
+	if absf(angle_difference(giro_anterior,giro_dialogo))>PI*.5:giro_dialogo+=PI
+	actor.camara.rotation.y=giro_dialogo;actor.camara.ventana_en_el_follaje=maxf(2.6,follaje_anterior);actor.camara.centrar()
 	await Interfaz.dialogo.decir(Guardado.nombre_protagonista,"Tranquilo. Ya se ha ido. No voy a hacerte daño.")
 	await Interfaz.dialogo.decir("","El Whiskerwolf te observa. Cuando comienzas a alejarte, da unos pasos detrás de ti.")
 	Interfaz.dialogo.cerrar()
+	if absf(angle_difference(actor.camara.rotation.y,giro_dialogo))<.01:actor.camara.rotation.y=giro_anterior
+	actor.camara.ventana_en_el_follaje=follaje_anterior
 	var ok:=confirmar_reclutamiento()
 	ocupado=false;Interfaz.en_secuencia=false;_actualizar()
 	if ok:Interfaz.mostrar_aviso_contextual("Whiskerwolf","Te acompaña. El ataque coordinado aún requiere la cacería del Uscita especial.")

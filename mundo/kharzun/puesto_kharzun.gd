@@ -8,6 +8,7 @@ var velocidad_narrativa := Vector3.ZERO
 var zona: Interactuable
 var rotulo: Label3D
 var figura: Node3D
+var _oculto_por_interfaz:=false
 func _ready() -> void:
 	add_to_group("personajes_con_nombre")
 	var recurso: PackedScene=modelo if modelo!=null else load("res://personajes/modelos/klaimyr/bandido_robusto_jugable.tscn")
@@ -16,8 +17,13 @@ func _ready() -> void:
 	zona=Interactuable.new();zona.name="Interactuable";zona.accion=accion
 	var forma:=CollisionShape3D.new();var esfera:=SphereShape3D.new();esfera.radius=1.4;forma.shape=esfera;forma.position.y=.8;zona.add_child(forma);add_child(zona)
 	zona.usado.connect(func(jugador: Jugador) -> void:usado.emit(jugador))
-	rotulo=Label3D.new();rotulo.text=titulo;rotulo.position.y=2.5;rotulo.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");rotulo.font_size=40;rotulo.pixel_size=.008;rotulo.billboard=BaseMaterial3D.BILLBOARD_ENABLED;add_child(rotulo)
+	rotulo=Label3D.new();rotulo.text=titulo;rotulo.position.y=2.5;rotulo.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");rotulo.font_size=36;rotulo.pixel_size=.005;rotulo.billboard=BaseMaterial3D.BILLBOARD_ENABLED;add_child(rotulo)
 func _process(delta: float) -> void:
+	if Interfaz.dialogo.abierto or Interfaz.en_secuencia:
+		if rotulo.visible:rotulo.hide();_oculto_por_interfaz=true
+	elif _oculto_por_interfaz:rotulo.show();_oculto_por_interfaz=false
+	var camara:=get_viewport().get_camera_3d()
+	if camara!=null:rotulo.scale=Vector3.ONE*clampf(camara.global_position.distance_to(rotulo.global_position)/6.0,.35,1.0)
 	if figura.has_method("animar"):figura.animar(delta,velocidad_narrativa,5.5,true,velocidad_narrativa.normalized() if velocidad_narrativa.length_squared()>.001 else Vector3.BACK)
 func habilitar(valor: bool) -> void:
 	zona.disponible=valor;rotulo.text=("! " if valor else "")+titulo

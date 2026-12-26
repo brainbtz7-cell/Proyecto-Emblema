@@ -37,7 +37,7 @@
         ],
         "foco": [
           0.5,
-          0.5
+          0.14
         ]
       },
       {
@@ -185,7 +185,7 @@
         ],
         "foco": [
           0.5,
-          0.5
+          0.6
         ]
       }
     ],
@@ -195,10 +195,10 @@
         "habla": "{nombre}",
         "texto": "Ese lugar…",
         "rect": [
-          624,
-          470,
-          952,
-          158
+          620,
+          310,
+          960,
+          120
         ]
       },
       {
@@ -206,10 +206,10 @@
         "habla": "{nombre}",
         "texto": "Es la cueva que vi mientras dormía.",
         "rect": [
-          624,
-          820,
-          952,
-          158
+          620,
+          660,
+          960,
+          120
         ]
       },
       {
@@ -218,10 +218,11 @@
         "texto": "Antico dijo que la patrulla había venido hasta aquí.",
         "rect": [
           24,
-          1220,
-          1552,
-          158
-        ]
+          1010,
+          660,
+          180
+        ],
+        "tamano_maximo": 20
       }
     ],
     "bordes": [

@@ -40,6 +40,11 @@ func _mostrar_equipo() -> void:
 	if primero:return
 	var factor:=minf(1.0,minf(2.4/maxf(.01,limites.size.x),.75/maxf(.01,limites.size.z)))
 	soporte.scale=Vector3.ONE*factor;soporte.position=-limites.get_center()*factor+Vector3.UP*(.86+limites.size.y*factor*.5)
+	if id=="whip":
+		for radio: float in [.18,.25]:
+			var cuerda:=MeshInstance3D.new();cuerda.name="CuerdaRecogida";var anillo:=TorusMesh.new();anillo.inner_radius=radio-.015;anillo.outer_radius=radio+.015;anillo.rings=24;anillo.ring_segments=8;cuerda.mesh=anillo
+			var cuero:=StandardMaterial3D.new();cuero.albedo_color=Color("382519");cuero.roughness=.88;cuerda.material_override=cuero;cuerda.position=Vector3(.4,.86,0);banco.add_child(cuerda)
+
 func activa() -> bool:return ajustes!=null and ajustes.habilitada
 func _objeto(titulo: String,p: Vector3,tamano: Vector3,color: Color,accion: Callable) -> Node3D:
 	var objeto:=Node3D.new();objeto.name=titulo.validate_node_name();objeto.position=p;ciudad.add_child(objeto)
@@ -75,15 +80,19 @@ func usar_veterano() -> bool:
 	if ciudad.estado.origen.paso=="segunda_vision" and not ciudad.estado.origen.hitos.has("reconocimiento"):reconocer();return true
 	if not _exterior():return false
 	_conversar_veterano();return true
-func _iniciar() -> bool:
+func _iniciar(interlocutor: Node3D=null) -> bool:
 	if ocupado or ciudad.combatiendo or Interfaz.ocupada():return false
-	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true;return true
+	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true
+	if is_instance_valid(interlocutor):
+		ciudad.jugador.encarar(interlocutor.global_position)
+		if interlocutor.has_method("mirar_hacia"):interlocutor.mirar_hacia(ciudad.jugador.global_position)
+	return true
 func _fin() -> void:
 	Interfaz.dialogo.cerrar();ocupado=false;ciudad.conversando=false;Interfaz.en_secuencia=false;actualizar();ciudad._actualizar()
 func _decir(nombre: String,texto: String) -> void:
 	await Interfaz.dialogo.decir(nombre,texto.replace("{nombre}",Guardado.nombre_protagonista))
 func _conversar_veterano() -> void:
-	if not _iniciar():return
+	if not _iniciar(ciudad.duelos[2]):return
 	if motivacion.is_empty():
 		var opciones: Array[String]=["Quiero servir a mi pueblo.","Quiero demostrar que estoy preparado.","Todavía estoy intentando entenderlo."]
 		var elegida: int=await Interfaz.dialogo.preguntar("Veterano de Guerra","Antes de entrar en la forja, dime: ¿qué esperas de este día?",opciones,2)
@@ -93,15 +102,15 @@ func _conversar_veterano() -> void:
 	await _decir("Veterano de Guerra","Hoy veremos cómo luchas. Pero recuerda que la gente de estas calles es la razón por la que lo haces. Camina conmigo hasta el taller; te esperaré si te detienes.")
 	_fin()
 func _vecino(_actor: Jugador) -> void:
-	if not _iniciar():return
+	if not _iniciar(vecino):return
 	await _decir("Vecino de la posada","Bien hecho, {nombre}. Te vi entrar al coliseo. Que sepas luchar no significa que debas resolverlo todo a golpes." if ciudad.estado.origen.paso=="segunda_vision" else "¡{nombre}! Hoy es tu prueba, ¿verdad? Mucha suerte. El trabajador de la forja anda buscando una mano con las herramientas.")
 	_fin()
 func _trabajador(_actor: Jugador) -> void:
-	if not _iniciar():return
+	if not _iniciar(trabajador):return
 	await _decir("Trabajador del taller","Gracias. El forjador ya tiene lo necesario para revisar tu equipo." if ciudad.estado.origen.hitos.has("ayuda_taller") else "¿Puedes asegurar esa caja de herramientas junto a mí? Con el cierre bien sujeto podremos llevarla al banco de preparación.")
 	_fin()
 func _guardia(_actor: Jugador) -> void:
-	if not _iniciar():return
+	if not _iniciar(guardia):return
 	await _decir("Guardia del distrito","Hay una orden de búsqueda. No puedo comentarte más." if ciudad.estado.origen.paso in ["posada","huida"] else "Hoy se celebran las pruebas en el coliseo. Los aspirantes te hablarán fuera, pero combatiréis dentro de la arena.")
 	_fin()
 func _ayudar(_actor: Jugador) -> void:
@@ -115,7 +124,7 @@ func _preparar(_actor: Jugador) -> void:
 	await _decir("Forjador","Revisamos %s sobre el banco: sujeciones firmes, empuñadura y equilibrio. Prueba el movimiento despacio. No buscamos fuerza; buscamos que nada ceda. Ahora sí: los dos aspirantes te esperan."%arma)
 	ciudad.confirmar_accion("equipo_preparado");_fin()
 func hablar_forjador() -> void:
-	if not _iniciar():return
+	if not _iniciar(ciudad.forjador):return
 	var h: Dictionary=ciudad.estado.origen.hitos
 	if not h.has("encargo_forja"):
 		await _decir("Forjador","Primero prepararemos tu equipo de práctica. Ayuda al trabajador con la caja junto a la entrada y vuelve a este banco. Después, los dos aspirantes te entregarán los materiales para terminarlo.")

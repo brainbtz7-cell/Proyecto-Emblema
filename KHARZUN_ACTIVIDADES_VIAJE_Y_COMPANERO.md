@@ -1,5 +1,8 @@
 # Kharzun · actividades, viaje y compañero
 
+> Revisión gráfica posterior autorizada, completada: [capturas, correcciones y comprobaciones](KHARZUN_PROLOGO_AMPLIADO_REVISION_VISUAL.md). Las referencias a revisión visual pendiente más abajo corresponden al estado anterior a esa pasada.
+
+
 Esta ampliación está implementada **solo en la copia aislada**. La versión habitual continúa en `d677ed4`. Para probarla, usar `C:/Users/Emi/Desktop/Emblema/Probar_Kharzun_Aislado.cmd`. Nueva partida permite revisar todo; Continuar conserva los hitos que ya existan. No se borró ni se reemplazó el perfil habitual o el perfil jugable aislado.
 
 ## Recorrido implementado
