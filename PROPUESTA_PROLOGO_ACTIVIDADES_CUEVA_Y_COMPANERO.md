@@ -96,9 +96,9 @@ La patrulla sigue siendo inventada: **no se añaden cadáveres, insignias, equip
 
 ## 8. El Marcado: hacer comprensible la trampa
 
-Se conserva la primera frase existente y se desarrolla un intercambio breve, sobrio y controlado. La cartela al jugador puede decir «Desconocido» o «Figura en la oscuridad» hasta que su identidad se revele; «El Marcado» sigue siendo el nombre interno del encuentro.
+Se conserva el sentido de la primera frase existente, adaptándolo a cualquier arma/clase, y se desarrolla un intercambio breve, sobrio y controlado. La cartela al jugador puede decir «Desconocido» o «Figura en la oscuridad» hasta que su identidad se revele; «El Marcado» sigue siendo el nombre interno del encuentro.
 
-**Desconocido:** «He visto generaciones enteras empuñar la misma espada contra mí. Ninguna aprendió de la anterior.»
+**Desconocido:** «He visto generaciones enteras venir hasta mí. Ninguna aprendió de la anterior.»
 
 **Protagonista:** «Busco una patrulla de Kharzun.»
 
@@ -111,6 +111,8 @@ Se conserva la primera frase existente y se desarrolla un intercambio breve, sob
 Un movimiento de la ropa y un encuadre permiten entrever su Marca. El protagonista mira después la suya. El diálogo no explica al Imitador, la inversión de las marcas, La Separación o el perdón final.
 
 Esta versión hace explícita para el jugador la complicidad que pidió el creador. Sustituye la restricción anterior de no revelar el acuerdo durante este encuentro; no es una contradicción que deba resolverse a espaldas del creador, sino una modificación solicitada en este pedido. Su formulación exacta todavía se revisa.
+
+Al despertar en la posada se ajustan también dos respuestas para conservar lo que el protagonista ahora sabe. En vez de limitarse a decir que encontró a alguien en la cueva, explica: **«Me estaba esperando. Dijo que Antico había cumplido su parte.»** Al oír la denuncia puede responder: **«Primero me envía hasta él y ahora me acusa.»** El Veterano escucha esa versión, pero no declara conocer el acuerdo ni sus motivos. Su advertencia y la huida conservan el mismo desarrollo.
 
 Después comienza el combate actual de tres rondas y la salvación prevista. El Marcado conserva una actitud de alguien que lleva mucho tiempo viendo repetirse esa confrontación; no se presenta como un enemigo que necesite dar un discurso o anunciar una pelea equilibrada.
 
