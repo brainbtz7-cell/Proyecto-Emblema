@@ -1,7 +1,5 @@
 # Cueva, Kharzun y portada · acabado en copia aislada
 
-> Actualización: este bloque ya está en el juego principal. Ver [integración completa y salida desde la posada](INTEGRACION_CUEVA_Y_KHARZUN_PRINCIPAL.md). Las referencias inferiores a trabajo aislado describen el momento de esa revisión.
-
 El creador pidió retomar la muestra de Blender, corregir su visibilidad y extender la revisión gráfica a Kharzun. También pidió corrientes intermitentes, tres respiraderos de burbujas y un título menor en la portada. Todo permanece en la copia aislada `codex/ajustes-companeros-20261217`, sobre `0b97fc9`. El juego habitual conserva `a6a5373`; no se cambiaron sus archivos, lanzador o partida. Tampoco se alteró el perfil jugable aislado.
 
 ## Resultado y alcance

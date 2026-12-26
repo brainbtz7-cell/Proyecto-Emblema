@@ -29,6 +29,7 @@ extends Resource
 @export_group("Camara y luz")
 ## Permite mirar la superficie desde abajo sin cambiar el ángulo inicial.
 @export_range(15,60,1) var mirada_hacia_superficie := 40.0
+@export_range(2,6,.1) var espacio_minimo_camara_exterior := 5.0
 @export_range(6,13,.1) var distancia_camara_exterior := 10.0
 @export_range(-60,-10,1) var inclinacion_camara_exterior := -22.0
 @export_range(40,70,1) var apertura_camara_exterior := 48.0

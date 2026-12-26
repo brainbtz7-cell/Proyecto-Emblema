@@ -1,0 +1,66 @@
+{
+  "capturas": [
+    "viaje_1280x720.png",
+    "viaje_1024x768.png",
+    "viaje_1920x1080.png"
+  ],
+  "controles": 15,
+  "fallos": 0,
+  "observaciones": [
+    {
+      "letra": 21,
+      "margen_inferior": 10.7142791748047,
+      "panel": 2,
+      "pantalla": "(1280, 720)"
+    },
+    {
+      "letra": 21,
+      "margen_inferior": 10.7142944335938,
+      "panel": 3,
+      "pantalla": "(1280, 720)"
+    },
+    {
+      "letra": 20,
+      "margen_inferior": 43.5714111328125,
+      "panel": 4,
+      "pantalla": "(1280, 720)"
+    },
+    {
+      "letra": 22,
+      "margen_inferior": 12.8285675048828,
+      "panel": 2,
+      "pantalla": "(1024, 768)"
+    },
+    {
+      "letra": 22,
+      "margen_inferior": 12.8285827636719,
+      "panel": 3,
+      "pantalla": "(1024, 768)"
+    },
+    {
+      "letra": 20,
+      "margen_inferior": 49.7428588867188,
+      "panel": 4,
+      "pantalla": "(1024, 768)"
+    },
+    {
+      "letra": 32,
+      "margen_inferior": 15.5714416503906,
+      "panel": 2,
+      "pantalla": "(1920, 1080)"
+    },
+    {
+      "letra": 32,
+      "margen_inferior": 15.5714721679688,
+      "panel": 3,
+      "pantalla": "(1920, 1080)"
+    },
+    {
+      "letra": 20,
+      "margen_inferior": 89.8571166992188,
+      "panel": 4,
+      "pantalla": "(1920, 1080)"
+    }
+  ],
+  "revision_grafica": true
+}

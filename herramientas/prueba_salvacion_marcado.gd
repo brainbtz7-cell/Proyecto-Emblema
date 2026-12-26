@@ -29,24 +29,30 @@ func correr() -> void:
 	verificar(not perfil.is_empty() and perfil.propietario==cueva.recinto,"cueva tiene perfil submarino propio y cámara válida")
 	ciudad.jugador.teletransportar(cueva.ajustes.retorno_ciudad)
 	await create_timer(.25).timeout
-	cueva.acceso._al_usar(ciudad.jugador)
-	for i in 120:
-		await create_timer(.02).timeout
-		if not cueva.acceso._viajando:break
-	verificar(ciudad.jugador.global_position.is_equal_approx(cueva.recinto.to_global(cueva.ajustes.llegada)),"entrada real E con fundido llega al vestíbulo")
-	await create_timer(.25).timeout
-	cueva.retorno._al_usar(ciudad.jugador)
-	for i in 120:
-		await create_timer(.02).timeout
-		if not cueva.retorno._viajando:break
-	verificar(ciudad.jugador.global_position.is_equal_approx(cueva.ajustes.retorno_ciudad),"retorno E devuelve a la calzada sin atravesar muros")
+	cueva.viaje_narrado.automatico=false
+	cueva.acceso._zona.usado.emit(ciudad.jugador);await cuadros()
+	ui.dialogo._terminar_de_escribir();await cuadros();ui.dialogo._elegido.emit(0);await cuadros()
+	var lectura: Control=cueva.viaje_narrado.lector;lectura.set_process(false);lectura.tiempo=0
+	lectura.avanzar_tiempo(1.1)
+	for i in 4:lectura.avanzar_tiempo(3);lectura._avanzar()
+	lectura.avanzar_tiempo(3);lectura._avanzar();lectura.avanzar_tiempo(3);await cuadros()
+	verificar(ciudad.jugador.global_position.is_equal_approx(cueva.recinto.to_global(cueva.ajustes.llegada)),"entrada real E, aceptación y cinco viñetas llegan al vestíbulo")
+	verificar(not cueva.retorno._zona.disponible,"el acceso no permite regresar libremente después del viaje")
+
 	ciudad.jugador.teletransportar(Vector3(16,-129.95,9))
 	var originales: Dictionary=ciudad.jugador.a_diccionario().duplicate(true)
 	verificar(guardado.guardar(),"checkpoint real antes del encuentro")
 	var ruta: String=guardado.ruta;guardado.ruta="user://ausente/cueva.json"
 	verificar(not ciudad.confirmar_accion("derrota_marcado") and ciudad.estado.origen.paso=="cueva","fallo de escritura no confirma la derrota")
 	guardado.ruta=ruta
-	verificar(cueva.abrir_encuentro(ciudad.jugador),"abre el encuentro en la interfaz habitual")
+	await create_timer(.35).timeout
+	cueva._encontrar(ciudad.jugador);await cuadros()
+	verificar(ui.dialogo.abierto and ui.dialogo._texto.text.begins_with("He visto generaciones"),"el Desconocido inicia el diálogo antes del combate")
+	for i in 5:
+		if i==2:verificar(ui.dialogo._texto.text=="Antico cumplió su parte. Te trajo hasta mí.","el Marcado implica a Antico sin revelar su identidad")
+		ui.dialogo._terminar_de_escribir();ui.dialogo._seguir_dialogo();await cuadros()
+	await create_timer(.3).timeout
+	verificar(ui.combate.visible and ciudad.combatiendo,"diálogo abre el encuentro en la interfaz habitual")
 	verificar(not cueva.abrir_encuentro(ciudad.jugador),"doble interacción no crea otro encuentro")
 	ui.combate._finalizar_encuentro(false,false)
 	verificar(ciudad.estado.origen.paso=="cueva" and not ciudad.combatiendo,"cancelación externa no simula tres rondas ni salva al personaje")

@@ -1,0 +1,45 @@
+{
+  "graficos": 131,
+  "regresion_sin_ventanas": 138,
+  "registros": [
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\visual_v3.log",
+      "marca": "PROLOGO_AMPLIADO_VISUAL_FINAL",
+      "controles": 97,
+      "sha256": "150b426c9dd8592baa9f1b8b93b974ca72bbcbf694abca5ba2f0d82f3c349a5a"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\lectura_final.log",
+      "marca": "LECTURA_VIAJE_VISUAL_FINAL",
+      "controles": 15,
+      "sha256": "2d479c179f05a71e84b165b8483dd07dbbf35c6f22a7126d0ae3a3109ba79b0a"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\rescate_final.log",
+      "marca": "PROLOGO_AMPLIADO_VISUAL_FINAL",
+      "controles": 19,
+      "sha256": "084c333a5a2c6c7f8d150d5fca06c6604dfe91ce8e981e5f0468903f11331de7"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\prueba_prologo_ampliado.gd.log",
+      "marca": "PROLOGO_AMPLIADO_FINAL",
+      "controles": 71,
+      "sha256": "01a195c0020661244d422af24766a8ab3f7c5cd351ace5f62872e1f3324b2f98"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\prueba_cierre_kharzun.gd.log",
+      "marca": "CIERRE_KHARZUN_FINAL",
+      "controles": 36,
+      "sha256": "ce14db3c59dd075770626ce8b36bea7d3fc9889692259a208f282b5b38287153"
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\prueba_salvacion_marcado.gd.log",
+      "marca": "SALVACION_FINAL",
+      "controles": 31,
+      "sha256": "3aa66dee687ed4a4948265507006f9610a320d27b20395c2e59d906d89f4bc9e"
+    }
+  ],
+  "arranque": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\arranque_final.log",
+  "version_jugable_principal": "d677ed4, sin editar",
+  "capturas_seleccionadas": 13
+}

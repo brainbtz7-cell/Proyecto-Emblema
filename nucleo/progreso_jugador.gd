@@ -7,6 +7,7 @@ var nivel := 2
 var porcentaje := 0.0
 var ultimo_aviso := ""
 var victorias: Dictionary = {}
+var hitos_unicos: Dictionary = {}
 
 func sumar(cantidad: float, motivo: String) -> float:
 	if not is_finite(cantidad) or cantidad <= 0 or nivel >= reglas.nivel_maximo:
@@ -34,11 +35,18 @@ func por_combate(nivel_rival: int, repetible: bool, anomalo: bool, clave: String
 		cantidad *= reglas.anomalo
 	return sumar(cantidad, "Victoria")
 
+func por_hito_unico(clave: String,cantidad: float,motivo: String) -> float:
+	if clave.is_empty() or hitos_unicos.has(clave) or not is_finite(cantidad) or cantidad<=0:return 0.0
+	hitos_unicos[clave]=cantidad
+	return sumar(cantidad,motivo)
+
 func por_encargo(nivel_objetivo: int, titulo: String, peso := 1.0) -> float:
 	return sumar((reglas.encargo_atrasado if nivel >= nivel_objetivo else reglas.encargo_vigente)*maxf(0,peso), titulo)
 
 func a_diccionario() -> Dictionary:
-	return {"nivel":nivel, "porcentaje":porcentaje, "victorias":victorias.duplicate()}
+	var datos: Dictionary={"nivel":nivel, "porcentaje":porcentaje, "victorias":victorias.duplicate()}
+	if not hitos_unicos.is_empty():datos["hitos_unicos"]=hitos_unicos.duplicate()
+	return datos
 
 func restaurar(datos: Dictionary, nivel_anterior := 2) -> void:
 	nivel = clampi(int(datos.get("nivel", nivel_anterior)), 1, reglas.nivel_maximo)
@@ -52,5 +60,11 @@ func restaurar(datos: Dictionary, nivel_anterior := 2) -> void:
 		for clave: Variant in registro:
 			if clave is String and registro[clave] == true:
 				victorias[clave] = true
+	hitos_unicos.clear()
+	var premios: Variant=datos.get("hitos_unicos",{})
+	if premios is Dictionary:
+		for clave: Variant in premios:
+			var cantidad: Variant=premios[clave]
+			if clave is String and (cantidad is float or cantidad is int) and is_finite(float(cantidad)) and float(cantidad)>0:hitos_unicos[clave]=float(cantidad)
 	ultimo_aviso = ""
 	cambiado.emit()

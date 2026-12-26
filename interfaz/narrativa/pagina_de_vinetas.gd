@@ -51,7 +51,7 @@ func cargar_pagina(nueva: String) -> void:
 		var caja:=cartela(habla,texto)
 		if dialogo.get("sobre_negro",false):
 			var estilo:=caja.get_theme_stylebox("panel").duplicate() as StyleBoxFlat;estilo.bg_color=Color.BLACK;estilo.border_color=Color.BLACK;caja.add_theme_stylebox_override("panel",estilo)
-		add_child(caja);_dialogos.append({"caja":caja,"panel":int(dialogo.panel),"rect":dialogo.rect})
+		add_child(caja);_dialogos.append({"caja":caja,"panel":int(dialogo.panel),"rect":dialogo.rect,"tamano_maximo":int(dialogo.get("tamano_maximo",32))})
 	_dimensionar();actualizar_ui()
 
 func cartela(habla: String,texto: String) -> Panel:
@@ -70,7 +70,7 @@ func _dimensionar() -> void:
 	var tamano:=clampi(roundi(27*size.y/720),17,32)
 	for fila: Dictionary in _dialogos:
 		_colocar(fila.caja,fila.rect)
-		var letra:=maxi(16,mini(tamano,floori((_rect(fila.rect).size.y-13)/2.3)))
+		var letra:=maxi(16,mini(int(fila.tamano_maximo),mini(tamano,floori((_rect(fila.rect).size.y-13)/2.3))))
 		fila.caja.get_child(0).get_child(0).add_theme_font_size_override("font_size",maxi(13,letra-8));fila.caja.get_child(0).get_child(1).add_theme_font_size_override("font_size",letra)
 	_colocar(_mensaje_error,datos.get("error",[70,1090,1100,250]))
 	_mensaje_error.get_child(0).get_child(0).add_theme_font_size_override("font_size",maxi(13,tamano-8));_mensaje_error.get_child(0).get_child(1).add_theme_font_size_override("font_size",tamano)

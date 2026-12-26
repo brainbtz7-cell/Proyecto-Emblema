@@ -1,0 +1,24 @@
+{
+  "capturas": [
+    "19_llegada_domador_sin_companero.png",
+    "20_encuentro_rescate.png",
+    "21_rescate_arena.png",
+    "21_rescate_movimiento.png",
+    "22_calmar_al_whiskerwolf.png",
+    "23_companero_en_reposo.png",
+    "24_companero_tras_caminar.png"
+  ],
+  "controles": 19,
+  "dados_controlados": "12 en d20 y mitad superior en daño, sólo para revisar presentación",
+  "fallos": 0,
+  "observaciones": [
+    {
+      "animal": "(-21.0, 2.254704, 25.0)",
+      "enemigo": "(-25.0, 1.893316, 27.0)",
+      "suelo_protagonista": "(-29.0, 1.650868, 31.0)"
+    }
+  ],
+  "perfil_temporal": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\PrologoAmpliado\\perfil_23880288824543fdb68c201823d6c478",
+  "revision_grafica": true,
+  "segunda_vision_y_antico": "se preparó su final, no se revisó ese guion sin cambios"
+}

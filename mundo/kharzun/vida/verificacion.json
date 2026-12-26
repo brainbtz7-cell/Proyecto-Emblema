@@ -1,0 +1,23 @@
+{
+  "controles": 138,
+  "ejecucion": "headless, perfiles temporales, sin modelos en el escenario mínimo",
+  "registros": [
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Kharzun\\prologo_ampliado_final_2.log",
+      "marca": "PROLOGO_AMPLIADO_FINAL",
+      "controles": 71
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Kharzun\\cierre_ampliado_2.log",
+      "marca": "CIERRE_KHARZUN_FINAL",
+      "controles": 36
+    },
+    {
+      "registro": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Kharzun\\salvacion_ampliada_final_2.log",
+      "marca": "SALVACION_FINAL",
+      "controles": 31
+    }
+  ],
+  "arranque": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Kharzun\\arranque_prologo_ampliado.log",
+  "revision_visual": "pendiente, no autorizada en este turno"
+}

@@ -38,7 +38,7 @@
     },
     {
       "habla": "veterano",
-      "texto": "Cuando hayas terminado con el forjador, te esperaré en el coliseo. Allí tendrás que enfrentarte a mí."
+      "texto": "Estaré contigo durante la preparación. Cuando termines con ambos aspirantes y con el forjador, nos enfrentaremos en el coliseo."
     },
     {
       "habla": "protagonista",
@@ -68,7 +68,7 @@
     },
     {
       "habla": "protagonista",
-      "texto": "Antico me envió a buscar una patrulla. Pero en la cueva… había alguien esperándome."
+      "texto": "Me estaba esperando. Dijo que Antico había cumplido su parte."
     },
     {
       "habla": "veterano",
@@ -76,7 +76,7 @@
     },
     {
       "habla": "protagonista",
-      "texto": "¿Contra mí? Él mismo me envió allí."
+      "texto": "Primero me envía hasta él y ahora me acusa."
     },
     {
       "habla": "veterano",

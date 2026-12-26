@@ -1,7 +1,5 @@
 # Cueva de Kharzun · revisión visual autorizada
 
-> Actualización: este bloque ya está en el juego principal. Ver [integración completa y salida desde la posada](INTEGRACION_CUEVA_Y_KHARZUN_PRINCIPAL.md). Las referencias inferiores a trabajo aislado describen el momento de esa revisión.
-
 El creador autorizó abrir la ejecución gráfica en la copia aislada y pidió capturas del recorrido, combate y salvación. Revisión sobre `d940353`, sin actualizar el proyecto habitual `a6a5373`. Se usaron dos perfiles externos de revisión, independientes del habitual y del perfil de juego aislado. No se cambiaron los accesos, los archivos de partida originales ni Windows; no hubo generaciones Meshy, créditos o publicación remota.
 
 ## Resultado observado
