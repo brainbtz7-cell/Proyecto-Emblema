@@ -1,0 +1,88 @@
+{
+  "graficos": 131,
+  "capturas_originales": 15,
+  "capturas_seleccionadas": 8,
+  "figura_marcado": "provisional",
+  "ventanas_cerradas": true,
+  "principal_durante_revision": "3ecc8fc, sin editar",
+  "registro_final": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AlientoVisual\\final.log",
+  "registro_sha256": "3668e544eb8ef76526e5b419da6237851a3618de6b842f60b3b1cbcd05004029",
+  "medidas": [
+    {
+      "marcas": [
+        {
+          "centro_pantalla": "(640.0, 473.5764)",
+          "diferencia_maxima": 0.392156884074211,
+          "etiqueta": "Portavoz en reposo",
+          "pixeles_con_diferencia": 2004
+        },
+        {
+          "diferencia": 0.305882349610329,
+          "etiqueta": "Portavoz en reposo",
+          "punto": "(637.8348, 451.7481)",
+          "trazo": 1,
+          "uv": "(0.498182, 0.219653)"
+        },
+        {
+          "diferencia": 0.356862738728523,
+          "etiqueta": "Portavoz en reposo",
+          "punto": "(662.4759, 476.0665)",
+          "trazo": 2,
+          "uv": "(0.68, 0.508671)"
+        },
+        {
+          "diferencia": 0.352941170334816,
+          "etiqueta": "Portavoz en reposo",
+          "punto": "(633.3729, 506.4048)",
+          "trazo": 3,
+          "uv": "(0.48, 0.861272)"
+        },
+        {
+          "centro_pantalla": "(640.0, 477.3604)",
+          "diferencia_maxima": 0.380392156541348,
+          "etiqueta": "Marcado",
+          "pixeles_con_diferencia": 3366
+        },
+        {
+          "diferencia": 0.380392156541348,
+          "etiqueta": "Marcado",
+          "punto": "(640.3475, 506.0401)",
+          "trazo": 1,
+          "uv": "(0.498182, 0.219653)"
+        },
+        {
+          "diferencia": 0.380392156541348,
+          "etiqueta": "Marcado",
+          "punto": "(605.4521, 476.5548)",
+          "trazo": 2,
+          "uv": "(0.68, 0.508671)"
+        },
+        {
+          "diferencia": 0.380392156541348,
+          "etiqueta": "Marcado",
+          "punto": "(643.8417, 440.2714)",
+          "trazo": 3,
+          "uv": "(0.48, 0.861272)"
+        }
+      ],
+      "maximo_salvacion": 1.6,
+      "modelo_marcado": "provisional",
+      "rondas": 4
+    }
+  ],
+  "siguiente": "perspectivas de diseños aprobados; luego Antico, Veterano y habitantes",
+  "controles_sin_ventanas": 58,
+  "registros_sin_ventanas": [
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AlientoVisual\\prueba_marcas_aliento.log",
+      "controles": 27,
+      "sha256": "022f11177635ed38e9a4c090d8e95735593c1b7662ae49fe60d8d1ced14e7dac"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AlientoVisual\\prueba_salvacion_marcado.log",
+      "controles": 31,
+      "sha256": "4990a6974c5b29172a7d007113dce7b8d9b699ffa5469bb0dfc709ce200047df"
+    }
+  ],
+  "arranque_sin_errores": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AlientoVisual\\arranque_aislado.log"
+}

@@ -35,7 +35,7 @@ static func instalar_portavoz(origen: MeshInstance3D) -> MeshInstance3D:
 		if centro.z > 0.08 and frente.z > 0.2 and zona.has_point(Vector2(centro.x, centro.y)):
 			elegidos.append_array(PackedInt32Array([a,b,c]))
 	if elegidos.is_empty():
-		push_error("Aliento no encontrÃ³ piel compatible en el Portavoz.")
+		push_error("Aliento no encontró piel compatible en el Portavoz.")
 		return null
 	var copia: Array = [];copia.resize(Mesh.ARRAY_MAX)
 	var puntos := PackedVector3Array();var direcciones := PackedVector3Array();var uv := PackedVector2Array()
@@ -46,8 +46,8 @@ static func instalar_portavoz(origen: MeshInstance3D) -> MeshInstance3D:
 			mapa[indice] = puntos.size();fuentes.append(indice)
 			puntos.append(vertices[indice]+normales[indice]*PERFIL.separacion)
 			direcciones.append(normales[indice])
-			# El modelo fuente mira +Z. X debe reflejarse para leer el sÃ­mbolo de frente.
-			uv.append(Vector2(0.5-(vertices[indice].x-PERFIL.centro.x)/PERFIL.tamano.x, 0.5-(vertices[indice].y-PERFIL.centro.y)/PERFIL.tamano.y))
+			# El giro del GLB ya conserva la lectura frontal: UV crece con X, sin reflejar el glifo.
+			uv.append(Vector2(0.5+(vertices[indice].x-PERFIL.centro.x)/PERFIL.tamano.x, 0.5-(vertices[indice].y-PERFIL.centro.y)/PERFIL.tamano.y))
 			for j in por_vertice:
 				enlaces.append(huesos[indice*por_vertice+j]);influencias.append(pesos[indice*por_vertice+j])
 		triangulos.append(mapa[indice])
@@ -64,7 +64,7 @@ static func instalar_portavoz(origen: MeshInstance3D) -> MeshInstance3D:
 	return marca
 
 static func instalar_superficie(origen: MeshInstance3D, invertida: bool) -> MeshInstance3D:
-	# Superficie visible del cuello del maniquÃ­: mismo contorno, sin placa o joya rÃ­gida.
+	# Superficie visible del cuello: mismo contorno, sin placa o joya rígida.
 	var marca := MeshInstance3D.new();marca.name=NOMBRE
 	var superficie := QuadMesh.new();superficie.size=PERFIL.tamano_invertido
 	marca.mesh=superficie;marca.material_override=material(invertida)

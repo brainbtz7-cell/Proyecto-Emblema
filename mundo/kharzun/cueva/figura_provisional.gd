@@ -1,6 +1,6 @@
 extends Node3D
-## ManiquÃƒÂ­ de encuentro reemplazable. Referencia: El Marcado 2 y Maestro v66 Ã‚Â§7.2.
-## Figura todavÃƒÂ­a provisional; Aliento invertido aplicado a piel visible del cuello.
+## Maniquí reemplazable. Referencia: El Marcado 2 y Maestro v66 §7.2.
+## Figura todavía provisional; Aliento invertido aplicado a piel visible del cuello.
 var torso: Node3D
 func _ready() -> void:
 	var anterior:=get_node_or_null("ArmaduraProvisional")

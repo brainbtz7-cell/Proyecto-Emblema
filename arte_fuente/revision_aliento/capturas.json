@@ -1,0 +1,42 @@
+[
+  {
+    "archivo": "01_portavoz_marca_reposo.png",
+    "titulo": "Portavoz · marca completa encima del peto",
+    "sha256": "a55d0dcc5efdef6e19f5e98366540f63b512892492228798122fca81b8d7e239"
+  },
+  {
+    "archivo": "movimiento_Walking.png",
+    "titulo": "Marcha con el controlador visual de la partida",
+    "sha256": "3c840ffc606390c82c200ef9642368273771583077131721f444ac378473e542"
+  },
+  {
+    "archivo": "04_portavoz_marca_ataque.png",
+    "titulo": "Clip de ataque · marca vinculada a la garganta",
+    "sha256": "a6ecb3c32734a8dfc4f8c08e0313988df61f8f28efb27cb92bb46b55cc87e2b0"
+  },
+  {
+    "archivo": "06_marcado_marca_invertida.png",
+    "titulo": "El Marcado · inversión 180°, maniquí provisional",
+    "sha256": "666552c8b7703674d1cebc24554a62efab3c45b514daea1c1b1c9102495b97b5"
+  },
+  {
+    "archivo": "08_arena_con_ambas_marcas.png",
+    "titulo": "Encuadre habitual del combate en la cueva",
+    "sha256": "cbabbca504a4bf09ff135b22705d96a50b882b75d1297bdac9883aa1bf380b85"
+  },
+  {
+    "archivo": "09_salvacion_inicio.png",
+    "titulo": "Inicio del resplandor",
+    "sha256": "90a5a70fb4622dd640e5ad226dde1b19caa18ba1f33821f86729c610292b2027"
+  },
+  {
+    "archivo": "11_salvacion_luz_maxima.png",
+    "titulo": "Marca durante la salvación",
+    "sha256": "c99965a091ed39e5156c13377d227516eeaac28239c5f1e48e2a3e99f94ea7a8"
+  },
+  {
+    "archivo": "12_marca_tras_despertar.png",
+    "titulo": "Despertar · pigmento tenue, sin luz persistente",
+    "sha256": "ba76bc3e7feff866b48f96aa2bb91e853015cd6a0cccaa303979886f9ce6ee80"
+  }
+]

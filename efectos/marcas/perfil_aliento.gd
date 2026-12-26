@@ -1,9 +1,9 @@
 extends Resource
-## AplicaciÃ³n de Aliento aprobada; el logo se revisarÃ¡ por separado.
-## Centro y tamaÃ±o en el espacio de enlace del Portavoz Meshy, sobre piel encima del peto.
-@export var centro := Vector2(0.0, 1.535)
-@export var tamano := Vector2(0.16, 0.10)
-## SeparaciÃ³n microscÃ³pica para evitar parpadeo, conservando sus pesos de piel.
+## Aplicación de Aliento aprobada; el logo se revisará por separado.
+## Centro y tamaño en el espacio de enlace, sobre la garganta libre del peto.
+@export var centro := Vector2(0.0, 1.60)
+@export var tamano := Vector2(0.12, 0.075)
+## Separación microscópica para evitar parpadeo, conservando sus pesos de piel.
 @export_range(0.0001, 0.002, 0.0001) var separacion := 0.0006
 ## Garganta visible del maniquí provisional, bajo la barba y encima del peto.
 @export var tamano_invertido := Vector2(0.14, 0.075)
