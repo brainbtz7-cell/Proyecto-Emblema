@@ -1,0 +1,26 @@
+{
+	"capturas": [
+		"01_veterano_presenta_el_dia.png",
+		"02_preparate_para_la_prueba.png",
+		"03_veterano_se_retira.png",
+		"04_veterano_en_el_coliseo.png"
+	],
+	"controles": 13,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"brazo": 4.54834461212158,
+			"encuadre": "primer despertar",
+			"lente": "(-1.6, -46.38995, 5.225579)",
+			"pantalla": "(908.9446, 170.9989)",
+			"veterano": "(0.8, -50.0, -0.3)"
+		},
+		{
+			"brazo": 4.54834461212158,
+			"camara": "primer despertar",
+			"posicion": "(-1.6, 3.610054, 5.225579)"
+		}
+	],
+	"principal_modificado": false,
+	"revision_grafica": true
+}

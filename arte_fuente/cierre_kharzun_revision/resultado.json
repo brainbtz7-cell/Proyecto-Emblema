@@ -1,0 +1,54 @@
+{
+	"capturas": [
+		"01_veterano_presenta_el_dia.png",
+		"02_preparate_para_la_prueba.png",
+		"03_veterano_se_retira.png",
+		"04_veterano_en_el_coliseo.png",
+		"05_veterano_advierte_en_posada.png",
+		"06_la_denuncia_de_antico.png",
+		"07_es_hora_de_irte.png",
+		"08_negro_antes_de_denuncia.png",
+		"09_denuncia_1.png",
+		"09_denuncia_2.png",
+		"09_denuncia_3.png",
+		"09_denuncia_4.png",
+		"10_denuncia_ventana_pequena.png",
+		"11_huida_1.png",
+		"11_huida_2.png",
+		"11_huida_3.png",
+		"11_huida_4.png",
+		"12_llegada_automatica_a_bajios.png",
+		"13_exploracion_disponible.png"
+	],
+	"controles": 42,
+	"fallos": 0,
+	"observaciones": [
+		{
+			"brazo": 4.54834461212158,
+			"encuadre": "primer despertar",
+			"lente": "(-1.6, -46.38995, 5.22558)",
+			"pantalla": "(908.9447, 170.9983)",
+			"veterano": "(0.8, -50.0, -0.3)"
+		},
+		{
+			"brazo": 4.54834461212158,
+			"camara": "primer despertar",
+			"posicion": "(-1.6, 3.61005, 5.22558)"
+		},
+		{
+			"brazo": 4.54836702346802,
+			"encuadre": "posada",
+			"lente": "(-1.6, -46.37867, 5.225625)",
+			"pantalla": "(908.6351, 172.2532)",
+			"veterano": "(0.8, -50.0, -0.3)"
+		},
+		{
+			"montaje": "capital y Salbruma reales",
+			"punto_preparado": "hitos previos a la salvación, sin reproducir combates ya revisados",
+			"reloj_lector_asistido": false,
+			"salbruma_carga_ms": 39838
+		}
+	],
+	"principal_modificado": false,
+	"revision_grafica": true
+}

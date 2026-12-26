@@ -4,6 +4,7 @@ signal usado(jugador: Jugador)
 @export var accion := "Hablar"
 ## Opcional: conserva el figurante actual si no hay un diseño específico aprobado.
 @export var modelo: PackedScene
+var velocidad_narrativa := Vector3.ZERO
 var zona: Interactuable
 var rotulo: Label3D
 var figura: Node3D
@@ -17,7 +18,7 @@ func _ready() -> void:
 	zona.usado.connect(func(jugador: Jugador) -> void:usado.emit(jugador))
 	rotulo=Label3D.new();rotulo.text=titulo;rotulo.position.y=2.5;rotulo.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");rotulo.font_size=40;rotulo.pixel_size=.008;rotulo.billboard=BaseMaterial3D.BILLBOARD_ENABLED;add_child(rotulo)
 func _process(delta: float) -> void:
-	if figura.has_method("animar"):figura.animar(delta,Vector3.ZERO,5.5,true,Vector3.BACK)
+	if figura.has_method("animar"):figura.animar(delta,velocidad_narrativa,5.5,true,velocidad_narrativa.normalized() if velocidad_narrativa.length_squared()>.001 else Vector3.BACK)
 func habilitar(valor: bool) -> void:
 	zona.disponible=valor;rotulo.text=("! " if valor else "")+titulo
 

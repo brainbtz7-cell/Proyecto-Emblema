@@ -1,0 +1,478 @@
+{
+  "denuncia": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      {
+        "poligono": [
+          [
+            0,
+            0
+          ],
+          [
+            600,
+            0
+          ],
+          [
+            600,
+            800
+          ],
+          [
+            0,
+            800
+          ]
+        ],
+        "marco": [
+          0,
+          0,
+          600,
+          800
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/denuncia.png",
+        "region_uv": [
+          0.002,
+          0.002,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            600,
+            0
+          ],
+          [
+            1600,
+            0
+          ],
+          [
+            1600,
+            400
+          ],
+          [
+            600,
+            400
+          ]
+        ],
+        "marco": [
+          600,
+          0,
+          1000,
+          400
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/denuncia.png",
+        "region_uv": [
+          0.503,
+          0.002,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.17
+        ]
+      },
+      {
+        "poligono": [
+          [
+            600,
+            400
+          ],
+          [
+            1600,
+            400
+          ],
+          [
+            1600,
+            800
+          ],
+          [
+            600,
+            800
+          ]
+        ],
+        "marco": [
+          600,
+          400,
+          1000,
+          400
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/denuncia.png",
+        "region_uv": [
+          0.002,
+          0.503,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.64
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            800
+          ],
+          [
+            1600,
+            800
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            0,
+            1400
+          ]
+        ],
+        "marco": [
+          0,
+          800,
+          1600,
+          600
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/denuncia.png",
+        "region_uv": [
+          0.503,
+          0.503,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.2
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "panel": 0,
+        "habla": "Antico",
+        "texto": "Su presencia pone en peligro a Kharzun.",
+        "rect": [
+          24,
+          536,
+          552,
+          240
+        ]
+      },
+      {
+        "panel": 1,
+        "habla": "",
+        "texto": "Las autoridades ordenaron su expulsión.",
+        "rect": [
+          624,
+          170,
+          660,
+          208
+        ]
+      },
+      {
+        "panel": 2,
+        "habla": "",
+        "texto": "La búsqueda ya estaba en marcha.",
+        "rect": [
+          624,
+          620,
+          952,
+          158
+        ]
+      },
+      {
+        "panel": 3,
+        "habla": "",
+        "texto": "{nombre} tomó su equipo y abandonó la posada.",
+        "rect": [
+          24,
+          1220,
+          1552,
+          158
+        ]
+      }
+    ],
+    "bordes": [
+      [
+        [
+          600,
+          0
+        ],
+        [
+          600,
+          800
+        ]
+      ],
+      [
+        [
+          600,
+          400
+        ],
+        [
+          1600,
+          400
+        ]
+      ],
+      [
+        [
+          0,
+          800
+        ],
+        [
+          1600,
+          800
+        ]
+      ]
+    ],
+    "error": [
+      70,
+      1090,
+      1450,
+      240
+    ]
+  },
+  "huida": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      {
+        "poligono": [
+          [
+            0,
+            0
+          ],
+          [
+            1600,
+            0
+          ],
+          [
+            1600,
+            400
+          ],
+          [
+            0,
+            400
+          ]
+        ],
+        "marco": [
+          0,
+          0,
+          1600,
+          400
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/huida.png",
+        "region_uv": [
+          0.002,
+          0.002,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.22
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            400
+          ],
+          [
+            800,
+            400
+          ],
+          [
+            800,
+            900
+          ],
+          [
+            0,
+            900
+          ]
+        ],
+        "marco": [
+          0,
+          400,
+          800,
+          500
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/huida.png",
+        "region_uv": [
+          0.503,
+          0.002,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.45
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            400
+          ],
+          [
+            1600,
+            400
+          ],
+          [
+            1600,
+            900
+          ],
+          [
+            800,
+            900
+          ]
+        ],
+        "marco": [
+          800,
+          400,
+          800,
+          500
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/huida.png",
+        "region_uv": [
+          0.002,
+          0.503,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            900
+          ],
+          [
+            1600,
+            900
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            0,
+            1400
+          ]
+        ],
+        "marco": [
+          0,
+          900,
+          1600,
+          500
+        ],
+        "imagen": "res://interfaz/narrativa/arte_cierre/huida.png",
+        "region_uv": [
+          0.503,
+          0.503,
+          0.495,
+          0.495
+        ],
+        "foco": [
+          0.5,
+          0.23
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "panel": 0,
+        "habla": "",
+        "texto": "No había tiempo para explicaciones.",
+        "rect": [
+          24,
+          220,
+          680,
+          158
+        ]
+      },
+      {
+        "panel": 1,
+        "habla": "",
+        "texto": "Debía salir de la ciudad.",
+        "rect": [
+          24,
+          720,
+          752,
+          158
+        ]
+      },
+      {
+        "panel": 2,
+        "habla": "",
+        "texto": "Kharzun quedó atrás.",
+        "rect": [
+          824,
+          720,
+          752,
+          158
+        ]
+      },
+      {
+        "panel": 3,
+        "habla": "",
+        "texto": "Tierras de Salbruma.",
+        "rect": [
+          24,
+          1220,
+          1552,
+          158
+        ]
+      }
+    ],
+    "bordes": [
+      [
+        [
+          0,
+          400
+        ],
+        [
+          1600,
+          400
+        ]
+      ],
+      [
+        [
+          800,
+          400
+        ],
+        [
+          800,
+          900
+        ]
+      ],
+      [
+        [
+          0,
+          900
+        ],
+        [
+          1600,
+          900
+        ]
+      ]
+    ],
+    "error": [
+      70,
+      1090,
+      1450,
+      240
+    ]
+  }
+}

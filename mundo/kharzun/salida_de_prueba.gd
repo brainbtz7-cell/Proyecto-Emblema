@@ -37,7 +37,7 @@ func _viajar(datos: Dictionary) -> void:
 		if not is_inside_tree():return
 	var escena: PackedScene=_preparacion.recoger() if error==OK else null
 	if escena==null:_fallar("No se pudo preparar Salbruma. Podés volver a intentarlo.");return
-	if not Guardado.guardar_salida_provisional_del_origen(datos):_fallar(Guardado.ultimo_mensaje);return
+	if not _guardar_llegada(datos):_fallar(Guardado.ultimo_mensaje);return
 	Interfaz.reiniciar_avisos_de_encargos()
 	_espera.entrando();await arbol.process_frame
 	if not is_inside_tree():return
@@ -61,3 +61,5 @@ func _liberar() -> void:
 	_capa=null;_espera=null;_preparacion=null
 func _exit_tree() -> void:
 	if not _cambiando and ocupado:_liberar()
+
+func _guardar_llegada(datos: Dictionary) -> bool:return Guardado.guardar_salida_provisional_del_origen(datos)
