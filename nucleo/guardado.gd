@@ -105,6 +105,27 @@ func guardar_salida_provisional_del_origen(datos_jugador: Dictionary) -> bool:
 	_datos=anteriores;origen_kharzun=true
 	return false
 
+## Cierre narrativo y destino se escriben juntos; no hay nivel ni premio adicional implícito.
+func guardar_fin_del_origen(datos_jugador: Dictionary) -> bool:
+	var escena:=_escena_jugable()
+	if escena==null or escena.scene_file_path!="res://mundo/kharzun/kharzun.tscn" or datos_jugador.is_empty():return false
+	var estado:=escena.get_node_or_null("ProgresoDelOrigen")
+	if estado==null:return false
+	var destino:="res://mundo/salbruma/salbruma.tscn"
+	var escenarios: Dictionary=_datos.get("escenarios",{}).duplicate(true)
+	if estado.origen.paso=="completado" and estado.origen.hitos.has("huida_kharzun") and not origen_kharzun:return escenarios.get(destino,{}).has("Jugador")
+	if estado.origen.paso!="huida" or not estado.origen.hitos.has_all(["veterano_aviso","denuncia_antico"]):return false
+	if escenarios.has(destino):return _informar(false,"Ya existe progreso en Salbruma; no se reemplazará.")
+	var relato:=escena.get_node_or_null("RelatoFinalDelOrigen")
+	if relato==null or relato.pagina_actual!=1 or relato.mostradas!=4 or not relato.finalizado:return false
+	var anteriores:=_datos.duplicate(true);var previo:=origen_kharzun;var fase_anterior: Dictionary=estado.a_diccionario()
+	if not estado.aplicar("huida_kharzun"):return false
+	var llegada:=datos_jugador.duplicate(true);llegada.erase("posicion")
+	escenarios[destino]={"Jugador":llegada};_datos["escenarios"]=escenarios;origen_kharzun=false
+	if guardar():estado.cambiado.emit();return true
+	_datos=anteriores;origen_kharzun=previo;estado.desde_diccionario(fase_anterior);return false
+
+
 func _datos_de_inicio() -> Dictionary:
 	return {"nombre":nombre_protagonista,"vision_completada":primera_vision_completada,
 		"clase":clase_inicial,"subclase":subclase_inicial,"origen_kharzun":origen_kharzun}

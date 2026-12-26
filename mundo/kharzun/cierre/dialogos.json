@@ -1,0 +1,122 @@
+{
+  "intro": [
+    {
+      "habla": "veterano",
+      "texto": "¿Ya estás despierto, {nombre}? Hoy comienza tu prueba de ingreso."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "Sí… Solo estaba soñando."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Parecía un sueño inquieto."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "Había alguien que me llamaba."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Tendrás tiempo para pensar en ello. Ahora te esperan en la forja."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Qué debo hacer?"
+    },
+    {
+      "habla": "veterano",
+      "texto": "Habla con el forjador. Él te indicará qué necesitas para preparar tu equipo."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Después tendrás dos duelos de instrucción. Mantén la cabeza fría y presta atención a tu adversario."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Y tú?"
+    },
+    {
+      "habla": "veterano",
+      "texto": "Cuando hayas terminado con el forjador, te esperaré en el coliseo. Allí tendrás que enfrentarte a mí."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Vas a ponérmelo difícil?"
+    },
+    {
+      "habla": "veterano",
+      "texto": "Lo suficiente para saber si podemos confiar en ti."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Prepárate bien, {nombre}. Servir a tu pueblo exige más que saber empuñar un arma."
+    }
+  ],
+  "aviso": [
+    {
+      "habla": "veterano",
+      "texto": "Despacio. Estás en la posada."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Cómo he llegado hasta aquí?"
+    },
+    {
+      "habla": "veterano",
+      "texto": "No lo sé. Cuando entré, ya estabas en la habitación. ¿Qué ocurrió?"
+    },
+    {
+      "habla": "protagonista",
+      "texto": "Antico me envió a buscar una patrulla. Pero en la cueva… había alguien esperándome."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Entonces escúchame con atención. Antico ha presentado una denuncia contra ti."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Contra mí? Él mismo me envió allí."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Ahora se desentiende de lo ocurrido. Dice que tu presencia pone en peligro a Kharzun."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "Tengo que hablar con él."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Las autoridades han ordenado tu expulsión. Ya te están buscando."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Y tú también crees que soy una amenaza?"
+    },
+    {
+      "habla": "veterano",
+      "texto": "Te he visto luchar. Viniste aquí dispuesto a servir a tu pueblo. Quiero escuchar tu versión."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "Entonces ayúdame a explicarlo."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Ahora están buscando dónde encontrarte. Tu explicación tendrá que esperar."
+    },
+    {
+      "habla": "protagonista",
+      "texto": "¿Quieres que huya?"
+    },
+    {
+      "habla": "veterano",
+      "texto": "Sí, {nombre}. Debes salir de Kharzun antes de que te cierren el paso."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Toma tu equipo. Es hora de irte."
+    }
+  ]
+}

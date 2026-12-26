@@ -3,6 +3,7 @@ extends Control
 signal solicitar_avance
 ## Composición definida en el catálogo de páginas.
 @export var tipo := "primera"
+@export_file("*.json") var archivo_paginas := "res://interfaz/narrativa/paginas_vinetas.json"
 ## Tiempo de aparición de cada viñeta.
 @export_range(.1,2,.05) var duracion_aparicion := .7
 ## El entramado aparece después de terminar la última viñeta, nunca anticipa la composición.
@@ -32,7 +33,7 @@ func _ready() -> void:
 func cargar_pagina(nueva: String) -> void:
 	for fila: Dictionary in _dialogos:fila.caja.hide();fila.caja.queue_free()
 	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;modulate.a=1;_error_visible=false;_tiempo_borde=0;tipo=nueva
-	datos=JSON.parse_string(FileAccess.get_file_as_string("res://interfaz/narrativa/paginas_vinetas.json"))[tipo]
+	datos=JSON.parse_string(FileAccess.get_file_as_string(archivo_paginas))[tipo]
 	var compartidas: Dictionary={}
 	for panel: Dictionary in datos.paneles:
 		var textura: Texture2D
@@ -58,7 +59,7 @@ func cartela(habla: String,texto: String) -> Panel:
 	var estilo:=StyleBoxFlat.new();estilo.bg_color=Color(.035,.065,.08,.92);estilo.border_color=Color("89958b");estilo.set_border_width_all(1);estilo.set_content_margin_all(6);caja.add_theme_stylebox_override("panel",estilo)
 	var columna:=VBoxContainer.new();columna.mouse_filter=MOUSE_FILTER_IGNORE;columna.add_theme_constant_override("separation",1);caja.add_child(columna);columna.set_anchors_and_offsets_preset(PRESET_FULL_RECT);columna.offset_left=6;columna.offset_top=6;columna.offset_right=-6;columna.offset_bottom=-6
 	for s in [habla,texto]:
-		var l:=Label.new();l.text=s;l.mouse_filter=MOUSE_FILTER_IGNORE;l.add_theme_font_override("font",FUENTE);l.add_theme_color_override("font_color",Color("eee6d2"));l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;columna.add_child(l)
+		var l:=Label.new();l.visible=not (columna.get_child_count()==0 and habla.is_empty());l.text=s;l.mouse_filter=MOUSE_FILTER_IGNORE;l.add_theme_font_override("font",FUENTE);l.add_theme_color_override("font_color",Color("eee6d2"));l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;columna.add_child(l)
 	return caja
 
 func _rect(base: Array) -> Rect2:return Rect2(Vector2(float(base[0])/1600*size.x,float(base[1])/1400*size.y),Vector2(float(base[2])/1600*size.x,float(base[3])/1400*size.y))
@@ -111,9 +112,10 @@ func _draw() -> void:
 			marco=Rect2(marco.position.lerp(Vector2.ZERO,expansion),marco.size.lerp(size,expansion))
 		var textura:=_texturas[i]
 		if textura==null:continue
-		var relacion:=marco.size.x/marco.size.y;var imagen_relacion:=float(textura.get_width())/textura.get_height();var ancho_uv:=minf(1,relacion/imagen_relacion);var alto_uv:=minf(1,imagen_relacion/relacion)
+		var region: Array=panel.get("region_uv",[0,0,1,1]);var origen_uv:=Vector2(region[0],region[1]);var extension_uv:=Vector2(region[2],region[3])
+		var relacion:=marco.size.x/marco.size.y;var imagen_relacion:=float(textura.get_width())*extension_uv.x/(textura.get_height()*extension_uv.y);var ancho_uv:=minf(1,relacion/imagen_relacion);var alto_uv:=minf(1,imagen_relacion/relacion)
 		var foco:=Vector2(float(panel.foco[0]),float(panel.foco[1]));var inicio:=Vector2(clampf(foco.x-ancho_uv*.5,0,1-ancho_uv),clampf(foco.y-alto_uv*.5,0,1-alto_uv));var uvs:=PackedVector2Array()
-		for p: Vector2 in puntos:uvs.append(inicio+(p-marco.position)/marco.size*Vector2(ancho_uv,alto_uv))
+		for p: Vector2 in puntos:uvs.append(origen_uv+(inicio+(p-marco.position)/marco.size*Vector2(ancho_uv,alto_uv))*extension_uv)
 		var alfa: float=smoothstep(0,1,_progresos[i])*(1 if ultimo else 1-expansion)
 		var luz: float=clampf(float(panel.get("luminosidad",1.0)),0,1)
 		draw_polygon(puntos,PackedColorArray([Color(luz,luz,luz,alfa)]),uvs,textura)

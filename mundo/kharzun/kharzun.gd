@@ -5,6 +5,8 @@ extends Node3D
 @export var ajustes_antico: Resource = preload("res://mundo/kharzun/ajustes_antico.tres")
 ## Acceso, cámara, figura, ficha y tiempos de la salvación, reemplazables desde el Inspector.
 @export var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres")
+@export var ajustes_cierre: Resource=preload("res://mundo/kharzun/cierre/ajustes.tres")
+var continuacion: Node
 var cueva: Node
 var salida_de_prueba: Node
 var encuentro_antico: Node
@@ -52,7 +54,9 @@ func _ready() -> void:
 	for i in 3:
 		var p: Vector3=[Vector3(-4,0,13),Vector3(13,0,13),Vector3(64,0,18)][i]
 		var puesto:=_puesto(["Primer aspirante","Segundo aspirante","Veterano del coliseo"][i],p,"Iniciar prueba")
-		puesto.usado.connect(_iniciar_duelo.bind(i));duelos.append(puesto)
+		if i==2:puesto.usado.connect(_usar_veterano)
+		else:puesto.usado.connect(_iniciar_duelo.bind(i))
+		duelos.append(puesto)
 		puesto.figura.set_meta("encuadre_combate",{"centro":Vector3(64,.05,18)})
 		if i==2:puesto.mirar_hacia(Vector3(46,0,18))
 	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,-.5),"Entrar en la forja")
@@ -64,6 +68,7 @@ func _ready() -> void:
 	_crear_encuentro_antico()
 	salida_de_prueba=preload("res://mundo/kharzun/salida_de_prueba.gd").new();salida_de_prueba.name="SalidaDePrueba";salida_de_prueba.ciudad=self;add_child(salida_de_prueba)
 	_crear_cueva()
+	_crear_continuacion()
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")
@@ -73,6 +78,12 @@ func _ready() -> void:
 	jugador.camara.distancia=ajustes.distancia_camara_exterior;jugador.camara._fov_de_exploracion=ajustes.apertura_camara_exterior;jugador.camara.brazo.rotation.x=deg_to_rad(ajustes.inclinacion_camara_exterior)
 	_actualizar();preparados=true
 	_registrar_ambientes.call_deferred()
+
+func _crear_continuacion() -> void:
+	continuacion=preload("res://mundo/kharzun/cierre/controlador.gd").new();continuacion.name="RelatoFinalDelOrigen";continuacion.ciudad=self;continuacion.ajustes=ajustes_cierre;add_child(continuacion)
+func _usar_veterano(actor: Jugador) -> void:
+	if is_instance_valid(continuacion) and continuacion.requiere_intervencion():continuacion.comenzar();return
+	_iniciar_duelo(actor,2)
 
 func _crear_cueva() -> void:
 	cueva=preload("res://mundo/kharzun/cueva/encuentro_cueva.gd").new();cueva.name="EncuentroEnLaCueva";cueva.ciudad=self;cueva.ajustes=ajustes_cueva;add_child(cueva)
@@ -181,6 +192,7 @@ func actualizar_puestos() -> void:
 	if duelos.size()<3:return
 	duelos[2].visible=estado.origen.hitos.has("duelo_1")
 	if estado.origen.paso=="segunda_vision":duelos[2].zona.accion="Continuar la visión";duelos[2].habilitar(true)
+	if is_instance_valid(continuacion):continuacion.colocar_veterano()
 
 ## Una fase se confirma solo después de escribir el punto completo; el fallo restaura el anterior.
 func confirmar_accion(accion: String) -> bool:
