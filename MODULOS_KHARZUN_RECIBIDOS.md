@@ -1,5 +1,7 @@
 # Módulos recibidos de Kharzun y cueva
 
+**Integrado al juego principal:** mismo acceso habitual, con cierre narrativo conservado y 232 controles más arranque correctos en la carpeta principal. [Prueba, respaldo y alcance](INTEGRACION_MODULOS_KHARZUN_PRINCIPAL.md). La segunda visión propuesta todavía no se implementa.
+
 Cinco ZIP aportados por el creador desde `C:/Users/Emi/Desktop/Emblema/Pendientes`. Optimización sin ventanas expresamente autorizada: Blender secuencial con dos hilos, sin renderizar. Los originales no se modificaron, ni se subieron a otro servicio. No se gastaron créditos Meshy.
 
 ## Preparación
