@@ -25,5 +25,6 @@ void fragment() {
 	float roca=texture(mascara_cueva,uv).r;
 	float profundidad=mix(1.0,0.78,clamp(local.y,0.0,1.0));
 	// La roca oculta el texto también durante los destellos; no aparece un halo sobre ella.
+	COLOR.rgb*=vec3(0.70,0.78,0.76);
 	COLOR.a*=clamp(1.0-roca,0.0,1.0)*opacidad*profundidad*(0.9+0.1*pulso);
 }

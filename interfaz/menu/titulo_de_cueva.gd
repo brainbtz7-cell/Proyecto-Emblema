@@ -41,7 +41,8 @@ func encuadrar(tamano: Vector2,recorte: Vector2,imagen: Vector2) -> void:
 	efecto.set_shader_parameter("region_imagen",Vector4(origen.x,origen.y,extension.x,extension.y))
 	efecto.set_shader_parameter("tamano_etiqueta",size)
 
-func actualizar(tiempo: float,pulso: float) -> void:
+func actualizar(tiempo: float,pulso: float,corriente := 0.0) -> void:
 	var efecto:=material as ShaderMaterial
 	efecto.set_shader_parameter("tiempo",tiempo)
 	efecto.set_shader_parameter("pulso",pulso)
+	efecto.set_shader_parameter("distorsion",ajustes.distorsion*corriente)

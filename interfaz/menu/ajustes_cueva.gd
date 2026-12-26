@@ -12,9 +12,9 @@ extends Resource
 @export var imagen_titulo: Texture2D=preload("res://interfaz/menu/arte/emblema_metalico_aprobado.png")
 @export var region_logo := Rect2(244,224,1730,290)
 ## Ancho sobre la ilustración original; se reduce automáticamente en pantallas estrechas.
-@export_range(400,1500,10) var ancho_logo := 900.0
+@export_range(400,1500,10) var ancho_logo := 700.0
 ## Conserva el oro del original, atenuado para el entorno submarino.
-@export_range(.1,1,.01) var opacidad_logo := .65
+@export_range(.1,1,.01) var opacidad_logo := .52
 ## Espacios visuales entre letras; el nombre original se conserva sin separadores.
 @export_range(0,4,1) var espacios_entre_letras := 2
 @export var fuente_titulo: Font=preload("res://interfaz/fuentes/cormorant_garamond.ttf")
@@ -111,13 +111,20 @@ extends Resource
 @export_range(0,.01,.0001) var velocidad_sedimento := .002
 ## Opacidad de las motas, deliberadamente baja.
 @export_range(0,.2,.01) var opacidad_sedimento := .08
-## Burbujas visibles que ascienden con un pequeño vaivén, sin física.
-@export_range(0,32,1) var burbujas := 14
 ## Radio de las burbujas en píxeles para una ventana de 720 de alto.
 @export var radio_burbujas := Vector2(2.5,5.5)
-## Alturas de pantalla recorridas por segundo.
-@export_range(0,.1,.001) var velocidad_burbujas := .035
 ## Opacidad del contorno transparente, sin brillo aditivo.
 @export_range(0,.7,.01) var opacidad_burbujas := .24
 ## Permite dejar fija la imagen sin modificar la navegación del menú.
 @export var animado := true
+
+@export_group("Corrientes intermitentes")
+## Inicio de una corriente cada cinco segundos; el agua descansa entre pasadas.
+@export_range(2,20,.5) var intervalo_corriente := 5.0
+@export_range(.5,4,.1) var duracion_corriente := 2.4
+## Tres respiraderos visuales, independientes del contorno de la cueva.
+@export var intervalos_burbujas := Vector3(5,7,8)
+## X/Y en pantalla: zonas separadas del texto central.
+@export var focos_burbujas := PackedVector2Array([Vector2(.16,.82),Vector2(.78,.70),Vector2(.89,.95)])
+@export_range(2,10,1) var burbujas_por_grupo := 5
+@export_range(1,6,.1) var duracion_grupo_burbujas := 3.6

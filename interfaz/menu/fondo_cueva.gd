@@ -27,6 +27,7 @@ var titulo: TextureRect
 var material_agua: ShaderMaterial
 var tiempo := 0.0
 var pulso := 0.0
+var corriente_actual := 0.0
 var pulso_medio := 0.0
 var pulso_boca := 0.0
 var resonancia: AudioStreamPlayer
@@ -43,7 +44,6 @@ var _destellos: Array[Dictionary]=[]
 var _ultima_cantidad := 0
 var _repeticiones_cantidad := 0
 var _particulas: Array[Vector4]=[]
-var _burbujas: Array[Vector4]=[]
 var _recorte := Vector2.ONE
 var _imagen_mascara: Image
 
@@ -65,7 +65,7 @@ func _ready() -> void:
 	material_agua.set_shader_parameter("fuerza_boca",ajustes.fuerza_boca)
 	material_agua.set_shader_parameter("intensidad_luz",ajustes.luz_destello)
 	material_agua.set_shader_parameter("apagado_luz",ajustes.apagado_luz)
-	material_agua.set_shader_parameter("distorsion",ajustes.distorsion)
+	material_agua.set_shader_parameter("distorsion",0.0)
 	material_agua.set_shader_parameter("velocidad_agua",ajustes.velocidad_agua)
 	material_agua.set_shader_parameter("luz_ambiente",ajustes.luz_ambiente)
 	material_agua.set_shader_parameter("luz_fondo",ajustes.luz_fondo)
@@ -100,8 +100,6 @@ func _ready() -> void:
 	burbujas=Burbujas.new()
 	burbujas.name="BurbujasAscendentes"
 	add_child(burbujas)
-	for i in ajustes.burbujas:
-		_burbujas.append(Vector4(_azar.randf_range(.12,.96),float(i)/ajustes.burbujas,_azar.randf_range(.7,1.3),_azar.randf_range(0,TAU)))
 	_proximo_pulso=ajustes.espera_inicial
 	resonancia=AudioStreamPlayer.new()
 	resonancia.name="ResonanciaDeLaPresencia"
@@ -155,7 +153,9 @@ func avanzar_animacion(delta: float) -> void:
 	material_agua.set_shader_parameter("pulso_medio",pulso_medio)
 	material_agua.set_shader_parameter("pulso_boca",pulso_boca)
 	material_agua.set_shader_parameter("tiempo",tiempo)
-	titulo.actualizar(tiempo,maxf(pulso,pulso_medio))
+	corriente_actual=envolvente_corriente(tiempo)
+	material_agua.set_shader_parameter("distorsion",ajustes.distorsion*corriente_actual*2.0)
+	titulo.actualizar(tiempo,maxf(pulso,pulso_medio),corriente_actual*2.0)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
 	algas.actualizar(tiempo,size,_recorte,maxf(pulso,pulso_medio))
@@ -219,20 +219,35 @@ func _actualizar_burbujas() -> void:
 	burbujas.radios.clear()
 	burbujas.opacidades.clear()
 	var escala:=maxf(.5,size.y/720.0)
-	for base in _burbujas:
-		var y:=fposmod(base.y-tiempo*ajustes.velocidad_burbujas*base.z,1.16)-.08
-		var x:=base.x+sin(tiempo*.8+base.w)*.008
-		var borde:=smoothstep(-.04,.06,y)*(1-smoothstep(.94,1.04,y))
-		burbujas.puntos.append(Vector2(x,y)*size)
-		burbujas.radios.append(lerpf(ajustes.radio_burbujas.x,ajustes.radio_burbujas.y,(base.z-.7)/.6)*escala)
-		burbujas.opacidades.append(ajustes.opacidad_burbujas*base.z*borde*_visibilidad_cueva(Vector2(x,y)))
+	for grupo in mini(3,ajustes.focos_burbujas.size()):
+		var periodo: float=maxf(1,ajustes.intervalos_burbujas[grupo])
+		if tiempo<periodo:continue
+		var edad:=fposmod(tiempo,periodo)
+		var foco: Vector2=ajustes.focos_burbujas[grupo]
+		for i in ajustes.burbujas_por_grupo:
+			var t: float=(edad-i*.17)/maxf(.1,ajustes.duracion_grupo_burbujas)
+			if t<0 or t>=1:continue
+			var fase: float=grupo*2.1+i*1.7
+			var x: float=foco.x+sin(t*4+fase)*.008+float(i%3-1)*.007
+			var y: float=foco.y-t*(.24+.025*(i%3))
+			var borde: float=smoothstep(0,.12,t)*(1-smoothstep(.7,1,t))
+			burbujas.puntos.append(Vector2(x,y)*size)
+			burbujas.radios.append(lerpf(ajustes.radio_burbujas.x,ajustes.radio_burbujas.y,float(i%4)/3)*escala*(.85+t*.25))
+			burbujas.opacidades.append(ajustes.opacidad_burbujas*borde)
 	burbujas.queue_redraw()
 
 func _visibilidad_cueva(uv_pantalla: Vector2) -> float:
-	# Misma región que la imagen: las partículas tampoco revelan agua o piso fuera de ella.
+	# El sedimento conserva el contorno de roca; los tres respiraderos usan sus propias zonas.
 	var uv: Vector2=(uv_pantalla-Vector2(.5,.5))*_recorte+Vector2(.5,.5)
 	if uv.x<0 or uv.x>1 or uv.y<0 or uv.y>1:return 0.0
 	var x:=mini(_imagen_mascara.get_width()-1,int(uv.x*_imagen_mascara.get_width()))
 	var y:=mini(_imagen_mascara.get_height()-1,int(uv.y*_imagen_mascara.get_height()))
 	var contorno:=_imagen_mascara.get_pixel(x,y).r
 	return contorno*(1-smoothstep(ajustes.ocultar_primer_plano.x,ajustes.ocultar_primer_plano.y,uv.y))
+
+func envolvente_corriente(instante: float) -> float:
+	var periodo: float=maxf(1,ajustes.intervalo_corriente)
+	if instante<periodo:return 0.0
+	var t: float=fposmod(instante,periodo)/minf(periodo,ajustes.duracion_corriente)
+	if t>=1:return 0.0
+	return smoothstep(0,.3,t)*(1-smoothstep(.65,1,t))
