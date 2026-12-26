@@ -44,10 +44,14 @@ func destino_actual() -> String:
 	if not origen.hitos.has("duelo_0"):return "aspirante_0"
 	if not origen.hitos.has("duelo_1"):return "aspirante_1"
 	return "forjar"
+## El puente de prueba no completa ninguna fase narrativa.
+func permite_salida_provisional() -> bool:
+	if not origen.iniciado or not origen.hitos.has("encargo_antico"):return false
+	return origen.paso=="cueva" or (origen.paso=="posada" and origen.hitos.has_all(["derrota_marcado","salvacion_marca"]))
 func objetivo() -> String:
 	match destino_actual():
 		"salvacion":return "La Marca resplandece. La salvación está en curso."
-		"posada":return "Despertaste en la posada. La denuncia de Antico y la huida son la próxima continuación."
+		"posada":return "Despertaste en la posada. Acercate a la puerta y pulsá E para continuar a Salbruma (prueba). La denuncia de Antico y la huida siguen pendientes."
 		"vision":return "Escuchá el nuevo llamado desde la cueva."
 		"antico":return ajustes_antico.objetivo_consejero
 		"cueva":return ajustes_antico.objetivo_patrulla+"\n"+ajustes_antico.aviso_continuacion

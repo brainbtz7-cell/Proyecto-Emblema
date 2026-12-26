@@ -1,5 +1,5 @@
 extends Node
-## Puente temporal autorizado. No completa la cueva, la salvación ni la huida.
+## Puente temporal autorizado: conserva la fase y los hitos, sin completar la huida.
 var ciudad: Node3D
 var crear_preparacion: Callable
 var ocupado:=false
@@ -9,13 +9,20 @@ var _capa: CanvasLayer
 var _espera: Control
 @export_multiline var aviso:="El resto del prólogo está en preparación. Podés continuar las pruebas desde Bajíos conservando clase, equipo y progreso. La cueva y la huida seguirán pendientes."
 func disponible() -> bool:
-	return is_instance_valid(ciudad) and ciudad.estado.origen.paso=="cueva" and ciudad.estado.origen.hitos.has("encargo_antico")
-func ofrecer(actor: Node3D) -> void:
+	return is_instance_valid(ciudad) and ciudad.estado.permite_salida_provisional()
+@export_multiline var aviso_posada:="Despertaste en la posada. Podés continuar las pruebas desde Bajíos conservando clase, equipo y progreso. La salvación queda registrada; la denuncia de Antico y la huida siguen pendientes."
+func ofrecer(actor: Node3D,al_salir_a_kharzun: Callable=Callable()) -> void:
 	if ocupado or not disponible() or not is_instance_valid(actor) or not actor.has_method("a_diccionario") or Interfaz.ocupada():return
 	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true
-	var respuesta: int=await Interfaz.dialogo.preguntar("Continuar pruebas",ciudad.ajustes_antico.recordatorio+"\n\n"+aviso,["Continuar a Salbruma (prueba)","Seguir en Kharzun"],1)
+	var en_posada: bool=ciudad.estado.origen.paso=="posada"
+	var texto: String=aviso_posada if en_posada else ciudad.ajustes_antico.recordatorio+"\n\n"+aviso
+	var opciones: Array=["Continuar a Salbruma (prueba)","Salir a Kharzun","Quedarme en la posada"] if en_posada and al_salir_a_kharzun.is_valid() else ["Continuar a Salbruma (prueba)","Seguir en Kharzun"]
+	var respuesta: int=await Interfaz.dialogo.preguntar("Continuar pruebas",texto,opciones,opciones.size()-1)
 	Interfaz.dialogo.cerrar()
-	if respuesta!=0:_liberar();return
+	if respuesta!=0:
+		_liberar()
+		if respuesta==1 and en_posada and al_salir_a_kharzun.is_valid():al_salir_a_kharzun.call(actor)
+		return
 	var datos: Dictionary=actor.a_diccionario()
 	await _viajar(datos)
 func _viajar(datos: Dictionary) -> void:

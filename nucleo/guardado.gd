@@ -91,7 +91,7 @@ func guardar_salida_provisional_del_origen(datos_jugador: Dictionary) -> bool:
 	var escena:=_escena_jugable()
 	if escena==null or escena.scene_file_path!="res://mundo/kharzun/kharzun.tscn" or datos_jugador.is_empty():return false
 	var estado:=escena.get_node_or_null("ProgresoDelOrigen")
-	if estado==null or estado.origen.paso!="cueva" or not estado.origen.hitos.has("encargo_antico"):return false
+	if estado==null or not estado.has_method("permite_salida_provisional") or not estado.permite_salida_provisional():return false
 	var destino:="res://mundo/salbruma/salbruma.tscn"
 	var escenarios: Dictionary=_datos.get("escenarios",{}).duplicate(true)
 	# Si ya se escribió el traslado y falló la apertura, reintentar no pisa el personaje de destino.

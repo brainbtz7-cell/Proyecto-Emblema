@@ -1,7 +1,7 @@
 extends RefCounted
 ## La ubicación adapta el mismo objetivo del origen, sin adelantar un destino no construido.
 static func destino(estado: Node,p: Vector3,en_habitacion: bool,en_forja: bool,antico: Vector3,entrada_cueva:=Vector3(30,0,-53)) -> Dictionary:
-	if en_habitacion:return {"posicion":Vector2(0,4.5),"nombre":"Salida"}
+	if en_habitacion:return {"posicion":Vector2(0,4.5),"nombre":"Salida / Salbruma (prueba)" if estado.origen.paso=="posada" else "Salida"}
 	var id: String=estado.destino_actual()
 	if en_forja:
 		return {"posicion":Vector2(2.8,-3.8),"nombre":"Forjador"} if id in ["forjador","forjar"] else {"posicion":Vector2(0,4.5),"nombre":"Salida"}

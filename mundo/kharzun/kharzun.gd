@@ -153,7 +153,11 @@ func _recuperar_espacio_de_camara(delta: float) -> void:
 
 func _crear_viaje(posicion: Vector3,llegada: Vector3,accion: String) -> void:
 	var entrada:=Marker3D.new();entrada.position=llegada;add_child(entrada)
-	var viaje:=BoteDeViaje.new();viaje.name=accion.validate_node_name();viaje.position=posicion;viaje.destino=entrada;viaje.accion=accion;viaje.efecto_de_travesia=&""
+	var viaje: BoteDeViaje
+	if accion=="Salir de la habitación":
+		viaje=preload("res://mundo/kharzun/salida_de_habitacion.gd").new();viaje.set("ciudad",self)
+	else:viaje=BoteDeViaje.new()
+	viaje.name=accion.validate_node_name();viaje.position=posicion;viaje.destino=entrada;viaje.accion=accion;viaje.efecto_de_travesia=&""
 	var zona:=Interactuable.new();zona.name="Interactuable";var forma:=CollisionShape3D.new();var esfera:=SphereShape3D.new();esfera.radius=1.25;forma.shape=esfera;forma.position.y=.8;zona.add_child(forma);viaje.add_child(zona);add_child(viaje)
 
 func _crear_hud() -> void:
