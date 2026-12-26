@@ -1,0 +1,28 @@
+{
+  "modo": "headless, perfil temporal, sin ventanas",
+  "controles_marcas": 27,
+  "controles_prologo_cierre_salvacion": 138,
+  "clips": 14,
+  "fases_por_clip": 4,
+  "vertices": 252,
+  "separacion_maxima_m": 0.00060022622347,
+  "revision_artistica_nueva": false,
+  "registros": [
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Aliento\\marcas.log",
+      "sha256": "671f15560b265cf6abb0f6087946097716fcbba4042de37392b8d1c1d4e438ee"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Aliento\\prueba_prologo_ampliado.log",
+      "sha256": "e4300dfba3af0e9623706476638496d7d30ed1e80e91f4e7392f1a4171d30415"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Aliento\\prueba_cierre_kharzun.log",
+      "sha256": "286c788b601295d74e0f71a4366404fe713de8826cf8669c0073921196119d9f"
+    },
+    {
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\Aliento\\prueba_salvacion_marcado.log",
+      "sha256": "4990a6974c5b29172a7d007113dce7b8d9b699ffa5469bb0dfc709ce200047df"
+    }
+  ]
+}

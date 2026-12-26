@@ -1,5 +1,8 @@
 # Registro local de adaptación
 
+**Aliento aprobado y aplicado en copia aislada:** Portavoz con marca ligada a los pesos de su piel; El Marcado con el mismo glifo invertido 180° sobre el cuello visible de su figura provisional. Resplandor unido a la salvación, sin pulso permanente ni cambiar el título. **27 controles de marcas y 138 del prólogo/cierre/salvación correctos**, sin ventanas. [Aplicación, ajustes y límites](MARCA_ALIENTO_PERSONAJES.md). Preparado para incorporar junto con el prólogo ampliado, viaje en cómic, llegada N2 y rescate único del Whiskerwolf. La revisión gráfica anterior no incluye estas marcas nuevas. Principal todavía `d677ed4`; partidas y accesos intactos.
+
+
 **Revisión visual autorizada del prólogo ampliado completada en copia aislada:** habitación, Veterano, forja, tres pruebas, viaje, tres rondas ante El Marcado, salvación, cierre y Salbruma N2 comprobados con figuras reales. Rescate y seguimiento del Whiskerwolf, sin adelantar el ataque coordinado. Corregidos cámara tapada junto a la forja, rótulos, miradas, cartelas/recortes del cómic y emplazamiento/encuadre del rescate. **131 controles gráficos, 138 ligeros y arranque correctos**; 13 capturas seleccionadas. [Galería, alcance y límites](KHARZUN_PROLOGO_AMPLIADO_REVISION_VISUAL.md). [Umbral, Vínculo y Aliento](arte_diseno/kharzun/marcas_v2/LEEME.md) preparados como alternativas de marca; sin aplicar a pieles o título. Ventanas cerradas; principal `d677ed4`, perfiles jugables y accesos intactos. Sin créditos Meshy ni publicación remota.
 
 

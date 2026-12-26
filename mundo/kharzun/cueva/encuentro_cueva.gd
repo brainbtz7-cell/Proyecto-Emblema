@@ -101,11 +101,15 @@ func _salvar() -> void:
 	_capa=CanvasLayer.new();_capa.name="SalvacionPorLaMarca";_capa.layer=130;add_child(_capa)
 	_negro=ColorRect.new();_negro.color=Color(0,0,0,0);_negro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);_capa.add_child(_negro)
 	_resplandor=OmniLight3D.new();_resplandor.name="ResplandorDeLaMarca";_resplandor.light_color=ajustes.color_resplandor;_resplandor.light_energy=0;_resplandor.omni_range=12;ciudad.jugador.add_child(_resplandor);_resplandor.position=Vector3(0,1.2,0)
-	_transicion=create_tween();_transicion.tween_property(_resplandor,"light_energy",5.0,ajustes.tiempo_resplandor).set_trans(Tween.TRANS_SINE)
+	_transicion=create_tween()
+	_transicion.tween_method(_iluminar_marca,0.0,1.0,ajustes.tiempo_resplandor)
+	_transicion.parallel().tween_property(_resplandor,"light_energy",5.0,ajustes.tiempo_resplandor).set_trans(Tween.TRANS_SINE)
 	_transicion.tween_property(_negro,"color:a",1.0,ajustes.tiempo_fundido)
 	await _transicion.finished
 	if not is_inside_tree():return
 	_intentar_despertar()
+func _iluminar_marca(fraccion: float) -> void:
+	preload("res://efectos/marcas/marca_aliento.gd").establecer_resplandor(ciudad.jugador,fraccion*preload("res://efectos/marcas/aliento.tres").intensidad_salvacion)
 func confirmar_despertar() -> bool:
 	if ciudad.estado.origen.paso!="salvacion":return false
 	var anterior: Vector3=ciudad.jugador.global_position
@@ -121,12 +125,14 @@ func _intentar_despertar() -> void:
 			var boton:=Button.new();boton.text="Reintentar guardado";boton.pressed.connect(_intentar_despertar);columna.add_child(boton);boton.grab_focus()
 		return
 	if _negro.has_node("Reintentar"):_negro.get_node("Reintentar").queue_free()
+	_iluminar_marca(0.0)
 	if is_instance_valid(_resplandor):_resplandor.queue_free();_resplandor=null
 	_transicion=create_tween();_transicion.tween_property(_negro,"color:a",0.0,ajustes.tiempo_fundido)
 	await _transicion.finished
 	if is_inside_tree():
 		_limpiar();Interfaz.mostrar_aviso_contextual("Posada de Kharzun","Has despertado. La cueva quedó atrás.")
 func _limpiar() -> void:
+	if is_instance_valid(ciudad):_iluminar_marca(0.0)
 	if _transicion!=null:_transicion.kill();_transicion=null
 	if is_instance_valid(_resplandor):_resplandor.queue_free()
 	if is_instance_valid(_capa):_capa.queue_free()

@@ -66,6 +66,7 @@ func _ready() -> void:
 	animador.advance(0)
 	_malla_manos = $Inclinacion/Giro/Visual.find_child("KlaimyrMeshy",true,false) as MeshInstance3D
 	if _malla_manos != null:
+		preload("res://efectos/marcas/marca_aliento.gd").instalar_portavoz(_malla_manos)
 		for sufijo: String in ["Derecho","Izquierdo"]:
 			_formas_manos[sufijo] = _malla_manos.find_blend_shape_by_name("Agarre"+sufijo)
 
