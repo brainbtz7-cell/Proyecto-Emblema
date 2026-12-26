@@ -42,11 +42,13 @@ func colocar_veterano() -> void:
 	var v: Node3D=ciudad.duelos[2];var paso: String=ciudad.estado.origen.paso
 	v.titulo="Veterano de Guerra";v.rotulo.show()
 	var en_cuarto:=_etapa()=="intro" or paso=="posada"
-	v.position=ajustes.posicion_veterano if en_cuarto else ajustes.posicion_coliseo
 	if en_cuarto:
+		v.position=ajustes.posicion_veterano
 		v.show();v.habilitar(not ocupado);v.zona.accion="Hablar con el Veterano";v.mirar_hacia(ciudad.jugador.global_position)
 	elif paso in ["huida","completado"]:v.hide();v.habilitar(false)
+	elif is_instance_valid(ciudad.get("vida_del_distrito")) and ciudad.vida_del_distrito.colocar_veterano():pass
 	else:
+		v.position=ajustes.posicion_coliseo
 		v.visible=ciudad.estado.origen.hitos.has("duelo_1");v.habilitar(ciudad.estado.puede_duelo(2) or paso=="segunda_vision");v.mirar_hacia(Vector3(46,0,18));v.zona.accion="Continuar la visión" if paso=="segunda_vision" else v.accion
 func comenzar() -> void:
 	if ocupado or not requiere_intervencion() or Interfaz.ocupada():return

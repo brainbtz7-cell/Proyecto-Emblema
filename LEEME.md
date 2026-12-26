@@ -1,5 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Ampliación del prólogo implementada solo en copia aislada:** Veterano en las calles y elección de motivación; vecino, trabajador, guardia, caja y revisión de equipo antes de los duelos. Reconocimiento tras el coliseo; confirmación antes de cinco viñetas de viaje, encuentro del Desconocido que implica a Antico y continuidad a la posada. La llegada a Salbruma guarda el **nivel 2** junto con el cierre; premios únicos, con recuperación ante fallo. Domador rescata al Whiskerwolf en Bajíos; el Uscita especial conserva el desbloqueo del ataque coordinado. **138 controles ligeros y arranque correctos**, sin ventanas. [Guía, configuración y límites](KHARZUN_ACTIVIDADES_VIAJE_Y_COMPANERO.md). [Ambas marcas y prueba de la E en el título](arte_diseno/kharzun/marcas_v1/propuesta_marcas_y_titulo.png) son propuestas para revisar, sin aplicar al logo ni a las pieles. Pendiente revisión visual en juego; principal `d677ed4`, partidas y accesos sin editar. Sin créditos Meshy ni publicación remota.
+
+
 **Cinco módulos recibidos incorporados al principal:** nuevas fachadas de Posada/Forja, pórtico y graderío del coliseo, más pared/bóveda en la cueva. **232 controles y arranque correctos en la carpeta principal**, sin ventanas; partidas, respaldos, lanzador, proyecto y segunda visión actual idénticos por SHA-256. [Cómo probar y respaldo](INTEGRACION_MODULOS_KHARZUN_PRINCIPAL.md). Mismo acceso «Proyecto Emblema - Jugar»; cierre narrativo integrado conservado. Modelos preparados a 102.000 triángulos distintos y PBR 2K/S3TC; apariencia del lote pendiente de revisión gráfica. [Segunda visión: propuesta de seis viñetas](PROPUESTA_SEGUNDA_VISION_MARCADO.md), todavía sin implementar. Las entradas que dejan este lote pendiente de traslado son antecedentes. Base `cb86958` conservada; sin créditos o publicación remota.
 
 **Cinco módulos de Kharzun preparados y comprobados en copia aislada:** pared/bóveda de cueva, fachada de Posada/Forja, pórtico y siete sectores de gradas. 6.727.400 → 102.000 triángulos distintos, PBR 2K/S3TC y colisiones nativas; originales intactos. **232 controles ligeros correctos**, incluidos accesos, apoyo de espectadores, recorrido, cierre y salvación; sin ventanas. [Archivos y límites](MODULOS_KHARZUN_RECIBIDOS.md). Optimización autorizada, secuencial y con dos hilos; pendiente traslado del lote al principal y revisión artística en juego. [Segunda visión: propuesta de seis viñetas con El Marcado](PROPUESTA_SEGUNDA_VISION_MARCADO.md), sin modificar la versión jugable hasta revisar el guion.
@@ -544,6 +547,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
   atributos, experiencia ni objetos ordinarios.
 
 ## Qué es provisional
+
+- Ampliación de Kharzun: figurantes de vecino/trabajador/guardia y banco con recursos existentes, ubicación/ficha del rescate del Whiskerwolf y premios configurables. Ambas marcas, su ubicación corporal y la E del título siguen como propuesta visual, sin aplicar. [Alcance de esta revisión](KHARZUN_ACTIVIDADES_VIAJE_Y_COMPANERO.md).
 
 Kharzun: los seis espectadores reutilizan el Klaimyr robusto existente como figurantes; los peces pequeños son geometría original simplificada de ambiente, sin especie canónica nueva. Altura y aspecto de la superficie, ritmo y amplitud del nado quedan ajustables y pendientes de revisión visual autorizada. No sustituyen modelos aprobados ni agregan reglas de combate.
 

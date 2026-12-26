@@ -35,6 +35,7 @@ func _ready() -> void:
 	var maestro:=preload("res://mundo/salbruma/maestro_y_leyendas.gd").new()
 	maestro.name="MaestroYLeyendas"
 	add_child(maestro)
+	var rescate:=preload("res://mundo/salbruma/rescate_whiskerwolf.gd").new();rescate.name="RescateWhiskerwolf";add_child(rescate)
 
 func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 	var version := int(nodos.get("Geografia",{}).get("revision",0))

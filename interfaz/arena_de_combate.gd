@@ -98,7 +98,7 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	modelo_rival.rotation = Vector3.ZERO
 	modelo_propio.look_at(Vector3(puntos[1].x, puntos[0].y, puntos[1].z))
 	modelo_rival.look_at(Vector3(puntos[0].x, puntos[1].y, puntos[0].z))
-	if arma=="whip":
+	if arma=="whip" and propio.get_meta("whiskerwolf_reclutado",true):
 		companero_domador = load("res://fauna/companeros/figura_whiskerwolf.gd").new()
 		companero_domador.name = "WhiskerwolfEnCombate"
 		escenario.add_child(companero_domador)

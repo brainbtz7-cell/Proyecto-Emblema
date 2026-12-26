@@ -1,0 +1,16 @@
+[
+  {
+    "archivo": "arte_diseno/kharzun/marcas_v1/propuesta_marcas_y_titulo.png",
+    "bytes": 2766432,
+    "sha256": "6ea7a89bcba3b940736a725e644f54ba933af5de2a468fbecc5f778ddc7a36eb",
+    "herramienta": "image_gen integrada",
+    "estado": "propuesta para revisar"
+  },
+  {
+    "archivo": "interfaz/narrativa/arte_viaje/viaje_cueva.png",
+    "bytes": 2113504,
+    "sha256": "079896d1fed00353b1945bd8a91ca924cc35757f584e156c4131b6eb54f59afe",
+    "herramienta": "image_gen integrada",
+    "estado": "viaje aprobado, ilustración nueva pendiente de revisión en juego"
+  }
+]

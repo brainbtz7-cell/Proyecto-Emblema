@@ -54,7 +54,7 @@ func correr() -> void:
 	var personaje: Dictionary=ciudad.jugador.a_diccionario().duplicate(true);personaje.erase("posicion")
 	await create_timer(.3).timeout;c.comenzar();await completar_dialogo(c)
 	verificar(ciudad.estado.origen.hitos.has("veterano_aviso") and is_instance_valid(c.lector),"advertencia aprobada da paso a las viñetas")
-	var l: Control=c.lector;l.set_process(false)
+	var l: Control=c.lector;l.set_process(false);l.tiempo=0
 	verificar(l.pagina.mostradas==0,"primera viñeta no aparece inmediatamente")
 	l.avanzar_tiempo(.9);verificar(l.pagina.mostradas==0,"se respeta la espera inicial de un segundo")
 	l.avanzar_tiempo(.2);verificar(l.pagina.mostradas==1 and c.mostradas==1,"primera viñeta guardada y revelada")
@@ -69,7 +69,7 @@ func correr() -> void:
 	verificar(ciudad.estado.origen.paso=="huida" and ciudad.estado.origen.hitos.has("denuncia_antico") and c.pagina_actual==1,"lectura de la denuncia confirma el comienzo de la huida")
 	# Otro cierre/reanudación conserva la segunda página, sin volver a la denuncia.
 	current_scene=null;ciudad.queue_free();await cuadros();verificar(guardado.cargar(),"checkpoint de huida recuperable")
-	change_scene_to_packed(escena);await scene_changed;ciudad=current_scene;await cuadros(12);c=ciudad.continuacion;await create_timer(.3).timeout;c.comenzar();await cuadros();l=c.lector;l.set_process(false)
+	change_scene_to_packed(escena);await scene_changed;ciudad=current_scene;await cuadros(12);c=ciudad.continuacion;await create_timer(.3).timeout;c.comenzar();await cuadros();l=c.lector;l.set_process(false);l.tiempo=0
 	verificar(l.indice_pagina==1 and l.pagina.tipo=="huida" and not ui.dialogo.abierto,"reanudar no repite la intro, advertencia ni denuncia")
 	verificar(not guardado.guardar_fin_del_origen(ciudad.jugador.a_diccionario()) and ciudad.estado.origen.paso=="huida","no se puede cerrar el origen sin terminar de leer la huida")
 	l.avanzar_tiempo(2)
@@ -89,7 +89,10 @@ func correr() -> void:
 	verificar(current_scene!=ciudad and current_scene.scene_file_path=="res://mundo/salbruma/salbruma.tscn","final enlaza automáticamente con Salbruma")
 	var archivo: Dictionary=guardado._leer(guardado.ruta);var origen: Dictionary=archivo.escenarios["res://mundo/kharzun/kharzun.tscn"].ProgresoDelOrigen
 	verificar(origen.paso=="completado" and origen.hitos.has_all(["veterano_intro","veterano_aviso","denuncia_antico","huida_kharzun"]),"cierre completo escrito junto con el traslado")
-	verificar(JSON.parse_string(JSON.stringify(current_scene.get_node("Jugador").recibidos))==JSON.parse_string(JSON.stringify(personaje)),"clase, vida, nivel, experiencia y equipo conservados sin premios inventados")
+	var recibidos: Dictionary=current_scene.get_node("Jugador").recibidos.duplicate(true)
+	verificar(recibidos.nivel==2 and recibidos.progreso.nivel==2,"cierre llega a Salbruma en nivel 2")
+	for clave: String in ["nivel","progreso"]:recibidos.erase(clave);personaje.erase(clave)
+	verificar(JSON.parse_string(JSON.stringify(recibidos))==JSON.parse_string(JSON.stringify(personaje)),"clase, vida y equipo conservados al subir de nivel")
 	verificar(current_scene.get_node("Jugador").position==Vector3(-35,.05,33) and not guardado.origen_kharzun,"Bajíos usa su llegada normal y Continuar apunta a Salbruma")
 	verificar(not ui.en_secuencia and not ui.has_node("EsperaSalidaDePrueba"),"cierre libera controles y pantalla de carga")
 	var destino:=current_scene;current_scene=null;destino.queue_free();await cuadros()

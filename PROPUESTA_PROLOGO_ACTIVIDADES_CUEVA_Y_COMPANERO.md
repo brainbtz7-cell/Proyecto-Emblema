@@ -1,5 +1,8 @@
 # Propuesta de ampliación del prólogo: pertenecer a Kharzun antes de perderla
 
+> Implementación autorizada posteriormente: [actividades, viaje y compañero en la copia aislada](KHARZUN_ACTIVIDADES_VIAJE_Y_COMPANERO.md). El contenido siguiente se conserva como antecedente de la propuesta aprobada. Las marcas se presentan para revisión; no se aplicaron al título ni a los modelos.
+
+
 **Documento para revisión; no implementado.** Responde al pedido de ampliar despertar/forja/pruebas, advertir antes del viaje a la cueva, reconocer la cueva del sueño, desarrollar el encuentro con El Marcado, llegar a Salbruma en nivel 2 y dar una presentación narrativa al compañero del Domador.
 
 El juego principal y la copia aislada conservan su código jugable. Esta propuesta no modifica el Documento Maestro. Las actividades, diálogos, porcentajes y montaje de viñetas siguientes son propuestas; las marcas visuales todavía requieren diseño y aprobación.

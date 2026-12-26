@@ -2,6 +2,7 @@ extends Node
 signal cambiado
 const PROGRESO = preload("res://mundo/kharzun/progreso_del_origen.gd")
 var origen := PROGRESO.new()
+var requiere_preparacion:=false
 var ajustes_antico: Resource = preload("res://mundo/kharzun/ajustes_antico.tres")
 func _ready() -> void:
 	add_to_group("persistentes");origen.iniciar()
@@ -11,10 +12,15 @@ func desde_diccionario(datos: Dictionary) -> void:
 	if candidato.desde_diccionario(datos) and candidato.iniciado:
 		origen=candidato;cambiado.emit()
 func puede_duelo(indice: int) -> bool:
+	if indice in [0,1] and requiere_preparacion and not origen.hitos.has("equipo_preparado") and not origen.hitos.has("duelo_0"):return false
 	if indice==2:return origen.paso=="coliseo" and origen.hitos.has("arma_forjada")
 	return indice in [0,1] and origen.paso=="armamento" and origen.hitos.has("encargo_forja") and not origen.hitos.has("duelo_"+str(indice)) and (indice==0 or origen.hitos.has("duelo_0"))
 func aplicar(accion: String) -> bool:
 	match accion:
+		"ayuda_taller":return origen.registrar_hito(accion) if origen.paso=="armamento" and origen.hitos.has("encargo_forja") else false
+		"equipo_preparado":return origen.registrar_hito(accion) if origen.paso=="armamento" and origen.hitos.has("ayuda_taller") else false
+		"reconocimiento":return origen.registrar_hito(accion) if origen.paso=="segunda_vision" else false
+		"viaje_cueva","llegada_cueva":return origen.registrar_hito(accion) if origen.paso=="cueva" and origen.hitos.has("encargo_antico") else false
 		"veterano_intro":return origen.registrar_hito(accion) if origen.paso=="armamento" and not origen.hitos.has("encargo_forja") else false
 		"veterano_aviso":return origen.registrar_hito(accion) if origen.paso=="posada" and origen.hitos.has("salvacion_marca") else false
 		"denuncia_antico":

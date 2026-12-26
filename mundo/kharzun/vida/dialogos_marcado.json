@@ -1,0 +1,22 @@
+[
+  {
+    "habla": "Desconocido",
+    "texto": "He visto generaciones enteras venir hasta mí. Ninguna aprendió de la anterior."
+  },
+  {
+    "habla": "{nombre}",
+    "texto": "Busco una patrulla de Kharzun."
+  },
+  {
+    "habla": "Desconocido",
+    "texto": "Antico cumplió su parte. Te trajo hasta mí."
+  },
+  {
+    "habla": "{nombre}",
+    "texto": "¿Me estaba esperando?"
+  },
+  {
+    "habla": "Desconocido",
+    "texto": "Desde antes de que supieras que vendrías."
+  }
+]

@@ -6,6 +6,8 @@ extends Node3D
 ## Acceso, cámara, figura, ficha y tiempos de la salvación, reemplazables desde el Inspector.
 @export var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres")
 @export var ajustes_cierre: Resource=preload("res://mundo/kharzun/cierre/ajustes.tres")
+@export var ajustes_vida: Resource=preload("res://mundo/kharzun/vida/ajustes.tres")
+var vida_del_distrito: Node
 var continuacion: Node
 var cueva: Node
 var salida_de_prueba: Node
@@ -69,6 +71,7 @@ func _ready() -> void:
 	salida_de_prueba=preload("res://mundo/kharzun/salida_de_prueba.gd").new();salida_de_prueba.name="SalidaDePrueba";salida_de_prueba.ciudad=self;add_child(salida_de_prueba)
 	_crear_cueva()
 	_crear_continuacion()
+	_crear_vida()
 	_crear_hud();estado.cambiado.connect(_actualizar)
 	Interfaz.establecer_en_menu_principal(false);Interfaz.establecer_mapa_disponible(false)
 	Interfaz.establecer_ubicacion("Kharzun","")
@@ -79,10 +82,15 @@ func _ready() -> void:
 	_actualizar();preparados=true
 	_registrar_ambientes.call_deferred()
 
+func _crear_vida() -> void:
+	if not ajustes_vida.habilitada:return
+	estado.requiere_preparacion=true
+	vida_del_distrito=preload("res://mundo/kharzun/vida/distrito.gd").new();vida_del_distrito.name="VidaDelDistrito";vida_del_distrito.ciudad=self;vida_del_distrito.ajustes=ajustes_vida;add_child(vida_del_distrito)
 func _crear_continuacion() -> void:
 	continuacion=preload("res://mundo/kharzun/cierre/controlador.gd").new();continuacion.name="RelatoFinalDelOrigen";continuacion.ciudad=self;continuacion.ajustes=ajustes_cierre;add_child(continuacion)
 func _usar_veterano(actor: Jugador) -> void:
 	if is_instance_valid(continuacion) and continuacion.requiere_intervencion():continuacion.comenzar();return
+	if is_instance_valid(vida_del_distrito) and vida_del_distrito.usar_veterano():return
 	_iniciar_duelo(actor,2)
 
 func _crear_cueva() -> void:
@@ -139,7 +147,7 @@ func _process(delta: float) -> void:
 	# El objetivo del origen acompaña la brújula local; no muestra encargos de Salbruma.
 	Interfaz.get_node("Seguimiento").hide()
 
-	if estado.origen.paso=="segunda_vision" and not _segunda_intentada and not combatiendo and not Interfaz.ocupada():_abrir_segunda_vision.call_deferred()
+	if estado.origen.paso=="segunda_vision" and (not is_instance_valid(vida_del_distrito) or vida_del_distrito.permite_vision()) and not _segunda_intentada and not combatiendo and not Interfaz.ocupada():_abrir_segunda_vision.call_deferred()
 
 ## Busca espacio real a los costados: el centro puede estar ocupado por el banco.
 func _recuperar_espacio_de_camara(delta: float) -> void:
@@ -182,8 +190,8 @@ func _actualizar() -> void:
 	var titulo: String="Kharzun · "+ajustes_antico.titulo_encargo if estado.origen.paso in ["mision_antico","cueva"] else "Kharzun · Prueba de ingreso"
 	if estado.origen.paso=="posada":titulo="Kharzun · Posada"
 	elif estado.origen.paso=="salvacion":titulo="Kharzun · La Marca"
-	_objetivo.text=titulo+"\n"+estado.objetivo()
-	if en_habitacion(jugador.global_position) and estado.origen.paso=="armamento" and not estado.origen.hitos.has("encargo_forja"):_objetivo.text="Kharzun · Tu habitación\nSalí de tu habitación y buscá al forjador."
+	_objetivo.text=titulo+"\n"+(vida_del_distrito.objetivo() if is_instance_valid(vida_del_distrito) else estado.objetivo())
+	if not is_instance_valid(vida_del_distrito) and en_habitacion(jugador.global_position) and estado.origen.paso=="armamento" and not estado.origen.hitos.has("encargo_forja"):_objetivo.text="Kharzun · Tu habitación\nSalí de tu habitación y buscá al forjador."
 	if estado.origen.paso=="armamento" and estado.origen.hitos.has("encargo_forja"):_objetivo.text+="\nMateriales de práctica: %d / 2"%materiales
 	actualizar_puestos()
 
@@ -198,15 +206,20 @@ func actualizar_puestos() -> void:
 func confirmar_accion(accion: String) -> bool:
 	if guardando:return false
 	var antes: Dictionary=estado.a_diccionario()
+	var progreso: Variant=jugador.get("progreso")
+	var experiencia_anterior: Dictionary=progreso.a_diccionario() if progreso!=null else {}
 	if not estado.aplicar(accion):return false
+	if is_instance_valid(vida_del_distrito):preload("res://mundo/kharzun/vida/experiencia.gd").aplicar(jugador,accion,ajustes_vida)
 	guardando=true
 	var ok:=Guardado.guardar()
 	guardando=false
 	if not ok:
+		if progreso!=null:progreso.restaurar(experiencia_anterior,int(experiencia_anterior.get("nivel",1)))
 		estado.desde_diccionario(antes);Interfaz.mostrar_aviso_contextual("No se pudo guardar","El objetivo sigue pendiente. Podés volver a intentar.");return false
 	estado.cambiado.emit();return true
 
 func _hablar_forjador(_actor: Jugador) -> void:
+	if is_instance_valid(vida_del_distrito):vida_del_distrito.hablar_forjador();return
 	if conversando or combatiendo:return
 	conversando=true
 	var arma: String=jugador.estilo_de_pelea.nombre_de_arma(jugador.estilo_de_pelea.arma)
@@ -227,6 +240,7 @@ func _iniciar_duelo(actor: Jugador,indice: int) -> void:
 	if combatiendo or conversando or not estado.puede_duelo(indice):return
 	conversando=true
 	var texto: String=ajustes.aviso_coliseo if indice==2 else ajustes.aviso_duelo
+	if is_instance_valid(vida_del_distrito) and indice<2:texto+="\n"+(["Observa cuándo prepara su ataque y decide cómo responder. Puedes defender sin esperar a tener habilidades nuevas.","Ataca cuando tengas una oportunidad y mantén un ritmo seguro; no necesitas apresurarte."][indice])
 	var aceptar: int=await Interfaz.dialogo.preguntar(duelos[indice].titulo,texto,["Comenzar la prueba","Todavía no"],1)
 	Interfaz.dialogo.cerrar();conversando=false
 	if aceptar!=0 or not is_inside_tree():return
@@ -269,6 +283,9 @@ func datos_minimapa() -> Dictionary:
 	if en_cueva(p):return cueva.recinto.datos_minimapa(p,jugador.modelo.global_rotation.y,estado.origen.paso)
 	var habitacion_actual:=en_habitacion(p);var forja_actual:=en_camara_seca(p)
 	var objetivo:=preload("res://mundo/kharzun/guia_del_origen.gd").destino(estado,p,habitacion_actual,forja_actual,ajustes_antico.posicion,ajustes_cueva.acceso_ciudad)
+	if is_instance_valid(vida_del_distrito):
+		var cotidiano: Dictionary=vida_del_distrito.destino()
+		if not cotidiano.is_empty():objetivo=cotidiano
 	var calles: Array=[];var edificios: Array[Rect2]=[]
 	if not habitacion_actual and not forja_actual:
 		for via: Dictionary in _plano_minimapa.avenidas+_plano_minimapa.calles_secundarias:

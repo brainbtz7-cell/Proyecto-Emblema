@@ -8,6 +8,7 @@ var figura: Node3D
 var zona: Interactuable
 var acceso: BoteDeViaje
 var retorno: BoteDeViaje
+var viaje_narrado: Node
 var ocupado:=false
 var _combate_activo:=false
 var _recuperacion_intentada:=false
@@ -21,7 +22,8 @@ func _ready() -> void:
 	acceso=_viaje(ciudad,ajustes.acceso_ciudad,recinto.to_global(ajustes.llegada),"Entrar en la cueva prohibida")
 	acceso.permiso_de_acceso=func()->bool:return ciudad.estado.origen.paso=="cueva" and ciudad.estado.origen.hitos.has("encargo_antico")
 	retorno=_viaje(recinto,Vector3(-28,0,14),ajustes.retorno_ciudad,"Volver a Kharzun")
-	retorno.permiso_de_acceso=func()->bool:return ciudad.estado.origen.paso=="cueva" and not ocupado
+	retorno.permiso_de_acceso=func()->bool:return ciudad.estado.origen.paso=="cueva" and not ciudad.estado.origen.hitos.has("viaje_cueva") and not ocupado
+	viaje_narrado=preload("res://mundo/kharzun/vida/viaje.gd").new();viaje_narrado.name="ViajeNarrado";viaje_narrado.ciudad=ciudad;viaje_narrado.encuentro=self;add_child(viaje_narrado)
 	rival=Node3D.new();rival.name="ElMarcado";rival.position=ajustes.puesto_rival;rival.add_to_group("personajes_con_nombre");recinto.add_child(rival)
 	figura=ajustes.modelo_marcado.instantiate() if ajustes.modelo_marcado!=null else preload("res://mundo/kharzun/cueva/figura_provisional.gd").new()
 	figura.name="Modelo";rival.add_child(figura);figura.look_at(recinto.to_global(Vector3(16,0,9)))
@@ -62,7 +64,8 @@ func _process(_delta: float) -> void:
 func _encontrar(actor: Jugador) -> void:
 	if ocupado or ciudad.combatiendo or Interfaz.ocupada() or ciudad.estado.origen.paso!="cueva":return
 	ocupado=true;ciudad.conversando=true
-	await Interfaz.dialogo.decir("El Marcado",ajustes.encuentro)
+	var lineas: Array=JSON.parse_string(FileAccess.get_file_as_string("res://mundo/kharzun/vida/dialogos_marcado.json"))
+	for fila: Dictionary in lineas:await Interfaz.dialogo.decir(str(fila.habla).replace("{nombre}",Guardado.nombre_protagonista),fila.texto)
 	Interfaz.dialogo.cerrar();ciudad.conversando=false;ocupado=false
 	await get_tree().create_timer(.22).timeout
 	if is_inside_tree():abrir_encuentro(actor)
@@ -74,7 +77,7 @@ func abrir_encuentro(actor: Jugador) -> bool:
 	actor.nadando=false;actor.modelo.nadando=false;actor.regresando_al_apoyo=false;actor.velocity=Vector3.ZERO
 	actor.encarar(rival.global_position);actor.camara.encuadrar_combate(rival)
 	Interfaz.combate.terminado.connect(_cerrar_encuentro,CONNECT_ONE_SHOT)
-	Interfaz.combate.iniciar(actor.modelo,figura,"El Marcado",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true})
+	Interfaz.combate.iniciar(actor.modelo,figura,"Desconocido",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true})
 	var arena: ArenaDeCombate=Interfaz.combate.arena
 	# El copiador general omite luces locales. Este recinto conserva las suyas en el duelo.
 	var contexto:=arena.crear_contexto()

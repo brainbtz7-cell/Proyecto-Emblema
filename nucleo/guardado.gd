@@ -105,7 +105,7 @@ func guardar_salida_provisional_del_origen(datos_jugador: Dictionary) -> bool:
 	_datos=anteriores;origen_kharzun=true
 	return false
 
-## Cierre narrativo y destino se escriben juntos; no hay nivel ni premio adicional implícito.
+## Cierre y llegada N2 se escriben juntos, con premios de una sola vez y recuperación ante fallo.
 func guardar_fin_del_origen(datos_jugador: Dictionary) -> bool:
 	var escena:=_escena_jugable()
 	if escena==null or escena.scene_file_path!="res://mundo/kharzun/kharzun.tscn" or datos_jugador.is_empty():return false
@@ -120,7 +120,7 @@ func guardar_fin_del_origen(datos_jugador: Dictionary) -> bool:
 	if relato==null or relato.pagina_actual!=1 or relato.mostradas!=4 or not relato.finalizado:return false
 	var anteriores:=_datos.duplicate(true);var previo:=origen_kharzun;var fase_anterior: Dictionary=estado.a_diccionario()
 	if not estado.aplicar("huida_kharzun"):return false
-	var llegada:=datos_jugador.duplicate(true);llegada.erase("posicion")
+	var llegada: Dictionary=preload("res://mundo/kharzun/vida/experiencia.gd").llegada(datos_jugador);llegada.erase("posicion")
 	escenarios[destino]={"Jugador":llegada};_datos["escenarios"]=escenarios;origen_kharzun=false
 	if guardar():estado.cambiado.emit();return true
 	_datos=anteriores;origen_kharzun=previo;estado.desde_diccionario(fase_anterior);return false
@@ -305,6 +305,13 @@ func _aplicar_escena() -> void:
 		return
 	var escenarios: Dictionary = _datos.get("escenarios", {})
 	var nodos: Dictionary = escenarios.get(escena.scene_file_path, {})
+	if escena.scene_file_path=="res://mundo/salbruma/salbruma.tscn" and nodos.has("Jugador"):
+		var origen_previo: Dictionary=_datos.get("escenarios",{}).get("res://mundo/kharzun/kharzun.tscn",{}).get("ProgresoDelOrigen",{})
+		var personaje: Dictionary=nodos.Jugador
+		if origen_previo.get("paso")=="completado" and int(personaje.get("nivel",1))<2:
+			var adquirido: bool=personaje.get("whiskerwolf_reclutado",true)==true
+			nodos=nodos.duplicate(true);nodos.Jugador=preload("res://mundo/kharzun/vida/experiencia.gd").llegada(personaje)
+			nodos.Jugador["whiskerwolf_reclutado"]=adquirido
 	if escena.has_method("adaptar_guardado"):
 		nodos = escena.adaptar_guardado(nodos)
 	for nodo in get_tree().get_nodes_in_group(&"persistentes"):
