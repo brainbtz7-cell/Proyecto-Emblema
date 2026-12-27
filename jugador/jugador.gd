@@ -29,9 +29,9 @@ var whiskerwolf_reclutado := true
 
 @export_group("Movimiento")
 ## Velocidad máxima al caminar, en metros por segundo.
-@export var velocidad := 5.5
+@export var velocidad := 3.0
 ## Aumento de velocidad al mantener Correr en tierra firme.
-@export_range(1.0, 2.0, 0.01) var ritmo_de_carrera := 1.42
+@export_range(1.0, 3.0, 0.01) var ritmo_de_carrera := 2.6033333333
 ## Fracción de velocidad que conserva al vadear con el agua a la cintura.
 @export_range(0.3, 1.0, 0.01) var ritmo_en_agua := 0.58
 ## Qué tan rápido alcanza la velocidad máxima.

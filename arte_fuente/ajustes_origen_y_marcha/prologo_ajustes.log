@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AJUSTES_PROLOGO: controlador del prólogo nace en nivel uno = true
+AJUSTES_PROLOGO: muestra antigua baja a N1 sin mutar el original ni el equipo = true
+AJUSTES_PROLOGO: vida y datos de combate N1: especialista = true
+AJUSTES_PROLOGO: vida y datos de combate N1: barbaro = true
+AJUSTES_PROLOGO: vida y datos de combate N1: muro = true
+AJUSTES_PROLOGO: vida y datos de combate N1: asedio = true
+AJUSTES_PROLOGO: vida y datos de combate N1: duelista = true
+AJUSTES_PROLOGO: vida y datos de combate N1: asesino = true
+AJUSTES_PROLOGO: vida y datos de combate N1: domador = true
+AJUSTES_PROLOGO: Rastreo no se equipa en nivel uno = true
+AJUSTES_PROLOGO: Rastreo vuelve a nivel dos = true
+AJUSTES_PROLOGO: vida y datos de combate N1: cazador = true
+AJUSTES_PROLOGO: rival en nivel uno: aspirante_1 = true
+AJUSTES_PROLOGO: rival en nivel uno: aspirante_2 = true
+AJUSTES_PROLOGO: rival en nivel uno: veterano = true
+AJUSTES_PROLOGO: habitación guía a la salida = true
+AJUSTES_PROLOGO: calle guía hacia la forja = true
+AJUSTES_PROLOGO: forja guía al forjador = true
+AJUSTES_PROLOGO: guía al primer aspirante = true
+AJUSTES_PROLOGO: guía al segundo aspirante = true
+AJUSTES_PROLOGO: guía al acceso y no a través de una pared = true
+AJUSTES_PROLOGO: dentro de arena guía al veterano = true
+AJUSTES_PROLOGO: guía al consejero = true
+AJUSTES_PROLOGO: guía al acceso construido de la cueva aprobada = true
+AJUSTES_PROLOGO: la brújula respeta la posición editable de la cueva = true
+AJUSTES_PROLOGO: forja dispone de hoja y tirador visibles = true
+AJUSTES_PROLOGO: gradas agrupadas con colisión = true
+AJUSTES_PROLOGO: peces pequeños agrupados y en movimiento = true
+AJUSTES_PROLOGO: superficie prevista por encima de edificios = true
+AJUSTES_PROLOGO: gradas transitables en el nivel superior = true
+AJUSTES_PROLOGO: acceso oeste libre de colisión del graderío = true
+AJUSTES_PROLOGO_FINAL controles=31 fallos=0

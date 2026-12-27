@@ -6,6 +6,12 @@ extends FiguraPortavoz
 @export var nado_horizontal := false
 var _pose_nado: Resource=preload("res://jugador/nado_horizontal.gd").new()
 func activar_nado_horizontal() -> void:nado_horizontal=true
+## Sigue la cintura real al inclinarse; la misma mezcla de la pose evita saltos al emerger.
+func punto_de_mira_nado(mira_de_pie: Vector3) -> Vector3:
+	if not nado_horizontal or not is_instance_valid(esqueleto) or not _huesos.has("Pelvis"):return mira_de_pie
+	var peso:=clampf(absf(_inclinacion.rotation.x)/deg_to_rad(_pose_nado.inclinacion),0.0,1.0)
+	var cintura:=esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos.Pelvis).origin)
+	return mira_de_pie.lerp(cintura,peso)
 var animador: AnimationPlayer
 var _clip: StringName = &""
 var _clip_forzado: StringName = &""

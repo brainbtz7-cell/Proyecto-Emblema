@@ -1,5 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Ajustes del prólogo preparados y comprobados en copia aislada:** aspirantes 14/16 PV, Veterano22 PV y d4+1, introducción a combate tras los diálogos iniciales, superficie a23m. Marcha natural3m/s elegida por el creador; carrera/nado conservados, pasos calibrados con el apoyo medido. Cámara de nado sigue la cintura real y vuelve suavemente a pie. **231 controles y arranque sin ventanas correctos**. [Cambios, pruebas y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Pendiente trasladar cuando se cierre la partida principal; guardia/ataques esperan los nuevos clips del creador.
+
+
 **Aliento revisado visualmente y correcciones incorporadas al principal:** tres trazos por encima del peto, orientación frontal aprobada y sin residuos de la cartela; inversión exacta en El Marcado provisional. Reposo, marcha, carrera, ataque, arena y salvación/despertar comprobados con figuras reales. **131 controles gráficos en la copia aislada y 58 ligeros más arranque en el principal**, sin errores; ocho capturas finales. [Galería y alcance](ALIENTO_REVISION_VISUAL.md). Partidas, perfiles y accesos conservados por SHA-256; base `3ecc8fc` respaldada. Ventanas cerradas. Sigue preparar perspectivas de personajes ya aprobados para Meshy; después diseñar Antico, Veterano y habitantes. Título y trama conservados. Las entradas inferiores que dejan las correcciones aisladas son antecedentes. Sin créditos ni publicación remota.
 
 

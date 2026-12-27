@@ -18,7 +18,7 @@ extends Resource
 @export var salida_habitacion := Vector3(-72,.05,13.5)
 @export_group("Ambiente submarino")
 ## Altura exterior de la lámina vista desde abajo; queda por encima de las cubiertas.
-@export_range(14,30,1) var altura_superficie := 18.0
+@export_range(14,40,1) var altura_superficie := 23.0
 ## Presupuesto local de burbujas; valores moderados para no tapar al personaje.
 @export_range(8,64,1) var burbujas_cercanas := 28
 @export_range(4,20,1) var burbujas_por_foco := 10

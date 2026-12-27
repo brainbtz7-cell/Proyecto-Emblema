@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NADO_KHARZUN: reposos reales del protagonista sin cargar su geometría = true
+NADO_KHARZUN: mirada horizontal durante fase 0.0 = true
+NADO_KHARZUN: articulaciones finitas, sin estirar ni desplazar huesos 0.0 = true
+NADO_KHARZUN: cuello reparte la compensación, sin concentrar toda la inclinación = true
+NADO_KHARZUN: mirada horizontal durante fase 0.2 = true
+NADO_KHARZUN: articulaciones finitas, sin estirar ni desplazar huesos 0.2 = true
+NADO_KHARZUN: cuello reparte la compensación, sin concentrar toda la inclinación = true
+NADO_KHARZUN: mirada horizontal durante fase 0.5 = true
+NADO_KHARZUN: articulaciones finitas, sin estirar ni desplazar huesos 0.5 = true
+NADO_KHARZUN: cuello reparte la compensación, sin concentrar toda la inclinación = true
+NADO_KHARZUN: mirada horizontal durante fase 0.8 = true
+NADO_KHARZUN: articulaciones finitas, sin estirar ni desplazar huesos 0.8 = true
+NADO_KHARZUN: cuello reparte la compensación, sin concentrar toda la inclinación = true
+NADO_KHARZUN: mirada horizontal durante fase 1.2 = true
+NADO_KHARZUN: articulaciones finitas, sin estirar ni desplazar huesos 1.2 = true
+NADO_KHARZUN: cuello reparte la compensación, sin concentrar toda la inclinación = true
+NADO_KHARZUN: piernas participan del ciclo de nado = true
+NADO_KHARZUN: la corrección desaparece al volver a vertical = true
+NADO_KHARZUN_FINAL controles=18 fallos=0
