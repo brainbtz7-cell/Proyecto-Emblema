@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+**Armas y NPC recibidos · revisión aislada en cierre:** guardias y ataques de los nueve estilos restantes adaptados a los clips disponibles, separación visual de cuerpos y encuadre sobre el HUD; Veterano y Forjador recibidos conectados a sus puestos. La exploración mantiene el equipo oculto. Se están cerrando los controles y el paquete de traslado. [Alcance](ARMAS_Y_NPCS_RECIBIDOS.md).
+
+**Decisión vigente sobre escenario:** el creador rechazó la reducción de casas, árboles y pastos y se encargará de sus polígonos. Lote detenido; cambios del escenario retirados y recursos estáticos archivados fuera del proyecto. No reanudar esa optimización ni integrar sus resultados. Conservar las fachadas, vegetación y terreno anteriores hasta recibir reemplazos del creador.
+
 **Corte lateral y guardia del látigo incorporados al principal:** movimiento de cadera contenido, muñeca nativa, mano izquierda libre y mango ligado a la palma. Correa fuera del torso animado, longitud simulada conservada y encuadre sobre el HUD. **433 controles aislados, 182 principales y arranque correctos; 52 controles gráficos previos**, incluido duelo real hasta victoria/regreso. Mismo acceso «Proyecto Emblema - Jugar», partidas intactas y respaldo `codex/respaldo-latigo-da12678`. [Detalles y capturas](LATIGO_CORTE_Y_GUARDIA.md). Sin cambios de daño, Rastreo o desbloqueos; sin créditos ni publicación remota.
 
 

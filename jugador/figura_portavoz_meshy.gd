@@ -13,6 +13,9 @@ func punto_de_mira_nado(mira_de_pie: Vector3) -> Vector3:
 	var cintura:=esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos.Pelvis).origin)
 	return mira_de_pie.lerp(cintura,peso)
 var animador: AnimationPlayer
+var _guardia_equipo:=false
+var _poses_equipo: Resource=preload("res://jugador/poses_equipo_meshy.gd").new()
+var _serie_accion_equipo:=0
 var _guardia_latigo:=false
 var _pose_latigo: Resource=preload("res://jugador/pose_latigo_meshy.gd").new()
 var _clip: StringName = &""
@@ -237,6 +240,7 @@ func _process(delta: float) -> void:
 			var referencia := perfil.velocidad_de_carrera if correr else perfil.velocidad_de_marcha
 			_reproducir(perfil.correr if correr else perfil.caminar,clampf(_rapidez_visual/maxf(.1,referencia),.2,1.8))
 		elif _guardia_latigo and _pose_latigo.preparada and _arma_actual()!=null and _arma_actual().id=="whip":_reproducir(_pose_latigo.GUARDIA,1.0)
+		elif _guardia_equipo and _arma_actual()!=null and _poses_equipo.preparada.has(_arma_actual().id):_reproducir(_poses_equipo.nombre(_arma_actual().id,true),1.0)
 		else:_reproducir(perfil.reposo,1.0)
 	animador.advance(delta*_velocidad_clip)
 	if _brazos_del_clip:
@@ -259,7 +263,7 @@ func _process(delta: float) -> void:
 	var baja := arma != null and arma.id in ["greatsword","war_axe"] and arma.pose_actual == ArmaDelGuerrero.Postura.PESADA and not _brazos_del_clip and not nadando and _en_suelo
 	# El retrato se posa con delta cero y después se congela: necesita la pose final.
 	_reposo_pesado = (1.0 if baja else 0.0) if is_zero_approx(delta) else move_toward(_reposo_pesado,1.0 if baja else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
-	var portado_permitido := arma!=null and arma.pose_actual==arma.reposo() and _clip_forzado.is_empty()
+	var portado_permitido := arma!=null and arma.pose_actual==arma.reposo() and _clip_forzado.is_empty() and not _guardia_equipo
 	var reposo_bajo := perfil.portar_equipo_bajo_en_reposo and portado_permitido and not baja
 	var relajado := perfil.portar_equipo_relajado and ((_rapidez_visual > perfil.umbral_de_marcha and portado_permitido) or reposo_bajo) and _en_suelo and not nadando and not _brazos_del_clip
 	_portado = (1.0 if relajado else 0.0) if is_zero_approx(delta) or arma!=_arma_de_portado else move_toward(_portado,1.0 if relajado else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
@@ -546,8 +550,9 @@ func ejecutar_corte_animado(arma: ArmaDelGuerrero,blanco: Node3D,intenso: bool,a
 	var origen := position
 	var hacia := blanco.position-origen
 	hacia.y = 0
-	var marca := origen+hacia.normalized()*maxf(0,hacia.length()-arma.alcance())
+	var marca := GestosDeCombate.posicion_de_contacto(self,blanco,arma.alcance())
 	var nombre := perfil.corte_hacha if arma.id == "war_axe" else perfil.corte_mandoble
+	if _guardia_equipo and _poses_equipo.preparar(self,arma.id):nombre=_poses_equipo.nombre(arma.id,false)
 	var duracion := perfil.duracion_corte*(1.08 if intenso else 1.0)
 	var contacto := perfil.contacto_hacha if arma.id == "war_axe" else perfil.contacto_mandoble
 	_corte_hacha_en_curso = arma.id in ["war_axe","greatsword"]
@@ -564,6 +569,11 @@ func ejecutar_corte_animado(arma: ArmaDelGuerrero,blanco: Node3D,intenso: bool,a
 	await carga.finished
 	al_impactar.call()
 	await get_tree().create_timer(duracion*(1-contacto)).timeout
+	# Primero mezcla el cuerpo conservando el montaje nativo; después recupera las empuñaduras.
+	# Resolver ambos cambios en un solo cuadro desplaza las manos al cambiar los hombros de pose.
+	_clip_forzado=_poses_equipo.nombre(arma.id,true) if _guardia_equipo else perfil.reposo
+	_reproducir(_clip_forzado,1.0,perfil.regreso)
+	await get_tree().create_timer(perfil.regreso).timeout
 	_brazos_del_clip = false
 	_clip_forzado = &""
 	if _corte_hacha_en_curso:arma.recuperar_desde_pose_actual(perfil.regreso)
@@ -620,3 +630,16 @@ func ejecutar_latigazo(arma: ArmaDelGuerrero,blanco: Node3D,al_impactar: Callabl
 	_clip_forzado=&""
 	var regreso:=create_tween();regreso.tween_property(self,"position",origen,perfil.regreso).set_trans(Tween.TRANS_SINE)
 	await regreso.finished
+
+## Activado exclusivamente por la copia de combate; la exploración mantiene las armas ocultas.
+func activar_guardia_equipo(id: String) -> void:
+	_guardia_equipo=_poses_equipo.preparar(self,id)
+func animar_accion_equipo(id: String,segundos: float) -> void:
+	if not _guardia_equipo or not _poses_equipo.preparar(self,id):return
+	_serie_accion_equipo+=1;var serie:=_serie_accion_equipo
+	_clip_forzado=_poses_equipo.nombre(id,false)
+	_reproducir(_clip_forzado,1.0/maxf(.1,segundos),.10);animador.seek(0,true)
+	await get_tree().create_timer(maxf(.1,segundos)).timeout
+	if serie==_serie_accion_equipo and is_inside_tree():_clip_forzado=&""
+
+func minimo_contacto_visual() -> float:return perfil.separacion_cuerpos_combate

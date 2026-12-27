@@ -177,7 +177,9 @@ func correr() -> void:
 		else:await duelista.atacar(arma,figura,rival,1,impactos)
 		var distancia := impactos.distancias[0] if not impactos.distancias.is_empty() else INF
 		verificar(impactos.distancias.size() == 1,"un solo impacto de la acción: "+id)
-		verificar(distancia <= arma.alcance()+.02,"contacto dentro del alcance visual: "+id+" distancia="+str(distancia))
+		var alcance_visual:=maxf(arma.alcance(),figura.minimo_contacto_visual())
+		verificar(absf(distancia-alcance_visual)<.02,"contacto visual sin superponer cuerpos: "+id+" distancia="+str(distancia))
+		if id!="whip":verificar(is_equal_approx(arma.alcance(),.48 if id=="dual_daggers" else .72),"alcance mecánico conservado: "+id)
 		verificar(figura.position.distance_to(origen) < .001,"regresa a su puesto: "+id)
 		verificar(contacto() < .015,"palmas acopladas tras acción: "+id)
 		verificar(contacto_fisico() < .015,"objeto acoplado tras acción: "+id)
@@ -192,7 +194,7 @@ func correr() -> void:
 	rival.reparent(otro_espacio,false)
 	rival.position = Vector3(0,0,-3)
 	var destino := GestosDeCombate.posicion_de_contacto(figura,rival,.7)
-	verificar(absf(destino.distance_to(rival.global_position)-.7) < .001,
+	verificar(absf(destino.distance_to(rival.global_position)-figura.minimo_contacto_visual()) < .001,
 		"calcula contacto con un rival en otra jerarquía")
 	mundo.queue_free()
 	for i in 3:await process_frame

@@ -1,5 +1,9 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+## 27/12/2026 · Armas y NPC recibidos; escenario retirado
+
+Preparación en copia aislada: ver [ARMAS_Y_NPCS_RECIBIDOS.md](ARMAS_Y_NPCS_RECIBIDOS.md). El usuario se encargará de reducir los polígonos del escenario. El lote de estáticos fue cancelado y sus cambios se retiraron; no reanudar ni incorporar esas copias. Armas, Veterano y Forjador continúan hacia su verificación e integración.
+
 **Aliento revisado visualmente y correcciones incorporadas al principal:** tres trazos por encima del peto, orientación frontal aprobada y sin residuos de la cartela; inversión exacta en El Marcado provisional. Reposo, marcha, carrera, ataque, arena y salvación/despertar comprobados con figuras reales. **131 controles gráficos en la copia aislada y 58 ligeros más arranque en el principal**, sin errores; ocho capturas finales. [Galería y alcance](ALIENTO_REVISION_VISUAL.md). Partidas, perfiles y accesos conservados por SHA-256; base `3ecc8fc` respaldada. Ventanas cerradas. Sigue preparar perspectivas de personajes ya aprobados para Meshy; después diseñar Antico, Veterano y habitantes. Título y trama conservados. Las entradas inferiores que dejan las correcciones aisladas son antecedentes. Sin créditos ni publicación remota.
 
 

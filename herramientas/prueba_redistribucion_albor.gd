@@ -81,7 +81,7 @@ func correr() -> void:
 	var llegada: Vector3=albor.get_node("EntradaDesdeSendero").global_position
 	var valores: Array=migrados.Jugador.posicion
 	verificar(Vector2(valores[0],valores[2]).distance_to(Vector2(llegada.x,llegada.z))<.1,"guardado anterior sale de solares movidos hacia la entrada segura")
-	verificar(migrados.Geografia.revision==9 and migrados["IntrigaAlbor/AcusacionYHuida"].punto==5,"huida antigua retoma el último tramo de salida")
+	verificar(migrados.Geografia.revision==mundo.REVISION and migrados["IntrigaAlbor/AcusacionYHuida"].punto==5,"huida antigua retoma el último tramo de salida")
 	verificar(antiguos.Geografia.revision==8 and antiguos["IntrigaAlbor/AcusacionYHuida"].punto==2,"migración no modifica el diccionario original")
 	verificar(guardado.guardar(),"guardado del nuevo trazado conserva la campaña")
 	if "preparar" in OS.get_cmdline_user_args():

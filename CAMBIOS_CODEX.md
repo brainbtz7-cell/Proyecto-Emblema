@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+## 27/12/2026 · Armas y NPC recibidos; escenario retirado
+
+Preparación en copia aislada: ver [ARMAS_Y_NPCS_RECIBIDOS.md](ARMAS_Y_NPCS_RECIBIDOS.md). El usuario se encargará de reducir los polígonos del escenario. El lote de estáticos fue cancelado y sus cambios se retiraron; no reanudar ni incorporar esas copias. Armas, Veterano y Forjador continúan hacia su verificación e integración.
+
 **Corte lateral y guardia del látigo incorporados al principal:** movimiento de cadera contenido, muñeca nativa, mano izquierda libre y mango ligado a la palma. Correa fuera del torso animado, longitud simulada conservada y encuadre sobre el HUD. **433 controles aislados, 182 principales y arranque correctos; 52 controles gráficos previos**, incluido duelo real hasta victoria/regreso. Mismo acceso «Proyecto Emblema - Jugar», partidas intactas y respaldo `codex/respaldo-latigo-da12678`. [Detalles y capturas](LATIGO_CORTE_Y_GUARDIA.md). Sin cambios de daño, Rastreo o desbloqueos; sin créditos ni publicación remota.
 
 

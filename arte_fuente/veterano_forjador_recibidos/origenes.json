@@ -1,0 +1,264 @@
+[
+  {
+    "fuente_recibida": {
+      "id": "veterano",
+      "zip": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Veterano de Guerra.zip",
+      "sha256_zip": "69134c6ff15d1b78add9eae5b100d9e97706c8daa766a3073c198c08fb0a0ca0",
+      "fbx": "Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation.fbx",
+      "extraidos": [
+        {
+          "ruta": "Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation.fbx",
+          "bytes": 59504748,
+          "sha256": "c59aff084d590a338b2e2cc9e8f2cb1bd1820ead7586e88cd04d8a463989fd72"
+        },
+        {
+          "ruta": "Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation.png",
+          "bytes": 21821994,
+          "sha256": "1dc793aa58e3ed4c73a4e2e7448ff70e1f3b8987be3e1fd204ba75bda1547511"
+        },
+        {
+          "ruta": "Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation_metallic.png",
+          "bytes": 94588,
+          "sha256": "d45deabf5ca305540d1131c19f5ccecf62f8a78665baff9f2390f72a244f6030"
+        },
+        {
+          "ruta": "Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation_normal.png",
+          "bytes": 19832005,
+          "sha256": "9cb30f507a8e7e89effccbbf0230b4c0d16519dcabe8ecd11e9fe4ef13c2dad3"
+        },
+        {
+          "ruta": "Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation/Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation_roughness.png",
+          "bytes": 3313682,
+          "sha256": "87e8448d561fcd9fcc27e8d8e797b2cbd507598c2365c23999b87468b9e61ac3"
+        }
+      ]
+    },
+    "preparacion": {
+      "id": "veterano",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ArmasYAssets\\fuentes\\veterano\\Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation\\Meshy_AI_Emberclaw_Sentinel_20261227_animated_mixamo_60fps_All_animation.fbx",
+      "altura_objetivo": 2.12,
+      "factor": 1.1157894000113373,
+      "triangulos_fuente": 219301,
+      "triangulos_juego": 59988,
+      "huesos": 50,
+      "influencias_maximas": 8,
+      "peso_descartado_maximo": 0,
+      "peso_descartado_medio": 0.0,
+      "fps_fuente": 60,
+      "fps_juego": 30,
+      "clips": [
+        {
+          "origen": "Armature|Confused_Scratch",
+          "nombre": "Confused_Scratch",
+          "apoyo_minimo": -3.2131054261257943e-07,
+          "apoyo_maximo": 2.3228606446983026e-07,
+          "ajuste_pelvis_maximo": 0.03971916134149495,
+          "recorrido_fuente": [
+            [
+              0.0007278325501829386,
+              -0.0783797949552536,
+              1.0804215669631958
+            ],
+            [
+              -0.03450952470302582,
+              -0.23794984817504883,
+              1.078015923500061
+            ]
+          ]
+        },
+        {
+          "origen": "Armature|Idle_11",
+          "nombre": "Idle_11",
+          "apoyo_minimo": -2.6091575448328533e-07,
+          "apoyo_maximo": 1.596433536138822e-07,
+          "ajuste_pelvis_maximo": 0.03418709213543653,
+          "recorrido_fuente": [
+            [
+              0.00014721378101967275,
+              -0.08098143339157104,
+              1.0383869409561157
+            ],
+            [
+              0.00028933348949067295,
+              -0.08054806292057037,
+              1.0382133722305298
+            ]
+          ]
+        },
+        {
+          "origen": "Armature|Mantener_conversaci_n",
+          "nombre": "Mantener_conversaci_n",
+          "apoyo_minimo": -2.614184892116983e-07,
+          "apoyo_maximo": 1.695992145585648e-07,
+          "ajuste_pelvis_maximo": 0.053436569633929495,
+          "recorrido_fuente": [
+            [
+              -0.0028697398956865072,
+              -0.13287672400474548,
+              1.0725961923599243
+            ],
+            [
+              -0.005889521911740303,
+              -0.12794600427150726,
+              1.0724087953567505
+            ]
+          ]
+        },
+        {
+          "origen": "Armature|Running",
+          "nombre": "Correr",
+          "apoyo_minimo": -1.5228087944275936e-07,
+          "apoyo_maximo": 1.013843592363511e-07,
+          "ajuste_pelvis_maximo": 0.11182997092633432,
+          "recorrido_fuente": [
+            [
+              0.003703488502651453,
+              -0.09695300459861755,
+              1.0523295402526855
+            ],
+            [
+              0.003703510854393244,
+              -0.09695301949977875,
+              1.052329659461975
+            ]
+          ]
+        },
+        {
+          "origen": "Armature|Walking",
+          "nombre": "Caminar",
+          "apoyo_minimo": -2.0943400661009408e-07,
+          "apoyo_maximo": 8.050812786358297e-08,
+          "ajuste_pelvis_maximo": 0.025108034965985775,
+          "recorrido_fuente": [
+            [
+              0.0007848243694752455,
+              -0.09493595361709595,
+              1.1323059797286987
+            ],
+            [
+              0.000784842879511416,
+              -0.09493596106767654,
+              1.1323058605194092
+            ]
+          ]
+        }
+      ],
+      "texturas_originales_4k": true,
+      "glb_bytes": 52086368
+    },
+    "escena_juego": "personajes/modelos/kharzun_recibidos/veterano_rig.scn",
+    "sha256_escena": "a3c460948bc1570d09451d5723e3ae14da01ca5662933dfbf4268d7e2ab15a99"
+  },
+  {
+    "fuente_recibida": {
+      "id": "forjador",
+      "zip": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Forjador.zip",
+      "sha256_zip": "36ff8ebb2534492fecd3b45697347e9d6e17d9fa4a258c420700e2a49a31edae",
+      "fbx": "Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation/Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation.fbx",
+      "extraidos": [
+        {
+          "ruta": "Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation/Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation.fbx",
+          "bytes": 57425324,
+          "sha256": "2a9e93894c5fb88f13ca69b7fe6f0b2fdf338b993fa984322584d5913bddeb9b"
+        },
+        {
+          "ruta": "Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation/Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation.png",
+          "bytes": 22881098,
+          "sha256": "205b273c009297d863657e4de83a582352c47a1d3b3fc8c2658f7a0a846531b4"
+        },
+        {
+          "ruta": "Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation/Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation_metallic.png",
+          "bytes": 92986,
+          "sha256": "740c2b8274724261b2291923aa26a56901f1688098f43cf0eabf1d8cdc4c63ee"
+        },
+        {
+          "ruta": "Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation/Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation_normal.png",
+          "bytes": 19784705,
+          "sha256": "3345f242e432b0c4ff0a06091edaff7db0c08c475cc63752465539ddf76ccf87"
+        },
+        {
+          "ruta": "Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation/Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation_roughness.png",
+          "bytes": 3359350,
+          "sha256": "dd1df34611469bcc14fe1eef87b6a3b084de7b4bdc4e03722e17ebb3e6f233e4"
+        }
+      ]
+    },
+    "preparacion": {
+      "id": "forjador",
+      "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\ArmasYAssets\\fuentes\\forjador\\Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation\\Meshy_AI_Forgeback_Lizardman_20261227_animated_mixamo_All_animation.fbx",
+      "altura_objetivo": 2.0,
+      "factor": 1.0526314648502768,
+      "triangulos_fuente": 210466,
+      "triangulos_juego": 59993,
+      "huesos": 50,
+      "influencias_maximas": 8,
+      "peso_descartado_maximo": 0,
+      "peso_descartado_medio": 0.0,
+      "fps_fuente": 30,
+      "fps_juego": 30,
+      "clips": [
+        {
+          "origen": "Armature|Idle_3",
+          "nombre": "Reposo",
+          "apoyo_minimo": -2.1307685421596357e-07,
+          "apoyo_maximo": 2.3205752809877416e-07,
+          "ajuste_pelvis_maximo": 0.033967378870146815,
+          "recorrido_fuente": [
+            [
+              0.0013973258901387453,
+              -0.10660609602928162,
+              0.9587467312812805
+            ],
+            [
+              0.001680593704804778,
+              -0.10659167170524597,
+              0.9587361812591553
+            ]
+          ]
+        },
+        {
+          "origen": "Armature|Running",
+          "nombre": "Correr",
+          "apoyo_minimo": -9.634719718321517e-08,
+          "apoyo_maximo": 1.4893124919727538e-07,
+          "ajuste_pelvis_maximo": 0.08791488528016565,
+          "recorrido_fuente": [
+            [
+              0.006866796873509884,
+              -0.1260354220867157,
+              0.9566757678985596
+            ],
+            [
+              0.0068668220192193985,
+              -0.12603545188903809,
+              0.9566758275032043
+            ]
+          ]
+        },
+        {
+          "origen": "Armature|Walking",
+          "nombre": "Caminar",
+          "apoyo_minimo": -1.514489796617096e-07,
+          "apoyo_maximo": 1.5871575162668995e-07,
+          "ajuste_pelvis_maximo": 0.022478738504646992,
+          "recorrido_fuente": [
+            [
+              0.00034244454582221806,
+              -0.1209428533911705,
+              1.0288234949111938
+            ],
+            [
+              0.00034246142604388297,
+              -0.1209428608417511,
+              1.0288233757019043
+            ]
+          ]
+        }
+      ],
+      "texturas_originales_4k": true,
+      "glb_bytes": 52960648
+    },
+    "escena_juego": "personajes/modelos/kharzun_recibidos/forjador_rig.scn",
+    "sha256_escena": "4c932f2e1569826302d5a90f55c327e88347a1f5a2fbd73b7ceb99ababfe375f"
+  }
+]

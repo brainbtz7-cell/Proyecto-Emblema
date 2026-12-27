@@ -10,6 +10,7 @@ const Arco = preload("res://efectos/arco_del_cazador.gd")
 
 func disparar(arma: ArmaDelGuerrero,actor: Node3D,rival: Node3D,dano: int,gestos: GestosDeCombate) -> void:
 	if arma==null or not is_instance_valid(arma.arco):return
+	if actor.has_method("animar_accion_equipo"):actor.animar_accion_equipo(arma.id,tiempo_tensar+tiempo_vuelo+tiempo_reposo)
 	arma.colocar(ArmaDelGuerrero.Postura.CARGA,tiempo_tensar)
 	var tensar:=create_tween()
 	tensar.tween_property(arma.arco,"tension",1.0,tiempo_tensar)
