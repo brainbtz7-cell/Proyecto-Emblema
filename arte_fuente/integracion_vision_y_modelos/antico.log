@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ANTICO: alojamiento acotado disponible = true
+ANTICO: Antico no interrumpe habitación, forja o pruebas = true
+ANTICO: no se adelanta el encuentro al origen = true
+ANTICO: segunda visión debe terminar antes del encuentro = true
+ANTICO: terminar la visión habilita al consejero = true
+ANTICO: objetivo indica persona y lugar = true
+ANTICO: encargo requiere reconocimiento previo = true
+ANTICO: diálogo conserva patrulla y soledad sin revelar el engaño = true
+ANTICO: checkpoint inicial real = true
+ANTICO: conversación bloquea movimiento y otras interacciones = true
+ANTICO: doble interacción no salta líneas ni confirma antes de leer = true
+ANTICO: reconocimiento confirmado después de leerlo = true
+ANTICO: reconocimiento escrito en la partida = true
+ANTICO: prepararse conserva el encargo sin aceptar = true
+ANTICO: aplazar devuelve el control completo = true
+ANTICO: recarga real tras aplazar = true
+ANTICO: recargar conserva el reconocimiento y la oferta pendiente = true
+ANTICO: no repite la presentación ya escuchada = true
+ANTICO: fallo de escritura no confirma la misión = true
+ANTICO: fallo de guardado no bloquea la aventura = true
+ANTICO: aceptar confirma la búsqueda y avanza una sola fase = true
+ANTICO: interacciones repetidas no duplican hitos = true
+ANTICO: misión privada no altera encargos ni entrega premios del pueblo = true
+ANTICO: búsqueda concreta y guía al acceso construido explícitas = true
+ANTICO: recordatorio disponible sin símbolo de encargo nuevo = true
+ANTICO: recarga real tras aceptar = true
+ANTICO: recargar conserva misión y reconocimiento = true
+ANTICO: Antico recuerda la misión activa = true
+ANTICO: recordatorio no escribe ni avanza el arco = true
+ANTICO: salir de la escena durante el diálogo libera la interfaz = true
+ANTICO: Antico no revela el nombre de La Voz = true
+ANTICO_FINAL controles=31 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

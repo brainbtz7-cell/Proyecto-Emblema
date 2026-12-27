@@ -1,0 +1,18 @@
+{
+	"capturas": [
+		"01_ambos_reposo.png",
+		"02_antico_rostro.png",
+		"03_marcado_pecho_y_cara.png",
+		"caminar_20.png",
+		"caminar_60.png",
+		"correr_20.png",
+		"correr_60.png",
+		"marcado_ataque_20.png",
+		"marcado_ataque_50.png",
+		"marcado_ataque_80.png",
+		"04_marcado_reposo_restaurado.png"
+	],
+	"controles": 19,
+	"fallos": 0,
+	"revision_grafica": true
+}

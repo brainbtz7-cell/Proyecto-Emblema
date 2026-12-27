@@ -1,0 +1,176 @@
+{
+  "capturas": [
+    "mundo_01_coliseo_antes.png",
+    "mundo_01_negro_inicial.png",
+    "mundo_02_coliseo_atenuado.png",
+    "mundo_03_llamado.png",
+    "mundo_04_presencia_apareciendo.png",
+    "mundo_05_ojos_rojos.png",
+    "mundo_06_pregunta.png",
+    "mundo_07_promesa.png",
+    "mundo_08_pagina_completa.png",
+    "mundo_09_pagina_1024x768.png",
+    "mundo_09_pagina_800x600.png",
+    "mundo_10_regreso_gradual.png",
+    "mundo_11_coliseo_tras_vision.png",
+    "mundo_12_antico_disponible.png"
+  ],
+  "checkpoint_preparado": true,
+  "controles": 55,
+  "fallos": 0,
+  "perfil_temporal": "C:\\Users\\Emi\\AppData\\Local\\Temp\\EmblemaVisionVisual_576a6b547dbf45fa9c9708a291fcbe5f",
+  "revision_grafica": true,
+  "solo_lector": false,
+  "controles_sin_ventanas": 220,
+  "pruebas": {
+    "segunda_fundido.log": 67,
+    "vinetas_final.log": 51,
+    "bordes_final.log": 71,
+    "antico_final.log": 31
+  },
+  "capturas_originales": [
+    {
+      "archivo": "mundo_01_coliseo_antes.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "e85d80dd8555147780cd788452f6b7eaa4ef3b160073b1fa00d7eceac1223b00",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_01_coliseo_antes.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_01_negro_inicial.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "0b37fe2b760522c6101c70c0322547ae6c9dcca72424fd596870988e00b13196",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_01_negro_inicial.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_02_coliseo_atenuado.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "87b69357804c58dd734081b5d11c408f8aef74f9b507aabc2e3974c081f573af",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_02_coliseo_atenuado.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_03_llamado.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "7c8e89d85ea405e9b5b93d0d25198e372033063550bbd8ef2110f787e0ae6a65",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_03_llamado.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_04_presencia_apareciendo.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "ffd29174910a87b7200488c61edc1222976c7f36c5fc1639c78a80387b825db9",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_04_presencia_apareciendo.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_05_ojos_rojos.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "4a796129411c0e5e548d3fdac669f9d1caae500e94d891bfd494343025c4cb36",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_05_ojos_rojos.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_06_pregunta.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "49dc927666b5d7c7e790b8f023acb3164ab11c6944f38a956d13fe52b6ddfcee",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_06_pregunta.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_07_promesa.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "24d92c4dff49f97e962180e2275c190ae1359af10083761496571ff4929c6dbd",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_07_promesa.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_08_pagina_completa.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "d6899906e9d052215904b918f73973d7f51297b14b667241a2dc9e012e68f8b6",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_08_pagina_completa.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_09_pagina_1024x768.png",
+      "dimensiones": [
+        1024,
+        768
+      ],
+      "sha256": "12743a68a41436f7511e8f6fc423fe03865841119bd4e7740a68e40faced9fa7",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_09_pagina_1024x768.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_09_pagina_800x600.png",
+      "dimensiones": [
+        800,
+        600
+      ],
+      "sha256": "845e5dccb69f076279a415909926e006e933738ec67cd3cc6fefa6ef97037f9e",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_09_pagina_800x600.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_10_regreso_gradual.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "95123fe619e8619a49efb8b7b85775ee7a8e20daa6009da494ea23c9903d7058",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_10_regreso_gradual.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_11_coliseo_tras_vision.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "8a75dbbd3ed7816cf6fdbcb03c256a4a2bf2ec98cb6c5631fa6c4ea46137d7eb",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_11_coliseo_tras_vision.png",
+      "sin_retoques": true
+    },
+    {
+      "archivo": "mundo_12_antico_disponible.png",
+      "dimensiones": [
+        1280,
+        720
+      ],
+      "sha256": "493c1a7c83dc7a430a54629f120cb5668d384945b047e353f22290d3549612cf",
+      "origen": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\SegundaVisionVisual\\mundo_v3_final\\mundo_12_antico_disponible.png",
+      "sin_retoques": true
+    }
+  ],
+  "principal_identico_por_sha256": true,
+  "correccion": "Cartelas se apagan antes de ampliar el coliseo; duración total conservada.",
+  "integrado_al_principal": false
+}

@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BORDES_VINETAS: espera inicial configurada en un segundo = true
+BORDES_VINETAS: pantalla inicial sin viñetas ni divisiones = true
+BORDES_VINETAS: no aparece ni se adelanta antes del segundo = true
+BORDES_VINETAS: primera viñeta inicia al cumplir un segundo = true
+BORDES_VINETAS: primer llamado identificado como Voz en la cueva = true
+BORDES_VINETAS: la espera no elimina la aparición gradual = true
+BORDES_VINETAS: página sin revelar no anticipa bordes: primera = true
+BORDES_VINETAS: sin bordes con panel parcial: primera/1 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: primera/1 = true
+BORDES_VINETAS: esperar no revela paneles ni bordes faltantes: primera = true
+BORDES_VINETAS: sin bordes con panel parcial: primera/2 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: primera/2 = true
+BORDES_VINETAS: sin bordes con panel parcial: primera/3 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: primera/3 = true
+BORDES_VINETAS: sin bordes con panel parcial: primera/4 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: primera/4 = true
+BORDES_VINETAS: sin bordes con panel parcial: primera/5 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: primera/5 = true
+BORDES_VINETAS: sin bordes con panel parcial: primera/6 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: primera/6 = true
+BORDES_VINETAS: todos los paneles terminaron su aparición: primera = true
+BORDES_VINETAS: entrada suave posterior a completar la página: primera = true
+BORDES_VINETAS: entramado completo al terminar su fundido: primera = true
+BORDES_VINETAS: geometría reutilizada en una superficie: primera = true
+BORDES_VINETAS: entramado válido y acotado: primera = true
+BORDES_VINETAS: el borde desaparece al expandir el cierre: primera = true
+BORDES_VINETAS: redimensionar conserva el estado completo: primera (1920.0, 1080.0) = true
+BORDES_VINETAS: redimensionar conserva el estado completo: primera (800.0, 600.0) = true
+BORDES_VINETAS: página sin revelar no anticipa bordes: despertar = true
+BORDES_VINETAS: sin bordes con panel parcial: despertar/1 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: despertar/1 = true
+BORDES_VINETAS: esperar no revela paneles ni bordes faltantes: despertar = true
+BORDES_VINETAS: sin bordes con panel parcial: despertar/2 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: despertar/2 = true
+BORDES_VINETAS: sin bordes con panel parcial: despertar/3 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: despertar/3 = true
+BORDES_VINETAS: sin bordes con panel parcial: despertar/4 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: despertar/4 = true
+BORDES_VINETAS: sin bordes con panel parcial: despertar/5 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: despertar/5 = true
+BORDES_VINETAS: todos los paneles terminaron su aparición: despertar = true
+BORDES_VINETAS: entrada suave posterior a completar la página: despertar = true
+BORDES_VINETAS: entramado completo al terminar su fundido: despertar = true
+BORDES_VINETAS: geometría reutilizada en una superficie: despertar = true
+BORDES_VINETAS: entramado válido y acotado: despertar = true
+BORDES_VINETAS: el borde desaparece al expandir el cierre: despertar = true
+BORDES_VINETAS: redimensionar conserva el estado completo: despertar (1920.0, 1080.0) = true
+BORDES_VINETAS: redimensionar conserva el estado completo: despertar (800.0, 600.0) = true
+BORDES_VINETAS: página sin revelar no anticipa bordes: segunda = true
+BORDES_VINETAS: sin bordes con panel parcial: segunda/1 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: segunda/1 = true
+BORDES_VINETAS: esperar no revela paneles ni bordes faltantes: segunda = true
+BORDES_VINETAS: sin bordes con panel parcial: segunda/2 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: segunda/2 = true
+BORDES_VINETAS: sin bordes con panel parcial: segunda/3 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: segunda/3 = true
+BORDES_VINETAS: sin bordes con panel parcial: segunda/4 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: segunda/4 = true
+BORDES_VINETAS: sin bordes con panel parcial: segunda/5 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: segunda/5 = true
+BORDES_VINETAS: sin bordes con panel parcial: segunda/6 = true
+BORDES_VINETAS: terminar un panel no adelanta la trama: segunda/6 = true
+BORDES_VINETAS: todos los paneles terminaron su aparición: segunda = true
+BORDES_VINETAS: entrada suave posterior a completar la página: segunda = true
+BORDES_VINETAS: entramado completo al terminar su fundido: segunda = true
+BORDES_VINETAS: geometría reutilizada en una superficie: segunda = true
+BORDES_VINETAS: entramado válido y acotado: segunda = true
+BORDES_VINETAS: el borde desaparece al expandir el cierre: segunda = true
+BORDES_VINETAS: redimensionar conserva el estado completo: segunda (1920.0, 1080.0) = true
+BORDES_VINETAS: redimensionar conserva el estado completo: segunda (800.0, 600.0) = true
+BORDES_VINETAS: cambiar de página borra la trama anterior = true
+BORDES_VINETAS_FINAL controles=71 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

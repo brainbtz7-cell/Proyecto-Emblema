@@ -1,0 +1,75 @@
+{
+  "id": "antico",
+  "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AnticoMarcado\\fuentes\\antico\\Meshy_AI_Emberclaw_Sentinel_20261226_animated_mixamo_60fps_All_animation.fbx",
+  "altura_objetivo": 2.0,
+  "factor": 1.0526317991145822,
+  "triangulos_fuente": 166405,
+  "triangulos_juego": 59991,
+  "huesos": 56,
+  "influencias_maximas": 8,
+  "peso_descartado_maximo": 0,
+  "peso_descartado_medio": 0.0,
+  "fps_fuente": 60,
+  "fps_juego": 30,
+  "clips": [
+    {
+      "origen": "Armature|Idle_9",
+      "nombre": "Reposo",
+      "apoyo_minimo": -1.2249175369891498e-07,
+      "apoyo_maximo": 2.5191986046813194e-07,
+      "ajuste_pelvis_maximo": 0.03556264235650179,
+      "recorrido_fuente": [
+        [
+          -0.0018041073344647884,
+          -0.10777194052934647,
+          1.0268926620483398
+        ],
+        [
+          -0.0010544012766331434,
+          -0.10759652405977249,
+          1.0268949270248413
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Running",
+      "nombre": "Correr",
+      "apoyo_minimo": -1.2597249198875553e-07,
+      "apoyo_maximo": 0.1531100201284691,
+      "ajuste_pelvis_maximo": 0.10522436242555692,
+      "recorrido_fuente": [
+        [
+          0.006107743829488754,
+          -0.12758566439151764,
+          1.0224261283874512
+        ],
+        [
+          0.006107764784246683,
+          -0.12758569419384003,
+          1.0224262475967407
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Walking",
+      "nombre": "Caminar",
+      "apoyo_minimo": -8.812301390079116e-08,
+      "apoyo_maximo": 3.41724007185424e-07,
+      "ajuste_pelvis_maximo": 0.02912466085862088,
+      "recorrido_fuente": [
+        [
+          -1.353818424831843e-05,
+          -0.12548212707042694,
+          1.1038612127304077
+        ],
+        [
+          -1.3518308151105884e-05,
+          -0.12548214197158813,
+          1.1038610935211182
+        ]
+      ]
+    }
+  ],
+  "texturas_originales_4k": true,
+  "glb_bytes": 45484684
+}

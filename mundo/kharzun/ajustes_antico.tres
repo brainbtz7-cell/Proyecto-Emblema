@@ -1,4 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3]
+[gd_resource type="Resource" load_steps=3 format=3]
 [ext_resource type="Script" path="res://mundo/kharzun/ajustes_antico.gd" id="ajustes"]
+[ext_resource type="PackedScene" path="res://personajes/modelos/kharzun_recibidos/antico.tscn" id="recibido"]
 [resource]
 script = ExtResource("ajustes")
+
+modelo = ExtResource("recibido")

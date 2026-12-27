@@ -1,0 +1,71 @@
+[
+  {
+    "personaje": "marcado",
+    "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\El Marcado.zip",
+    "sha256": "0c68caf967f275388f9125645a30e40b814eb6d9a4d9e02feb82c7217f204c5a",
+    "archivos": [
+      {
+        "nombre": "Meshy_AI_Ashen_Dreadlord_20261226_animated_mixamo_60fps_All_animation.fbx",
+        "bytes": 53792588,
+        "sha256": "aade104492dc91d1500a27185282b5eb4017492e0f1f43e331ac49b204bbe792"
+      },
+      {
+        "nombre": "Meshy_AI_Ashen_Dreadlord_20261226_animated_mixamo_60fps_All_animation.png",
+        "bytes": 17301010,
+        "sha256": "dead0d9ca831b7372446b5bf6801569e45ca96465fe8a96b2a5af112444354ef"
+      },
+      {
+        "nombre": "Meshy_AI_Ashen_Dreadlord_20261226_animated_mixamo_60fps_All_animation_metallic.png",
+        "bytes": 210548,
+        "sha256": "b6ef6c2e27fe79c36a00fdd54a03ff5647ce13e1a7ba1067d88f260ceefa81cb"
+      },
+      {
+        "nombre": "Meshy_AI_Ashen_Dreadlord_20261226_animated_mixamo_60fps_All_animation_normal.png",
+        "bytes": 18295447,
+        "sha256": "bf679a2e216740102a5973b49e272cd648d8095ed2ff47138eb9eb370dea9182"
+      },
+      {
+        "nombre": "Meshy_AI_Ashen_Dreadlord_20261226_animated_mixamo_60fps_All_animation_roughness.png",
+        "bytes": 3597516,
+        "sha256": "340b64b731ccef62686e255eed14e435ecde5cfa5ee1ffb49225f23c1d5f5218"
+      }
+    ]
+  },
+  {
+    "personaje": "antico",
+    "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Antico.zip",
+    "sha256": "6e7f42d15279373a174d22b67a6e8061888165add5e9a6f84ab774dd5d83376a",
+    "archivos": [
+      {
+        "nombre": "Meshy_AI_Emberclaw_Sentinel_20261226_animated_mixamo_60fps_All_animation.fbx",
+        "bytes": 48273436,
+        "sha256": "2334930a9124524c18331feec4998faef5f0565a866a9bdcf7941b53875dac34"
+      },
+      {
+        "nombre": "Meshy_AI_Emberclaw_Sentinel_20261226_animated_mixamo_60fps_All_animation.png",
+        "bytes": 19121130,
+        "sha256": "4f26ab6e67f4e0cbde6fa89b1c055284690c301fea956836981871ea9bab16da"
+      },
+      {
+        "nombre": "Meshy_AI_Emberclaw_Sentinel_20261226_animated_mixamo_60fps_All_animation_metallic.png",
+        "bytes": 53841,
+        "sha256": "c985bb8a427952a37e85aae911df85abece42e9f1ac4ef944476c37111bee177"
+      },
+      {
+        "nombre": "Meshy_AI_Emberclaw_Sentinel_20261226_animated_mixamo_60fps_All_animation_normal.png",
+        "bytes": 16800750,
+        "sha256": "996f4c09ab843930323ebfcb08b7a89f37340acea1d66364ae1658fa4b78999e"
+      },
+      {
+        "nombre": "Meshy_AI_Emberclaw_Sentinel_20261226_animated_mixamo_60fps_All_animation_roughness.png",
+        "bytes": 3111380,
+        "sha256": "714897c0bd0510d2d87cfd22862df19e3d1141054f8f524a65d99b2cb198fa8c"
+      },
+      {
+        "nombre": "Meshy_AI_Emberclaw_Sentinel_20261226_character_mixamo.fbx",
+        "bytes": 46579468,
+        "sha256": "e9e057f11aff6556e300f5b1820e712ab61639d2fefba6d3ac57104a2499207e"
+      }
+    ]
+  }
+]

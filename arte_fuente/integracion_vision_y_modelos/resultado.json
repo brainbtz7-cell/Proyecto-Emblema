@@ -1,0 +1,59 @@
+{
+  "controles": 408,
+  "fallos": 0,
+  "arranque": true,
+  "pruebas": [
+    {
+      "prueba": "arranque",
+      "salida": 0,
+      "marca": "Arranque sin errores"
+    },
+    {
+      "prueba": "modelos",
+      "salida": 0,
+      "marca": "PERSONAJES_KHARZUN_FINAL controles=50 fallos=0"
+    },
+    {
+      "prueba": "segunda_vision",
+      "salida": 0,
+      "marca": "SEGUNDA_VISION_FINAL controles=67 fallos=0"
+    },
+    {
+      "prueba": "vinetas",
+      "salida": 0,
+      "marca": "VINETAS_FINAL controles=51 fallos=0"
+    },
+    {
+      "prueba": "bordes",
+      "salida": 0,
+      "marca": "BORDES_VINETAS_FINAL controles=71 fallos=0"
+    },
+    {
+      "prueba": "antico",
+      "salida": 0,
+      "marca": "ANTICO_FINAL controles=31 fallos=0"
+    },
+    {
+      "prueba": "salvacion",
+      "salida": 0,
+      "marca": "SALVACION_FINAL controles=31 fallos=0"
+    },
+    {
+      "prueba": "prologo",
+      "salida": 0,
+      "marca": "PROLOGO_AMPLIADO_FINAL controles=71 fallos=0"
+    },
+    {
+      "prueba": "cierre",
+      "salida": 0,
+      "marca": "CIERRE_KHARZUN_FINAL controles=36 fallos=0"
+    }
+  ],
+  "archivos_protegidos_verificados": 24,
+  "fuente": "d99b34eb5bdbaffcceee8c3f28ee602d63fc2f86",
+  "base_principal": "a83389557f35cdc79033dae6856c19a9f3a17a0e",
+  "respaldo": "codex/respaldo-vision-modelos-a833895",
+  "partidas_y_accesos_conservados": true,
+  "revision_grafica_realizada_en_copia_aislada": true,
+  "excepcion_aviso_conocido": "Almacén de certificados raíz de Windows; no es fallo del juego."
+}

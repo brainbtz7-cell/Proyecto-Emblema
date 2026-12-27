@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AMPLIACION: preparación y NPC del distrito conectados = true
+AMPLIACION: no salta la preparación ni los materiales = true
+AMPLIACION: intro conserva su hito = true
+AMPLIACION: Veterano único espera en la calle después de la intro = true
+AMPLIACION: hablar con el forjador no salta el banco = true
+AMPLIACION: caja disponible antes que revisión del equipo = true
+AMPLIACION: ayuda del trabajador habilita el banco = true
+AMPLIACION: fallo de guardado revierte hito y experiencia = true
+AMPLIACION: preparación entrega 10 EXP una sola vez = true
+AMPLIACION: repetir la interacción no duplica premios = true
+AMPLIACION: Veterano reanuda desde una esquina de su ruta, sin atajar edificios = true
+AMPLIACION: premio confirmado: duelo_0 = true
+AMPLIACION: premio confirmado: duelo_1 = true
+AMPLIACION: premio confirmado: forjar = true
+AMPLIACION: premio confirmado: coliseo = true
+AMPLIACION: todas las pruebas suman 80 y conservan nivel 1 = true
+AMPLIACION: visión espera reconocimiento y salida del coliseo = true
+AMPLIACION: reconocimiento persistente = true
+AMPLIACION: se puede permanecer en el coliseo sin cadena automática = true
+AMPLIACION: visión disponible al retomar el paseo = true
+AMPLIACION: advertencia antes de comprometer el viaje = true
+AMPLIACION: cancelar no cambia fase, posición ni EXP = true
+AMPLIACION: aceptar puede confirmar el punto de no retorno = true
+AMPLIACION: no hay regreso libre tras iniciar el viaje = true
+AMPLIACION: viaje entra en negro = true
+AMPLIACION: primer panel espera un segundo = true
+AMPLIACION: revela y guarda primer panel = true
+AMPLIACION: el tiempo solo no avanza viñetas = true
+AMPLIACION: fallo de escritura no muestra el siguiente panel = true
+AMPLIACION: reintento confirma solo el panel pendiente = true
+AMPLIACION: cursor parcial recuperable desde el archivo real = true
+AMPLIACION: no hay bordes antes de terminar la aparición = true
+AMPLIACION: entramado final al completar la página = true
+AMPLIACION: Escape pausa sin saltar ni consumir el viaje = true
+AMPLIACION: textos interiores a las viñetas: (1280.0, 720.0) = true
+AMPLIACION: textos interiores a las viñetas: (1920.0, 1080.0) = true
+AMPLIACION: textos interiores a las viñetas: (1024.0, 768.0) = true
+AMPLIACION: cantidad de paneles recuperable = true
+AMPLIACION: fallo al llegar restaura la posición y permite reintentar = true
+AMPLIACION: llegada persistente en el vestíbulo, sin saltar al Marcado = true
+AMPLIACION: nivel 2 conserva equipo y vida: especialista = true
+AMPLIACION: repetir llegada no duplica EXP: especialista = true
+AMPLIACION: nivel 2 conserva equipo y vida: barbaro = true
+AMPLIACION: repetir llegada no duplica EXP: barbaro = true
+AMPLIACION: nivel 2 conserva equipo y vida: muro = true
+AMPLIACION: repetir llegada no duplica EXP: muro = true
+AMPLIACION: nivel 2 conserva equipo y vida: asedio = true
+AMPLIACION: repetir llegada no duplica EXP: asedio = true
+AMPLIACION: nivel 2 conserva equipo y vida: duelista = true
+AMPLIACION: repetir llegada no duplica EXP: duelista = true
+AMPLIACION: nivel 2 conserva equipo y vida: asesino = true
+AMPLIACION: repetir llegada no duplica EXP: asesino = true
+AMPLIACION: nivel 2 conserva equipo y vida: domador = true
+AMPLIACION: repetir llegada no duplica EXP: domador = true
+AMPLIACION: nivel 2 conserva equipo y vida: cazador = true
+AMPLIACION: repetir llegada no duplica EXP: cazador = true
+AMPLIACION: no degrada una partida de nivel superior = true
+AMPLIACION: corrige recibo antiguo sin desincronizar nivel y experiencia = true
+AMPLIACION: Domador nuevo tiene rescate pendiente = true
+AMPLIACION: rescate no se impone al Cazador = true
+AMPLIACION: no se recluta mientras existe la amenaza = true
+AMPLIACION: fallo de guardado conserva amenaza pendiente = true
+AMPLIACION: victoria única habilita el acercamiento = true
+AMPLIACION: fallo de reclutamiento conserva rescate y permite volver a acercarse = true
+AMPLIACION: reclutamiento confirmado en archivo real = true
+AMPLIACION: no quedan copias ni respawn del evento = true
+AMPLIACION: rescatar no genera EXP, nivel ni premios repetidos = true
+AMPLIACION: reclutar no desbloquea ataque coordinado = true
+AMPLIACION: Uscita especial conserva desbloqueo de ataque coordinado = true
+AMPLIACION: rescate N2 sin compañero: daño medio 3, turnos 3 = true
+AMPLIACION: rescate N2 sin compañero: daño medio 4, turnos 3 = true
+PROLOGO_AMPLIADO_FINAL controles=71 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

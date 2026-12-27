@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+APERTURA_VISUAL: rig y reproductor recibidos: antico = true
+APERTURA_VISUAL: clips base disponibles: antico = true
+APERTURA_VISUAL: rig y reproductor recibidos: marcado = true
+APERTURA_VISUAL: clips base disponibles: marcado = true
+APERTURA_VISUAL: captura 01_ambos_reposo = true
+APERTURA_VISUAL: captura 02_antico_rostro = true
+APERTURA_VISUAL: captura 03_marcado_pecho_y_cara = true
+APERTURA_VISUAL: captura caminar_20 = true
+APERTURA_VISUAL: captura caminar_60 = true
+APERTURA_VISUAL: movimiento propio de piernas: Caminar = true
+APERTURA_VISUAL: movimiento propio de piernas: Caminar = true
+APERTURA_VISUAL: captura correr_20 = true
+APERTURA_VISUAL: captura correr_60 = true
+APERTURA_VISUAL: movimiento propio de piernas: Correr = true
+APERTURA_VISUAL: movimiento propio de piernas: Correr = true
+APERTURA_VISUAL: captura marcado_ataque_20 = true
+APERTURA_VISUAL: captura marcado_ataque_50 = true
+APERTURA_VISUAL: captura marcado_ataque_80 = true
+APERTURA_VISUAL: captura 04_marcado_reposo_restaurado = true
+MODELOS_KHARZUN_VISUAL_FINAL controles=19 fallos=0

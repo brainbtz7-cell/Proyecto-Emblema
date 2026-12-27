@@ -14,6 +14,8 @@ var _malla_borde: ArrayMesh
 var datos: Dictionary
 var mostradas := 0
 var expansion := 0.0
+## Permite retirar las cartelas antes de ampliar la última imagen.
+var opacidad_dialogos := 1.0
 var avanzar: Button
 var _dialogos: Array[Dictionary] = []
 var _progresos: Array[float] = []
@@ -32,7 +34,7 @@ func _ready() -> void:
 
 func cargar_pagina(nueva: String) -> void:
 	for fila: Dictionary in _dialogos:fila.caja.hide();fila.caja.queue_free()
-	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;modulate.a=1;_error_visible=false;_tiempo_borde=0;tipo=nueva
+	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;opacidad_dialogos=1;modulate.a=1;_error_visible=false;_tiempo_borde=0;tipo=nueva
 	datos=JSON.parse_string(FileAccess.get_file_as_string(archivo_paginas))[tipo]
 	var compartidas: Dictionary={}
 	for panel: Dictionary in datos.paneles:
@@ -82,7 +84,9 @@ func revelar(indice: int) -> void:
 	mostradas+=1;actualizar_ui();queue_redraw()
 func avanzar_tiempo(delta: float) -> void:
 	var completa_antes:=todas_aparecieron()
-	for i in mostradas:_progresos[i]=minf(1,_progresos[i]+maxf(0,delta)/duracion_aparicion)
+	for i in mostradas:
+		var duracion:=maxf(.1,float(datos.paneles[i].get("duracion_aparicion",duracion_aparicion)))
+		_progresos[i]=minf(1,_progresos[i]+maxf(0,delta)/duracion)
 	if completa_antes:_tiempo_borde+=maxf(0,delta)
 	actualizar_ui();queue_redraw()
 func todas_aparecieron() -> bool:
@@ -92,10 +96,10 @@ func opacidad_borde() -> float:
 	return smoothstep(0,1,clampf(_tiempo_borde/duracion_entrada_borde,0,1))
 func terminada_aparicion() -> bool:return mostradas>0 and _progresos[mostradas-1]>=1
 func mostrar_error(texto: String) -> void:
-	expansion=0;modulate.a=1;_error_visible=true;_mensaje_error.get_child(0).get_child(1).text=texto;actualizar_ui();avanzar.grab_focus()
+	expansion=0;opacidad_dialogos=1;modulate.a=1;_error_visible=true;_mensaje_error.get_child(0).get_child(1).text=texto;actualizar_ui();avanzar.grab_focus()
 func actualizar_ui() -> void:
 	for fila: Dictionary in _dialogos:
-		fila.caja.visible=int(fila.panel)<mostradas;fila.caja.modulate.a=_progresos[int(fila.panel)]*(1-expansion)
+		fila.caja.visible=int(fila.panel)<mostradas;fila.caja.modulate.a=_progresos[int(fila.panel)]*(1-expansion)*opacidad_dialogos
 	_mensaje_error.visible=_error_visible
 
 func _draw() -> void:

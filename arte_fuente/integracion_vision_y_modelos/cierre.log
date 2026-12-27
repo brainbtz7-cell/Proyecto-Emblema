@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CIERRE: el Veterano inicia la intro al despertar, sin un botón extra = true
+CIERRE: continuación activa e intro disponible, sin salida temporal = true
+CIERRE: mismo Veterano del coliseo junto al lecho = true
+CIERRE: identidad del Veterano coherente = true
+CIERRE: no permite terminar el origen antes de la secuencia = true
+CIERRE: intro empieza con el nombre elegido = true
+CIERRE: primera línea confirmada en archivo real = true
+CIERRE: archivo parcial de intro recuperable = true
+CIERRE: intro reanuda en la segunda línea, sin repetir la primera = true
+CIERRE: intro se confirma y el Veterano abandona la habitación = true
+CIERRE: intro no entrega materiales ni salta la forja = true
+CIERRE: el mismo Veterano aparece después en el coliseo = true
+CIERRE: al despertar el Veterano reemplaza al puente de pruebas = true
+CIERRE: advertencia aprobada da paso a las viñetas = true
+CIERRE: primera viñeta no aparece inmediatamente = true
+CIERRE: se respeta la espera inicial de un segundo = true
+CIERRE: primera viñeta guardada y revelada = true
+CIERRE: denuncia genérica, sin bordes anticipados = true
+CIERRE: Escape pausa la secuencia, no la omite = true
+CIERRE: fallo al guardar no revela ni pierde una viñeta = true
+CIERRE: reintento revela solo la viñeta pendiente = true
+CIERRE: bordes aparecen después de las cuatro partes = true
+CIERRE: lectura de la denuncia confirma el comienzo de la huida = true
+CIERRE: checkpoint de huida recuperable = true
+CIERRE: reanudar no repite la intro, advertencia ni denuncia = true
+CIERRE: no se puede cerrar el origen sin terminar de leer la huida = true
+CIERRE: fallo de carga conserva la huida pendiente y permite reintentar = true
+CIERRE: no sobrescribe una partida existente en Salbruma = true
+CIERRE: fallo de escritura revierte el cierre y destino de llegada = true
+CIERRE: final enlaza automáticamente con Salbruma = true
+CIERRE: cierre completo escrito junto con el traslado = true
+CIERRE: cierre llega a Salbruma en nivel 2 = true
+CIERRE: clase, vida y equipo conservados al subir de nivel = true
+CIERRE: Bajíos usa su llegada normal y Continuar apunta a Salbruma = true
+CIERRE: cierre libera controles y pantalla de carga = true
+CIERRE: carga desde el menú conserva el destino final = true
+CIERRE_KHARZUN_FINAL controles=36 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

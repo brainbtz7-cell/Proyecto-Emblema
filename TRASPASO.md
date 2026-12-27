@@ -1,5 +1,8 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Segunda visión, fundido y modelos recibidos integrados al principal:** mismo acceso «Proyecto Emblema - Jugar»; seis viñetas con avance gradual, cartelas fuera antes del zoom y Antico/El Marcado con animaciones originales ajustadas. Quemadura del Marcado en el pecho, sin la marca provisional del cuello. **408 controles y arranque correctos en el principal**, tras 37 controles gráficos de modelos/encuentro y 55 de visión en la copia aislada. Partidas, proyecto y accesos conservados por SHA-256; respaldo `codex/respaldo-vision-modelos-a833895`. [Cómo probar, capturas y límites](INTEGRACION_SEGUNDA_VISION_Y_MODELOS.md). Las entradas anteriores que dejan este lote pendiente son antecedentes. Sin créditos ni publicación remota.
+
+
 **Aliento revisado visualmente y correcciones incorporadas al principal:** tres trazos por encima del peto, orientación frontal aprobada y sin residuos de la cartela; inversión exacta en El Marcado provisional. Reposo, marcha, carrera, ataque, arena y salvación/despertar comprobados con figuras reales. **131 controles gráficos en la copia aislada y 58 ligeros más arranque en el principal**, sin errores; ocho capturas finales. [Galería y alcance](ALIENTO_REVISION_VISUAL.md). Partidas, perfiles y accesos conservados por SHA-256; base `3ecc8fc` respaldada. Ventanas cerradas. Sigue preparar perspectivas de personajes ya aprobados para Meshy; después diseñar Antico, Veterano y habitantes. Título y trama conservados. Las entradas inferiores que dejan las correcciones aisladas son antecedentes. Sin créditos ni publicación remota.
 
 

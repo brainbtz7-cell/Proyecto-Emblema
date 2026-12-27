@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SALVACION: controlador y recinto compilados en alojamiento ligero = true
+SALVACION: acceso y encuentro cerrados antes de la misión = true
+SALVACION: cueva inundada no se confunde con forja seca = true
+SALVACION: misión habilita acceso y rival = true
+SALVACION: brújula de cueva usa coordenadas locales y paredes = true
+SALVACION: cueva tiene perfil submarino propio y cámara válida = true
+SALVACION: entrada real E, aceptación y cinco viñetas llegan al vestíbulo = true
+SALVACION: el acceso no permite regresar libremente después del viaje = true
+SALVACION: checkpoint real antes del encuentro = true
+SALVACION: fallo de escritura no confirma la derrota = true
+SALVACION: el Desconocido inicia el diálogo antes del combate = true
+SALVACION: el Marcado implica a Antico sin revelar su identidad = true
+SALVACION: diálogo abre el encuentro en la interfaz habitual = true
+SALVACION: doble interacción no crea otro encuentro = true
+SALVACION: cancelación externa no simula tres rondas ni salva al personaje = true
+SALVACION: encuentro interrumpido puede reanudarse sin premios = true
+SALVACION: motor compartido, perfil de tres rondas y sin retirada = true
+SALVACION: tres rondas, salvación y despertar automáticos = true
+SALVACION: resolución narrativa exacta tras las tres rondas = true
+SALVACION: derrota narrativa no pide reintento ni confirmación = true
+SALVACION: llegada a la habitación de la posada = true
+SALVACION: salvación conserva vida previa, clase, EXP, equipo y misiones = true
+SALVACION: control e interfaz liberados al despertar = true
+SALVACION: guardado escribe posada sin completar denuncia o huida = true
+SALVACION: fallo del despertar conserva fase y devuelve la posición anterior = true
+SALVACION: reintento del despertar sin repetir combate = true
+SALVACION: fase de salvación recuperada automáticamente = true
+SALVACION: Continuar conserva el prólogo sin adelantar Salbruma = true
+SALVACION: lectura real del archivo recupera posada sin repetir el encuentro = true
+SALVACION: inventario, identidad y EXP sobreviven a la recarga real = true
+SALVACION: cerrar la escena no deja bloqueos = true
+SALVACION_FINAL controles=31 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

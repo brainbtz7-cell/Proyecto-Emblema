@@ -1,0 +1,83 @@
+{
+	"controles": 50,
+	"fallos": 0,
+	"muestras": [
+		{
+			"apoyo_maximo": 0.00800966005772352,
+			"apoyo_minimo": 0.00319440220482647,
+			"clip": "Caminar",
+			"deriva": 0.0000000149011611938477,
+			"modelo": "antico"
+		},
+		{
+			"apoyo_maximo": 0.159855008125305,
+			"apoyo_minimo": -0.00230980990454555,
+			"clip": "Correr",
+			"deriva": 0.0000000298023223876953,
+			"modelo": "antico"
+		},
+		{
+			"apoyo_maximo": 0.00499729858711362,
+			"apoyo_minimo": 0.00330327916890383,
+			"clip": "Reposo",
+			"deriva": 0.0000000149011611938477,
+			"modelo": "antico"
+		},
+		{
+			"apoyo_maximo": 0.0159936212003231,
+			"apoyo_minimo": 0.00206902134232223,
+			"clip": "Ataque",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.0315430909395218,
+			"apoyo_minimo": 0.0101280622184277,
+			"clip": "Caminar",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.029636250808835,
+			"apoyo_minimo": 0.00385709619149566,
+			"clip": "Conjurar",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.21632331609726,
+			"apoyo_minimo": -0.0000652428643661551,
+			"clip": "Correr",
+			"deriva": 0.0000000149011611938477,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.02133216150105,
+			"apoyo_minimo": 0.00253571872599423,
+			"clip": "Giro",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.0257110930979252,
+			"apoyo_minimo": 0.00962444208562374,
+			"clip": "Guardia",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.0310587715357542,
+			"apoyo_minimo": 0.00362822436727583,
+			"clip": "PasoCombate",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		},
+		{
+			"apoyo_maximo": 0.0120394425466657,
+			"apoyo_minimo": 0.0118574751541018,
+			"clip": "Reposo",
+			"deriva": 0.00000000745058059692383,
+			"modelo": "marcado"
+		}
+	]
+}
