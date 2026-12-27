@@ -1,0 +1,17 @@
+{
+	"capturas": [
+		"01_antico_en_su_puesto.png",
+		"02_marcado_en_la_cueva.png",
+		"03_marca_pecho_en_atmosfera_parda.png",
+		"04_desconocido_dialogo.png",
+		"05_marcado_animacion_golpe.png",
+		"05_encuentro_marcado_arena.png",
+		"05_encuentro_marcado_movimiento.png",
+		"06_despertar_tras_salvacion.png"
+	],
+	"checkpoint_preparado": true,
+	"controles": 18,
+	"dados_controlados_para_revision": true,
+	"fallos": 0,
+	"revision_grafica": true
+}

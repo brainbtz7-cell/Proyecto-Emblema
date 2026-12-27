@@ -1,0 +1,170 @@
+{
+  "id": "marcado",
+  "fuente": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Revisiones\\AnticoMarcado\\fuentes\\marcado\\Meshy_AI_Ashen_Dreadlord_20261226_animated_mixamo_60fps_All_animation.fbx",
+  "altura_objetivo": 2.2,
+  "factor": 1.157894680118857,
+  "triangulos_fuente": 165249,
+  "triangulos_juego": 59885,
+  "huesos": 56,
+  "influencias_maximas": 8,
+  "peso_descartado_maximo": 0,
+  "peso_descartado_medio": 0.0,
+  "fps_fuente": 60,
+  "fps_juego": 30,
+  "clips": [
+    {
+      "origen": "Armature|Attack",
+      "nombre": "Ataque",
+      "apoyo_minimo": -8.707672581652424e-08,
+      "apoyo_maximo": 1.7828698770715559e-07,
+      "ajuste_pelvis_maximo": 0.044576573586671366,
+      "recorrido_fuente": [
+        [
+          -0.04527413100004196,
+          -0.06233777105808258,
+          0.9156500101089478
+        ],
+        [
+          -0.04718521237373352,
+          -0.06201095134019852,
+          0.9152642488479614
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Axe_Spin_Attack",
+      "nombre": "Giro",
+      "apoyo_minimo": -9.998559033899733e-08,
+      "apoyo_maximo": 1.58605811503753e-07,
+      "ajuste_pelvis_maximo": 0.05295954108228336,
+      "recorrido_fuente": [
+        [
+          0.0047418829053640366,
+          -0.08877021819353104,
+          1.0124236345291138
+        ],
+        [
+          0.004741916432976723,
+          -0.08877024054527283,
+          1.0124235153198242
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Axe_Stance",
+      "nombre": "Guardia",
+      "apoyo_minimo": -1.2150705936203195e-07,
+      "apoyo_maximo": 2.0191260650285288e-07,
+      "ajuste_pelvis_maximo": 0.07080609183008847,
+      "recorrido_fuente": [
+        [
+          0.481958270072937,
+          1.1621488332748413,
+          0.5394021272659302
+        ],
+        [
+          0.4041220247745514,
+          0.2952260971069336,
+          1.227549433708191
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Idle_02",
+      "nombre": "Reposo",
+      "apoyo_minimo": -1.7793255511697192e-07,
+      "apoyo_maximo": 1.272030368972254e-07,
+      "ajuste_pelvis_maximo": 0.009858523268819707,
+      "recorrido_fuente": [
+        [
+          0.009964736178517342,
+          0.07069361954927444,
+          1.1980652809143066
+        ],
+        [
+          0.009964736178517342,
+          0.07069361954927444,
+          1.1980652809143066
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|mage_soell_cast_3",
+      "nombre": "Conjurar",
+      "apoyo_minimo": -1.0785002795563395e-07,
+      "apoyo_maximo": 2.3976257518135494e-07,
+      "ajuste_pelvis_maximo": 0.04540928382296809,
+      "recorrido_fuente": [
+        [
+          0.011274276301264763,
+          -0.08362378180027008,
+          1.0589286088943481
+        ],
+        [
+          0.01127425767481327,
+          -0.08362375944852829,
+          1.0589286088943481
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Running",
+      "nombre": "Correr",
+      "apoyo_minimo": -7.636314673219874e-08,
+      "apoyo_maximo": 0.21630567702345782,
+      "ajuste_pelvis_maximo": 0.11016538211098979,
+      "recorrido_fuente": [
+        [
+          0.009426478296518326,
+          -0.10990067571401596,
+          1.166560173034668
+        ],
+        [
+          0.009426516480743885,
+          -0.10990069806575775,
+          1.166560173034668
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Walk_Fight_Forward",
+      "nombre": "PasoCombate",
+      "apoyo_minimo": -5.548854291616257e-08,
+      "apoyo_maximo": 1.8383691595397003e-07,
+      "ajuste_pelvis_maximo": 0.08668763172399545,
+      "recorrido_fuente": [
+        [
+          0.0698280781507492,
+          -0.045069292187690735,
+          1.1862503290176392
+        ],
+        [
+          0.07137982547283173,
+          -0.04233577847480774,
+          1.1946278810501099
+        ]
+      ]
+    },
+    {
+      "origen": "Armature|Walking",
+      "nombre": "Caminar",
+      "apoyo_minimo": -5.7828798046986787e-08,
+      "apoyo_maximo": 1.0083360732948861e-07,
+      "ajuste_pelvis_maximo": 0.04504851978400071,
+      "recorrido_fuente": [
+        [
+          0.00090687011834234,
+          -0.10121040046215057,
+          1.2645479440689087
+        ],
+        [
+          0.0009068922372534871,
+          -0.10121040046215057,
+          1.2645478248596191
+        ]
+      ]
+    }
+  ],
+  "texturas_originales_4k": true,
+  "glb_bytes": 47318948
+}

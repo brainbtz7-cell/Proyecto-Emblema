@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+APERTURA_VISUAL: Antico usa el modelo recibido en su puesto existente = true
+APERTURA_VISUAL: captura 01_antico_en_su_puesto = true
+APERTURA_VISUAL: oferta y guardado de Antico conservados con el nuevo modelo = true
+APERTURA_VISUAL: El Marcado usa su figura recibida, sin la marca antigua del cuello = true
+APERTURA_VISUAL: captura 02_marcado_en_la_cueva = true
+APERTURA_VISUAL: captura 03_marca_pecho_en_atmosfera_parda = true
+APERTURA_VISUAL: captura 04_desconocido_dialogo = true
+APERTURA_VISUAL: la arena copia el nuevo rig del Marcado = true
+APERTURA_VISUAL: sin ataque/figura de compañero antes del rescate: 05_encuentro_marcado = true
+APERTURA_VISUAL: captura 05_marcado_animacion_golpe = true
+APERTURA_VISUAL: captura 05_encuentro_marcado_arena = true
+APERTURA_VISUAL: captura 05_encuentro_marcado_movimiento = true
+APERTURA_VISUAL: combate cierra automáticamente: 05_encuentro_marcado = true
+APERTURA_VISUAL: el ataque reproduce el clip recibido durante la pelea = true
+APERTURA_VISUAL: el combate narrativo resuelve tres rondas completas = true
+APERTURA_VISUAL: captura 06_despertar_tras_salvacion = true
+APERTURA_VISUAL: salvación conserva nivel, EXP y llegada a la posada = true
+APERTURA_VISUAL: los modelos no adelantan la identidad de la Voz = true
+ANTICO_MARCADO_VISUAL_FINAL controles=18 fallos=0
