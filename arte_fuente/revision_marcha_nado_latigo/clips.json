@@ -1,0 +1,86 @@
+[
+	{
+		"bucle": 0,
+		"duracion": 2.81666660308838,
+		"nombre": "Attack",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 11.2833337783813,
+		"nombre": "Axe_Breathe_and_Look_Around",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 2.51666665077209,
+		"nombre": "Axe_Spin_Attack",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 6.11666679382324,
+		"nombre": "Axe_Stance",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 1.14999997615814,
+		"nombre": "Cautious_Crouch_Walk_Forward",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 2.21666669845581,
+		"nombre": "Charged_Slash",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 3.18333339691162,
+		"nombre": "Charged_Upward_Slash",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 2.98333334922791,
+		"nombre": "Dead",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 5.68333339691162,
+		"nombre": "Double_Blade_Spin",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 7.84999990463257,
+		"nombre": "Draw_and_Shoot_from_Back",
+		"pistas": 27
+	},
+	{
+		"bucle": 1,
+		"duracion": 3.6,
+		"nombre": "Reposo_neutro",
+		"pistas": 27
+	},
+	{
+		"bucle": 1,
+		"duracion": 0.649999976158142,
+		"nombre": "Running",
+		"pistas": 27
+	},
+	{
+		"bucle": 0,
+		"duracion": 1.88333332538605,
+		"nombre": "Salto_meshy",
+		"pistas": 105
+	},
+	{
+		"bucle": 1,
+		"duracion": 1.04999995231628,
+		"nombre": "Walking",
+		"pistas": 27
+	}
+]

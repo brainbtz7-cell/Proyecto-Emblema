@@ -1,0 +1,1170 @@
+[
+  {
+    "archivo": "ciudad_v1/marcha_0_105.png",
+    "sha256": "a64c4a4a8c7ad19d557f47d616bdbae5e5f6e27df8c4ddcf19e9cbd8b876ab9d"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_0_35.png",
+    "sha256": "e2de12290bf3c5052e37deff3bcce7e7a160088b6d8d61e5d19e1736cf8ce8d8"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_0_70.png",
+    "sha256": "cc41d097191a5277803a3db1c6ee7a283236ea7fbe30234ac2d84e48a265f08e"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_1_105.png",
+    "sha256": "4bd9c212453ff55a161a0f856707165609336ea17fd7ad9958155da68e68fedc"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_1_35.png",
+    "sha256": "15821a40783b659f1adafa7a83001954d9918b14b945597c69cf5ec8cadd0936"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_1_70.png",
+    "sha256": "328418f502963f30da5357fb45518074b0e15f5a4cb14259baa968fa579eee40"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_2_105.png",
+    "sha256": "bd750f0aadf84e2c35a681c4e4e2f1cee95b57f0d57bd59fe73af0c02004a551"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_2_35.png",
+    "sha256": "aec2231284fff27a403045ff0fb4356cbf38e762b226ec2d8e4abf940e137dd7"
+  },
+  {
+    "archivo": "ciudad_v1/marcha_2_70.png",
+    "sha256": "c9cbb57790bd62d71769c0a8bbbd687443abff52fce36f1d1a198986d8ea16c5"
+  },
+  {
+    "archivo": "ciudad_v1/nado_0_105.png",
+    "sha256": "b0a03eadd58cfc661d84afd69414708cf16af0d7e4ab5ab74af0eca3bc9c34f8"
+  },
+  {
+    "archivo": "ciudad_v1/nado_0_35.png",
+    "sha256": "521238c64fc17ad2c56fac3111d1de775514ef46f5f51391ddc50cae3e224e11"
+  },
+  {
+    "archivo": "ciudad_v1/nado_0_70.png",
+    "sha256": "ceff706e74c922d5b3789f80fc01e07d51e9349880dfc651982563d340b4a9b5"
+  },
+  {
+    "archivo": "ciudad_v1/nado_1_105.png",
+    "sha256": "c7817c428a414fd293e1340ae2daadde3e21053ecf25ed31f1aa4ab1a2eabf6b"
+  },
+  {
+    "archivo": "ciudad_v1/nado_1_35.png",
+    "sha256": "5664c5c456e988f075ad69ffecd745787c268053d6c838136c0dd66759807766"
+  },
+  {
+    "archivo": "ciudad_v1/nado_1_70.png",
+    "sha256": "96b34989b58b6a1cb34dc3afcc1f13aebfd7a26cfc17d559b082ecb83f4c3802"
+  },
+  {
+    "archivo": "ciudad_v1/nado_2_105.png",
+    "sha256": "bd23f65e2811af03dd0845e07f343416daf4be44574a925cc03facc639198dbb"
+  },
+  {
+    "archivo": "ciudad_v1/nado_2_35.png",
+    "sha256": "9e5e70e2c152b52d89e85b354611291605ef9dfede18e46907a0d96f83e03283"
+  },
+  {
+    "archivo": "ciudad_v1/nado_2_70.png",
+    "sha256": "6f865e89803cf533305f69b181c616ea0a6761cc876884b46df9ca804f4db73b"
+  },
+  {
+    "archivo": "ciudad_v1/nado_3_105.png",
+    "sha256": "d1764be0246299dfb5814bc816cd6249ac0c08e8dfadcdebe9d8dc41c9fe1a15"
+  },
+  {
+    "archivo": "ciudad_v1/nado_3_35.png",
+    "sha256": "dcc86f09c7a821499663547b9715e1f291f9d532f3b421051b1cb787fda3b0d5"
+  },
+  {
+    "archivo": "ciudad_v1/nado_3_70.png",
+    "sha256": "33e5a98cd31c0b9afbbde6203283b6ae7d416a756d86e58a30811ad653bd6eb8"
+  },
+  {
+    "archivo": "ciudad_v1/regreso_a_pie.png",
+    "sha256": "9477991d60a0bd728db11f36204273a17da6c620fb002ed69bdd61eb457d43dc"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Attack_0.png",
+    "sha256": "a1c8c9bf3519bfef6144b9ed2b5522502805fef383ecd8859ae7986b799e3511"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Attack_1.png",
+    "sha256": "edd2c16347743d3ee746d04de551ce95cbdbae6aa39ff60d86c1475a946727b9"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Attack_2.png",
+    "sha256": "92286ea14d9ab63a4825b5bbb1dab04363229e6d9ca5e0fb07b6b32e92b41cb6"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Attack_3.png",
+    "sha256": "e79ce359c6f0a026d4ce942533b94a645bc91d061b7b85ab1f6c24af01f16d3c"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Breathe_and_Look_Around_0.png",
+    "sha256": "e476e656d2c5bd047e3e71f368763f05d03be60e7210c07c776c6454c404d207"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Breathe_and_Look_Around_1.png",
+    "sha256": "6c88791594ee43908a442a536c5c5f2edaccaf2672cd5ac690b67575fa8ac906"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Breathe_and_Look_Around_2.png",
+    "sha256": "efa88337d9616bf21106a8c64392d517bb24f08d5971dd32a7eefa32e2598174"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Breathe_and_Look_Around_3.png",
+    "sha256": "278997d25130b7851cc67c8ca9aea9145cef36293ab81a16d201c8dec11a5bf6"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Stance_0.png",
+    "sha256": "95bc46c5d9a1f8114c37da6d71dba3acc0f93bba4f0316f051690edc4221c042"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Stance_1.png",
+    "sha256": "9fd97c15a73e538604f6c63c95a3db4640611a28f97f58e1711e5d36304736d9"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Stance_2.png",
+    "sha256": "405cabe6c1799e25b3565041405afd6aa28e72b060d7606d31ede6edae50937b"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Axe_Stance_3.png",
+    "sha256": "d1dafef0a3356d552db1d4d5a7c1d02e8135f204182cfe8ccd019e34727d5579"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Cautious_Crouch_Walk_Forward_0.png",
+    "sha256": "4b46892574e33510700e01d488080de4fa0b049b86750648bbc7941c159eb406"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Cautious_Crouch_Walk_Forward_1.png",
+    "sha256": "37bc289b6165f5ef6e5ed4bb01830aa7258dd63c8ed856bfe57f696e1afd80e3"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Cautious_Crouch_Walk_Forward_2.png",
+    "sha256": "bbc04ffed4f9db918c04bfa3554c30d7ec648d986f23a80698a492819705acf2"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Cautious_Crouch_Walk_Forward_3.png",
+    "sha256": "f095ec2ce34b02113760e8ff5704cc475bddf7484c44d2a66d5593ff9fb01bd3"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Slash_0.png",
+    "sha256": "7240ebd82943add4d5ecaa5fc48364ede0f31f3e8f0f1b6ba9c7321572e3431d"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Slash_1.png",
+    "sha256": "bc6c018fa9ef3296898c9be64a6a72a79d3d906f3901bbe8d1847e2f5a43ccc1"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Slash_2.png",
+    "sha256": "504d944219214dbe354f5fd1ba316f6ef0cf54dc9ffe1b9aab3a61ad54ed2129"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Slash_3.png",
+    "sha256": "06cc39e1afdde1378e711e1216c3736991cae0d1301be636b4347b014e66e2cf"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Upward_Slash_0.png",
+    "sha256": "f6b41cfc4b2e9dd794216c4c243afa461a057dd2bdb42914e86475da8c50fc1e"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Upward_Slash_1.png",
+    "sha256": "81b51cc58a57d1b5e24f046921b34b49c49ee34fc28dd3a5e383a173cc86bd50"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Upward_Slash_2.png",
+    "sha256": "7b125c93e62367c37020734d2ce71b088d2248d7b636fb788966488899e1c028"
+  },
+  {
+    "archivo": "clips_originales_v3_final/Charged_Upward_Slash_3.png",
+    "sha256": "2c4a745fb2905aa271463067332c3d7b174fe0976105ff795c6f563a1dc96d83"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Axe_Breathe_and_Look_Around_0.png",
+    "sha256": "a8091fc820c256060c6bcbc13bc19b1aae3c5b6d678fc7e4d239d94d1188c757"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Axe_Breathe_and_Look_Around_1.png",
+    "sha256": "8aa9d6b254fb4fc0d9c2e0158dde4afc72cff9adb7ce13278b09c61689021278"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Axe_Breathe_and_Look_Around_2.png",
+    "sha256": "bf6c53228be1a6b00ba186e0df1fa8390ac2aaa6bf345823a14146748d137f5c"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Axe_Breathe_and_Look_Around_3.png",
+    "sha256": "e3949a9274eefcf0bb819ece68f1dae4f9bdc59e337f2444125de3b1eee2acc8"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Slash_0.png",
+    "sha256": "b5223e1cacecb16490845dda0826dc2e557af2aaf1b6640f739750ae1e365510"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Slash_1.png",
+    "sha256": "4c8d74f051cdfe39e6f45213cbc3610721e6ca7ff801fcfcbd361b9c954faf9f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Slash_2.png",
+    "sha256": "c159e735175bcec5772bc161af8ad46357bfd36f9cf2ec7cf03e4412c700f073"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Slash_3.png",
+    "sha256": "99064cd9029a48ad611e1c3d65a6abd34992721f79f1f1e15f8b20648d74095b"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Upward_Slash_0.png",
+    "sha256": "ca2b946c7141b88a7dd7e494c0199a4c137c3c913653c1cb9dc3b848136a98c7"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Upward_Slash_1.png",
+    "sha256": "fb3207f9ade569eba266be34b2c606a815f3077d11acbd46e89117c10b15ca54"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Upward_Slash_2.png",
+    "sha256": "dec417b5da87bdad36348924411af2b01c056a4dfebde0cce7d1bd0549e269be"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/Charged_Upward_Slash_3.png",
+    "sha256": "485213542b1ea60e2d772af7016296400e3a8f01e5535f4f0cc16b81282753f4"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00000.jpg",
+    "sha256": "e1a911e1e69adc9b629d2c557c03ff6c59609d33e399ef9a2cb243cbc6243c36"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00001.jpg",
+    "sha256": "b8a28f129affc9eaf67cd1d84ea65221d3eee2ba89b09ae37af530b3e609f80f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00002.jpg",
+    "sha256": "588132abfa5f73acf697247bf1324368a30de8421fd7385a5916a1853035a5d4"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00003.jpg",
+    "sha256": "cfa199d08ea4a9eecb1d7b20285d8fa9d01fb73a11f02c3b04e6f9bc07db0967"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00004.jpg",
+    "sha256": "28cfa3aacbb799d12be1cb5a452fc65c85dfa42044b7f955eaf12ce6f80f0377"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00005.jpg",
+    "sha256": "0cf70addab98612df5e8a59b2913684fe3ad912336110210fe3bc7748189cab3"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00006.jpg",
+    "sha256": "395965c2fb73a27896275dae696351d7e1de3f1a4c4a6a69790de420d5edefba"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00007.jpg",
+    "sha256": "defef1cdd55d4286cba9b1e3526b391c01c81ba9dcffdcd0716fa5eb7328f5d9"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00008.jpg",
+    "sha256": "68ba22a145be009f9c3cf208cafce00b0d0621d7340ddc0e2e13777c75bab9bd"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00009.jpg",
+    "sha256": "daa23dcb681fa1300e1b4f7442620444e02df31ca3dac804024085ce6aa00a68"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00010.jpg",
+    "sha256": "32742701f034aae42921819a440c509368afe44d99544aed4603d79f058ef245"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00011.jpg",
+    "sha256": "fefad7a7d531a4b3a31c60a87fbd9eabd5351524966713b6b6cccd3d8592e1bb"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00012.jpg",
+    "sha256": "541a130e590b66db8b0cd59f168433c86fdd0f64ce1d2336b4d5a5f06d9fb277"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00013.jpg",
+    "sha256": "c2a210a9d2b883e06746d45104893c472274b561ee6055a4176b77c7457c428b"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00014.jpg",
+    "sha256": "7293055b3355d8b837c25f4d6b7fe71b5785af11e7f3193135348107645a07b0"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00015.jpg",
+    "sha256": "43c4d7e9b9e79e84ca1447f2b987ba1c711d6450b70561416541c20380561858"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00016.jpg",
+    "sha256": "839adf97d29ad44bcb2159f962d4dc6b6d202f023382c391d4c9a45717e44806"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00017.jpg",
+    "sha256": "567fc739549de99db3ddd7198983f02b808a1219318e5f2ade079ea42ef1020e"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00018.jpg",
+    "sha256": "037c65d1ea28c04f31e0aa0859fcbe6a3c964adbf780c1a83a1b85d0760dba45"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00019.jpg",
+    "sha256": "438e4baabaf35fdc633e88724a0bd4e0a33217eecf167deed8b961ac15fbc801"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00020.jpg",
+    "sha256": "925d22eec312e932a56cc2264bbb892faaba639e452487baf3e0436d3d8b1504"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00021.jpg",
+    "sha256": "0d4b38233e092ecbd7a199d35fc9912dae1719ca0eab985e5241f6b9a6815e7f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00022.jpg",
+    "sha256": "ef1b2d6380dee28938305fb050e5aa08fc98dfa67798ae3baa3a4a4ac0a56720"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00023.jpg",
+    "sha256": "4101da0db1e144041839dced45995a13f3fec1fe3ad3d969a4a03342858a2696"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00024.jpg",
+    "sha256": "10342cb2aa878e61c84f21c6e471e10868808413b04afbcd5d0fe3ecec2e80bd"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00025.jpg",
+    "sha256": "f3b5112b0d76b91448d7ff0cfbe0abb265e076b13a90e0233bc89a6c247c9c2b"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00026.jpg",
+    "sha256": "1c89172077ca51078d7039f5066e540a285e793b204352248e77bf4453a5b2f8"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00027.jpg",
+    "sha256": "8dba16e4016b8dd6773bc893d5c2124b50e64b0f67b4aae8544b2fb8f7a11eac"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00028.jpg",
+    "sha256": "e34a3e6adbd21a332914d5c188b6cef632d64c1c272bcea3c886b425b84551fb"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00029.jpg",
+    "sha256": "e21f4b06003672f59c8bbfab5256ffd4ecf8a6cfd62b15000e57d64ee64e6025"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00030.jpg",
+    "sha256": "6652fb1f7346af9ccbc7604a9ebe8cd901674129e234c3feec55a1e97a8ccbde"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00031.jpg",
+    "sha256": "d2aea299139ae162af322b1fba2d014fa19efea17c59815828fceb65adf71920"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00032.jpg",
+    "sha256": "a809d427d396118cb6abf6fd4be9f8077dc543097adb7e86dde75f60142ac477"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00033.jpg",
+    "sha256": "f14ff2cf6f01109d56c5a3c32fad501abea10db032035f5a14e4ab88f59e232b"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00034.jpg",
+    "sha256": "131d884c1f106422e317ec194e46d23dbf1b9f234c237505726d1a330c5f150f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00035.jpg",
+    "sha256": "9e899724d71f1d5dbe5dd79fd44c6867199041ebd0b8c7fa54540fbb8cdc6d7e"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00036.jpg",
+    "sha256": "f26e6ac78de235a042209fa7a7870631a88fb08a7f5302cb5f527186f48ad17e"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00037.jpg",
+    "sha256": "2d7a383916c0c47befc20059b336f1c7c79fdb7f1670e4bdbe77f44d408fb985"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00038.jpg",
+    "sha256": "cf5cfe5d55119fd200c2c720c9fe4bf1395944c77f8133ce699199491e289bac"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00039.jpg",
+    "sha256": "183ea7998108476fbd7ee674186ca2e9afe03b3f4af0b94d9a928cac0eb24077"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00040.jpg",
+    "sha256": "f1f5265080149aacd4dd9e0449baa2fd68e0ea70c0a168221d91ba72f9caf8da"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00041.jpg",
+    "sha256": "3d5e90074edffa2bd768cd1df104d7e46ac5564f6df17f0228956bd98fc69538"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00042.jpg",
+    "sha256": "6a89b0bdbca0e05e5dba398b95ecaa71662622217a21967d5e06280f4b3fceda"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00043.jpg",
+    "sha256": "5b9831f7e6f16c75e3b8b288fb0f952847061a5478a5ba0e848b974c50ad1830"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00044.jpg",
+    "sha256": "18d3b5f480de3b48cbac8e9816b4c51505591ea86b8ee7e78887fba4de940f80"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00045.jpg",
+    "sha256": "f7863fa02d1ca778177de3d7a56ff0a560f4f2f96693770bda9e74a3b98b3f04"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00046.jpg",
+    "sha256": "665115234614452b43a2da0d13ce5ba7b101662eded8daaea6ea2793777aa5b6"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00047.jpg",
+    "sha256": "7317e2b4b305c876aab0c393b983335342c1e1e9ad8e2413be64991f13e7cfff"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00048.jpg",
+    "sha256": "052542294c6bb3401a040ad00629b2a33716c31cb3bd078db0302056d141c2b4"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00049.jpg",
+    "sha256": "f374184cb5ed5368f260c7bad894fc48c453038c6270c53ebbcab3856a546bc5"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00050.jpg",
+    "sha256": "d5973f499e9616b20f24f822545e65eec1f78d1e422e095d35e8099f8997e707"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00051.jpg",
+    "sha256": "75d0126fcacf5661013d6cb9440ac78b4c4107c5c26e21da0d44607c1eeda8ef"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00052.jpg",
+    "sha256": "007dbeddb178012aef89a28bdfe81ef90a59b7da965f1eebf495ca99377eaa36"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00053.jpg",
+    "sha256": "c3567e0fd4d11ee331eec19c5b3cd169d51b85eae28d3b24cf68dbb85c73f888"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00054.jpg",
+    "sha256": "e3fe1dfc33a950b56f5ac1a75c9215453f4aac28c7b4d45b0b72933ce8e1aac0"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00055.jpg",
+    "sha256": "5e06bf5f69b2b9a380d4eacc036b04ae018c8dbc297ca95ca7e391a68a196305"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00056.jpg",
+    "sha256": "03283800a62d2f5e7777aa0227c0363e40ded79cd7ac479638fc073bda375502"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00057.jpg",
+    "sha256": "c60c55e0c7a51ff4f5da97b1d11e01c84898904e7cb2bbbaccb649e0f82dc9ac"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00058.jpg",
+    "sha256": "92e4c80842fc983b55b30f5cb3ba3fb52010e27226501a43f97761746c4c9b6f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00059.jpg",
+    "sha256": "86210c45e3bb6645d58518d0ed0458a97a2949401656967f009df978dd617d63"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00060.jpg",
+    "sha256": "fc03cbec57cd73e9fd7f67a052ade1f6c676af077f616f109251e22639da222d"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00061.jpg",
+    "sha256": "651c90794ab45c691b2a02a18dc88eabfef6759af4e05eabd8f22a1492721f13"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00062.jpg",
+    "sha256": "120670d73c256836d2abe745062a03d9c5bb503f70a49175791fba495fe7e29e"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00063.jpg",
+    "sha256": "3345d1d74d105f7bf698383bb9e3dcd75b4a92760cb1080c85c2703d8726f7fd"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00064.jpg",
+    "sha256": "dad78f9d45c29f041f12273218be1fd911eb800ecb8f4b9bc9079c8ae4540a4b"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00065.jpg",
+    "sha256": "270c563330786efddeab24f576df01b0ce90142b2bfcb810533c92fd22cfcd67"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00066.jpg",
+    "sha256": "53b5427f58dacdc25b7d5da64f8095e355a50f8934b71981ad9810598beab934"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00067.jpg",
+    "sha256": "64708329bdb73f268e6c2783687cf7da9ab2d0fd491388ffbca4959c3643afa4"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00068.jpg",
+    "sha256": "7658b988e0e5ec74bb4edcff80217d3d4281188d13f3a9bb0beb3cc0fd1478f4"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00069.jpg",
+    "sha256": "815864f069b66f835ab2bc73062f7cea7d8d0449d5a46c21c446bdb00a1e7341"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00070.jpg",
+    "sha256": "d2968dcc1b9298815af3c1aa383c53e1fd0b0a381f8cb66b3dfc49635d32207f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00071.jpg",
+    "sha256": "8c3b87a715dd064702b34c08fab936d01151254e0228d368e8be55914f59d591"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00072.jpg",
+    "sha256": "be5310edc31c741a99e8a10bc898ef30f996e04b8a86a6855370b892e50e1663"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00073.jpg",
+    "sha256": "2112aaacc94c496dc441fae3d6718142a4d15d85fdc624e2762f5fa5d52474ae"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00074.jpg",
+    "sha256": "d1f0f878f61e36bd7d3144dab85f7c36fdecd00058803112b4adf33a8847314f"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00075.jpg",
+    "sha256": "073e07fe8c614e1bd41019b9eddb119e2deb97a13b95d6403fdd5b9f3a3ff782"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00076.jpg",
+    "sha256": "63a5f94f1d88722222fc1c46022e1d32b878f6883adc4695c329fe96361a2f38"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00077.jpg",
+    "sha256": "9bc57ae4f9451af6dccbfafd5f9cd962a244a190d5f3d704b506709a8c5dd2e1"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00078.jpg",
+    "sha256": "833cd794e1e051f4e00bdc056c254e7b92627678ab92724da174f2378cf28395"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00079.jpg",
+    "sha256": "378ef12f037c2a10d5988f51fc59b7a918d228933b6b700525726058c2330d66"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00080.jpg",
+    "sha256": "a2f5b83a54c395273e26f76fda150be0c941a4a9f0ba23bab1a857e189ab8b26"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00081.jpg",
+    "sha256": "2a79ef54a9cd454611fc913f4148991af297df90631896bec6c4df073ec2f655"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00082.jpg",
+    "sha256": "cae065d7c9e5c80a006442e66506361947b42fbfa233fddffb17142ea7e73734"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00083.jpg",
+    "sha256": "6ee162035f744f38eb3d22f11bf8ac237ae8e7f1284de242f71fc47f841c8863"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00084.jpg",
+    "sha256": "0136df91b183d09a609d59e9f14eb4051b0c927b9045fae3945ae090d9413d30"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00085.jpg",
+    "sha256": "3cd8f677b56730bc36eacdb203db1ee4930d10c8d75bde95079e4fa05052a90b"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00086.jpg",
+    "sha256": "8677d54c6f69703644c08d35c4b56501f2c370f5afa3364105e06e67b7dd71eb"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00087.jpg",
+    "sha256": "2efa053a27cd447844d9235d2113d1141166d4055e21da4ee963a774ca9068ab"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00088.jpg",
+    "sha256": "aa7cf8648977c0c55c01491f09eb6f8fc6d2179d3da960c6db2796f670010564"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00089.jpg",
+    "sha256": "101944a2d3dfd89f370f73ec2c2c6c728936941a2d333c83502fb588270600d5"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00090.jpg",
+    "sha256": "a302546582fd4727a7146cbaf0f24b2e1c2d3a70b60df0ea557bb457c297f017"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00091.jpg",
+    "sha256": "3ae28b83b7077f88c5ba1a1ccbc57d91516a3af6bef030c27ba8651b86711e60"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00092.jpg",
+    "sha256": "9fb570c3e15d16d163df8b3d77ab75c4f1ecaf70ed6096cf0748ff749f550c19"
+  },
+  {
+    "archivo": "latigo_ensayo_v1/frames/00093.jpg",
+    "sha256": "615db476818e18582a0cb44c74ad0e258c23650b965b7da639b3607ed1d3aa55"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00000.jpg",
+    "sha256": "acc6591740bac7ac1e407edc150c482f7e99b9d85cae59b422cc9d6916f3b1b8"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00001.jpg",
+    "sha256": "2e3f51ea44094e6c5e39de450976ad69f880666c1ff01462cb140cf8692bd064"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00002.jpg",
+    "sha256": "4cc1e74975c57c2ba8a17c7ef285c9dec241d9ed2b5a90260b628bbfe4b1cc9b"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00003.jpg",
+    "sha256": "836bd15e4f417aaf7a0cf5dbaf8e99715699b1c560591d90fd86a4a5cd58b9f1"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00004.jpg",
+    "sha256": "fc4081598f8a706119f8b75f2ab98489316520fdacd2ce9012c0635aa388092f"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00005.jpg",
+    "sha256": "201c8b0db27ab89f0e3891558822526c671daff09524c7694794769dc708368c"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00006.jpg",
+    "sha256": "0d30966c143499a3959b1bdff4e8d662ce41968a957b2590502bc1a4768ba433"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00007.jpg",
+    "sha256": "e09d02e257cd59600fcadb98f4b7bf5694d2d165291a5c70f2944ac9050ffa50"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00008.jpg",
+    "sha256": "618d339402fd68fb309623a9966f310a0fa9aa1c29b0812c30261c3c15817fe0"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00009.jpg",
+    "sha256": "c8d0b3110f53c7d3e9c8835bbee1db033403b303ae63ce483d43c483179a4112"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00010.jpg",
+    "sha256": "060f94544b5b4f21a0c16d607f969982208d2d12ba6c114540b598f4f2de64ca"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00011.jpg",
+    "sha256": "7617136d5311a2741fa9a8dc163137bc10172e4a9f2ee3f757badeb81abc4b3d"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00012.jpg",
+    "sha256": "5a0d076a80c2b5ec30eb806864b8695a6b6f425dfeeb8b820f39e3a77503fc34"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00013.jpg",
+    "sha256": "d516becd4ac4615fed53acfaef0129fc27fbc6e7d634df1f76cef0863c88e7cf"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00014.jpg",
+    "sha256": "1734c0643994b0c973bb562927806148bbf6bab1669fdcbdc21e16e4056150dc"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00015.jpg",
+    "sha256": "21c13e27615b9a8d725b8ea9fce0f0a178b299c5e2e7176b72eda143eca88cbf"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00016.jpg",
+    "sha256": "3e9aef4a59539ee106ca5f8f9257e8450800ecfe8b3efad00b54206efe063398"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00017.jpg",
+    "sha256": "5d210bd7dc06bbec008bcf5c432d1151c4f2fc9e40224f6f3e7b979f202273fc"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00018.jpg",
+    "sha256": "daa32e35a3217b4bb4352df2f0c2778d6b4d82bafdb53ecfa4734f3399fdccb9"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00019.jpg",
+    "sha256": "e506ebe046b75d88bda99d49d5d17f64df35159253aa678da37d09d4f691bdfd"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00020.jpg",
+    "sha256": "cee0902f94618085a14dc6f68e0f3dbfa4ed16a401c500f7a641c92a7f7f2385"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00021.jpg",
+    "sha256": "1bf82286433af0eb92648e28ce3d5b8101feb9c3d37ded6261aa9c0b243709f9"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00022.jpg",
+    "sha256": "a2b68f8732d4eb4bf62127c99758c263dea440f12321e3f55f14afe456efc559"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00023.jpg",
+    "sha256": "77203ad214beccbbd2d4ad79240bff1e4d2fea0ca29222afc13b1219b2d555fd"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00024.jpg",
+    "sha256": "5d864ee71c33974444b05ccb10857628e61e0557ef6422f7e1c7ea1a6da854d8"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00025.jpg",
+    "sha256": "77f7eab1aa90f766df05998e802138b6ddefd454e5ea43899a2f0eee1c4bbd92"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00026.jpg",
+    "sha256": "5dfc8acc60c84339d6195a8a47c0580ef04b5088cc4d36cf3944713943030d97"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00027.jpg",
+    "sha256": "ed39c57f7616d165814a48be11dec294387a7c9728e79ecddf288aace79566c9"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00028.jpg",
+    "sha256": "ce48aea7ba76ee86c070009d3fdde72c572b05d7f063870c58a45d9932f7c662"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00029.jpg",
+    "sha256": "b378dccc3eb43b2aa1644736386fa951118416f9510ea578e64dfa4ebb240532"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00030.jpg",
+    "sha256": "caed40604119ddcf1774eeb9bc5071da465f54b0997eac9a6e738272b1b0c67f"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00031.jpg",
+    "sha256": "c347338eb05d5f68c97e1b885859e9b143d3e382d7f8019af9ed422dbdf3e170"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00032.jpg",
+    "sha256": "1c1ebff0b92d3ac808caaf84c2e362f6f06ee191331864c680a1c1e5b46b9e6d"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00033.jpg",
+    "sha256": "b5f4eef2ca79a8f42278287d15aec689306e1e8ffc6c72a5d0209f2eafda9fc1"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00034.jpg",
+    "sha256": "9ed6f8af2ff3cf5c40290c9c0030b5f58582bdce33792845448c0f5e65be0ec6"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00035.jpg",
+    "sha256": "e120eca8001b7a6b73b07d0461b39159d93de128af95affc6913286afef36b45"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00036.jpg",
+    "sha256": "50c00f80a7d3bde1b8b81ed222c44a6a99e12535c1ef6290b216eee69c462700"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00037.jpg",
+    "sha256": "8a5ff5fc8d142c6cfbb1e4de7363c9cf7bd51d6af33ac995702c8dc7c5b35d99"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00038.jpg",
+    "sha256": "1707303516b43648b5a1be7ab899e45585e48746f9fdaf8db94eefad244b734e"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00039.jpg",
+    "sha256": "523012f842d2caa6d7f1a28bae800422c6b9544b0570935f89854b146420a095"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00040.jpg",
+    "sha256": "360bd1f758a6df826c94d34106d402c117a948ad73ba46f0fa394ac032d931a7"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00041.jpg",
+    "sha256": "16069eccaeb56f4705d4ffb3bfa15c5e0079e88f20dd616684393cdef08af160"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00042.jpg",
+    "sha256": "653ee8baa5a089f02f011cac030caa018e0ed1ccdc86cadc9de0efe6cff1556d"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00043.jpg",
+    "sha256": "45ee822aa512b44f2d5129198e1bf9ba647fbcd359fc0108d6f50d363f7e3083"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00044.jpg",
+    "sha256": "6faf6e1c015b484e941c26db94cf1149975d1941da5e01d5832bf78f12120ebd"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00045.jpg",
+    "sha256": "d4332e6e6622985f337454bbcd1dbd880f3d8b53821d6b0fa9f928732503c3ca"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00046.jpg",
+    "sha256": "fceb58da7fab8bdcbe0930e3cb5ea749afa5d7ffc99e927e8df0b88bd40a1a46"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00047.jpg",
+    "sha256": "4d8635df2371628eb1d17c32033e095e90943ea5218b1ec778cd8e54d0a2a7f7"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00048.jpg",
+    "sha256": "5c316658d6f7638aad81610afa49e0c01786b183321ed49d9d89183fe83a3b90"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00049.jpg",
+    "sha256": "e6642525b9e3cb40d8f520918387fb513c1240dfa241d82c2a44ddf00eda0315"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00050.jpg",
+    "sha256": "18a005ed1428189b837a550cd1d96fd98562b06cd5407483773388a0ef5c712f"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00051.jpg",
+    "sha256": "f84b6c099234b8d68f497e9ed69ff0033fb589aaec9db796a0c26bdc3b31b953"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00052.jpg",
+    "sha256": "734302bb7f602c8dbf8516968ad4777964f39fc47664f6da135ceba1663bd286"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00053.jpg",
+    "sha256": "3bcc65e7ba183e77fbf8dc15163299ce327d0d0789f0eed14181904d3cd2b699"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00054.jpg",
+    "sha256": "7ef8f47a45d8df453a44694e7e55a2627143db6e7d767ab0e95b684ed5ee70b4"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00055.jpg",
+    "sha256": "6d58edf9c5ab581fbdb09a78e607dce2e952521e27dce9b23668351340b98710"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00056.jpg",
+    "sha256": "976a84ec07ee41da00373dc5cc99215727cbf69ae8553c2b05beb5cf7cb5ccde"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00057.jpg",
+    "sha256": "7fa3cb675c81f261f336c985f616d759bb0b25f1f5a1a69339244cf58bcca6af"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00058.jpg",
+    "sha256": "106a32e9ab5ea135934f153568c7f23cc2be75b543b9e79a9688648722161200"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00059.jpg",
+    "sha256": "e2afe8e784a17691794fd73f678bbc9a266034fa81109becf0c7702c950604e4"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00060.jpg",
+    "sha256": "ed5d81ac7075a0fc3197a49b30c9973db4415c44fa4304796bf68d49cd2bf1bf"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00061.jpg",
+    "sha256": "3e36203f19cee2b6bffbcc3631ae6dc2374a1b2bfff9f799e65be868565c4bd5"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00062.jpg",
+    "sha256": "0bd295ebafae86fab34bd88769c4c9a3b615ce16efad2cbf31f1b440c8fcc7f4"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00063.jpg",
+    "sha256": "2f8b569bd727ae568565771259fb4f3bb169bfdec233c5acdce834939028655b"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00064.jpg",
+    "sha256": "37aa31362fc5b7d491268772deeb0fbea90adbcc8828f731b087cccc21ed5963"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00065.jpg",
+    "sha256": "45f1b81e3b1119e7c801d5d4b394f708a8d63ee6878f55295cfd4d804718f8fe"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00066.jpg",
+    "sha256": "11cf72d290fc8476e3832e06cf2db1ef671e58cf559b262a7fc53fc30af62026"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00067.jpg",
+    "sha256": "66e5092dbe763211d5d242403c81e1c1f8292725271d39a4739170cd8a6d4edf"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00068.jpg",
+    "sha256": "fa668385bfb18ee1777401ae02f9ddd099706344f677a79ce3ada54b70a7dcb5"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00069.jpg",
+    "sha256": "6f114c8cf952641a3f3635c3df72e11ccb8366f4c5d7c555c476c8ae1d9568db"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00070.jpg",
+    "sha256": "e07b72a087e06b35d50478f709bcebb86d15df570336aa29d646694e4a64c68e"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00071.jpg",
+    "sha256": "5d6ab4ac4fb6c1fe8b2f98e6b92e8286f44378039ee4108cd360d575797d7033"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00072.jpg",
+    "sha256": "0e9b2ef66b2db5a386c0b912f37f1915282dbe2eb226f665e85acf000153f96f"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00073.jpg",
+    "sha256": "bc0a45676a86313702f04d06b47f14d1713ead9e37221ad29f7fbc035f2bfb07"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00074.jpg",
+    "sha256": "ed46161a59e0478c27dc97bf2e6f1ee5620bdcb6be64ebe60395845a395f5eff"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00075.jpg",
+    "sha256": "0847d87fd228a2e57375b59ce559d46ddc437b3bd679a69e8b7042a62b2cc6b5"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00076.jpg",
+    "sha256": "d9b48299bff28898fb4cd4e69f5af901886a7ab2c5594fd5a0fbb9a88c1ea814"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00077.jpg",
+    "sha256": "7d76adc548044d4f9d7597d612d8be6ad1821a0af82e04d9aa6f13f2f9642df6"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00078.jpg",
+    "sha256": "f3e42b0a4303d5865c7426c3ff77ffe07c69d950d260484c5af8a15e4892f58d"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00079.jpg",
+    "sha256": "f9373b11d6f51c4aa0dbe6531259ebae5983a8ff4323461443ffc9226cb8a4e5"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00080.jpg",
+    "sha256": "3944fe2f0032f6f1005f21dd43be24fa2d820e2eaf5ae906e47c4aed7f51dcde"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00081.jpg",
+    "sha256": "68d14f4dc35db196600d80d193dc397cc7949b28682b58530fefbe23181cdb69"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00082.jpg",
+    "sha256": "a0ab5a683a03a6b2fa857685b3d97fa2bdf4d56d887ab1cc196c5234f52b6e8b"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00083.jpg",
+    "sha256": "a678f329d1e1c4d94a7ea3cbb8760bea1c0e87a190fdda6ebecc5a91bf146ebe"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00084.jpg",
+    "sha256": "68c2308aeb104c13bdff88d20864099f34baabca97a355d19314e03c9ed3dcf7"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00085.jpg",
+    "sha256": "c568df5ed14d9e13d3461283a0593f45c7c40cbc7782b79e69a1e17dd03a229f"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00086.jpg",
+    "sha256": "08a0c5e8d3c9fd7cf02413302a8819e3e611e4ea01e254db4b84261dac0f0385"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00087.jpg",
+    "sha256": "9e3d17f543b25b152fe2b88cbbeee90b0225d9db5775b7c534d5459c85a9b784"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00088.jpg",
+    "sha256": "cc58d3e908ed723e577c67cce4763eafbdf33a5f580d48c3de5a2427b2298091"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00089.jpg",
+    "sha256": "aee442497ce49ed87987bba013b84aa5c62e8877a960a38afe8c993d4772aa55"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00090.jpg",
+    "sha256": "fd4a27b85380a09d66d586dc4b74cd2c2d5dcfef2580cbeedaca2dab5bf93a01"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00091.jpg",
+    "sha256": "03499328fabd51a7514ca46c84439a7dfc791f2949477c1cf71cebb4d7d208a6"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00092.jpg",
+    "sha256": "6f07f9fcf4c27838d1cf032d0307389bd3dcd8c35cf43cd880c087e6baa5b354"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00093.jpg",
+    "sha256": "fe017ec5102924901356e12a11107af62d38d5d3a2576f1745bad84833001a54"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00094.jpg",
+    "sha256": "5f9dfe61486e62849674334f712f5c95c994a862b861267a3d9771ddd3d9b5d4"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00095.jpg",
+    "sha256": "b28e2a1bb0c7e45fc01ff32aac484b2538e7e8cf23285047d38b369547bd712a"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00096.jpg",
+    "sha256": "829ea37e35ff700a7c3c06583cf88d9309cd62eaaffe30b458c2e5a7b32d677f"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00097.jpg",
+    "sha256": "6331c19c15187d41ddf3568985f645b72888300346257799ea5cc8185ea3545c"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00098.jpg",
+    "sha256": "c909f0a10d45b701fa79b330669621c10f5777d67f99cef75776a24de1a6895b"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00099.jpg",
+    "sha256": "ef8053db0a2170c76b062798fd5e69dec1c58c1b659badb082c56e4cd34440a1"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00100.jpg",
+    "sha256": "8158384bfbacf6a3a9c47009d8109c68d660886aa5081d140e0c1f075489e361"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00101.jpg",
+    "sha256": "1cef217e52848ae9fe09227758c95db2bd30631cca122345c3f9e7cd3cc399a4"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00102.jpg",
+    "sha256": "ceeffe8eefe656a7c68e6b737cd65e1106f034bf4d2ac884e16f44630a08b799"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00103.jpg",
+    "sha256": "88e496126b40bafc215dd7e9bdf391427211941a59bfc9fc33d0282f94693947"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00104.jpg",
+    "sha256": "8b86a84ab410a82cdf7328f681991e8f4a83832a781db1017bd09b3a611490ac"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00105.jpg",
+    "sha256": "fb392133dfa7daf2616c3532f2942d7c5c1dcf09d157b2d071b83b524821e858"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00106.jpg",
+    "sha256": "b76242c0bedf9b0b7d5276620a09c079ae3e747b07a91f0edf52d0a1626fe31d"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00107.jpg",
+    "sha256": "a02f080eaf9b6e92573cfb4d66e7fbef5329a137b9b5a9bf1c3b1884882b173e"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00108.jpg",
+    "sha256": "127dc53b88164129f3e1085993da6c78164947806382787ccdae4ae6b10d60a7"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00109.jpg",
+    "sha256": "a61507223443615f87cdb2d11bb4ef94b707714d8e4fba9d82cb02451bda45d8"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00110.jpg",
+    "sha256": "655c81f38e1f231de5d6be7c38d8a88a69dd26c550c0621362f4ff249780fb2c"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00111.jpg",
+    "sha256": "48b2e2f7427b1f7ec1b60680eaf82abb7fc9bc1ab5d3b5dd59937485e35e849e"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00112.jpg",
+    "sha256": "567707a0e7709c1190c97aa5c0f5690b4a39ae75517194fc2c3b914a6f1f9f17"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00113.jpg",
+    "sha256": "3b9babb799d0763c9d183e30e83fde0c8c31e1b0faa6fa8a48ad9a6a3f88d8ff"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00114.jpg",
+    "sha256": "b9d3fe16c854a84e7c71b96f4ce09820f8301f0bc18dc2e2cade82046b729b8c"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00115.jpg",
+    "sha256": "864b5fc3dd242b32d62870b0947ee123fbee7e061ca823f8ff83c19fa94f2111"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00116.jpg",
+    "sha256": "b7bae658b901cf8616b0b9c7344cae0524cd38300887f096881961f082dc78b0"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00117.jpg",
+    "sha256": "59b7435421bd048cca80aeaa3b8752790ac305417c8c07921f6a7017510ad080"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00118.jpg",
+    "sha256": "dff54d3167eec5406c3830275194edc8b0172c84c3f5ba6ee56483ebd25ae07a"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00119.jpg",
+    "sha256": "922819a9069589ce3b4ce9ce275da8581482758a452c31a29b16deff7cdc715c"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00120.jpg",
+    "sha256": "16198dcd754a090f70ba90b9a730fc4470c2f68ab0f938a4bf51326552659092"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00121.jpg",
+    "sha256": "78777f4f98caef8dc467e6b9bf9ea30ba249251daae77f7fe2adb704ade18a62"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00122.jpg",
+    "sha256": "941e58935fbd7ae2f5eb758c3666d71f6578513aa23c4474bea435f071856395"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00123.jpg",
+    "sha256": "5289fc4976ff577b9123691e192887a0be333634a835b53ffaa55b19be6a9790"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00124.jpg",
+    "sha256": "158c58ce40d69e85d32eec628abe81ad8bfc4be84dcfcf1997d72955e1bccf41"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00125.jpg",
+    "sha256": "c0b9423d92b34a9cb969cc5e223c316f917d375f5ff3ef4eb9018e15cbca5fa5"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00126.jpg",
+    "sha256": "2bd10fb7c4c1e34225c2c360ebb50a5e675aae191ef37df0bec2544bce247128"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00127.jpg",
+    "sha256": "da22870a66e25b89a0610231468143ff09a9fabf7355a0b744cc87b1693386fc"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00128.jpg",
+    "sha256": "bdbd13725c75de8d89927035419fe549538b8fbd63689a2f113331e7e5a0d740"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00129.jpg",
+    "sha256": "d9cd54a1d1315f2bf40116861f9476338bc41ab682ffae8c1b3b40a1d8e50196"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00130.jpg",
+    "sha256": "9fa9441643d419e114ce10b40e1445982117da21b096f06853b9c56e4f67d0ea"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00131.jpg",
+    "sha256": "fb8ec2945a6dd2d894ea60d232ff5c0a92c743d9dec26366e5b06fbdccdb8bf7"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00132.jpg",
+    "sha256": "62169d770bf76ce3b6d1f103d67cc020a64f8d5ff97cf485ada7fc45c9bc4a62"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00133.jpg",
+    "sha256": "ede180a09626c6275c6dc7d8cd790a2ba8633c6a36c8df499d5ef80a85881dbb"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00134.jpg",
+    "sha256": "a846f3a0f44a309edf4f340286c854ce5d9b32fc3d542a3d07e311e05313b30d"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00135.jpg",
+    "sha256": "1f9a4a41882c56a0d83b947eeb628ce050d1156738e7cf77a54736921213ecdb"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00136.jpg",
+    "sha256": "cf25c928cce3fe44434e11496c27e489d713366955c43594309b2639d6f4572e"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00137.jpg",
+    "sha256": "cd318cb6556c8821c4b8e91b486010f8648b97e8ab8505056187514ec3945810"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00138.jpg",
+    "sha256": "a4963c130b099b04f7b3512a70a02b7e00658af18120f19769c790aa2068c824"
+  },
+  {
+    "archivo": "ciudad_v1/frames/00139.jpg",
+    "sha256": "0938b010e9102c1782cea2d6ff5a088d38a63149800e67600d4e37cc78f05486"
+  }
+]

@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward+ - Using Device #0: AMD - Radeon RX 580 Series
+
+APERTURA_VISUAL: captura marcha_0_35 = true
+APERTURA_VISUAL: captura marcha_0_70 = true
+APERTURA_VISUAL: captura marcha_0_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante marcha_0 = true
+APERTURA_VISUAL: estado físico correcto durante marcha_0 = true
+APERTURA_VISUAL: velocidad efectiva marcha_0 = 3.00018286705017 = true
+APERTURA_VISUAL: pies animados en fases distintas: marcha_0 = true
+APERTURA_VISUAL: regresa a pie después de marcha_0 = true
+APERTURA_VISUAL: captura marcha_1_35 = true
+APERTURA_VISUAL: captura marcha_1_70 = true
+APERTURA_VISUAL: captura marcha_1_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante marcha_1 = true
+APERTURA_VISUAL: estado físico correcto durante marcha_1 = true
+APERTURA_VISUAL: velocidad efectiva marcha_1 = 3.00018286705017 = true
+APERTURA_VISUAL: pies animados en fases distintas: marcha_1 = true
+APERTURA_VISUAL: regresa a pie después de marcha_1 = true
+APERTURA_VISUAL: captura marcha_2_35 = true
+APERTURA_VISUAL: captura marcha_2_70 = true
+APERTURA_VISUAL: captura marcha_2_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante marcha_2 = true
+APERTURA_VISUAL: estado físico correcto durante marcha_2 = true
+APERTURA_VISUAL: velocidad efectiva marcha_2 = 3.00018286705017 = true
+APERTURA_VISUAL: pies animados en fases distintas: marcha_2 = true
+APERTURA_VISUAL: regresa a pie después de marcha_2 = true
+APERTURA_VISUAL: captura nado_0_35 = true
+APERTURA_VISUAL: captura nado_0_70 = true
+APERTURA_VISUAL: captura nado_0_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante nado_0 = true
+APERTURA_VISUAL: estado físico correcto durante nado_0 = true
+APERTURA_VISUAL: velocidad efectiva nado_0 = 7.79983472824097 = true
+APERTURA_VISUAL: regresa a pie después de nado_0 = true
+APERTURA_VISUAL: captura nado_1_35 = true
+APERTURA_VISUAL: captura nado_1_70 = true
+APERTURA_VISUAL: captura nado_1_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante nado_1 = true
+APERTURA_VISUAL: estado físico correcto durante nado_1 = true
+APERTURA_VISUAL: velocidad efectiva nado_1 = 7.79983472824097 = true
+APERTURA_VISUAL: regresa a pie después de nado_1 = true
+APERTURA_VISUAL: captura nado_2_35 = true
+APERTURA_VISUAL: captura nado_2_70 = true
+APERTURA_VISUAL: captura nado_2_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante nado_2 = true
+APERTURA_VISUAL: estado físico correcto durante nado_2 = true
+APERTURA_VISUAL: velocidad efectiva nado_2 = 7.79983472824097 = true
+APERTURA_VISUAL: regresa a pie después de nado_2 = true
+APERTURA_VISUAL: captura nado_3_35 = true
+APERTURA_VISUAL: captura nado_3_70 = true
+APERTURA_VISUAL: captura nado_3_105 = true
+APERTURA_VISUAL: cabeza, cintura, pies y manos dentro del encuadre durante nado_3 = true
+APERTURA_VISUAL: estado físico correcto durante nado_3 = true
+APERTURA_VISUAL: velocidad efectiva nado_3 = 7.79983472824097 = true
+APERTURA_VISUAL: regresa a pie después de nado_3 = true
+APERTURA_VISUAL: captura regreso_a_pie = true
+MARCHA_NADO_LATIGO_VISUAL_FINAL controles=53 fallos=0

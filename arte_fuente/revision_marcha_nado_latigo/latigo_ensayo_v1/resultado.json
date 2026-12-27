@@ -1,0 +1,22 @@
+{
+	"capturas": [
+		"Charged_Slash_0.png",
+		"Charged_Slash_1.png",
+		"Charged_Slash_2.png",
+		"Charged_Slash_3.png",
+		"Charged_Upward_Slash_0.png",
+		"Charged_Upward_Slash_1.png",
+		"Charged_Upward_Slash_2.png",
+		"Charged_Upward_Slash_3.png",
+		"Axe_Breathe_and_Look_Around_0.png",
+		"Axe_Breathe_and_Look_Around_1.png",
+		"Axe_Breathe_and_Look_Around_2.png",
+		"Axe_Breathe_and_Look_Around_3.png"
+	],
+	"controles": 15,
+	"fallos": 0,
+	"frames": 94,
+	"modo": "latigo",
+	"observaciones": [],
+	"revision_grafica": true
+}

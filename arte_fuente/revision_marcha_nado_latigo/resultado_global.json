@@ -1,0 +1,25 @@
+{
+  "controles_graficos": 98,
+  "fallos": 0,
+  "ciudad": 53,
+  "comparativa_clips": 30,
+  "ensayo_latigo": 15,
+  "principal": "da12678",
+  "runtime_sin_modificar": [
+    "jugador/jugador.gd",
+    "jugador/figura_portavoz_meshy.gd",
+    "jugador/camara_orbital.gd",
+    "jugador/perfil_animaciones_meshy.gd",
+    "efectos/gestos_domador.gd",
+    "efectos/latigo_del_domador.gd",
+    "project.godot"
+  ],
+  "galeria": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Revision_Marcha_Nado_y_Latigo\\index.html",
+  "pasadas_aprobadas": [
+    "ciudad_v1",
+    "clips_originales_v3_final",
+    "latigo_ensayo_v1"
+  ],
+  "sin_perfil_habitual": true,
+  "sin_creditos": true
+}

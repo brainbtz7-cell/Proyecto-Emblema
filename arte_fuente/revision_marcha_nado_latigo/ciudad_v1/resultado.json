@@ -1,0 +1,75 @@
+{
+	"capturas": [
+		"marcha_0_35.png",
+		"marcha_0_70.png",
+		"marcha_0_105.png",
+		"marcha_1_35.png",
+		"marcha_1_70.png",
+		"marcha_1_105.png",
+		"marcha_2_35.png",
+		"marcha_2_70.png",
+		"marcha_2_105.png",
+		"nado_0_35.png",
+		"nado_0_70.png",
+		"nado_0_105.png",
+		"nado_1_35.png",
+		"nado_1_70.png",
+		"nado_1_105.png",
+		"nado_2_35.png",
+		"nado_2_70.png",
+		"nado_2_105.png",
+		"nado_3_35.png",
+		"nado_3_70.png",
+		"nado_3_105.png",
+		"regreso_a_pie.png"
+	],
+	"controles": 53,
+	"fallos": 0,
+	"frames": 140,
+	"modo": "ciudad",
+	"observaciones": [
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 26.0,
+			"tramo": "marcha_0",
+			"velocidad_real": 3.00018286705017
+		},
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 26.0,
+			"tramo": "marcha_1",
+			"velocidad_real": 3.00018286705017
+		},
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 26.0,
+			"tramo": "marcha_2",
+			"velocidad_real": 3.00018286705017
+		},
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 26.0,
+			"tramo": "nado_0",
+			"velocidad_real": 7.79983472824097
+		},
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 26.0,
+			"tramo": "nado_1",
+			"velocidad_real": 7.79983472824097
+		},
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 26.0,
+			"tramo": "nado_2",
+			"velocidad_real": 7.79983472824097
+		},
+		{
+			"encuadre_continuo": true,
+			"fps_al_final": 25.0,
+			"tramo": "nado_3",
+			"velocidad_real": 7.79983472824097
+		}
+	],
+	"revision_grafica": true
+}

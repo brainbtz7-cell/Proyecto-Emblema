@@ -1,5 +1,8 @@
 # Estado del frente Godot
 
+**Revisión visual autorizada de marcha/nado y clips del látigo completada en copia aislada:**98 controles gráficos correctos; cámara real de Kharzun con tres vistas de marcha y cuatro de nado, cuerpo dentro del encuadre y regreso al apoyo. No hicieron falta ajustes adicionales del movimiento. `Charged_Slash` es la mejor base de latigazo lateral; el tramo estable de `Axe_Breathe_and_Look_Around` sirve como base de guardia. Ensayo de mango en mano derecha y mano izquierda libre; **pendientes limitar el giro y apartar la correa del torso antes de integrar**. [Secuencias, alcance y límites](REVISION_MARCHA_NADO_Y_LATIGO.md). Principal `da12678` conservado, sin cambios funcionales o publicación remota.
+
+
 **Instrucción, marcha y cámara corregidas e integradas al principal:** aspirantes14/16PV; Veterano22PV y d4+1; cuatro explicaciones al terminar el diálogo inicial. Superficie de Kharzun23m. Marcha3m/s elegida por el creador y pasos calibrados; carrera7,81m/s y nado conservados. Cámara sumergida anclada a cintura real, con retorno suave. **231 controles aislados y 86 en el principal, más arranque, correctos**, todos sin ventanas. Partidas y accesos conservados; respaldo `codex/respaldo-instruccion-marcha-3e80fce`. [Guía y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Nuevas guardia/animaciones de ataque pendientes de los clips del creador.
 
 

@@ -1,5 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Revisión visual autorizada de marcha/nado y clips del látigo completada en copia aislada:**98 controles gráficos correctos; cámara real de Kharzun con tres vistas de marcha y cuatro de nado, cuerpo dentro del encuadre y regreso al apoyo. No hicieron falta ajustes adicionales del movimiento. `Charged_Slash` es la mejor base de latigazo lateral; el tramo estable de `Axe_Breathe_and_Look_Around` sirve como base de guardia. Ensayo de mango en mano derecha y mano izquierda libre; **pendientes limitar el giro y apartar la correa del torso antes de integrar**. [Secuencias, alcance y límites](REVISION_MARCHA_NADO_Y_LATIGO.md). Principal `da12678` conservado, sin cambios funcionales o publicación remota.
+
+
 **Ajustes del prólogo preparados y comprobados en copia aislada:** aspirantes 14/16 PV, Veterano22 PV y d4+1, introducción a combate tras los diálogos iniciales, superficie a23m. Marcha natural3m/s elegida por el creador; carrera/nado conservados, pasos calibrados con el apoyo medido. Cámara de nado sigue la cintura real y vuelve suavemente a pie. **231 controles y arranque sin ventanas correctos**. [Cambios, pruebas y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Pendiente trasladar cuando se cierre la partida principal; guardia/ataques esperan los nuevos clips del creador.
 
 
