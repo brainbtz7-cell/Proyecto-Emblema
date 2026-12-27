@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://mundo/costa/arena_recibida.gdshaderinc"
 render_mode blend_mix,depth_prepass_alpha;
 uniform sampler2D textura : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D relieve : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -29,6 +30,7 @@ void fragment(){
  ALBEDO=mix(hierba,arena,max(camino,costero*.85));
  // El borde recupera el verde del terreno existente sin cambiar su altura ni colisión.
  ALBEDO=mix(vec3(.45,.46,.31)*(0.90+detalle.r*.22),ALBEDO,smoothstep(.0,5.0,distancia));
+ ALBEDO=color_detalle_arena(ALBEDO,p,max(camino,costero));
  float mojado=(1.0-smoothstep(.1,1.2,lugar.y))*.32;
  ALBEDO*=1.0-mojado;
  ROUGHNESS=mix(.95,.55,mojado);

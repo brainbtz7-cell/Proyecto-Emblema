@@ -46,4 +46,7 @@ func preparar() -> void:
 	agua.material_override = mundo.get_node("Agua").material_override.duplicate()
 	add_child(agua)
 	PERFIL.registrar(self,contiene,ambiente,420)
+	var recibidos := preload("res://mundo/costa/recursos_costeros.gd").new()
+	recibidos.name="RecursosRecibidos"
+	add_child(recibidos)
 	preparada = true
