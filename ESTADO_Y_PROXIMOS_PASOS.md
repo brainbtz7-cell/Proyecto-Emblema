@@ -1,5 +1,8 @@
 # Estado del frente Godot
 
+**Segunda visión, fundido y modelos recibidos integrados al principal:** mismo acceso «Proyecto Emblema - Jugar»; seis viñetas con avance gradual, cartelas fuera antes del zoom y Antico/El Marcado con animaciones originales ajustadas. Quemadura del Marcado en el pecho, sin la marca provisional del cuello. **408 controles y arranque correctos en el principal**, tras 37 controles gráficos de modelos/encuentro y 55 de visión en la copia aislada. Partidas, proyecto y accesos conservados por SHA-256; respaldo `codex/respaldo-vision-modelos-a833895`. [Cómo probar, capturas y límites](INTEGRACION_SEGUNDA_VISION_Y_MODELOS.md). Las entradas anteriores que dejan este lote pendiente son antecedentes. Sin créditos ni publicación remota.
+
+
 **Antico y El Marcado recibidos, preparados en copia aislada:** ambos modelos con clips originales ajustados, apoyo de pies y marcha en sitio; ~60.000 triángulos por personaje, mapas 4K y ocho influencias conservados. Marca del Marcado en el pecho, sin duplicar la del cuello. **50 controles de modelos, 37 gráficos y 129 de regresión correctos**; galería y alcance en [modelos recibidos](MODELOS_ANTICO_Y_MARCADO_RECIBIDOS.md). Preparados para traslado junto con segunda visión/fundido; todavía sin editar el principal en este punto.
 
 
