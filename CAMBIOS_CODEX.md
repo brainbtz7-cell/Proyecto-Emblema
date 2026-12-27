@@ -1,5 +1,8 @@
 # Registro local de adaptación
 
+**Corte lateral y guardia del látigo incorporados al principal:** movimiento de cadera contenido, muñeca nativa, mano izquierda libre y mango ligado a la palma. Correa fuera del torso animado, longitud simulada conservada y encuadre sobre el HUD. **433 controles aislados, 182 principales y arranque correctos; 52 controles gráficos previos**, incluido duelo real hasta victoria/regreso. Mismo acceso «Proyecto Emblema - Jugar», partidas intactas y respaldo `codex/respaldo-latigo-da12678`. [Detalles y capturas](LATIGO_CORTE_Y_GUARDIA.md). Sin cambios de daño, Rastreo o desbloqueos; sin créditos ni publicación remota.
+
+
 **Látigo adaptado y verificado en copia aislada:** corte lateral con cadera contenida, guardia estable, izquierda libre y mango ligado a la palma. Correa fuera del torso animado y con longitud conservada; encuadre específico por encima del HUD. **433 controles y arranque, más52 gráficos, correctos**; duelo real hasta victoria/regreso. [Guía y capturas](LATIGO_CORTE_Y_GUARDIA.md). Preparado para traslado al principal con respaldo; sin cambiar reglas o daños.
 
 

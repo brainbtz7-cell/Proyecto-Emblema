@@ -1,5 +1,7 @@
 # Corte lateral y guardia del látigo
 
+**Estado vigente: incorporado al juego principal.** Mismo acceso «Proyecto Emblema - Jugar»; arranque y182 comprobaciones en la carpeta principal, además de433 aisladas. Partidas, proyecto y accesos intactos por SHA-256. Respaldo `codex/respaldo-latigo-da12678`. Las referencias al traslado pendiente describen la preparación anterior.
+
 Adaptación solicitada, comprobada en la copia aislada y preparada para incorporar al principal.
 
 ## Comportamiento
