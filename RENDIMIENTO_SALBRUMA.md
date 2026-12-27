@@ -4,7 +4,7 @@
 
 La costa aprobada está en el **principal `8379106`**, respaldo `codex/respaldo-costa-1d5dd16`, con 82 controles y arranque correctos. El acceso «Proyecto Emblema - Jugar» está liberado; proyecto, accesos y partidas conservaron sus SHA-256 al terminar el traslado.
 
-El ajuste de rendimiento descrito aquí está **solo en la copia aislada**. No trasladarlo automáticamente al principal como parte de la revisión de costa. No se redujo ni sustituyó la geometría de ningún modelo.
+**Ajuste incorporado al principal `7b9f5f6` por autorización del creador.** Respaldo `codex/respaldo-animacion-8379106`; 80 controles y arranque correctos en el principal, partidas y accesos conservados. El diagnóstico posterior de carga se realizó en aislada: ver [carga inicial](CARGA_INICIAL_SALBRUMA.md). No se redujo ni sustituyó la geometría de ningún modelo.
 
 ## Causa confirmada
 
@@ -51,4 +51,4 @@ La preparación inicial del mundo tomó unos 52 s en esa ejecución. No se atrib
 - `arte_fuente/rendimiento_salbruma/resumen.json`: datos resumidos.
 - Registros completos en `C:/Users/Emi/Desktop/Emblema/Codex/Revisiones/RendimientoSalbruma`.
 
-Sin publicación remota. El principal conserva la costa aprobada; el ajuste visual queda aislado y probado para revisión.
+Sin publicación remota. El principal conserva la costa y la optimización de animaciones aprobadas. La revisión de carga inicial y sus prioridades están en CARGA_INICIAL_SALBRUMA.md.
