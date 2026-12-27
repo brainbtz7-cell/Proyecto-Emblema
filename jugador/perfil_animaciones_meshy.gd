@@ -140,3 +140,16 @@ extends Resource
 @export_range(.4,.8,.01) var contacto_latigazo:=.60
 ## Envolvente del torso real para apartar la correa, sin colisiones jugables.
 @export_range(.25,.5,.01) var radio_torso_latigo:=.38
+
+@export_group("Guardias y ataques de equipo")
+## Respiración estable de guardia, en segundos. Los agarres siguen la geometría del arma.
+@export_range(2,5,.1) var periodo_guardia_equipo:=3.2
+## Peso del torso recibido; reduce torsiones sin cambiar el ataque ni el daño.
+@export_range(.1,1,.05) var peso_torso_equipo:=.45
+
+## Separación visual de los torsos en el golpe; no modifica el alcance de las reglas.
+@export_range(.9,1.6,.05) var separacion_cuerpos_combate:=1.25
+
+## Giro del cuerpo separado del ajuste del látigo.
+@export_range(10,45,1) var giro_maximo_equipo:=25.0
+@export_range(.1,.6,.02) var peso_giro_equipo:=.22

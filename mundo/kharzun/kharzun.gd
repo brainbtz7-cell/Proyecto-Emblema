@@ -7,6 +7,9 @@ extends Node3D
 @export var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres")
 @export var ajustes_cierre: Resource=preload("res://mundo/kharzun/cierre/ajustes.tres")
 @export var ajustes_vida: Resource=preload("res://mundo/kharzun/vida/ajustes.tres")
+## Modelos recibidos para los puestos existentes, sin reemplazar sus diálogos.
+@export var modelo_veterano: PackedScene=preload("res://personajes/modelos/kharzun_recibidos/veterano.tscn")
+@export var modelo_forjador: PackedScene=preload("res://personajes/modelos/kharzun_recibidos/forjador.tscn")
 var vida_del_distrito: Node
 var continuacion: Node
 var cueva: Node
@@ -101,7 +104,10 @@ func _crear_encuentro_antico() -> void:
 	encuentro_antico.name="EncuentroConAntico";encuentro_antico.ciudad=self;add_child(encuentro_antico)
 
 func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
-	var npc:=PUESTO.new();npc.name=titulo.validate_node_name();npc.titulo=titulo;npc.position=p;npc.accion=accion;add_child(npc);return npc
+	var npc:=PUESTO.new();npc.name=titulo.validate_node_name();npc.titulo=titulo;npc.position=p;npc.accion=accion
+	if titulo=="Forjador":npc.modelo=modelo_forjador
+	elif titulo=="Veterano del coliseo":npc.modelo=modelo_veterano
+	add_child(npc);return npc
 
 func _ambiente(color: Color,densidad: float) -> Environment:
 	var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=color*.42

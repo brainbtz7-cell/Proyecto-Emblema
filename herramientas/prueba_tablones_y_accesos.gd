@@ -33,7 +33,9 @@ func andar(inicio: Vector3,fin: Vector3,nombre: String) -> void:
 	jugador.teletransportar(inicio)
 	jugador.camara.rotation.y = 0
 	await cuadros(20)
-	var tiempo := Time.get_ticks_msec()+4500
+	# La marcha aprobada es más lenta; el plazo debe alcanzar para recorrer el tramo real.
+	var distancia:=Vector2(inicio.x-fin.x,inicio.z-fin.z).length()
+	var tiempo := Time.get_ticks_msec()+int(maxf(4.5,distancia/maxf(.1,jugador.velocidad)*1.25+2.0)*1000)
 	while Vector2(jugador.global_position.x-fin.x,jugador.global_position.z-fin.z).length()>.24 and Time.get_ticks_msec()<tiempo:
 		jugador.camara.rotation.y = 0
 		var direccion := fin-jugador.global_position

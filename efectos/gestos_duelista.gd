@@ -18,6 +18,7 @@ func atacar(arma: ArmaDelGuerrero, actor: Node3D, rival: Node3D, dano: int, gest
 	var recorrido := origen.distance_to(contacto)
 	var preparacion := contacto-origen.direction_to(contacto)*minf(paso_de_ataque,recorrido)
 	var carga := maxf(tiempo_carga,origen.distance_to(preparacion)/maxf(.1,velocidad_acercamiento))
+	if actor.has_method("animar_accion_equipo"):actor.animar_accion_equipo(arma.id,carga+tiempo_golpe+.20+maxf(tiempo_regreso,recorrido/maxf(.1,velocidad_acercamiento)))
 	arma.colocar(ArmaDelGuerrero.Postura.CARGA,carga)
 	var acercamiento := create_tween()
 	acercamiento.tween_property(actor,"position",preparacion,carga).set_trans(Tween.TRANS_SINE)

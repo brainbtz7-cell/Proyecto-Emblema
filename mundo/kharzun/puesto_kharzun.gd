@@ -22,6 +22,8 @@ func _process(delta: float) -> void:
 	if Interfaz.dialogo.abierto or Interfaz.en_secuencia:
 		if rotulo.visible:rotulo.hide();_oculto_por_interfaz=true
 	elif _oculto_por_interfaz:rotulo.show();_oculto_por_interfaz=false
+	if figura.has_method("animar_conversacion"):
+		figura.animar_conversacion(titulo.begins_with("Veterano") and Interfaz.dialogo.abierto and Interfaz.dialogo._nombre.text=="Veterano de Guerra")
 	var camara:=get_viewport().get_camera_3d()
 	if camara!=null:rotulo.scale=Vector3.ONE*clampf(camara.global_position.distance_to(rotulo.global_position)/6.0,.35,1.0)
 	if figura.has_method("animar"):figura.animar(delta,velocidad_narrativa,5.5,true,velocidad_narrativa.normalized() if velocidad_narrativa.length_squared()>.001 else Vector3.BACK)

@@ -32,6 +32,7 @@ func lanzar(escenario: Node3D, propio: Node3D, rival: Node3D, golpe: Dictionary,
 		await pulso(escenario,rival.global_position+Vector3.UP*.2,Color("72bede"))
 		await gestos.impacto_del_arma(propio,rival,int(golpe.dano))
 		return
+	if is_instance_valid(cetro) and propio.has_method("animar_accion_equipo"):propio.animar_accion_equipo(cetro.id,.55)
 	var orbe:=MeshInstance3D.new()
 	if is_instance_valid(cetro):
 		cetro.colocar(ArmaDelGuerrero.Postura.INSIGNIA,.12)

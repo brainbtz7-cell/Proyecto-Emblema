@@ -1,5 +1,9 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Guardias, ataques y NPC incorporados al principal:** nueve estilos de armas adaptados a los clips disponibles, recuperación suave de cortes pesados, separación visual de cuerpos y encuadre por encima del HUD. Veterano y Forjador recibidos conectados a Kharzun; el Veterano usa su conversación y un ataque adaptado. **464 controles aislados, 307 principales y arranque correctos; 61 controles gráficos**, incluidos diálogo, forja y duelo normal hasta victoria. Mismo acceso «Proyecto Emblema - Jugar», partidas y accesos conservados por SHA-256, respaldo `codex/respaldo-armas-npcs-25e99fe`. [Detalles y galería](ARMAS_Y_NPCS_RECIBIDOS.md).
+
+**Escenario: decisión vigente del creador.** Se canceló la reducción de casas, árboles y pastos; el creador se encargará de sus polígonos. El lote fue detenido y sus cambios retirados. Los estáticos rechazados quedaron fuera del proyecto; no reanudar ni integrar esos resultados. Se conservan los recursos y recorridos anteriores de Junco y Albor.
+
 **Corte lateral y guardia del látigo incorporados al principal:** movimiento de cadera contenido, muñeca nativa, mano izquierda libre y mango ligado a la palma. Correa fuera del torso animado, longitud simulada conservada y encuadre sobre el HUD. **433 controles aislados, 182 principales y arranque correctos; 52 controles gráficos previos**, incluido duelo real hasta victoria/regreso. Mismo acceso «Proyecto Emblema - Jugar», partidas intactas y respaldo `codex/respaldo-latigo-da12678`. [Detalles y capturas](LATIGO_CORTE_Y_GUARDIA.md). Sin cambios de daño, Rastreo o desbloqueos; sin créditos ni publicación remota.
 
 

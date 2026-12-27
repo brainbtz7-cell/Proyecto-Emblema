@@ -9,6 +9,8 @@ extends SubViewportContainer
 @export var mira := Vector3(0, .7, 0)
 ## Eleva el encuadre del Domador para que su guardia no quede bajo el panel inferior.
 @export_range(0,1.5,.05) var reserva_hud_latigo:=.8
+## Las guardias recibidas también deben quedar completas por encima del panel de acciones.
+@export_range(0,1.5,.05) var reserva_hud_equipo:=.8
 @export_range(1, 8) var tamano_pixel := 2
 ## Campo de visión de la cámara del duelo.
 @export var apertura := 38.0
@@ -77,6 +79,7 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	var camara_del_encuentro: Vector3=encuadre.get("camara",posicion_camara)
 	var mira_del_encuentro: Vector3=encuadre.get("mira",mira)
 	if arma=="whip":mira_del_encuentro.y-=reserva_hud_latigo
+	elif ArmaDelGuerrero.ARMAS.has(arma) or arma in ["mace_shield","scepter_shield"]:mira_del_encuentro.y-=reserva_hud_equipo
 	var centro: Vector3=encuadre.get("centro",(propio.global_position+rival.global_position)*.5)
 	var puntos: Array[Vector3] = [centro + encuadre.get("propio",posicion_propia), centro + encuadre.get("rival",posicion_rival)]
 	entorno.radio = radio_de_entorno
@@ -96,6 +99,7 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 		arma_propia = ArmaDelGuerrero.new()
 		arma_propia.instalar(modelo_propio, arma)
 		if arma=="whip" and modelo_propio.has_method("activar_guardia_latigo"):modelo_propio.activar_guardia_latigo(true)
+		elif modelo_propio.has_method("activar_guardia_equipo"):modelo_propio.activar_guardia_equipo(arma)
 	modelo_propio.position = puntos[0]
 	modelo_rival.position = puntos[1]
 	modelo_propio.rotation = Vector3.ZERO

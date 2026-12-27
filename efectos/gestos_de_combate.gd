@@ -12,6 +12,7 @@ extends Node
 
 ## Destino visual en el espacio del actor, sin mover su cuerpo de exploración.
 static func posicion_de_contacto(actor: Node3D, rival: Node3D, alcance: float) -> Vector3:
+	if actor.has_method("minimo_contacto_visual"):alcance=maxf(alcance,actor.minimo_contacto_visual())
 	var destino := (actor.get_parent() as Node3D).to_local(rival.global_position)
 	var hacia := destino-actor.position
 	hacia.y = 0
@@ -41,7 +42,8 @@ func estocada(lanza: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D,
 		carga += .14
 		avance += .08
 		recuperacion += .10
-	var contacto := destino - direccion * lanza.alcance()
+	if atacante.has_method("animar_accion_equipo"):atacante.animar_accion_equipo(lanza.id,carga+avance+recuperacion)
+	var contacto := posicion_de_contacto(atacante,blanco,lanza.alcance())
 	contacto.y = lerpf(origen.y, destino.y, .65)
 	var retroceso := minf(.22 if insignia else .10, hacia.length() * .12)
 	var pose_de_carga := p.CARGA_BAJA if palanca else p.CARGA
@@ -88,7 +90,7 @@ func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, alternado: b
 	var diferencia := blanco.position - origen
 	var horizontal := Vector3(diferencia.x, 0, diferencia.z)
 	var avance := maxf(horizontal.length() - arma.alcance(), 0.0)
-	var marca := origen + horizontal.normalized() * avance
+	var marca := posicion_de_contacto(atacante,blanco,arma.alcance())
 	marca.y = lerpf(origen.y, blanco.position.y, .75)
 
 	var alzar := 138.0 if hacha else 116.0
@@ -98,6 +100,7 @@ func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, alternado: b
 	var descenso := .18 if hacha else .24
 	var continuar := .27 if hacha else .23
 	var arco := _posar_corte.bind(arma, atacante, rotacion, hacha, lado)
+	if atacante.has_method("animar_accion_equipo"):atacante.animar_accion_equipo(arma.id,carga+descenso+continuar+(.40 if hacha else .34))
 
 	# Se acerca mientras alza el arma. El cuerpo ya está cerca al barrer con el filo.
 	_aplicar_agarre_corte(alzar, arma, hacha, lado, carga)
