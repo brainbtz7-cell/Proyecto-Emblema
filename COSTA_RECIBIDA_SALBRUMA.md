@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Preparado y revisado únicamente en la copia aislada.** El creador pidió ver capturas antes de incorporar al juego principal. No trasladar automáticamente: principal `1d5dd16` intacto, sin modificar su acceso, proyecto o partidas.
+**Incorporado al principal `8379106` por autorización del creador después de revisar las capturas.** Respaldo `codex/respaldo-costa-1d5dd16`; 82 controles y arranque correctos, partidas y accesos conservados. El ajuste posterior de rendimiento permanece solo en aislada: ver [diagnóstico](RENDIMIENTO_SALBRUMA.md).
 
 Este es un **nuevo lote reducido por el creador**. La reducción anterior de casas, árboles y pastos permanece cancelada; no se recuperó ninguno de sus resultados. Ventanas e importación de este nuevo lote autorizadas expresamente por el creador.
 
@@ -43,4 +43,4 @@ La cota de dibujo mantiene el pasto detallado cerca de la cámara. Puede ampliar
 - Herramientas de preparación sin reducción: `preparar_costa_recibida.gd`, `analizar_superficies_costa.gd`, `guardar_superficies_costa.gd` y `proyectar_arena_recibida.gd`.
 - Fuentes y registros en `C:/Users/Emi/Desktop/Emblema/Codex/Revisiones/CostaReducida_20261227`. `paquete_preparado.json` fija la revisión por SHA-256.
 
-Sin créditos de Meshy ni publicación remota. Siguiente paso: revisar las capturas con el creador antes del traslado selectivo al principal.
+Sin créditos de Meshy ni publicación remota. La costa ya está incorporada. El diagnóstico de lentitud y su ajuste aislado se describen en RENDIMIENTO_SALBRUMA.md.

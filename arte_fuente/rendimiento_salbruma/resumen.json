@@ -1,0 +1,169 @@
+{
+  "principal": "8379106",
+  "respaldo": "codex/respaldo-costa-1d5dd16",
+  "costa_incorporada": true,
+  "ajuste_rendimiento": "Solo copia aislada; dos scripts de animación, sin reducción de geometría",
+  "escena": "Bajíos; 1280x800, RX580, Forward+, perfiles temporales",
+  "grupos": {
+    "controles_mundo": 433,
+    "fauna_fisica": 35,
+    "fauna_visual": 35,
+    "hud": 47,
+    "jugador_visual": 1,
+    "otras_figuras": 3,
+    "vecinos": 45
+  },
+  "comparacion_grafica": {
+    "animacion_sin_limite": {
+      "cpu_render_ms": {
+        "mediana": 2.54399991035461,
+        "p95": 3.46399998664856
+      },
+      "cuadro_ms": {
+        "mediana": 67.607,
+        "p95": 88.042
+      },
+      "fisica_ms": {
+        "mediana": 4.136,
+        "p95": 102.867
+      },
+      "gpu_ms": {
+        "mediana": 13.7980003356934,
+        "p95": 23.2900009155273
+      },
+      "primitivas": {
+        "mediana": 6605956.0,
+        "p95": 6612796.0
+      },
+      "proceso_ms": {
+        "mediana": 67.486,
+        "p95": 93.062
+      }
+    },
+    "alcance_120": {
+      "cpu_render_ms": {
+        "mediana": 2.24399995803833,
+        "p95": 3.09500002861023
+      },
+      "cuadro_ms": {
+        "mediana": 25.49,
+        "p95": 34.254
+      },
+      "fisica_ms": {
+        "mediana": 4.114,
+        "p95": 4.473
+      },
+      "gpu_ms": {
+        "mediana": 15.625,
+        "p95": 16.6660003662109
+      },
+      "primitivas": {
+        "mediana": 6519778.0,
+        "p95": 6519778.0
+      },
+      "proceso_ms": {
+        "mediana": 26.96,
+        "p95": 65.244
+      }
+    },
+    "sin_limite_final": {
+      "cpu_render_ms": {
+        "mediana": 2.20799994468689,
+        "p95": 3.19799995422363
+      },
+      "cuadro_ms": {
+        "mediana": 53.645,
+        "p95": 70.743
+      },
+      "fisica_ms": {
+        "mediana": 3.902,
+        "p95": 4.153
+      },
+      "gpu_ms": {
+        "mediana": 16.2609996795654,
+        "p95": 24.0170001983643
+      },
+      "primitivas": {
+        "mediana": 6519304.0,
+        "p95": 6519304.0
+      },
+      "proceso_ms": {
+        "mediana": 55.594,
+        "p95": 78.519
+      }
+    }
+  },
+  "contraste_sin_graficos": {
+    "normal_inicio": {
+      "cuadro_ms": {
+        "mediana": 53.008,
+        "p95": 70.294
+      },
+      "fisica_ms": {
+        "mediana": 4.668,
+        "p95": 6.11
+      },
+      "proceso_ms": {
+        "mediana": 61.636,
+        "p95": 65.818
+      }
+    },
+    "sin_vecinos": {
+      "cuadro_ms": {
+        "mediana": 16.741,
+        "p95": 23.009
+      },
+      "fisica_ms": {
+        "mediana": 4.787,
+        "p95": 4.787
+      },
+      "proceso_ms": {
+        "mediana": 22.767,
+        "p95": 50.984
+      }
+    },
+    "normal_final": {
+      "cuadro_ms": {
+        "mediana": 46.075,
+        "p95": 73.419
+      },
+      "fisica_ms": {
+        "mediana": 4.24,
+        "p95": 4.585
+      },
+      "proceso_ms": {
+        "mediana": 48.966,
+        "p95": 71.582
+      }
+    }
+  },
+  "controles_poses": 80,
+  "regresion_servicios_y_accesos": 107,
+  "archivos_costa_sin_cambios": [
+    "mundo/costa/acabado_costero.gd",
+    "mundo/costa/suelo_definido.gdshader",
+    "mundo/costa/arena_recibida.gdshaderinc",
+    "mundo/costa/duna_costera.gdshader",
+    "mundo/costa/puente_costero.gd",
+    "mundo/costa/recursos_costeros.gd",
+    "mundo/costa/superficies_costa.gd",
+    "mundo/albor/suelo_de_albor.gdshader",
+    "mundo/junco/suelo_del_pueblo.gdshader",
+    "mundo/salbruma/elementos_de_salbruma.gd",
+    "herramientas/prueba_costa_recibida.gd",
+    "herramientas/revision_visual_costa_recibida.gd",
+    "herramientas/preparar_costa_recibida.gd",
+    "herramientas/analizar_superficies_costa.gd",
+    "herramientas/guardar_superficies_costa.gd",
+    "herramientas/proyectar_arena_recibida.gd",
+    "arte_fuente/costa_recibida_20261227/origenes.json",
+    "mundo/costa/recibidos/puente_1.scn",
+    "mundo/costa/recibidos/piedras_1.scn",
+    "mundo/costa/recibidos/pasto_1.scn",
+    "mundo/costa/recibidos/pasto_2.scn",
+    "mundo/costa/recibidos/dunas.scn",
+    "mundo/costa/recibidos/arena_color.res",
+    "mundo/costa/recibidos/arena_normal.res",
+    "mundo/costa/recibidos/superficies.res"
+  ]
+}

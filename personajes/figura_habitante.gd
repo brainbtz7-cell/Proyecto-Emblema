@@ -31,6 +31,10 @@ extends Node3D
 @export var intervalo_parpadeo := Vector2(3.5,7.0)
 ## Tiempo de cierre y apertura de ojos.
 @export var duracion_parpadeo := .16
+## Solo limita el cálculo visual de NPC remotos; no suspende sus cuerpos ni misiones.
+## Cero permite comparar con la animación continua original.
+@export_range(0.0,600.0,5.0) var distancia_maxima_animacion := 120.0
+var _pose_inicializada := false
 var esqueleto: Skeleton3D
 var _huesos: Dictionary[String,int] = {}
 var _reposos: Dictionary[int,Transform3D] = {}
@@ -64,6 +68,14 @@ func _puede_animarse() -> bool:
 	# El testigo tendido mantiene su pose; tampoco anima figuras ocultas por una misión.
 	return animaciones_activas and is_visible_in_tree() and global_basis.y.normalized().dot(Vector3.UP)>.65
 
+## Conserva la última pose válida a distancia. Siempre permite inicializar o posar manualmente.
+func _animacion_en_alcance(delta: float) -> bool:
+	var primera:=not _pose_inicializada
+	_pose_inicializada=true
+	if primera or delta<=0 or distancia_maxima_animacion<=0:return true
+	var camara:=get_viewport().get_camera_3d()
+	return camara==null or global_position.distance_squared_to(camara.global_position)<=distancia_maxima_animacion*distancia_maxima_animacion
+
 func _physics_process(delta: float) -> void:
 	var avance := global_position-_ultima_posicion
 	_ultima_posicion = global_position
@@ -89,6 +101,7 @@ func _process(delta: float) -> void:
 		_estaba_activo = false
 		return
 	_estaba_activo = true
+	if not _animacion_en_alcance(delta):return
 	_tiempo += delta
 	_rapidez = lerpf(_rapidez,_rapidez_objetivo,1-exp(-10*delta))
 	_marcha = move_toward(_marcha,clampf(_rapidez/.6,0,1),delta*7)

@@ -46,6 +46,7 @@ func _elegir_clip() -> StringName:
 
 func _process(delta: float) -> void:
 	if animador==null or esqueleto==null or not _puede_animarse():return
+	if not _animacion_en_alcance(delta):return
 	_tiempo+=delta
 	_rapidez=lerpf(_rapidez,_rapidez_objetivo,1-exp(-10*delta))
 	var accion:=not _clip_accion.is_empty()
