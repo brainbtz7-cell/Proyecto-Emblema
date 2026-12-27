@@ -97,7 +97,7 @@ func _puerto() -> void:
 func _bajios() -> void:
 	var laja := Vector2(4,25)
 	var otra_orilla := Vector2(28,25)
-	_pasarela(_suelo(laja, -0.03), _suelo(otra_orilla, -0.03), 2.7, true)
+	_puente_recibido(_suelo(laja, -0.03), _suelo(otra_orilla, -0.03), 2.7)
 	_cartel_en(Vector2(2.92984, 29.4), "Bajíos de Salbruma", deg_to_rad(-54))
 	_plantar_juncos(Vector2(7.40314, 12), 10.0, 7)
 	_plantar_juncos(Vector2(15.7906, 23), 11.0, 28)
@@ -123,7 +123,7 @@ func _marismas() -> void:
 	_cartel_en(Vector2(-64.4, -22.5), "Marismas del Caparazón", deg_to_rad(-12))
 	var inicio := _suelo(TRAZADO.PUENTE_MARISMAS_SUR, -0.03)
 	var fin := _suelo(TRAZADO.PUENTE_MARISMAS_NORTE, -0.03)
-	_pasarela(inicio, fin, 2.9, true)
+	_puente_recibido(inicio, fin, 2.9)
 	_plantar_juncos(Vector2(-81, -38), 14.5, 191)
 	_plantar_juncos(Vector2(-52, -38), 13.0, 235)
 	_plantar_juncos(Vector2(-75, -57), 15.0, 324)
@@ -312,6 +312,12 @@ func _ventana(padre: Node3D, punto: Vector3, giro := 0.0) -> void:
 	_bloque(ventana, Vector3(0, 0, -0.09), Vector3(0.68, 0.56, 0.075), _vidrio)
 	_bloque(ventana, Vector3(0, 0, -0.14), Vector3(0.075, 0.56, 0.052), _madera_oscura)
 	_bloque(ventana, Vector3(0, -0.43, -0.033), Vector3(1.08, 0.1, 0.26), _madera_clara)
+
+
+func _puente_recibido(inicio: Vector3, fin: Vector3, ancho: float) -> void:
+	var puente := preload("res://mundo/costa/puente_costero.gd").new()
+	add_child(puente)
+	puente.construir(inicio,fin,ancho)
 
 
 func _pasarela(inicio: Vector3, fin: Vector3, ancho: float, baranda: bool) -> void:

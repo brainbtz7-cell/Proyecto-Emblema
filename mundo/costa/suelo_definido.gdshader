@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://mundo/costa/arena_recibida.gdshaderinc"
 #include "res://shaders/datos_terreno.gdshaderinc"
 #include "res://mundo/costa/paleta_bajios_junco.gdshaderinc"
 #include "res://mundo/albor/paleta_albor.gdshaderinc"
@@ -33,8 +34,10 @@ void fragment(){
  base=mix(base,suelo_albor(p,detalle,camino,h),zona_albor(p));
  float roca=smoothstep(.52,.85,length(d)/terreno_paso)*(1.0-camino);
  ALBEDO=mix(base,texture(textura_roca,p*.18).rgb*vec3(.78,.78,.73),roca);
+ ALBEDO=color_detalle_arena(ALBEDO,p,max(costa,camino));
  float humedad=(1.0-smoothstep(.0,.45,h))*.32;
  ALBEDO*=1.0-humedad; ROUGHNESS=mix(.94,.5,humedad);
  vec3 detalle_normal=texture(normal_suelo,p*.22).rgb*2.0-1.0;
- NORMAL=normalize(NORMAL+(VIEW_MATRIX*vec4(detalle_normal.x*.05,0.0,detalle_normal.y*.05,0.0)).xyz);
+ vec3 arena_normal=normal_detalle_arena(p)*max(costa,camino);
+ NORMAL=normalize(NORMAL+(VIEW_MATRIX*vec4(detalle_normal.x*.05+arena_normal.x*.12,0.0,detalle_normal.y*.05+arena_normal.y*.12,0.0)).xyz);
 }

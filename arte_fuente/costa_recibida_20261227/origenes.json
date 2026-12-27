@@ -1,0 +1,479 @@
+{
+  "criterio": "Geometría, UV y dimensiones originales conservadas en los recursos; escala y colocación en el escenario. Sin reducción, remallado o soldadura.",
+  "lotes": [
+    {
+      "id": "pasto_1",
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Pasto.zip",
+      "sha256_zip": "4cb64a4a0cfe3a582ec239e83d055c9dea9e38fbdda374ce92adf2df59fb8e4b",
+      "archivos": [
+        {
+          "ruta": "fuentes\\pasto_1\\modelo.fbx",
+          "original": "Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_fbx/Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri.fbx",
+          "bytes": 16991388,
+          "sha256": "d4b6ca128e9f2599656614f313c220584bd49ea98160a8e39868048fc355eebe"
+        },
+        {
+          "ruta": "fuentes\\pasto_1\\modelo.png",
+          "original": "Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_fbx/Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri.png",
+          "bytes": 5241576,
+          "sha256": "fe7475369a227a1de141bbce5c3ff653cc2bcbec527ad9e3e15157a9c5fc9cb5",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\pasto_1\\modelo_emission.png",
+          "original": "Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_fbx/Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_emission.png",
+          "bytes": 130315,
+          "sha256": "499f855c1b6c693881736702223fcac174192fd2680647437f4945fdd213c711",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\pasto_1\\modelo_metallic.png",
+          "original": "Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_fbx/Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_metallic.png",
+          "bytes": 600961,
+          "sha256": "58798c7ed830e1cb71ce30eaf459bad6046faf493a87e4097141dfef0dee480b",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        },
+        {
+          "ruta": "fuentes\\pasto_1\\modelo_normal.png",
+          "original": "Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_fbx/Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_normal.png",
+          "bytes": 5347724,
+          "sha256": "c53d3201bab8d7f1561b409a8cc43cebc2dc80f1269518770ae3d897a5a4e582",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\pasto_1\\modelo_roughness.png",
+          "original": "Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_fbx/Meshy_AI_fantasy_low_poly_texture_grouping_of_5_20261227_texture_remesh_tri_roughness.png",
+          "bytes": 1070661,
+          "sha256": "443c9eabc64090d3810ef611b8a0326a8863eaa9abf912cfd92f38c8111a1f0e",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        }
+      ],
+      "geometria": {
+        "version": 7400,
+        "mallas": [
+          {
+            "nombre": "Mesh_0",
+            "vertices": 44464,
+            "limites_locales": {
+              "min": [
+                -0.9503471255302429,
+                -0.5583692193031311,
+                -0.42411866784095764
+              ],
+              "max": [
+                0.948503315448761,
+                0.5551913976669312,
+                0.4251514971256256
+              ]
+            },
+            "poligonos": 88808,
+            "triangulos": 88808
+          }
+        ],
+        "vertices": 44464,
+        "triangulos": 88808
+      }
+    },
+    {
+      "id": "pasto_2",
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Pasto 2.zip",
+      "sha256_zip": "ac0c64260b42b7e55d5035e8eee6398a7dd6dcb3699d6839b5a5c19f57038e4b",
+      "archivos": [
+        {
+          "ruta": "fuentes\\pasto_2\\modelo.fbx",
+          "original": "Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_fbx/Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri.fbx",
+          "bytes": 20075724,
+          "sha256": "3a346c9f3b9bab7f3306137b5f73d1579cdb42cc5cd7911fba9efa249d38bd7c"
+        },
+        {
+          "ruta": "fuentes\\pasto_2\\modelo.png",
+          "original": "Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_fbx/Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri.png",
+          "bytes": 5344470,
+          "sha256": "1dabcdc65c270e6e32434dfa5ea2ab1fbf9f3e9f0a481c8c3d2861204881d549",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\pasto_2\\modelo_metallic.png",
+          "original": "Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_fbx/Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_metallic.png",
+          "bytes": 756359,
+          "sha256": "e9243302535a99ad1b266ced13e4d894344162df8395a7b7012cfd173c60f8c8",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        },
+        {
+          "ruta": "fuentes\\pasto_2\\modelo_normal.png",
+          "original": "Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_fbx/Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_normal.png",
+          "bytes": 7845720,
+          "sha256": "f89a142d311c9464f72711ac91901911138f8df57d12b30a95b10ca0a33cd945",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\pasto_2\\modelo_roughness.png",
+          "original": "Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_fbx/Meshy_AI_Ich_möchte_einen_grasbüschel_den_ich_in_20261227_texture_remesh_tri_roughness.png",
+          "bytes": 846419,
+          "sha256": "13f73392e3616c27975132b64816f2f111bfa929f8e37379852c95a29a252310",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        }
+      ],
+      "geometria": {
+        "version": 7400,
+        "mallas": [
+          {
+            "nombre": "output_unwrapped",
+            "vertices": 41934,
+            "limites_locales": {
+              "min": [
+                -0.9277639985084534,
+                -0.9468809962272644,
+                -0.5263519883155823
+              ],
+              "max": [
+                0.9254840612411499,
+                0.9434030055999756,
+                0.5393180251121521
+              ]
+            },
+            "poligonos": 89698,
+            "triangulos": 89698
+          }
+        ],
+        "vertices": 41934,
+        "triangulos": 89698
+      }
+    },
+    {
+      "id": "arena_1",
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Arena playa.zip",
+      "sha256_zip": "5c94c88d15f2a51fb0abebe267d755a341a31b4a0e5b82b66f32ad7aeabed1d9",
+      "archivos": [
+        {
+          "ruta": "fuentes\\arena_1\\modelo.fbx",
+          "original": "Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_fbx/Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri.fbx",
+          "bytes": 47625132,
+          "sha256": "81420901d82b65eef0ba6377f867581b90b0a05d53851972ab9b6201b7946804"
+        },
+        {
+          "ruta": "fuentes\\arena_1\\modelo.png",
+          "original": "Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_fbx/Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri.png",
+          "bytes": 23751678,
+          "sha256": "9e94e2c8149d593c400f9452b8f5b07d54efd75f274bc1e2b87056db2107c9ec",
+          "dimensiones": [
+            4096,
+            4096
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\arena_1\\modelo_metallic.png",
+          "original": "Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_fbx/Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_metallic.png",
+          "bytes": 5311,
+          "sha256": "517258b9482a342066668cab0f8fa95c2a9fbdf1a4dbfd194d2cef2dba6b7213",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        },
+        {
+          "ruta": "fuentes\\arena_1\\modelo_normal.png",
+          "original": "Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_fbx/Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_normal.png",
+          "bytes": 17617825,
+          "sha256": "427413dbfdb042003912c9cc49e3bf80c499594e207dc573d78f7dbee34e20ba",
+          "dimensiones": [
+            4096,
+            4096
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\arena_1\\modelo_roughness.png",
+          "original": "Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_fbx/Meshy_AI_Aquarium_Sandboden_Mit_Vielen_Kleinen_20261227_texture_remesh_tri_roughness.png",
+          "bytes": 825026,
+          "sha256": "9c71d9fd84a8f2bd164156624a36303a77bd1c9b4308664e3d2b41bc93dc0c53",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        }
+      ],
+      "geometria": {
+        "version": 7400,
+        "mallas": [
+          {
+            "nombre": "Mesh_0",
+            "vertices": 46882,
+            "limites_locales": {
+              "min": [
+                -0.9506595730781555,
+                -0.9513689875602722,
+                -0.11458899825811386
+              ],
+              "max": [
+                0.9512439966201782,
+                0.9506639838218689,
+                0.1163249984383583
+              ]
+            },
+            "poligonos": 93760,
+            "triangulos": 93760
+          }
+        ],
+        "vertices": 46882,
+        "triangulos": 93760
+      }
+    },
+    {
+      "id": "dunas",
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Dunas.zip",
+      "sha256_zip": "2bbbaf20f552d37a4ed66d6f7b57566a9b6f297496772faebd2a3b6fd81baa6e",
+      "archivos": [
+        {
+          "ruta": "fuentes\\dunas\\modelo.fbx",
+          "original": "Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_fbx/Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad.fbx",
+          "bytes": 41841228,
+          "sha256": "dedbc8f19d2be87320c352309c9e5da94deff7eda3775255626745360919246a"
+        },
+        {
+          "ruta": "fuentes\\dunas\\modelo.png",
+          "original": "Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_fbx/Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad.png",
+          "bytes": 18110015,
+          "sha256": "0045a0cbf2957a122b364e18d85c9b7ae7f63cb5043e43492461ba721d42df70",
+          "dimensiones": [
+            4096,
+            4096
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\dunas\\modelo_metallic.png",
+          "original": "Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_fbx/Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_metallic.png",
+          "bytes": 1514836,
+          "sha256": "a475dd1c0c8d8b15fac7dae79b037a4289ee4c01d4813a8f8ea059170054e0ff",
+          "dimensiones": [
+            4096,
+            4096
+          ],
+          "tipo_color_png": 0
+        },
+        {
+          "ruta": "fuentes\\dunas\\modelo_normal.png",
+          "original": "Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_fbx/Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_normal.png",
+          "bytes": 14101042,
+          "sha256": "011a43460e194df9ee4417e082db1ebe3c61cbefe0330136e61976bc00d8d25f",
+          "dimensiones": [
+            4096,
+            4096
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\dunas\\modelo_roughness.png",
+          "original": "Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_fbx/Meshy_AI_sand_dune_20261227_image-to-3d-texture_remesh_quad_roughness.png",
+          "bytes": 2067892,
+          "sha256": "7a3e0fa14210ba0ec5a691b017b95a1a338388f636d2a93a3aaca6fb3e529837",
+          "dimensiones": [
+            4096,
+            4096
+          ],
+          "tipo_color_png": 0
+        }
+      ],
+      "geometria": {
+        "version": 7400,
+        "mallas": [
+          {
+            "nombre": "output_unwrapped",
+            "vertices": 105524,
+            "limites_locales": {
+              "min": [
+                -0.951200008392334,
+                -0.17222699522972107,
+                -0.919713020324707
+              ],
+              "max": [
+                0.9503759741783142,
+                0.1563349962234497,
+                0.922173023223877
+              ]
+            },
+            "poligonos": 105904,
+            "triangulos": 211044
+          }
+        ],
+        "vertices": 105524,
+        "triangulos": 211044
+      }
+    },
+    {
+      "id": "piedras_1",
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Piedras conjunto 1.zip",
+      "sha256_zip": "93704824527f38f11f73957772ff8a8b0db614332da8b5ddff8c651f1789deb4",
+      "archivos": [
+        {
+          "ruta": "fuentes\\piedras_1\\modelo.fbx",
+          "original": "Meshy_AI_Mosaic_of_Stones_20261025_texture_fbx/Meshy_AI_Mosaic_of_Stones_20261025_texture.fbx",
+          "bytes": 8811244,
+          "sha256": "3f12e50174bed05099d9f500922cb1ae1144f93f7f4d5d8e3d49f38bd16a5e53"
+        },
+        {
+          "ruta": "fuentes\\piedras_1\\modelo.png",
+          "original": "Meshy_AI_Mosaic_of_Stones_20261025_texture_fbx/Meshy_AI_Mosaic_of_Stones_20261025_texture.png",
+          "bytes": 6539535,
+          "sha256": "8661d7d21418c49925401e1d12ce8b03ce2697dd06ce200363fad061be018510",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\piedras_1\\modelo_metallic.png",
+          "original": "Meshy_AI_Mosaic_of_Stones_20261025_texture_fbx/Meshy_AI_Mosaic_of_Stones_20261025_texture_metallic.png",
+          "bytes": 86323,
+          "sha256": "09f926ecb17ec3cd6d8e0eebea8da8ccaa32a4ddf52efc05aaff3bfbac6d8849",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        },
+        {
+          "ruta": "fuentes\\piedras_1\\modelo_normal.png",
+          "original": "Meshy_AI_Mosaic_of_Stones_20261025_texture_fbx/Meshy_AI_Mosaic_of_Stones_20261025_texture_normal.png",
+          "bytes": 6063059,
+          "sha256": "3f6cd826049167d32b73ce123df2fe0793899d76e208ea1c68536525e7c17f0b",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        },
+        {
+          "ruta": "fuentes\\piedras_1\\modelo_roughness.png",
+          "original": "Meshy_AI_Mosaic_of_Stones_20261025_texture_fbx/Meshy_AI_Mosaic_of_Stones_20261025_texture_roughness.png",
+          "bytes": 1644409,
+          "sha256": "689b2dab9c1a06250f790caaf5d848cfbc96556e70cdcd68d5dd8e8b1efd8eee",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 0
+        }
+      ],
+      "geometria": {
+        "version": 7400,
+        "mallas": [
+          {
+            "nombre": "Mesh_0",
+            "vertices": 4239,
+            "limites_locales": {
+              "min": [
+                -0.4782710075378418,
+                -0.47631800174713135,
+                -0.10278300195932388
+              ],
+              "max": [
+                0.4782710075378418,
+                0.4792479872703552,
+                0.09887699782848358
+              ]
+            },
+            "poligonos": 6920,
+            "triangulos": 6920
+          }
+        ],
+        "vertices": 4239,
+        "triangulos": 6920
+      }
+    },
+    {
+      "id": "puente_1",
+      "archivo": "C:\\Users\\Emi\\Desktop\\Emblema\\Pendientes\\Puente madera 1.zip",
+      "sha256_zip": "f2cc6eabd00fecd990aab3c993e5e77a8b77340dfc466220f98144258d601dd0",
+      "archivos": [
+        {
+          "ruta": "fuentes\\puente_1\\modelo.fbx",
+          "original": "Meshy_AI_Rustic_Wooden_Footbridge_20261115_texture_fbx/Meshy_AI_Rustic_Wooden_Footbridge_20261115_texture.fbx",
+          "bytes": 3814764,
+          "sha256": "c2fcc6d81a4dfb9129e7dcf46e9282f8e21ebb4e51993c86a725c6a9a793f416"
+        },
+        {
+          "ruta": "fuentes\\puente_1\\modelo.png",
+          "original": "Meshy_AI_Rustic_Wooden_Footbridge_20261115_texture_fbx/Meshy_AI_Rustic_Wooden_Footbridge_20261115_texture.png",
+          "bytes": 3271870,
+          "sha256": "00cc1017c49eb5959fad0d2265e1af9f5a585b903d6234bde34f14d3f2fdb5bd",
+          "dimensiones": [
+            2048,
+            2048
+          ],
+          "tipo_color_png": 2
+        }
+      ],
+      "geometria": {
+        "version": 7400,
+        "mallas": [
+          {
+            "nombre": "geometry_0",
+            "vertices": 7800,
+            "limites_locales": {
+              "min": [
+                -0.4719240069389343,
+                -0.1809079945087433,
+                -0.12426800280809402
+              ],
+              "max": [
+                0.4709469974040985,
+                0.18286100029945374,
+                0.12182600051164627
+              ]
+            },
+            "poligonos": 14425,
+            "triangulos": 14425
+          }
+        ],
+        "vertices": 7800,
+        "triangulos": 14425
+      }
+    }
+  ],
+  "arena": "Su apariencia se proyectó desde el modelo original en dos texturas sobre el terreno continuo. El FBX original no se cambió.",
+  "dunas": "Malla original con transición de material al suelo; altura de colisión precalculada, sin modificar vértices.",
+  "puentes": "Solo dos cruces del continente. Muelles y rampas originales conservados.",
+  "estado": "Solo copia aislada. Mostrar capturas antes de trasladar al principal."
+}

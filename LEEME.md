@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Nuevo lote costero preparado solo en copia aislada:** dos puentes de Salbruma, bordes bajos de piedra, tres dunas, arena proyectada sobre el suelo continuo y pastos recibidos con alcance acotado. Mallas y UV originales conservados, sin reducción adicional. **82 controles físicos y 107 de regresión correctos**, más revisión gráfica; [galería, rendimiento y límites](COSTA_RECIBIDA_SALBRUMA.md). El creador pidió capturas antes de incorporar: **principal `1d5dd16` sin modificar**. La reducción anterior de escenario sigue cancelada; este lote usa los archivos nuevos del creador. Sin publicación remota.
+
 **Látigo adaptado y verificado en copia aislada:** corte lateral con cadera contenida, guardia estable, izquierda libre y mango ligado a la palma. Correa fuera del torso animado y con longitud conservada; encuadre específico por encima del HUD. **433 controles y arranque, más52 gráficos, correctos**; duelo real hasta victoria/regreso. [Guía y capturas](LATIGO_CORTE_Y_GUARDIA.md). Preparado para traslado al principal con respaldo; sin cambiar reglas o daños.
 
 

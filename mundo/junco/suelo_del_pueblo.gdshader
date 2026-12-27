@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://mundo/costa/arena_recibida.gdshaderinc"
 #include "res://shaders/datos_terreno.gdshaderinc"
 #include "res://mundo/costa/paleta_bajios_junco.gdshaderinc"
 uniform sampler2D color_suelo : source_color, filter_linear_mipmap, repeat_enable;
@@ -16,6 +17,7 @@ void fragment(){
  calle=mix(calle,smoothstep(.16,.78,traza),1.0-smoothstep(-58.0,-38.0,p.x));
  float plaza=1.0-smoothstep(6.0,13.0,length((p-vec2(42.0,1.0))*vec2(.7,1.0)));
  ALBEDO=suelo_bajios_junco(nativo,detalle,max(calle,plaza));
+ ALBEDO=color_detalle_arena(ALBEDO,nativo,max(calle,plaza));
  float humedad=(1.0-smoothstep(.0,.6,lugar.y))*.42;
  ALBEDO*=1.0-humedad; ROUGHNESS=mix(.93,.40,humedad);
  if(p.x< -38.0){
@@ -24,5 +26,6 @@ void fragment(){
   NORMAL=normalize((VIEW_MATRIX*vec4(normalize(vec3(-d.x/terreno_paso,1.0,-d.y/terreno_paso)),0.0)).xyz);
  }
  vec3 detalle_normal=texture(normal_suelo,nativo*.22).rgb*2.0-1.0;
- NORMAL=normalize(NORMAL+(VIEW_MATRIX*vec4(detalle_normal.x*.05,0.0,detalle_normal.y*.05,0.0)).xyz);
+ vec3 arena_normal=normal_detalle_arena(nativo)*max(calle,plaza);
+ NORMAL=normalize(NORMAL+(VIEW_MATRIX*vec4(detalle_normal.x*.05+arena_normal.x*.12,0.0,detalle_normal.y*.05+arena_normal.y*.12,0.0)).xyz);
 }
