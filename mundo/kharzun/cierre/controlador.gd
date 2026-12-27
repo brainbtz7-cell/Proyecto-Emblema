@@ -124,7 +124,8 @@ func desde_diccionario(datos: Dictionary) -> void:
 	if not dialogo in ["","intro","aviso"]:return
 	for campo: String in ["linea","pagina","mostradas"]:
 		if not (datos.get(campo) is int or datos.get(campo) is float) or float(datos[campo])!=floorf(float(datos[campo])):return
-	var tope:=13 if dialogo=="intro" else 16 if dialogo=="aviso" else 0
+	var textos: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ajustes.archivo_dialogos))
+	var tope: int=textos[dialogo].size() if not dialogo.is_empty() else 0
 	if int(datos.linea)<0 or int(datos.linea)>tope or not int(datos.pagina) in [0,1] or int(datos.mostradas)<0 or int(datos.mostradas)>4:return
 	dialogo_actual=dialogo;linea=int(datos.linea);pagina_actual=int(datos.pagina);mostradas=int(datos.mostradas);finalizado=datos.finalizado;colocar_veterano()
 func _exit_tree() -> void:

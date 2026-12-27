@@ -49,9 +49,9 @@ extends Resource
 @export var velocidades_salto_sin_controlador:=Vector2(8.33,10.0)
 ## Velocidad máxima del cambio de pose; amortigua el recorte al soltar Saltar.
 @export_range(.5,6,.1) var respuesta_fase_salto:=2.5
-## Velocidades de referencia para acompasar los pasos al controlador existente.
-@export var velocidad_de_marcha := 5.5
-@export var velocidad_de_carrera := 7.81
+## Velocidades medidas del apoyo de pies a 1x, en m/s; no son la velocidad del controlador.
+@export var velocidad_de_marcha := 1.67
+@export var velocidad_de_carrera := 5.1
 ## Velocidad mínima para abandonar el reposo y duración de la mezcla entre clips.
 @export var umbral_de_marcha := .12
 @export var mezcla := .16

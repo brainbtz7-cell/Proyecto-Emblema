@@ -1,5 +1,8 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Instrucción, marcha y cámara corregidas e integradas al principal:** aspirantes14/16PV; Veterano22PV y d4+1; cuatro explicaciones al terminar el diálogo inicial. Superficie de Kharzun23m. Marcha3m/s elegida por el creador y pasos calibrados; carrera7,81m/s y nado conservados. Cámara sumergida anclada a cintura real, con retorno suave. **231 controles aislados y 86 en el principal, más arranque, correctos**, todos sin ventanas. Partidas y accesos conservados; respaldo `codex/respaldo-instruccion-marcha-3e80fce`. [Guía y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Nuevas guardia/animaciones de ataque pendientes de los clips del creador.
+
+
 **Segunda visión, fundido y modelos recibidos integrados al principal:** mismo acceso «Proyecto Emblema - Jugar»; seis viñetas con avance gradual, cartelas fuera antes del zoom y Antico/El Marcado con animaciones originales ajustadas. Quemadura del Marcado en el pecho, sin la marca provisional del cuello. **408 controles y arranque correctos en el principal**, tras 37 controles gráficos de modelos/encuentro y 55 de visión en la copia aislada. Partidas, proyecto y accesos conservados por SHA-256; respaldo `codex/respaldo-vision-modelos-a833895`. [Cómo probar, capturas y límites](INTEGRACION_SEGUNDA_VISION_Y_MODELOS.md). Las entradas anteriores que dejan este lote pendiente son antecedentes. Sin créditos ni publicación remota.
 
 

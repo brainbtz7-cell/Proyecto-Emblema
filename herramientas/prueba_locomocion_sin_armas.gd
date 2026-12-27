@@ -11,7 +11,7 @@ func verificar(valor: bool,texto: String) -> void:
 	if not valor:fallos += 1
 	print("LOCOMOCION: ",texto," = ",valor)
 func paso(v: float,c := 0.0,direccion := Vector3.ZERO,dt := 1.0/60) -> void:
-	figura.animar(dt,Vector3(0,0,-v),5.5,true,direccion,c)
+	figura.animar(dt,Vector3(0,0,-v),3.0,true,direccion,c)
 	figura._process(dt)
 	for lado: String in ["Derecho","Izquierdo"]:
 		for parte: String in ["Clavicula","Brazo","Antebrazo","Mano"]:
@@ -38,7 +38,7 @@ func correr() -> void:
 		paso(.13 if i%2==0 else .11)
 		estable = estable and figura._clip==figura.perfil.reposo
 	verificar(estable,"oscilaciones minimas no encienden y apagan la marcha")
-	for i in 65:paso(5.5)
+	for i in 65:paso(3.0)
 	verificar(figura._clip==figura.perfil.caminar,"desplazamiento deliberado activa caminar")
 	var antes := figura.animador.current_animation_position/figura.animador.current_animation_length
 	paso(7.81,1.0,Vector3.ZERO,0)
@@ -56,11 +56,11 @@ func correr() -> void:
 		paso(6.0,.21 if i%2==0 else .19)
 		estable = estable and figura._clip==figura.perfil.correr
 	verificar(estable,"carrera no alterna cada cuadro alrededor del umbral anterior")
-	for i in 20:paso(5.5,0.0)
+	for i in 20:paso(3.0,0.0)
 	verificar(figura._clip==figura.perfil.caminar,"soltar carrera vuelve a marcha")
 	verificar(figura._cierres_manos.Derecho<.01 and figura._cierres_manos.Izquierdo<.01,"caminar devuelve las manos libres sin agarre residual")
 	var reloj_antes := figura.animador.current_animation_position
-	paso(5.5)
+	paso(3.0)
 	var avance := fposmod(figura.animador.current_animation_position-reloj_antes,figura.animador.current_animation_length)
 	verificar(avance>.005 and avance<.04,"actualizar el ritmo no reinicia el clip")
 	maximo_giro = 0.0
@@ -74,11 +74,11 @@ func correr() -> void:
 			var indice := figura.esqueleto.find_bone(parte+lado)
 			verificar(figura.esqueleto.get_bone_pose_position(indice).is_equal_approx(figura.esqueleto.get_bone_rest(indice).origin),"longitud de segmentos intacta: "+parte+lado)
 	figura.nadando = true
-	figura.animar(.016,Vector3.ZERO,5.5,false,Vector3.ZERO)
+	figura.animar(.016,Vector3.ZERO,3.0,false,Vector3.ZERO)
 	figura._process(.016)
 	verificar(not figura._reloj_locomocion and figura._clip==figura.perfil.caminar and is_zero_approx(figura._velocidad_clip),"nado conserva su presentacion anterior y su reloj")
 	figura.nadando = false
-	figura.animar(.016,Vector3.ZERO,5.5,true,Vector3.ZERO)
+	figura.animar(.016,Vector3.ZERO,3.0,true,Vector3.ZERO)
 	figura._process(.016)
 	verificar(figura._reloj_locomocion and figura._clip==figura.perfil.reposo,"salir del agua recupera reposo libre")
 	var arma := ArmaDelGuerrero.new()

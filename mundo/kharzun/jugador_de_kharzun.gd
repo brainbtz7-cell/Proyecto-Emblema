@@ -6,6 +6,7 @@ func _ready() -> void:
 	nivel_de_prueba=1
 	super._ready()
 	if modelo.has_method("activar_nado_horizontal"):modelo.activar_nado_horizontal()
+	camara.ancla_visual=modelo
 func datos_del_prologo(datos: Dictionary) -> Dictionary:
 	var adaptados:=datos.duplicate(true)
 	# Los guardados de esta muestra usaban nivel 2 por defecto. El prólogo no da EXP.

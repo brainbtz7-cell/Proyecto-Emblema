@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MEDICION Walking Derecho duracion=1.04999995231628 muestras=72 mediana_apoyo=1.66542875766754
+MEDICION Walking Izquierdo duracion=1.04999995231628 muestras=71 mediana_apoyo=1.67391812801361
+MEDICION Running Derecho duracion=0.64999997615814 muestras=35 mediana_apoyo=5.19898509979248
+MEDICION Running Izquierdo duracion=0.64999997615814 muestras=34 mediana_apoyo=4.997474193573
+CINTURA_NADO (-0.0, 0.194653, -0.983177) ORIGEN (0.0, 0.0, 0.0)
+CINTURA_REPOSO (-0.0, 1.044954, -0.118693)
+MEDICION_PROLOGO_FINAL

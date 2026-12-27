@@ -51,6 +51,22 @@
     {
       "habla": "veterano",
       "texto": "Prepárate bien, {nombre}. Servir a tu pueblo exige más que saber empuñar un arma."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Antes de salir, repasemos cómo luchar. El combate se resuelve por turnos; la Iniciativa determina el orden de las acciones."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Atacar busca herir a tu adversario. Defender refuerza tu protección, pero también ocupa tu acción. Observa qué está preparando el rival antes de decidir."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Antes de golpear, posa el cursor sobre el ataque: verás tu probabilidad de acertar. Hacerlo con una habilidad también te permite consultar su descripción."
+    },
+    {
+      "habla": "veterano",
+      "texto": "Las técnicas de tu estilo llegarán con la experiencia. Hoy empieza por conocer tu ataque y tu defensa. En las pruebas entrarás con la vida completa; si caes, podrás intentarlo de nuevo."
     }
   ],
   "aviso": [

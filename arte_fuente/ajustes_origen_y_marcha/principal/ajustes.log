@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AJUSTES_ORIGEN: PV de instrucción reducidos: aspirante_1 = true
+AJUSTES_ORIGEN: PV de instrucción reducidos: aspirante_2 = true
+AJUSTES_ORIGEN: PV de instrucción reducidos: veterano = true
+AJUSTES_ORIGEN: Veterano usa d4+1 en lugar de d6+1, conservando su precisión = true
+AJUSTES_ORIGEN: superficie cinco metros más alta, misma agua parda = true
+AJUSTES_ORIGEN: tutorial del Veterano después de las trece líneas de la cámara = true
+AJUSTES_ORIGEN: enseña ataque, defensa, probabilidades y descripciones = true
+AJUSTES_ORIGEN: guardado recupera una línea nueva del tutorial = true
+AJUSTES_ORIGEN: guardado anterior sigue recuperando sus líneas originales = true
+AJUSTES_ORIGEN: líneas fuera del diálogo se rechazan = true
+AJUSTES_ORIGEN: marcha natural y velocidad de correr conservada = true
+AJUSTES_ORIGEN: velocidades de nado de superficie y Kharzun conservadas = true
+AJUSTES_ORIGEN: reloj acompasa distancia física: 3.0 = true
+AJUSTES_ORIGEN: clip correcto a velocidad 3.0 = true
+AJUSTES_ORIGEN: reloj acompasa distancia física: 7.80999994277954 = true
+AJUSTES_ORIGEN: clip correcto a velocidad 7.80999994277954 = true
+AJUSTES_ORIGEN: pie apoyado acompasa la distancia real, deslizamiento medio menor al 10 %: 3.0 = true
+AJUSTES_ORIGEN: pie apoyado acompasa la distancia real, deslizamiento medio menor al 10 %: 7.80999994277954 = true
+AJUSTES_ORIGEN: al nadar sigue la cintura real, también en profundidad = true
+AJUSTES_ORIGEN: la órbita lateral conserva el ancla de cintura: 0.0 = true
+AJUSTES_ORIGEN: la órbita lateral conserva el ancla de cintura: 1.5707963267949 = true
+AJUSTES_ORIGEN: la órbita lateral conserva el ancla de cintura: 3.14159265358979 = true
+AJUSTES_ORIGEN: la órbita lateral conserva el ancla de cintura: 4.71238898038469 = true
+AJUSTES_ORIGEN: volver a caminar recupera el ancla sin salto brusco = true
+AJUSTES_ORIGEN: recupera encuadre habitual de pie = true
+AJUSTES_ORIGEN: Kharzun hereda la marcha calibrada = true
+AJUSTES_ORIGEN_FINAL controles=26 fallos=0

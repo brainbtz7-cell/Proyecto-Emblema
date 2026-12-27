@@ -9,6 +9,8 @@ extends Node3D
 @export var objetivo: Node3D
 ## Altura sobre los pies del objetivo a la que apunta la cámara.
 @export var altura_de_mira := 1.0
+## Ancla opcional de la figura: compensa el centro del cuerpo al nadar, sin mover la colisión.
+@export var ancla_visual: Node3D
 
 @export_group("Control")
 @export var sensibilidad_del_raton := 0.002
@@ -146,7 +148,10 @@ func centrar() -> void:
 
 
 func _punto_de_mira() -> Vector3:
-	return objetivo.get_global_transform_interpolated().origin + Vector3.UP * altura_de_mira
+	var mira:=objetivo.get_global_transform_interpolated().origin+Vector3.UP*altura_de_mira
+	if is_instance_valid(ancla_visual) and ancla_visual.has_method("punto_de_mira_nado"):
+		return ancla_visual.punto_de_mira_nado(mira)
+	return mira
 
 
 func _girar(giro: float, inclinacion: float) -> void:

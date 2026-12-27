@@ -1,0 +1,42 @@
+[
+  {
+    "prueba": "arranque",
+    "salida": 0,
+    "marca": "Arranque sin errores"
+  },
+  {
+    "prueba": "ajustes",
+    "salida": 0,
+    "marca": "AJUSTES_ORIGEN_FINAL controles=26 fallos=0"
+  },
+  {
+    "prueba": "locomocion",
+    "salida": 0,
+    "marca": "LOCOMOCION_FINAL: true · 24 controles"
+  },
+  {
+    "prueba": "nado",
+    "salida": 0,
+    "marca": "NADO_KHARZUN_FINAL controles=18 fallos=0"
+  },
+  {
+    "prueba": "prologo_ajustes",
+    "salida": 0,
+    "marca": "AJUSTES_PROLOGO_FINAL controles=31 fallos=0"
+  },
+  {
+    "prueba": "cierre",
+    "salida": 0,
+    "marca": "CIERRE_KHARZUN_FINAL controles=36 fallos=0"
+  },
+  {
+    "prueba": "prologo",
+    "salida": 0,
+    "marca": "PROLOGO_AMPLIADO_FINAL controles=71 fallos=0"
+  },
+  {
+    "prueba": "salto",
+    "salida": 0,
+    "marca": "SALTO_ROCAS_FINAL controles=25 fallos=0"
+  }
+]

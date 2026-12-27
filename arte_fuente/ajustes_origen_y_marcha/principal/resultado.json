@@ -1,0 +1,22 @@
+[
+  {
+    "prueba": "arranque",
+    "salida": 0,
+    "marca": "Arranque sin errores"
+  },
+  {
+    "prueba": "ajustes",
+    "salida": 0,
+    "marca": "AJUSTES_ORIGEN_FINAL controles=26 fallos=0"
+  },
+  {
+    "prueba": "locomocion",
+    "salida": 0,
+    "marca": "LOCOMOCION_FINAL: true · 24 controles"
+  },
+  {
+    "prueba": "cierre",
+    "salida": 0,
+    "marca": "CIERRE_KHARZUN_FINAL controles=36 fallos=0"
+  }
+]
