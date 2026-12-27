@@ -1,5 +1,8 @@
 # Estado del frente Godot
 
+**Instrucción, marcha y cámara corregidas e integradas al principal:** aspirantes14/16PV; Veterano22PV y d4+1; cuatro explicaciones al terminar el diálogo inicial. Superficie de Kharzun23m. Marcha3m/s elegida por el creador y pasos calibrados; carrera7,81m/s y nado conservados. Cámara sumergida anclada a cintura real, con retorno suave. **231 controles aislados y 86 en el principal, más arranque, correctos**, todos sin ventanas. Partidas y accesos conservados; respaldo `codex/respaldo-instruccion-marcha-3e80fce`. [Guía y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Nuevas guardia/animaciones de ataque pendientes de los clips del creador.
+
+
 **Ajustes del prólogo preparados y comprobados en copia aislada:** aspirantes 14/16 PV, Veterano22 PV y d4+1, introducción a combate tras los diálogos iniciales, superficie a23m. Marcha natural3m/s elegida por el creador; carrera/nado conservados, pasos calibrados con el apoyo medido. Cámara de nado sigue la cintura real y vuelve suavemente a pie. **231 controles y arranque sin ventanas correctos**. [Cambios, pruebas y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Pendiente trasladar cuando se cierre la partida principal; guardia/ataques esperan los nuevos clips del creador.
 
 

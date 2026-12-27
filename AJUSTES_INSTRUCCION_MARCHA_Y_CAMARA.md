@@ -1,5 +1,7 @@
 # Instrucción, marcha y cámara del prólogo
 
+**Estado vigente: integrado al principal.** Mismo acceso «Proyecto Emblema - Jugar». Arranque y86 controles en esa carpeta, además de231 en la copia aislada. Partidas, respaldos y accesos intactos por SHA-256. Base anterior3e80fce conservada en `codex/respaldo-instruccion-marcha-3e80fce`. Las referencias posteriores al traslado pendiente describen la preparación previa.
+
 Revisión solicitada por el creador y preparada en la copia aislada. El principal sigue disponible mientras se verifica el lote; esperar a que esté cerrado para trasladarlo.
 
 ## Cambios
