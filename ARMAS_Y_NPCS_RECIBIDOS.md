@@ -1,6 +1,6 @@
 # Guardias, ataques y personajes recibidos · 27/12/2026
 
-Preparado y verificado en la copia aislada. Paquete listo para traslado protegido al juego principal.
+Integrado al juego principal después de la revisión aislada y los controles finales.
 
 - Nueve estilos de armas: guardias derivadas de los clips recibidos; cortes, estocadas, disparo y gesto de cetro conservan sus agarres y un solo impacto mecánico. La lanza y el tridente combinan el paso del clip con su estocada existente.
 - Giro de pelvis y torso acotado, mirada al frente, recuperación de cortes pesados en dos fases. Las armas siguen ocultas en exploración.
@@ -23,3 +23,7 @@ Registros y capturas de la revisión: Codex/Revisiones/ArmasYAssets. Se usan per
 Controles aislados finalizados: 72 de equipo, 143 de presentación de clases, 34 de Veterano/Forjador, 50 de Antico/Marcado, 21 de hacha, 13 de látigo, 24 de locomoción y 107 de accesos/interiores. Revisión gráfica: 36 controles de armas, 10 de NPC y 15 en Kharzun con diálogo, forja y combate normal hasta victoria. Conversor de NPC comprobado con salida temporal.
 
 [Galería local](C:/Users/Emi/Desktop/Emblema/Codex/Entregas/Armas_y_NPC/index.html) · Los valores visuales permanecen editables.
+
+## Integración al principal
+
+307 controles y arranque correctos sin ventanas, con perfiles temporales. Partidas, acceso directo, lanzador y project.godot conservados por SHA-256. Respaldo: `codex/respaldo-armas-npcs-25e99fe`. Se prueba desde el mismo acceso. Para encontrar los NPC nuevos, recorrer el prólogo de Kharzun en una partida nueva; no se reinicia el progreso existente.

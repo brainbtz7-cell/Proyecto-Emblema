@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+**Guardias, ataques y NPC incorporados al principal:** nueve estilos de armas adaptados a los clips disponibles, recuperación suave de cortes pesados, separación visual de cuerpos y encuadre por encima del HUD. Veterano y Forjador recibidos conectados a Kharzun; el Veterano usa su conversación y un ataque adaptado. **464 controles aislados, 307 principales y arranque correctos; 61 controles gráficos**, incluidos diálogo, forja y duelo normal hasta victoria. Mismo acceso «Proyecto Emblema - Jugar», partidas y accesos conservados por SHA-256, respaldo `codex/respaldo-armas-npcs-25e99fe`. [Detalles y galería](ARMAS_Y_NPCS_RECIBIDOS.md).
+
+**Escenario: decisión vigente del creador.** Se canceló la reducción de casas, árboles y pastos; el creador se encargará de sus polígonos. El lote fue detenido y sus cambios retirados. Los estáticos rechazados quedaron fuera del proyecto; no reanudar ni integrar esos resultados. Se conservan los recursos y recorridos anteriores de Junco y Albor.
+
 **Armas y NPC recibidos · revisión aislada en cierre:** guardias y ataques de los nueve estilos restantes adaptados a los clips disponibles, separación visual de cuerpos y encuadre sobre el HUD; Veterano y Forjador recibidos conectados a sus puestos. La exploración mantiene el equipo oculto. Se están cerrando los controles y el paquete de traslado. [Alcance](ARMAS_Y_NPCS_RECIBIDOS.md).
 
 **Decisión vigente sobre escenario:** el creador rechazó la reducción de casas, árboles y pastos y se encargará de sus polígonos. Lote detenido; cambios del escenario retirados y recursos estáticos archivados fuera del proyecto. No reanudar esa optimización ni integrar sus resultados. Conservar las fachadas, vegetación y terreno anteriores hasta recibir reemplazos del creador.

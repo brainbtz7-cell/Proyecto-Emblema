@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+**Guardias, ataques y NPC incorporados al principal:** nueve estilos de armas adaptados a los clips disponibles, recuperación suave de cortes pesados, separación visual de cuerpos y encuadre por encima del HUD. Veterano y Forjador recibidos conectados a Kharzun; el Veterano usa su conversación y un ataque adaptado. **464 controles aislados, 307 principales y arranque correctos; 61 controles gráficos**, incluidos diálogo, forja y duelo normal hasta victoria. Mismo acceso «Proyecto Emblema - Jugar», partidas y accesos conservados por SHA-256, respaldo `codex/respaldo-armas-npcs-25e99fe`. [Detalles y galería](ARMAS_Y_NPCS_RECIBIDOS.md).
+
+**Escenario: decisión vigente del creador.** Se canceló la reducción de casas, árboles y pastos; el creador se encargará de sus polígonos. El lote fue detenido y sus cambios retirados. Los estáticos rechazados quedaron fuera del proyecto; no reanudar ni integrar esos resultados. Se conservan los recursos y recorridos anteriores de Junco y Albor.
+
 ## 27/12/2026 · Armas y NPC recibidos; escenario retirado
 
 Preparación en copia aislada: ver [ARMAS_Y_NPCS_RECIBIDOS.md](ARMAS_Y_NPCS_RECIBIDOS.md). El usuario se encargará de reducir los polígonos del escenario. El lote de estáticos fue cancelado y sus cambios se retiraron; no reanudar ni incorporar esas copias. Armas, Veterano y Forjador continúan hacia su verificación e integración.
