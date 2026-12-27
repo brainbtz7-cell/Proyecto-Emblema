@@ -1,5 +1,7 @@
 # Segunda visión de Kharzun · seis viñetas aprobadas
 
+> **Revisión gráfica posterior completada:** se corrigió la superposición de cartelas al cerrar, conservando la duración total. [Capturas, controles y estado de integración](SEGUNDA_VISION_REVISION_VISUAL.md). Las referencias inferiores a revisión pendiente describen el estado anterior.
+
 Implementada solo en la copia aislada. El creador aprobó este orden y estos diálogos expresamente. La propuesta histórica de cinco paneles queda sustituida para la segunda visión; la primera visión y el despertar conservan sus datos.
 
 ## Cómo probar

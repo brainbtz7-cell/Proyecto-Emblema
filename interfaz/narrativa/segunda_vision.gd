@@ -37,7 +37,9 @@ func avanzar_tiempo(delta: float) -> void:
 		"cierre":
 			pagina.avanzar.disabled=true
 			var p:=clampf(tiempo/duracion_cierre,0,1)
-			pagina.expansion=smoothstep(0,.6,p);pagina.modulate.a=1-smoothstep(.6,1,p)
+			# Las palabras se retiran antes de que el coliseo cubra sus antiguos paneles.
+			pagina.opacidad_dialogos=1-smoothstep(0,.18,p)
+			pagina.expansion=smoothstep(.18,.72,p);pagina.modulate.a=1-smoothstep(.72,1,p)
 			pagina.actualizar_ui();pagina.queue_redraw()
 			if p>=1:_confirmar()
 
