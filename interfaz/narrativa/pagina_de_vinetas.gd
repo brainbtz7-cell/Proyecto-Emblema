@@ -82,7 +82,9 @@ func revelar(indice: int) -> void:
 	mostradas+=1;actualizar_ui();queue_redraw()
 func avanzar_tiempo(delta: float) -> void:
 	var completa_antes:=todas_aparecieron()
-	for i in mostradas:_progresos[i]=minf(1,_progresos[i]+maxf(0,delta)/duracion_aparicion)
+	for i in mostradas:
+		var duracion:=maxf(.1,float(datos.paneles[i].get("duracion_aparicion",duracion_aparicion)))
+		_progresos[i]=minf(1,_progresos[i]+maxf(0,delta)/duracion)
 	if completa_antes:_tiempo_borde+=maxf(0,delta)
 	actualizar_ui();queue_redraw()
 func todas_aparecieron() -> bool:

@@ -1,0 +1,54 @@
+{
+  "controles": 217,
+  "pruebas": {
+    "segunda_vision.log": {
+      "controles": 64,
+      "fallos": 0
+    },
+    "vinetas.log": {
+      "controles": 51,
+      "fallos": 0
+    },
+    "bordes.log": {
+      "controles": 71,
+      "fallos": 0
+    },
+    "antico.log": {
+      "controles": 31,
+      "fallos": 0
+    }
+  },
+  "arranque_sin_errores": true,
+  "revision_grafica_nueva": false,
+  "headless": true,
+  "mundo_completo_cargado": false,
+  "principal_identico_por_sha256": true,
+  "otras_paginas_identicas": true,
+  "fuentes": [
+    {
+      "archivo": "interfaz/narrativa/arte_vinetas/coliseo_regreso.png",
+      "sha256": "e6f9be4ff361feb9893ee709dd33e460e7c47afa07fec57e26863166d7324801"
+    },
+    {
+      "archivo": "interfaz/narrativa/arte_vinetas/cueva_general.png",
+      "sha256": "bec8c3225ff7af2ab7b3d675eb26ffa5fc526f10f548b2c4d8cf8c446aa9f048"
+    },
+    {
+      "archivo": "interfaz/narrativa/arte_vinetas/presencia_ojos_rojos.png",
+      "sha256": "b781e07d96dd868e896350a9d4b14dc24e5cbbed33a5cfa98558be6fb271cedd"
+    },
+    {
+      "archivo": "interfaz/narrativa/arte_vinetas/rostro_inquieto.png",
+      "sha256": "87eba02e96427ffed21a65611cb66e3a8595c805bdd00e00d2833891386b6aba"
+    },
+    {
+      "archivo": "interfaz/narrativa/arte_vinetas/cueva_interior.png",
+      "sha256": "bf5cbdf7cdeba25e0ec529acfc069e7c317566abbf89951197c84fdfd98a492d"
+    },
+    {
+      "archivo": "interfaz/narrativa/arte_vinetas/coliseo_regreso.png",
+      "sha256": "e6f9be4ff361feb9893ee709dd33e460e7c47afa07fec57e26863166d7324801"
+    }
+  ],
+  "galeria": "C:\\Users\\Emi\\Desktop\\Emblema\\Codex\\Entregas\\Segunda_Vision_Kharzun_v2\\index.html"
+}

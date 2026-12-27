@@ -1,5 +1,7 @@
 # Segunda visión: propuesta de orden para revisar
 
+> **Actualización:** el creador aprobó el guion de seis viñetas y se implementó en la copia aislada. [Estado, tiempos, recursos y comprobaciones](SEGUNDA_VISION_APROBADA.md). Este documento conserva la propuesta original como antecedente; las frases que la dejan pendiente describen el estado anterior.
+
 **Propuesta, todavía sin implementar.** La segunda visión jugable conserva su versión actual hasta que el creador revise esta secuencia y sus textos.
 
 El Maestro v66, §9.2, fija una segunda visión de La Voz con el mensaje «no temer», después de la prueba del coliseo y antes de la misión falsa de Antico. La Voz conoce lo que el protagonista todavía ignora, dice la verdad y orienta sin explicar su naturaleza completa. Su propósito incluye restaurar la verdad y el perdón; aquí su intervención debe sentirse serena, personal y protectora.

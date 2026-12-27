@@ -71,7 +71,8 @@ func correr() -> void:
 	var segunda:=load("res://interfaz/narrativa/segunda_vision.gd").new() as Control
 	segunda.confirmar_cierre=func() -> bool:return true
 	root.add_child(segunda);segunda.set_process(false)
-	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==5,"visión posterior al coliseo conservada aparte")
-	for i in 5:segunda.avanzar_tiempo(2);segunda._avanzar()
+	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==6,"visión posterior al coliseo conservada aparte")
+	segunda.avanzar_tiempo(segunda.silencio_inicial)
+	for i in segunda.pagina.datos.paneles.size():segunda.avanzar_tiempo(2);segunda._avanzar()
 	segunda.avanzar_tiempo(segunda.duracion_cierre);verificar(segunda._terminada,"segunda visión conserva su confirmación")
 	segunda.free();print("VINETAS_FINAL controles=",controles," fallos=",fallos);quit(fallos)
