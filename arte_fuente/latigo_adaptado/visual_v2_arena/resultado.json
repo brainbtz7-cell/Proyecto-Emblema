@@ -1,0 +1,57 @@
+{
+	"capturas": [
+		"guardia_0.png",
+		"carga_0.png",
+		"contacto_0.png",
+		"remate_0.png",
+		"regreso_0.png",
+		"guardia_1.png",
+		"carga_1.png",
+		"contacto_1.png",
+		"remate_1.png",
+		"regreso_1.png",
+		"guardia_2.png",
+		"carga_2.png",
+		"contacto_2.png",
+		"remate_2.png",
+		"regreso_2.png",
+		"arena_guardia.png",
+		"carga_arena.png",
+		"contacto_arena.png",
+		"remate_arena.png",
+		"arena_recuperacion.png"
+	],
+	"controles": 33,
+	"desvio_longitud": 0.000000680983066603247,
+	"errores_agarre": 0,
+	"fallos": 0,
+	"frames": 90,
+	"minimo_torso": 0.0409982454776764,
+	"observaciones": [
+		{
+			"cuadros": 9,
+			"secuencia": "guardia_0"
+		},
+		{
+			"cuadros": 26,
+			"secuencia": "reposo_0"
+		},
+		{
+			"cuadros": 34,
+			"secuencia": "guardia_1"
+		},
+		{
+			"cuadros": 52,
+			"secuencia": "reposo_1"
+		},
+		{
+			"cuadros": 61,
+			"secuencia": "guardia_2"
+		},
+		{
+			"cuadros": 78,
+			"secuencia": "reposo_2"
+		}
+	],
+	"revision_grafica": true
+}

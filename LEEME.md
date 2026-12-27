@@ -1,5 +1,8 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Látigo adaptado y verificado en copia aislada:** corte lateral con cadera contenida, guardia estable, izquierda libre y mango ligado a la palma. Correa fuera del torso animado y con longitud conservada; encuadre específico por encima del HUD. **433 controles y arranque, más52 gráficos, correctos**; duelo real hasta victoria/regreso. [Guía y capturas](LATIGO_CORTE_Y_GUARDIA.md). Preparado para traslado al principal con respaldo; sin cambiar reglas o daños.
+
+
 **Revisión visual autorizada de marcha/nado y clips del látigo completada en copia aislada:**98 controles gráficos correctos; cámara real de Kharzun con tres vistas de marcha y cuatro de nado, cuerpo dentro del encuadre y regreso al apoyo. No hicieron falta ajustes adicionales del movimiento. `Charged_Slash` es la mejor base de latigazo lateral; el tramo estable de `Axe_Breathe_and_Look_Around` sirve como base de guardia. Ensayo de mango en mano derecha y mano izquierda libre; **pendientes limitar el giro y apartar la correa del torso antes de integrar**. [Secuencias, alcance y límites](REVISION_MARCHA_NADO_Y_LATIGO.md). Principal `da12678` conservado, sin cambios funcionales o publicación remota.
 
 

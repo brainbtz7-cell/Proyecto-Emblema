@@ -9,6 +9,9 @@ extends Node
 @export var tiempo_regreso := .22
 
 func atacar(arma: ArmaDelGuerrero,actor: Node3D,rival: Node3D,dano: int,gestos: GestosDeCombate) -> void:
+	if actor.has_method("puede_animar_latigo") and actor.puede_animar_latigo():
+		await actor.ejecutar_latigazo(arma,rival,func() -> void:gestos.impacto_del_arma(actor,rival,dano))
+		return
 	var origen := actor.position
 	var contacto := GestosDeCombate.posicion_de_contacto(actor,rival,arma.alcance())
 	var recorrido := origen.distance_to(contacto)

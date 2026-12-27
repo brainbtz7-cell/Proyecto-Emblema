@@ -125,3 +125,18 @@ extends Resource
 @export var regreso := .28
 ## Movimiento discreto de la cadena añadida a la cola del modelo.
 @export var amplitud_cola := .035
+
+@export_group("Latigo")
+## Fuentes recibidas: las copias derivadas no alteran los cortes del Guerrero.
+@export var corte_base_latigo: StringName=&"Charged_Slash"
+@export var guardia_base_latigo: StringName=&"Axe_Breathe_and_Look_Around"
+## Fracciones del corte lateral original y momento estable de respiración, en segundos.
+@export var recorte_latigazo:=Vector2(.12,.78)
+@export var instante_guardia_latigo:=1.5
+@export var periodo_guardia_latigo:=3.2
+@export_range(10,45,1) var giro_maximo_latigo:=25.0
+@export_range(.1,1,.05) var peso_torso_latigo:=.40
+@export_range(.6,1.8,.05) var duracion_latigazo:=1.05
+@export_range(.4,.8,.01) var contacto_latigazo:=.60
+## Envolvente del torso real para apartar la correa, sin colisiones jugables.
+@export_range(.25,.5,.01) var radio_torso_latigo:=.38

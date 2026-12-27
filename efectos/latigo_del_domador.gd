@@ -25,6 +25,7 @@ var _pisos := PackedFloat32Array()
 var _figura: Node3D
 var _ultima_ancla := Vector3.ZERO
 var _fase := 0.0
+var _volumen_torso: Dictionary = {}
 var _correa_continua: MeshInstance3D
 
 func _ready() -> void:
@@ -70,10 +71,11 @@ func _curva_de_salida(origen: Vector3) -> PackedVector3Array:
 	var adelante := -_figura.global_basis.z.normalized() if is_instance_valid(_figura) else -global_basis.z.normalized()
 	var tangente := global_basis.y.normalized()
 	var exterior := _figura.global_basis.x.normalized() if is_instance_valid(_figura) else global_basis.x.normalized()
+	if not _volumen_torso.is_empty():exterior=origen-_eje_cercano(origen)
 	exterior = exterior.slide(tangente).normalized()
 	if exterior.length_squared()<.01:exterior = Vector3.FORWARD.slide(tangente).normalized()
 	var objetivo := adelante.slide(tangente).normalized()
-	if objetivo.length_squared()>.01:exterior = exterior.slerp(objetivo,tension).normalized()
+	if objetivo.length_squared()>.01 and _volumen_torso.is_empty():exterior = exterior.slerp(objetivo,tension).normalized()
 	var paso := deg_to_rad(angulo_de_curva)*(1.0-tension*.5)/tramos_de_curva
 	var radio := (longitud/segmentos.size())/(2.0*sin(paso*.5))
 	for i in tramos_de_curva+1:
@@ -88,6 +90,7 @@ func _material(color: Color) -> StandardMaterial3D:
 	return material
 
 func reiniciar() -> void:
+	_actualizar_volumen()
 	var origen := to_global(anclaje)
 	var piso := _figura.global_position.y if is_instance_valid(_figura) else origen.y-longitud
 	var lateral := _figura.global_basis.x.normalized() if is_instance_valid(_figura) else Vector3.RIGHT
@@ -114,6 +117,7 @@ func reiniciar() -> void:
 
 func _process(delta: float) -> void:
 	if segmentos.is_empty() or not is_visible_in_tree():return
+	_actualizar_volumen()
 	var origen := to_global(anclaje)
 	if puntos.size()!=segmentos.size()+1 or origen.distance_to(_ultima_ancla)>2.0:reiniciar()
 	_ultima_ancla = origen
@@ -161,8 +165,11 @@ func _integrar(delta: float,origen: Vector3) -> void:
 			else:
 				puntos[i] += correccion*.5
 				puntos[i+1] -= correccion*.5
+		if not _volumen_torso.is_empty():
+			for i in range(tramos_de_curva,segmentos.size()):_separar_tramo(i)
 		for i in range(tramos_de_curva+1,puntos.size()):
 			puntos[i].y = maxf(puntos[i].y,_pisos[i])
+			if not _volumen_torso.is_empty():puntos[i]=_fuera_del_torso(puntos[i])
 			if is_instance_valid(_figura) and i>1:
 				var relativo := puntos[i]-_figura.global_position
 				if relativo.y>.12 and relativo.y<1.5:
@@ -172,6 +179,7 @@ func _integrar(delta: float,origen: Vector3) -> void:
 	for i in curva.size():
 		puntos[i] = curva[i]
 		_anteriores[i] = curva[i]
+	if not _volumen_torso.is_empty():_reproyectar_longitud(curva.size(),largo)
 
 func _punto(t: float) -> Vector3:
 	if puntos.is_empty():return anclaje
@@ -202,6 +210,7 @@ func _dibujar_tubo() -> void:
 		var entrada := (b-antes)*.5 if indice>0 else Vector3.UP*a.distance_to(b)
 		var salida := (despues-a)*.5
 		var centro := a*(2*f*f*f-3*f*f+1)+entrada*(f*f*f-2*f*f+f)+b*(-2*f*f*f+3*f*f)+salida*(f*f*f-f*f)
+		if not _volumen_torso.is_empty() and i>0:centro=to_local(_fuera_del_torso(to_global(centro)))
 		centros.append(centro)
 	var vertices := PackedVector3Array()
 	var normales := PackedVector3Array()
@@ -228,3 +237,50 @@ func _dibujar_tubo() -> void:
 	var malla := ArrayMesh.new()
 	malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,datos)
 	_correa_continua.mesh = malla
+
+func _actualizar_volumen() -> void:
+	_volumen_torso=_figura.volumen_torso_para_latigo() if is_instance_valid(_figura) and _figura.has_method("volumen_torso_para_latigo") else {}
+func _eje_cercano(p: Vector3) -> Vector3:
+	var a: Vector3=_volumen_torso.a;var b: Vector3=_volumen_torso.b
+	var ab:=b-a
+	return a+ab*clampf((p-a).dot(ab)/maxf(.00001,ab.length_squared()),0,1)
+func _fuera_del_torso(p: Vector3) -> Vector3:
+	if _volumen_torso.is_empty():return p
+	var eje:=_eje_cercano(p);var diferencia:=p-eje
+	var radio: float=_volumen_torso.radio+.026
+	if diferencia.length_squared()>=radio*radio:return p
+	var normal:=diferencia.normalized() if diferencia.length_squared()>.000001 else _figura.global_basis.x.normalized()
+	return eje+normal*radio
+func _separar_tramo(i: int) -> void:
+	# Protege también el espacio entre partículas: dos extremos exteriores pueden cortar el pecho.
+	for t: float in [.25,.5,.75]:
+		var punto:=puntos[i].lerp(puntos[i+1],t)
+		var correccion:=_fuera_del_torso(punto)-punto
+		if correccion.length_squared()<.00000001:continue
+		if i<=tramos_de_curva:puntos[i+1]+=correccion/maxf(.25,t)
+		else:
+			puntos[i]+=correccion*(1-t)
+			puntos[i+1]+=correccion*t
+
+func _posicion_segura(p: Vector3,piso: float) -> bool:
+	return p.y>=piso-.00001 and p.distance_squared_to(_fuera_del_torso(p))<.000000001
+func _reproyectar_longitud(inicio: int,largo: float) -> void:
+	# La exclusión del torso no puede estirar la correa: cada tramo vuelve a su esfera de longitud.
+	for i in range(inicio,puntos.size()):
+		var previo:=puntos[i-1];var anterior:=puntos[i]
+		var direccion:=previo.direction_to(anterior)
+		if direccion.is_zero_approx():direccion=Vector3.DOWN
+		var destino:=previo+direccion*largo
+		if not _posicion_segura(destino,_pisos[i]):
+			var normal:=(previo-_eje_cercano(previo)).normalized()
+			var salida:=(normal+Vector3.UP*.35).normalized()
+			if not _posicion_segura(previo+salida*largo,_pisos[i]):salida=Vector3.UP
+			var bajo:=0.0;var alto:=1.0
+			for j in 16:
+				var medio:=(bajo+alto)*.5
+				var candidato:=previo+direccion.slerp(salida,medio).normalized()*largo
+				if _posicion_segura(candidato,_pisos[i]):alto=medio
+				else:bajo=medio
+			destino=previo+direccion.slerp(salida,alto).normalized()*largo
+		puntos[i]=destino
+		_anteriores[i]+=(destino-anterior)*.8

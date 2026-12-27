@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LATIGO_ADAPTADO: clips derivados propios disponibles = true
+LATIGO_ADAPTADO: guardia continua sin vuelta de cabeza completa = true
+LATIGO_ADAPTADO: superficie completa de correa fuera del torso; minimo=0.03278827190399 = true
+LATIGO_ADAPTADO: correa conserva longitud durante cambios de fase; diferencia=0.00000031590462 = true
+LATIGO_ADAPTADO: mango sigue centro de la palma derecha; error=0.0 = true
+LATIGO_ADAPTADO: pelvis no supera el giro limitado; max=19.7319742574181 = true
+LATIGO_ADAPTADO: mano derecha cerrada, izquierda libre = true
+LATIGO_ADAPTADO: contrato de centro de palma, sin sujetar con la izquierda: Derecho = true
+LATIGO_ADAPTADO: contrato de centro de palma, sin sujetar con la izquierda: Izquierdo = true
+LATIGO_ADAPTADO: fuente de Guerrero conserva su duración = true
+LATIGO_ADAPTADO: un solo contacto y recuperación de posición = true
+LATIGO_ADAPTADO: vuelve a guardia sin bloquear locomoción o reloj = true
+LATIGO_ADAPTADO: protección específica se desactiva fuera del látigo de arena = true
+LATIGO_ADAPTADO_FINAL controles=13 fallos=0
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

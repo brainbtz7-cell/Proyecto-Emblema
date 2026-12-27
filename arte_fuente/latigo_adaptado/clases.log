@@ -1,0 +1,144 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PRESENTACION: arma y ficha coherentes: especialista = true
+PRESENTACION: guardado conserva clase/estilo/arma: especialista = true
+PRESENTACION: rechaza arma ajena: especialista = true
+PRESENTACION: arma y ficha coherentes: barbaro = true
+PRESENTACION: guardado conserva clase/estilo/arma: barbaro = true
+PRESENTACION: rechaza arma ajena: barbaro = true
+PRESENTACION: arma y ficha coherentes: muro = true
+PRESENTACION: guardado conserva clase/estilo/arma: muro = true
+PRESENTACION: rechaza arma ajena: muro = true
+PRESENTACION: arma y ficha coherentes: asedio = true
+PRESENTACION: guardado conserva clase/estilo/arma: asedio = true
+PRESENTACION: rechaza arma ajena: asedio = true
+PRESENTACION: arma y ficha coherentes: duelista = true
+PRESENTACION: guardado conserva clase/estilo/arma: duelista = true
+PRESENTACION: rechaza arma ajena: duelista = true
+PRESENTACION: arma y ficha coherentes: asesino = true
+PRESENTACION: guardado conserva clase/estilo/arma: asesino = true
+PRESENTACION: rechaza arma ajena: asesino = true
+PRESENTACION: arma y ficha coherentes: domador = true
+PRESENTACION: guardado conserva clase/estilo/arma: domador = true
+PRESENTACION: rechaza arma ajena: domador = true
+PRESENTACION: arma y ficha coherentes: cazador = true
+PRESENTACION: guardado conserva clase/estilo/arma: cazador = true
+PRESENTACION: rechaza arma ajena: cazador = true
+PRESENTACION: no equipa un estilo sin aprender = true
+PRESENTACION: no equipa sin confirmar técnica = true
+PRESENTACION: cambio aprendido conserva clase = true
+PRESENTACION: agarres durante carrera girada: war_spear = true
+PRESENTACION: palmas sobre el objeto físico en carrera: war_spear error=0.00000105630215 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: war_spear = true
+PRESENTACION: reequipar en marcha conserva el montaje: war_spear = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: war_spear = true
+PRESENTACION: recupera reposo bajo tras aterrizar: war_spear = true
+PRESENTACION: objeto físico sigue en la palma al parar: war_spear error=0.00000022152169 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: war_spear extensión=1.07092167704297 = true
+PRESENTACION: agarres durante carrera girada: greatsword = true
+PRESENTACION: palmas sobre el objeto físico en carrera: greatsword error=0.00000109984421 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: greatsword = true
+PRESENTACION: reequipar en marcha conserva el montaje: greatsword = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: greatsword = true
+PRESENTACION: recupera reposo bajo tras aterrizar: greatsword = true
+PRESENTACION: objeto físico sigue en la palma al parar: greatsword error=0.00000030255228 = true
+PRESENTACION: hombro baja respecto de la pose T: greatsword/Derecho = true
+PRESENTACION: codo y mano bajos en reposo: greatsword/Derecho = true
+PRESENTACION: palma dentro del mango y bajo la guarda: greatsword/Derecho = true
+PRESENTACION: hombro baja respecto de la pose T: greatsword/Izquierdo = true
+PRESENTACION: codo y mano bajos en reposo: greatsword/Izquierdo = true
+PRESENTACION: palma dentro del mango y bajo la guarda: greatsword/Izquierdo = true
+PRESENTACION: manos opuestas alrededor del mango pesado: greatsword = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: greatsword extensión=1.07098320980475 = true
+PRESENTACION: agarres durante carrera girada: mace_shield = true
+PRESENTACION: palmas sobre el objeto físico en carrera: mace_shield error=0.00000157530008 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: mace_shield = true
+PRESENTACION: escudo vertical durante la marcha: mace_shield = true
+PRESENTACION: reequipar en marcha conserva el montaje: mace_shield = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: mace_shield = true
+PRESENTACION: recupera reposo bajo tras aterrizar: mace_shield = true
+PRESENTACION: objeto físico sigue en la palma al parar: mace_shield error=0.00000038165595 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: mace_shield extensión=1.07092151224663 = true
+PRESENTACION: agarres durante carrera girada: scepter_shield = true
+PRESENTACION: palmas sobre el objeto físico en carrera: scepter_shield error=0.00000097257907 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: scepter_shield = true
+PRESENTACION: escudo vertical durante la marcha: scepter_shield = true
+PRESENTACION: reequipar en marcha conserva el montaje: scepter_shield = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: scepter_shield = true
+PRESENTACION: recupera reposo bajo tras aterrizar: scepter_shield = true
+PRESENTACION: objeto físico sigue en la palma al parar: scepter_shield error=0.00000047145164 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: scepter_shield extensión=1.07092179747711 = true
+PRESENTACION: agarres durante carrera girada: shortsword_dagger = true
+PRESENTACION: palmas sobre el objeto físico en carrera: shortsword_dagger error=0.00000085197644 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: shortsword_dagger = true
+PRESENTACION: reequipar en marcha conserva el montaje: shortsword_dagger = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: shortsword_dagger = true
+PRESENTACION: recupera reposo bajo tras aterrizar: shortsword_dagger = true
+PRESENTACION: objeto físico sigue en la palma al parar: shortsword_dagger error=0.00000038165595 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: shortsword_dagger extensión=1.07092181071644 = true
+PRESENTACION: agarres durante carrera girada: dual_daggers = true
+PRESENTACION: palmas sobre el objeto físico en carrera: dual_daggers error=0.00000076982923 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: dual_daggers = true
+PRESENTACION: reequipar en marcha conserva el montaje: dual_daggers = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: dual_daggers = true
+PRESENTACION: recupera reposo bajo tras aterrizar: dual_daggers = true
+PRESENTACION: objeto físico sigue en la palma al parar: dual_daggers error=0.00000047915978 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: dual_daggers extensión=1.07092181071644 = true
+PRESENTACION: agarres durante carrera girada: whip = true
+PRESENTACION: palmas sobre el objeto físico en carrera: whip error=0.00000072817755 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: whip = true
+PRESENTACION: reequipar en marcha conserva el montaje: whip = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: whip = true
+PRESENTACION: recupera reposo bajo tras aterrizar: whip = true
+PRESENTACION: objeto físico sigue en la palma al parar: whip error=0.00000031680304 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: whip extensión=1.07092156984832 = true
+PRESENTACION: agarres durante carrera girada: bow = true
+PRESENTACION: palmas sobre el objeto físico en carrera: bow error=0.00000108277209 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: bow = true
+PRESENTACION: arco vertical durante la marcha = true
+PRESENTACION: reequipar en marcha conserva el montaje: bow = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: bow = true
+PRESENTACION: recupera reposo bajo tras aterrizar: bow = true
+PRESENTACION: objeto físico sigue en la palma al parar: bow error=0.00000094818699 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: bow extensión=1.07092143617469 = true
+PRESENTACION: agarres durante carrera girada: trident = true
+PRESENTACION: palmas sobre el objeto físico en carrera: trident error=0.00000086169433 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: trident = true
+PRESENTACION: reequipar en marcha conserva el montaje: trident = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: trident = true
+PRESENTACION: recupera reposo bajo tras aterrizar: trident = true
+PRESENTACION: objeto físico sigue en la palma al parar: trident error=0.00000062460578 = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: trident extensión=1.07092131574056 = true
+PRESENTACION: agarres durante carrera girada: war_axe = true
+PRESENTACION: palmas sobre el objeto físico en carrera: war_axe error=0.00000100855652 = true
+PRESENTACION: brazos sin alargamiento excesivo durante carrera: war_axe = true
+PRESENTACION: reequipar en marcha conserva el montaje: war_axe = true
+PRESENTACION: salto recibido con brazos libres y arma oculta: war_axe = true
+PRESENTACION: recupera reposo bajo tras aterrizar: war_axe = true
+PRESENTACION: objeto físico sigue en la palma al parar: war_axe error=0.00000067976083 = true
+PRESENTACION: hombro baja respecto de la pose T: war_axe/Derecho = true
+PRESENTACION: codo y mano bajos en reposo: war_axe/Derecho = true
+PRESENTACION: palma dentro del mango y bajo la guarda: war_axe/Derecho = true
+PRESENTACION: hombro baja respecto de la pose T: war_axe/Izquierdo = true
+PRESENTACION: codo y mano bajos en reposo: war_axe/Izquierdo = true
+PRESENTACION: palma dentro del mango y bajo la guarda: war_axe/Izquierdo = true
+PRESENTACION: manos opuestas alrededor del mango pesado: war_axe = true
+PRESENTACION: poses procedurales dentro del alcance anatómico: war_axe extensión=1.07092144941426 = true
+PRESENTACION: un solo impacto de la acción: shortsword_dagger = true
+PRESENTACION: contacto dentro del alcance visual: shortsword_dagger distancia=0.71999973058701 = true
+PRESENTACION: regresa a su puesto: shortsword_dagger = true
+PRESENTACION: palmas acopladas tras acción: shortsword_dagger = true
+PRESENTACION: objeto acoplado tras acción: shortsword_dagger = true
+PRESENTACION: un solo impacto de la acción: dual_daggers = true
+PRESENTACION: contacto dentro del alcance visual: dual_daggers distancia=0.48000013828278 = true
+PRESENTACION: regresa a su puesto: dual_daggers = true
+PRESENTACION: palmas acopladas tras acción: dual_daggers = true
+PRESENTACION: objeto acoplado tras acción: dual_daggers = true
+PRESENTACION: un solo impacto de la acción: whip = true
+PRESENTACION: contacto dentro del alcance visual: whip distancia=1.90000021457672 = true
+PRESENTACION: regresa a su puesto: whip = true
+PRESENTACION: palmas acopladas tras acción: whip = true
+PRESENTACION: objeto acoplado tras acción: whip = true
+PRESENTACION: conserva su puesto si ya está al alcance = true
+PRESENTACION: calcula contacto con un rival en otra jerarquía = true
+PRESENTACION_FINAL: 141 controles; 0 fallos

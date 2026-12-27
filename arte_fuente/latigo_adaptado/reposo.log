@@ -1,0 +1,103 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REPOSO_LATIGO: brazos bajos desde la primera pose: whip = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: whip Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: whip Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: whip = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: whip = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: whip = true
+REPOSO_LATIGO: palmas mantienen el agarre: whip = true
+MEDIDA whip { "angulo_marcha": (11.94953, 34.74554), "agarre": 0.00000077714947, "reposo_derecho": 9.86590089757077, "reposo_izquierdo": 23.7484943196008 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: war_spear = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: war_spear Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: war_spear Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: war_spear = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: war_spear = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: war_spear = true
+REPOSO_LATIGO: palmas mantienen el agarre: war_spear = true
+MEDIDA war_spear { "angulo_marcha": (31.71908, 25.13846), "agarre": 0.00000067451418, "reposo_derecho": 16.656647432674, "reposo_izquierdo": 10.2866661636529 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: trident = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: trident Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: trident Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: trident = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: trident = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: trident = true
+REPOSO_LATIGO: palmas mantienen el agarre: trident = true
+MEDIDA trident { "angulo_marcha": (32.09401, 33.2636), "agarre": 0.00000071773496, "reposo_derecho": 16.6317240723926, "reposo_izquierdo": 10.4571237796744 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: greatsword = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: greatsword Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: greatsword Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: greatsword = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: greatsword = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: greatsword = true
+REPOSO_LATIGO: palmas mantienen el agarre: greatsword = true
+MEDIDA greatsword { "angulo_marcha": (27.97796, 32.25217), "agarre": 0.0000005167422, "reposo_derecho": 6.20656515114708, "reposo_izquierdo": 31.5642575887315 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: war_axe = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: war_axe Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: war_axe Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: war_axe = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: war_axe = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: war_axe = true
+REPOSO_LATIGO: palmas mantienen el agarre: war_axe = true
+MEDIDA war_axe { "angulo_marcha": (27.9779, 32.29367), "agarre": 0.00000052341454, "reposo_derecho": 6.20656515114708, "reposo_izquierdo": 31.2848891912997 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: mace_shield = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: mace_shield Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: mace_shield Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: mace_shield = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: mace_shield = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: mace_shield = true
+REPOSO_LATIGO: palmas mantienen el agarre: mace_shield = true
+MEDIDA mace_shield { "angulo_marcha": (12.75449, 33.2638), "agarre": 0.00000061727508, "reposo_derecho": 8.62702325666728, "reposo_izquierdo": 14.76707559879 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: scepter_shield = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: scepter_shield Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: scepter_shield Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: scepter_shield = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: scepter_shield = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: scepter_shield = true
+REPOSO_LATIGO: palmas mantienen el agarre: scepter_shield = true
+MEDIDA scepter_shield { "angulo_marcha": (22.29855, 29.89624), "agarre": 0.00000059137813, "reposo_derecho": 8.86514755679602, "reposo_izquierdo": 22.6029145014387 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: shortsword_dagger = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: shortsword_dagger Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: shortsword_dagger Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: shortsword_dagger = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: shortsword_dagger = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: shortsword_dagger = true
+REPOSO_LATIGO: palmas mantienen el agarre: shortsword_dagger = true
+MEDIDA shortsword_dagger { "angulo_marcha": (18.01142, 14.27621), "agarre": 0.00000054056517, "reposo_derecho": 17.0864268409133, "reposo_izquierdo": 9.56020126711486 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: dual_daggers = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: dual_daggers Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: dual_daggers Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: dual_daggers = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: dual_daggers = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: dual_daggers = true
+REPOSO_LATIGO: palmas mantienen el agarre: dual_daggers = true
+MEDIDA dual_daggers { "angulo_marcha": (17.75692, 14.27621), "agarre": 0.00000054056517, "reposo_derecho": 14.6837080173281, "reposo_izquierdo": 9.50228126295315 }
+REPOSO_LATIGO: brazos bajos desde la primera pose: bow = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: bow Derecho = true
+REPOSO_LATIGO: húmero orientado hacia abajo en reposo: bow Izquierdo = true
+REPOSO_LATIGO: marcha sin brazos horizontales: bow = true
+REPOSO_LATIGO: la guardia conserva su pose de combate: bow = true
+REPOSO_LATIGO: vuelve a brazos bajos al terminar: bow = true
+REPOSO_LATIGO: palmas mantienen el agarre: bow = true
+MEDIDA bow { "angulo_marcha": (46.40495, 16.49059), "agarre": 0.00000068997366, "reposo_derecho": 26.9524882479295, "reposo_izquierdo": 13.3625394035306 }
+REPOSO_LATIGO: la preparación parte del agarre visible sin saltar al objetivo alto = true
+REPOSO_LATIGO: la marcha no impone brazos de reposo durante el ataque = true
+REPOSO_LATIGO: la correa sale siguiendo el mango, sin doblarse hacia abajo de inmediato = true
+REPOSO_LATIGO: el comienzo forma un arco sobre el mango = true
+REPOSO_LATIGO: superficie continua sin cilindros separados = true
+REPOSO_LATIGO: correa continua con sus dieciséis tramos = true
+REPOSO_LATIGO: correa unida a la salida del mango = true
+REPOSO_LATIGO: caída de la correa por gravedad en reposo = true
+REPOSO_LATIGO: longitud conservada en reposo = true
+REPOSO_LATIGO: girar mango no gira la gravedad = true
+REPOSO_LATIGO: latigazo se despliega hacia el adversario en su tiempo de ataque = true
+REPOSO_LATIGO: el latigazo no estira artificialmente la correa = true
+REPOSO_LATIGO: recupera la caída después del ataque = true
+REPOSO_LATIGO: la correa respeta el piso = true
+REPOSO_LATIGO: bajo un techo, permite el arco inicial y cae hacia el piso = true
+REPOSO_LATIGO: teletransporte restablece la correa sin dejarla en el escenario anterior = true
+CORREA longitud=1.80094982683659 avance_ataque=1.67769229412079 minimo=0.02500000037253
+REPOSO_LATIGO_FINAL: true · 86 controles
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
