@@ -127,7 +127,6 @@ func correr() -> void:
 	verificar(latigo.puntos[0].distance_to(latigo.to_global(latigo.anclaje))<.0001 and absf(longitud_real(latigo)-latigo.longitud)<.08,"teletransporte restablece la correa sin dejarla en el escenario anterior")
 	print("CORREA longitud=",longitud_real(latigo)," avance_ataque=",avance," minimo=",minima)
 	mundo.queue_free()
-	await process_frame
-	await process_frame
+	for i in 12:await process_frame
 	print("REPOSO_LATIGO_FINAL: ",fallos==0," · ",total," controles")
 	quit(0 if fallos==0 else 1)

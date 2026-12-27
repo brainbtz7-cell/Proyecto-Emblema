@@ -114,11 +114,12 @@ func correr() -> void:
 		arma.set_process(false)
 		figura._process(1.0/60)
 		verificar(contacto_fisico() < .015,"reequipar en marcha conserva el montaje: "+id)
+		# Contrato vigente: las armas se ocultan en exploración; el salto recibido mueve los brazos libres.
+		arma.en_manos=false
 		figura.animar(.016,Vector3.ZERO,5.5,false,Vector3.ZERO)
-		for paso in 24:
-			arma._process(1.0/60)
-			figura._process(1.0/60)
-		verificar(contacto() < .015 and arma.visible,"agarres en el aire: "+id)
+		for paso in 24:figura._process(1.0/60)
+		verificar(figura._salto_del_clip and not arma.en_manos and not arma.visible,"salto recibido con brazos libres y arma oculta: "+id)
+		arma.en_manos=true
 		figura.animar(.016,Vector3.ZERO,5.5,true,Vector3.ZERO)
 		for paso in 25:
 			arma._process(1.0/60)

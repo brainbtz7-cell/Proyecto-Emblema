@@ -1,0 +1,32 @@
+[
+  {
+    "prueba": "arranque",
+    "salida": 0,
+    "marca": "Arranque sin errores"
+  },
+  {
+    "prueba": "latigo",
+    "salida": 0,
+    "marca": "LATIGO_ADAPTADO_FINAL controles=13 fallos=0"
+  },
+  {
+    "prueba": "dedos",
+    "salida": 0,
+    "marca": "DEDOS_FINAL: 61 controles; 0 fallos"
+  },
+  {
+    "prueba": "armas_ocultas",
+    "salida": 0,
+    "marca": "ARMAS_GUARDADAS_FINAL: true · 37 controles"
+  },
+  {
+    "prueba": "domador",
+    "salida": 0,
+    "marca": "DOMADOR_FINAL: 33 comprobaciones; 0 fallos"
+  },
+  {
+    "prueba": "ordenes",
+    "salida": 0,
+    "marca": "ORDENES_DOMADOR_FINAL: 38 comprobaciones; 0 fallos"
+  }
+]

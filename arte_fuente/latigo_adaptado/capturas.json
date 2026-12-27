@@ -1,0 +1,562 @@
+[
+  {
+    "ruta": "coliseo_v3_final/01_guardia_hud_real.png",
+    "sha256": "14129fb8baffee4cbac849965ca271ae36a54f83d47f9c4b35ece71877bf4cfb"
+  },
+  {
+    "ruta": "coliseo_v3_final/02_carga_hud.png",
+    "sha256": "06fa1db56900e75f8748dacb1097469b8425003e5a437b43861a6b7b83e263b9"
+  },
+  {
+    "ruta": "coliseo_v3_final/03_contacto_hud.png",
+    "sha256": "633c9378f12a98825740eec08b5a54bb5e56a8f44b135ce3ff1cb8809cece714"
+  },
+  {
+    "ruta": "coliseo_v3_final/04_remate_hud.png",
+    "sha256": "f023ffe76bcf0acff0264157b4f5f26d9e5982c85798884ac458015c83a8b900"
+  },
+  {
+    "ruta": "coliseo_v3_final/05_guardia_tras_turno.png",
+    "sha256": "feb78e492ddad1fbf582c994ef93ba1a1d4779824acd1f2e30cf596d07b63b4b"
+  },
+  {
+    "ruta": "coliseo_v3_final/06_regreso_a_exploracion.png",
+    "sha256": "e4fc71dc199b958c47fca29d85bc06bc234193dbe63acf4f09bd169bafbf4c3f"
+  },
+  {
+    "ruta": "visual_v2_arena/carga_0.png",
+    "sha256": "65c476ef77d082690558d5e03acaecfa98eb6ab6a1a8d0630df59521456766fe"
+  },
+  {
+    "ruta": "visual_v2_arena/carga_1.png",
+    "sha256": "316c26b45c450dc38057ae25fe0884c41db37338106442e8460a5f0b717892c4"
+  },
+  {
+    "ruta": "visual_v2_arena/carga_2.png",
+    "sha256": "6eae851d3b9f9d8206d1275b7f06813fcd4955c55e4a9dca55cb476ccab0896a"
+  },
+  {
+    "ruta": "visual_v2_arena/contacto_0.png",
+    "sha256": "decf70dce4f631443c3cf933df4441bff173dbcf915fb9b347171d5e5a17a6d4"
+  },
+  {
+    "ruta": "visual_v2_arena/contacto_1.png",
+    "sha256": "0bd6c2db158a3a7232f1039b85c204838aee363fad873d243bb65d81f49ab136"
+  },
+  {
+    "ruta": "visual_v2_arena/contacto_2.png",
+    "sha256": "c8d2c33e4ba7139292acf22396530c02072a61749a4fb184e2ec1d8fec0cc8a9"
+  },
+  {
+    "ruta": "visual_v2_arena/guardia_0.png",
+    "sha256": "1ef38fca735b2f4ec0eb18147e5d30a27d6c540f07aa3967a83cd34163f37d11"
+  },
+  {
+    "ruta": "visual_v2_arena/guardia_1.png",
+    "sha256": "25dfa4aac83ccc887b1b54b9c9d8aceab02465650ab606f38dcd9f0521c5cfff"
+  },
+  {
+    "ruta": "visual_v2_arena/guardia_2.png",
+    "sha256": "96853259ce0c04baabe01a7898e79232795977473ed0bb899f07c5aa8bb869e1"
+  },
+  {
+    "ruta": "visual_v2_arena/regreso_0.png",
+    "sha256": "7c71fc0c02e7fd9b5714ba284cce873a5cebc2401ba5cdacededf2a57f67ef56"
+  },
+  {
+    "ruta": "visual_v2_arena/regreso_1.png",
+    "sha256": "0ca4fb5e00e1b438b72fdde11f551fe82bb3dbbc9778d141f4268fc76fbdbe08"
+  },
+  {
+    "ruta": "visual_v2_arena/regreso_2.png",
+    "sha256": "68c298913e8cc420dbec1f0b47bd9194c953660bb0fff5242698cd9bf7d648f1"
+  },
+  {
+    "ruta": "visual_v2_arena/remate_0.png",
+    "sha256": "81877dc8dcf87e561411db6298d81acf63f1703fd7b6e014c7fd758be28e22d8"
+  },
+  {
+    "ruta": "visual_v2_arena/remate_1.png",
+    "sha256": "df0fad436dc0c8a0e9462e18b61a095c97d667af646bdeea162c3108403b4cdb"
+  },
+  {
+    "ruta": "visual_v2_arena/remate_2.png",
+    "sha256": "693a8672eabceb2912f438f4cac3441eabad653c871f7fb971cb19961dbf05c5"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00000.jpg",
+    "sha256": "ef0c85b69cab4223c37ae2a865165ea159275018c546f638a024ff3ff0aa0d68"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00001.jpg",
+    "sha256": "f2b19f8afb32f7c71e8e8a71e8a55c245245950b0199fd47d17d39ef047a08ef"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00002.jpg",
+    "sha256": "d1d12254d437608b9c1ef942737bfbe49c1fe1d891e3fdaca25d882030315416"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00003.jpg",
+    "sha256": "601f6c332e982da2ee3cd6a7e270e44457335757c6203b6b15ee840378f24701"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00004.jpg",
+    "sha256": "0cd9444ac02d2046475306eb4090426f855365fa73411242fd02941e9f3468bd"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00005.jpg",
+    "sha256": "5653038bcf8187eb1a72de6625bd4b59ac110afc55dcfc20d93390d3a4c4bbd0"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00006.jpg",
+    "sha256": "4e0e3356bd79ffa0501aa286e692edaac4add3bc19e5291908998eb9419714c2"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00007.jpg",
+    "sha256": "b58817f261a1b2ea4509eb570f519280aba744c7b87d4aa1ab656b4a3ee47854"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00008.jpg",
+    "sha256": "6f5361a5f2a809fd00be453d38f519eceea549120834ea5da9e298ddfb4385ec"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00009.jpg",
+    "sha256": "c6f9a1f03315065ec4f356f497b22eba38f101a6da57127379adff5834d61e0a"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00010.jpg",
+    "sha256": "ffb3986947277974c735e801f1c63bcdebc4c2e2a7dc0b3c732643c395c85fc3"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00011.jpg",
+    "sha256": "b76591f3d57e6f98793831bf3200d17e37afc50c5b21bf81ada9dc946dd9b054"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00012.jpg",
+    "sha256": "ddc8d16550951fc560d743b1b14e9d00d768fec09ba449b3c7a2959f1075f60c"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00013.jpg",
+    "sha256": "f29738fd52e614740a0940cb058a00e708d30e3ca079a04595cc87a8cfd0d468"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00014.jpg",
+    "sha256": "15e54d8ce39ba849660be027aaf494f2347b0de434dd1e70d860f484c2641d1e"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00015.jpg",
+    "sha256": "d156995e8f74b6388db18d11142c4db7655700ed66e241026b60e0351be38251"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00016.jpg",
+    "sha256": "2e634ec35f8ee6799a5e42b3bb0042fc2213a93eecf0f3202874b50b7f7ed253"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00017.jpg",
+    "sha256": "201151f8d6e4ff0b394f66185a5a4276bc00e9b523192333cf7c773139ce530f"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00018.jpg",
+    "sha256": "984b332b00521bf9fa2e6232ab5e789dbecd5ba9323b9195f5cc7a82bd8075e5"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00019.jpg",
+    "sha256": "58a6acd612314388193fc85addc635d3492e4cdfa783615e8ab16662b93dbee7"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00020.jpg",
+    "sha256": "8c0ce96e3dee32ec63553a46c90b384e1336ea044c00ba602fd1f9a53d8399e5"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00021.jpg",
+    "sha256": "0b2038004e139d09dac9d518430f792ad2b0102886dbba8ed0eaa27650b9567f"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00022.jpg",
+    "sha256": "ee1634f8da216e49e74356188f690224290607e92fb77de165e76a31c6791775"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00023.jpg",
+    "sha256": "bdf9cdf489459814ea0318bedf953f87c4649bee24c639525ac4452793a6a00f"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00024.jpg",
+    "sha256": "8cb236fd46f724da304734a1ea2c81f0231c2563177a41d0a0b541f33112d094"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00025.jpg",
+    "sha256": "1b501756744e162307d50df2bf000805ba90eb007b1ca9bca6c22736ef781faa"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00026.jpg",
+    "sha256": "3d70858c7cf92169c2fdc444b0d4323e88d6b4cacdea90f79599e16e10fdcd37"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00027.jpg",
+    "sha256": "c963acbd86d53bdf057a5166655d2b72444d978cca32ed1c5bbc2415d5d997f3"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00028.jpg",
+    "sha256": "e1a1d048ceda3b907ddfe463ba731fc87ff3d2bd2e8d843339576bc7e3572a57"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00029.jpg",
+    "sha256": "57c0a9aa4510e1d39f12b3acf5b6b8cd1d21de604721689cd7c940845877558b"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00030.jpg",
+    "sha256": "f1adc39c951f34dfb49649662c8d210e901bf1652ceb0b266903439e3b331493"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00031.jpg",
+    "sha256": "eaea3a23dabd367ba93c116799a9a7c533547b5be1a4ff5aaa2070cc3d1f239e"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00032.jpg",
+    "sha256": "ea043d9d8ac53280da1521cc02e877668aa3b175172633c62edc31a180add79d"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00033.jpg",
+    "sha256": "6b065ddabab1ebbe36c21fad09b63304cbc63ea4bdf28cf1a8ff896a8b757148"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00034.jpg",
+    "sha256": "70de14316f072845abd962b3cec38e80193b35eb0e7ea162f19b2fcfe6ee8a4e"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00035.jpg",
+    "sha256": "93b9232aefa96554ff214a87e65a19c7e44eaf6a963819de066c92d3022466e4"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00036.jpg",
+    "sha256": "7c7a09f2caa9de9c1c12e4929b4096ecff9623494c7c78b83f64cd7f3521ceba"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00037.jpg",
+    "sha256": "5b000c37672bb7e8d4ffa426ead42d1b11f56f9753eef7057af392ea72fda6a1"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00038.jpg",
+    "sha256": "edf3d986cf1fc06ef7e60c9fbed452768a752d7230accce6dc8410c2dd655031"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00039.jpg",
+    "sha256": "3d7ac67300ddaac3498a0c1e9d480af831c4a3fd18927f75aa665cc99f7ce89d"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00040.jpg",
+    "sha256": "06649f23b5ac29b4330fdd4f16d43dca3a2e834982406b83b2381bbfee5651b7"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00041.jpg",
+    "sha256": "09e3ac9ccb0d66b17477ac87f12ae438a249a5ae9b7942b16087b0f9a02c50b8"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00042.jpg",
+    "sha256": "b59056bd5e0e8bb1248ceb62db081fa24da16a76b0d4bfe9d23889565e58046f"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00043.jpg",
+    "sha256": "76d3dd0f80c2a5bb1826397025cc4c2ba3379effbfc1a64e6d09f62beea0d523"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00044.jpg",
+    "sha256": "78a642a979af5d4d0bdd12f328cb3062c145cba06bb92d7f7bfa594bbbfa2256"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00045.jpg",
+    "sha256": "7ad954979e78fcbbfa92b8f115289ca66a397cd4d7075dcc94de2f81d0629603"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00046.jpg",
+    "sha256": "670291fff982ebd26a3cad8b776d8a6d6710306df7cefff2a8f229b22791a59d"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00047.jpg",
+    "sha256": "110f6437f49b3833cda92c4e626c6bea7f558bb9538ad8bc170c6b2a2fbccb82"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00048.jpg",
+    "sha256": "b9809b7e9a498bce05278390b5aef9a8d33d560c8a9f346e73055324e10a37f7"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00049.jpg",
+    "sha256": "def1ecd582e43b9adb55f07596961b5fceee018ed4cef2ed75444e1eabcb1f86"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00050.jpg",
+    "sha256": "c819a7648600f41a767bcfc7b8cb175171dc1af146a8e26a290cf0753e16ef11"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00051.jpg",
+    "sha256": "86aaf43f2a20f7a6077d7bdceb2b8bd859f9e36dff3534473920f346e5f3201b"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00052.jpg",
+    "sha256": "4d60cc51cebc961f3cecfa9204f7f7bdc4136beee9ede20f4a71d69936611295"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00053.jpg",
+    "sha256": "27320d0b40ced565c2ad33e1a5ad9d0fcc13ab50d1f5e43b88276bed933bfb48"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00054.jpg",
+    "sha256": "cb7a47535458fa37ce4524ec1171d661e0537e51f930bb126e772fbb7b703f17"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00055.jpg",
+    "sha256": "c289662de175e3c724af989f3989c127b40e264feac37f19635468d2cf22d539"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00056.jpg",
+    "sha256": "cea2a2474203a4601a861e45c40f5f3118ebe734a3404f821f850d6f0de1f7b2"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00057.jpg",
+    "sha256": "bafe49d6597528c26a77955282bd24931d17b93196860d2d21e974fa65f1ef26"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00058.jpg",
+    "sha256": "0ef59684d9416d9cb408c5b69ee475b7fe4f222c758c78b0b3d08d460e3dab7e"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00059.jpg",
+    "sha256": "88d2a41a61520f2324cff1545daf5b94360a2f939757d1c775c9b6dc2e56e660"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00060.jpg",
+    "sha256": "7505d88911d01a04ab72ee10f5ed11aa212483266fff2a1be6e42fd4107e71ba"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00061.jpg",
+    "sha256": "6e718386a2b65fb273d25300ec8ac4da08b1668426a6cd1ed9e82a86575d48d5"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00062.jpg",
+    "sha256": "08cbda3bd5a40ee79daf54e72ca5cf0d33b3d29c3139b2720769416b18c80216"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00063.jpg",
+    "sha256": "58de041a9f827ab0ea65bed0e3f2f2a17927313a6d940bc6d7d5b3b00e6837b4"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00064.jpg",
+    "sha256": "387cea08b78a9d206c60537dc08d1f7f3e85e29adfcb14db401f605fff479afd"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00065.jpg",
+    "sha256": "57bf6c05a32eaa13b6fbe695a46877a2a0eba5421c9051d4b5a7df43c1e8b5b8"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00066.jpg",
+    "sha256": "19278cf0f885cafc3f76f6e3c4ff0fab3d40ed1191f369a538633aa822dfce81"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00067.jpg",
+    "sha256": "4f025b1b9ec224e6f26cf699fafbcd4033d8ec3ae5992a4cc1bc413d49bac255"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00068.jpg",
+    "sha256": "37bf66e19a9517e16640cf535af8507a0888416431b8468aa68403081ae801ef"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00069.jpg",
+    "sha256": "4e931b0af2367e94a158a6bc5c732d346a9a0b10e14d1ff466bbc71fda68167c"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00070.jpg",
+    "sha256": "d40075a4fc937a167edb557286045850c3bf55220c0d2c6896896b25522c859e"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00071.jpg",
+    "sha256": "c2c84f0fdb2ac7a9de9d49bf449241d933aa46fc7240dc2e8e0d227a513fdd3d"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00072.jpg",
+    "sha256": "255eb487fad91a39e3bc4d8b8a219c992d50c7db97c1488e5ed5d564018fc8fa"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00073.jpg",
+    "sha256": "ac2a85d098ca4eb53ca8d918b9767fdcba479ac078ba159caa91aa07a8d6183a"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00074.jpg",
+    "sha256": "7ef1ebc033c9c237475a4212f0fa711bfebc8a399fb5ef72c2bbbdc299f5860b"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00075.jpg",
+    "sha256": "755f3d029259ea0d42dd324e5438c48b85d1b3655173681b54d267bcc79cf943"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00076.jpg",
+    "sha256": "5d8a6c806c3745afbb83f6feb255c2a988706b310c0599c237a451556f1b00ba"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00077.jpg",
+    "sha256": "8decc69dee55e9e0faae440febfbf7fc53402744a083e42ae1c05cf4d45b56f2"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00078.jpg",
+    "sha256": "c4a8419d0d711e03cbb8e3c60d9c6723a6d64792e079ff630b39c170328dbc7c"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00079.jpg",
+    "sha256": "a87a837eca2426b7c5cfdfec4102c341520c783e24f3d685ccf30b8ab68fef0e"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00080.jpg",
+    "sha256": "5e2ce316dce0b35255be02752c4809a18bffed8da048984be9d5cd18d3c7881d"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00081.jpg",
+    "sha256": "128440627607155c83673700b1b2031fc7bc06d3c3630b59639b88d57e02792a"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00082.jpg",
+    "sha256": "0b6f30cc3b88685fb764f5af8983aa1aeba008e5f015e5b51227001cc3e16d8c"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00083.jpg",
+    "sha256": "0fc9e8f7feba069310a8a2b0cc20148347940e6163d3623c9b66aac6b7c20f95"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00084.jpg",
+    "sha256": "1c1bcdca0e6535786d461492d314804314302620027752dc077ce95b062ddc9b"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00085.jpg",
+    "sha256": "d9f3336bd0ae975c7fb4a837faf5496816f710f2312fd2eb57dc0a2cd5416b3f"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00086.jpg",
+    "sha256": "880f1ca0086bb437df1f20f25ee72f24f4300fef15c1429ea025cd1c59873d53"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00087.jpg",
+    "sha256": "77fe93b50e407bb0498d0a94031d7d5d1a8f8ce09a0b5157471ed38eb4336779"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00088.jpg",
+    "sha256": "731e5f75bbd8290a7ebda0133b7b1511d4027161dd422d6ace3388a6e9c083d7"
+  },
+  {
+    "ruta": "visual_v2_arena/frames/00089.jpg",
+    "sha256": "43c78b5cc74a81f8dd52ad5560e667ced16ed406c8643c1f8df05a08440cb4b3"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00000.jpg",
+    "sha256": "31ec2b95d294426d066e72eb7540b6493540022bc8c83021d6fe19bf79a6b067"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00001.jpg",
+    "sha256": "1e1735b08e29f9d6a3ee873223bfad95ac07073af89f3162073ccf16a2b02701"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00002.jpg",
+    "sha256": "891ff79988bb5625e8a86b8cf26480516900705742d015fde090fdafbfc3359e"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00003.jpg",
+    "sha256": "be0333f66b9d28abeaf2b6beb57dbcbf19aad46574dc62435a1a266beec84778"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00004.jpg",
+    "sha256": "e7570126f4067d12cb8959a2c0f48d85a174152261d8af307bbe76ea1e03012b"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00005.jpg",
+    "sha256": "141dd71260305b1e27eabc6b9f31ede69ad4aa2ecb738d9a9d349f01e5b4e347"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00006.jpg",
+    "sha256": "7868b3887f08365ea520f3e53b566bea68093a2cb70d403390281eb3b90e3791"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00007.jpg",
+    "sha256": "7768ddbb5ba1b31bed4d31468e9f4b50600ce40b11b59defa743b840693d07eb"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00008.jpg",
+    "sha256": "91d1b44b81c41b5ccedc427c10b9232e0a8f52b5277ef87142fed1b58686d3b7"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00009.jpg",
+    "sha256": "186559577ade652cc54e9fdd2951c56f71255a248c5fc496fadbbab1525ae02a"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00010.jpg",
+    "sha256": "65f241ad5689152ffd9f579f5bebdf2063225b6ac8df58424fb0f42f5344f86d"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00011.jpg",
+    "sha256": "9fde04235aa71c5958f471f744e94405320cc6e0d94b9637107392bef8061ffb"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00012.jpg",
+    "sha256": "1c5ed60e64d8bb93add7ce9b9c5e55e94687776d94555ca5df8fd61a2586288c"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00013.jpg",
+    "sha256": "c2b6b817612696e867f681a8fb71de6c99708e1dac37ca005bb0b4211dd9e7ff"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00014.jpg",
+    "sha256": "b839df8d660dbb5381926b0c77367b31b0a6346594a57fcb3d603fb099db30a2"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00015.jpg",
+    "sha256": "a7dd2a67d83112a73a24dfa156924caa2e849bae516ca01eff6a991b93e2de71"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00016.jpg",
+    "sha256": "339390c56a6cdb104bc3d28799f5d8165aa856594858ad8b358656c3992d13d6"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00017.jpg",
+    "sha256": "1f0cbaa8dc32863a975b964f537c8a1d86fddf1a116a66e2fe69b5f7974459d9"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00018.jpg",
+    "sha256": "04db78be5c77cede5a6ecf67744e0ab69209a81d716481e5153aaa16c57af201"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00019.jpg",
+    "sha256": "d123c40666184192e334eecc7d6f0b8d448eee7352e2e3bdcd7f0f5d136d06d5"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00020.jpg",
+    "sha256": "090eaee1ffc9af92cc1251ea5b97df6af90dae9a936ac7dd8584f9b4b98ae4b8"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00021.jpg",
+    "sha256": "7ab7624a371a204ae168d110da3f26216c5ef3e78ffaf0b7cb8a441acdeee49d"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00022.jpg",
+    "sha256": "c93cfe8749ab71c1a51b07b5c1f58eff31ebd514af25a39b75426ff16558467c"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00023.jpg",
+    "sha256": "13c3a4a071a272137f91d16c588fad69e1e9b9c74cb2382051309d523bdd8ac5"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00024.jpg",
+    "sha256": "a5ecdc2951a83501d9f2fe779550331c627b965cdf5c04e0ae8cbf765468c746"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00025.jpg",
+    "sha256": "e0ccf980f61c6f6e59597a6d2ff91dbe32409d7741f07a8474e3dde01b30b2ed"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00026.jpg",
+    "sha256": "303ce9adb97c1a11e2543f227be780410ed76860be0820562a7ad2e627d51071"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00027.jpg",
+    "sha256": "9e3c273206dbdce33590adeef505f6ca01723bbbc455228624c7612107ed9d33"
+  },
+  {
+    "ruta": "coliseo_v3_final/frames/00028.jpg",
+    "sha256": "e1e60b537ccc26e3a9273a3fba3fc09d6b85ee1e01aff9c3b7b19a514cfeee81"
+  }
+]

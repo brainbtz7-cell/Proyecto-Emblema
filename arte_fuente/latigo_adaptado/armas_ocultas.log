@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ARMAS_GUARDADAS: aventura oculta el arma desde su montaje = true
+ARMAS_GUARDADAS: no hay agarre que fuerce hombros o munecas = true
+ARMAS_GUARDADAS: oculta y sin IK: whip = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: whip = true
+ARMAS_GUARDADAS: manos libres: whip = true
+ARMAS_GUARDADAS: oculta y sin IK: war_spear = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: war_spear = true
+ARMAS_GUARDADAS: manos libres: war_spear = true
+ARMAS_GUARDADAS: oculta y sin IK: trident = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: trident = true
+ARMAS_GUARDADAS: manos libres: trident = true
+ARMAS_GUARDADAS: oculta y sin IK: greatsword = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: greatsword = true
+ARMAS_GUARDADAS: manos libres: greatsword = true
+ARMAS_GUARDADAS: oculta y sin IK: war_axe = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: war_axe = true
+ARMAS_GUARDADAS: manos libres: war_axe = true
+ARMAS_GUARDADAS: oculta y sin IK: mace_shield = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: mace_shield = true
+ARMAS_GUARDADAS: manos libres: mace_shield = true
+ARMAS_GUARDADAS: oculta y sin IK: scepter_shield = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: scepter_shield = true
+ARMAS_GUARDADAS: manos libres: scepter_shield = true
+ARMAS_GUARDADAS: oculta y sin IK: shortsword_dagger = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: shortsword_dagger = true
+ARMAS_GUARDADAS: manos libres: shortsword_dagger = true
+ARMAS_GUARDADAS: oculta y sin IK: dual_daggers = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: dual_daggers = true
+ARMAS_GUARDADAS: manos libres: dual_daggers = true
+ARMAS_GUARDADAS: oculta y sin IK: bow = true
+ARMAS_GUARDADAS: brazos y munecas coinciden con movimiento sin arma: bow = true
+ARMAS_GUARDADAS: manos libres: bow = true
+ARMAS_GUARDADAS: reconstruir equipo conserva la ocultacion = true
+ARMAS_GUARDADAS: opcion de presentacion reversible sin reequipar = true
+ARMAS_GUARDADAS: clase, arma y habilidades equipadas intactas = true
+ARMAS_GUARDADAS: combate reconstruye el arma en manos = true
+ARMAS_GUARDADAS: arena conserva su agarre propio = true
+ARMAS_GUARDADAS_FINAL: true · 37 controles
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

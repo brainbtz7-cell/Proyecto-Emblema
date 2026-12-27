@@ -1,5 +1,8 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Corte lateral y guardia del látigo incorporados al principal:** movimiento de cadera contenido, muñeca nativa, mano izquierda libre y mango ligado a la palma. Correa fuera del torso animado, longitud simulada conservada y encuadre sobre el HUD. **433 controles aislados, 182 principales y arranque correctos; 52 controles gráficos previos**, incluido duelo real hasta victoria/regreso. Mismo acceso «Proyecto Emblema - Jugar», partidas intactas y respaldo `codex/respaldo-latigo-da12678`. [Detalles y capturas](LATIGO_CORTE_Y_GUARDIA.md). Sin cambios de daño, Rastreo o desbloqueos; sin créditos ni publicación remota.
+
+
 **Instrucción, marcha y cámara corregidas e integradas al principal:** aspirantes14/16PV; Veterano22PV y d4+1; cuatro explicaciones al terminar el diálogo inicial. Superficie de Kharzun23m. Marcha3m/s elegida por el creador y pasos calibrados; carrera7,81m/s y nado conservados. Cámara sumergida anclada a cintura real, con retorno suave. **231 controles aislados y 86 en el principal, más arranque, correctos**, todos sin ventanas. Partidas y accesos conservados; respaldo `codex/respaldo-instruccion-marcha-3e80fce`. [Guía y límites](AJUSTES_INSTRUCCION_MARCHA_Y_CAMARA.md). Nuevas guardia/animaciones de ataque pendientes de los clips del creador.
 
 

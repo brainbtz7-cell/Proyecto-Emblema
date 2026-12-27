@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DOMADOR: clase y arma propias = true
+DOMADOR: salud conserva medias unidades al crecer = true
+DOMADOR: no cambia de clase ni hereda posturas = true
+DOMADOR: sin habilidades inventadas de otras clases = true
+DOMADOR: no caza antes de avistar = true
+DOMADOR: avistamiento válido único = true
+DOMADOR: avistar no salta la entrega de la primera misión = true
+DOMADOR: el hito habilita el ejemplar, nunca una baja común = true
+DOMADOR: no mezcla especies = true
+DOMADOR: siete Uscita comunes no sustituyen al ejemplar especial = true
+DOMADOR: no acepta otro ejemplar de la misma especie = true
+DOMADOR: un único ejemplar entrega una única recompensa = true
+DOMADOR: Anómalo pertenece a su especie, humanoide no es caza = true
+DOMADOR: JSON conserva cacería y recompensa = true
+DOMADOR: bandera o contador anterior no regalan la recompensa del especial = true
+DOMADOR: partida anterior sin cacerías empieza pendiente = true
+DOMADOR: insignia y pronóstico reales del látigo = true
+DOMADOR: Marca golpea y consume una sola principal, sin preparación = true
+DOMADOR: Rastreado tres turnos, sin segunda acción = true
+DOMADOR: la marca activa bloquea Rastreo = true
+DOMADOR: la marca permanece en el tercer turno = true
+DOMADOR: Rastreo vuelve al vencer la marca, sin otro CD = true
+DOMADOR: Rastreo reducido dispara Acoso en la misma principal = true
+DOMADOR: básico y compañero sin segunda tirada = true
+DOMADOR: el básico renueva tres turnos y mantiene bloqueado Rastreo = true
+DOMADOR: ventaja de nivel no se aplica dos veces al Acoso = true
+DOMADOR: Rastreo no falla ni con un uno natural y su pronóstico coincide = true
+DOMADOR: básico combinado aplica Rastreo incluso sin marca anterior = true
+DOMADOR: antes de la cacería el básico no recibe Vínculo = true
+DOMADOR: un básico fallado no marca ni provoca Acoso = true
+DOMADOR: no responde contra un rival muerto por el látigo = true
+DOMADOR: Acoso puede rematar y solo emite una victoria = true
+DOMADOR: reintento limpia estados y conserva aprendizaje = true
+DOMADOR_FINAL: 33 comprobaciones; 0 fallos
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)

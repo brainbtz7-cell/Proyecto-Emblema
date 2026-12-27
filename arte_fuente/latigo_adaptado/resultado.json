@@ -1,0 +1,66 @@
+{
+  "controles": 433,
+  "fallos": 0,
+  "pruebas": [
+    {
+      "prueba": "arranque",
+      "salida": 0,
+      "marca": "Arranque sin errores",
+      "registro": "arranque.log"
+    },
+    {
+      "prueba": "latigo",
+      "salida": 0,
+      "marca": "LATIGO_ADAPTADO_FINAL controles=13 fallos=0",
+      "registro": "latigo_final.log"
+    },
+    {
+      "prueba": "reposo",
+      "salida": 0,
+      "marca": "REPOSO_LATIGO_FINAL: true · 86 controles",
+      "registro": "reposo.log"
+    },
+    {
+      "prueba": "locomocion",
+      "salida": 0,
+      "marca": "LOCOMOCION_FINAL: true · 24 controles",
+      "registro": "locomocion.log"
+    },
+    {
+      "prueba": "dedos",
+      "salida": 0,
+      "marca": "DEDOS_FINAL: 61 controles; 0 fallos",
+      "registro": "dedos.log"
+    },
+    {
+      "prueba": "armas_ocultas",
+      "salida": 0,
+      "marca": "ARMAS_GUARDADAS_FINAL: true · 37 controles",
+      "registro": "armas_ocultas.log"
+    },
+    {
+      "prueba": "domador",
+      "salida": 0,
+      "marca": "DOMADOR_FINAL: 33 comprobaciones; 0 fallos",
+      "registro": "domador.log"
+    },
+    {
+      "prueba": "ordenes",
+      "salida": 0,
+      "marca": "ORDENES_DOMADOR_FINAL: 38 comprobaciones; 0 fallos",
+      "registro": "ordenes.log"
+    },
+    {
+      "prueba": "clases",
+      "salida": 0,
+      "marca": "PRESENTACION_FINAL: 141 controles; 0 fallos",
+      "registro": "clases_final.log"
+    }
+  ],
+  "graficos": 52,
+  "versiones_graficas": [
+    "visual_v2_arena",
+    "coliseo_v3_final"
+  ],
+  "principal_antes": "da12678"
+}

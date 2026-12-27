@@ -1,0 +1,18 @@
+{
+	"capturas": [
+		"01_guardia_hud_real.png",
+		"02_carga_hud.png",
+		"03_contacto_hud.png",
+		"04_remate_hud.png",
+		"05_guardia_tras_turno.png",
+		"06_regreso_a_exploracion.png"
+	],
+	"checkpoint_preparado": true,
+	"controles": 19,
+	"dados_controlados": true,
+	"errores_agarre": 0,
+	"fallos": 0,
+	"frames": 29,
+	"minimo_torso": 0.0177217376232147,
+	"revision_grafica": true
+}

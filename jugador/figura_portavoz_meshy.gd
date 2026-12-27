@@ -13,6 +13,8 @@ func punto_de_mira_nado(mira_de_pie: Vector3) -> Vector3:
 	var cintura:=esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos.Pelvis).origin)
 	return mira_de_pie.lerp(cintura,peso)
 var animador: AnimationPlayer
+var _guardia_latigo:=false
+var _pose_latigo: Resource=preload("res://jugador/pose_latigo_meshy.gd").new()
 var _clip: StringName = &""
 var _clip_forzado: StringName = &""
 var _velocidad_clip := 1.0
@@ -234,6 +236,7 @@ func _process(delta: float) -> void:
 			var correr := _carrera > .2
 			var referencia := perfil.velocidad_de_carrera if correr else perfil.velocidad_de_marcha
 			_reproducir(perfil.correr if correr else perfil.caminar,clampf(_rapidez_visual/maxf(.1,referencia),.2,1.8))
+		elif _guardia_latigo and _pose_latigo.preparada and _arma_actual()!=null and _arma_actual().id=="whip":_reproducir(_pose_latigo.GUARDIA,1.0)
 		else:_reproducir(perfil.reposo,1.0)
 	animador.advance(delta*_velocidad_clip)
 	if _brazos_del_clip:
@@ -249,6 +252,10 @@ func _process(delta: float) -> void:
 	var arma := _arma_actual()
 	if arma != null:arma.visible = not nadando
 	_cerrar_dedos(arma,delta)
+	if _guardia_latigo and _pose_latigo.preparada and arma!=null and arma.id=="whip" and not nadando and _en_suelo and (_clip==_pose_latigo.GUARDIA or _clip_forzado==_pose_latigo.CORTE):
+		_portado=0;_reposo_pesado=0
+		_pose_latigo.montar(self,arma)
+		return
 	var baja := arma != null and arma.id in ["greatsword","war_axe"] and arma.pose_actual == ArmaDelGuerrero.Postura.PESADA and not _brazos_del_clip and not nadando and _en_suelo
 	# El retrato se posa con delta cero y después se congela: necesita la pose final.
 	_reposo_pesado = (1.0 if baja else 0.0) if is_zero_approx(delta) else move_toward(_reposo_pesado,1.0 if baja else 0.0,delta/maxf(.1,perfil.mezcla_de_portado))
@@ -512,6 +519,8 @@ func _proteger_hacha_del_suelo(arma: ArmaDelGuerrero,conservar_direccion := fals
 ## Sigue el clip del cuerpo; adapta ambas palmas y acota el remate del hacha cuando hace falta.
 func arma_desde_animacion(arma: ArmaDelGuerrero) -> bool:
 	if not _brazos_del_clip or esqueleto == null:return false
+	if arma.id=="whip" and _pose_latigo.preparada:
+		_pose_latigo.montar(self,arma);return true
 	var derecha := esqueleto.to_global(_mano_del_clip*centro_de_agarre("Derecho"))
 	var eje_mundo := (esqueleto.global_basis*_mano_del_clip.basis.x).normalized()
 	var izquierda := derecha+eje_mundo*perfil.separacion_manos_corte
@@ -587,3 +596,27 @@ func al_aterrizar() -> void:
 	_en_suelo = true
 	_salto_visual.aterrizar(perfil)
 	Sonido.efecto(&"aterrizaje")
+
+## La arena activa esta representación; el equipo sigue oculto durante la exploración.
+func activar_guardia_latigo(activa: bool) -> void:
+	_guardia_latigo=activa
+	if activa:_pose_latigo.preparar(self)
+func volumen_torso_para_latigo() -> Dictionary:
+	return _pose_latigo.volumen(self) if _guardia_latigo and _pose_latigo.preparada else {}
+func puede_animar_latigo() -> bool:
+	_pose_latigo.preparar(self)
+	return _pose_latigo.preparada
+func ejecutar_latigazo(arma: ArmaDelGuerrero,blanco: Node3D,al_impactar: Callable) -> void:
+	activar_guardia_latigo(true)
+	var origen:=position
+	var marca:=GestosDeCombate.posicion_de_contacto(self,blanco,arma.alcance())
+	_clip_forzado=_pose_latigo.CORTE
+	_reproducir(_clip_forzado,1.0,.14);animador.seek(0,true);_process(0)
+	arma.latigo.reiniciar()
+	var carga:=create_tween();carga.tween_property(self,"position",marca,perfil.duracion_latigazo*perfil.contacto_latigazo).set_trans(Tween.TRANS_SINE)
+	await carga.finished
+	al_impactar.call()
+	await get_tree().create_timer(perfil.duracion_latigazo*(1.0-perfil.contacto_latigazo)).timeout
+	_clip_forzado=&""
+	var regreso:=create_tween();regreso.tween_property(self,"position",origen,perfil.regreso).set_trans(Tween.TRANS_SINE)
+	await regreso.finished
