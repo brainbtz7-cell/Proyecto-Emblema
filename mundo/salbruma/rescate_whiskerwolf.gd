@@ -12,6 +12,7 @@ var _espera:=0.0
 var _pv_previos:=0
 var _combate:=false
 var _amenaza:=0.0
+var _salir_para_reintentar := false
 func _ready() -> void:add_to_group("persistentes")
 func pendiente(jugador: Node3D) -> bool:
 	return jugador!=null and jugador.estilo_de_pelea is EstiloDelExplorador and jugador.estilo_de_pelea.estilo=="domador" and not jugador.whiskerwolf_reclutado and fase!="rescatado"
@@ -26,9 +27,19 @@ func _process(delta: float) -> void:
 		if is_instance_valid(enemigo):enemigo.hide()
 		if is_instance_valid(companero):companero.hide()
 		return
-	if Vector2(actor.global_position.x,actor.global_position.z).distance_to(ajustes.posicion_enemigo)>ajustes.distancia_presentacion:return
+	var distancia := Vector2(actor.global_position.x, actor.global_position.z).distance_to(ajustes.posicion_enemigo)
+	if distancia > ajustes.distancia_rescate + 1.5:
+		_salir_para_reintentar = false
+	if distancia > ajustes.distancia_presentacion:return
 	if not is_instance_valid(enemigo):_crear()
 	_actualizar()
+	if ocupado or _salir_para_reintentar or distancia > ajustes.distancia_rescate or Interfaz.ocupada():
+		return
+	if absf(actor.global_position.y - enemigo.global_position.y) > 3.0:return
+	if fase == "amenaza":
+		abrir_combate()
+	elif fase == "vencido":
+		_acercarse(actor)
 func _crear() -> void:
 	enemigo=Node3D.new();enemigo.name="DesgarracarnesDelRescate";enemigo.position=_apoyar(ajustes.posicion_enemigo);add_child(enemigo)
 	figura=load("res://fauna/modelos/aprobados/desgarracarnes.tscn").instantiate() if con_modelos else Node3D.new();figura.name="Modelo";enemigo.add_child(figura)
@@ -53,15 +64,16 @@ func _actualizar() -> void:
 	companero.get_node("Interactuable").disponible=fase=="vencido" and not ocupado
 	companero.get_node("Indicador").visible=fase=="vencido"
 func _intervenir(jugador: Jugador) -> void:
-	if ocupado or fase!="amenaza" or not pendiente(jugador) or Interfaz.ocupada():return
-	ocupado=true;actor=jugador
-	var respuesta: int=await Interfaz.dialogo.preguntar("Un animal acorralado","Un Desgarracarnes mantiene acorralado al Whiskerwolf. Puedes intervenir para darle una oportunidad de escapar.",["Intervenir","Todavía no"],1)
-	Interfaz.dialogo.cerrar();ocupado=false
-	if respuesta!=0:return
+	if ocupado or fase != "amenaza" or not pendiente(jugador) or Interfaz.ocupada():return
+	actor = jugador
 	abrir_combate()
+
 func abrir_combate() -> bool:
 	if ocupado or fase!="amenaza" or not pendiente(actor) or Interfaz.combate.visible:return false
-	if not Guardado.guardar():Interfaz.mostrar_aviso_contextual("No se pudo guardar","El rescate sigue disponible. Volvé a intentar.");return false
+	if not Guardado.guardar():
+		_salir_para_reintentar = true
+		Interfaz.mostrar_aviso_contextual("No se pudo guardar", "El rescate sigue disponible. Volvé a intentar.")
+		return false
 	_pv_previos=actor.pv_actuales;ocupado=true;_combate=true
 	actor.velocity=Vector3.ZERO;actor.encarar(enemigo.global_position);actor.camara.encuadrar_combate(enemigo)
 	actor.modelo.set_meta("whiskerwolf_reclutado",false)
@@ -72,8 +84,26 @@ func abrir_combate() -> bool:
 func _fin_combate(victoria: bool) -> void:
 	_compacto_fin()
 	if victoria:
-		if not confirmar_victoria():Interfaz.mostrar_aviso_contextual("No se pudo guardar","El rescate sigue pendiente. Podés repetir el encuentro.")
-	elif Interfaz.combate.motor!=null and Interfaz.combate.motor.fase==MotorDeCombate.Fase.DERROTA:actor.pv_actuales=_pv_previos
+		if confirmar_victoria():
+			_reclutar_al_salir.call_deferred()
+		else:
+			_salir_para_reintentar = true
+			Interfaz.mostrar_aviso_contextual("No se pudo guardar","El rescate sigue pendiente. Podés repetir el encuentro.")
+	else:
+		_salir_para_reintentar = true
+		if Interfaz.combate.motor != null and Interfaz.combate.motor.fase == MotorDeCombate.Fase.DERROTA:
+			actor.pv_actuales = _pv_previos
+	_actualizar()
+
+
+func _reclutar_al_salir() -> void:
+	if not is_instance_valid(actor) or fase != "vencido":
+		return
+	if confirmar_reclutamiento():
+		Interfaz.mostrar_aviso_contextual("Un nuevo compañero", "El Whiskerwolf se queda con vos. Buscá al Maestro de cacerías, junto al tablón de Junco, para ponerle un nombre.")
+	else:
+		_salir_para_reintentar = true
+		Interfaz.mostrar_aviso_contextual("No se pudo guardar", "El rescate ya quedó guardado. Acercate al Whiskerwolf para que te acompañe.")
 	_actualizar()
 func _compacto_fin() -> void:
 	_liberar_combate();actor.camara.restaurar_exploracion()

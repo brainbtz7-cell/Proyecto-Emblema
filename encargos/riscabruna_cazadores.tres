@@ -5,7 +5,7 @@
 script = ExtResource("script")
 id = &"riscabruna_cazadores"
 titulo = "Cazadores cazados"
-oferta = "Los Desgarracarnes están cerca de los lugares de trabajo. Necesitamos estudiar sus garras para mejorar las defensas. Traeme cinco."
+oferta = "Los Desgarracarnes se están acercando demasiado a la gente que trabaja afuera. Si me traés cinco garras, podremos estudiar cómo defendernos mejor."
 objetivo = "Garras de Desgarracarnes"
 indicacion = "Buscá Desgarracarnes en las terrazas de Canteras. Cada animal vuelve tres minutos después de ser derrotado."
 clave_de_conteo = &"garra_de_desgarracarnes"

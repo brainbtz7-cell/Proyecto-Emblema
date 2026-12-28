@@ -31,8 +31,6 @@ func _init() -> void:asignacion_por_maestro=true
 
 func nombre_variante() -> String:return "Domador de bestias"
 func atributo_ofensivo() -> String:return "agilidad"
-## La Marca de Rastreo se habilita desde nivel 2.
-@export_range(1,10,1) var nivel_insignia := 2
 func insignia() -> String:return "marca_rastreo"
 const ORDENES := ["orden_impacto","orden_cegadora","orden_desgarro"]
 const NOMBRES := {"marca_rastreo":"Marca de Rastreo","vinculo_persecucion":"Vínculo de Persecución","orden_impacto":"Orden de Impacto","orden_cegadora":"Orden Cegadora","orden_desgarro":"Orden de Desgarro"}

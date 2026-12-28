@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Encargo" format=3]
+
+[ext_resource type="Script" path="res://nucleo/encargo.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"la_voz_camino_a_junco"
+titulo = "Camino a Puerto Junco"
+de_la_voz = true
+inicio_en_evento = true
+oculto_hasta_iniciar = true
+peso_experiencia = 0.0
+oferta = "Seguí el camino de los Bajíos. En Puerto Junco encontrarás un lugar para empezar de nuevo."
+objetivo = "Llegá a Puerto Junco"
+indicacion = "Seguí el camino de los Bajíos hacia el este y cruzá la entrada de Puerto Junco."
+clave_de_conteo = &"llegada_a_puerto_junco"

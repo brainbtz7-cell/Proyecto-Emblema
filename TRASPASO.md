@@ -1,5 +1,7 @@
 # Traspaso — Proyecto Emblema (prototipo en Godot)
 
+**Origen, encargos y Domador incorporados al principal.** Brillo de portada del 10 % y logo delante de la cueva. Selección de Origen con el texto aprobado de Kharzun y el Portavoz en reposo. Misión dorada de llegada a Junco, diálogos revisados e indicadores de tablón con prioridad de entrega. Atajos A, D y 1–4. Rescate automático, nombre persistente del Whiskerwolf y Rastreo en el comando principal. Arranque y 54 controles en el principal con perfiles temporales. Partidas y acceso conservados. Respaldo codex/respaldo-menu-domador-945af96.
+
 **Vegetación y carga de Salbruma incorporadas al principal.** Siembra precalculada, palmeras de playa y reemplazo de césped y rocas costeras con las mallas recibidas. El arranque y el ingreso a Salbruma pasaron en el principal con perfil temporal. Partidas y accesos conservados. [Mediciones y colisiones](VEGETACION_COSTERA_SALBRUMA.md). Respaldo codex/respaldo-vegetacion-7b9f5f6.
 
 **Optimización de animaciones incorporada al principal:** habitantes remotos conservan su última pose y reanudan sus gestos al acercarnos. Misiones, física y geometría conservadas. **80 controles y arranque correctos en el principal**, tras 187 controles y comparación gráfica en aislada; partidas y accesos idénticos por SHA-256. Respaldo `codex/respaldo-animacion-8379106`. [Diagnóstico y medición](RENDIMIENTO_SALBRUMA.md). Costa recibida conservada. Sigue revisar la carga inicial únicamente en la copia aislada, sin reducir polígonos. Sin publicación remota.

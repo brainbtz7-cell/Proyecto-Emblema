@@ -18,22 +18,42 @@ func publicaciones() -> Array[Encargo]:
 		if not lista.has(encargo) and not encargo.de_la_voz and Encargos.estado_de(encargo)!=Encargos.Estado.BLOQUEADO and (not encargo.inicio_en_evento or Encargos.iniciada(encargo)):lista.append(encargo)
 	return lista
 
+static var _signo: ImageTexture
+
 func _actualizar() -> void:
-	if _zona==null:return
+	if _zona == null:return
 	_zona.disponible = is_visible_in_tree()
 	_zona.accion = "Leer tablón"
-	_globo.hide()
+	var entregar := false
+	var aceptar := false
 	for encargo: Encargo in publicaciones():
-		if Encargos.puede_aceptar(encargo) and not Encargos.consulta_pendiente(encargo):
-			mostrar_marca(encargo)
+		if Encargos.estado_de(encargo) == Encargos.Estado.CUMPLIDO:
+			entregar = true
 			break
-	var c:=progreso_cacerias()
-	if c!=null:
-		for ficha: Resource in cacerias_publicadas():
-			if not c.completada(str(ficha.clave)) and not str(ficha.clave) in c.asignadas:
-				_globo.texture=preload("res://personajes/globo_de_encargo.svg")
-				_globo.show()
-				break
+		aceptar = aceptar or (Encargos.puede_aceptar(encargo) and not Encargos.consulta_pendiente(encargo))
+	if not entregar and not aceptar:
+		var c := progreso_cacerias()
+		if c != null:
+			for ficha: Resource in cacerias_publicadas():
+				var clave := str(ficha.clave)
+				if not c.completada(clave) and not clave in c.asignadas:
+					aceptar = true
+					break
+	_globo.visible = _zona.disponible and (entregar or aceptar)
+	if not _globo.visible:return
+	if _signo == null:
+		var imagen := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+		imagen.fill(Color.TRANSPARENT)
+		imagen.fill_rect(Rect2i(3, 1, 10, 11), Color.BLACK)
+		imagen.fill_rect(Rect2i(4, 2, 8, 9), Color.WHITE)
+		imagen.fill_rect(Rect2i(5, 11, 4, 3), Color.BLACK)
+		imagen.fill_rect(Rect2i(6, 10, 2, 3), Color.WHITE)
+		imagen.fill_rect(Rect2i(7, 3, 2, 5), Color.BLACK)
+		imagen.fill_rect(Rect2i(7, 9, 2, 1), Color.BLACK)
+		_signo = ImageTexture.create_from_image(imagen)
+	_globo.texture = _signo
+	_globo.modulate = Color("ffda57") if entregar else Color.WHITE
+
 
 func _al_hablar(_jugador: Jugador) -> void:
 	Interfaz.abrir_tablon(self)

@@ -6,7 +6,7 @@
 script = ExtResource("1_encargo")
 id = &"puerto_junco_ultima_marea"
 titulo = "La última marea"
-oferta = "Encontraste al jefe pesquero. El Capitán Klaimyr impide la salida: enfrentálo aquí y regresen juntos a Puerto Junco."
+oferta = "Lo encontraste. Ya falta poco para volver a Junco, pero el Capitán Klaimyr les corta la salida. Enfrentalo acá y regresen juntos al pueblo."
 objetivo = "Capitán Klaimyr derrotado"
 indicacion = "Derrotá al Capitán en el recinto del jefe pesquero. Después regresarán a Junco; entregá La última marea en el tablón. Si ya habías rescatado al jefe en una partida anterior, el bote te lleva directamente al Bastión."
 clave_de_conteo = &"capitan_de_junco"

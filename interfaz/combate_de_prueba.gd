@@ -227,7 +227,7 @@ func _construir_hud() -> void:
 	acciones.offset_bottom = -18
 	acciones.add_theme_constant_override("separation", 8)
 	_atacar = _boton(acciones, "Atacar", _accion.bind("atacar"), Vector2(105, 72))
-	_guardia = _boton(acciones, "Guardia", _accion.bind("guardia"), Vector2(105, 72))
+	_guardia = _boton(acciones, "Defender", _accion.bind("guardia"), Vector2(105, 72))
 	_atacar.size_flags_vertical = Control.SIZE_SHRINK_END
 	_guardia.size_flags_vertical = Control.SIZE_SHRINK_END
 	var casillas := GridContainer.new()
@@ -428,12 +428,18 @@ func _actualizar() -> void:
 		_ultimo_resultado = motor.ultimo_mensaje
 		_animador.pulso(_resultado, piel.pergamino)
 	_atacar.disabled = _ocupado or not motor.puede_atacar()
-	_atacar.tooltip_text = "Ataque básico\nProbabilidad de acierto: %.1f %%" % motor.probabilidad_acierto()
+	var rastreo := motor.ataque_es_rastreo()
+	_atacar.text = "Rastrear" if rastreo else "Atacar"
+	_atacar.tooltip_text = "%s [A]\nProbabilidad de acierto: %.1f %%" % [
+		"Rastreo" if rastreo else "Ataque básico", motor.probabilidad_acierto()]
+	_guardia.tooltip_text = "Defender [D]"
 	if not is_equal_approx(motor.factor_de_ritmo(),1.0):_atacar.tooltip_text+="\nDaño ante este rival ×%.2f"%motor.factor_de_ritmo()
 	if motor.jugador.duelista!=null:_atacar.tooltip_text+="\nBásico en esta Guardia: %d %% del daño."%roundi(motor.jugador.duelista.factor_basico()*100)
 	if motor.jugador.cazador!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.cazador.factor(motor.jugador,"")
 	if motor.jugador.asesino!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.asesino.factor(motor.jugador,motor.rival,"")
-	if motor.jugador.domador!=null:
+	if rastreo:
+		_atacar.tooltip_text+="\n"+motor.jugador.domador.kit.descripcion(motor.jugador.domador.kit.insignia())
+	elif motor.jugador.domador!=null:
 		_atacar.tooltip_text+="\n"+(motor.jugador.domador.kit.descripcion("vinculo_persecucion") if motor.jugador.datos.get("vinculo_persecucion",false) else "El compañero se une al ataque tras completar la cacería del Uscita especial.")
 	if motor.jugador.muro != null:
 		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
@@ -455,7 +461,6 @@ func _actualizar() -> void:
 			_habilidades[i].text+=" · %s C"%(str(opcion.coste_minimo) if opcion.coste_minimo==opcion.coste_maximo else "%d–%d"%[opcion.coste_minimo,opcion.coste_maximo])
 		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
 		if motor.jugador.domador!=null and str(opcion.get("id","")) in KitDomador.ORDENES and motor.jugador.domador.restante(motor.jugador)<=0:_habilidades[i].text+=" · Requiere Rastreado"
-		if motor.jugador.domador!=null and opcion.get("id")=="marca_rastreo" and motor.jugador.domador.restante(motor.jugador)>0:_habilidades[i].text+=" · Rastreado %d"%motor.jugador.domador.restante(motor.jugador)
 		if motor.jugador.duelista!=null and opcion.get("id")=="contrarreplica" and not motor.jugador.duelista.puede("contrarreplica"):_habilidades[i].text+=" · Requiere Parry previo"
 		if opcion.get("id")=="martillo_manada" and motor.jugador.unicos_usados.has("martillo_manada"):_habilidades[i].text+=" · Usada"
 		if opcion.get("id")=="cambio_presa" and not motor.jugador.cambio_postura:_habilidades[i].text+=" · Requiere cambio de postura"
@@ -464,6 +469,7 @@ func _actualizar() -> void:
 		var tipo: String = str(opcion.get("actionType", ""))
 		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else
 			"Refuerzo y ataque en una acción" if opcion.get("ataque_inmediato", false) else "Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
+		_habilidades[i].tooltip_text += "\nTecla %d" % (i + 1)
 		var probabilidad := motor.probabilidad_acierto(i+1)
 		if probabilidad >= 0:
 			_habilidades[i].tooltip_text += "\n%s: %.1f %%" % ["Acierto del primer impacto" if opcion.get("id") == "furia_encadenada" else "Probabilidad de acierto",probabilidad]
@@ -891,18 +897,22 @@ func _gui_input(evento: InputEvent) -> void:
 			_abrir_ficha(false)
 
 func _unhandled_key_input(evento: InputEvent) -> void:
-	if not visible or motor == null or _ocupado or _costes.visible or evento.is_echo() or _legado != null and _legado.visible:
+	if not visible or motor == null or _ocupado or _ficha.visible or _costes.visible or evento.is_echo() or _legado != null and _legado.visible:
 		return
 	if evento.is_action_pressed("combate_atacar"):
 		_accion("atacar")
 	elif evento.is_action_pressed("combate_defender"):
 		_accion("guardia")
-	elif evento.is_action_pressed("combate_preparar"):
-		_preparar(1)
-	elif evento.is_action_pressed("combate_huir"):
-		_preparar(2)
-	elif evento is InputEventKey and evento.pressed and evento.keycode == KEY_I:
-		_abrir_ficha(false)
+	elif evento is InputEventKey and evento.pressed and not evento.ctrl_pressed and not evento.alt_pressed and not evento.meta_pressed:
+		var tecla: int = evento.physical_keycode if evento.physical_keycode != 0 else evento.keycode
+		if tecla >= KEY_1 and tecla <= KEY_4:
+			_preparar(tecla - KEY_1 + 1)
+		elif tecla >= KEY_KP_1 and tecla <= KEY_KP_4:
+			_preparar(tecla - KEY_KP_1 + 1)
+		elif tecla == KEY_I:
+			_abrir_ficha(false)
+		else:
+			return
 	else:
 		return
 	get_viewport().set_input_as_handled()

@@ -4,7 +4,7 @@
 script = ExtResource("script")
 id = &"riscabruna_minerales"
 titulo = "Reforzando las minas"
-oferta = "Los anclajes necesitan refuerzo. Conseguí siete minerales incrustados de Krabchio en el Cayo de Salcristal."
+oferta = "No quiero que nadie vuelva a bajar mientras los anclajes estén así. Necesitamos siete minerales incrustados de Krabchio. Los podés encontrar en el Cayo de Salcristal."
 objetivo = "Minerales incrustados de Krabchio"
 indicacion = "Volvé al Cayo desde el muelle de Albor. Los Krabchio vivos aportan minerales mientras este encargo esté activo; si ya los cazaste, volverán tres minutos después de su derrota."
 clave_de_conteo = &"mineral_incrustado_de_krabchio"

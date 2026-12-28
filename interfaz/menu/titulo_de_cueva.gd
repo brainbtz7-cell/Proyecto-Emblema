@@ -1,5 +1,5 @@
 extends TextureRect
-## Logo aprobado ocluido por el macizo; no es un botón ni un panel del menú.
+## Logo aprobado en primer plano, por encima de la ilustración y sus partículas.
 var ajustes: Resource
 var region_imagen := Rect2()
 
@@ -15,13 +15,6 @@ func configurar(configuracion: Resource) -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	focus_mode=Control.FOCUS_NONE
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
-	var efecto:=ShaderMaterial.new()
-	efecto.shader=preload("res://interfaz/menu/titulo_tras_rocas.gdshader")
-	efecto.set_shader_parameter("mascara_cueva",ajustes.mascara_cueva)
-	efecto.set_shader_parameter("opacidad",ajustes.opacidad_logo)
-	efecto.set_shader_parameter("velocidad_agua",ajustes.velocidad_agua)
-	efecto.set_shader_parameter("distorsion",ajustes.distorsion)
-	material=efecto
 
 func encuadrar(tamano: Vector2,recorte: Vector2,imagen: Vector2) -> void:
 	visible=ajustes.titulo_habilitado and tamano.x>0 and tamano.y>0
@@ -37,12 +30,3 @@ func encuadrar(tamano: Vector2,recorte: Vector2,imagen: Vector2) -> void:
 	region_imagen=Rect2(origen,extension)
 	position=((origen-Vector2(.5,.5))/recorte+Vector2(.5,.5))*tamano
 	scale=tamano/recorte/imagen
-	var efecto:=material as ShaderMaterial
-	efecto.set_shader_parameter("region_imagen",Vector4(origen.x,origen.y,extension.x,extension.y))
-	efecto.set_shader_parameter("tamano_etiqueta",size)
-
-func actualizar(tiempo: float,pulso: float,corriente := 0.0) -> void:
-	var efecto:=material as ShaderMaterial
-	efecto.set_shader_parameter("tiempo",tiempo)
-	efecto.set_shader_parameter("pulso",pulso)
-	efecto.set_shader_parameter("distorsion",ajustes.distorsion*corriente)

@@ -48,8 +48,8 @@ extends Resource
 @export var veterano: Resource = preload("res://mundo/kharzun/veterano.tres")
 
 ## Diálogos de admisión provisionales; no anticipan la segunda visión ni a Antico.
-@export_multiline var saludo_forjador := "Para confeccionar tu %s necesito dos materiales de práctica. Ganá los dos duelos del patio y volvé conmigo. En las pruebas usarás equipo de instrucción."
-@export_multiline var antes_de_forjar := "Trajiste ambos materiales. Voy a confeccionar tu %s para la prueba de ingreso."
-@export_multiline var arma_terminada := "Tu %s está listo. Presentate en el coliseo; el veterano te espera."
+@export_multiline var saludo_forjador := "Acercate a la fragua. Puedo hacerte tu %s cuando me traigas los dos materiales de práctica. Ganá los dos duelos del patio con el equipo de instrucción y volvé. Acá voy a estar."
+@export_multiline var antes_de_forjar := "Bien hecho, trajiste los dos. Dejá que yo me ocupe de tu %s. Ya vas a tenerlo a tiempo para la prueba de ingreso."
+@export_multiline var arma_terminada := "Tu %s está listo. Andá al coliseo, que el veterano ya te espera. Y acordate de respirar antes de empezar."
 @export_multiline var aviso_duelo := "Es una prueba de instrucción. Comenzarás con la vida completa y no recibirás experiencia adicional. Si perdés, podés reintentar."
 @export_multiline var aviso_coliseo := "La prueba de ingreso es individual y sin acompañantes. Empezarás con la vida completa. ¿Estás listo?"

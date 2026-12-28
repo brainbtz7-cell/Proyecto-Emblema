@@ -56,47 +56,51 @@ func correr() -> void:
 	copia.restaurar({"clase":"Explorador"})
 	verificar(copia.cacerias.avistadas.is_empty() and not copia.cacerias.vinculo,"partida anterior sin cacerías empieza pendiente")
 	var m := crear()
-	verificar(m.jugador.domador!=null and m.jugador.datos.abilities.size()==1 and m.probabilidad_acierto(1)>79,"insignia y pronóstico reales del látigo")
-	verificar(m.usar(1) and m.fase==MotorDeCombate.Fase.RESOLVIENDO and m.historial.size()==1,"Marca golpea y consume una sola principal, sin preparación")
-	verificar(m.jugador.domador.restante(m.jugador)==3 and not m.atacar() and not m.usar(1),"Rastreado tres turnos, sin segunda acción")
+	verificar(m.jugador.domador != null and m.jugador.datos.abilities.is_empty() and not m.ataque_es_rastreo(),
+		"antes de la cacería solo hay ataque básico")
+	verificar(m.atacar() and m.historial.size() == 1 and m.jugador.domador.restante(m.jugador) == 0,
+		"el básico inicial todavía no marca ni provoca Acoso")
+	m = crear(true)
+	verificar(m.jugador.datos.abilities.is_empty() and m.ataque_es_rastreo() and m.probabilidad_acierto() == 100.0,
+		"Rastrear usa el comando principal con pronóstico certero al obtener el Vínculo")
+	verificar(m.atacar() and m.fase == MotorDeCombate.Fase.RESOLVIENDO and m.historial.size() == 2,
+		"el rastreo y Acoso consumen una sola principal")
+	verificar(m.historial[0].dano == 5 and m.historial[1].evento == "Acoso" and m.historial[1].dano == 3,
+		"Rastreo reducido dispara Acoso con las cifras editables")
+	verificar(m.jugador.domador.restante(m.jugador) == 3 and not m.atacar(), "marca de tres turnos sin una segunda acción")
 	ronda(m)
-	verificar(m.jugador.domador.restante(m.jugador)==2 and not m.puede_usar(1),"la marca activa bloquea Rastreo")
-	m.cubrirse();ronda(m)
-	verificar(m.jugador.domador.restante(m.jugador)==1 and not m.puede_usar(1),"la marca permanece en el tercer turno")
-	m.cubrirse();ronda(m)
-	verificar(m.jugador.domador.restante(m.jugador)==0 and m.puede_usar(1),"Rastreo vuelve al vencer la marca, sin otro CD")
-	m=crear(true)
-	m.usar(1)
-	verificar(m.historial.size()==2 and m.historial[0].dano==5 and m.historial[1].evento=="Acoso" and m.historial[1].dano==3 and m.jugador.domador.respuesta_en_turno==1,"Rastreo reducido dispara Acoso en la misma principal")
-	ronda(m)
+	verificar(not m.ataque_es_rastreo() and m.jugador.domador.restante(m.jugador) == 2, "marcado cambia Rastrear por ataque normal")
 	m.atacar()
-	verificar(m.historial[-2].dano==10 and m.historial[-1].dano==5 and m.historial[-1].evento=="Acoso","básico y compañero sin segunda tirada")
-	verificar(m.jugador.domador.restante(m.jugador)==3 and not m.usar(1),"el básico renueva tres turnos y mantiene bloqueado Rastreo")
-	m=crear(true,true)
+	verificar(m.historial[-2].dano == 10 and m.historial[-1].dano == 5,
+		"con marca se usa el daño normal y sigue respondiendo el compañero")
+	verificar(m.jugador.domador.restante(m.jugador) == 3, "el básico acertado renueva el rastro")
+	for turno in 3:
+		ronda(m)
+		if turno < 2:m.cubrirse()
+	verificar(m.jugador.domador.restante(m.jugador) == 0 and m.ataque_es_rastreo(), "Rastrear vuelve al expirar la marca")
+	m = crear(true,true)
+	m.jugador.domador.rastreo_hasta = 3
 	m.atacar()
-	verificar(m.historial[0].dano==20 and m.historial[1].dano==10,"ventaja de nivel no se aplica dos veces al Acoso")
-	m=crear(true,false,false)
-	m.usar(1)
-	verificar(m.historial.size()==2 and m.historial[0].dano>0 and m.jugador.domador.restante(m.jugador)==3 and m.probabilidad_acierto(1)==100.0,"Rastreo no falla ni con un uno natural y su pronóstico coincide")
-	m=crear(true)
+	verificar(m.historial[0].dano == 20 and m.historial[1].dano == 10, "el ritmo no se aplica dos veces al Acoso")
+	m = crear(true,false,false)
 	m.atacar()
-	verificar(m.historial.size()==2 and m.jugador.domador.respuesta_en_turno==1 and m.jugador.domador.restante(m.jugador)==3,"básico combinado aplica Rastreo incluso sin marca anterior")
-	m=crear(false)
+	verificar(m.historial.size() == 2 and m.historial[0].dano > 0 and m.jugador.domador.restante(m.jugador) == 3,
+		"Rastrear no falla con un uno natural")
+	m = crear(true,false,false)
+	m.jugador.domador.rastreo_hasta = 3
 	m.atacar()
-	verificar(m.historial.size()==1 and m.jugador.domador.restante(m.jugador)==0,"antes de la cacería el básico no recibe Vínculo")
-	m=crear(true,false,false)
+	verificar(m.historial.size() == 1 and m.historial[0].dano == 0 and m.jugador.domador.restante(m.jugador) == 2,
+		"un básico fallado no alarga el rastro ni provoca Acoso")
+	m = crear(true)
+	m.rival.pv = 1
 	m.atacar()
-	verificar(m.historial.size()==1 and m.historial[0].dano==0 and m.jugador.domador.restante(m.jugador)==0,"un básico fallado no marca ni provoca Acoso")
-	m=crear(true)
-	m.rival.pv=1
-	m.usar(1)
-	verificar(m.fase==MotorDeCombate.Fase.VICTORIA and m.historial.size()==1,"no responde contra un rival muerto por el látigo")
-	m=crear(true)
-	m.rival.pv=15
-	var finales: Array[int]=[]
-	m.victoria.connect(func() -> void:finales.append(1))
+	verificar(m.fase == MotorDeCombate.Fase.VICTORIA and m.historial.size() == 1, "el compañero no responde contra un rival caído")
+	m = crear(true)
+	m.rival.pv = 8
+	var finales: Array[int] = []
+	m.victoria.connect(func() -> void: finales.append(1))
 	m.atacar()
-	verificar(m.fase==MotorDeCombate.Fase.VICTORIA and m.rival.pv==0 and finales.size()==1,"Acoso puede rematar y solo emite una victoria")
+	verificar(m.fase == MotorDeCombate.Fase.VICTORIA and m.rival.pv == 0 and finales.size() == 1, "Acoso puede rematar con una sola victoria")
 	m.reiniciar()
 	verificar(m.jugador.domador.rastreo_hasta==0 and m.jugador.domador.respuesta_en_turno==-1 and m.jugador.datos.vinculo_persecucion,"reintento limpia estados y conserva aprendizaje")
 	print("DOMADOR_FINAL: ",comprobaciones," comprobaciones; ",fallos," fallos")
