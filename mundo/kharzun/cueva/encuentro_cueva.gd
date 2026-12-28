@@ -48,12 +48,24 @@ func _viaje(padre: Node3D,p: Vector3,destino: Vector3,texto: String) -> BoteDeVi
 func _crear_fachada() -> void:
 	var boca:=Node3D.new();boca.name="AccesoCuevaProhibida";boca.position=ajustes.acceso_ciudad;ciudad.add_child(boca)
 	var obra:=preload("res://mundo/kharzun/construccion_kharzun.gd")
-	var piedra: Material=recinto._material(Color("68543d"));var negro:=StandardMaterial3D.new();negro.albedo_color=Color("0b0907");negro.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-	for lado in [-1.0,1.0]:
-		var roca:=MeshInstance3D.new();var m:=SphereMesh.new();m.radius=1;m.height=2;m.radial_segments=9;m.rings=5;roca.mesh=m;roca.material_override=piedra;roca.position=Vector3(lado*2.5,1.7,-.4);roca.scale=Vector3(1.35,2.0,1.4);boca.add_child(roca)
-	obra.bloque(boca,"CoronaRocosa",Vector3(0,4.3,-.6),Vector3(7,1.5,2.6),piedra,false)
-	obra.bloque(boca,"OscuridadInterior",Vector3(0,1.85,-1),Vector3(3.5,3.7,.08),negro,false)
-	obra.rotulo(boca,"Cueva prohibida",Vector3(0,5.5,0))
+	var negro:=StandardMaterial3D.new()
+	negro.albedo_color=Color("0b0907")
+	negro.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	var rotulo:=Vector3(0,5.5,0)
+	if ajustes.modulos_recibidos!=null and ajustes.modulos_recibidos.habilitados:
+		var montaje:=preload("res://mundo/kharzun/modulos/montaje.gd")
+		var boveda:=montaje.instancia("boveda_cueva",boca,ajustes.desfase_boveda_acceso,0,Vector3.ONE)
+		boveda.name="BovedaDeLaCueva"
+		# La sombra al fondo del vano oculta la muralla sin bloquear la llegada a la interacción.
+		obra.bloque(boca,"FondoEnPenumbra",Vector3(0,1.8,-1.45),Vector3(5.4,3.6,.06),negro,false)
+		rotulo=Vector3(0,6.4,0)
+	else:
+		var piedra: Material=recinto._material(Color("68543d"))
+		for lado in [-1.0,1.0]:
+			var roca:=MeshInstance3D.new();var m:=SphereMesh.new();m.radius=1;m.height=2;m.radial_segments=9;m.rings=5;roca.mesh=m;roca.material_override=piedra;roca.position=Vector3(lado*2.5,1.7,-.4);roca.scale=Vector3(1.35,2.0,1.4);boca.add_child(roca)
+		obra.bloque(boca,"CoronaRocosa",Vector3(0,4.3,-.6),Vector3(7,1.5,2.6),piedra,false)
+		obra.bloque(boca,"OscuridadInterior",Vector3(0,1.85,-1),Vector3(3.5,3.7,.08),negro,false)
+	obra.rotulo(boca,"Cueva prohibida",rotulo)
 func _actualizar() -> void:
 	var pendiente: bool=ciudad.estado.origen.paso=="cueva"
 	rival.visible=pendiente;zona.disponible=pendiente and not ocupado

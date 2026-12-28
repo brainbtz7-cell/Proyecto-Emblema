@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Entrada de la Cueva Prohibida integrada al principal.** La Bóveda recibida reemplaza la fachada provisional de Kharzun. Arranque y 106 controles de módulos y colisiones correctos sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-boveda-3f41fc2.
+
 **Diálogos de Junco, Albor y el Bardo incorporados al principal.** Los vecinos tienen saludos y reacciones propios. Albor conserva los tres testimonios y el mismo avance de la investigación. El Bardo usa francés breve, y la revelación de La Voz sigue ligada a aceptar su compañía. Arranque y 11 controles de diálogo pasaron sin ventanas. Respaldo codex/respaldo-dialogos-f51652c.
 
 **Origen, encargos y Domador incorporados al principal.** Brillo de portada del 10 % y logo delante de la cueva. Selección de Origen con el texto aprobado de Kharzun y el Portavoz en reposo. Misión dorada de llegada a Junco, diálogos revisados e indicadores de tablón con prioridad de entrega. Atajos A, D y 1–4. Rescate automático, nombre persistente del Whiskerwolf y Rastreo en el comando principal. Arranque y 54 controles en el principal con perfiles temporales. Partidas y acceso conservados. Respaldo codex/respaldo-menu-domador-945af96.

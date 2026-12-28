@@ -6,6 +6,8 @@ extends Resource
 @export var muestra_blender := true
 @export var desplazamiento := Vector3(0,-130,0)
 @export var acceso_ciudad := Vector3(30,0,-53)
+## Asienta la bóveda sobre el suelo y deja la boca orientada hacia el camino.
+@export var desfase_boveda_acceso := Vector3(0,-.12,-1.2)
 @export var retorno_ciudad := Vector3(30,.05,-50)
 @export var llegada := Vector3(-27,.05,14)
 @export var puesto_rival := Vector3(28,0,-3)
