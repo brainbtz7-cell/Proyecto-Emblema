@@ -69,7 +69,10 @@ func _ready() -> void:
 	_crear_viaje(Vector3(0,-50,4.5),ajustes.salida_habitacion,"Salir de la habitación")
 	_crear_viaje(Vector3(-72,0,12.6),ajustes.aparicion_habitacion,"Entrar en tu habitación")
 	_crear_sedimento()
-	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new();ambiente_sumergido.ajustes=ajustes;add_child(ambiente_sumergido)
+	ambiente_sumergido=preload("res://mundo/kharzun/ambiente_sumergido.gd").new()
+	ambiente_sumergido.ajustes=ajustes
+	ambiente_sumergido.acceso_cueva=ajustes_cueva.acceso_ciudad
+	add_child(ambiente_sumergido)
 	_crear_encuentro_antico()
 	salida_de_prueba=preload("res://mundo/kharzun/salida_de_prueba.gd").new();salida_de_prueba.name="SalidaDePrueba";salida_de_prueba.ciudad=self;add_child(salida_de_prueba)
 	_crear_cueva()
@@ -105,8 +108,14 @@ func _crear_encuentro_antico() -> void:
 
 func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
 	var npc:=PUESTO.new();npc.name=titulo.validate_node_name();npc.titulo=titulo;npc.position=p;npc.accion=accion
-	if titulo=="Forjador":npc.modelo=modelo_forjador
-	elif titulo=="Veterano del coliseo":npc.modelo=modelo_veterano
+	match titulo:
+		"Forjador":npc.modelo=modelo_forjador
+		"Veterano del coliseo":npc.modelo=modelo_veterano
+		"Vecino de la posada":npc.modelo=load("res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
+		"Trabajador del taller":npc.modelo=load("res://personajes/modelos/klaimyr/masculino_principal.tscn")
+		"Guardia del distrito":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn")
+		"Primer aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.tscn")
+		"Segundo aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn")
 	add_child(npc);return npc
 
 func _ambiente(color: Color,densidad: float) -> Environment:
@@ -252,7 +261,10 @@ func _iniciar_duelo(actor: Jugador,indice: int) -> void:
 	if indice==2 and estado.origen.paso=="segunda_vision":_abrir_segunda_vision();return
 	if combatiendo or conversando or not estado.puede_duelo(indice):return
 	conversando=true
-	if duelos[indice].atender_dialogo():Guardado.guardar()
+	var primera_charla: bool=duelos[indice].atender_dialogo()
+	if primera_charla:Guardado.guardar()
+	if indice==0 and primera_charla and is_instance_valid(vida_del_distrito):
+		await Interfaz.dialogo.decir(duelos[indice].titulo,"La Iniciativa marca quién mueve primero. Atacar o Defender ocupa tu acción. Si quieres medir el riesgo, posa el cursor sobre el ataque para ver tu probabilidad de acertar.")
 	var texto: String=ajustes.aviso_coliseo if indice==2 else ajustes.aviso_duelo
 	if is_instance_valid(vida_del_distrito) and indice<2:texto+="\n"+(["Observa cuándo prepara su ataque y decide cómo responder. Puedes defender sin esperar a tener habilidades nuevas.","Ataca cuando tengas una oportunidad y mantén un ritmo seguro; no necesitas apresurarte."][indice])
 	var aceptar: int=await Interfaz.dialogo.preguntar(duelos[indice].titulo,texto,["Comenzar la prueba","Todavía no"],1)
@@ -274,6 +286,7 @@ func abrir_duelo(indice: int) -> bool:
 	Interfaz.combate.iniciar(jugador.modelo,duelos[indice].figura,ficha.nombre,ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ficha,{"nivel":ficha.nivel,"repetible":false,"incluido_en_hito":true,"clave":"kharzun:"+str(indice)})
 	# La arena comparte el motor actual; en estas pruebas la copia del compañero se retira.
 	var arena: ArenaDeCombate=Interfaz.combate.arena
+	if arena.modelo_rival is FiguraKlaimyrArmado:arena.modelo_rival.poner_guardia(true)
 	if is_instance_valid(arena.companero_domador):arena.companero_domador.queue_free();arena.companero_domador=null
 	return true
 func _cerrar_duelo(victoria: bool,indice: int) -> void:

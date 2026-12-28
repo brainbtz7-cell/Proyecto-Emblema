@@ -1,5 +1,5 @@
 extends Node
-## Vida cotidiana del día de prueba. Los oficios usan figurantes provisionales.
+## Vida cotidiana del día de prueba; los oficios reutilizan figuras diferenciadas.
 const MOTIVACIONES: Array[String]=["Quiero servir a mi pueblo.","Quiero demostrar que estoy preparado.","Todavía estoy intentando entenderlo."]
 
 var ciudad: Node3D
@@ -20,6 +20,9 @@ func _ready() -> void:
 	vecino=ciudad._puesto("Vecino de la posada",ajustes.vecino,"Conversar");vecino.usado.connect(_vecino)
 	trabajador=ciudad._puesto("Trabajador del taller",ajustes.trabajador,"Conversar");trabajador.usado.connect(_trabajador)
 	guardia=ciudad._puesto("Guardia del distrito",ajustes.guardia,"Conversar");guardia.usado.connect(_guardia)
+	vecino.mirar_hacia(Vector3(-72,0,17))
+	trabajador.mirar_hacia(Vector3(0,-100,1.6))
+	guardia.mirar_hacia(Vector3(-26,0,44))
 	caja=_objeto("Caja de herramientas",ajustes.caja,Vector3(1.1,.65,.8),Color("735333"),_ayudar)
 	banco=_objeto("Banco de preparación",ajustes.banco,Vector3(2.8,.8,1.0),Color("725336"),_preparar)
 	if ajustes.mostrar_equipo_en_banco:_mostrar_equipo()
@@ -139,7 +142,7 @@ func hablar_forjador() -> void:
 	if not _iniciar(ciudad.forjador):return
 	var h: Dictionary=ciudad.estado.origen.hitos
 	if not h.has("encargo_forja"):
-		await _decir("Forjador","Primero prepararemos tu equipo de práctica. Ayuda al trabajador con la caja junto a la entrada y vuelve a este banco. Después, los dos aspirantes te entregarán los materiales para terminarlo.")
+		await _decir("Forjador","Primero prepararemos tu equipo de práctica. Ayuda al trabajador con la caja del recibidor y vuelve a este banco. Después, los dos aspirantes te entregarán los materiales para terminarlo.")
 		ciudad.confirmar_accion("encargo_forja")
 	elif ciudad.estado.origen.paso=="armamento" and h.has_all(["duelo_0","duelo_1"]):
 		await _decir("Forjador","Has vuelto con ambos materiales. Ajustaré las uniones y terminaré el arma. Ya sabes cómo cuidarla; ahora podrás ponerla a prueba con el Veterano.")
@@ -159,7 +162,7 @@ func objetivo() -> String:
 	if ciudad.estado.origen.paso!="armamento":return ciudad.estado.objetivo()
 	if not h.has("encargo_forja"):
 		return "Seguí al Veterano de Guerra hasta la forja." if h.has("veterano_intro") else "Hablá con el Veterano de Guerra."
-	if not h.has("ayuda_taller") and not h.has("duelo_0"):return "Ayudá al trabajador con la caja junto a la entrada de la forja."
+	if not h.has("ayuda_taller") and not h.has("duelo_0"):return "Ayudá al trabajador con la caja, dentro de la forja."
 	if not h.has("equipo_preparado") and not h.has("duelo_0"):return "Revisá tu equipo en el banco de la cámara seca de la forja."
 	return ciudad.estado.objetivo()
 func destino() -> Dictionary:
@@ -169,7 +172,9 @@ func destino() -> Dictionary:
 	if ciudad.estado.origen.paso=="armamento":
 		if h.has("encargo_forja") and not h.has("duelo_0"):
 			if not h.has("ayuda_taller"):
-				p=Vector3(0,-100,4.5) if ciudad.en_camara_seca(ciudad.jugador.global_position) else ajustes.caja;nombre="Caja de herramientas"
+				var adentro: bool=ciudad.en_camara_seca(ciudad.jugador.global_position)
+				p=ajustes.caja if adentro else Vector3(-45,0,39)
+				nombre="Caja de herramientas" if adentro else "Forja"
 			elif not h.has("equipo_preparado"):
 				p=ajustes.banco if ciudad.en_camara_seca(ciudad.jugador.global_position) else Vector3(-45,0,39);nombre="Banco de preparación"
 	return {} if nombre.is_empty() else {"posicion":Vector2(p.x,p.z),"nombre":nombre}

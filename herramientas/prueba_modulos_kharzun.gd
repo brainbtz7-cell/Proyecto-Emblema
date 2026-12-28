@@ -58,6 +58,12 @@ func correr() -> void:
 			var centro:=recorrido[i]+segmento*j/8.0
 			verificar(libre(espacio,centro+Vector3.UP*1.31),"ruta directa del Veterano despejada "+str(centro))
 	verificar(recorrido[-1].distance_to(Vector3(-45,0,39))<2.5,"Veterano espera junto a la puerta de la forja")
+	var vida: Resource=preload("res://mundo/kharzun/vida/ajustes.tres")
+	for p: Vector3 in [Vector3(0,-100,4),Vector3(-2.75,-100,1.8),Vector3(-2.5,-100,-.15),Vector3(2,-100,-1.7)]:
+		verificar(libre(espacio,p+Vector3.UP*1.31),"preparación completa alcanzable dentro de la forja "+str(p))
+	verificar(vida.caja.y==-100 and vida.trabajador.y==-100,"caja y trabajador al alcance sin un segundo viaje exterior")
+	for x: float in [-4.0,13.0]:
+		verificar(libre(espacio,Vector3(x,1.31,18)),"abertura del patio señalizada y libre x="+str(x))
 	var cueva: Node3D=preload("res://mundo/kharzun/cueva/recinto.gd").new();cueva.ajustes=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres");root.add_child(cueva);await cuadros()
 	verificar(cueva.get_meta("modulos_recibidos_instalados",false),"paredes y bóvedas de cueva instaladas")
 	var encuentro: Node=load("res://mundo/kharzun/cueva/encuentro_cueva.gd").new()
@@ -72,6 +78,9 @@ func correr() -> void:
 	var plantilla: PackedScene=load("res://mundo/kharzun/modulos/preparados/boveda_cueva.scn")
 	verificar(boveda!=null and boveda.get_meta("plantilla_modulo",null)==plantilla,"el acceso usa la bóveda recibida")
 	verificar(not boca.has_node("CoronaRocosa") and not boca.has_node("OscuridadInterior"),"la fachada anterior no se superpone a la bóveda")
+	verificar(boca.has_node("FondoRocosoDeLaBoca") and not boca.has_node("FondoEnPenumbra"),"fondo nativo en profundidad en lugar de placa negra")
+	for apoyo: StaticBody3D in boca.get_node("FondoRocosoDeLaBoca").find_children("*","StaticBody3D",true,false):
+		verificar(apoyo.collision_layer==0,"roca de fondo decorativa sin tapar la interacción")
 	verificar(boca.position==cueva.ajustes.acceso_ciudad,"la entrada se mantiene en el punto del encargo")
 	for desplazamiento_x: float in [-.5,0.0,.5]:
 		for desplazamiento_z: float in [5.0,3.0,2.0,1.0,0.0]:

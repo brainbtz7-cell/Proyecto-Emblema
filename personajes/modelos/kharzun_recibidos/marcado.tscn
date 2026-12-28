@@ -4,5 +4,7 @@
 [node name="Marcado" type="Node3D"]
 script = ExtResource("figura")
 es_marcado = true
+modelo_arma_del_duelo = "mandoble"
+escala_arma_del_duelo = 0.60
 [node name="Visual" parent="." instance=ExtResource("visual")]
 rotation = Vector3(0,3.14159265,0)

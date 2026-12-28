@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Prólogo de Kharzun y armas de sus rivales incorporados al juego principal.** Incluye la Forja y el patio, el foco del Aliento invertido, la huida y la precarga de Salbruma. Los dos aspirantes llevan armas de práctica y sus poses correspondientes. El Veterano y El Marcado usan espadas provisionales sujetas a la mano en la arena. Pasaron 204 controles, la compilación y el arranque sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-kharzun-eaa0095.
+
 **Bajíos y avisos de los vecinos incorporados al principal.** El sendero pierde las rocas y los mosaicos; la vista desde Junco comparte los nuevos manchones. Los vecinos recuerdan qué charlas ya se iniciaron. Arranque correcto en el principal y 108 comprobaciones en la copia aislada. Mismo acceso habitual. Respaldo codex/respaldo-bajios-9ad09af.
 
 **Primera guía del Veterano y signos de diálogo de Kharzun integrados al principal.** Tras la primera charla, el Veterano guía a la Forja al salir de la posada. Los diálogos pendientes usan el globo de Salbruma, que desaparece al iniciar la conversación y conserva su lectura al cargar. Arranque y 216 comprobaciones correctos sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-veterano-fa907f5.

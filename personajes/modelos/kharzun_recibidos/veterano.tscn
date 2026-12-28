@@ -5,5 +5,7 @@
 script = ExtResource("figura")
 nombre_recibido = "VeteranoDeGuerra"
 clip_conversacion = &"Mantener_conversaci_n"
+modelo_arma_del_duelo = "espada_corta"
+escala_arma_del_duelo = 0.95
 [node name="Visual" parent="." instance=ExtResource("visual")]
 rotation = Vector3(0,3.14159265,0)

@@ -65,16 +65,22 @@ func correr() -> void:
 	guardado.ruta=ruta;await avanzar(l);verificar(c.mostradas==2 and l.pagina.mostradas==2,"reintento revela solo la viñeta pendiente")
 	await avanzar(l);await avanzar(l);l.avanzar_tiempo(2);l.avanzar_tiempo(.6)
 	verificar(l.pagina.todas_aparecieron() and l.pagina.opacidad_borde()>0,"bordes aparecen después de las cuatro partes")
+	var carga: RefCounted=load("res://herramientas/prueba_salida_provisional_kharzun.gd").CargaAcotada.new()
+	carga.escena=load("res://herramientas/dobles/destino_salida_acotado.tscn")
+	c.crear_preparacion=func(_d: String)->RefCounted:return carga
 	await avanzar(l);l.avanzar_tiempo(2)
+	verificar(is_instance_valid(c._traslado) and c._traslado._preparacion==carga and not c._traslado.ocupado,"la lectura de la huida adelanta solo la carga")
 	verificar(ciudad.estado.origen.paso=="huida" and ciudad.estado.origen.hitos.has("denuncia_antico") and c.pagina_actual==1,"lectura de la denuncia confirma el comienzo de la huida")
 	# Otro cierre/reanudación conserva la segunda página, sin volver a la denuncia.
 	current_scene=null;ciudad.queue_free();await cuadros();verificar(guardado.cargar(),"checkpoint de huida recuperable")
-	change_scene_to_packed(escena);await scene_changed;ciudad=current_scene;await cuadros(12);c=ciudad.continuacion;await create_timer(.3).timeout;c.comenzar();await cuadros();l=c.lector;l.set_process(false);l.tiempo=0
+	change_scene_to_packed(escena);await scene_changed;ciudad=current_scene;await cuadros(12);c=ciudad.continuacion
+	carga.falla=true
+	c.crear_preparacion=func(_d: String)->RefCounted:return carga
+	await create_timer(.3).timeout;c.comenzar();await cuadros();l=c.lector;l.set_process(false);l.tiempo=0
 	verificar(l.indice_pagina==1 and l.pagina.tipo=="huida" and not ui.dialogo.abierto,"reanudar no repite la intro, advertencia ni denuncia")
 	verificar(not guardado.guardar_fin_del_origen(ciudad.jugador.a_diccionario()) and ciudad.estado.origen.paso=="huida","no se puede cerrar el origen sin terminar de leer la huida")
 	l.avanzar_tiempo(2)
 	for i in 3:await avanzar(l)
-	var carga: RefCounted=load("res://herramientas/prueba_salida_provisional_kharzun.gd").CargaAcotada.new();carga.escena=load("res://herramientas/dobles/destino_salida_acotado.tscn");carga.falla=true;c.crear_preparacion=func(_d: String)->RefCounted:return carga
 	await avanzar(l);l.avanzar_tiempo(2);await esperar_viaje(c)
 	verificar(l.fase=="error_traslado" and ciudad.estado.origen.paso=="huida" and guardado.origen_kharzun,"fallo de carga conserva la huida pendiente y permite reintentar")
 	var antes_destino: Dictionary=guardado._datos.duplicate(true)

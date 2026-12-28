@@ -381,7 +381,9 @@ func _recuperar_recompensas_de_encargos() -> void:
 
 func configurar_duelo(datos: Dictionary) -> void:
 	estilo_de_pelea.aplicar_al_duelo(datos, nivel_de_prueba)
-	if estilo_de_pelea is EstiloDelExplorador and estilo_de_pelea.estilo=="domador" and not whiskerwolf_reclutado:datos.player["vinculo_persecucion"]=false
+	if estilo_de_pelea is EstiloDelExplorador and estilo_de_pelea.estilo=="domador":
+		datos.player["whiskerwolf_reclutado"]=whiskerwolf_reclutado
+		if not whiskerwolf_reclutado:datos.player["vinculo_persecucion"]=false
 	datos.player.armor = equipo.para_combate()
 	datos.player.hpInitial = clampi(pv_actuales, 0, salud_maxima())
 

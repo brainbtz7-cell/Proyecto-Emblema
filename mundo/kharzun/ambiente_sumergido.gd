@@ -2,6 +2,8 @@ extends Node3D
 ## Decoración submarina local: sin colisiones, sonido, misiones o datos de guardado.
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
 var ajustes: Resource
+## Las algas enmarcan el acceso sin cubrir el vano de la cueva.
+var acceso_cueva := Vector3(30,0,-53)
 var algas: MeshInstance3D
 var burbujas_cercanas: CPUParticles3D
 var focos: Array[CPUParticles3D] = []
@@ -20,7 +22,10 @@ func _crear_algas() -> void:
 	var azar:=RandomNumberGenerator.new();azar.seed=62212
 	for j in 32:
 		var lado: float=-1.0 if j%2 else 1.0
-		raices.append(Vector3(-122+(j/2)*15.2,.10,lado*53))
+		var raiz:=Vector3(-122+(j/2)*15.2,.10,lado*53)
+		if Vector2(raiz.x,raiz.z).distance_to(Vector2(acceso_cueva.x,acceso_cueva.z))<5.0:
+			raiz.x=acceso_cueva.x+5.9
+		raices.append(raiz)
 	# Bolsillos junto a bordes y fachadas; el eje de calles y las pruebas quedan libres.
 	for p: Vector2 in [Vector2(-78,38.8),Vector2(-66,38.8),Vector2(-54.5,39.4),Vector2(-35.5,39.4),Vector2(-85,13),Vector2(-60.5,13),Vector2(-17.5,28),Vector2(24,28.5),Vector2(40.5,11),Vector2(51,34),Vector2(77,34),Vector2(92,38.8)]:
 		raices.append(Vector3(p.x,.10,p.y))

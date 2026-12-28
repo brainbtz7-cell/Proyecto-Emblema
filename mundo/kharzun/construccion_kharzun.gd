@@ -57,7 +57,14 @@ static func construir(ciudad: Node3D) -> Dictionary:
 		i+=1;edificio(ciudad,"ReservaUrbana%02d"%i,Vector3(float(r[0])+float(r[2])/2,0,float(r[1])+float(r[3])/2),Vector3(float(r[2]),5.0+(i%3)*2.1,float(r[3])),m)
 	var patio:=Node3D.new();patio.name="PatioDeInstruccion";ciudad.add_child(patio)
 	bloque(patio,"SueloPatio",Vector3(5.5,.04,13),Vector3(47,.06,26),m.clara,false)
-	for centro in [Vector3(-4,0,13),Vector3(13,0,13)]:
+	for indice_patio in 2:
+		var centro:=Vector3(-4 if indice_patio==0 else 13,0,13)
+		var nombre: String=["Primera prueba","Segunda prueba"][indice_patio]
+		rotulo(patio,nombre,centro+Vector3(-1.9,2.3,5.45))
+		for lado: float in [-1.0,1.0]:
+			var p:=centro+Vector3(lado*1.85,0,4.9)
+			bloque(patio,"PilarDeEntrada",p+Vector3.UP*.62,Vector3(.28,1.24,.28),m.arcilla,false)
+			bloque(patio,"RemateDeEntrada",p+Vector3.UP*1.28,Vector3(.4,.14,.4),m.brillo,false)
 		var aro:=MeshInstance3D.new();var anillo:=TorusMesh.new();anillo.inner_radius=4.65;anillo.outer_radius=4.8;anillo.rings=32;anillo.ring_segments=6;aro.mesh=anillo;aro.material_override=m.arcilla;aro.position=centro+Vector3.UP*.1;patio.add_child(aro)
 		for j in 12:
 			var angulo:=TAU*j/12
