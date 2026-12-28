@@ -17,14 +17,14 @@ func _ready() -> void:
 func _actualizar() -> void:
 	var paso: String=ciudad.estado.origen.paso
 	puesto.visible=paso in ["mision_antico","cueva"]
-	puesto.habilitar(paso=="mision_antico")
-	# El recordatorio sigue disponible, sin símbolo de encargo nuevo.
-	if paso=="cueva":puesto.zona.disponible=true
+	puesto.habilitar(paso in ["mision_antico","cueva"])
+	puesto.indicar_dialogo(&"encargo" if paso=="mision_antico" else &"")
 	puesto.zona.accion=("Recordar el encargo de " if paso=="cueva" else "Hablar con ")+ajustes.nombre
 
 func _hablar(actor: Node3D) -> void:
 	if en_dialogo or ciudad.conversando or ciudad.combatiendo or Interfaz.ocupada() or not puesto.visible:return
 	en_dialogo=true;ciudad.conversando=true;Interfaz.en_secuencia=true
+	if puesto.atender_dialogo():Guardado.guardar()
 	if actor!=null and actor.has_method("encarar"):actor.encarar(puesto.global_position)
 	if ciudad.estado.origen.paso=="cueva":
 		if is_instance_valid(ciudad.salida_de_prueba) and ciudad.salida_de_prueba.disponible():

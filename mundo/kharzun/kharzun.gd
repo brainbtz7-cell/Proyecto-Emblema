@@ -203,7 +203,12 @@ func _actualizar() -> void:
 	actualizar_puestos()
 
 func actualizar_puestos() -> void:
-	for i in duelos.size():duelos[i].habilitar(estado.puede_duelo(i))
+	for i in duelos.size():
+		duelos[i].habilitar(estado.puede_duelo(i))
+		duelos[i].indicar_dialogo(&"prueba")
+	if is_instance_valid(forjador):
+		var destino: String=estado.destino_actual()
+		forjador.indicar_dialogo(StringName(destino) if destino in ["forjador","forjar"] else &"")
 	if duelos.size()<3:return
 	duelos[2].visible=estado.origen.hitos.has("duelo_1")
 	if estado.origen.paso=="segunda_vision":duelos[2].zona.accion="Continuar la visión";duelos[2].habilitar(true)
@@ -229,6 +234,7 @@ func _hablar_forjador(_actor: Jugador) -> void:
 	if is_instance_valid(vida_del_distrito):vida_del_distrito.hablar_forjador();return
 	if conversando or combatiendo:return
 	conversando=true
+	if forjador.atender_dialogo():Guardado.guardar()
 	var arma: String=jugador.estilo_de_pelea.nombre_de_arma(jugador.estilo_de_pelea.arma)
 	if not estado.origen.hitos.has("encargo_forja"):
 		await Interfaz.dialogo.decir("Forjador",ajustes.saludo_forjador%arma)
@@ -246,6 +252,7 @@ func _iniciar_duelo(actor: Jugador,indice: int) -> void:
 	if indice==2 and estado.origen.paso=="segunda_vision":_abrir_segunda_vision();return
 	if combatiendo or conversando or not estado.puede_duelo(indice):return
 	conversando=true
+	if duelos[indice].atender_dialogo():Guardado.guardar()
 	var texto: String=ajustes.aviso_coliseo if indice==2 else ajustes.aviso_duelo
 	if is_instance_valid(vida_del_distrito) and indice<2:texto+="\n"+(["Observa cuándo prepara su ataque y decide cómo responder. Puedes defender sin esperar a tener habilidades nuevas.","Ataca cuando tengas una oportunidad y mantén un ritmo seguro; no necesitas apresurarte."][indice])
 	var aceptar: int=await Interfaz.dialogo.preguntar(duelos[indice].titulo,texto,["Comenzar la prueba","Todavía no"],1)

@@ -11,4 +11,5 @@ extends Resource
 @export var guardia := Vector3(-26,0,38)
 @export var caja := Vector3(-51.3,0,41.0)
 @export var banco := Vector3(-2.5,-100,-1.0)
-@export var ruta_veterano: Array[Vector3] = [Vector3(-72,0,16),Vector3(-58,0,16),Vector3(-58,0,41),Vector3(-49,0,42)]
+## De la posada al costado de la puerta, rodeando la esquina oeste de la forja.
+@export var ruta_veterano: Array[Vector3] = [Vector3(-72,0,16),Vector3(-56.8,0,41.75),Vector3(-46.5,0,41.75),Vector3(-45,0,41.15)]

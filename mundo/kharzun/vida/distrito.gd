@@ -1,5 +1,7 @@
 extends Node
 ## Vida cotidiana del día de prueba. Los oficios usan figurantes provisionales.
+const MOTIVACIONES: Array[String]=["Quiero servir a mi pueblo.","Quiero demostrar que estoy preparado.","Todavía estoy intentando entenderlo."]
+
 var ciudad: Node3D
 var ajustes: Resource
 var automatico:=true
@@ -52,7 +54,9 @@ func _objeto(titulo: String,p: Vector3,tamano: Vector3,color: Color,accion: Call
 	var material:=StandardMaterial3D.new();material.albedo_color=color;m.material_override=material;objeto.add_child(m)
 	var zona:=Interactuable.new();zona.name="Interactuable";zona.accion=titulo
 	var col:=CollisionShape3D.new();var esfera:=SphereShape3D.new();esfera.radius=1.5;col.shape=esfera;col.position.y=.8;zona.add_child(col);zona.usado.connect(accion);objeto.add_child(zona)
-	var rotulo:=Label3D.new();rotulo.name="Rotulo";rotulo.text="! "+titulo;rotulo.position.y=1.7;rotulo.billboard=BaseMaterial3D.BILLBOARD_ENABLED;rotulo.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");rotulo.font_size=32;rotulo.pixel_size=.008;objeto.add_child(rotulo)
+	var rotulo:=Label3D.new();rotulo.name="Rotulo";rotulo.text=titulo;rotulo.position.y=1.7;rotulo.billboard=BaseMaterial3D.BILLBOARD_ENABLED;rotulo.font=preload("res://interfaz/fuentes/cormorant_garamond.ttf");rotulo.font_size=32;rotulo.pixel_size=.008;objeto.add_child(rotulo)
+	var marca:=preload("res://mundo/kharzun/puesto_kharzun.gd").crear_marca_dialogo(2.15)
+	objeto.add_child(marca)
 	return objeto
 func _physics_process(delta: float) -> void:
 	_cuadros=mini(6,_cuadros+1)
@@ -63,17 +67,23 @@ func _physics_process(delta: float) -> void:
 		if not ciudad.continuacion._despidiendo:ciudad.duelos[2].velocidad_narrativa=Vector3.ZERO
 		return
 	var v: Node3D=ciudad.duelos[2]
-	if motivacion.is_empty() or tramo>=ajustes.ruta_veterano.size():v.velocidad_narrativa=Vector3.ZERO;return
+	if tramo>=ajustes.ruta_veterano.size():v.velocidad_narrativa=Vector3.ZERO;return
 	if ciudad.jugador.global_position.distance_to(v.global_position)>ajustes.distancia_de_espera:v.velocidad_narrativa=Vector3.ZERO;return
 	var destino: Vector3=ajustes.ruta_veterano[tramo]
-	var previo:=v.position;v.position=v.position.move_toward(destino,ajustes.velocidad_veterano*delta);v.velocidad_narrativa=(v.position-previo)/maxf(.001,delta);v.mirar_hacia(destino)
-	if v.position.distance_to(destino)<.05:tramo+=1
+	var previo:=v.position
+	v.mirar_hacia(destino)
+	v.position=v.position.move_toward(destino,ajustes.velocidad_veterano*delta)
+	v.velocidad_narrativa=(v.position-previo)/maxf(.001,delta)
+	if v.position.distance_to(destino)<.03:
+		v.position=destino
+		tramo+=1
 func _exterior() -> bool:
 	return activa() and ciudad.estado.origen.paso=="armamento" and ciudad.estado.origen.hitos.has("veterano_intro") and not ciudad.estado.origen.hitos.has("duelo_1")
 func colocar_veterano() -> bool:
 	if not _exterior():return false
 	var v: Node3D=ciudad.duelos[2];v.show();v.habilitar(not ocupado);v.zona.accion="Hablar con el Veterano"
-	if v.position.y< -30 or (tramo==0 and motivacion.is_empty()):v.position=ajustes.ruta_veterano[maxi(0,mini(tramo,ajustes.ruta_veterano.size()-1))]
+	v.indicar_dialogo(&"")
+	if v.position.y< -30 or tramo==0:v.position=ajustes.ruta_veterano[0]
 	return true
 func usar_veterano() -> bool:
 	if not activa():return false
@@ -86,20 +96,22 @@ func _iniciar(interlocutor: Node3D=null) -> bool:
 	if is_instance_valid(interlocutor):
 		ciudad.jugador.encarar(interlocutor.global_position)
 		if interlocutor.has_method("mirar_hacia"):interlocutor.mirar_hacia(ciudad.jugador.global_position)
+		if interlocutor.has_method("atender_dialogo") and interlocutor.atender_dialogo():Guardado.guardar()
 	return true
 func _fin() -> void:
 	Interfaz.dialogo.cerrar();ocupado=false;ciudad.conversando=false;Interfaz.en_secuencia=false;actualizar();ciudad._actualizar()
 func _decir(nombre: String,texto: String) -> void:
 	await Interfaz.dialogo.decir(nombre,texto.replace("{nombre}",Guardado.nombre_protagonista))
+## La elección forma parte de la primera charla y se guarda al confirmar su hito.
+func elegir_motivacion() -> void:
+	if not motivacion.is_empty():return
+	var elegida: int=await Interfaz.dialogo.preguntar("Veterano de Guerra","Antes de entrar en la forja, dime: ¿qué esperas de este día?",MOTIVACIONES,2)
+	if elegida>=0 and elegida<MOTIVACIONES.size():motivacion=MOTIVACIONES[elegida]
+	await _decir("Veterano de Guerra","Cuando salgas, te esperaré en la calle. Vamos juntos a la forja. Si te quedas atrás, haré una pausa.")
+
 func _conversar_veterano() -> void:
 	if not _iniciar(ciudad.duelos[2]):return
-	if motivacion.is_empty():
-		var opciones: Array[String]=["Quiero servir a mi pueblo.","Quiero demostrar que estoy preparado.","Todavía estoy intentando entenderlo."]
-		var elegida: int=await Interfaz.dialogo.preguntar("Veterano de Guerra","Antes de entrar en la forja, dime: ¿qué esperas de este día?",opciones,2)
-		if elegida>=0 and elegida<opciones.size():
-			motivacion=opciones[elegida]
-			if not Guardado.guardar():motivacion="";Interfaz.mostrar_aviso_contextual("No se pudo guardar","Volvé a hablar con el Veterano para elegir de nuevo.")
-	await _decir("Veterano de Guerra","Hoy veremos cómo luchas. Pero recuerda que la gente de estas calles es la razón por la que lo haces. Camina conmigo hasta el taller; te esperaré si te detienes.")
+	await _decir("Veterano de Guerra","El forjador nos espera." if tramo<ajustes.ruta_veterano.size() else "Aquí es. Entra y habla con el forjador.")
 	_fin()
 func _vecino(_actor: Jugador) -> void:
 	if not _iniciar(vecino):return
@@ -135,7 +147,7 @@ func hablar_forjador() -> void:
 	else:await _decir("Forjador",objetivo())
 	_fin()
 func reconocer() -> void:
-	if ciudad.estado.origen.paso!="segunda_vision" or ciudad.estado.origen.hitos.has("reconocimiento") or not _iniciar():return
+	if ciudad.estado.origen.paso!="segunda_vision" or ciudad.estado.origen.hitos.has("reconocimiento") or not _iniciar(ciudad.duelos[2]):return
 	await _decir("Veterano de Guerra","Bien. Ya has demostrado que puedes luchar. Lo que hagas con esa fuerza también hablará de ti.")
 	await _decir("Veterano de Guerra","Tómate un momento. Los vecinos querrán saber cómo te ha ido.")
 	ciudad.confirmar_accion("reconocimiento");_fin()
@@ -145,7 +157,8 @@ func objetivo() -> String:
 	var h: Dictionary=ciudad.estado.origen.hitos
 	if ciudad.estado.origen.paso=="segunda_vision":return "Hablá con el Veterano." if not h.has("reconocimiento") else "Tomate un momento y salí del coliseo. Podés hablar con el vecino."
 	if ciudad.estado.origen.paso!="armamento":return ciudad.estado.objetivo()
-	if not h.has("encargo_forja"):return "Hablá con el Veterano junto a la posada y entrá en la forja."
+	if not h.has("encargo_forja"):
+		return "Seguí al Veterano de Guerra hasta la forja." if h.has("veterano_intro") else "Hablá con el Veterano de Guerra."
 	if not h.has("ayuda_taller") and not h.has("duelo_0"):return "Ayudá al trabajador con la caja junto a la entrada de la forja."
 	if not h.has("equipo_preparado") and not h.has("duelo_0"):return "Revisá tu equipo en el banco de la cámara seca de la forja."
 	return ciudad.estado.objetivo()
@@ -154,8 +167,7 @@ func destino() -> Dictionary:
 	var h: Dictionary=ciudad.estado.origen.hitos
 	var p:=Vector3.ZERO;var nombre:=""
 	if ciudad.estado.origen.paso=="armamento":
-		if motivacion.is_empty() and h.has("veterano_intro") and not h.has("encargo_forja"):p=ciudad.duelos[2].position;nombre="Veterano de Guerra"
-		elif h.has("encargo_forja") and not h.has("duelo_0"):
+		if h.has("encargo_forja") and not h.has("duelo_0"):
 			if not h.has("ayuda_taller"):
 				p=Vector3(0,-100,4.5) if ciudad.en_camara_seca(ciudad.jugador.global_position) else ajustes.caja;nombre="Caja de herramientas"
 			elif not h.has("equipo_preparado"):
@@ -168,11 +180,17 @@ func actualizar() -> void:
 	caja.get_node("Rotulo").visible=caja.get_node("Interactuable").disponible
 	banco.get_node("Interactuable").disponible=ciudad.estado.origen.paso=="armamento" and h.has("ayuda_taller") and not h.has("equipo_preparado")
 	banco.get_node("Rotulo").visible=banco.get_node("Interactuable").disponible
-	if ciudad.estado.origen.paso=="segunda_vision":vecino.position=Vector3(42,0,22)
+	for objeto: Node3D in [caja,banco]:
+		objeto.get_node("GloboDeDialogo").visible=objeto.get_node("Interactuable").disponible
+	var tras_prueba: bool=ciudad.estado.origen.paso=="segunda_vision"
+	if tras_prueba:vecino.position=Vector3(42,0,22)
+	vecino.indicar_dialogo(&"resultado_de_la_prueba" if tras_prueba else &"saludo")
+	trabajador.indicar_dialogo(&"herramientas" if h.has("encargo_forja") and not h.has("ayuda_taller") else &"")
+	guardia.indicar_dialogo(&"saludo" if ciudad.estado.origen.paso=="armamento" else &"")
 func a_diccionario() -> Dictionary:return {"version":1,"motivacion":motivacion,"tramo":tramo}
 func desde_diccionario(datos: Dictionary) -> void:
 	if datos.get("version")!=1 or not datos.get("motivacion") is String:return
-	if not datos.motivacion in ["","Quiero servir a mi pueblo.","Quiero demostrar que estoy preparado.","Todavía estoy intentando entenderlo."]:return
+	if datos.motivacion!="" and not datos.motivacion in MOTIVACIONES:return
 	motivacion=datos.motivacion;tramo=clampi(int(datos.get("tramo",0)),0,ajustes.ruta_veterano.size());actualizar()
 	if _exterior():ciudad.duelos[2].position=ajustes.ruta_veterano[maxi(0,tramo-1)];ciudad.duelos[2].velocidad_narrativa=Vector3.ZERO
 func _exit_tree() -> void:
