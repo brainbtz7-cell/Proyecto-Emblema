@@ -17,9 +17,11 @@ static func posicion_de_contacto(actor: Node3D, rival: Node3D, alcance: float) -
 	var hacia := destino-actor.position
 	hacia.y = 0
 	var recorrido := maxf(0.0,hacia.length()-alcance)
+	var paso_maximo := float(actor.get_meta("paso_de_combate",-1.0))
+	if paso_maximo>=0.0:recorrido=minf(recorrido,paso_maximo)
 	if is_zero_approx(recorrido):return actor.position
 	var contacto := actor.position+hacia.normalized()*recorrido
-	contacto.y = lerpf(actor.position.y,destino.y,.65)
+	contacto.y = lerpf(actor.position.y,destino.y,.65) if paso_maximo<0.0 else actor.position.y
 	return contacto
 
 
@@ -87,11 +89,8 @@ func corte(arma: ArmaDelGuerrero, atacante: Node3D, blanco: Node3D, alternado: b
 	var lado := -1.0 if alternado else 1.0
 	var origen := atacante.position
 	var rotacion := atacante.rotation
-	var diferencia := blanco.position - origen
-	var horizontal := Vector3(diferencia.x, 0, diferencia.z)
-	var avance := maxf(horizontal.length() - arma.alcance(), 0.0)
 	var marca := posicion_de_contacto(atacante,blanco,arma.alcance())
-	marca.y = lerpf(origen.y, blanco.position.y, .75)
+	if not atacante.has_meta("paso_de_combate"):marca.y=lerpf(origen.y,blanco.position.y,.75)
 
 	var alzar := 138.0 if hacha else 116.0
 	var impacto := 10.0 if hacha else 0.0
@@ -176,7 +175,7 @@ func defender(modelo: Node3D) -> void:
 
 
 func alistar(modelo: Node3D, angulo: float, texto: String, color: Color) -> void:
-	_mostrar_impacto(modelo.global_position + Vector3.UP * 0.9, texto, color, false)
+	if not texto.is_empty():_mostrar_impacto(modelo.global_position + Vector3.UP * 0.9, texto, color, false)
 	if modelo.has_method("preparar_postura"):
 		modelo.preparar_postura(angulo)
 		await get_tree().create_timer(.29).timeout
@@ -219,7 +218,7 @@ func golpear(
 	var hacia := blanco.global_position - atacante.global_position
 	hacia.y = 0.0
 	var direccion := hacia.normalized()
-	var impulso := minf(hacia.length() * 0.53, 0.78 * fuerza)
+	var impulso := minf(hacia.length() * 0.53, float(atacante.get_meta("paso_de_combate",0.78 * fuerza)))
 	var paso := (atacante.get_parent() as Node3D).global_basis.inverse() * direccion
 	var golpe := create_tween()
 	var espera := 0.16 * fuerza

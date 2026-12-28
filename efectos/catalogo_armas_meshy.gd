@@ -7,7 +7,7 @@ extends Resource
 @export_range(0,1,.05) var rugosidad_minima := .60
 var _materiales: Dictionary = {}
 
-func montar(arma: ArmaDelGuerrero) -> void:
+func montar(arma: Node3D) -> void:
 	if not habilitado:return
 	var nombres := {"war_spear":"lanza","trident":"tridente","greatsword":"mandoble","war_axe":"hacha","mace_shield":"maza","scepter_shield":"vara","shortsword_dagger":"espada_corta","dual_daggers":"daga","whip":"mango_latigo","bow":"arco"}
 	var nombre: String = nombres.get(arma.id,"")
@@ -16,7 +16,7 @@ func montar(arma: ArmaDelGuerrero) -> void:
 		for pieza in arma.arco.get_children():
 			if pieza is MeshInstance3D and (pieza.name.begins_with("Pala") or pieza.name == "Empunadura"):pieza.hide()
 		instanciar(nombre,arma.arco)
-		var modelo := arma.arco.get_node("ModeloMeshy")
+		var modelo: Node3D = arma.arco.get_node("ModeloMeshy")
 		for extremo: String in ["Superior","Inferior"]:
 			var punto := modelo.find_child("Anclaje"+extremo,true,false) as Node3D
 			if punto != null:arma.arco.set("extremo_"+extremo.to_lower(),arma.arco.to_local(punto.global_position))

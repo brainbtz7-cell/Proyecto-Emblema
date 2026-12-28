@@ -25,6 +25,8 @@ var escenario: Node3D
 var modelo_propio: Node3D
 var modelo_rival: Node3D
 var companero_domador: Node3D
+## Paso máximo en los ataques del protagonista, en metros de la arena.
+@export_range(0.0,1.0,.05) var paso_protagonista := .45
 var arma_propia: ArmaDelGuerrero
 var marca: MeshInstance3D
 var entorno: EntornoDeCombate
@@ -87,6 +89,7 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	puntos[0].y = entorno.altura(puntos[0].x, puntos[0].z, centro.y)
 	puntos[1].y = entorno.altura(puntos[1].x, puntos[1].z, centro.y)
 	modelo_propio = propio.duplicate() as Node3D
+	modelo_propio.set_meta("paso_de_combate",paso_protagonista)
 	modelo_rival = rival.duplicate() as Node3D
 	# El equipo de exploración se vuelve a crear con referencias a los brazos de la copia.
 	for equipo in modelo_propio.find_children("*", "Node3D", true, false):

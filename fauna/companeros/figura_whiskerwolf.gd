@@ -9,7 +9,9 @@ const MODELO := preload("res://fauna/companeros/whiskerwolf/whiskerwolf.glb")
 @export var margen_de_apoyo := .003
 ## Reposo generado desde la pose neutra del modelo; respiración, orejas y cola suaves.
 @export var periodo_reposo := 4.8
-@export var amplitud_respiracion := .006
+@export var amplitud_respiracion := .012
+## Desplazamiento suave del peso del pecho en reposo.
+@export_range(0.0,.08,.002) var balanceo_reposo := .026
 @export var amplitud_cola_reposo := .035
 ## Umbral para pasar a carrera; la curva fuente de caminar se conserva.
 @export var umbral_carrera := 3.8
@@ -62,12 +64,34 @@ func _crear_reposo() -> void:
 			var onda := sin(TAU*i/4.0)
 			if tipo==Animation.TYPE_POSITION_3D:animacion.track_insert_key(pista,t,base.origin)
 			elif tipo==Animation.TYPE_ROTATION_3D:
-				var angulo := onda*(amplitud_cola_reposo if nombre.begins_with("tail_") else .012 if nombre in ["head_02","head_05","head_06"] else 0.0)
-				animacion.track_insert_key(pista,t,base.basis.get_rotation_quaternion()*Quaternion(Vector3.UP,angulo))
+				var angulo := onda*(amplitud_cola_reposo if nombre.begins_with("tail_") else .018 if nombre in ["head_02","head_05","head_06"] else 0.0)
+				var torso := onda*balanceo_reposo if nombre=="spine_03" else 0.0
+				var giro := Quaternion(Vector3.UP,angulo)*Quaternion(Vector3.FORWARD,torso)
+				animacion.track_insert_key(pista,t,base.basis.get_rotation_quaternion()*giro)
 			elif tipo==Animation.TYPE_SCALE_3D:
 				var respiracion := Vector3(1.0+onda*amplitud_respiracion,1.0,1.0+onda*amplitud_respiracion*.5) if nombre=="spine_03" else Vector3.ONE
 				animacion.track_insert_key(pista,t,base.basis.get_scale()*respiracion)
+	_agregar_respiracion_del_torax(animacion)
 	animaciones.get_animation_library(&"").add_animation(REPOSO,animacion)
+
+func _agregar_respiracion_del_torax(animacion: Animation) -> void:
+	var torax:=esqueleto.find_bone("spine_03")
+	if torax<0:return
+	var referencia:=esqueleto.get_bone_rest(torax)
+	var ruta:=NodePath(str(animaciones.get_node(animaciones.root_node).get_path_to(esqueleto))+":spine_03")
+	# El clip de marcha del archivo recibido no tiene pistas para este hueso.
+	for tipo: int in [Animation.TYPE_ROTATION_3D,Animation.TYPE_SCALE_3D]:
+		if animacion.find_track(ruta,tipo)>=0:continue
+		var pista:=animacion.add_track(tipo)
+		animacion.track_set_path(pista,ruta)
+		for i in 5:
+			var tiempo:=periodo_reposo*i/4.0
+			var onda:=sin(TAU*i/4.0)
+			if tipo==Animation.TYPE_ROTATION_3D:
+				animacion.rotation_track_insert_key(pista,tiempo,referencia.basis.get_rotation_quaternion()*Quaternion(Vector3.FORWARD,onda*balanceo_reposo))
+			else:
+				var dilatacion:=Vector3(1+onda*amplitud_respiracion,1,1+onda*amplitud_respiracion*.5)
+				animacion.scale_track_insert_key(pista,tiempo,referencia.basis.get_scale()*dilatacion)
 
 func _process(delta: float) -> void:
 	if animaciones==null:return

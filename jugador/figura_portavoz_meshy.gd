@@ -243,6 +243,8 @@ func _process(delta: float) -> void:
 		elif _guardia_equipo and _arma_actual()!=null and _poses_equipo.preparada.has(_arma_actual().id):_reproducir(_poses_equipo.nombre(_arma_actual().id,true),1.0)
 		else:_reproducir(perfil.reposo,1.0)
 	animador.advance(delta*_velocidad_clip)
+	if _en_suelo and not nadando and _rapidez_visual<perfil.umbral_de_marcha and not _salto_del_clip and _clip_forzado.is_empty():
+		_rotar("Columna",Vector3.FORWARD,perfil.balanceo_reposo*sin(_tiempo*TAU/maxf(.3,perfil.periodo_respiracion)))
 	if _brazos_del_clip:
 		_capturar_mano_del_clip()
 		if _corte_hacha_en_curso:_actualizar_rumbo_hacha((esqueleto.global_basis*_mano_del_clip.basis.x).normalized(),delta)

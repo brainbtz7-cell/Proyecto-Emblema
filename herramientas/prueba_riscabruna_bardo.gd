@@ -185,7 +185,7 @@ func probar_combate(bardo: CharacterBody3D) -> void:
 	var combate: Control = interfaz.combate
 	await combate.iniciar(jugador.modelo,rival.get_node("Modelo"),"Prueba de canciones",18,1,ManiobrasDeCombate.Estilo.USCITA,0,ficha)
 	await cuadros()
-	verificar(combate.motor.jugador.datos.bonos_companero.ataque==1 and combate._cancion.visible and combate._cancion.text.contains("Ataque"),"duelo real recibe y muestra la canción equipada")
+	verificar(combate.motor.jugador.datos.bonos_companero.ataque==1,"duelo real recibe el bono de la canción equipada")
 	verificar(not bardo.equipar_cancion(&"iniciativa") and bardo.cancion==&"ataque","no cambia canciones durante el combate")
 	var probabilidad: float = combate.motor.probabilidad_acierto()
 	verificar(combate._atacar.tooltip_text.contains("%.1f"%probabilidad),"ayuda del botón refleja el porcentaje real con el Bardo")

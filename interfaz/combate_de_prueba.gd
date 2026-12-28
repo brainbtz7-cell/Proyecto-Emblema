@@ -34,7 +34,6 @@ var _cerrando := false
 var _titulo: Label
 var _lugar: Label
 var _postura: Label
-var _cancion: Label
 var _resultado: Label
 var _estado_propio: Label
 var _estado_rival: Label
@@ -67,8 +66,22 @@ var _gestos_duelista: GestosDuelista
 var _gestos_domador: GestosDomador
 var _gestos_cazador: Node
 var _acciones_hud: HBoxContainer
+var _espacio_basicas: CenterContainer
+var _espacio_habilidades: CenterContainer
+var _espacio_ficha: CenterContainer
+var _boton_ficha: Button
+var _filas_habilidades: Array[HBoxContainer] = []
 var _banda_hud: Panel
 var _resumen_hud: Control
+var _jugador_hud: Control
+var _rival_hud: Control
+var _turno_hud: Control
+var _extras_hud: VBoxContainer
+var _aviso_accion: Label
+var _tiempo_aviso: Tween
+var _grano: ShaderMaterial
+var _lugar_de_piel := ""
+
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -96,12 +109,6 @@ func _caja(padre: Node, posicion: Vector2, tamano: Vector2, ancla: Vector2) -> V
 	panel.offset_right = posicion.x + tamano.x
 	panel.offset_bottom = posicion.y + tamano.y
 	panel.custom_minimum_size = tamano
-	var fondo := panel.get_theme_stylebox("panel").duplicate() as StyleBox
-	fondo.content_margin_left = 10
-	fondo.content_margin_right = 10
-	fondo.content_margin_top = 8
-	fondo.content_margin_bottom = 8
-	panel.add_theme_stylebox_override("panel", fondo)
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override("separation", 4)
 	panel.add_child(columna)
@@ -111,6 +118,7 @@ func _etiqueta(padre: Node, texto: String, fuente := 17) -> Label:
 	var etiqueta := Label.new()
 	etiqueta.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	etiqueta.text = texto
+	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	etiqueta.add_theme_font_size_override("font_size",maxi(piel.tipografia.secundario,fuente))
 	padre.add_child(etiqueta)
 	return etiqueta
@@ -123,13 +131,6 @@ func _boton(padre: Node, texto: String, accion: Callable, tamano: Vector2) -> Bu
 	padre.add_child(boton)
 	boton.add_theme_font_size_override("font_size",piel.tipografia.opciones)
 	boton.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	for estado in ["normal", "hover", "pressed", "disabled"]:
-		var fondo := boton.get_theme_stylebox(estado).duplicate() as StyleBox
-		fondo.content_margin_left = 6
-		fondo.content_margin_right = 6
-		fondo.content_margin_top = 4
-		fondo.content_margin_bottom = 4
-		boton.add_theme_stylebox_override(estado, fondo)
 	boton.mouse_entered.connect(_animador.pulso.bind(boton, Color("fff0c2")))
 	boton.focus_entered.connect(_animador.pulso.bind(boton, Color("fff0c2")))
 	boton.button_down.connect(_animador.pulso.bind(boton, Color("c6d69a")))
@@ -161,39 +162,38 @@ func _construir_hud() -> void:
 	banda.anchor_right = 1
 	banda.offset_top = -148
 	banda.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fondo_banda := piel.estilo(piel.panel.darkened(.25))
-	fondo_banda.fondo.a = .94
-	banda.add_theme_stylebox_override("panel", fondo_banda)
-	var turno := _caja(_controles, Vector2(24, 20), Vector2(240, 60), Vector2.ZERO)
-	_titulo = _etiqueta(turno, "Turno")
+	banda.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	var textura := ColorRect.new()
+	textura.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banda.add_child(textura)
+	textura.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_grano = ShaderMaterial.new()
+	_grano.shader = preload("res://interfaz/grano_de_combate.gdshader")
+	textura.material = _grano
+	var turno := _caja(_controles, Vector2(-137, 20), Vector2(274, 58), Vector2(.5,0))
+	_turno_hud=turno.get_parent()
+	_titulo = _etiqueta(turno, "Turno", 20)
 	_lugar = _etiqueta(turno, "", 13)
-	_postura = _etiqueta(turno, "", 13)
-	_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_postura.custom_minimum_size.x = 240
-	_guardia_duelo=Button.new()
-	_guardia_duelo.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
-	_guardia_duelo.add_theme_font_size_override("font_size",piel.tipografia.secundario)
-	_guardia_duelo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_guardia_duelo.pressed.connect(_cambiar_guardia_duelo)
-	turno.add_child(_guardia_duelo)
-	_guardia_duelo.hide()
 	_ciclo = _etiqueta(turno,"",12)
-	_ciclo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_ciclo.custom_minimum_size.x=260
-	_despejar=_boton(turno,"Despejar obstáculo",_accion_contextual.bind(false),Vector2(240,36))
-	_anclaje=_boton(turno,"Retirar el anclaje",_accion_contextual.bind(true),Vector2(240,36))
-	_cancion = _etiqueta(turno,"",13)
-	_cancion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_cancion.custom_minimum_size.x = 240
+	_ciclo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_extras_hud=VBoxContainer.new()
+	_extras_hud.add_theme_constant_override("separation",4)
+	_extras_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_controles.add_child(_extras_hud)
+	_guardia_duelo=_boton(_extras_hud,"Cambiar guardia",_cambiar_guardia_duelo,Vector2(146,35))
+	_despejar=_boton(_extras_hud,"Despejar obstáculo",_accion_contextual.bind(false),Vector2(146,35))
+	_anclaje=_boton(_extras_hud,"Retirar el anclaje",_accion_contextual.bind(true),Vector2(146,35))
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
-	enemigo.get_parent().gui_input.connect(_tarjeta_rival)
+	_rival_hud=enemigo.get_parent()
+	_rival_hud.gui_input.connect(_tarjeta_rival)
 	var cabecera_rival:=HBoxContainer.new()
 	enemigo.add_child(cabecera_rival)
 	_pv_rival = _etiqueta(cabecera_rival, "", 18)
 	_pv_rival.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_pv_rival.custom_minimum_size.x=160
+	_pv_rival.custom_minimum_size.x=110
 	_pv_rival.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	var inspeccion := _boton(cabecera_rival, "i", _abrir_ficha.bind(false), Vector2(24, 28))
+	var inspeccion := _boton(cabecera_rival, "i", _abrir_ficha.bind(false), Vector2(34, 34))
+	inspeccion.autowrap_mode=TextServer.AUTOWRAP_OFF
 	inspeccion.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
 	inspeccion.tooltip_text = "Inspeccionar rival · clic derecho o I"
 	_barra_rival = ProgressBar.new()
@@ -202,72 +202,68 @@ func _construir_hud() -> void:
 	enemigo.add_child(_barra_rival)
 	_estado_rival = _etiqueta(enemigo, "", 11)
 	_estado_rival.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var jugador := _caja(_controles, Vector2(18, -132), Vector2(250, 112), Vector2(0, 1))
-	# Más estados hacen crecer la tarjeta hacia arriba, sin salir del borde inferior.
-	(jugador.get_parent() as Control).grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_identidad = _etiqueta(jugador, "Portavoz · Guerrero\nEspecialista", 13)
-	_pv_propio = _etiqueta(jugador, "", 14)
-	_pv_propio.add_theme_font_size_override("font_size",22)
+	var jugador := _caja(_controles, Vector2(18, -122), Vector2(194, 104), Vector2(0, 1))
+	_jugador_hud=jugador.get_parent()
+	_jugador_hud.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_identidad = _etiqueta(jugador, "", 19)
+	_identidad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_pv_propio = _etiqueta(jugador, "", 17)
 	_barra_propia = ProgressBar.new()
 	_barra_propia.show_percentage = false
-	_barra_propia.custom_minimum_size.y = 9
+	_barra_propia.custom_minimum_size.y = 8
 	jugador.add_child(_barra_propia)
+	_postura = _etiqueta(jugador, "", 13)
+	_postura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_estado_propio = _etiqueta(jugador, "", 11)
 	_estado_propio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var acciones := HBoxContainer.new()
-	_acciones_hud=acciones
+	_acciones_hud = acciones
 	_controles.add_child(acciones)
-	acciones.anchor_left = .5
-	acciones.anchor_right = .5
 	acciones.anchor_top = 1
 	acciones.anchor_bottom = 1
-	acciones.offset_left = -290
-	acciones.offset_right = 316
-	acciones.offset_top = -118
-	acciones.offset_bottom = -18
-	acciones.add_theme_constant_override("separation", 8)
-	_atacar = _boton(acciones, "Atacar", _accion.bind("atacar"), Vector2(105, 72))
-	_guardia = _boton(acciones, "Defender", _accion.bind("guardia"), Vector2(105, 72))
-	_atacar.size_flags_vertical = Control.SIZE_SHRINK_END
-	_guardia.size_flags_vertical = Control.SIZE_SHRINK_END
-	var casillas := GridContainer.new()
-	casillas.columns = 2
-	casillas.add_theme_constant_override("h_separation", 8)
-	casillas.add_theme_constant_override("v_separation", 8)
-	acciones.add_child(casillas)
-	for i in 4:
-		var boton := _boton(casillas, "", _preparar.bind(i + 1), Vector2(180, 64))
-		boton.add_theme_font_size_override("font_size",piel.tipografia.secundario)
-		_habilidades.append(boton)
-		if i == 0:
-			boton.add_theme_stylebox_override("normal", piel.estilo(piel.arcilla))
-			boton.add_theme_stylebox_override("hover", piel.estilo(piel.arcilla.lightened(.15)))
-			boton.add_theme_stylebox_override("pressed", piel.estilo(piel.arcilla.darkened(.12), true))
-	var ficha := _boton(_controles, "Ficha", _abrir_ficha.bind(true), Vector2(92, 38))
-	ficha.anchor_left = 1
-	ficha.anchor_right = 1
-	ficha.anchor_top = 1
-	ficha.anchor_bottom = 1
-	ficha.offset_left = -116
-	ficha.offset_right = -24
-	ficha.offset_top = -76
-	ficha.offset_bottom = -38
-	_retirada = _boton(_controles, "Retirarse", _retirarse, Vector2(92, 38))
-	_retirada.anchor_left = 1
-	_retirada.anchor_right = 1
-	_retirada.anchor_top = 1
-	_retirada.anchor_bottom = 1
-	_retirada.offset_left = -116
-	_retirada.offset_right = -24
-	_retirada.offset_top = -122
-	_retirada.offset_bottom = -84
+	acciones.anchor_right = 1
+	acciones.add_theme_constant_override("separation", 12)
+	acciones.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_espacio_basicas = CenterContainer.new()
+	acciones.add_child(_espacio_basicas)
+	var basicas := HBoxContainer.new()
+	basicas.add_theme_constant_override("separation", 8)
+	_espacio_basicas.add_child(basicas)
+	_atacar = _boton(basicas, "Atacar", _accion.bind("atacar"), Vector2(92, 54))
+	_guardia = _boton(basicas, "Defender", _accion.bind("guardia"), Vector2(92, 54))
+	_atacar.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_guardia.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_espacio_habilidades = CenterContainer.new()
+	_espacio_habilidades.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	acciones.add_child(_espacio_habilidades)
+	var habilidades := VBoxContainer.new()
+	habilidades.add_theme_constant_override("separation", 8)
+	_espacio_habilidades.add_child(habilidades)
+	for i in 2:
+		var fila := HBoxContainer.new()
+		fila.alignment = BoxContainer.ALIGNMENT_CENTER
+		fila.add_theme_constant_override("separation", 8)
+		habilidades.add_child(fila)
+		_filas_habilidades.append(fila)
+		for j in 2:
+			var boton := _boton(fila, "", _preparar.bind(i * 2 + j + 1), Vector2(146, 44))
+			boton.add_theme_font_size_override("font_size", piel.tipografia.secundario)
+			_habilidades.append(boton)
+	_espacio_ficha = CenterContainer.new()
+	acciones.add_child(_espacio_ficha)
+	_boton_ficha = _boton(_espacio_ficha, "Ficha", _abrir_ficha.bind(true), Vector2(146, 35))
+	_retirada = _boton(_extras_hud, "Retirarse", _retirarse, Vector2(146,35))
 	_retirada.tooltip_text = "Abandonar el encuentro conservando los PV restantes, sin EXP ni avance de encargos."
-	var resumen := _caja(_controles, Vector2(-260, -196), Vector2(520, 36), Vector2(.5, 1))
+	var resumen := _caja(_controles, Vector2(-224, -136), Vector2(448, 35), Vector2(.5, 1))
 	_resumen_hud=resumen.get_parent()
 	_resumen_hud.grow_vertical=Control.GROW_DIRECTION_BEGIN
 	_resultado = _etiqueta(resumen, "", 15)
 	_resultado.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_resultado.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso_accion = _etiqueta(resumen,"",17)
+	_aviso_accion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_aviso_accion.add_theme_color_override("font_color",Color("ffe2a4"))
+	_aviso_accion.hide()
 	var finales := HBoxContainer.new()
 	_controles.add_child(finales)
 	finales.anchor_left = .5
@@ -279,7 +275,7 @@ func _construir_hud() -> void:
 	_volver = _boton(finales, "Volver al sendero", _cerrar, Vector2(170, 42))
 	_ficha = PopupPanel.new()
 	add_child(_ficha)
-	_ficha.add_theme_stylebox_override("panel", piel.estilo(piel.panel))
+	_ficha.theme=theme
 	var contenido := VBoxContainer.new()
 	_ficha.add_child(contenido)
 	var pestanas := HBoxContainer.new()
@@ -293,16 +289,107 @@ func _construir_hud() -> void:
 	contenido.add_child(_texto_ficha)
 	_boton(contenido, "Cerrar", _ficha.hide, Vector2(100, 38))
 	acciones.minimum_size_changed.connect(_ajustar_frente_de_acciones.call_deferred)
+	_extras_hud.minimum_size_changed.connect(_ajustar_frente_de_acciones.call_deferred)
+	resized.connect(_ajustar_frente_de_acciones.call_deferred)
 	_ajustar_frente_de_acciones.call_deferred()
 
 func _ajustar_frente_de_acciones() -> void:
-	# Los nombres y avisos completos hacen crecer la franja hacia arriba, sin salir de pantalla.
-	var alto:=maxf(144,_acciones_hud.get_combined_minimum_size().y)
-	_acciones_hud.offset_top=-alto-18
-	_acciones_hud.offset_bottom=-18
-	_banda_hud.offset_top=-alto-44
-	_resumen_hud.offset_top=-alto-92
-	_resumen_hud.offset_bottom=-alto-48
+	var estrecho := size.x < 950.0
+	var margen_izquierdo := 18.0 if estrecho else 230.0
+	var margen_derecho := 18.0 if estrecho else 22.0
+	var ancho_ficha := 98.0 if estrecho else 146.0
+	var ancho_boton := 88.0 if estrecho else 106.0
+	_atacar.custom_minimum_size.x = ancho_boton
+	_guardia.custom_minimum_size.x = ancho_boton
+	_boton_ficha.custom_minimum_size.x = ancho_ficha
+	for boton in _habilidades:
+		boton.custom_minimum_size.x = 110.0 if estrecho else 146.0
+	_espacio_ficha.custom_minimum_size.x = ancho_ficha + (8.0 if estrecho else 24.0)
+	var disponible := size.x - margen_izquierdo - margen_derecho - _espacio_ficha.custom_minimum_size.x
+	_espacio_basicas.custom_minimum_size.x = maxf(2.0 * ancho_boton + 8.0, disponible * .31)
+	var alto := maxf(_acciones_hud.get_combined_minimum_size().y, 100.0)
+	var margen_inferior := 18.0
+	if estrecho:
+		_jugador_hud.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_jugador_hud.custom_minimum_size.x=166
+		_jugador_hud.grow_vertical=Control.GROW_DIRECTION_END
+		_jugador_hud.offset_left=18
+		_jugador_hud.offset_right=184
+		_jugador_hud.offset_top=18
+		_jugador_hud.offset_bottom=122
+		_turno_hud.custom_minimum_size.x=162
+		_turno_hud.offset_left=-81
+		_turno_hud.offset_right=81
+		_rival_hud.custom_minimum_size.x=170
+		_rival_hud.offset_left=-188
+		_rival_hud.offset_right=-18
+	else:
+		_jugador_hud.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+		_jugador_hud.custom_minimum_size.x=194
+		_jugador_hud.grow_vertical=Control.GROW_DIRECTION_BEGIN
+		_jugador_hud.offset_left=18
+		_jugador_hud.offset_right=212
+		_jugador_hud.offset_top=-122
+		_jugador_hud.offset_bottom=-18
+		_turno_hud.custom_minimum_size.x=274
+		_turno_hud.offset_left=-137
+		_turno_hud.offset_right=137
+		_rival_hud.custom_minimum_size.x=220
+		_rival_hud.offset_left=-245
+		_rival_hud.offset_right=-25
+	var extra := _extras_hud.get_combined_minimum_size()
+	_extras_hud.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_extras_hud.position = Vector2(size.x - extra.x - margen_derecho, size.y - margen_inferior - alto - 8.0 - extra.y)
+	_extras_hud.size = extra
+	_acciones_hud.offset_left = margen_izquierdo
+	_acciones_hud.offset_right = -margen_derecho
+	_acciones_hud.offset_top = -margen_inferior - alto
+	_acciones_hud.offset_bottom = -margen_inferior
+	_banda_hud.offset_top = -margen_inferior - alto - 12.0
+	_resumen_hud.offset_top = -margen_inferior - alto - 58.0
+	_resumen_hud.offset_bottom = -margen_inferior - alto - 15.0
+
+func _aplicar_piel(lugar: String) -> void:
+	if lugar==_lugar_de_piel:return
+	_lugar_de_piel=lugar
+	var regional: PielDeCombate = piel.para_lugar(lugar)
+	theme=regional.tema(preload("res://interfaz/tema.tres"))
+	_ficha.theme=theme
+	_animador.piel=regional
+	var mineral := PielDeCombate.es_zona_montanosa(lugar)
+	var base := regional.panel.darkened(.18) if mineral else regional.panel.lightened(.14)
+	base.a=.94
+	_grano.set_shader_parameter("base",base)
+	_grano.set_shader_parameter("detalle",regional.marco)
+	_grano.set_shader_parameter("piedra",1.0 if mineral else 0.0)
+
+func _mostrar_impedimento(texto: String) -> void:
+	if _tiempo_aviso and _tiempo_aviso.is_valid():_tiempo_aviso.kill()
+	_aviso_accion.text=texto
+	_aviso_accion.show()
+	_resumen_hud.show()
+	_tiempo_aviso=create_tween()
+	_tiempo_aviso.tween_interval(2.25)
+	_tiempo_aviso.tween_callback(func() -> void:
+		_aviso_accion.hide()
+		_resumen_hud.visible=_resultado.visible)
+
+func _motivo_habilidad(opcion: Dictionary, casilla: int) -> String:
+	var actor:=motor.jugador
+	var id: String=opcion.id
+	var espera:=actor.espera(casilla)
+	if espera>0:return "Se requiere esperar %d turno(s)."%espera
+	if actor.domador!=null and id in KitDomador.ORDENES:
+		if not actor.datos.get("vinculo_persecucion",false):return "Se requiere el vínculo con tu compañero."
+		return "Se requiere Rastreado."
+	if id=="contrarreplica":return "Se requiere un Parry exitoso en el turno anterior."
+	if id=="cambio_presa":return "Se requiere cambiar de postura este turno."
+	if id=="replica_salvaje":return "Se requiere haber recibido daño en el turno anterior."
+	if id=="martillo_manada" and actor.unicos_usados.has(id):return "Ya usaste Martillo de Manada en este combate."
+	if actor.asedio!=null and actor.asedio.cargas<int(opcion.get("coste_minimo",0)):return "Se requieren %d cargas."%int(opcion.coste_minimo)
+	if motor.encuentro!=null and motor.encuentro.obstruye(actor.datos.weapon.get("tipo","")=="magico"):return "Se requiere despejar el obstáculo."
+	if opcion.get("actionType","")=="heal" and actor.pv>=int(actor.datos.hpMax):return "Se requiere haber perdido vida."
+	return "Esta acción todavía no está disponible."
 
 func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dano: int,
 		estilo: ManiobrasDeCombate.Estilo, limite := 0, ficha: FichaRival = null, premio: Dictionary = {}) -> void:
@@ -315,6 +402,7 @@ func iniciar(protagonista: Node3D, rival: Node3D, nombre: String, vida: int, dan
 	_cerrando = false
 	_animador.limpiar()
 	_ultimo_resultado = ""
+	_aviso_accion.hide()
 	_preparadas_antes = [false, false, false, false]
 	_raton_anterior = Input.mouse_mode
 	_jugador_explorando = protagonista.get_parent() as Node3D
@@ -370,6 +458,7 @@ func _actualizar() -> void:
 	var limite := int(motor.datos.rules.get("limiteTurnosPropios", 0))
 	if limite > 0: _titulo.text += " · %d/%d" % [motor.jugador.turno, limite]
 	_lugar.text = arena.entorno.nombre
+	_aplicar_piel(_lugar.text)
 	_ciclo.visible=motor.encuentro!=null or motor.has_method("resumen_narrativo")
 	_despejar.visible=motor.encuentro!=null and motor.encuentro.obstaculo
 	_anclaje.visible=motor.puede_retirar_anclaje()
@@ -382,7 +471,7 @@ func _actualizar() -> void:
 	_postura.visible = not motor.jugador.postura_actual.is_empty()
 	_postura.text = str(EstiloDelGuerrero.POSTURAS.get(motor.jugador.postura_actual,{}).get("nombre",""))+" · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion(motor.jugador.postura_actual)
-	if motor.jugador.domador!=null and motor.jugador.domador.tiene_companero(motor.jugador):
+	if motor.jugador.domador!=null and not motor.jugador.domador.resumen(motor.jugador).is_empty():
 		_postura.visible=true
 		_postura.text=motor.jugador.domador.resumen(motor.jugador)
 		_postura.tooltip_text=motor.jugador.domador.kit.descripcion("vinculo_persecucion")
@@ -412,22 +501,28 @@ func _actualizar() -> void:
 		_guardia_duelo.text="Cambiar a "+("Buey" if motor.jugador.postura_actual=="escorpion" else "Escorpión")
 		_guardia_duelo.disabled=_ocupado or motor.fase!=MotorDeCombate.Fase.JUGADOR or motor.jugador.cambio_postura
 		_guardia_duelo.tooltip_text="Gratis, una vez al inicio de tu turno. Reinicia Cólera/Maestría. No ocupa una habilidad activa."
-	var bonos: Dictionary = motor.jugador.datos.get("bonos_companero",{})
-	_cancion.visible = not bonos.is_empty()
-	_cancion.text = CancionesDelBardo.resumen(bonos)
-	_identidad.text = "Portavoz · %s\n%s" % [motor.jugador.datos.get("class","Guerrero"),motor.jugador.datos.variant]
-	_estado_propio.text = motor.estados(motor.jugador)
+	var nombre_jugador: String=get_tree().root.get_node("Guardado").nombre_protagonista
+	_identidad.text=nombre_jugador if not nombre_jugador.is_empty() else "Portavoz"
+	var estados_propios := motor.estados(motor.jugador).split(" · ")
+	var sin_repetidos := PackedStringArray()
+	for texto: String in estados_propios:
+		if not texto.is_empty() and (not _postura.visible or not texto in _postura.text.split(" · ")):
+			sin_repetidos.append(texto)
+	_estado_propio.text = " · ".join(sin_repetidos)
 	_estado_rival.text = motor.estados(motor.rival)
-	if motor.rival.datos.has("patron"):
-		_estado_rival.text = "Intención · " + motor.intencion_rival() + "\n" + _estado_rival.text
 	_estado_propio.visible = not _estado_propio.text.is_empty()
 	_estado_rival.visible = not _estado_rival.text.is_empty()
-	_resultado.text = motor.ultimo_mensaje
+	var mensaje:=motor.ultimo_mensaje
+	var mensaje_inicial:=motor.historial.is_empty() and (mensaje=="Tu turno" or mensaje.begins_with("Turno de "))
+	_resultado.text="" if mensaje_inicial else mensaje
+	_resultado.visible=not _resultado.text.is_empty()
+	_resumen_hud.visible=_resultado.visible or _aviso_accion.visible
 	_mostrar_pv(motor.jugador.pv,motor.rival.pv)
 	if _ultimo_resultado != motor.ultimo_mensaje:
 		_ultimo_resultado = motor.ultimo_mensaje
 		_animador.pulso(_resultado, piel.pergamino)
-	_atacar.disabled = _ocupado or not motor.puede_atacar()
+	_atacar.disabled = _ocupado or motor.fase!=MotorDeCombate.Fase.JUGADOR
+	_atacar.self_modulate=Color.WHITE if motor.puede_atacar() else Color(.77,.77,.77,1)
 	var rastreo := motor.ataque_es_rastreo()
 	_atacar.text = "Rastrear" if rastreo else "Atacar"
 	_atacar.tooltip_text = "%s [A]\nProbabilidad de acierto: %.1f %%" % [
@@ -441,31 +536,22 @@ func _actualizar() -> void:
 		_atacar.tooltip_text+="\n"+motor.jugador.domador.kit.descripcion(motor.jugador.domador.kit.insignia())
 	elif motor.jugador.domador!=null and motor.jugador.domador.tiene_companero(motor.jugador):
 		_atacar.tooltip_text+="\n"+(motor.jugador.domador.kit.descripcion("vinculo_persecucion") if motor.jugador.datos.get("vinculo_persecucion",false) else "El compañero se une al ataque tras completar la cacería del Uscita especial.")
-	if motor.jugador.muro != null:
-		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico
 	_guardia.disabled = _ocupado or motor.fase != MotorDeCombate.Fase.JUGADOR
 	_retirada.visible = _permite_retirada and not motor.terminado()
 	_retirada.disabled = _atacar.disabled
 	for i in 4:
 		var opcion := motor.jugador.habilidad(i + 1)
-		_habilidades[i].visible = (motor.jugador.asedio==null and motor.jugador.domador==null and motor.jugador.cazador==null) or not opcion.is_empty()
+		_habilidades[i].visible = not opcion.is_empty()
 		var estado := ""
 		if motor.jugador.preparados.has(i + 1):
 			estado = " · Lista"
-		elif motor.jugador.espera(i + 1) > 0:
-			estado = " · CD %d" % motor.jugador.espera(i + 1)
 		if opcion.get("id")=="aura_asedio" and motor.jugador.asedio.aura:estado=" · Activa"
 		if opcion.get("id")=="camuflaje" and motor.jugador.asesino.camuflado:estado=" · Lista"
 		_habilidades[i].text = str(opcion.get("label", "Sin equipar")) + estado
-		if int(opcion.get("coste_minimo",0))>0:
-			_habilidades[i].text+=" · %s C"%(str(opcion.coste_minimo) if opcion.coste_minimo==opcion.coste_maximo else "%d–%d"%[opcion.coste_minimo,opcion.coste_maximo])
-		_habilidades[i].disabled = _ocupado or not motor.puede_usar(i + 1)
-		if motor.jugador.domador!=null and str(opcion.get("id","")) in KitDomador.ORDENES and motor.jugador.domador.restante(motor.jugador)<=0:_habilidades[i].text+=" · Requiere Rastreado"
-		if motor.jugador.duelista!=null and opcion.get("id")=="contrarreplica" and not motor.jugador.duelista.puede("contrarreplica"):_habilidades[i].text+=" · Requiere Parry previo"
-		if opcion.get("id")=="martillo_manada" and motor.jugador.unicos_usados.has("martillo_manada"):_habilidades[i].text+=" · Usada"
-		if opcion.get("id")=="cambio_presa" and not motor.jugador.cambio_postura:_habilidades[i].text+=" · Requiere cambio de postura"
-		if opcion.get("id")=="replica_salvaje" and motor.jugador.ultimo_dano_rival_en!=motor.jugador.turno-1:_habilidades[i].text+=" · Requiere daño previo"
-		if motor.jugador.asedio!=null and int(opcion.get("coste_maximo",0))>int(opcion.get("coste_minimo",0)):_habilidades[i].disabled=_ocupado or not motor.puede_elegir_coste(i+1)
+		var coste_variable := motor.jugador.asedio!=null and int(opcion.get("coste_maximo",0))>int(opcion.get("coste_minimo",0))
+		var disponible := motor.puede_elegir_coste(i+1) if coste_variable else motor.puede_usar(i+1)
+		_habilidades[i].disabled = _ocupado or motor.fase!=MotorDeCombate.Fase.JUGADOR or opcion.is_empty()
+		_habilidades[i].self_modulate=Color.WHITE if disponible else Color(.77,.77,.77,1)
 		var tipo: String = str(opcion.get("actionType", ""))
 		_habilidades[i].tooltip_text = str(opcion.get("descripcion", "")) + "\n" + ("Cambio gratuito al inicio del turno" if tipo == "posture" else
 			"Refuerzo y ataque en una acción" if opcion.get("ataque_inmediato", false) else "Preparación opcional antes de la acción" if tipo == "preparation" else "Acción principal")
@@ -480,6 +566,8 @@ func _actualizar() -> void:
 		if lista and not _preparadas_antes[i]:
 			_animador.pulso(_habilidades[i], Color("ffd587"))
 		_preparadas_antes[i] = lista
+	for i in _filas_habilidades.size():
+		_filas_habilidades[i].visible = _habilidades[i * 2].visible or _habilidades[i * 2 + 1].visible
 	if _ficha.visible:
 		_refrescar_ficha()
 	_reintentar.visible = motor.fase == MotorDeCombate.Fase.DERROTA and not _premio.get("retorno_automatico_derrota",false)
@@ -530,12 +618,16 @@ func _preparar(casilla: int, coste_confirmado := false) -> void:
 	if _ocupado or _ficha.visible or _costes.visible or motor == null:
 		return
 	var opcion := motor.jugador.habilidad(casilla)
+	if opcion.is_empty() or motor.fase!=MotorDeCombate.Fase.JUGADOR:return
 	if not coste_confirmado and motor.jugador.asedio!=null and int(opcion.get("coste_maximo",0))>int(opcion.get("coste_minimo",0)):
-		_abrir_costes(casilla,opcion)
+		if motor.puede_elegir_coste(casilla):_abrir_costes(casilla,opcion)
+		else:_mostrar_impedimento(_motivo_habilidad(opcion,casilla))
 		return
 	var cantidad := motor.historial.size()
 	if not motor.usar(casilla):
+		_mostrar_impedimento(_motivo_habilidad(opcion,casilla))
 		return
+	_aviso_accion.hide()
 	if motor.fase == MotorDeCombate.Fase.JUGADOR:
 		_postura_preparada()
 		_actualizar()
@@ -581,7 +673,11 @@ func _accion(accion: String) -> void:
 	var cantidad := motor.historial.size()
 	var aceptada := motor.atacar() if atacar else motor.cubrirse()
 	if not aceptada:
+		if motor.fase==MotorDeCombate.Fase.JUGADOR and atacar:
+			var bloqueado:=motor.encuentro!=null and motor.encuentro.obstruye(motor.jugador.datos.weapon.get("tipo","")=="magico")
+			_mostrar_impedimento("Se requiere despejar el obstáculo." if bloqueado else "Se requiere esperar a que se recupere tu ataque.")
 		return
+	_aviso_accion.hide()
 	_ocupado = true
 	if motor.jugador.muro != null or motor.jugador.asedio!=null or motor.jugador.duelista!=null or motor.jugador.asesino!=null or motor.jugador.domador!=null or motor.jugador.cazador!=null or _hay_pasivos(cantidad):
 		await _mostrar_eventos_muro(cantidad)
@@ -642,7 +738,7 @@ func _empezar_respuesta() -> void:
 		var golpe: Dictionary = motor.historial.back()
 		await _gestos.golpear(arena.modelo_rival, arena.modelo_propio, int(golpe.dano), motor.jugador.guardia > 0, func() -> void: pass)
 	else:
-		await _gestos.alistar(arena.modelo_rival, .30 if motor.rival.concentrado else -.25, motor.intencion_rival(), Color("d6c692"))
+		await _gestos.alistar(arena.modelo_rival, .30 if motor.rival.concentrado else -.25, "", Color("d6c692"))
 	await get_tree().create_timer(pausa_de_resultado).timeout
 	await _esperar_ficha()
 	motor.avanzar()
@@ -839,16 +935,17 @@ func _cambiar_pestana(indice: int) -> void:
 
 func _refrescar_ficha() -> void:
 	var actor := motor.jugador if _ficha_propia else motor.rival
-	var texto := "[b]%s[/b]\nNivel %d · PV %d / %d\n\n" % ["Portavoz · " + str(actor.datos.variant) if _ficha_propia else actor.datos.species, actor.datos.level, actor.pv, actor.datos.hpMax]
+	var texto := "[b]%s[/b]\nNivel %d · PV %d / %d\n\n" % [_identidad.text if _ficha_propia else actor.datos.species, actor.datos.level, actor.pv, actor.datos.hpMax]
 	if _pestana == 0:
+		var atributos: Script=load("res://interfaz/ficha_de_atributos.gd")
 		for atributo: String in actor.datos.attributes:
-			texto += "%s: %d\n" % [atributo.capitalize(), actor.atributo(atributo)]
+			texto += "[hint=\"%s\"]%s: %d[/hint]\n" % [atributos.descripcion(atributo,actor), atributo.capitalize(), actor.atributo(atributo)]
 			for bono: Dictionary in actor.datos.get("permanentBonuses", []):
 				if bono.attribute == atributo:
 					texto += "  %s: %+d\n" % [bono.get("source",bono.get("id","Bono permanente")), bono.amount]
-		texto += "\nAtaque: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
-		texto += "Defensa: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
-		texto += "Iniciativa: %d\n"%actor.iniciativa()
+		texto += "\n[hint=\"%s\"]Ataque[/hint]: %d · atributo %d, arma %d, entrenamiento %d, preparado %d\n" % [atributos.descripcion("ataque",actor),actor.ataque() + actor.preparado("attackBonus"), actor.atributo(actor.datos.offensiveAttribute), actor.datos.weapon.accuracy, actor.entrenamiento(), actor.preparado("attackBonus")]
+		texto += "[hint=\"%s\"]Defensa[/hint]: %d · base %d, entrenamiento %d, armadura %d, Guardia %d\n" % [atributos.descripcion("defensa",actor),actor.defensa(), actor.datos.defenseBase, actor.entrenamiento(), actor.armadura(), actor.guardia]
+		texto += "[hint=\"%s\"]Iniciativa[/hint]: %d\n"%[atributos.descripcion("iniciativa",actor),actor.iniciativa()]
 		if actor.precision_del_encuentro>0:texto += "Precisión ante este rival: +%d\n"%actor.precision_del_encuentro
 		if _ficha_propia and not is_equal_approx(motor.factor_de_ritmo(),1.0):texto+="Daño ante este rival ×%.2f\n"%motor.factor_de_ritmo()
 		if actor.duelista!=null:texto+="Lecturas: Ataque +%d · Defensa +%d\nBásico en esta Guardia: %d %%\n"%[actor.duelista.bono_ataque(),actor.duelista.bono_defensa(),roundi(actor.duelista.factor_basico()*100)]

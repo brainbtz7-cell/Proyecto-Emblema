@@ -15,6 +15,16 @@ static func region_en(nodo: Node3D, punto: Vector3) -> Node3D:
 	return nodo.get_tree().current_scene as Node3D
 
 
+## Devuelve el apoyo inmediato bajo un pie o un tramo de paseo.
+static func apoyo_cercano(nodo: Node3D, punto: Vector3, arriba: float, abajo: float) -> Dictionary:
+	var consulta := PhysicsRayQueryParameters3D.create(
+		punto+Vector3.UP*arriba,punto-Vector3.UP*abajo,CAPA_DEL_MUNDO)
+	var golpe := nodo.get_world_3d().direct_space_state.intersect_ray(consulta)
+	if golpe.is_empty():return {}
+	var cuerpo := golpe.get("collider") as Node
+	if cuerpo!=null and cuerpo.is_in_group(&"sin_superficie_de_apoyo"):return {}
+	return golpe
+
 ## Altura del suelo bajo el punto (x, z), o NAN si ahí no hay suelo.
 ## Necesita un nodo del mundo 3D para poder consultar la física. En "excluir"
 ## van los cuerpos que no deben contar como suelo (por ejemplo, uno mismo).

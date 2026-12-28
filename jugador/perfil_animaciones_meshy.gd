@@ -5,6 +5,8 @@ extends Resource
 ## Reposo generado desde el rig: pies apoyados, clavículas relajadas y respiración leve.
 @export var periodo_respiracion := 3.6
 @export var amplitud_respiracion := .008
+## Balanceo del torso sobre la base de apoyo en reposo, en radianes.
+@export_range(0.0,.08,.002) var balanceo_reposo := .032
 ## Descenso de clavículas en el reposo generado, en grados; no cambia la pose de enlace del modelo.
 @export_range(0,20,.5) var descenso_hombros_reposo := 10.0
 ## Dirección del húmero en reposo: casi vertical, con espacio para el torso; X se refleja.

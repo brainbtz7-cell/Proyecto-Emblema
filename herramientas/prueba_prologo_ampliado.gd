@@ -146,7 +146,7 @@ func correr() -> void:
 		actor.configurar_duelo(datos_hud)
 		var motor_hud:=MotorDeCombate.new(reglas_hud,datos_hud,func(caras: int)->int:return mini(caras,12))
 		verificar(motor_hud.jugador.domador.tiene_companero(motor_hud.jugador)==rescatado,"estado real del compañero llega al combate "+str(rescatado))
-		verificar(("Compañero pasivo" in motor_hud.estados(motor_hud.jugador))==rescatado,"HUD solo anuncia un compañero después del rescate "+str(rescatado))
+		verificar(motor_hud.jugador.domador.tiene_companero(motor_hud.jugador)==rescatado and "Compañero pasivo" not in motor_hud.estados(motor_hud.jugador),"el estado distingue el rescate sin anunciar el vínculo antes de desbloquearlo "+str(rescatado))
 	actor.whiskerwolf_reclutado=false
 	var rescate: Node3D=load("res://mundo/salbruma/rescate_whiskerwolf.gd").new();rescate.name="RescateWhiskerwolf";rescate.con_modelos=false;ciudad.add_child(rescate);rescate.set_process(false);rescate.actor=actor
 	verificar(rescate.pendiente(actor),"Domador nuevo tiene rescate pendiente")

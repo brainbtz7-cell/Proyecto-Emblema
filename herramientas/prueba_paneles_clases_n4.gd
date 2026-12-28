@@ -42,7 +42,10 @@ func correr() -> void:
 	var combate: Control=interfaz.combate
 	combate.motor=MotorDeCombate.new(REGLAS,datos)
 	combate._actualizar()
-	verificar(combate._habilidades[0].text=="Parry" and combate._habilidades[1].text.contains("Contrarréplica") and combate._habilidades[1].disabled,"HUD conserva insignia y explica la condición pendiente")
+	verificar(combate._habilidades[0].text=="Parry" and combate._habilidades[1].text=="Contrarréplica","HUD conserva las técnicas sin agregar su requisito al nombre")
+	combate.motor.fase=MotorDeCombate.Fase.JUGADOR
+	combate._preparar(2)
+	verificar(combate._aviso_accion.visible and "Parry" in combate._aviso_accion.text,"el requisito aparece al intentar Contrarréplica")
 	verificar(combate._habilidades[2].text=="Corte de precisión" and combate._habilidades[2].tooltip_text.contains("Probabilidad de acierto"),"técnica N4 muestra nombre y porcentaje real")
 	verificar(combate._postura.text.contains("Lecturas") and combate._guardia_duelo.visible,"Lecturas y Guardia siguen fuera de casillas")
 	actor.estilo_de_pelea=EstiloDelGuerrero.new()
