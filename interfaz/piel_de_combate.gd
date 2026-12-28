@@ -21,8 +21,8 @@ static func es_zona_montanosa(lugar: String) -> bool:
 	var nombre:=lugar.to_lower()
 	return "riscabruna" in nombre or "cumbre" in nombre or "veta" in nombre
 
-func para_lugar(lugar: String) -> PielDeCombate:
-	var resultado := duplicate() as PielDeCombate
+func para_lugar(lugar: String) -> Resource:
+	var resultado := duplicate()
 	var texto := lugar.to_lower()
 	if es_zona_montanosa(texto):
 		resultado.panel=Color("493c34")

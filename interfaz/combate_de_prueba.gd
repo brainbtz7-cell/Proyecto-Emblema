@@ -66,6 +66,11 @@ var _gestos_duelista: GestosDuelista
 var _gestos_domador: GestosDomador
 var _gestos_cazador: Node
 var _acciones_hud: HBoxContainer
+var _espacio_basicas: CenterContainer
+var _espacio_habilidades: CenterContainer
+var _espacio_ficha: CenterContainer
+var _boton_ficha: Button
+var _filas_habilidades: Array[HBoxContainer] = []
 var _banda_hud: Panel
 var _resumen_hud: Control
 var _jugador_hud: Control
@@ -212,34 +217,41 @@ func _construir_hud() -> void:
 	_estado_propio = _etiqueta(jugador, "", 11)
 	_estado_propio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var acciones := HBoxContainer.new()
-	_acciones_hud=acciones
+	_acciones_hud = acciones
 	_controles.add_child(acciones)
-	acciones.anchor_left = .5
-	acciones.anchor_right = .5
 	acciones.anchor_top = 1
 	acciones.anchor_bottom = 1
-	acciones.offset_left = -290
-	acciones.offset_right = 316
-	acciones.offset_top = -118
-	acciones.offset_bottom = -18
-	acciones.add_theme_constant_override("separation", 6)
-	acciones.alignment=BoxContainer.ALIGNMENT_CENTER
-	_atacar = _boton(acciones, "Atacar", _accion.bind("atacar"), Vector2(92, 54))
-	_guardia = _boton(acciones, "Defender", _accion.bind("guardia"), Vector2(92, 54))
-	_atacar.autowrap_mode=TextServer.AUTOWRAP_OFF
-	_guardia.autowrap_mode=TextServer.AUTOWRAP_OFF
-	_atacar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_guardia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var casillas := GridContainer.new()
-	casillas.columns = 2
-	casillas.add_theme_constant_override("h_separation", 8)
-	casillas.add_theme_constant_override("v_separation", 8)
-	acciones.add_child(casillas)
-	for i in 4:
-		var boton := _boton(casillas, "", _preparar.bind(i + 1), Vector2(146, 44))
-		boton.add_theme_font_size_override("font_size",piel.tipografia.secundario)
-		_habilidades.append(boton)
-	_boton(_extras_hud, "Ficha", _abrir_ficha.bind(true), Vector2(146,35))
+	acciones.anchor_right = 1
+	acciones.add_theme_constant_override("separation", 12)
+	acciones.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_espacio_basicas = CenterContainer.new()
+	acciones.add_child(_espacio_basicas)
+	var basicas := HBoxContainer.new()
+	basicas.add_theme_constant_override("separation", 8)
+	_espacio_basicas.add_child(basicas)
+	_atacar = _boton(basicas, "Atacar", _accion.bind("atacar"), Vector2(92, 54))
+	_guardia = _boton(basicas, "Defender", _accion.bind("guardia"), Vector2(92, 54))
+	_atacar.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_guardia.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_espacio_habilidades = CenterContainer.new()
+	_espacio_habilidades.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	acciones.add_child(_espacio_habilidades)
+	var habilidades := VBoxContainer.new()
+	habilidades.add_theme_constant_override("separation", 8)
+	_espacio_habilidades.add_child(habilidades)
+	for i in 2:
+		var fila := HBoxContainer.new()
+		fila.alignment = BoxContainer.ALIGNMENT_CENTER
+		fila.add_theme_constant_override("separation", 8)
+		habilidades.add_child(fila)
+		_filas_habilidades.append(fila)
+		for j in 2:
+			var boton := _boton(fila, "", _preparar.bind(i * 2 + j + 1), Vector2(146, 44))
+			boton.add_theme_font_size_override("font_size", piel.tipografia.secundario)
+			_habilidades.append(boton)
+	_espacio_ficha = CenterContainer.new()
+	acciones.add_child(_espacio_ficha)
+	_boton_ficha = _boton(_espacio_ficha, "Ficha", _abrir_ficha.bind(true), Vector2(146, 35))
 	_retirada = _boton(_extras_hud, "Retirarse", _retirarse, Vector2(146,35))
 	_retirada.tooltip_text = "Abandonar el encuentro conservando los PV restantes, sin EXP ni avance de encargos."
 	var resumen := _caja(_controles, Vector2(-224, -136), Vector2(448, 35), Vector2(.5, 1))
@@ -282,15 +294,21 @@ func _construir_hud() -> void:
 	_ajustar_frente_de_acciones.call_deferred()
 
 func _ajustar_frente_de_acciones() -> void:
-	var estrecho := size.x<950.0
+	var estrecho := size.x < 950.0
+	var margen_izquierdo := 18.0 if estrecho else 230.0
+	var margen_derecho := 18.0 if estrecho else 22.0
+	var ancho_ficha := 98.0 if estrecho else 146.0
 	var ancho_boton := 88.0 if estrecho else 106.0
-	_atacar.custom_minimum_size.x=ancho_boton
-	_guardia.custom_minimum_size.x=ancho_boton
-	for boton in _habilidades:boton.custom_minimum_size.x=122.0 if estrecho else 146.0
-	var ancho := maxf(_acciones_hud.get_combined_minimum_size().x,360)
-	var alto := maxf(_acciones_hud.get_combined_minimum_size().y,62)
-	var extra := _extras_hud.get_combined_minimum_size()
-	var centro_y := 18.0
+	_atacar.custom_minimum_size.x = ancho_boton
+	_guardia.custom_minimum_size.x = ancho_boton
+	_boton_ficha.custom_minimum_size.x = ancho_ficha
+	for boton in _habilidades:
+		boton.custom_minimum_size.x = 110.0 if estrecho else 146.0
+	_espacio_ficha.custom_minimum_size.x = ancho_ficha + (8.0 if estrecho else 24.0)
+	var disponible := size.x - margen_izquierdo - margen_derecho - _espacio_ficha.custom_minimum_size.x
+	_espacio_basicas.custom_minimum_size.x = maxf(2.0 * ancho_boton + 8.0, disponible * .31)
+	var alto := maxf(_acciones_hud.get_combined_minimum_size().y, 100.0)
+	var margen_inferior := 18.0
 	if estrecho:
 		_jugador_hud.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		_jugador_hud.custom_minimum_size.x=166
@@ -305,9 +323,6 @@ func _ajustar_frente_de_acciones() -> void:
 		_rival_hud.custom_minimum_size.x=170
 		_rival_hud.offset_left=-188
 		_rival_hud.offset_right=-18
-		_extras_hud.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		_extras_hud.position=Vector2(size.x-extra.x-18,size.y-12-extra.y)
-		centro_y=extra.y+20
 	else:
 		_jugador_hud.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 		_jugador_hud.custom_minimum_size.x=194
@@ -322,21 +337,22 @@ func _ajustar_frente_de_acciones() -> void:
 		_rival_hud.custom_minimum_size.x=220
 		_rival_hud.offset_left=-245
 		_rival_hud.offset_right=-25
-		_extras_hud.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		_extras_hud.position=Vector2(size.x-extra.x-22,size.y-18-extra.y)
-	_extras_hud.size=extra
-	_acciones_hud.offset_left=-ancho*.5
-	_acciones_hud.offset_right=ancho*.5
-	_acciones_hud.offset_top=-alto-centro_y
-	_acciones_hud.offset_bottom=-centro_y
-	_banda_hud.offset_top=-alto-centro_y-12
-	_resumen_hud.offset_top=-alto-centro_y-58
-	_resumen_hud.offset_bottom=-alto-centro_y-15
+	var extra := _extras_hud.get_combined_minimum_size()
+	_extras_hud.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_extras_hud.position = Vector2(size.x - extra.x - margen_derecho, size.y - margen_inferior - alto - 8.0 - extra.y)
+	_extras_hud.size = extra
+	_acciones_hud.offset_left = margen_izquierdo
+	_acciones_hud.offset_right = -margen_derecho
+	_acciones_hud.offset_top = -margen_inferior - alto
+	_acciones_hud.offset_bottom = -margen_inferior
+	_banda_hud.offset_top = -margen_inferior - alto - 12.0
+	_resumen_hud.offset_top = -margen_inferior - alto - 58.0
+	_resumen_hud.offset_bottom = -margen_inferior - alto - 15.0
 
 func _aplicar_piel(lugar: String) -> void:
 	if lugar==_lugar_de_piel:return
 	_lugar_de_piel=lugar
-	var regional := piel.para_lugar(lugar)
+	var regional: PielDeCombate = piel.para_lugar(lugar)
 	theme=regional.tema(preload("res://interfaz/tema.tres"))
 	_ficha.theme=theme
 	_animador.piel=regional
@@ -550,6 +566,8 @@ func _actualizar() -> void:
 		if lista and not _preparadas_antes[i]:
 			_animador.pulso(_habilidades[i], Color("ffd587"))
 		_preparadas_antes[i] = lista
+	for i in _filas_habilidades.size():
+		_filas_habilidades[i].visible = _habilidades[i * 2].visible or _habilidades[i * 2 + 1].visible
 	if _ficha.visible:
 		_refrescar_ficha()
 	_reintentar.visible = motor.fase == MotorDeCombate.Fase.DERROTA and not _premio.get("retorno_automatico_derrota",false)
