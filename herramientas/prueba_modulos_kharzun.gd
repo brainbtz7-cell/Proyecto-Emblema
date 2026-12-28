@@ -53,6 +53,23 @@ func correr() -> void:
 		verificar(not golpe.is_empty() and absf(golpe.position.y-actor.global_position.y)<.04,"espectador apoyado "+str(actor.name))
 	var cueva: Node3D=preload("res://mundo/kharzun/cueva/recinto.gd").new();cueva.ajustes=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres");root.add_child(cueva);await cuadros()
 	verificar(cueva.get_meta("modulos_recibidos_instalados",false),"paredes y bóvedas de cueva instaladas")
+	var encuentro: Node=load("res://mundo/kharzun/cueva/encuentro_cueva.gd").new()
+	encuentro.ciudad=ciudad
+	encuentro.ajustes=cueva.ajustes
+	encuentro.recinto=cueva
+	encuentro._crear_fachada()
+	encuentro.free()
+	await cuadros()
+	var boca:=ciudad.get_node("AccesoCuevaProhibida") as Node3D
+	var boveda:=boca.get_node_or_null("BovedaDeLaCueva")
+	var plantilla: PackedScene=load("res://mundo/kharzun/modulos/preparados/boveda_cueva.scn")
+	verificar(boveda!=null and boveda.get_meta("plantilla_modulo",null)==plantilla,"el acceso usa la bóveda recibida")
+	verificar(not boca.has_node("CoronaRocosa") and not boca.has_node("OscuridadInterior"),"la fachada anterior no se superpone a la bóveda")
+	verificar(boca.position==cueva.ajustes.acceso_ciudad,"la entrada se mantiene en el punto del encargo")
+	for desplazamiento_x: float in [-.5,0.0,.5]:
+		for desplazamiento_z: float in [5.0,3.0,2.0,1.0,0.0]:
+			var punto:=boca.to_global(Vector3(desplazamiento_x,1.31,desplazamiento_z))
+			verificar(libre(espacio,punto),"paso hacia la boca libre "+str(punto))
 	var ruta: Array[Vector2]=[Vector2(-27,14),Vector2(-23,14),Vector2(-7,6),Vector2(3,5),Vector2(15,8),Vector2(22,3),Vector2(26,-1.6)]
 	for i in range(ruta.size()-1):
 		for j in 5:

@@ -24,7 +24,7 @@ Los materiales se conservaron a partir de sus propias texturas. Se normalizó la
 - **Entrada al coliseo:** sustituye el pórtico del acceso oeste. Se retira la geometría/colisión del marco anterior y se usa la propia del módulo; el eje de entrada sigue libre.
 - **Gradas:** siete sectores alrededor de la arena, con el pasillo oeste abierto. Se desactiva el graderío visual/físico anterior para no superponer superficies o dejar peldaños invisibles. Los seis espectadores se apoyan sobre el modelo nuevo, mirando a la arena.
 - **Pared de cueva:** cuatro tramos de revestimiento en vestíbulo/pasaje, separados del recorrido principal.
-- **Bóveda:** dos tramos elevados sobre vestíbulo/pasaje. La cámara final de Blender, el encuentro y su recorrido se conservan.
+- **Bóveda:** dos tramos elevados sobre vestíbulo/pasaje. En la copia aislada también se monta en el acceso de la capital, con sus materiales y colisiones, en el punto original del viaje.
 
 La planta de la capital, la forja seca, el agua parda, peces, burbujas, encuentros, misiones y guardado no se modifican.
 
