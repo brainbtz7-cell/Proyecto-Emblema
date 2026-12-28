@@ -4,7 +4,7 @@
 script = ExtResource("script")
 id = &"riscabruna_remanente"
 titulo = "Los olvidados de la veta"
-oferta = "También quedamos atrapados con los derrumbes. Escuchá lo que vimos, ayudanos y examiná los anclajes de la Veta. Después hablá con el jefe de Riscabruna."
+oferta = "Nosotros también quedamos atrapados cuando cayó la roca. Si nos escuchás, te contamos lo que vimos. Ayudanos, mirá los anclajes de la Veta y después llevá lo que encuentres al jefe de Riscabruna."
 objetivo = "Resolver el encuentro con el remanente y examinar sus pruebas"
 indicacion = "Visitá la Cámara del remanente, más allá del rescate. Las pruebas de excavación están en la Veta herida."
 clave_de_conteo = &"respuesta_al_remanente"

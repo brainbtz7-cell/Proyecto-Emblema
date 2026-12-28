@@ -17,6 +17,7 @@ const FIGURA := preload("res://fauna/companeros/figura_whiskerwolf.gd")
 @export var aceleracion_seguimiento := 14.0
 var jugador: CharacterBody3D
 var figura: Node3D
+var _rotulo: Label3D
 var recorrido: Array[Vector3] = []
 var ultima_posicion := Vector3.ZERO
 var nadando := false
@@ -44,8 +45,15 @@ func _ready() -> void:
 	figura = FIGURA.new()
 	figura.name = "Whiskerwolf"
 	add_child(figura)
+	_rotulo = preload("res://interfaz/rotulo_de_acompanante.gd").crear()
+	add_child(_rotulo)
+	actualizar_nombre(jugador.nombre_whiskerwolf)
 	add_to_group("acompanantes_domador")
 	reunirse()
+
+func actualizar_nombre(nombre_elegido: String) -> void:
+	_rotulo.text = nombre_elegido if not nombre_elegido.is_empty() else "Whiskerwolf"
+
 
 func reunirse() -> void:
 	global_position = jugador.global_position

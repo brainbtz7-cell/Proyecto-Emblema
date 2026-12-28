@@ -4,7 +4,7 @@
 script = ExtResource("script")
 id = &"riscabruna_verdad"
 titulo = "El peso de la verdad"
-oferta = "Presentame lo que descubriste. Tenemos que decidir cómo responder a lo ocurrido en la mina."
+oferta = "Sentate conmigo y contame qué encontraste. Hay gente esperando una respuesta a lo ocurrido en la mina. Escuchemos las pruebas antes de decidir cómo actuar."
 objetivo = "Presentar las pruebas de la crisis minera"
 indicacion = "Volvé a hablar con el jefe de Riscabruna para presentar las tres pruebas."
 clave_de_conteo = &"verdad_de_la_mina"

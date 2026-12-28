@@ -1,18 +1,17 @@
 extends RefCounted
-## Resúmenes del menú; las reglas y las descripciones completas siguen en el catálogo jugable.
-const CLASES:={
-	"Guerrero":"Domina el combate cuerpo a cuerpo. Sus armas y posturas definen cómo combina presión ofensiva y defensa.",
-	"Clérigo":"Combina protección y poder sagrado. Puede resistir la presión enemiga o administrar cargas para sostener su magia.",
-	"Pícaro":"Se apoya en la agilidad y las oportunidades. Controla el ritmo del duelo o sorprende al rival con ataques y efectos persistentes.",
-	"Explorador":"Especialista en la caza y el conocimiento de la fauna. Elige entre combatir junto a una bestia o mantener la distancia con el arco."
+const CLASES := {
+	"Guerrero": "Cuando toca dar la cara, sos quien da el primer paso. Elegí tu arma y la postura con la que vas a sostener la pelea.",
+	"Clérigo": "Llevás un escudo y algo en lo que creer. Podés resistir por tu gente o reunir el poder suficiente para cambiar el rumbo de la pelea.",
+	"Pícaro": "Siempre mirás por dónde entrar y por dónde salir. En combate, una oportunidad bien leída vale más que un golpe a ciegas.",
+	"Explorador": "Donde otros ven barro, vos ves quién pasó y hace cuánto. De cerca con una bestia o a distancia con el arco, elegís cómo seguir el rastro.",
 }
-const SUBCLASES:={
-	"especialista":"Lanza o tridente. Alterna empujes perforantes, defensa reactiva y posturas. Comienza con una lanza de guerra.",
-	"barbaro":"Mandoble o hacha de guerra. Cortes contundentes, interrupciones y posturas para dominar el cuerpo a cuerpo. Comienza con un mandoble.",
-	"muro":"Maza y escudo grande. Resiste mientras prepara Represalia para devolver el daño acumulado.",
-	"asedio":"Vara y escudo. Su aura se activa al entrar en combate. Conserva sus cargas o gástalas en magia, barreras y curación.",
-	"duelista":"Espada corta y daga. Estudia al rival mediante Lecturas y alterna Guardias, Parry y Contrarréplica.",
-	"asesino":"Dos dagas. Camuflaje y artimañas abren oportunidades para aplicar Veneno, Sangrado y Ceguera.",
-	"domador":"Látigo y apoyo del Whiskerwolf. Rastreo marca al rival; las cacerías especiales desbloquean nuevas respuestas y órdenes del compañero.",
-	"cazador":"Arco y precisión. Disparo de Acecho prepara En la mira para la siguiente flecha. Las cacerías especiales amplían sus recursos de combate."
+const SUBCLASES := {
+	"especialista": "Te gusta que el rival se quede a un paso de alcanzarte. Con lanza o tridente, elegís la postura, medís la distancia y clavás la estocada cuando se abre la guardia.",
+	"barbaro": "Si alguien te dice que el hacha es demasiado grande, ya sabés cuál vas a llevar. Con el hacha o el mandoble, abrís espacio a golpes y hacés dudar a quien se te planta enfrente.",
+	"muro": "Cuando los demás necesitan tiempo, levantás el escudo. Aguantá con la maza lista y devolvé con Represalia el golpe que el rival creyó definitivo.",
+	"asedio": "Tu vara empieza a zumbar apenas comienza la pelea. Dejá crecer el aura o gastá sus cargas en el momento justo para golpear, cubrirte o recuperar fuerzas.",
+	"duelista": "Te fijás en el hombro antes de que el rival mueva la espada. Aprendé sus movimientos, cambiá de guardia y devolvé el golpe cuando se comprometa.",
+	"asesino": "Si tus dos dagas salen a la luz, preferís que sea cuando la pelea ya está decidida. Usá el camuflaje, el veneno y las distracciones para elegir cuándo atacar.",
+	"domador": "Maestro del látigo. Viste muchas películas de aventuras y querés saber lo que se siente en carne y hueso. Dispondrás de un acompañante fiel y feroz que te seguirá a tu destino.",
+	"cazador": "Podés esperar en silencio hasta que aparezca el tiro. Apuntá con tu arco y seguí las cacerías especiales para sumar nuevas formas de sorprender a tu presa.",
 }

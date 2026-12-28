@@ -126,6 +126,12 @@ func guardar_fin_del_origen(datos_jugador: Dictionary) -> bool:
 	_datos=anteriores;origen_kharzun=previo;estado.desde_diccionario(fase_anterior);return false
 
 
+func completo_la_huida_de_kharzun() -> bool:
+	var escenas: Dictionary = _datos.get("escenarios", {})
+	var kharzun: Dictionary = escenas.get("res://mundo/kharzun/kharzun.tscn", {})
+	return kharzun.get("ProgresoDelOrigen", {}).get("paso", "") == "completado"
+
+
 func _datos_de_inicio() -> Dictionary:
 	return {"nombre":nombre_protagonista,"vision_completada":primera_vision_completada,
 		"clase":clase_inicial,"subclase":subclase_inicial,"origen_kharzun":origen_kharzun}
@@ -221,7 +227,8 @@ func borrar() -> bool:
 
 
 ## Sustituye el comienzo solo si pudo escribirlo; el fallo conserva partida y sistemas anteriores.
-func iniciar_nueva_partida(clase: String,subclase: String,nombre: String) -> bool:
+func iniciar_nueva_partida(clase: String,subclase: String,nombre: String,origen := "kharzun") -> bool:
+	if origen != "kharzun":return _informar(false, "Elegí un origen disponible.")
 	if not CatalogoDeClases.valida(clase,subclase) or not NOMBRE.es_valido(nombre):return _informar(false,"Completá la clase, subclase y un nombre válido.")
 	var anterior:=_datos.duplicate(true);var identidad:=_datos_de_inicio();var fecha_anterior:=fecha;var voz_anterior:=voz_reconocida
 	var encargos_anteriores:=Encargos.a_diccionario().duplicate(true);var fauna_anterior:=FaunaAnomala.a_diccionario().duplicate(true)

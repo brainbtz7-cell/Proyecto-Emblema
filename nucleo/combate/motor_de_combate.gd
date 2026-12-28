@@ -373,8 +373,11 @@ func usar(casilla: int) -> bool:
 		fase=Fase.RESOLVIENDO
 		_siguiente_jugador=false
 		jugador.disponibles[casilla]=jugador.turno+int(opcion.cooldownOwnTurns)+1
-		var es_rastreo: bool=opcion.id==jugador.domador.kit.insignia()
-		_resolver_ataque(jugador,rival,false,{"habilidad_domador":str(opcion.id),"factor":jugador.domador.kit.factor_rastreo if es_rastreo else float(jugador.domador.kit.factores_ordenes.get(str(opcion.id),1.0)),"impacto_asegurado":es_rastreo,"evento":str(opcion.label)})
+		_resolver_ataque(jugador, rival, false, {
+			"habilidad_domador": str(opcion.id),
+			"factor": float(jugador.domador.kit.factores_ordenes.get(str(opcion.id), 1.0)),
+			"evento": str(opcion.label),
+		})
 		_cerrar_accion(true)
 		cambiado.emit()
 		return true
@@ -481,13 +484,25 @@ func estados(actor: Combatiente) -> String:
 	return " · ".join(lista)
 
 
+func ataque_es_rastreo() -> bool:
+	return jugador.domador != null and jugador.datos.get("vinculo_persecucion", false) and jugador.domador.restante(jugador) == 0
+
+
 func atacar() -> bool:
 	if not puede_atacar():
 		return false
 	if _diferir_muro("basico"):return true
 	fase = Fase.RESOLVIENDO
 	_siguiente_jugador = false
-	_resolver_ataque(jugador, rival)
+	if ataque_es_rastreo():
+		_resolver_ataque(jugador, rival, false, {
+			"habilidad_domador": jugador.domador.kit.insignia(),
+			"factor": jugador.domador.kit.factor_rastreo,
+			"impacto_asegurado": true,
+			"evento": "Rastrear",
+		})
+	else:
+		_resolver_ataque(jugador, rival)
 	_cerrar_accion(true)
 	cambiado.emit()
 	return true
@@ -500,7 +515,7 @@ func cubrirse() -> bool:
 	jugador.guardia = int(datos.rules.guard.defenseBonus)
 	if jugador.asesino!=null:jugador.asesino.camuflado=false
 	_siguiente_jugador = false
-	ultimo_mensaje = "Guardia · Defensa reforzada"
+	ultimo_mensaje = "Defender · Defensa reforzada"
 	_cerrar_accion(true)
 	cambiado.emit()
 	return true
@@ -763,7 +778,7 @@ func probabilidad_acierto(casilla := 0, coste_previo := -1) -> float:
 	if encuentro!=null:
 		if encuentro.inmovilizado:return 100.0
 		if encuentro.obstruye(jugador.datos.weapon.get("tipo","")=="magico"):return 0.0
-	if jugador.domador!=null and casilla>0 and jugador.habilidad(casilla).id==jugador.domador.kit.insignia():return 100.0
+	if casilla == 0 and ataque_es_rastreo():return 100.0
 	if basico and jugador.preparado("critical")+int(extra.get("critical",0))>0:return 100.0
 	var ajustes := _ajustes_ataque(jugador,rival,basico,extra)
 	if jugador.asedio!=null and casilla>0:
@@ -898,7 +913,7 @@ func _finalizar_respuesta_muro() -> void:
 		if accion == "basico":_resolver_ataque(jugador,rival)
 		elif accion == "guardia":
 			jugador.guardia = int(datos.rules.guard.defenseBonus)
-			ultimo_mensaje = "Guardia · Defensa reforzada"
+			ultimo_mensaje = "Defender · Defensa reforzada"
 		elif accion=="despejar":
 			encuentro.obstaculo=false
 			ultimo_mensaje="Paso despejado"

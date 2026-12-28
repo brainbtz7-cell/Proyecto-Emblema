@@ -28,7 +28,7 @@ func _cargar_acciones() -> void:
 	_fila("Girar / acercar cámara", "Clic y mover / Rueda", "Palanca der.")
 	_fila("Abrir mapa / diario", "%s / %s" % [Interfaz.tecla(&"ver_mapa", false), Interfaz.tecla(&"ver_diario", false)],
 		"%s / %s" % [Interfaz.tecla(&"ver_mapa", true), Interfaz.tecla(&"ver_diario", true)])
-	_fila("Elegir en combate", "1–4 / Flechas y Enter", "Cruceta y A")
+	_fila("Combate · ataque / defensa / habilidades", "A / D / 1–4 · Flechas y Enter", "Cruceta y A")
 	_fila("Pausar / volver", Interfaz.tecla(&"pausar", false), Interfaz.tecla(&"pausar", true))
 	_fila("Píxel mayor / menor", "%s / %s" % [Interfaz.tecla(&"pixel_mas_grande", false), Interfaz.tecla(&"pixel_mas_chico", false)], "—")
 

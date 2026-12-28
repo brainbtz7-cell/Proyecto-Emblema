@@ -26,6 +26,7 @@ var _arma_visible: ArmaDelGuerrero
 var acompanante_domador: CharacterBody3D
 ## Los archivos anteriores sin campo conservan su compañero. El origen nuevo exige su rescate.
 var whiskerwolf_reclutado := true
+var nombre_whiskerwolf := ""
 
 @export_group("Movimiento")
 ## Velocidad máxima al caminar, en metros por segundo.
@@ -108,6 +109,7 @@ func _ready() -> void:
 	if escena_actual!=null:
 		var previo: Dictionary=Guardado._datos.get("escenarios",{}).get(escena_actual.scene_file_path,{}).get("Jugador",{})
 		whiskerwolf_reclutado=previo.get("whiskerwolf_reclutado",true)==true
+		nombre_whiskerwolf = str(previo.get("nombre_whiskerwolf", ""))
 	var inicial := CatalogoDeClases.crear(Guardado.clase_inicial,Guardado.subclase_inicial)
 	if inicial!=null:estilo_de_pelea=inicial
 	if pv_actuales < 0:
@@ -248,7 +250,7 @@ func _levantar_polvo() -> void:
 ## Se guarda el último apoyo seguro, nunca la posición en pleno salto o caída.
 func a_diccionario() -> Dictionary:
 	return {"posicion": [_ultimo_lugar_seguro.x, _ultimo_lugar_seguro.y, _ultimo_lugar_seguro.z],
-		"whiskerwolf_reclutado":whiskerwolf_reclutado, "doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario(), "llaves":llaves.a_diccionario(), "monedero":monedero.a_diccionario()}
+		"whiskerwolf_reclutado":whiskerwolf_reclutado, "nombre_whiskerwolf":nombre_whiskerwolf, "doble_salto": doble_salto, "nivel": nivel_de_prueba, "progreso": progreso.a_diccionario(), "pv": pv_actuales, "armaduras": equipo.a_diccionario(), "equipo_guerrero": estilo_de_pelea.a_diccionario(), "consumibles":consumibles.a_diccionario(), "llaves":llaves.a_diccionario(), "monedero":monedero.a_diccionario()}
 
 
 func desde_diccionario(datos: Dictionary) -> void:
@@ -265,6 +267,7 @@ func desde_diccionario(datos: Dictionary) -> void:
 	var estilo_guardado: Variant = datos.get("equipo_guerrero", {})
 	estilo_de_pelea = CatalogoDeClases.restaurar(estilo_guardado if estilo_guardado is Dictionary else {})
 	whiskerwolf_reclutado=datos.get("whiskerwolf_reclutado",true)==true
+	nombre_whiskerwolf = str(datos.get("nombre_whiskerwolf", ""))
 	_conectar_cacerias()
 	var pv_guardados: Variant = datos.get("pv")
 	if (pv_guardados is int or pv_guardados is float) and is_finite(float(pv_guardados)):
@@ -382,8 +385,22 @@ func configurar_duelo(datos: Dictionary) -> void:
 	datos.player.armor = equipo.para_combate()
 	datos.player.hpInitial = clampi(pv_actuales, 0, salud_maxima())
 
+func nombrar_whiskerwolf(nombre_elegido: String) -> bool:
+	var validador := preload("res://interfaz/narrativa/nombre_de_personaje.gd")
+	if not whiskerwolf_reclutado or not validador.es_valido(nombre_elegido):
+		return false
+	var anterior := nombre_whiskerwolf
+	nombre_whiskerwolf = nombre_elegido
+	if not Guardado.guardar():
+		nombre_whiskerwolf = anterior
+		return false
+	_actualizar_acompanante_domador()
+	return true
+
+
 func _actualizar_acompanante_domador() -> void:
 	modelo.set_meta("whiskerwolf_reclutado",whiskerwolf_reclutado)
+	modelo.set_meta("nombre_whiskerwolf", nombre_whiskerwolf)
 	var corresponde := whiskerwolf_reclutado and estilo_de_pelea is EstiloDelExplorador and estilo_de_pelea.estilo=="domador"
 	if not corresponde:
 		if is_instance_valid(acompanante_domador):
@@ -391,10 +408,13 @@ func _actualizar_acompanante_domador() -> void:
 			acompanante_domador.queue_free()
 		acompanante_domador = null
 		return
-	if is_instance_valid(acompanante_domador):return
+	if is_instance_valid(acompanante_domador):
+		acompanante_domador.actualizar_nombre(nombre_whiskerwolf)
+		return
 	acompanante_domador = load("res://fauna/companeros/acompanante_del_domador.gd").new()
 	acompanante_domador.name = "AcompananteDelDomador"
 	add_child(acompanante_domador)
+	acompanante_domador.actualizar_nombre(nombre_whiskerwolf)
 
 func _conectar_cacerias() -> void:
 	_actualizar_acompanante_domador()

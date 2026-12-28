@@ -47,7 +47,7 @@ func preparar() -> void:
 		var fila: Array = ubicaciones[ruta]
 		nodo.global_position = etapas[int(fila[0])].to_global(fila[1])
 	var pescador := mundo.get_node("Pescador") as DadorDeEncargos
-	pescador.orientacion_al_tablon = "¡Bienvenido a Puerto Junco! En el tablón de la plaza están los encargos del pueblo. Dejé allí mis pedidos: podés aceptarlos y entregar lo que consigas desde el mismo tablón, sin volver a buscarme."
+	pescador.orientacion_al_tablon = "¡Qué bueno que llegaste! Soy pescador de Junco. Si buscás dónde empezar, seguí hasta la plaza. Dejé mis pedidos en el tablón y ahí mismo podés aceptar y entregar lo que consigas. Nos vas a dar una mano enorme."
 	pescador._actualizar()
 	# Los inmuebles atendidos conservan sus scripts, interior, NPC, precio y reposición.
 	var descanso := mundo.get_node("DescansoJunco") as TabernaCostera

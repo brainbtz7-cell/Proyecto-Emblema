@@ -7,7 +7,7 @@
 script = ExtResource("1_encargo")
 id = &"puerto_junco_jefe_defensas"
 titulo = "Levanta las defensas"
-oferta = "Gracias por ayudarnos. ¿Puedo pedirte un favor más? Ayúdanos a fortalecer nuestras defensas así tendremos una oportunidad de sobrevivir"
+oferta = "Gracias por quedarte a darnos una mano. Si levantamos juntos las empalizadas, nuestras familias van a poder dormir un poco más tranquilas. ¿Contamos con vos?"
 objetivo = "Defensas levantadas"
 indicacion = "Buscá los acopios marcados en Junco."
 clave_de_conteo = &"defensa_de_junco"

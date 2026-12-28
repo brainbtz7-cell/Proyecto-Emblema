@@ -2,6 +2,9 @@ extends "res://mundo/nivel_de_prueba.gd"
 ## La revisión local adapta las posiciones históricas sin alterar inventario o encargos.
 const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
 const REVISION := 10
+const CAMINO_A_JUNCO := preload("res://encargos/la_voz_camino_a_junco.tres")
+const PRIMER_ENCARGO_JUNCO := preload("res://encargos/puerto_junco_pescador_lomos.tres")
+var _comprobar_llegada_a_junco := false
 const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
 const FAROS_REVISION_1: Array[Vector2] = [Vector2(-33,-123),Vector2(-48,-126),Vector2(-62,-137),Vector2(-63,-149),Vector2(-54,-154),Vector2(-44,-153),Vector2(-32,-150),Vector2(-20,-154),Vector2(-10,-160),Vector2(0,-161),Vector2(9,-161)]
 
@@ -36,6 +39,27 @@ func _ready() -> void:
 	maestro.name="MaestroYLeyendas"
 	add_child(maestro)
 	var rescate:=preload("res://mundo/salbruma/rescate_whiskerwolf.gd").new();rescate.name="RescateWhiskerwolf";add_child(rescate)
+	_iniciar_camino_a_junco.call_deferred()
+
+func _iniciar_camino_a_junco() -> void:
+	if not Guardado.completo_la_huida_de_kharzun() or Encargos.entregado(CAMINO_A_JUNCO.id):
+		return
+	if Encargos.puede_aceptar(CAMINO_A_JUNCO):
+		Encargos.aceptar(CAMINO_A_JUNCO)
+		Guardado.solicitar_guardado()
+	_comprobar_llegada_a_junco = true
+
+
+func _physics_process(_delta: float) -> void:
+	if not _comprobar_llegada_a_junco:
+		return
+	if not ($Junco.contiene(jugador.global_position) or Encargos.iniciada(PRIMER_ENCARGO_JUNCO)):
+		return
+	_comprobar_llegada_a_junco = false
+	Encargos.contar(CAMINO_A_JUNCO.clave_de_conteo)
+	Encargos.entregar(CAMINO_A_JUNCO)
+	Guardado.solicitar_guardado()
+
 
 func adaptar_guardado(nodos: Dictionary) -> Dictionary:
 	var version := int(nodos.get("Geografia",{}).get("revision",0))

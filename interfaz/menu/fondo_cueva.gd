@@ -85,7 +85,7 @@ func _ready() -> void:
 	if ajustes.semilla_luz==0:_azar_luz.randomize()
 	else:_azar_luz.seed=ajustes.semilla_luz
 	titulo=load("res://interfaz/menu/titulo_de_cueva.gd").new()
-	titulo.name="TituloTrasLasRocas"
+	titulo.name="TituloEnPrimerPlano"
 	add_child(titulo)
 	titulo.configurar(ajustes)
 	algas=load("res://interfaz/menu/algas_cueva.gd").new()
@@ -100,6 +100,7 @@ func _ready() -> void:
 	burbujas=Burbujas.new()
 	burbujas.name="BurbujasAscendentes"
 	add_child(burbujas)
+	move_child(titulo, -1)
 	_proximo_pulso=ajustes.espera_inicial
 	resonancia=AudioStreamPlayer.new()
 	resonancia.name="ResonanciaDeLaPresencia"
@@ -155,7 +156,6 @@ func avanzar_animacion(delta: float) -> void:
 	material_agua.set_shader_parameter("tiempo",tiempo)
 	corriente_actual=envolvente_corriente(tiempo)
 	material_agua.set_shader_parameter("distorsion",ajustes.distorsion*corriente_actual*2.0)
-	titulo.actualizar(tiempo,maxf(pulso,pulso_medio),corriente_actual*2.0)
 	_actualizar_sedimento()
 	_actualizar_burbujas()
 	algas.actualizar(tiempo,size,_recorte,maxf(pulso,pulso_medio))

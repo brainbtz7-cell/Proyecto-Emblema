@@ -159,7 +159,7 @@ func correr() -> void:
 	verificar(estilo.cacerias.vinculo and not is_instance_valid(mundo.get_node("CaceriaDeClase").criatura),"continuar conserva Vínculo y no repone al ejemplar vencido")
 	var datos: Dictionary=load("res://nucleo/combate/reglas_especialista.tres").leer()
 	jugador.configurar_duelo(datos)
-	verificar(datos.player.vinculo_persecucion and datos.player.passives[0].id=="vinculo_persecucion" and datos.player.abilities.size()==1,"la siguiente pelea recibe Vínculo sin ocupar una activa")
+	verificar(datos.player.vinculo_persecucion and datos.player.passives[0].id=="vinculo_persecucion" and datos.player.abilities.is_empty(),"la siguiente pelea recibe Vínculo sin ocupar una activa")
 	for ruta: String in [guardado.ruta,guardado.ruta+".bak",guardado.ruta+".tmp"]:
 		if FileAccess.file_exists(ruta):DirAccess.remove_absolute(ruta)
 	print("DOMADOR_INTEGRADO_FINAL: ",fallos==0," · ",total," comprobaciones")

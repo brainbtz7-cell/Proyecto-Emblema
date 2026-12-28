@@ -20,6 +20,10 @@ var fase_salida: StringName=&""
 var _capa_negra: ColorRect
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
+## Texto del prólogo de Kharzun. Vacío usa el resumen provisional del selector.
+@export_multiline var descripcion_origen_kharzun := ""
+var _seleccion_origen: VBoxContainer
+var _origen_elegido := ""
 var _selector_clase: OptionButton
 var _seleccion: SeleccionDeClase
 var _identidad: VBoxContainer
@@ -67,19 +71,28 @@ func _ready() -> void:
 	_zona_seleccion.follow_focus=true
 	_zona_seleccion.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_RESERVE
 	$Inicio/Columna.add_child(_zona_seleccion)
+	_seleccion_origen = preload("res://interfaz/menu/seleccion_de_origen.gd").new()
+	_seleccion_origen.name = "SeleccionDeOrigen"
+	_seleccion_origen.descripcion_kharzun = descripcion_origen_kharzun
+	_seleccion_origen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_zona_seleccion.add_child(_seleccion_origen)
 	_seleccion=SeleccionDeClase.new()
 	_seleccion.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_zona_seleccion.add_child(_seleccion)
 	_zona_seleccion.hide()
-	_seleccion.visibility_changed.connect(func() -> void:_zona_seleccion.visible=_seleccion.visible)
+	_seleccion.visibility_changed.connect(_actualizar_visibilidad_seleccion)
+	_seleccion_origen.visibility_changed.connect(_actualizar_visibilidad_seleccion)
+	_seleccion_origen.confirmado.connect(_confirmar_origen)
+	_seleccion_origen.volver.connect(_cancelar_borrado)
 	_selector_clase=_seleccion.clases
 	_seleccion.comenzar.connect(_confirmar_seleccion)
-	_seleccion.volver.connect(_cancelar_borrado)
+	_seleccion.volver.connect(_volver_a_origen)
 	_seleccion.paso_actualizado.connect(_acomodar_menu.call_deferred)
 	_seleccion.minimum_size_changed.connect(_acomodar_menu.call_deferred)
 	_identidad=preload("res://interfaz/menu/eleccion_de_nombre.gd").new();_identidad.name="EleccionDeNombre";$Inicio/Columna.add_child(_identidad)
 	_identidad.confirmado.connect(_confirmar_nombre);_identidad.volver.connect(_volver_a_clase)
 	_crear_portada()
+	_crear_brillo()
 	_crear_fundido()
 	_conectar_respuestas(self)
 	resized.connect(_acomodar_menu)
@@ -151,7 +164,7 @@ func _crear_fondo() -> void:
 func _acomodar_menu() -> void:
 	var escala:=clampf(minf(size.x/1280.0,size.y/720.0),.45,1.5)
 	var margen:=minf(margen_esquina*escala,size.y*.25)
-	var eligiendo:=_seleccion!=null and _seleccion.visible
+	var eligiendo := _seleccion != null and (_seleccion.visible or _seleccion_origen.visible)
 	# En la ficha apilada el logo de fondo cede espacio a la lectura.
 	if _fondo_cueva!=null:_fondo_cueva.titulo.self_modulate.a=0.0 if eligiendo and size.x<740 else 1.0
 	if eligiendo or _confirmacion.visible or (_identidad!=null and _identidad.visible):margen=minf(margen,maxf(20,size.y*.075))
@@ -159,6 +172,8 @@ func _acomodar_menu() -> void:
 	var ancho:=minf(disponible if eligiendo else 460 if _confirmacion.visible or (_identidad!=null and _identidad.visible) else 300,disponible)
 	if eligiendo:
 		var ancho_contenido:=maxf(1,ancho-_zona_seleccion.get_v_scroll_bar().get_combined_minimum_size().x)
+		_seleccion_origen.adaptar(ancho_contenido)
+		_seleccion_origen.custom_minimum_size.x = ancho_contenido
 		_seleccion.adaptar(ancho_contenido)
 		_seleccion.custom_minimum_size.x=ancho_contenido
 		_zona_seleccion.custom_minimum_size=Vector2(ancho,minf(altura_selector,maxf(80,size.y-margen*2)))
@@ -200,6 +215,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 	elif _identidad.visible:
 		_volver_a_clase()
 	elif _seleccion.visible:
+		_volver_a_origen()
+	elif _seleccion_origen.visible:
 		_cancelar_borrado()
 	else:
 		_mostrar_portada()
@@ -231,10 +248,31 @@ func _pedir_partida_nueva() -> void:
 	_acciones.hide()
 	_confirmacion.hide()
 	_identidad.hide();_identidad.reiniciar();_nombre_elegido=""
+	_origen_elegido = ""
+	_seleccion.hide()
 	_seleccion.reiniciar()
+	_seleccion_origen.reiniciar()
+	_seleccion_origen.mostrar_eleccion()
+	_acomodar_menu.call_deferred()
+
+
+func _actualizar_visibilidad_seleccion() -> void:
+	_zona_seleccion.visible = _seleccion.visible or _seleccion_origen.visible
+	_acomodar_menu.call_deferred()
+
+
+func _confirmar_origen(id: String) -> void:
+	if _cargando_mundo or id != "kharzun":return
+	_origen_elegido = id
+	_seleccion_origen.ocultar_eleccion()
 	_seleccion.show()
 	_selector_clase.grab_focus()
-	_acomodar_menu.call_deferred()
+
+
+func _volver_a_origen() -> void:
+	if _cargando_mundo:return
+	_seleccion.hide()
+	_seleccion_origen.mostrar_eleccion()
 
 func _confirmar_seleccion() -> void:
 	if _cargando_mundo:return
@@ -264,6 +302,7 @@ func _confirmar_nombre(elegido: String) -> void:
 func _cancelar_borrado() -> void:
 	if _cargando_mundo:return
 	_confirmacion.hide()
+	_seleccion_origen.ocultar_eleccion()
 	_seleccion.hide();_identidad.hide()
 	_acciones.show()
 	_continuar.disabled = not _hay_partida()
@@ -273,7 +312,7 @@ func _cancelar_borrado() -> void:
 
 func _empezar_de_nuevo() -> void:
 	if _cargando_mundo:return
-	if not Guardado.iniciar_nueva_partida(_seleccion.clase_elegida(),_seleccion.subclase_elegida(),_nombre_elegido):
+	if not Guardado.iniciar_nueva_partida(_seleccion.clase_elegida(),_seleccion.subclase_elegida(),_nombre_elegido,_origen_elegido):
 		_confirmacion.hide();_identidad.show();_identidad.aviso.text=Guardado.ultimo_mensaje;_identidad.campo.grab_focus();_acomodar_menu.call_deferred();return
 	_abrir_salbruma(true)
 
@@ -355,6 +394,19 @@ func _estilizar_desplegable(boton: OptionButton) -> void:
 	popup.add_theme_stylebox_override("hover",foco)
 	popup.add_theme_color_override("font_color",Color("e8e3d4"))
 	popup.add_theme_color_override("font_hover_color",Color("fff1c9"))
+
+func _crear_brillo() -> void:
+	var capa := ColorRect.new()
+	capa.name = "BrilloDePortada"
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.z_index = 90
+	var efecto := ShaderMaterial.new()
+	efecto.shader = preload("res://interfaz/menu/brillo_de_portada.gdshader")
+	efecto.set_shader_parameter("brillo", 1.10)
+	capa.material = efecto
+	add_child(capa)
+
 
 func _crear_fundido() -> void:
 	_capa_negra=ColorRect.new();_capa_negra.name="NegroDeApertura"

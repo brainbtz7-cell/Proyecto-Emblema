@@ -4,7 +4,7 @@
 script = ExtResource("script")
 id = &"riscabruna_nidal"
 titulo = "El nidal herido"
-oferta = "Los anclajes y la excavación dejan preguntas abiertas. Seguí sus rastros hasta el nidal y completá la investigación."
+oferta = "Después de todo lo que vimos en la excavación, todavía quedan preguntas. Seguí las marcas desde los anclajes hasta el nidal. Si entendemos qué pasó, podremos cuidar mejor a los que vuelvan a bajar."
 objetivo = "Indicios de la mina y el nidal"
 indicacion = "Examiná el anclaje roto y las marcas de excavación en la Veta, y el rastro de plumas y sujeciones en el Nidal."
 clave_de_conteo = &"prueba_del_nidal"

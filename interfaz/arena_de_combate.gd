@@ -108,6 +108,11 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	modelo_rival.look_at(Vector3(puntos[0].x, puntos[1].y, puntos[0].z))
 	if arma=="whip" and propio.get_meta("whiskerwolf_reclutado",true):
 		companero_domador = load("res://fauna/companeros/figura_whiskerwolf.gd").new()
+		var nombre := str(propio.get_meta("nombre_whiskerwolf", ""))
+		if not nombre.is_empty():
+			var rotulo := preload("res://interfaz/rotulo_de_acompanante.gd").crear()
+			rotulo.text = nombre
+			companero_domador.add_child(rotulo)
 		companero_domador.name = "WhiskerwolfEnCombate"
 		escenario.add_child(companero_domador)
 		companero_domador.position = puntos[0]+desplazamiento_companero

@@ -76,7 +76,7 @@ func actualizar(jugador: Node3D) -> void:
 	_encuadrar.call_deferred()
 
 func _encuadrar() -> void:
-	if not is_instance_valid(modelo) or size.y <= 0:return
+	if not is_inside_tree() or not is_instance_valid(modelo) or not modelo.is_inside_tree() or not camara.is_inside_tree() or size.y <= 0:return
 	var caja := AABB()
 	var primera := true
 	for malla: MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):

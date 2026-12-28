@@ -5,7 +5,7 @@
 script = ExtResource("script")
 id = &"riscabruna_ecos"
 titulo = "Ecos bajo la roca"
-oferta = "Con los refuerzos podemos llegar a las galerías. Faltan tres obreros. Seguí las marcas de trabajo y ayudalos a salir."
+oferta = "Con los refuerzos ya podemos bajar. Todavía nos esperan tres obreros. Seguí las marcas de trabajo y ayudalos a salir. Sus familias están acá, pendientes de cada noticia."
 objetivo = "Obreros localizados y auxiliados"
 indicacion = "Atravesá Canteras hasta Frente profundo. La entrada a Galerías está al oeste. Buscá tres señales de trabajo en las Galerías de rescate."
 clave_de_conteo = &"obrero_de_galerias"
