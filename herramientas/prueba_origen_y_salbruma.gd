@@ -39,6 +39,9 @@ func correr() -> void:
 	origen.opciones.select(0)
 	origen.opciones.item_selected.emit(0)
 	await create_timer(.18).timeout
+	verificar(origen._descripcion.text.begins_with("Sos un orgulloso Klaimyr de Kharzun") and
+		origen._descripcion.text.ends_with("¡Levántate, joven kharzuniano, y anda!"),
+		"El selector muestra el texto aprobado del origen Klaimyr")
 	var modelo: Node3D = origen._retrato.modelo
 	print("REPOSO: ", modelo.animador.current_animation, " esperado=", modelo.perfil.reposo,
 		" tiempo=", modelo.animador.current_animation_position, " suelo=", modelo._en_suelo)
@@ -67,6 +70,10 @@ func correr() -> void:
 	tecla_d.physical_keycode = KEY_D
 	verificar(InputMap.event_is_action(tecla_a, &"combate_atacar") and InputMap.event_is_action(tecla_d, &"combate_defender"),
 		"Combate asigna A y D a atacar y defender")
+
+	if "--solo-menu" in OS.get_cmdline_user_args():
+		finalizar()
+		return
 
 	guardado.clase_inicial = "Explorador"
 	guardado.subclase_inicial = "domador"
@@ -146,5 +153,9 @@ func correr() -> void:
 	encargos.entregar(LOMOS)
 	tablon._actualizar()
 	verificar(tablon._globo.visible and tablon._globo.modulate == Color.WHITE, "Entregar la última pendiente devuelve la marca de oferta")
+	finalizar()
+
+
+func finalizar() -> void:
 	print("ORIGEN_Y_SALBRUMA_FINAL controles=", revisados, " fallos=", fallos)
 	quit(1 if fallos else 0)

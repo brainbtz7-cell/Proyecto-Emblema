@@ -20,7 +20,7 @@ var fase_salida: StringName=&""
 var _capa_negra: ColorRect
 
 const SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
-## Texto del prólogo de Kharzun. Vacío usa el resumen provisional del selector.
+## Permite reemplazar el texto aprobado del origen desde el Inspector.
 @export_multiline var descripcion_origen_kharzun := ""
 var _seleccion_origen: VBoxContainer
 var _origen_elegido := ""

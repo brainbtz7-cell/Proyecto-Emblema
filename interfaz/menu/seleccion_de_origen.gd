@@ -3,6 +3,10 @@ extends VBoxContainer
 signal confirmado(origen: String)
 signal volver
 
+const TEXTO_KHARZUN := """Sos un orgulloso Klaimyr de Kharzun, una ciudad donde el combate y el respeto por la jerarquía son parte de la vida. Hoy te espera la última prueba para ganarte un lugar entre los defensores de tu pueblo. Lo que ocurra después te exigirá más de lo que te enseñaron.
+
+¡Levántate, joven kharzuniano, y anda!"""
+
 var opciones: OptionButton
 var aceptar: Button
 var descripcion_kharzun := ""
@@ -85,7 +89,7 @@ func mostrar_eleccion() -> void:
 
 
 func _seleccionar(_indice: int) -> void:
-	_descripcion.text = descripcion_kharzun if not descripcion_kharzun.is_empty() else "Tu historia empieza en Kharzun, la capital submarina de los Klaimyr. El Veterano te espera el día de tus pruebas."
+	_descripcion.text = descripcion_kharzun if not descripcion_kharzun.is_empty() else TEXTO_KHARZUN
 	if not is_instance_valid(_retrato.modelo):
 		var escena: PackedScene = load("res://jugador/modelos/portavoz_meshy.tscn")
 		_retrato.modelo = escena.instantiate()
