@@ -3,14 +3,17 @@ extends Node3D
 ## Reparte matas cortas y altas en grupos para dibujarlas por lotes.
 
 const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
-const SHADER := preload("res://mundo/costa/pasto_definido.gdshader")
+const PASTOS := [
+	preload("res://mundo/costa/recibidos/pasto_1.scn"),
+	preload("res://mundo/costa/recibidos/pasto_2.scn"),
+]
 
 const DISTRIBUCION := preload("res://mundo/salbruma/distribucion_de_pasto.gd")
 const RUTA_CACHE := "user://distribucion_pasto_salbruma.bin"
 
-const LADO_DEL_LOTE := 18.0
-const ALCANCE_DEL_RELLENO := 43.0
-const ALCANCE_DE_LAS_MATAS := 91.0
+const LADO_DEL_LOTE := 8.0
+const ALCANCE_DEL_RELLENO := 15.0
+const ALCANCE_DE_LAS_MATAS := 19.0
 
 @export var terreno: TerrenoSalbruma
 ## Siembra precalculada de esta escena para acelerar también el primer ingreso.
@@ -18,7 +21,7 @@ const ALCANCE_DE_LAS_MATAS := 91.0
 @export var region := Rect2(-155, -130, 278, 203)
 @export var semilla := 48
 ## Un paso menor rellena más las praderas. Se planta una mata por celda.
-@export_range(0.30, 1.5, 0.01) var paso_de_siembra := 0.44
+@export_range(2.5, 8.0, 0.05) var paso_de_siembra := 4.6
 ## Edificios transitables donde no debe asomar pasto por el suelo interior.
 @export var despejar_edificios: Array[NodePath] = []
 ## Vecinos con un pequeño espacio de trabajo visible y libre de matas.
@@ -34,8 +37,8 @@ const ALCANCE_DE_LAS_MATAS := 91.0
 @export var comienzo_de_pradera_x := -32.0
 @export var final_de_pradera_x := 38.0
 
-var _malla_baja: ArrayMesh
-var _malla_alta: ArrayMesh
+var _mallas: Array[Mesh] = []
+var _ajustes_visuales: Array[Transform3D] = []
 var _edificios: Array[Node3D] = []
 var _puestos: Array[Vector2] = []
 var _recorridos: Array[Dictionary] = []
@@ -69,8 +72,7 @@ func _repartir() -> void:
 	for hijo in get_children():
 		remove_child(hijo)
 		hijo.queue_free()
-	_malla_baja = _malla_de_mata(0.36, 6, 17, Color("85964e"))
-	_malla_alta = _malla_de_mata(0.82, 6, 31, Color("768b47"))
+	_preparar_mallas()
 
 	_lotes = []
 	_firma = ""
@@ -237,23 +239,31 @@ func _instanciar_lote(datos: Dictionary) -> void:
 	var alcance: float = datos.alcance
 	var grupo := MultiMesh.new()
 	grupo.transform_format = MultiMesh.TRANSFORM_3D
-	grupo.use_custom_data = true
-	grupo.mesh = _malla_alta if datos.alta else _malla_baja
+	var indice := 1 if datos.alta else 0
+	grupo.mesh = _mallas[indice]
 	grupo.instance_count = conservadas.size()
+	var matrices: Array[Transform3D] = []
 	for i in conservadas.size():
-		grupo.set_instance_transform(i, conservadas[i])
-		grupo.set_instance_custom_data(i, Color(tonos[i], 0, 0, 1))
+		var mata: Transform3D = conservadas[i]
+		var tamano := lerpf(0.83, 1.24, tonos[i])
+		var escala := Transform3D(Basis.from_scale(Vector3.ONE * tamano), Vector3.ZERO)
+		var matriz := mata * escala * _ajustes_visuales[indice]
+		grupo.set_instance_transform(i, matriz)
+		matrices.append(matriz)
 	var lote := MultiMeshInstance3D.new()
 	lote.multimesh = grupo
 	lote.position = Vector3(centro.x, 0, centro.y)
 	# Conserva la siembra para las vistas contiguas, sin leer de vuelta los datos de la GPU.
-	lote.set_meta("posiciones_originales",conservadas)
+	lote.set_meta("posiciones_originales", matrices)
+	lote.set_meta("puntos_de_siembra", conservadas)
+	lote.add_to_group("pasto_recibido")
 	lote.set_meta("tonos_originales",tonos)
 	lote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	lote.extra_cull_margin = 1.0
-	lote.visibility_range_end = alcance + LADO_DEL_LOTE
+	lote.visibility_range_end = alcance + LADO_DEL_LOTE * 0.5
+	lote.visibility_range_end_margin = 4.0
+	lote.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	add_child(lote)
-	lote.set_instance_shader_parameter(&"alcance", alcance)
 
 func _en_recorrido(punto: Vector3) -> bool:
 	for recorrido: Dictionary in _recorridos:
@@ -275,40 +285,19 @@ func _dentro_de_edificio(punto: Vector3) -> bool:
 	return false
 
 
-func _malla_de_mata(altura: float, hojas: int, semilla_de_malla: int, tono: Color) -> ArrayMesh:
-	var vertices := PackedVector3Array()
-	var normales := PackedVector3Array()
-	var uv := PackedVector2Array()
-	var azar := RandomNumberGenerator.new()
-	azar.seed = semilla_de_malla
-	for hoja in hojas:
-		var direccion := Vector3.FORWARD.rotated(Vector3.UP, TAU * float(hoja) / float(hojas))
-		var lado := Vector3.UP.cross(direccion)
-		var alto := altura * azar.randf_range(0.58, 1.10)
-		var ancho := azar.randf_range(0.041, 0.073) * sqrt(altura / 0.36)
-		var raiz := direccion * azar.randf_range(0.045, 0.17)
-		var medio := raiz + Vector3.UP * alto * 0.52 + direccion * alto * 0.28
-		var punta := raiz + Vector3.UP * alto + direccion * alto * 0.59
-		var base_a := raiz - lado * ancho
-		var base_b := raiz + lado * ancho
-		var medio_a := medio - lado * ancho * 0.72
-		var medio_b := medio + lado * ancho * 0.72
-		vertices.append_array(PackedVector3Array([
-			base_a, medio_a, base_b, medio_a, medio_b, base_b, medio_a, punta, medio_b,
-		]))
-		for y in [0.0, 0.52, 0.0, 0.52, 0.52, 0.0, 0.52, 1.0, 0.52]:
-			uv.append(Vector2(0, y))
-			normales.append(Vector3.UP)
-
-	var datos := []
-	datos.resize(Mesh.ARRAY_MAX)
-	datos[Mesh.ARRAY_VERTEX] = vertices
-	datos[Mesh.ARRAY_NORMAL] = normales
-	datos[Mesh.ARRAY_TEX_UV] = uv
-	var malla := ArrayMesh.new()
-	malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, datos)
-	var material := ShaderMaterial.new()
-	material.shader = SHADER
-	material.set_shader_parameter(&"color_hoja", tono)
-	malla.surface_set_material(0, material)
-	return malla
+func _preparar_mallas() -> void:
+	if not _mallas.is_empty():
+		return
+	for escena: PackedScene in PASTOS:
+		var raiz := escena.instantiate() as Node3D
+		var pieza: MeshInstance3D = raiz.find_children("*", "MeshInstance3D", true, false)[0]
+		var transformacion := pieza.transform
+		var padre := pieza.get_parent()
+		while padre != raiz and padre is Node3D:
+			transformacion = padre.transform * transformacion
+			padre = padre.get_parent()
+		var caja: AABB = raiz.get_meta("limites_recibidos")
+		transformacion.origin -= Vector3(caja.get_center().x, caja.position.y, caja.get_center().z)
+		_mallas.append(pieza.mesh)
+		_ajustes_visuales.append(transformacion)
+		raiz.free()

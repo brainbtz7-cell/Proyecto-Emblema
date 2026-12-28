@@ -91,7 +91,17 @@ func modelo_de(nombre: String) -> Node3D:
 	if not _recursos.has(nombre):_recursos[nombre] = load(BIBLIOTECA+nombre+".glb")
 	return (_recursos[nombre] as PackedScene).instantiate() as Node3D
 func prop(nombre: String,p: Vector3,grupo: String,escala := 1.0,giro := 0.0) -> Node3D:
-	var nodo := modelo_de(nombre)
+	if nombre == "ArbolCostero":
+		var palmera := preload("res://mundo/costa/palmeras_de_playa.gd").crear(roundi(giro * 5.0), escala)
+		palmera.position = p
+		palmera.rotation.y = giro
+		get_node(grupo).add_child(palmera)
+		return palmera
+	var nodo: Node3D
+	if nombre == "Roca":
+		nodo = preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(Vector3(2.2, .9, 2.2), roundi(giro * 5.0) % 2, false)
+	else:
+		nodo = modelo_de(nombre)
 	nodo.position = p
 	nodo.scale = Vector3.ONE*escala
 	nodo.rotation.y = giro

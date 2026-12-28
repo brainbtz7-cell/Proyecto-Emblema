@@ -3,10 +3,7 @@ extends Node3D
 const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
 const SUPERFICIES := preload("res://mundo/costa/superficies_costa.gd")
 const PIEDRAS := preload("res://mundo/costa/recibidos/piedras_1.scn")
-const PASTOS := [preload("res://mundo/costa/recibidos/pasto_1.scn"),preload("res://mundo/costa/recibidos/pasto_2.scn")]
 const DUNAS := preload("res://mundo/costa/recibidos/dunas.scn")
-## Alcance del césped recibido; el relleno liviano existente conserva la cobertura lejana.
-@export var alcance_pasto := 18.0
 ## Separación de las piedras respecto al centro del sendero, en metros.
 @export var borde_sendero := 2.65
 ## Distancia entre mosaicos consecutivos; solape leve para no dejar cortes rectos.
@@ -24,11 +21,11 @@ var dunas_ubicadas: Array[Node3D]=[]
 func _ready() -> void:
  mundo=get_parent().get_parent();terreno=mundo.get_node("Terreno")
  while not mundo.get_node("Albor").preparada:await get_tree().process_frame
+ preload("res://mundo/costa/palmeras_de_playa.gd").despejar_puestos(mundo)
  _arena(mundo)
  _bordear(T.CAMINO)
  var desvio: Array[Vector2]=[Vector2(44,34),Vector2(40,20),Vector2(20,12),Vector2(0,1)]
  _bordear(desvio)
- _pasto()
  _duna(Vector2(-3,53),5.5,.18)
  _duna(Vector2(41,48),6.0,-.25)
  _duna(Vector2(87,63),6.5,.31)
@@ -76,21 +73,6 @@ func _bordear(camino: Array[Vector2]) -> void:
     var lateral:=eje.cross(arriba).normalized();var base:=Basis(arriba.cross(lateral),arriba,lateral)
     var punto:=Vector3(p.x,alto-caja.position.y*escalado.y-.025,p.y)-base*(caja.get_center()*Vector3(escalado.x,0,escalado.z))
     _agrupar("piedras",datos,Transform3D(base*Basis.from_scale(escalado),punto));cantidad_piedras+=1
-func _pasto() -> void:
- var azar:=RandomNumberGenerator.new();azar.seed=271227
- var recursos: Array[Dictionary]=[_recurso(PASTOS[0]),_recurso(PASTOS[1])]
- for z in range(-5,70,7):
-  for x in range(-45,100,7):
-   var p:=Vector2(x+azar.randf_range(-1,1),z+azar.randf_range(-1,1))
-   if p.x>47 and p.y<53:continue
-   var alto:=terreno.altura_en(p.x,p.y)
-   if alto<.5 or alto>3.8 or T.distancia_a_camino(p)<4.2 or p.distance_to(T.COFRE_BAJIOS)<4:continue
-   if absf(terreno.altura_en(p.x+.8,p.y)-alto)+absf(terreno.altura_en(p.x,p.y+.8)-alto)>.35:continue
-   var indice:=azar.randi_range(0,1);var datos:=recursos[indice];var caja: AABB=datos.caja
-   var escala:=azar.randf_range(.5,.68)
-   var base:=Basis(Vector3.UP,azar.randf_range(0,TAU)).scaled(Vector3.ONE*escala)
-   var posicion:=Vector3(p.x,alto-caja.position.y*escala-.035,p.y)-base*(caja.get_center()*Vector3(1,0,1))
-   _agrupar("pasto"+str(indice),datos,Transform3D(base,posicion));cantidad_pasto+=1
 func _duna(p: Vector2,escala: float,giro: float) -> void:
  var grupo:=Node3D.new();grupo.name="DunaCostera";grupo.position=Vector3(p.x,0,p.y);grupo.rotation.y=giro;add_child(grupo)
  var visual: Node3D=DUNAS.instantiate();var caja: AABB=visual.get_meta("limites_recibidos")
@@ -135,28 +117,28 @@ func _sobre_duna(p: Vector3) -> bool:
  return false
 func _despejar_dunas() -> void:
  for lote: MultiMeshInstance3D in mundo.get_node("Pasto").get_children():
-  if not lote.has_meta("posiciones_originales"):continue
+  if not lote.has_meta("puntos_de_siembra"):continue
   var cerca:=false
   for duna in dunas_ubicadas:
    if Vector2(lote.position.x-duna.position.x,lote.position.z-duna.position.z).length()<25:cerca=true;break
-  if not cerca:continue
-  var matrices: Array=lote.get_meta("posiciones_originales")
+  if not cerca:
+   cantidad_pasto+=lote.multimesh.instance_count
+   continue
+  var matrices: Array=lote.get_meta("puntos_de_siembra")
   for i in matrices.size():
    var matriz: Transform3D=matrices[i]
-   if _sobre_duna(lote.to_global(matriz.origin)):lote.multimesh.set_instance_transform(i,Transform3D(Basis.from_scale(Vector3.ZERO),matriz.origin))
+   if _sobre_duna(lote.to_global(matriz.origin)):
+    lote.multimesh.set_instance_transform(i,Transform3D(Basis.from_scale(Vector3.ZERO),matriz.origin))
+   else:
+    cantidad_pasto+=1
 func _terminar_lotes() -> void:
  for clave: String in lotes:
   var datos: Dictionary=lotes[clave];var matrices: Array=datos.matrices
-  if str(datos.id).begins_with("pasto"):
-   var conservadas: Array=[]
-   for matriz: Transform3D in matrices:
-    if not _sobre_duna(matriz.origin+datos.centro):conservadas.append(matriz)
-   matrices=conservadas
   if matrices.is_empty():continue
   var multi:=MultiMesh.new();multi.transform_format=MultiMesh.TRANSFORM_3D;multi.mesh=datos.datos.malla;multi.instance_count=matrices.size()
   for i in matrices.size():multi.set_instance_transform(i,matrices[i])
   var visual:=MultiMeshInstance3D.new();visual.name=datos.id;visual.multimesh=multi;visual.position=datos.centro
-  visual.visibility_range_end=alcance_pasto if str(datos.id).begins_with("pasto") else 65.0
+  visual.visibility_range_end=65.0
   visual.visibility_range_end_margin=4;visual.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
   visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
   add_child(visual)

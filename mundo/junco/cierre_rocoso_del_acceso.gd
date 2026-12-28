@@ -19,8 +19,7 @@ extends Node3D
 @export var pasos_ribera: Array[Vector2] = []
 ## Árboles de otros recintos que también deben quedar libres de rocas.
 @export var arboles_adicionales: Array[Vector2] = []
-var _puntos_base := PackedVector3Array()
-var _modelo: PackedScene = preload("res://mundo/junco_muestra/modelos/Roca.glb")
+const ROCAS := preload("res://mundo/costa/catalogo_rocas_recibidas.gd")
 var _azar := RandomNumberGenerator.new()
 var _arboles: Array[Vector2] = []
 var _huellas: Array[Rect2] = []
@@ -40,9 +39,6 @@ func _ready() -> void:
 	for arbol: Node3D in get_parent().get_parent().get_node("Arboleda").get_children():
 		_arboles.append(Vector2(arbol.global_position.x,arbol.global_position.z))
 	_arboles.append_array(arboles_adicionales)
-	var original := _modelo.instantiate() as Node3D
-	_reunir_vertices(original,Transform3D.IDENTITY)
-	original.free()
 	var x := recinto.position.x
 	var z := recinto.position.y
 	_tramo("FrenteNorte",Vector2(x,z),Vector2(x,centro_del_paso-ancho_del_paso*.5))
@@ -54,15 +50,6 @@ func _ready() -> void:
 		_tramo("Ribera",Vector2(recinto.end.x,comienzo),Vector2(recinto.end.x,vano.x))
 		comienzo = vano.y
 	_tramo("Ribera",Vector2(recinto.end.x,comienzo),recinto.end)
-func _reunir_vertices(nodo: Node3D,anterior: Transform3D) -> void:
-	var transformacion := anterior*nodo.transform
-	if nodo is MeshInstance3D:
-		var malla := (nodo as MeshInstance3D).mesh
-		for superficie in malla.get_surface_count():
-			var vertices: PackedVector3Array = malla.surface_get_arrays(superficie)[Mesh.ARRAY_VERTEX]
-			for v in vertices:_puntos_base.append(transformacion*v)
-	for hijo in nodo.get_children():
-		if hijo is Node3D:_reunir_vertices(hijo,transformacion)
 func _tramo(nombre: String,desde: Vector2,hasta: Vector2) -> void:
 	var grupo := Node3D.new()
 	grupo.name = nombre
@@ -128,28 +115,18 @@ func _roca(grupo: Node3D,p: Vector2,tamano: Vector2) -> void:
 			maximo = maxf(maximo,h)
 	var base := minimo-.35
 	var altura := maxf(0,maximo)+altura_minima+_azar.randf_range(0,.45)-base
-	var giro := Basis(Vector3.UP,_azar.randf()*TAU)
-	var rotados := PackedVector3Array()
-	for v in _puntos_base:rotados.append(giro*v)
-	var limites := AABB(rotados[0],Vector3.ZERO)
-	for v in rotados:limites = limites.expand(v)
-	var escala := Vector3(tamano.x/limites.size.x,altura/limites.size.y,tamano.y/limites.size.z)
-	var ajuste := Transform3D(Basis.from_scale(escala)*giro,-limites.position*escala-Vector3(tamano.x*.5,0,tamano.y*.5))
-	var cuerpo := StaticBody3D.new()
-	cuerpo.name = "Roca_%03d"%grupo.get_child_count()
-	cuerpo.position = to_local(Vector3(p.x,base,p.y))
-	grupo.add_child(cuerpo)
-	var huella := Rect2(p-tamano*.5,tamano)
-	cuerpo.set_meta("huella_roca",huella)
+	var giro := _azar.randf() * TAU
+	# Varia entre ambas rocas y conserva la huella máxima reservada junto a los árboles.
+	var plano := Vector2(tamano.x * absf(cos(giro)) + tamano.y * absf(sin(giro)),
+		tamano.x * absf(sin(giro)) + tamano.y * absf(cos(giro)))
+	var proporcion := minf(tamano.x / plano.x, tamano.y / plano.y)
+	var roca := ROCAS.crear(Vector3(tamano.x * proporcion, altura, tamano.y * proporcion),
+		grupo.get_child_count() % 2)
+	roca.position = to_local(Vector3(p.x, base, p.y))
+	roca.rotation.y = giro
+	grupo.add_child(roca)
+	var cuerpo := roca.get_node("CuerpoDeLaRoca") as StaticBody3D
+	cuerpo.name = "Roca_%03d" % grupo.get_child_count()
+	var huella := Rect2(p - tamano * .5, tamano)
+	cuerpo.set_meta("huella_roca", huella)
 	_huellas.append(huella)
-	var visual := _modelo.instantiate() as Node3D
-	visual.transform = ajuste*visual.transform
-	cuerpo.add_child(visual)
-	# Colisión de la roca visible; el bloqueo superior de salto es independiente.
-	var puntos := PackedVector3Array()
-	for v in _puntos_base:puntos.append(ajuste*v)
-	var colision := CollisionShape3D.new()
-	var casco := ConvexPolygonShape3D.new()
-	casco.points = puntos
-	colision.shape = casco
-	cuerpo.add_child(colision)

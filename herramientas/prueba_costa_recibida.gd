@@ -52,7 +52,11 @@ func correr() -> void:
   await andar_puente(puente,true)
  verificar(recursos.cantidad_dunas==3,"tres dunas situadas fuera de los caminos")
  verificar(recursos.cantidad_piedras>100,"senderos delimitados con mosaicos")
- verificar(recursos.cantidad_pasto>30 and recursos.cantidad_pasto<500,"pasto recibido acotado sin sustituir toda la pradera")
+ var pasto := mundo.get_node("Pasto")
+ var lotes_recibidos := 0
+ for lote: MultiMeshInstance3D in pasto.get_children():
+  if lote.is_in_group("pasto_recibido"):lotes_recibidos+=1
+ verificar(recursos.cantidad_pasto>1000 and lotes_recibidos==pasto.get_child_count(),"la siembra recibida reemplaza el césped anterior y conserva una distribución amplia")
  for duna: Node3D in get_nodes_in_group("dunas_costeras_recibidas"):
   var punto:=duna.global_position
   var rayo:=PhysicsRayQueryParameters3D.create(punto+Vector3.UP*5,punto-Vector3.UP*5,1)

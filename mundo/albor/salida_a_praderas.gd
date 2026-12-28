@@ -1,7 +1,7 @@
 extends Node3D
 ## Acceso propio al camino montañoso: conserva los requisitos y viajes de Albor.
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
-const ROCA := preload("res://mundo/junco_muestra/modelos/Roca.glb")
+const ROCAS := preload("res://mundo/costa/catalogo_rocas_recibidas.gd")
 const LIMITES=preload("res://mundo/albor/limites_de_albor.tres")
 const CADENA := preload("res://encargos/cadenas/puerto_albor.tres")
 ## Extremo del sendero en las coordenadas de diseño del pueblo.
@@ -45,9 +45,8 @@ func _ready() -> void:
 	for lado in [-1,1]:
 		for i in 12:
 			var p := inicio.lerp(final,i/11.0)+Vector3(lado*(ancho*.5+1),-.1,0)
-			var roca := ROCA.instantiate() as Node3D
+			var roca := ROCAS.crear(Vector3(2.64, 1.35, 3.08), i % 2, false)
 			roca.position=albor.to_local(p)
-			roca.scale=Vector3(1.2,1.5,1.4)
 			roca.rotation.y=i*.71
 			add_child(roca)
 		var cierre := StaticBody3D.new()
