@@ -98,7 +98,15 @@ func _extremos(puntos: Array) -> Array:
 		for i: int in elegidos:resultado.append(planta[i])
 	return resultado
 func punto_mas_bajo() -> Vector3:
-	var minimo := Vector3(0,INF,0)
+	return _medir_puntos(1)[0]
+
+func puntos_de_apoyo(cantidad: int) -> PackedVector3Array:
+	return _medir_puntos(maxi(cantidad,1))
+
+func _medir_puntos(cantidad: int) -> PackedVector3Array:
+	var puntos := PackedVector3Array()
+	puntos.resize(cantidad)
+	puntos.fill(Vector3(0,INF,0))
 	for g: Dictionary in grupos:
 		var e: Skeleton3D = g.esqueleto
 		var bases: Array[Transform3D] = []
@@ -111,5 +119,6 @@ func punto_mas_bajo() -> Vector3:
 				if peso<=0:continue
 				p += (bases[m.huesos[i]]*m.punto)*peso
 				total += peso
-			if total>0 and (p/total).y<minimo.y:minimo = p/total
-	return minimo
+			var planta := mini(cantidad-1,int(m.planta)) if cantidad>1 else 0
+			if total>0 and planta>=0 and (p/total).y<puntos[planta].y:puntos[planta]=p/total
+	return puntos

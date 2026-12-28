@@ -12,6 +12,9 @@ const DIARIO := 0
 const CONTROLES := 1
 const PARTIDA := 2
 const COMPANEROS := 3
+const FICHA := 4
+var _ficha: VBoxContainer
+var _boton_ficha: Button
 var _companeros: VBoxContainer
 var _boton_companeros: Button
 
@@ -38,6 +41,7 @@ var pagina := PARTIDA
 func _ready() -> void:
 	theme=tipografia.crear_tema(theme)
 	_crear_companeros()
+	_crear_ficha()
 	var menu: VBoxContainer=$Caja/Columna/Cuerpo/Menu
 	for entrada in [{"nombre":"Inventario","senal":pedir_inventario},{"nombre":"Mapa","senal":pedir_mapa}]:
 		var boton:=Button.new()
@@ -66,6 +70,9 @@ func mostrar_pagina(destino: int) -> void:
 	_controles.visible = pagina == CONTROLES
 	_partida.visible = pagina == PARTIDA
 	_companeros.visible = pagina == COMPANEROS
+	_ficha.visible = pagina == FICHA
+	_boton_ficha.set_pressed_no_signal(pagina == FICHA)
+	if pagina == FICHA:_actualizar_ficha()
 	_boton_companeros.set_pressed_no_signal(pagina == COMPANEROS)
 	if pagina == COMPANEROS:_actualizar_companeros()
 	_boton_partida.set_pressed_no_signal(pagina == PARTIDA)
@@ -76,7 +83,7 @@ func mostrar_pagina(destino: int) -> void:
 	elif pagina == PARTIDA:
 		_actualizar_partida()
 	_interior.scroll_vertical = 0
-	var botones: Array[Button] = [_boton_diario, _boton_controles, _boton_partida, _boton_companeros]
+	var botones: Array[Button] = [_boton_diario, _boton_controles, _boton_partida, _boton_companeros, _boton_ficha]
 	botones[pagina].grab_focus()
 	actualizar_atajos()
 
@@ -242,6 +249,37 @@ func _borrar_partida() -> void:
 		reiniciar.emit()
 	else:
 		cancelar_borrado()
+
+func _crear_ficha() -> void:
+	_boton_ficha=Button.new()
+	_boton_ficha.name="Ficha"
+	_boton_ficha.text="Ficha"
+	_boton_ficha.toggle_mode=true
+	_boton_ficha.custom_minimum_size.y=44
+	$Caja/Columna/Cuerpo/Menu.add_child(_boton_ficha)
+	_boton_ficha.pressed.connect(mostrar_pagina.bind(FICHA))
+	_ficha=VBoxContainer.new()
+	_ficha.name="Ficha"
+	_ficha.add_theme_constant_override("separation",7)
+	_ficha.hide()
+	$Caja/Columna/Cuerpo/Interior/Paginas.add_child(_ficha)
+
+func _actualizar_ficha() -> void:
+	_vaciar(_ficha)
+	var jugador := get_tree().get_first_node_in_group("protagonista")
+	if jugador==null or not jugador.has_method("configurar_duelo"):return
+	var atributos: Script=load("res://interfaz/ficha_de_atributos.gd")
+	var actor: RefCounted=atributos.preparar(jugador,get_tree())
+	var nombre := Guardado.nombre_protagonista if not Guardado.nombre_protagonista.is_empty() else "Portavoz"
+	_ficha.add_child(_rotulo(nombre,&"Enfasis"))
+	_ficha.add_child(_rotulo("%s · %s · Nivel %d"%[actor.datos.get("class","Guerrero"),actor.datos.variant,actor.datos.level],&"Secundario"))
+	for dato: Dictionary in atributos.filas(actor):
+		var fila := _rotulo("%s   %s"%[dato.titulo,dato.valor],&"Etiqueta")
+		fila.name=str(dato.id).capitalize()
+		if dato.id==actor.datos.offensiveAttribute:fila.text+="  ·  Principal"
+		fila.mouse_filter=Control.MOUSE_FILTER_PASS
+		fila.tooltip_text=atributos.descripcion(dato.id,actor)
+		_ficha.add_child(fila)
 
 func _crear_companeros() -> void:
 	_boton_companeros = Button.new()

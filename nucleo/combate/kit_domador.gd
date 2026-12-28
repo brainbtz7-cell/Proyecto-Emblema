@@ -49,4 +49,4 @@ func descripcion(id: String) -> String:
 		"orden_impacto":efecto="La respuesta deja Tambaleo hasta finalizar tu próximo turno. No aturde de inmediato: el siguiente látigo acertado puede anular una acción rival. Máximo %d por pelea, respetando inmunidades y cargas no interrumpibles."%maximos_aturdimientos
 		"orden_cegadora":efecto="La respuesta aplica Ceguera: Desventaja al próximo intento de ataque rival. No quita su turno ni acumula varias Cegueras."
 		"orden_desgarro":efecto="La respuesta aplica Sangrado de %d PV durante %d cierres de ronda; reaplicar renueva sin acumular."%[sangrado,duracion_sangrado]
-	return "Requiere Rastreado y Vínculo. Látigo de %.2f básicos y Acoso en la misma principal, sin preparar otro turno. %s CD %d."%[float(factores_ordenes.get(id,1.0)),efecto,int(cd_ordenes.get(id,0))]
+	return "Látigo de %.2f básicos y Acoso en la misma principal, sin preparar otro turno. %s CD %d."%[float(factores_ordenes.get(id,1.0)),efecto,int(cd_ordenes.get(id,0))]

@@ -38,6 +38,8 @@ extends CharacterBody3D
 @export var pausa_maxima := 5.0
 ## No se mete donde el suelo esté por debajo de esta altura (agua honda).
 @export var altura_minima := -0.3
+## Pendiente máxima que el animal elige para pasear por su cuenta.
+@export_range(10.0,45.0,1.0) var pendiente_de_paseo := 32.0
 ## Clave de lo que entrega al ser cazado. Solo lo entrega si un encargo
 ## activo lo pide: es un objeto de misión.
 @export var objeto_de_encargo: StringName
@@ -90,6 +92,8 @@ func _ready() -> void:
 	var indicador := preload("res://fauna/indicador_de_encargo.gd").new()
 	indicador.name = "IndicadorDeEncargo"
 	add_child(indicador)
+	floor_snap_length=maxf(floor_snap_length,.20)
+	floor_constant_speed=true
 	_hogar = global_position
 	_destino = _hogar
 	_pausa = randf_range(0.0, pausa_maxima)
@@ -120,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		if global_position.y < altura_minima and _destino != _hogar:
 			# Se metió en agua honda: da la vuelta.
 			_destino = _hogar
-		elif hacia.length() < 0.5 or _tiempo_atascado > 1.0:
+		elif hacia.length() < 0.4 or _tiempo_atascado > .55:
 			_descansar()
 		else:
 			marcha = hacia.normalized() * velocidad
@@ -130,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	# Si quiere caminar y casi no avanza, es que algo le cierra el paso.
-	if marcha != Vector3.ZERO and get_real_velocity().length() < velocidad * 0.3:
+	if marcha!=Vector3.ZERO and get_real_velocity().dot(marcha.normalized())<velocidad*.38:
 		_tiempo_atascado += delta
 	else:
 		_tiempo_atascado = 0.0
@@ -142,20 +146,48 @@ func _physics_process(delta: float) -> void:
 func _descansar() -> void:
 	_pausa = randf_range(pausa_minima, pausa_maxima)
 	_tiempo_atascado = 0.0
-	var angulo := randf() * TAU
-	var distancia := sqrt(randf()) * radio_de_paseo
-	_destino = _hogar + Vector3(cos(angulo), 0.0, sin(angulo)) * distancia
+	_destino=global_position
+	if radio_de_paseo<=0.0:return
+	for intento in 6:
+		var angulo := randf()*TAU
+		var distancia := sqrt(randf())*radio_de_paseo
+		var candidato := _hogar+Vector3(cos(angulo),0,sin(angulo))*distancia
+		if _trayecto_de_paseo(candidato):
+			_destino=candidato
+			return
+
+func _trayecto_de_paseo(destino: Vector3) -> bool:
+	var distancia := Vector2(destino.x-global_position.x,destino.z-global_position.z).length()
+	if distancia<.45:return false
+	var tramos := clampi(ceili(distancia/.65),1,12)
+	var normal_minima := cos(deg_to_rad(pendiente_de_paseo))
+	var apoyo_anterior:=global_position
+	var espacio:=get_world_3d().direct_space_state
+	for tramo in range(1,tramos+1):
+		var posicion:=global_position.lerp(destino,float(tramo)/tramos)
+		posicion.y=apoyo_anterior.y
+		var apoyo:=Suelo.apoyo_cercano(self,posicion,.46,.52)
+		if apoyo.is_empty() or apoyo.position.y<altura_minima or apoyo.normal.y<normal_minima:return false
+		var piso: Vector3=apoyo.position
+		var distancia_horizontal:=Vector2(piso.x-apoyo_anterior.x,piso.z-apoyo_anterior.z).length()
+		if absf(piso.y-apoyo_anterior.y)>maxf(.13,distancia_horizontal*tan(deg_to_rad(pendiente_de_paseo))+.065):return false
+		var altura_del_cuerpo:=Vector3.UP*.29
+		var barrera:=PhysicsRayQueryParameters3D.create(apoyo_anterior+altura_del_cuerpo,piso+altura_del_cuerpo,Suelo.CAPA_DEL_MUNDO|16)
+		if not espacio.intersect_ray(barrera).is_empty():return false
+		apoyo_anterior=piso
+	return true
 
 
 func _animar(delta: float) -> void:
-	var rapidez := Vector2(velocity.x, velocity.z).length() / maxf(velocidad, 0.01)
-	if rapidez > 0.15:
-		var angulo := atan2(-velocity.x, -velocity.z)
+	var avance := get_real_velocity() if not _en_combate else Vector3.ZERO
+	var rapidez := Vector2(avance.x,avance.z).length()/maxf(velocidad,.01)
+	if rapidez>.15:
+		var angulo := atan2(-avance.x,-avance.z)
 		_modelo.global_rotation.y = lerp_angle(_modelo.global_rotation.y, angulo, 1.0 - exp(-6.0 * delta))
 		_fase_de_paso += delta * 8.0 * rapidez
 	if _modelo.has_method("animar_movimiento"):
 		var tamano:=factor_tamano_caceria if caceria_de_clase!=&"" else 1.0
-		_modelo.animar_movimiento(delta,get_real_velocity()/tamano if not _en_combate else Vector3.ZERO,velocidad/tamano,is_on_floor())
+		_modelo.animar_movimiento(delta,avance/tamano,velocidad/tamano,is_on_floor())
 		return
 	# Las patas se mueven en diagonal: delantera izquierda con trasera derecha.
 	var balanceo := sin(_fase_de_paso) * 0.5 * clampf(rapidez, 0.0, 1.0)

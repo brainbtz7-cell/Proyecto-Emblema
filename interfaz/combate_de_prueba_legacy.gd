@@ -102,6 +102,7 @@ func iniciar(
 	estilo: ManiobrasDeCombate.Estilo, limite := 0
 ) -> void:
 	_modelo_protagonista = protagonista
+	_modelo_protagonista.set_meta("paso_de_combate",.45)
 	_modelo_rival = rival
 	_estilo = estilo
 	_dano_rival = dano
@@ -391,6 +392,7 @@ func _cerrar() -> void:
 	if is_instance_valid(_modelo_rival) and _modelo_rival.has_method("restaurar_pose"):
 		_modelo_rival.restaurar_pose()
 	_modelo_caido = null
+	if is_instance_valid(_modelo_protagonista):_modelo_protagonista.remove_meta("paso_de_combate")
 	_modelo_protagonista = null
 	_modelo_rival = null
 	Input.mouse_mode = _raton_anterior

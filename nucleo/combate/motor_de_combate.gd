@@ -431,7 +431,9 @@ func usar(casilla: int) -> bool:
 func estados(actor: Combatiente) -> String:
 	var lista := PackedStringArray()
 	if actor.asesino!=null:lista.append(actor.asesino.resumen())
-	if actor.domador!=null and actor.domador.tiene_companero(actor):lista.append(actor.domador.resumen(actor))
+	if actor.domador!=null:
+		var vinculo := actor.domador.resumen(actor)
+		if not vinculo.is_empty():lista.append(vinculo)
 	if actor.cazador!=null:
 		lista.append(actor.cazador.resumen(actor))
 		if actor.cazador.protegido:lista.append("Repliegue · Ventaja defensiva")

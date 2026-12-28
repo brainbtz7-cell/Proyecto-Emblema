@@ -69,4 +69,4 @@ func tiene_companero(actor) -> bool:
 
 func resumen(actor) -> String:
 	if not tiene_companero(actor):return ""
-	return "Vínculo activo · Órdenes requieren Rastreado" if actor.datos.get("vinculo_persecucion",false) else "Compañero pasivo · Rastros de Salbruma"
+	return "Vínculo activo" if actor.datos.get("vinculo_persecucion",false) else ""
