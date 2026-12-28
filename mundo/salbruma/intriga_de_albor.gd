@@ -42,9 +42,14 @@ const ALTO_DEL_MURO := 3.4
 ## Distancia a la que el acompañante deja de seguir los pasos y se acerca de golpe.
 const DISTANCIA_DE_REUNION := 12.0
 const TESTIMONIOS := [
-	"El profeta culpa a Puerto Junco de nuestros problemas. Nadie mostró pruebas.",
-	"El vecino que duda de él conserva amigos en Junco. Quiere que lo escuchen.",
-	"El profeta insiste en que desconfiemos de los forasteros.",
+	"El Profeta dice que todo empieza en Junco. Ayer mi vecino repitió lo mismo. Le pregunté qué pruebas había visto y se quedó callado.",
+	"El vecino que le lleva la contra tiene amigos en Junco. Cuando habla de ellos se acuerda de la gente, de quién lo invitaba a comer. Con él da gusto hablar, si los demás lo dejaran terminar.",
+	"El otro día le indiqué el camino a un forastero. El Profeta me vio y quiso saber por qué le había contestado. ¿Desde cuándo hay que desconfiar de alguien que solo pregunta por el muelle?",
+]
+const RESPUESTAS_DE_LA_ENTRADA := [
+	"Jefe, te conozco. Si me decís que esa es su letra, la voy a leer entera. Me corro del paso.",
+	"Dame un segundo. Ayer repetí lo que dijo el Profeta sin preguntar de dónde lo sacó. Quiero escuchar lo que tienen para decir.",
+	"Confiaba en el Profeta. Si esa nota es del vecino, le debo al menos el tiempo de escuchar a quien la trajo. Les abro paso.",
 ]
 
 var _vecino: HabitanteDeIntriga
@@ -181,15 +186,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _hablar_vecino(_quien: Jugador) -> void:
-	await _ofrecer(_vecino.nombre, DUDAS, "Lo que te contaron confirma mis sospechas. Gracias por escucharlos.")
+	await _ofrecer(_vecino.nombre, DUDAS, "Gracias por hablarles de frente. A algunos les costaba reconocer que tenían dudas. Ahora ya saben que no eran los únicos.")
 
 
 func _hablar_lider(_quien: Jugador) -> void:
 	if Encargos.estado_de(ROSTRO)==Encargos.Estado.COMPLETADO:
-		await Interfaz.dialogo.decir(_lider.nombre,"Recibimos las pruebas y reconocimos el engaño. La confianza con Junco necesita hechos; voy a responder por mi pueblo, no a esconderme detrás de otra acusación.")
+		await Interfaz.dialogo.decir(_lider.nombre,"Leí la nota otra vez esta mañana. Debimos escuchar al vecino cuando todavía podía sentarse a esta mesa. Voy a invitar a la gente de Junco a que venga a hablar. Esta vez van a poder terminar lo que tengan que decir.")
 		Interfaz.dialogo.cerrar()
 		return
-	await _ofrecer(_lider.nombre, ROSTRO, "", "Gracias. Albor y Puerto Junco pueden volver a comerciar.")
+	await _ofrecer(_lider.nombre, ROSTRO, "", "Gracias por quedarte a dar la cara. Voy a mandar aviso al muelle. Si llega un bote de Junco, quiero que lo ayuden a amarrar.")
 
 
 func _ofrecer(nombre: String, encargo: Encargo, al_cumplir: String, al_terminar := "") -> void:
@@ -240,7 +245,7 @@ func _acusar() -> void:
 
 
 func _mostrar_nota(_quien: Jugador) -> void:
-	await Interfaz.dialogo.decir("Jefe pesquero", "Era mi amigo; reconozco su letra. Voy con vos a Albor: les mostraremos la nota a quienes bloquean el paso.")
+	await Interfaz.dialogo.decir("Jefe pesquero", "Reconocería esa letra en una red mojada. Era mi amigo. Dame un momento para guardarla bien. Voy con vos a Albor y se la mostramos juntos a quienes cierran el paso.")
 	Encargos.contar(LUZ.clave_de_conteo, &"jefe")
 	Interfaz.dialogo.cerrar()
 
@@ -249,7 +254,7 @@ func _convencer(_quien: Jugador, indice: int) -> void:
 	if not _contado(LUZ, &"jefe"):
 		await Interfaz.dialogo.decir("Habitante de la entrada", "El profeta dice que mataste al vecino. No vas a pasar.")
 	else:
-		await Interfaz.dialogo.decir("Habitante de la entrada", "Si el jefe pesquero de Junco responde por vos y la nota es de su amigo... Está bien, te creo.")
+		await Interfaz.dialogo.decir("Habitante de la entrada", RESPUESTAS_DE_LA_ENTRADA[indice])
 		Encargos.contar(LUZ.clave_de_conteo, _clave_habitante(indice))
 		if Encargos.estado_de(LUZ) == Encargos.Estado.CUMPLIDO:
 			Encargos.entregar(LUZ)

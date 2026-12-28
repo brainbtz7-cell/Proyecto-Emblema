@@ -41,7 +41,7 @@ func _ready() -> void:
 func _descansar(jugador: Jugador) -> void:
 	if Interfaz.combate.visible or not _puede_descansar(jugador):
 		return
-	var opcion: int = await Interfaz.dialogo.preguntar(nombre, "Podés descansar y recuperar toda tu vida. La fauna reaparece por su propia cuenta de tres minutos. No tiene coste.", PackedStringArray(["Descansar", "Ahora no"]), 1)
+	var opcion: int = await Interfaz.dialogo.preguntar(nombre, "Pasá y sentate un rato. Tengo una cama libre si la necesitás. Podés recuperar toda la vida acá y, cuando te sientas con fuerzas, seguís. El descanso es gratis.", PackedStringArray(["Descansar", "Ahora no"]), 1)
 	if opcion != 0 or not is_instance_valid(jugador) or Interfaz.combate.visible:
 		Interfaz.dialogo.cerrar()
 		return

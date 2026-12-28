@@ -5,9 +5,9 @@ extends CharacterBody3D
 ## La oferta de compañía corresponde al viaje posterior al desenlace de Albor.
 @export var encargo_requerido: Encargo
 ## Texto de prueba basado en el sueño y reconocimiento de la Marca definidos.
-@export_multiline var presentacion := "Soñé con una Tableta, vista desde este mismo lugar. Por eso vine hasta aquí. Al ver tu Marca, comprendí que quería acompañarte."
+@export_multiline var presentacion := "Mon ami, soñé con una Tableta. La vi desde este mismo lugar. Mirá que suelo perderme hasta siguiendo una línea recta, pero acá llegué sin dudar. Y ahora que veo tu Marca... ¿Me dejás acompañarte?"
 ## Primera explicación del nombre; solo se escucha al aceptar su compañía.
-@export_multiline var explicacion_de_la_voz := "A esa presencia que te guía la llamamos La Voz."
+@export_multiline var explicacion_de_la_voz := "Merci. Y ahora, algo que te digo en serio. A esa presencia que te guía la llamamos La Voz."
 ## Nombres descriptivos y cifras revisables; no ocupa una habilidad del Guerrero.
 @export var canciones: CancionesDelBardo = preload("res://nucleo/canciones_bardo_prueba.tres")
 var unido := false

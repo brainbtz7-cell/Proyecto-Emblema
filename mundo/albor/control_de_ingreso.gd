@@ -67,7 +67,7 @@ func actualizar() -> void:
 func _hablar(_jugador: Jugador) -> void:
 	if viene_con_el_jefe():
 		await Interfaz.dialogo.decir("Jefe pesquero","Viene conmigo. Reconozco la letra de la nota y responderé por él. Vamos a hablar con los habitantes de Albor.")
-		await Interfaz.dialogo.decir("Guardia de Puerto Albor","Si el jefe pesquero responde por vos, pueden pasar. Pero tendrán que dar explicaciones a los vecinos que custodian el portón del líder.")
+		await Interfaz.dialogo.decir("Guardia de Puerto Albor","Si el jefe pesquero vino a responder por vos, pasen. En el portón los esperan los vecinos. Digan primero lo de la nota. En cuanto se corre un rumor acá, cuesta que alguien escuche el resto.")
 		conceder_paso()
 	else:await Interfaz.dialogo.decir("Guardia de Puerto Albor",AMENAZA)
 	Interfaz.dialogo.cerrar()

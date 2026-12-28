@@ -16,6 +16,8 @@ extends StaticBody3D
 @export var mostrar_nombre := true
 ## Texto de orientación para personajes cuyos pedidos se gestionan completamente en el tablón.
 @export_multiline var orientacion_al_tablon := ""
+## Conversación breve cuando el vecino no tiene un encargo ni una reacción pendiente.
+@export_multiline var saludo_local := ""
 
 ## Reacciones por hitos, de mayor a menor prioridad. Datos de presentación, sin premios.
 @export var reacciones: Array[Dictionary] = []
@@ -70,9 +72,10 @@ func _actualizar() -> void:
 		mostrar_conversacion(true)
 		return
 	var encargo := _encargo_actual()
-	_zona.disponible = visible and (encargo != null or not reaccion_actual().is_empty())
+	var reaccion := reaccion_actual()
+	_zona.disponible = visible and (encargo != null or not reaccion.is_empty() or not saludo_local.is_empty())
 	mostrar_marca(encargo)
-	if encargo==null and not reaccion_actual().is_empty():mostrar_conversacion(true)
+	if encargo == null and not reaccion.is_empty():mostrar_conversacion(true)
 	var estado: int = Encargos.estado_de(encargo) if encargo != null else Encargos.Estado.BLOQUEADO
 	_zona.accion = "Entregar · " + nombre if estado == Encargos.Estado.CUMPLIDO else (_accion_base + " · " + nombre if _accion_base == "Hablar" else _accion_base)
 
@@ -101,9 +104,11 @@ func _al_hablar(jugador: Jugador) -> void:
 		return
 	var encargo := _encargo_actual()
 	if encargo == null:
-		if not reaccion_actual().is_empty():
+		var texto := reaccion_actual()
+		if texto.is_empty():texto = saludo_local
+		if not texto.is_empty():
 			if girar_al_hablar:_mirar_a(jugador.global_position)
-			await Interfaz.dialogo.decir(nombre,reaccion_actual())
+			await Interfaz.dialogo.decir(nombre, texto)
 			Interfaz.dialogo.cerrar()
 		return
 	if girar_al_hablar:
