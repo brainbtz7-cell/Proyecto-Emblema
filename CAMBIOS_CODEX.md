@@ -1,5 +1,9 @@
 # Registro local de adaptación
 
+**Prólogo recorrido en depuración hasta Bajíos.** Domador desde Nueva partida, tres pruebas ganadas y tres rondas ante El Marcado; salvación, denuncia, huida y llegada en N2 con Camino a Puerto Junco activo en una partida temporal. Pendientes de acabado: aviso prematuro de compañero, ritmo y señalización de Forja/patio, composición de la boca de la cueva y lectura de Aliento invertido. Contenido revisado sin cambiar el prólogo ni la partida principal.
+
+**Bajíos y avisos de los vecinos, en la copia aislada.** Sin mosaicos de piedra ni rocas sobre el Camino a Junco. Afloramientos en los márgenes y manchones de césped coherentes con la vista desde el pueblo, sin regenerar la siembra preparada. Los avisos de conversación se apagan al hablar y se conserva la lectura al guardar. Arranque y 108 controles de costa y diálogos aprobados sin ventanas.
+
 **Bóveda en el juego principal y primera guía del Veterano revisada en la copia aislada.** La entrada usa la bóveda recibida en el acceso habitual desde `fa907f5`. La conversación inicial incluye la motivación y el Veterano empieza a guiar al salir de la posada. Kharzun reutiliza el globo de Salbruma y conserva como leídas las conversaciones iniciadas. Pasaron 283 comprobaciones y el arranque en la copia aislada, sin ventanas.
 
 **Acceso de la Cueva Prohibida corregido en la copia aislada.** La Bóveda recibida reemplaza la fachada provisional de Kharzun. Pasaron 106 controles de módulos y colisiones y 71 del prólogo, incluidos la advertencia y el viaje. [Montaje de los módulos](MODULOS_KHARZUN_RECIBIDOS.md).

@@ -1,21 +1,14 @@
 extends Node3D
 ## Detalles recibidos de playa; mallas compartidas, alcance acotado y sin duplicar terreno.
-const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
 const SUPERFICIES := preload("res://mundo/costa/superficies_costa.gd")
-const PIEDRAS := preload("res://mundo/costa/recibidos/piedras_1.scn")
+const BAJIOS := preload("res://mundo/salbruma/paisaje_de_bajios.gd")
 const DUNAS := preload("res://mundo/costa/recibidos/dunas.scn")
-## Separación de las piedras respecto al centro del sendero, en metros.
-@export var borde_sendero := 2.65
-## Distancia entre mosaicos consecutivos; solape leve para no dejar cortes rectos.
-@export var paso_piedras := .72
 ## Fuerza del detalle de arena, conservando las paletas regionales aprobadas.
 @export_range(0,1) var detalle_arena := .75
 var preparada := false
 var terreno: Terreno
 var mundo: Node3D
-var lotes: Dictionary={}
 var cantidad_pasto := 0
-var cantidad_piedras := 0
 var cantidad_dunas := 0
 var dunas_ubicadas: Array[Node3D]=[]
 func _ready() -> void:
@@ -23,14 +16,10 @@ func _ready() -> void:
  while not mundo.get_node("Albor").preparada:await get_tree().process_frame
  preload("res://mundo/costa/palmeras_de_playa.gd").despejar_puestos(mundo)
  _arena(mundo)
- _bordear(T.CAMINO)
- var desvio: Array[Vector2]=[Vector2(44,34),Vector2(40,20),Vector2(20,12),Vector2(0,1)]
- _bordear(desvio)
  _duna(Vector2(-3,53),5.5,.18)
  _duna(Vector2(41,48),6.0,-.25)
  _duna(Vector2(87,63),6.5,.31)
- _despejar_dunas()
- _terminar_lotes()
+ _ajustar_pastizales()
  preparada=true
 func _arena(nodo: Node) -> void:
  var material: ShaderMaterial
@@ -41,38 +30,6 @@ func _arena(nodo: Node) -> void:
   material.set_shader_parameter("relieve_arena_recibida",preload("res://mundo/costa/recibidos/arena_normal.res"))
   material.set_shader_parameter("detalle_arena_recibida",detalle_arena)
  for hijo in nodo.get_children():_arena(hijo)
-func _recurso(escena: PackedScene) -> Dictionary:
- var instancia: Node3D=escena.instantiate()
- var m: MeshInstance3D=instancia.find_children("*","MeshInstance3D",true,false)[0]
- var matriz:=m.transform;var padre:=m.get_parent()
- while padre!=instancia and padre is Node3D:matriz=padre.transform*matriz;padre=padre.get_parent()
- var datos: Dictionary={"malla":m.mesh,"matriz":matriz,"caja":instancia.get_meta("limites_recibidos")}
- instancia.free();return datos
-func _agrupar(id: String,datos: Dictionary,transformacion: Transform3D) -> void:
- var celda:=Vector2i(floori(transformacion.origin.x/8),floori(transformacion.origin.z/8))
- var clave:=id+str(celda)
- if not lotes.has(clave):lotes[clave]={"id":id,"datos":datos,"centro":Vector3(celda.x*8+4,0,celda.y*8+4),"matrices":[]}
- var local:=transformacion;local.origin-=lotes[clave].centro
- lotes[clave].matrices.append(local*datos.matriz)
-func _bordear(camino: Array[Vector2]) -> void:
- var datos:=_recurso(PIEDRAS);var caja: AABB=datos.caja
- var escalado:=Vector3(1.13,.40,.48)
- for i in range(1,camino.size()):
-  var a:=camino[i-1];var b:=camino[i];var direccion:=(b-a).normalized();var perpendicular:=Vector2(-direccion.y,direccion.x)
-  var cantidad:=maxi(1,ceili(a.distance_to(b)/paso_piedras))
-  for j in cantidad:
-   var centro:=a.lerp(b,j/float(cantidad))
-   if centro.x>47:continue
-   for lado: float in [-1,1]:
-    var p:=centro+perpendicular*(borde_sendero+.06*sin(j*.75)) *lado
-    var alto:=terreno.altura_en(p.x,p.y)
-    if alto<.6 or T.distancia_a_camino(p)<1.9:continue
-    if absf(terreno.altura_en(p.x+.4,p.y)-alto)+absf(terreno.altura_en(p.x,p.y+.4)-alto)>.23:continue
-    var eje:=Vector3(direccion.x,0,direccion.y)
-    var arriba:=Vector3(-(terreno.altura_en(p.x+.35,p.y)-terreno.altura_en(p.x-.35,p.y))/.7,1,-(terreno.altura_en(p.x,p.y+.35)-terreno.altura_en(p.x,p.y-.35))/.7).normalized()
-    var lateral:=eje.cross(arriba).normalized();var base:=Basis(arriba.cross(lateral),arriba,lateral)
-    var punto:=Vector3(p.x,alto-caja.position.y*escalado.y-.025,p.y)-base*(caja.get_center()*Vector3(escalado.x,0,escalado.z))
-    _agrupar("piedras",datos,Transform3D(base*Basis.from_scale(escalado),punto));cantidad_piedras+=1
 func _duna(p: Vector2,escala: float,giro: float) -> void:
  var grupo:=Node3D.new();grupo.name="DunaCostera";grupo.position=Vector3(p.x,0,p.y);grupo.rotation.y=giro;add_child(grupo)
  var visual: Node3D=DUNAS.instantiate();var caja: AABB=visual.get_meta("limites_recibidos")
@@ -115,30 +72,25 @@ func _sobre_duna(p: Vector3) -> bool:
   var q:=Vector2(local.x/escala+caja.get_center().x,local.z/escala+caja.get_center().z)
   if SUPERFICIES.altura("dunas",q)*escala+duna.global_position.y>terreno.altura_en(p.x,p.z)+.015:return true
  return false
-func _despejar_dunas() -> void:
+func _ajustar_pastizales() -> void:
  for lote: MultiMeshInstance3D in mundo.get_node("Pasto").get_children():
   if not lote.has_meta("puntos_de_siembra"):continue
-  var cerca:=false
+  var centro:=Vector2(lote.global_position.x,lote.global_position.z)
+  var cerca_de_dunas:=false
   for duna in dunas_ubicadas:
-   if Vector2(lote.position.x-duna.position.x,lote.position.z-duna.position.z).length()<25:cerca=true;break
-  if not cerca:
+   if centro.distance_squared_to(Vector2(duna.position.x,duna.position.z))<625:
+    cerca_de_dunas=true
+    break
+  var cerca_de_bajios:=BAJIOS.SECCION.grow(5.7).has_point(centro)
+  if not cerca_de_dunas and not cerca_de_bajios:
    cantidad_pasto+=lote.multimesh.instance_count
    continue
   var matrices: Array=lote.get_meta("puntos_de_siembra")
+  var tonos: Array=lote.get_meta("tonos_originales")
   for i in matrices.size():
    var matriz: Transform3D=matrices[i]
-   if _sobre_duna(lote.to_global(matriz.origin)):
+   var punto:=lote.to_global(matriz.origin)
+   if (cerca_de_dunas and _sobre_duna(punto)) or (cerca_de_bajios and not BAJIOS.conservar_mata(Vector2(punto.x,punto.z),tonos[i])):
     lote.multimesh.set_instance_transform(i,Transform3D(Basis.from_scale(Vector3.ZERO),matriz.origin))
    else:
     cantidad_pasto+=1
-func _terminar_lotes() -> void:
- for clave: String in lotes:
-  var datos: Dictionary=lotes[clave];var matrices: Array=datos.matrices
-  if matrices.is_empty():continue
-  var multi:=MultiMesh.new();multi.transform_format=MultiMesh.TRANSFORM_3D;multi.mesh=datos.datos.malla;multi.instance_count=matrices.size()
-  for i in matrices.size():multi.set_instance_transform(i,matrices[i])
-  var visual:=MultiMeshInstance3D.new();visual.name=datos.id;visual.multimesh=multi;visual.position=datos.centro
-  visual.visibility_range_end=65.0
-  visual.visibility_range_end_margin=4;visual.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-  visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-  add_child(visual)

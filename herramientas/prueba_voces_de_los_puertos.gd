@@ -52,9 +52,16 @@ func correr() -> void:
 		return
 
 	var pescador := mundo.get_node("Pescador")
+	verificar(pescador.get_node("Globo").visible,"Pescador muestra aviso antes de orientar")
 	pescador.get_node("Interactuable").usar(actor)
+	verificar(not pescador.get_node("Globo").visible,"Pescador pierde el aviso al comenzar la charla")
 	verificar("tablón" in texto() and not encargos.iniciada(LOMOS), "Pescador orienta al tablón sin aceptar el encargo")
 	await avanzar()
+	var leido: Dictionary=pescador.a_diccionario()
+	pescador.desde_diccionario({})
+	verificar(pescador.get_node("Globo").visible,"un jugador que no habló conserva el aviso")
+	pescador.desde_diccionario(leido)
+	verificar(not pescador.get_node("Globo").visible and pescador.get_node("Interactuable").disponible,"recargar no devuelve el aviso, permite hablar de nuevo")
 	apariciones._saludar()
 	verificar(texto().begins_with("Bonjour") and "Au revoir" in texto(), "Bardo saluda y se despide en Junco")
 	await avanzar()
@@ -90,6 +97,10 @@ func correr() -> void:
 	]})
 	var pescadora := mundo.get_node("Pescadora")
 	verificar("todavía le debo un café" in pescadora.reaccion_actual(), "El desenlace cambia lo que dice la pescadora")
+	verificar(pescadora.get_node("Globo").visible,"una reacción nueva sí avisa")
+	pescadora.get_node("Interactuable").usar(actor)
+	verificar(not pescadora.get_node("Globo").visible,"la reacción leída pierde el aviso")
+	await avanzar()
 	bardo.get_node("Interactuable").usar(actor)
 	verificar("Mon ami" in texto() and "Tableta" in texto() and "Marca" in texto() and not guardado.voz_reconocida,
 		"En Praderas se conservan el sueño, la Tableta y el reconocimiento de la Marca")

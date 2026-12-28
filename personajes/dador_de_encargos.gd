@@ -25,6 +25,7 @@ extends StaticBody3D
 var _accion_base := ""
 var _altura_del_globo := 0.0
 var _tiempo := 0.0
+var _charlas_leidas := PackedStringArray()
 
 @onready var _modelo: Node3D = $Modelo
 @onready var _globo: Sprite3D = $Globo
@@ -44,6 +45,7 @@ func _ready() -> void:
 	# El nombre lo dibuja la interfaz con la fuente pixel (interfaz/rotulos_de_personajes.gd);
 	# los rótulos 3D de la escena quedan ocultos.
 	add_to_group(&"personajes_con_nombre")
+	add_to_group(&"persistentes")
 	for hijo in get_children():
 		if hijo is Label3D:
 			hijo.hide()
@@ -69,13 +71,13 @@ func _actualizar() -> void:
 	if not orientacion_al_tablon.is_empty():
 		_zona.disponible = is_visible_in_tree()
 		_zona.accion = "Hablar · "+nombre
-		mostrar_conversacion(true)
+		_mostrar_charla_pendiente(_texto_de_orientacion())
 		return
 	var encargo := _encargo_actual()
 	var reaccion := reaccion_actual()
 	_zona.disponible = visible and (encargo != null or not reaccion.is_empty() or not saludo_local.is_empty())
 	mostrar_marca(encargo)
-	if encargo == null and not reaccion.is_empty():mostrar_conversacion(true)
+	if encargo == null and not reaccion.is_empty():_mostrar_charla_pendiente(reaccion)
 	var estado: int = Encargos.estado_de(encargo) if encargo != null else Encargos.Estado.BLOQUEADO
 	_zona.accion = "Entregar · " + nombre if estado == Encargos.Estado.CUMPLIDO else (_accion_base + " · " + nombre if _accion_base == "Hablar" else _accion_base)
 
@@ -98,18 +100,13 @@ func establecer_presencia(presente: bool) -> void:
 
 func _al_hablar(jugador: Jugador) -> void:
 	if not orientacion_al_tablon.is_empty():
-		if girar_al_hablar:_mirar_a(jugador.global_position)
-		await Interfaz.dialogo.decir(nombre,reaccion_actual() if not reaccion_actual().is_empty() else orientacion_al_tablon)
-		Interfaz.dialogo.cerrar()
+		await _conversar_sin_encargo(jugador,_texto_de_orientacion())
 		return
 	var encargo := _encargo_actual()
 	if encargo == null:
 		var texto := reaccion_actual()
 		if texto.is_empty():texto = saludo_local
-		if not texto.is_empty():
-			if girar_al_hablar:_mirar_a(jugador.global_position)
-			await Interfaz.dialogo.decir(nombre, texto)
-			Interfaz.dialogo.cerrar()
+		if not texto.is_empty():await _conversar_sin_encargo(jugador,texto)
 		return
 	if girar_al_hablar:
 		_mirar_a(jugador.global_position)
@@ -131,6 +128,38 @@ func _al_hablar(jugador: Jugador) -> void:
 		Encargos.Estado.CUMPLIDO:
 			await _entregar_con_aviso(encargo)
 	dialogo.cerrar()
+
+
+func _texto_de_orientacion() -> String:
+	var reaccion := reaccion_actual()
+	return orientacion_al_tablon if reaccion.is_empty() else reaccion
+
+
+func _mostrar_charla_pendiente(texto: String) -> void:
+	mostrar_conversacion(not texto.is_empty() and not _charlas_leidas.has(texto.sha256_text()))
+
+
+func _conversar_sin_encargo(jugador: Jugador,texto: String) -> void:
+	if Interfaz.dialogo.abierto:return
+	if girar_al_hablar:_mirar_a(jugador.global_position)
+	var clave := texto.sha256_text()
+	if not _charlas_leidas.has(clave):
+		_charlas_leidas.append(clave)
+		_actualizar()
+		Guardado.solicitar_guardado()
+	await Interfaz.dialogo.decir(nombre,texto)
+	Interfaz.dialogo.cerrar()
+
+
+func a_diccionario() -> Dictionary:
+	return {"charlas_leidas":Array(_charlas_leidas)}
+
+
+func desde_diccionario(datos: Dictionary) -> void:
+	var leidas: Variant=datos.get("charlas_leidas",[])
+	if leidas is Array and leidas.all(func(clave: Variant) -> bool:return clave is String):
+		_charlas_leidas=PackedStringArray(leidas)
+		_actualizar()
 
 
 func _mirar_a(punto: Vector3) -> void:

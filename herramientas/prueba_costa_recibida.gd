@@ -51,7 +51,13 @@ func correr() -> void:
   await andar_puente(puente,false)
   await andar_puente(puente,true)
  verificar(recursos.cantidad_dunas==3,"tres dunas situadas fuera de los caminos")
- verificar(recursos.cantidad_piedras>100,"senderos delimitados con mosaicos")
+ verificar(recursos.get_children().all(func(nodo: Node)->bool:return not nodo is MultiMeshInstance3D),"se retiran los mosaicos de los bordes")
+ var paisaje:=preload("res://mundo/salbruma/paisaje_de_bajios.gd")
+ for punto: Vector2 in [Vector2(-35,33),Vector2(-9,29),Vector2(3,27),Vector2(24,25),Vector2(40,28)]:
+  verificar(not paisaje.conservar_mata(punto,.15),"sendero despejado "+str(punto))
+ for punto: Vector2 in [Vector2(-28.5,25.5),Vector2(-25,41.5),Vector2(37.5,20.0)]:
+  verificar(paisaje.conservar_mata(punto,.9),"manchón conservado "+str(punto))
+ verificar(paisaje.conservar_mata(Vector2(-80,-80),1),"el paisaje fuera del tramo no sufre cambios")
  var pasto := mundo.get_node("Pasto")
  var lotes_recibidos := 0
  for lote: MultiMeshInstance3D in pasto.get_children():
