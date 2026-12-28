@@ -1,5 +1,7 @@
 # Proyecto Emblema — prototipo en Godot
 
+**Qué es provisional en Kharzun:** los aspirantes usan las variantes armadas existentes y el guardia usa la variante robusta. El Veterano y El Marcado empuñan espadas del catálogo montadas en la mano derecha en el duelo. Son asignaciones visuales para las pruebas del prólogo.
+
 **Optimización incorporada y carga inicial revisada:** principal optimizado `7b9f5f6`, mismo acceso y respaldo `codex/respaldo-animacion-8379106`; 80 controles y arranque correctos, partidas y accesos conservados. Diagnóstico aislado de Salbruma: 21–25 s sin ventanas, con 8,8–10,6 s de lectura y 12,6–14,6 s de preparación. Mayor cálculo repetido: reparto del césped 4,76 s; Riscabruna 2,07 s. [Datos, límites y prioridades](CARGA_INICIAL_SALBRUMA.md). Instrumentación retirada por SHA-256, modelos sin reducir. **Nuevo precálculo de césped propuesto, aún no implementado.** Sin publicación remota.
 
 **Costa incorporada y lentitud diagnosticada:** principal `8379106`, mismo acceso y respaldo `codex/respaldo-costa-1d5dd16`; 82 controles principales y arranque correctos. En la copia aislada se confirmó cálculo de animaciones de habitantes de otras zonas. Ajuste visual de alcance 120 m, sin reducir mallas ni suspender misiones: **53,65 → 25,49 ms** de mediana en el contraste gráfico, **80 controles de poses y 107 de regresión correctos**. [Diagnóstico, alcance y límites](RENDIMIENTO_SALBRUMA.md). **Este ajuste de rendimiento aún no está en el principal.** Sin publicación remota.

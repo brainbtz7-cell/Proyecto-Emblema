@@ -113,9 +113,9 @@ func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
 		"Veterano del coliseo":npc.modelo=modelo_veterano
 		"Vecino de la posada":npc.modelo=load("res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
 		"Trabajador del taller":npc.modelo=load("res://personajes/modelos/klaimyr/masculino_principal.tscn")
-		"Guardia del distrito":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn")
-		"Primer aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_rojo.tscn")
-		"Segundo aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_verde_esbelto.tscn")
+		"Guardia del distrito":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn")
+		"Primer aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.tscn")
+		"Segundo aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn")
 	add_child(npc);return npc
 
 func _ambiente(color: Color,densidad: float) -> Environment:
@@ -286,6 +286,7 @@ func abrir_duelo(indice: int) -> bool:
 	Interfaz.combate.iniciar(jugador.modelo,duelos[indice].figura,ficha.nombre,ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ficha,{"nivel":ficha.nivel,"repetible":false,"incluido_en_hito":true,"clave":"kharzun:"+str(indice)})
 	# La arena comparte el motor actual; en estas pruebas la copia del compañero se retira.
 	var arena: ArenaDeCombate=Interfaz.combate.arena
+	if arena.modelo_rival is FiguraKlaimyrArmado:arena.modelo_rival.poner_guardia(true)
 	if is_instance_valid(arena.companero_domador):arena.companero_domador.queue_free();arena.companero_domador=null
 	return true
 func _cerrar_duelo(victoria: bool,indice: int) -> void:

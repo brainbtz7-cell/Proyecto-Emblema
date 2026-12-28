@@ -12,6 +12,6 @@ agilidad = 12
 armadura = 3
 dado_dano = 6
 dano_fijo = 1
-arma = "Golpe"
+arma = "Espada"
 patron = Array[String](["golpe"])
 rondas_narrativas = 3
