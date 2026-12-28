@@ -104,13 +104,11 @@ func _bajios() -> void:
 	_plantar_juncos(Vector2(4, 8), 15.0, 64)
 	_plantar_juncos(Vector2(38, -5), 13.0, 82)
 
-	_roca_en(Vector2(-33.3225, 19.8), Vector3(3.7, 2.9, 3.1), 0.46)
-	_roca_en(Vector2(-34.1147, 30.1), Vector3(3.1, 1.9, 3), -0.77)
-	_roca_en(Vector2(-11.7016, 28.3), Vector3(4.4, 1.7, 3), -0.48)
-	_roca_en(Vector2(9.12723, 26.2), Vector3(2, 1, 1.4), 0.89)
-	_roca_en(Vector2(16.4895, 14.9), Vector3(2.4, 1.1, 1.9), 0.25)
-	_roca_en(Vector2(20.3571, 30.5), Vector3(3.6, 2.2, 2.5), 0.54)
-	_roca_en(Vector2(30.9346, 16.2), Vector3(2.4, 0.95, 2), 0.2)
+	# Dos afloramientos en los márgenes, fuera del sendero y separados de la entrada.
+	_roca_en(Vector2(-26.5, 42.5), Vector3(2.7, 1.28, 2.2), .45)
+	_roca_en(Vector2(-24.8, 43.6), Vector3(1.35, .62, 1.15), .16)
+	_roca_en(Vector2(36.5, 16.6), Vector3(2.55, 1.05, 1.95), -.32)
+	_roca_en(Vector2(38.05, 16.9), Vector3(1.3, .58, 1.0), -.15)
 
 
 func _caleta() -> void:

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Copia la decoración real del camino, sin fauna, colisiones, secretos o recompensas.
+const BAJIOS := preload("res://mundo/salbruma/paisaje_de_bajios.gd")
 const RECORTE := Rect2(-120,0,165,74)
 const DESFASE := Vector3(-82,0,874)
 static func crear(grupo: Node3D,terreno: Terreno,mundo: Node3D) -> void:
@@ -24,10 +25,12 @@ static func crear(grupo: Node3D,terreno: Terreno,mundo: Node3D) -> void:
 	for original: MultiMeshInstance3D in mundo.get_node("Pasto").get_children():
 		var posiciones: Array[Transform3D] = []
 		var siembra: Array = original.get_meta("posiciones_originales",[])
+		var tonos: Array = original.get_meta("tonos_originales",[])
 		for i in siembra.size():
 			var transformacion: Transform3D = siembra[i]
 			var p := original.to_global(transformacion.origin)
-			if not RECORTE.has_point(Vector2(p.x,p.z)):continue
+			var plano:=Vector2(p.x,p.z)
+			if not RECORTE.has_point(plano) or not BAJIOS.conservar_mata(plano,float(tonos[i]) if i<tonos.size() else .5):continue
 			transformacion.origin.y += terreno.altura_en(p.x+DESFASE.x,p.z+DESFASE.z)-nativo.altura_en(p.x,p.z)
 			posiciones.append(transformacion)
 		if posiciones.is_empty():continue

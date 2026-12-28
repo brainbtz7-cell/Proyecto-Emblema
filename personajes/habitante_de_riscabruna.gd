@@ -9,13 +9,16 @@ func _actualizar() -> void:
 		return
 	_zona.disponible = is_visible_in_tree()
 	_zona.accion = "Hablar · "+nombre
-	mostrar_conversacion(true)
+	_mostrar_charla_pendiente(_texto_ambiental())
 
 func _al_hablar(jugador: Jugador) -> void:
 	if _encargo_actual()!=null:
 		await super._al_hablar(jugador)
 		return
-	if Interfaz.ocupada(): return
-	if girar_al_hablar: _mirar_a(jugador.global_position)
-	await Interfaz.dialogo.decir(nombre,reaccion_actual() if not reaccion_actual().is_empty() else conversacion)
-	Interfaz.dialogo.cerrar()
+	if Interfaz.ocupada():return
+	await _conversar_sin_encargo(jugador,_texto_ambiental())
+
+
+func _texto_ambiental() -> String:
+	var reaccion:=reaccion_actual()
+	return conversacion if reaccion.is_empty() else reaccion

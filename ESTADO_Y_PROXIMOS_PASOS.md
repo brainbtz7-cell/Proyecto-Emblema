@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Bajíos y avisos de los vecinos incorporados al principal.** El sendero pierde las rocas y los mosaicos; la vista desde Junco comparte los nuevos manchones. Los vecinos recuerdan qué charlas ya se iniciaron. Arranque correcto en el principal y 108 comprobaciones en la copia aislada. Mismo acceso habitual. Respaldo codex/respaldo-bajios-9ad09af.
+
 **Primera guía del Veterano y signos de diálogo de Kharzun integrados al principal.** Tras la primera charla, el Veterano guía a la Forja al salir de la posada. Los diálogos pendientes usan el globo de Salbruma, que desaparece al iniciar la conversación y conserva su lectura al cargar. Arranque y 216 comprobaciones correctos sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-veterano-fa907f5.
 
 **Entrada de la Cueva Prohibida integrada al principal.** La Bóveda recibida reemplaza la fachada provisional de Kharzun. Arranque y 106 controles de módulos y colisiones correctos sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-boveda-3f41fc2.
