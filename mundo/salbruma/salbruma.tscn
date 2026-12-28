@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://mundo/arbol.tscn" id="19_arbol"]
 [ext_resource type="Script" path="res://interfaz/mapa_de_salbruma.gd" id="20_mapa"]
 [ext_resource type="Script" path="res://mundo/salbruma/pasto_de_salbruma.gd" id="21_pasto"]
+[ext_resource type="Resource" path="res://mundo/salbruma/pasto_preparado.res" id="pasto_preparado"]
 [ext_resource type="Resource" path="res://encargos/puerto_junco_jefe_defensas.tres" id="22_defensas"]
 [ext_resource type="Resource" path="res://encargos/puerto_junco_pescador_cuero.tres" id="23_cuero"]
 [ext_resource type="PackedScene" path="res://mundo/salbruma/defensa_de_junco.tscn" id="24_acopio"]
@@ -639,6 +640,7 @@ radio_libre = 12.5
 
 [node name="Pasto" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
 script = ExtResource("21_pasto")
+distribucion_preparada = ExtResource("pasto_preparado")
 terreno = NodePath("../Terreno")
 despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor"), NodePath("../HerreriaJunco")])
 despejar_habitantes = Array[NodePath]([NodePath("../HerreroJunco"), NodePath("../MercaderAlbor")])

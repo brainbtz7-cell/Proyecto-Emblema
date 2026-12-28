@@ -5,11 +5,16 @@ extends Node3D
 const TRAZADO := preload("res://mundo/salbruma/trazado_salbruma.gd")
 const SHADER := preload("res://mundo/costa/pasto_definido.gdshader")
 
+const DISTRIBUCION := preload("res://mundo/salbruma/distribucion_de_pasto.gd")
+const RUTA_CACHE := "user://distribucion_pasto_salbruma.bin"
+
 const LADO_DEL_LOTE := 18.0
 const ALCANCE_DEL_RELLENO := 43.0
 const ALCANCE_DE_LAS_MATAS := 91.0
 
 @export var terreno: TerrenoSalbruma
+## Siembra precalculada de esta escena para acelerar también el primer ingreso.
+@export var distribucion_preparada: Resource
 @export var region := Rect2(-155, -130, 278, 203)
 @export var semilla := 48
 ## Un paso menor rellena más las praderas. Se planta una mata por celda.
@@ -34,6 +39,8 @@ var _malla_alta: ArrayMesh
 var _edificios: Array[Node3D] = []
 var _puestos: Array[Vector2] = []
 var _recorridos: Array[Dictionary] = []
+var _lotes: Array = []
+var _firma: String
 
 
 func _ready() -> void:
@@ -43,6 +50,7 @@ func _ready() -> void:
 
 
 func _repartir() -> void:
+	var inicio_medicion := Time.get_ticks_usec()
 	_recorridos.clear()
 	for ruta: NodePath in despejar_recorridos:
 		var recorrido := get_node_or_null(ruta) as Node3D
@@ -64,6 +72,78 @@ func _repartir() -> void:
 	_malla_baja = _malla_de_mata(0.36, 6, 17, Color("85964e"))
 	_malla_alta = _malla_de_mata(0.82, 6, 31, Color("768b47"))
 
+	_lotes = []
+	_firma = ""
+	var origen := "generador"
+	if not Engine.is_editor_hint():
+		_firma = _firma_de_siembra()
+		if distribucion_preparada != null:
+			_lotes = DISTRIBUCION.leer(distribucion_preparada.contenido, _firma)
+		if not _lotes.is_empty():
+			origen = "preparada"
+		else:
+			_lotes = DISTRIBUCION.leer_archivo(RUTA_CACHE, _firma)
+			if not _lotes.is_empty():
+				origen = "guardada"
+
+	if _lotes.is_empty():
+		_sembrar()
+		if not _firma.is_empty():
+			DISTRIBUCION.guardar_archivo(RUTA_CACHE, DISTRIBUCION.codificar(_firma, _lotes))
+	else:
+		for lote: Dictionary in _lotes:
+			_instanciar_lote(lote)
+	set_meta("origen_de_siembra", origen)
+	set_meta("siembra_ms", (Time.get_ticks_usec() - inicio_medicion) / 1000.0)
+
+
+func _firma_de_siembra() -> String:
+	var edificios: Array = []
+	for edificio: Node3D in _edificios:
+		edificios.append([edificio.global_transform, edificio.planta])
+	var recorridos: Array = []
+	for recorrido: Dictionary in _recorridos:
+		var nodo: Node3D = recorrido.nodo
+		if not "desvio" in nodo or not "ancho_del_desvio" in nodo:
+			return ""
+		recorridos.append([
+			recorrido.limites, nodo.global_transform, nodo.desvio, nodo.ancho_del_desvio,
+			_huellas_de_scripts(nodo.get_script()),
+		])
+	# Se firma el relieve y la máscara que realmente consulta la siembra.
+	var firma := HashingContext.new()
+	firma.start(HashingContext.HASH_SHA256)
+	firma.update(terreno._alturas.to_byte_array())
+	firma.update(terreno._mascara)
+	firma.update(var_to_bytes([
+		Engine.get_version_info().hex, global_transform, terreno.global_position,
+		terreno.tamano, terreno.celdas, region, semilla, paso_de_siembra,
+		densidad_en_arena, comienzo_de_pradera_x, final_de_pradera_x,
+		radio_de_trabajo, despejar_albor, edificios, _puestos, recorridos,
+		_huellas_de_scripts(get_script()), _huellas_de_scripts(terreno.get_script()),
+		_huellas_de_scripts(TRAZADO),
+	]))
+	return firma.finish().hex_encode()
+
+
+func _huellas_de_scripts(guion: Script) -> Array[String]:
+	var huellas: Array[String] = []
+	while guion:
+		huellas.append(guion.source_code.replace("\r\n", "\n").sha256_text())
+		guion = guion.get_base_script()
+	return huellas
+
+
+## Exporta la siembra exacta como recurso de la escena mediante el comprobador.
+func guardar_distribucion_preparada(ruta: String) -> Error:
+	if _lotes.is_empty() or _firma.is_empty():
+		return ERR_UNCONFIGURED
+	var recurso := DISTRIBUCION.new()
+	recurso.contenido = DISTRIBUCION.codificar(_firma, _lotes)
+	return ResourceSaver.save(recurso, ruta, ResourceSaver.FLAG_COMPRESS)
+
+
+func _sembrar() -> void:
 	var azar := RandomNumberGenerator.new()
 	azar.seed = semilla
 	var manchones := FastNoiseLite.new()
@@ -117,13 +197,13 @@ func _plantar_lote(lote: Rect2, azar: RandomNumberGenerator, manchones: FastNois
 			var escala := azar.randf_range(0.70, 1.21)
 			var posicion := Vector3(punto.x - centro.x, h - 0.034, punto.y - centro.y)
 			grupo.append(Transform3D(giro.scaled(Vector3.ONE * escala), posicion))
-	_dibujar_lote(centro, bajas, _malla_baja, azar, ALCANCE_DE_LAS_MATAS)
-	_dibujar_lote(centro, altas, _malla_alta, azar, ALCANCE_DE_LAS_MATAS)
-	_dibujar_lote(centro, relleno_bajo, _malla_baja, azar, ALCANCE_DEL_RELLENO)
-	_dibujar_lote(centro, relleno_alto, _malla_alta, azar, ALCANCE_DEL_RELLENO)
+	_dibujar_lote(centro, bajas, false, azar, ALCANCE_DE_LAS_MATAS)
+	_dibujar_lote(centro, altas, true, azar, ALCANCE_DE_LAS_MATAS)
+	_dibujar_lote(centro, relleno_bajo, false, azar, ALCANCE_DEL_RELLENO)
+	_dibujar_lote(centro, relleno_alto, true, azar, ALCANCE_DEL_RELLENO)
 
 
-func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh, azar: RandomNumberGenerator, alcance: float) -> void:
+func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], alta: bool, azar: RandomNumberGenerator, alcance: float) -> void:
 	if matas.is_empty():
 		return
 	var conservadas: Array[Transform3D] = []
@@ -142,10 +222,23 @@ func _dibujar_lote(centro: Vector2, matas: Array[Transform3D], malla: ArrayMesh,
 		conservadas.append(mata)
 		tonos.append(tono)
 	if conservadas.is_empty():return
+	var datos := {
+		"centro": centro, "matrices": conservadas, "tonos": tonos,
+		"alta": alta, "alcance": alcance,
+	}
+	_lotes.append(datos)
+	_instanciar_lote(datos)
+
+
+func _instanciar_lote(datos: Dictionary) -> void:
+	var conservadas: Array = datos.matrices
+	var tonos: Array = datos.tonos
+	var centro: Vector2 = datos.centro
+	var alcance: float = datos.alcance
 	var grupo := MultiMesh.new()
 	grupo.transform_format = MultiMesh.TRANSFORM_3D
 	grupo.use_custom_data = true
-	grupo.mesh = malla
+	grupo.mesh = _malla_alta if datos.alta else _malla_baja
 	grupo.instance_count = conservadas.size()
 	for i in conservadas.size():
 		grupo.set_instance_transform(i, conservadas[i])

@@ -94,6 +94,30 @@ func correr() -> void:
    if m.skin!=null:dato.mallas.append({"malla":str(m.mesh.get_rid()),"piel":str(m.skin.get_rid()),"ruta_malla":m.mesh.resource_path,"piel_local":m.skin.resource_local_to_scene})
   modelos.append(dato)
  informe["modelos_fauna"]=modelos
+ var pasto := mundo.get_node("Pasto")
+ var firma := HashingContext.new()
+ firma.start(HashingContext.HASH_SHA256)
+ var matas := 0
+ var lotes := 0
+ for lote: MultiMeshInstance3D in pasto.get_children():
+  var grupo := lote.multimesh
+  var matrices: Array = lote.get_meta("posiciones_originales")
+  var tonos: Array = lote.get_meta("tonos_originales")
+  assert(matrices.size() == grupo.instance_count and tonos.size() == grupo.instance_count)
+  firma.update(var_to_bytes([lote.position, lote.visibility_range_end, lote.extra_cull_margin,
+   lote.cast_shadow, grupo.transform_format, grupo.use_custom_data, matrices, tonos]))
+  matas += grupo.instance_count
+  lotes += 1
+ informe["pasto"] = {"lotes": lotes, "matas": matas, "huella": firma.finish().hex_encode()}
+ if pasto.has_meta("origen_de_siembra"):
+  informe.pasto["origen"] = pasto.get_meta("origen_de_siembra")
+ if pasto.has_meta("siembra_ms"):
+  informe.pasto["ms"] = pasto.get_meta("siembra_ms")
+ if "--id=preparar" in OS.get_cmdline_user_args():
+  if not pasto.has_method("guardar_distribucion_preparada") or pasto.guardar_distribucion_preparada(salida.path_join("pasto_preparado.res")) != OK:
+   push_error("No se pudo guardar la distribución preparada.")
+   quit(1)
+   return
  var archivo:=FileAccess.open(salida.path_join("informe.json"),FileAccess.WRITE);archivo.store_string(JSON.stringify(informe,"  "));archivo.close()
  print("CARGA_INICIAL_ETAPAS lectura_ms=",informe.lectura_recursos_ms," construir_ms=",informe.construccion_y_diferidos_ms," total_ms=",informe.total_ms)
  print("CARGA_CATEGORIAS ",JSON.stringify(agregados))

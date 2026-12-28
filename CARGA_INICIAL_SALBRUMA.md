@@ -73,3 +73,11 @@ No se aplicó todavía ninguna de estas nuevas medidas. No se cambiaron clases, 
 - Fuentes, respaldos y registros completos: `C:/Users/Emi/Desktop/Emblema/Codex/Revisiones/CargaInicialSalbruma`. La instrumentación temporal no debe ejecutarse en el principal.
 
 Sin publicación remota. La optimización de animaciones está incorporada; el siguiente ajuste de carga propuesto es precalcular el reparto del césped, conservando la geometría y el resultado visual.
+
+## Reutilización exacta de la siembra
+
+Comparación en la copia aislada con cuatro ingresos directos a Salbruma, sin ventanas y con perfiles temporales. El generador anterior tardó 27,26 s y 25,88 s. La siembra precalculada tardó 19,28 s y 17,34 s para el mismo ingreso, con 0,15 s en preparar el césped. Las 161.821 matas y los 944 lotes coincidieron por huella binaria de matrices, tonos, posiciones y alcances.
+
+El recurso de Salbruma guarda la siembra aprobada para el primer ingreso. Ante cambios en máscara, alturas, configuración o exclusiones, se usa el generador y se conserva el resultado en el perfil local. El archivo lleva una firma de las entradas y una comprobación de integridad. Las pruebas no miden el primer cuadro con GPU.
+
+Esta etapa queda guardada por separado de la renovación de vegetación que pidió el creador después.
