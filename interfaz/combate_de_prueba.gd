@@ -382,7 +382,7 @@ func _actualizar() -> void:
 	_postura.visible = not motor.jugador.postura_actual.is_empty()
 	_postura.text = str(EstiloDelGuerrero.POSTURAS.get(motor.jugador.postura_actual,{}).get("nombre",""))+" · " + (("Cólera" if motor.jugador.datos.variant == "Bárbaro" else "Maestría") if motor.jugador.turnos_en_postura >= 2 else "Activa")
 	_postura.tooltip_text = motor.kit.descripcion(motor.jugador.postura_actual)
-	if motor.jugador.domador!=null:
+	if motor.jugador.domador!=null and motor.jugador.domador.tiene_companero(motor.jugador):
 		_postura.visible=true
 		_postura.text=motor.jugador.domador.resumen(motor.jugador)
 		_postura.tooltip_text=motor.jugador.domador.kit.descripcion("vinculo_persecucion")
@@ -439,7 +439,7 @@ func _actualizar() -> void:
 	if motor.jugador.asesino!=null:_atacar.tooltip_text+="\nDaño directo: %.2f B"%motor.jugador.asesino.factor(motor.jugador,motor.rival,"")
 	if rastreo:
 		_atacar.tooltip_text+="\n"+motor.jugador.domador.kit.descripcion(motor.jugador.domador.kit.insignia())
-	elif motor.jugador.domador!=null:
+	elif motor.jugador.domador!=null and motor.jugador.domador.tiene_companero(motor.jugador):
 		_atacar.tooltip_text+="\n"+(motor.jugador.domador.kit.descripcion("vinculo_persecucion") if motor.jugador.datos.get("vinculo_persecucion",false) else "El compañero se une al ataque tras completar la cacería del Uscita especial.")
 	if motor.jugador.muro != null:
 		_atacar.tooltip_text += "\nBásico bloqueado durante Represalia; CD %d turno(s)." % motor.jugador.muro.kit.enfriamiento_basico

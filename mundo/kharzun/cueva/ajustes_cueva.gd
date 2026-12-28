@@ -7,7 +7,12 @@ extends Resource
 @export var desplazamiento := Vector3(0,-130,0)
 @export var acceso_ciudad := Vector3(30,0,-53)
 ## Asienta la bóveda sobre el suelo y deja la boca orientada hacia el camino.
-@export var desfase_boveda_acceso := Vector3(0,-.12,-1.2)
+@export var desfase_boveda_acceso := Vector3(0,-.12,-.2)
+## Primer plano desde delante del Desconocido, en el espacio local de su figura.
+@export var camara_dialogo_marcado := Vector3(.65,1.73,-2.45)
+@export var mira_dialogo_marcado := Vector3(0,1.48,0)
+## Intensidad de la luz breve que deja leer el signo bajo el peto.
+@export_range(.1,3.0,.05) var luz_marca_dialogo := 1.25
 @export var retorno_ciudad := Vector3(30,.05,-50)
 @export var llegada := Vector3(-27,.05,14)
 @export var puesto_rival := Vector3(28,0,-3)

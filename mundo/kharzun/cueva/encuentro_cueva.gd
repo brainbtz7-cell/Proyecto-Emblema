@@ -56,8 +56,18 @@ func _crear_fachada() -> void:
 		var montaje:=preload("res://mundo/kharzun/modulos/montaje.gd")
 		var boveda:=montaje.instancia("boveda_cueva",boca,ajustes.desfase_boveda_acceso,0,Vector3.ONE)
 		boveda.name="BovedaDeLaCueva"
-		# La sombra al fondo del vano oculta la muralla sin bloquear la llegada a la interacción.
-		obra.bloque(boca,"FondoEnPenumbra",Vector3(0,1.8,-1.45),Vector3(5.4,3.6,.06),negro,false)
+		# La roca en penumbra cierra la perspectiva detrás del vano transitable.
+		var fondo:=montaje.instancia("pared_cueva",boca,Vector3(0,-.1,-1.46),0,Vector3(.57,.64,.59))
+		fondo.name="FondoRocosoDeLaBoca"
+		for cuerpo: StaticBody3D in fondo.find_children("*","StaticBody3D",true,false):
+			cuerpo.collision_layer=0
+		for pieza: MeshInstance3D in fondo.find_children("*","MeshInstance3D",true,false):
+			for i in pieza.mesh.get_surface_count():
+				var original:=pieza.get_active_material(i) as StandardMaterial3D
+				if original==null:continue
+				var sombra:=original.duplicate() as StandardMaterial3D
+				sombra.albedo_color*=Color(.34,.27,.22)
+				pieza.set_surface_override_material(i,sombra)
 		rotulo=Vector3(0,6.4,0)
 	else:
 		var piedra: Material=recinto._material(Color("68543d"))
@@ -75,12 +85,51 @@ func _process(_delta: float) -> void:
 		_recuperacion_intentada=true;_salvar.call_deferred()
 func _encontrar(actor: Jugador) -> void:
 	if ocupado or ciudad.combatiendo or Interfaz.ocupada() or ciudad.estado.origen.paso!="cueva":return
-	ocupado=true;ciudad.conversando=true
+	ocupado=true
+	ciudad.conversando=true
+	var anterior:=recinto.get_viewport().get_camera_3d()
+	var hacia_actor:=Vector3(actor.global_position.x,figura.global_position.y,actor.global_position.z)
+	if figura.global_position.distance_squared_to(hacia_actor)>.02:figura.look_at(hacia_actor)
+	actor.encarar(rival.global_position)
+	var plano:=_plano_del_marcado()
+	var foco:=OmniLight3D.new()
+	foco.name="BrasaBajoElPeto"
+	foco.light_color=Color("f39f61")
+	foco.omni_range=1.05
+	foco.light_energy=0
+	figura.add_child(foco)
+	foco.position=Vector3(0,1.43,-.40)
 	var lineas: Array=JSON.parse_string(FileAccess.get_file_as_string("res://mundo/kharzun/vida/dialogos_marcado.json"))
-	for fila: Dictionary in lineas:await Interfaz.dialogo.decir(str(fila.habla).replace("{nombre}",Guardado.nombre_protagonista),fila.texto)
+	for i in lineas.size():
+		if i==2:
+			var pulso:=create_tween().set_trans(Tween.TRANS_SINE)
+			pulso.tween_property(foco,"light_energy",ajustes.luz_marca_dialogo,.38)
+			pulso.tween_property(foco,"light_energy",ajustes.luz_marca_dialogo*.32,.85)
+		var fila: Dictionary=lineas[i]
+		await Interfaz.dialogo.decir(str(fila.habla).replace("{nombre}",Guardado.nombre_protagonista),fila.texto)
+	if is_instance_valid(anterior):anterior.make_current()
+	if is_instance_valid(plano):plano.queue_free()
+	foco.queue_free()
 	Interfaz.dialogo.cerrar();ciudad.conversando=false;ocupado=false
 	await get_tree().create_timer(.22).timeout
 	if is_inside_tree():abrir_encuentro(actor)
+
+func _plano_del_marcado() -> Camera3D:
+	var mira: Vector3=figura.to_global(ajustes.mira_dialogo_marcado)
+	var espacio: PhysicsDirectSpaceState3D=rival.get_world_3d().direct_space_state
+	for lado: float in [1.0,-1.0]:
+		var posicion: Vector3=figura.to_global(ajustes.camara_dialogo_marcado*Vector3(lado,1,1))
+		var rayo:=PhysicsRayQueryParameters3D.create(mira,posicion,129)
+		if not espacio.intersect_ray(rayo).is_empty():continue
+		var camara:=Camera3D.new()
+		camara.name="PlanoDelMarcado"
+		camara.fov=42.0
+		recinto.add_child(camara)
+		camara.global_position=posicion
+		camara.look_at(mira)
+		camara.make_current()
+		return camara
+	return null
 func abrir_encuentro(actor: Jugador) -> bool:
 	if ocupado or ciudad.combatiendo or Interfaz.combate.visible or ciudad.estado.origen.paso!="cueva" or not ciudad.estado.origen.hitos.has("encargo_antico"):return false
 	# Checkpoint anterior al duelo: interrumpirlo nunca consume equipo ni completa la cueva.

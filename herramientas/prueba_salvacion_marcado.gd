@@ -48,11 +48,15 @@ func correr() -> void:
 	await create_timer(.35).timeout
 	cueva._encontrar(ciudad.jugador);await cuadros()
 	verificar(ui.dialogo.abierto and ui.dialogo._texto.text.begins_with("He visto generaciones"),"el Desconocido inicia el diálogo antes del combate")
+	verificar(cueva.figura.has_node("BrasaBajoElPeto"),"el foco se monta para el diálogo del Marcado")
+	var plano:=cueva.recinto.get_node_or_null("PlanoDelMarcado") as Camera3D
+	verificar(plano!=null and plano.current and not plano.is_position_behind(cueva.figura.to_global(cueva.ajustes.mira_dialogo_marcado)),"primer plano frontal activo durante la conversación")
 	for i in 5:
 		if i==2:verificar(ui.dialogo._texto.text=="Antico cumplió su parte. Te trajo hasta mí.","el Marcado implica a Antico sin revelar su identidad")
 		ui.dialogo._terminar_de_escribir();ui.dialogo._seguir_dialogo();await cuadros()
 	await create_timer(.3).timeout
 	verificar(ui.combate.visible and ciudad.combatiendo,"diálogo abre el encuentro en la interfaz habitual")
+	verificar(not cueva.figura.has_node("BrasaBajoElPeto") and not cueva.recinto.has_node("PlanoDelMarcado"),"la luz y el encuadre se retiran antes de combatir")
 	verificar(not cueva.abrir_encuentro(ciudad.jugador),"doble interacción no crea otro encuentro")
 	ui.combate._finalizar_encuentro(false,false)
 	verificar(ciudad.estado.origen.paso=="cueva" and not ciudad.combatiendo,"cancelación externa no simula tres rondas ni salva al personaje")

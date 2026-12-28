@@ -5,12 +5,17 @@ func _init() -> void:nivel_de_prueba=1
 func _ready() -> void:
 	nivel_de_prueba=1
 	super._ready()
+	if estilo_de_pelea is EstiloDelExplorador and estilo_de_pelea.estilo=="domador":
+		whiskerwolf_reclutado=false
 	if modelo.has_method("activar_nado_horizontal"):modelo.activar_nado_horizontal()
 	camara.ancla_visual=modelo
 func datos_del_prologo(datos: Dictionary) -> Dictionary:
 	var adaptados:=datos.duplicate(true)
-	# Los guardados de esta muestra usaban nivel 2 por defecto. El prólogo no da EXP.
+	# Conserva el personaje en nivel 1 hasta que la llegada confirme el ascenso.
 	adaptados["nivel"]=1
+	var estilo: Variant=adaptados.get("equipo_guerrero")
+	if estilo is Dictionary and estilo.get("clase")=="Explorador" and estilo.get("estilo")=="domador":
+		adaptados["whiskerwolf_reclutado"]=false
 	var progreso_anterior: Variant=adaptados.get("progreso",{})
 	var anterior: Dictionary=progreso_anterior.duplicate(true) if progreso_anterior is Dictionary else {}
 	anterior["nivel"]=1;adaptados["progreso"]=anterior
@@ -19,7 +24,8 @@ func desde_diccionario(datos: Dictionary) -> void:
 	super.desde_diccionario(datos_del_prologo(datos))
 	pv_actuales=clampi(pv_actuales,0,salud_maxima())
 func _actualizar_acompanante_domador() -> void:
-	pass # La admisión se realiza sin acompañantes.
+	# El montaje de la arena consulta la figura antes de dibujar al acompañante.
+	if is_instance_valid(modelo):modelo.set_meta("whiskerwolf_reclutado",false)
 func _physics_process(delta: float) -> void:
 	var ciudad := get_parent()
 	var seco: bool = ciudad.en_camara_seca(global_position)

@@ -178,7 +178,7 @@
       {
         "panel": 2,
         "habla": "",
-        "texto": "La búsqueda ya estaba en marcha.",
+        "texto": "Las pisadas de la guardia resonaban cada vez más cerca.",
         "rect": [
           624,
           620,
@@ -394,7 +394,7 @@
       {
         "panel": 0,
         "habla": "",
-        "texto": "No había tiempo para explicaciones.",
+        "texto": "La guardia tomaba las calles.",
         "rect": [
           24,
           220,
@@ -405,7 +405,7 @@
       {
         "panel": 1,
         "habla": "",
-        "texto": "Debía salir de la ciudad.",
+        "texto": "Cada esquina era un riesgo.",
         "rect": [
           24,
           720,

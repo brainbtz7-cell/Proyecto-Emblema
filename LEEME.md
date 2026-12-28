@@ -578,6 +578,8 @@ cazarlo da una Ficha Anómala y queda anotado en la colección.
 
 ## Qué es provisional
 
+- En Kharzun, vecino, trabajador, guardia y aspirantes reutilizan figuras Klaimyr existentes para distinguir los puestos. Los trajes y las siluetas de este pase no fijan diseños de personaje.
+
 - Ampliación de Kharzun: figurantes de vecino/trabajador/guardia y banco con recursos existentes, ubicación/ficha del rescate del Whiskerwolf y premios configurables. Ambas marcas, su ubicación corporal y la E del título siguen como propuesta visual, sin aplicar. [Alcance de esta revisión](KHARZUN_ACTIVIDADES_VIAJE_Y_COMPANERO.md).
 
 Kharzun: los seis espectadores reutilizan el Klaimyr robusto existente como figurantes; los peces pequeños son geometría original simplificada de ambiente, sin especie canónica nueva. Altura y aspecto de la superficie, ritmo y amplitud del nado quedan ajustables y pendientes de revisión visual autorizada. No sustituyen modelos aprobados ni agregan reglas de combate.

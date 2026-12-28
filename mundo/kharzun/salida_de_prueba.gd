@@ -7,6 +7,8 @@ var _cambiando:=false
 var _preparacion: RefCounted
 var _capa: CanvasLayer
 var _espera: Control
+var _inicio_preparacion := 0
+const DESTINO_SALBRUMA := "res://mundo/salbruma/salbruma.tscn"
 @export_multiline var aviso:="El resto del prólogo está en preparación. Podés continuar las pruebas desde Bajíos conservando clase, equipo y progreso. La cueva y la huida seguirán pendientes."
 func disponible() -> bool:
 	return is_instance_valid(ciudad) and ciudad.estado.permite_salida_provisional()
@@ -25,10 +27,19 @@ func ofrecer(actor: Node3D,al_salir_a_kharzun: Callable=Callable()) -> void:
 		return
 	var datos: Dictionary=actor.a_diccionario()
 	await _viajar(datos)
+## Solo prepara recursos. El cambio de escena sigue esperando el final de la huida y su guardado.
+func preparar_destino() -> Error:
+	if _preparacion==null:
+		_preparacion=crear_preparacion.call(DESTINO_SALBRUMA) if crear_preparacion.is_valid() else preload("res://interfaz/menu/preparacion_de_escena.gd").new(DESTINO_SALBRUMA)
+		_inicio_preparacion=Time.get_ticks_msec()
+		return _preparacion.iniciar()
+	var estado: int=_preparacion.estado()
+	if estado==ResourceLoader.THREAD_LOAD_IN_PROGRESS or estado==ResourceLoader.THREAD_LOAD_LOADED:return OK
+	return _preparacion.iniciar()
+
 func _viajar(datos: Dictionary) -> void:
-	var destino:="res://mundo/salbruma/salbruma.tscn"
-	_preparacion=crear_preparacion.call(destino) if crear_preparacion.is_valid() else preload("res://interfaz/menu/preparacion_de_escena.gd").new(destino)
-	var error: Error=_preparacion.iniciar()
+	var inicio_espera:=Time.get_ticks_msec()
+	var error:=preparar_destino()
 	_capa=CanvasLayer.new();_capa.name="EsperaSalidaDePrueba";_capa.layer=150;Interfaz.add_child(_capa)
 	_espera=preload("res://interfaz/menu/espera_de_escena.gd").new();_capa.add_child(_espera);await _espera.mostrar("Salbruma")
 	var arbol:=get_tree()
@@ -41,14 +52,18 @@ func _viajar(datos: Dictionary) -> void:
 	Interfaz.reiniciar_avisos_de_encargos()
 	_espera.entrando();await arbol.process_frame
 	if not is_inside_tree():return
-	var cierre:=terminar_traslado.bind(_capa)
+	var medicion:=OS.get_cmdline_user_args().has("--medir-carga")
+	var inicio_cambio:=Time.get_ticks_msec()
+	if medicion:print("KHARZUN_TRASLADO desde_precarga_ms=", inicio_cambio-_inicio_preparacion," espera_final_ms=",inicio_cambio-inicio_espera)
+	var cierre:=terminar_traslado.bind(_capa,inicio_cambio if medicion else -1)
 	arbol.scene_changed.connect(cierre,CONNECT_ONE_SHOT);_cambiando=true
 	error=arbol.change_scene_to_packed(escena)
 	if error!=OK:
 		_cambiando=false
 		if arbol.scene_changed.is_connected(cierre):arbol.scene_changed.disconnect(cierre)
 		_fallar("El traslado quedó guardado, pero no se pudo abrir la escena. Podés reintentar o usar Continuar.")
-static func terminar_traslado(capa: CanvasLayer) -> void:
+static func terminar_traslado(capa: CanvasLayer,inicio_cambio: int=-1) -> void:
+	if inicio_cambio>=0:print("KHARZUN_TRASLADO cambio_de_escena_ms=",Time.get_ticks_msec()-inicio_cambio)
 	Interfaz.en_secuencia=false
 	if is_instance_valid(capa):capa.queue_free()
 func _fallar(texto: String) -> void:

@@ -75,7 +75,22 @@ static func taller(interior: Node3D,m: Dictionary) -> void:
 		reserva_de_camara(interior,Vector3(lado*4.8,.7,0),Vector3(1.25,1.4,2.55))
 		for y in [1.5,2.25,3.0]:lote.bloque(Vector3(lado*5.5,y,-2),Vector3(2,.13,3),m.piedra)
 	for z in [-4.8,0.0,4.8]:lote.bloque(Vector3(0,6.3,z),Vector3(13.5,.45,.6),m.piedra)
-	lote.bloque(Vector3(-4,1.3,-2.96),Vector3(1.35,1.45,.08),m.oscura)
+	# Arco de ladrillo coloreado alrededor de la boca de la fragua.
+	for i in range(7):
+		var angulo:=PI*i/6.0
+		var p:=Vector3(-4.0+cos(angulo)*.70,1.28+sin(angulo)*.72,-2.89)
+		lote.bloque(p,Vector3(.28,.24,.16),m.piedra,Vector3(0,0,angulo))
+	for lado: float in [-1.0,1.0]:
+		for y: float in [.74,1.02]:
+			lote.bloque(Vector3(-4+lado*.70,y,-2.89),Vector3(.28,.24,.16),m.piedra)
+	lote.bloque(Vector3(-4,1.3,-2.96),Vector3(1.10,1.22,.08),m.oscura)
+	# Estantes y lingotes se mantienen en el banco, fuera del recorrido de la cámara.
+	lote.bloque(Vector3(0,.48,-2.14),Vector3(3.65,.12,.14),m.clara)
+	for x: float in [-1.68,1.68]:
+		lote.bloque(Vector3(x,.68,-2.13),Vector3(.14,1.27,.15),m.piedra)
+	for i in 4:
+		lote.bloque(Vector3(-1.5+i*.20,1.36,-2.8),Vector3(.16,.12,.38),m.clara)
+	lote.bloque(Vector3(0,1.94,-3),Vector3(1.50,.10,.58),m.oscura)
 	lote.bloque(Vector3(-4,.9,-2.89),Vector3(1.0,.45,.08),m.brillo)
 	lote.viga(Vector3(1.3,1.4,-2.5),Vector3(2.0,1.4,-2.4),.10,m.oscura)
 	lote.bloque(Vector3(1.3,1.48,-2.5),Vector3(.36,.22,.22),m.piedra)

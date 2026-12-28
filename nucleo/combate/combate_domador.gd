@@ -63,5 +63,10 @@ func despues_ataque(motor,impacto: bool,dano_latigo: int,id: String,basico := fa
 	motor.ultimo_mensaje+=" · Acoso: %d de daño"%int(aplicacion.dano)
 	if not estados.is_empty():motor.ultimo_mensaje+=" · "+", ".join(estados)
 
+func tiene_companero(actor) -> bool:
+	# Los duelos de prueba anteriores no incluyen este dato de exploración.
+	return actor.datos.get("whiskerwolf_reclutado",true)==true
+
 func resumen(actor) -> String:
+	if not tiene_companero(actor):return ""
 	return "Vínculo activo · Órdenes requieren Rastreado" if actor.datos.get("vinculo_persecucion",false) else "Compañero pasivo · Rastros de Salbruma"

@@ -101,6 +101,7 @@ func _abrir_comic() -> void:
 	if ciudad.estado.origen.paso=="huida" and pagina_actual==0:pagina_actual=1;mostradas=0
 	_ultimo_intento="relato";_capa=CanvasLayer.new();_capa.name="DenunciaYHuida";_capa.layer=130;add_child(_capa)
 	lector=preload("res://mundo/kharzun/cierre/lector.gd").new();lector.ajustes=ajustes;lector.indice_pagina=pagina_actual;lector.restaurar_mostradas=mostradas;lector.guardar_paso=_guardar_panel;lector.finalizada.connect(_viajar);_capa.add_child(lector)
+	if pagina_actual==1:_preparar_traslado().preparar_destino()
 func _guardar_panel(accion: String,valor: int) -> bool:
 	var previo_pagina:=pagina_actual;var previo_mostradas:=mostradas
 	var ok:=false
@@ -109,12 +110,25 @@ func _guardar_panel(accion: String,valor: int) -> bool:
 		mostradas=valor;ok=Guardado.guardar()
 	elif accion=="denuncia" and pagina_actual==0 and mostradas==4:
 		pagina_actual=1;mostradas=0;ok=ciudad.confirmar_accion("denuncia_antico")
-	if not ok:pagina_actual=previo_pagina;mostradas=previo_mostradas
+	if not ok:
+		pagina_actual=previo_pagina;mostradas=previo_mostradas
+	elif accion=="denuncia":
+		_preparar_traslado().preparar_destino()
 	return ok
-func _viajar() -> void:
+
+func _preparar_traslado() -> Node:
 	if not is_instance_valid(_traslado):
-		_traslado=preload("res://mundo/kharzun/cierre/traslado_final.gd").new();_traslado.ciudad=ciudad;_traslado.confirmar_fin=_confirmar_fin;_traslado.fallo.connect(_fallo_traslado);add_child(_traslado)
-	_traslado.crear_preparacion=crear_preparacion;_saliendo=true;_traslado.iniciar(ciudad.jugador.a_diccionario())
+		_traslado=preload("res://mundo/kharzun/cierre/traslado_final.gd").new()
+		_traslado.ciudad=ciudad
+		_traslado.confirmar_fin=_confirmar_fin
+		_traslado.fallo.connect(_fallo_traslado)
+		_traslado.crear_preparacion=crear_preparacion
+		add_child(_traslado)
+	return _traslado
+
+func _viajar() -> void:
+	_saliendo=true
+	_preparar_traslado().iniciar(ciudad.jugador.a_diccionario())
 func _confirmar_fin(datos: Dictionary) -> bool:
 	if pagina_actual!=1 or mostradas!=4:return false
 	var anterior:=finalizado;finalizado=true
@@ -135,7 +149,9 @@ func desde_diccionario(datos: Dictionary) -> void:
 		if not (datos.get(campo) is int or datos.get(campo) is float) or float(datos[campo])!=floorf(float(datos[campo])):return
 	var textos: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ajustes.archivo_dialogos))
 	var tope: int=textos[dialogo].size() if not dialogo.is_empty() else 0
-	if int(datos.linea)<0 or int(datos.linea)>tope or not int(datos.pagina) in [0,1] or int(datos.mostradas)<0 or int(datos.mostradas)>4:return
-	dialogo_actual=dialogo;linea=int(datos.linea);pagina_actual=int(datos.pagina);mostradas=int(datos.mostradas);finalizado=datos.finalizado;colocar_veterano()
+	# Las líneas del tutorial que se trasladaron al patio ya no ocupan 14–17.
+	var limite:=maxi(17,tope) if dialogo=="intro" else tope
+	if int(datos.linea)<0 or int(datos.linea)>limite or not int(datos.pagina) in [0,1] or int(datos.mostradas)<0 or int(datos.mostradas)>4:return
+	dialogo_actual=dialogo;linea=mini(int(datos.linea),tope);pagina_actual=int(datos.pagina);mostradas=int(datos.mostradas);finalizado=datos.finalizado;colocar_veterano()
 func _exit_tree() -> void:
 	if ocupado and not _saliendo and is_instance_valid(Interfaz):Interfaz.dialogo.cerrar();Interfaz.en_secuencia=false

@@ -1,5 +1,9 @@
 # Estado del frente Godot
 
+**Bajíos y avisos de los vecinos publicados en el juego principal local `eaa0095`.** Mismo acceso habitual, arranque verificado y paquete respaldado en `codex/respaldo-bajios-9ad09af`.
+
+**Pulido de Kharzun en la copia aislada.** El Domador de Kharzun no anuncia al Whiskerwolf hasta el rescate en Salbruma. Caja y banco se completan dentro de la cámara seca; el primer aspirante explica los controles que salieron de la introducción. El patio señala sus accesos; la Bóveda tiene un fondo de roca; el Marcado recibe un plano frontal y luz breve en el peto. Se detallaron habitación y taller, se reutilizaron cinco figuras distintas y el cómic acentúa la persecución. La lectura inicia la preparación de Salbruma tras confirmar la denuncia, con puntos de medida disponibles mediante `--medir-carga`. Pasaron 388 controles con perfiles temporales, incluidos 24 duelos de las ocho subclases con tiradas medias. Pendientes la inspección visual y una nueva medición del tiempo de llegada con gráficos. El pulido queda fuera del juego habitual mientras se prueba Salbruma.
+
 **Prólogo recorrido en depuración hasta Bajíos.** Domador desde Nueva partida, tres pruebas ganadas y tres rondas ante El Marcado; salvación, denuncia, huida y llegada en N2 con Camino a Puerto Junco activo en una partida temporal. Pendientes de acabado: aviso prematuro de compañero, ritmo y señalización de Forja/patio, composición de la boca de la cueva y lectura de Aliento invertido. Contenido revisado sin cambiar el prólogo ni la partida principal.
 
 **Bajíos y avisos de los vecinos, en la copia aislada.** Sin mosaicos de piedra ni rocas sobre el Camino a Junco. Afloramientos en los márgenes y manchones de césped coherentes con la vista desde el pueblo, sin regenerar la siembra preparada. Los avisos de conversación se apagan al hablar y se conserva la lectura al guardar. Arranque y 108 controles de costa y diálogos aprobados sin ventanas.

@@ -130,12 +130,24 @@ func correr() -> void:
 			var llegada: Dictionary=experiencia.llegada(datos)
 			verificar(llegada.nivel==2 and llegada.progreso.nivel==2 and llegada.progreso.porcentaje==0 and llegada.armaduras==datos.armaduras and llegada.pv==11,"nivel 2 conserva equipo y vida: "+variante)
 			verificar(experiencia.llegada(llegada)==llegada,"repetir llegada no duplica EXP: "+variante)
+			probar_pruebas_de_clase(estilo,variante)
 	var alto: Dictionary={"nivel":3,"progreso":{"nivel":3,"porcentaje":45}}
 	verificar(experiencia.llegada(alto)==alto,"no degrada una partida de nivel superior")
 	var viejo: Dictionary=experiencia.llegada({"nivel":1,"progreso":{"nivel":1,"porcentaje":0,"hitos_unicos":{"origen:kharzun:huida_kharzun":20}}})
 	verificar(viejo.nivel==2 and viejo.progreso.nivel==2,"corrige recibo antiguo sin desincronizar nivel y experiencia")
 	# Rescue uses empty presentation here; no fauna models or full surface world are loaded.
 	var actor: Node3D=ciudad.jugador;actor.estilo_de_pelea=CatalogoDeClases.crear("Explorador","domador");actor.whiskerwolf_reclutado=false
+	var datos_antiguos: Dictionary=actor.datos_del_prologo({"equipo_guerrero":actor.estilo_de_pelea.a_diccionario(),"whiskerwolf_reclutado":true})
+	verificar(not datos_antiguos.whiskerwolf_reclutado,"un guardado anterior de Kharzun no adelanta el rescate")
+	var reglas_hud: ReglasDeCombate=load("res://nucleo/combate/reglas_especialista.tres")
+	for rescatado: bool in [false,true]:
+		actor.whiskerwolf_reclutado=rescatado
+		var datos_hud:=reglas_hud.leer()
+		actor.configurar_duelo(datos_hud)
+		var motor_hud:=MotorDeCombate.new(reglas_hud,datos_hud,func(caras: int)->int:return mini(caras,12))
+		verificar(motor_hud.jugador.domador.tiene_companero(motor_hud.jugador)==rescatado,"estado real del compañero llega al combate "+str(rescatado))
+		verificar(("Compañero pasivo" in motor_hud.estados(motor_hud.jugador))==rescatado,"HUD solo anuncia un compañero después del rescate "+str(rescatado))
+	actor.whiskerwolf_reclutado=false
 	var rescate: Node3D=load("res://mundo/salbruma/rescate_whiskerwolf.gd").new();rescate.name="RescateWhiskerwolf";rescate.con_modelos=false;ciudad.add_child(rescate);rescate.set_process(false);rescate.actor=actor
 	verificar(rescate.pendiente(actor),"Domador nuevo tiene rescate pendiente")
 	actor.estilo_de_pelea=CatalogoDeClases.crear("Explorador","cazador");verificar(not rescate.pendiente(actor),"rescate no se impone al Cazador")
@@ -166,3 +178,20 @@ func correr() -> void:
 		verificar(motor.fase==MotorDeCombate.Fase.VICTORIA and motor.jugador.turno>=3 and motor.jugador.turno<=5,"rescate N2 sin compañero: daño medio "+str(caras_medias)+", turnos "+str(motor.jugador.turno))
 	current_scene=null;ciudad.queue_free();await cuadros(10)
 	print("PROLOGO_AMPLIADO_FINAL controles=",controles," fallos=",fallos);quit.call_deferred(fallos)
+
+## Simula las fichas reales del distrito con tiradas medias, sin cargar Salbruma.
+func probar_pruebas_de_clase(estilo: RefCounted,variante: String) -> void:
+	var reglas: ReglasDeCombate=preload("res://nucleo/combate/reglas_especialista.tres")
+	for ficha: FichaRival in [ciudad.ajustes.aspirante_1,ciudad.ajustes.aspirante_2,ciudad.ajustes.veterano]:
+		var datos:=reglas.leer()
+		estilo.aplicar_al_duelo(datos,1)
+		datos.enemy=ficha.crear()
+		if variante=="domador":datos.player["whiskerwolf_reclutado"]=false
+		var motor:=MotorDeCombate.new(reglas,datos,func(caras: int)->int:return 11 if caras==20 else ceili(caras*.5))
+		for paso in 32:
+			if motor.terminado():break
+			if motor.fase==MotorDeCombate.Fase.JUGADOR:
+				if not motor.atacar():motor.cubrirse()
+			elif motor.fase==MotorDeCombate.Fase.RIVAL:motor.responder()
+			motor.avanzar()
+		verificar(motor.fase==MotorDeCombate.Fase.VICTORIA,"%s supera %s con %d turnos propios y tiradas medias"%[variante,ficha.nombre,motor.jugador.turno])
