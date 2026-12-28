@@ -20,9 +20,50 @@ func correr() -> void:
 	var vida: Node=ciudad.vida_del_distrito
 	verificar(vida!=null and ciudad.estado.requiere_preparacion,"preparación y NPC del distrito conectados")
 	verificar(not ciudad.confirmar_accion("equipo_preparado") and not ciudad.estado.puede_duelo(0),"no salta la preparación ni los materiales")
-	verificar(ciudad.confirmar_accion("veterano_intro"),"intro conserva su hito")
-	ciudad.continuacion.colocar_veterano()
-	verificar(ciudad.duelos[2].position==Vector3(-72,0,16) and ciudad.duelos[2].visible,"Veterano único espera en la calle después de la intro")
+	var veterano: Node3D=ciudad.duelos[2]
+	var simbolo:=veterano.get_node("GloboDeDialogo") as Sprite3D
+	verificar(simbolo.visible and simbolo.texture.resource_path=="res://personajes/globo_de_encargo.svg","intro pendiente usa el mismo globo que Salbruma")
+	ciudad.continuacion.comenzar()
+	await cuadros()
+	verificar(ui.dialogo.abierto and not simbolo.visible,"el globo desaparece al iniciar la primera conversación")
+	var lineas_intro: Array=JSON.parse_string(FileAccess.get_file_as_string(ciudad.ajustes_cierre.archivo_dialogos)).intro
+	for i in lineas_intro.size():await cerrar_linea()
+	verificar(ui.dialogo._texto.text.contains("¿qué esperas de este día?"),"la elección se presenta en la primera conversación")
+	ui.dialogo._terminar_de_escribir()
+	await cuadros()
+	ui.dialogo._elegido.emit(0)
+	await cuadros()
+	await cerrar_linea()
+	await create_timer(.35).timeout
+	verificar(ciudad.estado.origen.hitos.has("veterano_intro") and vida.motivacion=="Quiero servir a mi pueblo.","intro y motivación se guardan juntas")
+	verificar(veterano.position==vida.ajustes.ruta_veterano[0] and veterano.visible and not simbolo.visible,"Veterano espera fuera sin pedir otra charla")
+	ciudad.jugador.teletransportar(ciudad.ajustes.salida_habitacion)
+	for i in 8:await physics_frame
+	verificar(veterano.velocidad_narrativa.length()>0.0,"arranca hacia la forja al salir")
+	ciudad.jugador.teletransportar(Vector3(-83,0,19))
+	for i in 3:await physics_frame
+	verificar(veterano.velocidad_narrativa==Vector3.ZERO,"espera si el jugador se aleja")
+	for i in 20:
+		ciudad.jugador.teletransportar(veterano.position+Vector3(0,.05,1.5))
+		vida._physics_process(1.0)
+	verificar(veterano.position==vida.ajustes.ruta_veterano[-1] and vida.tramo==vida.ajustes.ruta_veterano.size(),"llega hasta el acceso de la forja")
+	var vecino: Node3D=vida.vecino
+	verificar(vecino.get_node("GloboDeDialogo").visible,"vecino muestra la primera conversación pendiente")
+	vecino.zona.usar(ciudad.jugador)
+	await cuadros()
+	await cerrar_linea()
+	verificar(vecino.zona.disponible and vecino.rotulo.text==vecino.titulo and not vecino.get_node("GloboDeDialogo").visible,"tras hablar, el vecino conserva la charla sin signo")
+	var datos_vecino: Dictionary=vecino.a_diccionario()
+	vecino.desde_diccionario({"dialogos_vistos":[]})
+	await create_timer(.35).timeout
+	verificar(vecino.get_node("GloboDeDialogo").visible,"un saludo sin leer muestra el signo")
+	vecino.desde_diccionario(datos_vecino)
+	verificar(not vecino.get_node("GloboDeDialogo").visible,"la conversación leída sigue sin signo al restaurar")
+	vida.desde_diccionario({"version":1,"motivacion":"","tramo":1})
+	ciudad.jugador.teletransportar(ciudad.ajustes.salida_habitacion)
+	for i in 3:await physics_frame
+	verificar(veterano.velocidad_narrativa.length()>0.0,"una partida anterior con la intro completada también inicia la guía")
+
 	verificar(ciudad.confirmar_accion("encargo_forja") and not ciudad.estado.puede_duelo(0),"hablar con el forjador no salta el banco")
 	verificar(vida.caja.get_node("Interactuable").disponible and not vida.banco.get_node("Interactuable").disponible,"caja disponible antes que revisión del equipo")
 	verificar(ciudad.confirmar_accion("ayuda_taller") and vida.banco.get_node("Interactuable").disponible,"ayuda del trabajador habilita el banco")
@@ -32,7 +73,7 @@ func correr() -> void:
 	verificar(ciudad.confirmar_accion("equipo_preparado") and ciudad.jugador.progreso.porcentaje==10 and ciudad.estado.puede_duelo(0),"preparación entrega 10 EXP una sola vez")
 	verificar(not ciudad.confirmar_accion("equipo_preparado") and ciudad.jugador.progreso.porcentaje==10,"repetir la interacción no duplica premios")
 	vida.desde_diccionario({"version":1,"motivacion":"Quiero servir a mi pueblo.","tramo":3})
-	verificar(ciudad.duelos[2].position==Vector3(-58,0,41),"Veterano reanuda desde una esquina de su ruta, sin atajar edificios")
+	verificar(ciudad.duelos[2].position==vida.ajustes.ruta_veterano[2],"Veterano reanuda desde una esquina de su ruta, sin atajar edificios")
 	for accion: String in ["duelo_0","duelo_1","forjar","coliseo"]:verificar(ciudad.confirmar_accion(accion),"premio confirmado: "+accion)
 	verificar(ciudad.jugador.progreso.nivel==1 and ciudad.jugador.progreso.porcentaje==80,"todas las pruebas suman 80 y conservan nivel 1")
 	verificar(not vida.permite_vision(),"visión espera reconocimiento y salida del coliseo")

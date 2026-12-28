@@ -45,15 +45,22 @@ func colocar_veterano() -> void:
 	if en_cuarto:
 		v.position=ajustes.posicion_veterano
 		v.show();v.habilitar(not ocupado);v.zona.accion="Hablar con el Veterano";v.mirar_hacia(ciudad.jugador.global_position)
+		var etapa:=_etapa()
+		v.indicar_dialogo(StringName(etapa) if etapa in ["intro","aviso"] else &"")
 	elif paso in ["huida","completado"]:v.hide();v.habilitar(false)
 	elif is_instance_valid(ciudad.get("vida_del_distrito")) and ciudad.vida_del_distrito.colocar_veterano():pass
 	else:
 		v.position=ajustes.posicion_coliseo
 		v.visible=ciudad.estado.origen.hitos.has("duelo_1");v.habilitar(ciudad.estado.puede_duelo(2) or paso=="segunda_vision");v.mirar_hacia(Vector3(46,0,18));v.zona.accion="Continuar la visión" if paso=="segunda_vision" else v.accion
+		var reconoce: bool=paso=="segunda_vision" and not ciudad.estado.origen.hitos.has("reconocimiento")
+		v.indicar_dialogo(&"reconocimiento" if reconoce else &"prueba" if ciudad.estado.puede_duelo(2) else &"")
 func comenzar() -> void:
 	if ocupado or not requiere_intervencion() or Interfaz.ocupada():return
 	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true
-	var etapa:=_etapa();_ultimo_intento=etapa;colocar_veterano()
+	var etapa:=_etapa()
+	_ultimo_intento=etapa
+	ciudad.duelos[2].atender_dialogo()
+	colocar_veterano()
 	if etapa in ["intro","aviso"] and ciudad.duelos.size()>=3 and ciudad.jugador.has_method("encarar"):ciudad.jugador.encarar(ciudad.duelos[2].global_position)
 	if etapa in ["intro","aviso"]:
 		if not await _dialogar(etapa):_liberar();return
@@ -72,6 +79,8 @@ func _dialogar(tipo: String) -> bool:
 		if not Guardado.guardar():
 			linea-=1
 			if not await _reintentar_dialogo():return false
+	if tipo=="intro" and is_instance_valid(ciudad.vida_del_distrito):
+		await ciudad.vida_del_distrito.elegir_motivacion()
 	var anterior:=linea;dialogo_actual="";linea=0
 	if tipo=="intro":_despidiendo=true
 	while not ciudad.confirmar_accion("veterano_"+tipo):

@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Bóveda en el juego principal y primera guía del Veterano revisada en la copia aislada.** La entrada usa la bóveda recibida en el acceso habitual desde `fa907f5`. La conversación inicial incluye la motivación y el Veterano empieza a guiar al salir de la posada. Kharzun reutiliza el globo de Salbruma y conserva como leídas las conversaciones iniciadas. Pasaron 283 comprobaciones y el arranque en la copia aislada, sin ventanas.
+
 **Acceso de la Cueva Prohibida corregido en la copia aislada.** La Bóveda recibida reemplaza la fachada provisional de Kharzun. Pasaron 106 controles de módulos y colisiones y 71 del prólogo, incluidos la advertencia y el viaje. [Montaje de los módulos](MODULOS_KHARZUN_RECIBIDOS.md).
 
 **Voces de Junco, Albor y el Bardo revisadas en la copia aislada.** Cada oficio tiene saludos y reacciones propios. Los tres testimonios de Albor tienen voces distintas y conservan el mismo objetivo. El Bardo usa francés breve y reconocible en Junco, el bosque y Praderas. La revelación de La Voz sigue ligada a aceptar su compañía. Pasaron 11 controles de conversación sin ventanas. Principal intacto.

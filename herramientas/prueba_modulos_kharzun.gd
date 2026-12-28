@@ -51,6 +51,13 @@ func correr() -> void:
 	for actor: Node3D in coliseo.get_node("Espectadores").get_children():
 		var golpe:=espacio.intersect_ray(PhysicsRayQueryParameters3D.create(actor.global_position+Vector3.UP*.12,actor.global_position-Vector3.UP*.12,1))
 		verificar(not golpe.is_empty() and absf(golpe.position.y-actor.global_position.y)<.04,"espectador apoyado "+str(actor.name))
+	var recorrido: Array[Vector3]=preload("res://mundo/kharzun/vida/ajustes.tres").ruta_veterano
+	for i in range(recorrido.size()-1):
+		var segmento:=recorrido[i+1]-recorrido[i]
+		for j in 9:
+			var centro:=recorrido[i]+segmento*j/8.0
+			verificar(libre(espacio,centro+Vector3.UP*1.31),"ruta directa del Veterano despejada "+str(centro))
+	verificar(recorrido[-1].distance_to(Vector3(-45,0,39))<2.5,"Veterano espera junto a la puerta de la forja")
 	var cueva: Node3D=preload("res://mundo/kharzun/cueva/recinto.gd").new();cueva.ajustes=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres");root.add_child(cueva);await cuadros()
 	verificar(cueva.get_meta("modulos_recibidos_instalados",false),"paredes y bóvedas de cueva instaladas")
 	var encuentro: Node=load("res://mundo/kharzun/cueva/encuentro_cueva.gd").new()
