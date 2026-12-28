@@ -11,8 +11,10 @@ extends Resource
 ## Primer plano desde delante del Desconocido, en el espacio local de su figura.
 @export var camara_dialogo_marcado := Vector3(.65,1.73,-2.45)
 @export var mira_dialogo_marcado := Vector3(0,1.48,0)
+## Punto de luz en el espacio local del modelo, alineado con el grabado del peto.
+@export var posicion_luz_marca_dialogo := Vector3(0,1.67,-.42)
 ## Intensidad de la luz breve que deja leer el signo bajo el peto.
-@export_range(.1,3.0,.05) var luz_marca_dialogo := 1.25
+@export_range(.1,3.0,.05) var luz_marca_dialogo := .9
 @export var retorno_ciudad := Vector3(30,.05,-50)
 @export var llegada := Vector3(-27,.05,14)
 @export var puesto_rival := Vector3(28,0,-3)

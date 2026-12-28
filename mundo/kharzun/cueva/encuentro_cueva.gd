@@ -95,10 +95,11 @@ func _encontrar(actor: Jugador) -> void:
 	var foco:=OmniLight3D.new()
 	foco.name="BrasaBajoElPeto"
 	foco.light_color=Color("f39f61")
-	foco.omni_range=1.05
+	foco.omni_range=.76
+	foco.light_specular=.24
 	foco.light_energy=0
 	figura.add_child(foco)
-	foco.position=Vector3(0,1.43,-.40)
+	foco.position=ajustes.posicion_luz_marca_dialogo
 	var lineas: Array=JSON.parse_string(FileAccess.get_file_as_string("res://mundo/kharzun/vida/dialogos_marcado.json"))
 	for i in lineas.size():
 		if i==2:
