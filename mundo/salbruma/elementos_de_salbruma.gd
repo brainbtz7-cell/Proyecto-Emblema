@@ -433,26 +433,11 @@ func _cartel_en(punto: Vector2, texto: String, giro: float) -> void:
 
 
 func _roca_en(punto: Vector2, tamano: Vector3, giro: float) -> void:
-	if Rect2(-42,7,82,31).has_point(punto) or punto.distance_to(TRAZADO.CAYO)<15:
-		var variante:=0 if tamano.y/maxf(tamano.x,tamano.z)>.65 else 1
-		var recibida:=preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(tamano,variante,tamano.y>1.2)
-		recibida.position=_suelo(punto);recibida.rotation.y=giro
-		add_child(recibida)
-		return
-	var roca := _soporte(_suelo(punto, tamano.y * 0.20), giro)
-	var forma := SphereMesh.new()
-	forma.radius = 0.5
-	forma.height = 1.0
-	forma.radial_segments = 6
-	forma.rings = 2
-	var malla := (preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate() as Node3D
-	roca.add_child(malla)
-	malla.scale = tamano/Vector3(2.2,.9,2.2)
-	malla.position.y = -tamano.y*.15
-	malla.rotation.z = .18
-	if tamano.y > 1.2:
-		var medidas := tamano * Vector3(0.67, 0.66, 0.67)
-		_colision(roca, Vector3.ZERO, medidas)
+	var variante := 0 if tamano.y / maxf(tamano.x, tamano.z) > .65 else 1
+	var roca := preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(tamano, variante, tamano.y > 1.2)
+	roca.position = _suelo(punto)
+	roca.rotation.y = giro
+	add_child(roca)
 
 
 func _plantar_juncos(centro: Vector2, radio: float, semilla: int) -> void:

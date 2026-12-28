@@ -83,7 +83,7 @@ func preparar() -> void:
 	interior.pasos_ribera = [Vector2(889.5,894.5),Vector2(903.5,908.5)]
 	for barrio in etapas:
 		for arbol: Node3D in barrio.get_node("Vegetacion").get_children():
-			if arbol.scene_file_path.ends_with("/ArbolCostero.glb"):
+			if arbol.is_in_group("palmeras_de_playa"):
 				interior.arboles_adicionales.append(Vector2(arbol.global_position.x,arbol.global_position.z))
 	add_child(interior)
 	if interior.necesita_recolocar(_jugador.global_position):_jugador.teletransportar(apoyo.global_position)

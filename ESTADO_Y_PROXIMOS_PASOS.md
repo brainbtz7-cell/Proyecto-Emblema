@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Vegetación y carga de Salbruma incorporadas al principal.** Siembra precalculada, palmeras de playa y reemplazo de césped y rocas costeras con las mallas recibidas. El arranque y el ingreso a Salbruma pasaron en el principal con perfil temporal. Partidas y accesos conservados. [Mediciones y colisiones](VEGETACION_COSTERA_SALBRUMA.md). Respaldo codex/respaldo-vegetacion-7b9f5f6.
+
 **Optimización de animaciones incorporada al principal:** habitantes remotos conservan su última pose y reanudan sus gestos al acercarnos. Misiones, física y geometría conservadas. **80 controles y arranque correctos en el principal**, tras 187 controles y comparación gráfica en aislada; partidas y accesos idénticos por SHA-256. Respaldo `codex/respaldo-animacion-8379106`. [Diagnóstico y medición](RENDIMIENTO_SALBRUMA.md). Costa recibida conservada. Sigue revisar la carga inicial únicamente en la copia aislada, sin reducir polígonos. Sin publicación remota.
 
 **Costa de Salbruma incorporada al juego principal:** dos puentes nuevos, bordes de piedra, tres dunas, arena continua y pastos recibidos. Mallas originales conservadas, sin reducir polígonos. **82 controles y arranque correctos en el principal**, tras 189 controles y revisión gráfica en la copia aislada. Partidas y accesos conservados por SHA-256; respaldo `codex/respaldo-costa-1d5dd16`. [Detalles y galería](COSTA_RECIBIDA_SALBRUMA.md). Mismo acceso «Proyecto Emblema - Jugar». Se continúa el diagnóstico de lentitud exclusivamente en la copia aislada. Sin publicación remota.

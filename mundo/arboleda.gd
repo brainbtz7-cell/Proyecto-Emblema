@@ -75,7 +75,7 @@ func repartir() -> void:
 	for hijo in get_children():
 		remove_child(hijo)
 		hijo.queue_free()
-	if terreno == null or arboles.is_empty():
+	if terreno == null or not _tiene_arboles():
 		return
 
 	var azar := RandomNumberGenerator.new()
@@ -100,6 +100,10 @@ func repartir() -> void:
 		if _sirve(lugar, manchones, azar, plantados):
 			plantados.append(lugar)
 			_plantar(lugar, azar)
+
+
+func _tiene_arboles() -> bool:
+	return not arboles.is_empty()
 
 
 func _repartir_si_listo() -> void:

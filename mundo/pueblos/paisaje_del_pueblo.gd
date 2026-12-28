@@ -3,10 +3,16 @@ extends RefCounted
 const BIBLIOTECA := "res://mundo/junco_muestra/modelos/"
 static func _prop(grupo: Node3D,nombre: String,p: Vector2,terreno: Terreno,escala: float,giro: float) -> void:
 	var altura := terreno.altura_en(p.x,p.y)
-	var modelo := (load(BIBLIOTECA+nombre+".glb") as PackedScene).instantiate() as Node3D
+	var modelo: Node3D
+	if nombre == "ArbolCostero":
+		modelo = preload("res://mundo/costa/palmeras_de_playa.gd").crear(roundi(giro * 5.0), escala, false)
+	elif nombre == "Roca":
+		modelo = preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(Vector3(2.2, .9, 2.2) * escala, roundi(giro * 5.0) % 2, false)
+	else:
+		modelo = (load(BIBLIOTECA+nombre+".glb") as PackedScene).instantiate() as Node3D
+		modelo.scale = Vector3.ONE * escala
 	grupo.add_child(modelo)
 	modelo.global_position = Vector3(p.x,altura-.03,p.y)
-	modelo.scale = Vector3.ONE*escala
 	modelo.rotation.y = giro
 static func _grupo(padre: Node3D,nombre: String) -> Node3D:
 	var grupo := Node3D.new()

@@ -22,10 +22,10 @@
 [ext_resource type="Script" path="res://fauna/manada.gd" id="15_manada"]
 [ext_resource type="PackedScene" path="res://fauna/uscita.tscn" id="16_uscita"]
 [ext_resource type="PackedScene" path="res://personajes/asaltante_klaimyr.tscn" id="17_asaltante"]
-[ext_resource type="Script" path="res://mundo/arboleda.gd" id="18_arboleda"]
-[ext_resource type="PackedScene" path="res://mundo/arbol.tscn" id="19_arbol"]
+[ext_resource type="Script" path="res://mundo/costa/arboleda_de_playa.gd" id="18_arboleda"]
 [ext_resource type="Script" path="res://interfaz/mapa_de_salbruma.gd" id="20_mapa"]
 [ext_resource type="Script" path="res://mundo/salbruma/pasto_de_salbruma.gd" id="21_pasto"]
+[ext_resource type="Resource" path="res://mundo/salbruma/pasto_preparado.res" id="pasto_preparado"]
 [ext_resource type="Resource" path="res://encargos/puerto_junco_jefe_defensas.tres" id="22_defensas"]
 [ext_resource type="Resource" path="res://encargos/puerto_junco_pescador_cuero.tres" id="23_cuero"]
 [ext_resource type="PackedScene" path="res://mundo/salbruma/defensa_de_junco.tscn" id="24_acopio"]
@@ -625,7 +625,6 @@ shape = SubResource("forma_fondo_gruta")
 position = Vector3(-3, 0, -40)
 script = ExtResource("18_arboleda")
 terreno = NodePath("../Terreno")
-arboles = Array[PackedScene]([ExtResource("19_arbol")])
 semilla = 22
 cantidad = 205
 separacion = 4.2
@@ -639,12 +638,14 @@ radio_libre = 12.5
 
 [node name="Pasto" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
 script = ExtResource("21_pasto")
+distribucion_preparada = ExtResource("pasto_preparado")
 terreno = NodePath("../Terreno")
 despejar_edificios = Array[NodePath]([NodePath("../DescansoJunco"), NodePath("../DescansoAlbor"), NodePath("../HerreriaJunco")])
 despejar_habitantes = Array[NodePath]([NodePath("../HerreroJunco"), NodePath("../MercaderAlbor")])
 despejar_recorridos = Array[NodePath]([NodePath("../SecretoBajios"), NodePath("../SecretoMarismas"), NodePath("../CofreMarismas"), NodePath("../CofreBajios")])
 
 region = Rect2(-180, -190, 305, 263)
+paso_de_siembra = 4.6
 [node name="InterfazDelMapa" type="CanvasLayer" parent="."]
 layer = 7
 

@@ -1,0 +1,487 @@
+{
+  "principal_optimizado": "7b9f5f6",
+  "respaldo": "codex/respaldo-animacion-8379106",
+  "alcance": "Carga directa de Salbruma sin ventanas, perfiles temporales; no equivale a primera carga gráfica ni a espera del menú con precarga.",
+  "etapas": {
+    "base": {
+      "lectura_recursos_ms": 10568.332,
+      "hasta_scene_changed_ms": 10556.587,
+      "construccion_y_diferidos_ms": 14573.147,
+      "total_ms": 25141.479,
+      "fauna": 35,
+      "nodos": 18274.0,
+      "memoria_estatica_mb": 2236.57403469086
+    },
+    "funciones_v2": {
+      "lectura_recursos_ms": 8854.262,
+      "hasta_scene_changed_ms": 9251.334,
+      "construccion_y_diferidos_ms": 12706.317,
+      "total_ms": 21560.579,
+      "fauna": 35,
+      "nodos": 18274.0,
+      "memoria_estatica_mb": 2236.47004795074
+    },
+    "dependencias": {
+      "lectura_recursos_ms": 8787.122,
+      "hasta_scene_changed_ms": 9066.547,
+      "construccion_y_diferidos_ms": 12573.376,
+      "total_ms": 21360.498,
+      "fauna": 35,
+      "nodos": 18274.0,
+      "memoria_estatica_mb": 2236.64181995392
+    }
+  },
+  "funciones": {
+    "mundo/salbruma/elementos_de_salbruma.gd::_construir": {
+      "cantidad": 1,
+      "ms_inclusivos": 1064.952,
+      "maximo_ms": 1064.952
+    },
+    "jugador/figura_portavoz_meshy.gd::_ready": {
+      "cantidad": 2,
+      "ms_inclusivos": 39.295,
+      "maximo_ms": 20.239
+    },
+    "mundo/salbruma/pasto_de_salbruma.gd::_repartir": {
+      "cantidad": 1,
+      "ms_inclusivos": 4762.856,
+      "maximo_ms": 4762.856
+    },
+    "personajes/figura_humanoide_meshy.gd::_ready": {
+      "cantidad": 2,
+      "ms_inclusivos": 1.635,
+      "maximo_ms": 0.901
+    },
+    "fauna/apoyo_patas_meshy.gd::_extremos": {
+      "cantidad": 6,
+      "ms_inclusivos": 129.353,
+      "maximo_ms": 27.975
+    },
+    "fauna/apoyo_patas_meshy.gd::preparar": {
+      "cantidad": 35,
+      "ms_inclusivos": 502.21500000000015,
+      "maximo_ms": 120.413
+    },
+    "fauna/figura_fauna_lote.gd::_ready": {
+      "cantidad": 25,
+      "ms_inclusivos": 368.83799999999997,
+      "maximo_ms": 121.416
+    },
+    "mundo/riscabruna/riscabruna.gd::_ready": {
+      "cantidad": 1,
+      "ms_inclusivos": 2065.692,
+      "maximo_ms": 2065.692
+    },
+    "mundo/junco/etapa_de_junco.gd::_ready": {
+      "cantidad": 3,
+      "ms_inclusivos": 125.80699999999999,
+      "maximo_ms": 64.972
+    },
+    "mundo/junco/junco.gd::_ready": {
+      "cantidad": 1,
+      "ms_inclusivos": 154.075,
+      "maximo_ms": 154.075
+    },
+    "mundo/albor/albor.gd::_ready": {
+      "cantidad": 1,
+      "ms_inclusivos": 158.484,
+      "maximo_ms": 158.484
+    },
+    "fauna/figura_fauna_meshy.gd::_ready": {
+      "cantidad": 10,
+      "ms_inclusivos": 251.275,
+      "maximo_ms": 86.96
+    },
+    "mundo/junco/junco.gd::preparar": {
+      "cantidad": 1,
+      "ms_inclusivos": 500.118,
+      "maximo_ms": 500.118
+    },
+    "mundo/albor/albor.gd::preparar": {
+      "cantidad": 1,
+      "ms_inclusivos": 1074.6,
+      "maximo_ms": 1074.6
+    },
+    "mundo/costa/recursos_costeros.gd::_ready": {
+      "cantidad": 1,
+      "ms_inclusivos": 132.71,
+      "maximo_ms": 132.71
+    },
+    "mundo/costa/acabado_costero.gd::preparar": {
+      "cantidad": 1,
+      "ms_inclusivos": 137.819,
+      "maximo_ms": 137.819
+    }
+  },
+  "dependencias_directas": [
+    {
+      "ms": 1739.025,
+      "ruta": "res://jugador/jugador.tscn"
+    },
+    {
+      "ms": 1729.496,
+      "ruta": "res://mundo/riscabruna/riscabruna.tscn"
+    },
+    {
+      "ms": 788.386,
+      "ruta": "res://fauna/escarion.tscn"
+    },
+    {
+      "ms": 766.97,
+      "ruta": "res://mundo/salbruma/salbruma.gd"
+    },
+    {
+      "ms": 604.029,
+      "ruta": "res://fauna/uscita.tscn"
+    },
+    {
+      "ms": 373.365,
+      "ruta": "res://mundo/albor/albor.tscn"
+    },
+    {
+      "ms": 364.462,
+      "ruta": "res://mundo/junco/junco.tscn"
+    },
+    {
+      "ms": 341.298,
+      "ruta": "res://mundo/salbruma/intriga_de_albor.gd"
+    },
+    {
+      "ms": 335.576,
+      "ruta": "res://mundo/costa/acabado_costero.gd"
+    },
+    {
+      "ms": 272.178,
+      "ruta": "res://personajes/asaltante_klaimyr.tscn"
+    },
+    {
+      "ms": 270.943,
+      "ruta": "res://mundo/salbruma/rama_klaimyr.gd"
+    },
+    {
+      "ms": 241.469,
+      "ruta": "res://fauna/krabchio.tscn"
+    },
+    {
+      "ms": 117.703,
+      "ruta": "res://interfaz/mapa_de_salbruma.gd"
+    },
+    {
+      "ms": 71.025,
+      "ruta": "res://mundo/salbruma/elementos_de_salbruma.gd"
+    },
+    {
+      "ms": 68.938,
+      "ruta": "res://personajes/oficios/mercader_costero.tscn"
+    },
+    {
+      "ms": 61.967,
+      "ruta": "res://mundo/salbruma/encuentro_de_junco.gd"
+    },
+    {
+      "ms": 60.366,
+      "ruta": "res://personajes/encuentro_bardo.tscn"
+    },
+    {
+      "ms": 54.728,
+      "ruta": "res://personajes/instructor_de_estilos.tscn"
+    },
+    {
+      "ms": 52.342,
+      "ruta": "res://mundo/secretos/cofre_marismas.tscn"
+    },
+    {
+      "ms": 51.596,
+      "ruta": "res://personajes/capitan_klaimyr.tscn"
+    },
+    {
+      "ms": 47.026,
+      "ruta": "res://mundo/secretos/arbusto_bajios.tscn"
+    },
+    {
+      "ms": 46.265,
+      "ruta": "res://personajes/habitante_de_riscabruna.gd"
+    },
+    {
+      "ms": 46.107,
+      "ruta": "res://mundo/salbruma/rescate_de_junco.gd"
+    },
+    {
+      "ms": 35.564,
+      "ruta": "res://mundo/secretos/roca_marismas.tscn"
+    },
+    {
+      "ms": 33.721,
+      "ruta": "res://mundo/salbruma/mision_de_la_voz.gd"
+    },
+    {
+      "ms": 26.559,
+      "ruta": "res://mundo/preparados/continente.res"
+    },
+    {
+      "ms": 23.343,
+      "ruta": "res://mundo/salbruma/pasto_de_salbruma.gd"
+    },
+    {
+      "ms": 22.756,
+      "ruta": "res://mundo/arena_especial.tscn"
+    },
+    {
+      "ms": 20.021,
+      "ruta": "res://mundo/salbruma/reconocimiento_de_junco.gd"
+    },
+    {
+      "ms": 18.802,
+      "ruta": "res://mundo/acceso_de_ciudad.gd"
+    },
+    {
+      "ms": 13.833,
+      "ruta": "res://mundo/arbol.tscn"
+    },
+    {
+      "ms": 13.121,
+      "ruta": "res://mundo/salbruma/fondo_de_la_gruta.gd"
+    },
+    {
+      "ms": 9.399,
+      "ruta": "res://mundo/arboleda.gd"
+    },
+    {
+      "ms": 9.222,
+      "ruta": "res://mundo/bloqueo_de_encargo.gd"
+    },
+    {
+      "ms": 9.124,
+      "ruta": "res://personajes/oficios/herrero_costero.tscn"
+    },
+    {
+      "ms": 8.056,
+      "ruta": "res://personajes/modelos/habitantes/animados/pescador.tscn"
+    },
+    {
+      "ms": 6.642,
+      "ruta": "res://encargos/puerto_junco_pescador_cuero.tres"
+    },
+    {
+      "ms": 3.672,
+      "ruta": "res://mundo/nubes.gd"
+    },
+    {
+      "ms": 2.582,
+      "ruta": "res://mundo/salbruma/defensa_de_junco.tscn"
+    },
+    {
+      "ms": 2.099,
+      "ruta": "res://mundo/poblado.gd"
+    },
+    {
+      "ms": 1.017,
+      "ruta": "res://mundo/secretos/cofre_bajios.tscn"
+    },
+    {
+      "ms": 0.98,
+      "ruta": "res://encargos/puerto_albor_gruta_olvidada.tres"
+    },
+    {
+      "ms": 0.953,
+      "ruta": "res://encargos/puerto_albor_caparazones.tres"
+    },
+    {
+      "ms": 0.951,
+      "ruta": "res://encargos/puerto_albor_arena.tres"
+    },
+    {
+      "ms": 0.899,
+      "ruta": "res://mundo/costa/suelo_definido.gdshader"
+    },
+    {
+      "ms": 0.504,
+      "ruta": "res://shaders/cielo.gdshader"
+    },
+    {
+      "ms": 0.01,
+      "ruta": "res://nucleo/interactuable.gd"
+    },
+    {
+      "ms": 0.009,
+      "ruta": "res://personajes/modelos/habitantes/animados/jefe_pesquero.tscn"
+    },
+    {
+      "ms": 0.008,
+      "ruta": "res://encargos/puerto_junco_jefe_defensas.tres"
+    },
+    {
+      "ms": 0.008,
+      "ruta": "res://mundo/agua_con_pisadas.gd"
+    },
+    {
+      "ms": 0.008,
+      "ruta": "res://mundo/edificios/taberna_costera.tscn"
+    },
+    {
+      "ms": 0.008,
+      "ruta": "res://encargos/cadenas/puerto_junco.tres"
+    },
+    {
+      "ms": 0.008,
+      "ruta": "res://mundo/edificios/yunque_costero.tscn"
+    },
+    {
+      "ms": 0.007,
+      "ruta": "res://mundo/salbruma/terreno_salbruma.gd"
+    },
+    {
+      "ms": 0.007,
+      "ruta": "res://personajes/aldeano.tscn"
+    },
+    {
+      "ms": 0.007,
+      "ruta": "res://encargos/la_voz_desenmascara_al_impostor.tres"
+    },
+    {
+      "ms": 0.007,
+      "ruta": "res://encargos/cadenas/puerto_albor.tres"
+    },
+    {
+      "ms": 0.006,
+      "ruta": "res://mundo/costa/agua_definida.gdshader"
+    },
+    {
+      "ms": 0.006,
+      "ruta": "res://fauna/manada.gd"
+    },
+    {
+      "ms": 0.006,
+      "ruta": "res://mundo/bote_de_viaje.gd"
+    },
+    {
+      "ms": 0.005,
+      "ruta": "res://personajes/modelos/habitantes/animados/tabernera.tscn"
+    },
+    {
+      "ms": 0.005,
+      "ruta": "res://personajes/modelos/habitantes/animados/mostaza.tscn"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://shaders/toon.gdshader"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://encargos/puerto_junco_pescador_lomos.tres"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://encargos/puerto_junco_guardia_asaltantes.tres"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://encargos/puerto_junco_guardia_emboscada.tres"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://encargos/puerto_junco_tablon_rescate.tres"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://personajes/modelos/habitantes/animados/anciano.tscn"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://personajes/modelos/habitantes/animados/salvia.tscn"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://personajes/modelos/habitantes/animados/civil_gris.tscn"
+    },
+    {
+      "ms": 0.004,
+      "ruta": "res://mundo/edificios/herreria_costera.gd"
+    },
+    {
+      "ms": 0.003,
+      "ruta": "res://nucleo/encargo.gd"
+    },
+    {
+      "ms": 0.003,
+      "ruta": "res://encargos/puerto_junco_ultima_marea.tres"
+    },
+    {
+      "ms": 0.003,
+      "ruta": "res://personajes/tablon_de_junco.tscn"
+    }
+  ],
+  "terrenos": {
+    "/root/Salbruma/Albor/SueloDeReferencia": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Albor/Terreno": {
+      "preparado": true,
+      "recurso_asignado": true
+    },
+    "/root/Salbruma/Junco/Terreno": {
+      "preparado": true,
+      "recurso_asignado": true
+    },
+    "/root/Salbruma/RamaKlaimyr/BastionCompacto/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/BocaDeMina/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/BordesClausurados/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/CamaraDelRemanente/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/CanterosYAnclajes/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/CargaYOficios/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/CierreDelActo/Ascenso/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/CierreDelActo/Cumbre/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/FrenteProfundo/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/GaleriasDeRescate/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/NidalHerido/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/TerrazasRotas/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Riscabruna/VetaHerida/Terreno": {
+      "preparado": false,
+      "recurso_asignado": false
+    },
+    "/root/Salbruma/Terreno": {
+      "preparado": true,
+      "recurso_asignado": true
+    }
+  },
+  "instrumentacion_retirada_por_sha256": true,
+  "poligonos_reducidos": false,
+  "ajustes_carga_implementados": false
+}

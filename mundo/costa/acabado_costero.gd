@@ -14,11 +14,6 @@ func preparar() -> void:
 	suelo.set_shader_parameter("textura_suelo",preload("res://mundo/junco_muestra/texturas/suelo_color.png"))
 	suelo.set_shader_parameter("normal_suelo",preload("res://mundo/junco_muestra/texturas/suelo_normal.png"))
 	suelo.set_shader_parameter("textura_roca",preload("res://mundo/junco_muestra/texturas/piedra_color.png"))
-	for arbol in mundo.get_node("Arboleda").get_children():
-		var modelo := arbol.get_node("Modelo") as Node3D
-		for hijo in modelo.get_children():hijo.queue_free()
-		var visual := (preload("res://mundo/junco_muestra/modelos/ArbolCostero.glb") as PackedScene).instantiate()
-		modelo.add_child(visual)
 	# Suaviza los materiales de puentes, carteles y oficios; no toca los personajes.
 	var materiales: Dictionary = {}
 	for malla: MeshInstance3D in mundo.get_node("Elementos").find_children("*","MeshInstance3D",true,false):

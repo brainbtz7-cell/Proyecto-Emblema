@@ -163,10 +163,16 @@ func _suelo() -> void:
 	add_child(visual)
 
 func _prop(nombre: String,p: Vector2,escala: float,giro: float,grupo: Node3D) -> void:
-	if not _modelos.has(nombre):_modelos[nombre] = load(FACHADA.BIBLIOTECA+nombre+".glb")
-	var modelo := (_modelos[nombre] as PackedScene).instantiate() as Node3D
+	var modelo: Node3D
+	if nombre == "ArbolCostero":
+		modelo = preload("res://mundo/costa/palmeras_de_playa.gd").crear(roundi(giro * 5.0), escala)
+	elif nombre == "Roca":
+		modelo = preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(Vector3(2.2, .9, 2.2) * escala, roundi(giro * 5.0) % 2, false)
+	else:
+		if not _modelos.has(nombre):_modelos[nombre] = load(FACHADA.BIBLIOTECA+nombre+".glb")
+		modelo = (_modelos[nombre] as PackedScene).instantiate() as Node3D
+		modelo.scale = Vector3.ONE * escala
 	modelo.position = distribuir(Vector3(p.x,_terreno.altura_en(p.x,p.y)-.02,p.y))
-	modelo.scale = Vector3.ONE*escala
 	modelo.rotation.y = giro
 	grupo.add_child(modelo)
 func _grupo(nombre: String) -> Node3D:
@@ -427,9 +433,7 @@ func _bordes_del_recinto() -> void:
 			var z: float=-173 if lado==-1 else -113
 			var alto: float=_terreno.altura_en(x,z)
 			if alto<.1:continue
-			var nodo: Node3D
-			if i%3==0:nodo=preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(Vector3(2.0,1.25,1.8),i%2,false)
-			else:nodo=(preload("res://mundo/junco_muestra/modelos/Roca.glb") as PackedScene).instantiate()
+			var nodo := preload("res://mundo/costa/catalogo_rocas_recibidas.gd").crear(Vector3(2.0,1.25,1.8),i%2,false)
 			nodo.position=distribuir(Vector3(x,alto-.08,z));nodo.scale=Vector3(1.0,1.1,.85);nodo.rotation.y=i*.73
 			borde.add_child(nodo)
 	var limite:=preload("res://mundo/albor/limite_del_sendero.gd").new()

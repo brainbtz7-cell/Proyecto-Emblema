@@ -5,15 +5,22 @@ extends Node3D
 @export var tamano:=Vector3(2.8,2.0,2.8)
 @export var solida:=true
 @export_range(0,.3,.01) var hundimiento:=.07
+static var _perfil: Resource
 func _ready() -> void:
-	preload("res://mundo/costa/perfil_rocas_recibidas.gd").registrar_texturas()
-	var perfil: Resource=load("res://mundo/costa/rocas_recibidas.tres")
+	if _perfil == null:
+		preload("res://mundo/costa/perfil_rocas_recibidas.gd").registrar_texturas()
+		_perfil = load("res://mundo/costa/rocas_recibidas.tres")
+	var perfil := _perfil
 	var caja: AABB=perfil.cajas[variante]
 	var factor:=tamano/caja.size
 	var visual:=perfil.modelos[variante].instantiate() as Node3D
 	visual.name="VisualCostero"
 	visual.scale=factor
 	visual.position=Vector3(-caja.get_center().x*factor.x,-caja.position.y*factor.y-hundimiento,-caja.get_center().z*factor.z)
+	for pieza: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+		pieza.visibility_range_end = 44.0 if solida else 32.0
+		pieza.visibility_range_end_margin = 5.0
+		pieza.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	add_child(visual)
 	add_to_group("rocas_costeras_recibidas")
 	if not solida:return
