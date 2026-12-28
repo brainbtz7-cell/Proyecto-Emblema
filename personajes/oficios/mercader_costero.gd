@@ -26,7 +26,7 @@ func _al_hablar(jugador: Jugador) -> void:
 	if not accesible(jugador) or Interfaz.ocupada():return
 	if habilitado():Interfaz.abrir_comercio(self,jugador)
 	else:
-		await Interfaz.dialogo.decir(nombre,"El puesto permanece cerrado. Volvé cuando se haya resuelto el conflicto de Puerto Albor.")
+		await Interfaz.dialogo.decir(nombre,"Disculpá que tenga todo guardado. Con lo que pasa en Albor no me animo a abrir el puesto. Cuando se aclare, pasá de nuevo y te atiendo con gusto.")
 		Interfaz.dialogo.cerrar()
 
 func a_diccionario() -> Dictionary:

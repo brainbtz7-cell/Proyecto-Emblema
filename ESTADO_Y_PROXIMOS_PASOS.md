@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Voces de Junco, Albor y el Bardo revisadas en la copia aislada.** Cada oficio tiene saludos y reacciones propios. Los tres testimonios de Albor tienen voces distintas y conservan el mismo objetivo. El Bardo usa francés breve y reconocible en Junco, el bosque y Praderas. La revelación de La Voz sigue ligada a aceptar su compañía. Pasaron 11 controles de conversación sin ventanas. Principal intacto.
+
 **Portada, Origen y Domador revisados en la copia aislada.** Brillo de portada ×1,10 y logo en primer plano. Nueva Partida abre Origen antes de Clase. Kharzun es el único prólogo jugable y muestra la descripción aprobada por el creador. La Voz guía a Junco tras la huida. El tablón distingue ofertas y entregas, con prioridad amarilla. A y D atacan y defienden; 1–4 activan las habilidades equipadas. El Whiskerwolf se rescata al acercarse, el Maestro ofrece nombrarlo y Rastreo pasa al ataque principal al completar la cacería del Uscita especial. Diálogos de los vecinos revisados. Pasaron 21 comprobaciones de recorrido y 32 del motor del Domador sin ventanas. Principal sin cambios.
 
 **Vegetación y siembra de Salbruma, en revisión aislada.** Se guarda la distribución precalculada desde el primer ingreso. La primera comparación conservó exactamente las 161.821 matas del arte anterior. Después se sustituyeron césped, rocas y arboleda costera con los modelos recibidos sin reducir polígonos. Se comprobaron los troncos, los puestos de NPC y los accesos. [Resultados y alcance](VEGETACION_COSTERA_SALBRUMA.md). Principal sin cambios.

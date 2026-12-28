@@ -11,8 +11,9 @@ enum Momento { JUNCO, SALUDANDO, SALIENDO, DESVANECIENDO, BOSQUE, DEFINITIVO, ES
 @export var rapidez_salida := 2.2
 ## Si una colisión interrumpe su salida, se despide visualmente sin quedar atrapado.
 @export var tiempo_maximo_salida := 12.0
-@export_multiline var saludo := "¡Buenas, viajero! Te dejo en buenas manos. Quizá volvamos a cruzarnos en el camino."
-@export_multiline var charla_bosque := "Un descanso y una canción hacen más corto el camino. Seguí, que ya volveremos a encontrarnos."
+@export_multiline var saludo := "Bonjour, viajero. Te dejo con el pescador: conoce esta costa tan bien que hasta las gaviotas le preguntan por dónde volver. Yo voy a ver si encuentro un camino que todavía no me conozca. ¡Au revoir!"
+@export_multiline var charla_bosque := "Voilà. Una canción para pies cansados. No se la dediqué al árbol, pero se quedó hasta el final. Sentate un rato, si querés. El camino sabe esperar."
+@export_multiline var charla_bosque_al_volver := "Ah, volviste. El árbol sigue acá, por si venías a pedirle otra canción. Yo también, pero a mí se me puede interrumpir. À bientôt, viajero."
 var saludo_junco := false
 var saludo_bosque := false
 var momento := Momento.JUNCO
@@ -222,9 +223,10 @@ func _retirarse() -> void:
 func conversar() -> void:
 	if momento != Momento.BOSQUE or _charlando or Interfaz.ocupada():return
 	_charlando = true
+	var texto := charla_bosque_al_volver if saludo_bosque else charla_bosque
 	saludo_bosque = true
 	Guardado.solicitar_guardado()
-	await Interfaz.dialogo.decir(_bardo.nombre,charla_bosque)
+	await Interfaz.dialogo.decir(_bardo.nombre, texto)
 	Interfaz.dialogo.cerrar()
 	_charlando = false
 
