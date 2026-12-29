@@ -5,6 +5,12 @@ const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 const ROCAS := preload("res://mundo/costa/catalogo_rocas_recibidas.gd")
 const MODULOS := preload("res://mundo/riscabruna/modulos_canteras.gd")
+# Las bancadas se abren en el centro, donde el derrumbe cortó el frente.
+const CORTES_DE_TERRAZA := [
+	[Vector2(-11.8, 4.8), Vector2(-7.55, 4.5), Vector2(-3.7, 3.6), Vector2(3.8, 3.8)],
+	[Vector2(-10.8, 5.0), Vector2(-6.45, 4.2), Vector2(3.7, 4.0)],
+	[Vector2(-9.5, 5.8), Vector2(-4.8, 4.0), Vector2(2.9, 4.6)],
+]
 const NOMBRES := ["Bordes clausurados", "Terrazas activas y rotas", "Frente profundo"]
 @export_range(0, 2) var tramo := 0
 ## Dos ejemplares por etapa, con el sistema de reaparición propio de la fauna.
@@ -69,12 +75,25 @@ func _marcar_borde_cedido(taller: MallasDeEntorno, m: Dictionary) -> void:
 			taller.viga(comba, cima, .055, m.crema)
 
 func _formar_terrazas(taller: MallasDeEntorno, m: Dictionary) -> void:
-	for nivel in 3:
-		var z := 10.0 + nivel * 2.1
-		_colocar_roca(Vector2(-1.9 + nivel, z), Vector3(20.0 - nivel * 3, 1.0 + nivel * .68, 3.5), 1, -.035 * nivel, .22, true)
-	for i in 4:
-		var p := Vector3(5.3 + i * 1.05, 1.27 + i * .19, 7.7 + i * .34)
-		taller.bloque(p, Vector3(1.2, .16, 1.05), m.madera, Vector3(0, .10 * i, .05 * i))
+	var bancadas := Node3D.new()
+	bancadas.name = "BancadasDeExtraccion"
+	add_child(bancadas)
+	for nivel in CORTES_DE_TERRAZA.size():
+		for corte: Vector2 in CORTES_DE_TERRAZA[nivel]:
+			var z := 9.7 + nivel * 1.82 + .17 * cos(corte.x)
+			var frente := to_global(Vector3(corte.x, 0, z - 1.05))
+			var y := _suelo.altura_en(frente.x, frente.z) - global_position.y - .30
+			var alto := 1.42 + nivel * .62 + .14 * sin(corte.x)
+			var posicion := Vector3(corte.x, y, z)
+			var medidas := Vector3(corte.y, alto, 2.28 + nivel * .16)
+			MODULOS.instalar_bancada(bancadas, posicion, medidas, PI + .075 * sin(corte.x + nivel))
+
+	# Restos apoyados de la escalera de servicio junto al corte.
+	taller.viga(Vector3(4.0, 1.3, 7.65), Vector3(4.75, 1.65, 8.8), .17, m.oscura)
+	taller.viga(Vector3(5.12, 1.3, 7.35), Vector3(5.5, 1.6, 8.53), .17, m.oscura)
+	for i in 3:
+		var p := Vector3(4.56 + i * .20, 1.39 + i * .095, 7.66 + i * .43)
+		taller.bloque(p, Vector3(1.28, .12, .35), m.madera, Vector3(-.15, -.16 + i * .04, 0))
 
 func _apuntalar_frente(taller: MallasDeEntorno, m: Dictionary) -> void:
 	for x in [-19.0, -13.0, -7.0]:

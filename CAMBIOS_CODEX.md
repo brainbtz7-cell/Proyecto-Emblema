@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Terrazas de extracción corregidas en la copia aislada.** Las tres bancadas usan frentes cortos de la pared estratificada, asentados al suelo y separados por el corte del derrumbe. Se reemplazan las rocas costeras estiradas y se apoyan los restos de la escalera. 114 comprobaciones aprobadas sin ventanas.
+
 **Suelo, paredes y bóvedas de Meshy en las Canteras de la copia aislada.** Tres modelos remallados por 15 créditos, con 2.400, 3.800 y 5.000 triángulos. Tierra PBR gratuita de ambientCG distribuida por Meshy y placas poco profundas de grava. Se mantuvieron la colisión del recorrido, los derrumbes, los enlaces y la fauna. 100 comprobaciones sin ventanas, con al menos 5,20 m libres bajo la bóveda en los puntos medidos. [Procedencia y mediciones](mundo/riscabruna/modulos_cantera/procedencia.json). Revisión gráfica y traslado al juego principal pendientes.
 
 **Cierre de la Tableta y Canteras Escalonadas en copia aislada.** Cinco viñetas con variante según el desenlace de Serrabeak, avisos de carga y piedad, y líneas del guía durante las tres pasarelas. Canteras retoma las rocas locales y diferencia sus tres frentes. Pasaron 56 comprobaciones sin ventanas. Revisión de cámara y traslado al juego principal pendientes. [Guía y alcance](CIERRE_TABLETA_Y_CANTERAS.md).

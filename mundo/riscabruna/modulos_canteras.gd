@@ -48,6 +48,11 @@ static func instalar(sector: Node3D, terreno: Terreno, tramo: int) -> void:
 		PIEZAS.colision(piezas, "CascoDeLaBoveda", Vector3(x, alto * .70 + .83, 0),
 			Vector3(9.7, 1.1, 10.8))
 
+static func instalar_bancada(padre: Node3D, posicion: Vector3, medidas: Vector3, giro: float) -> void:
+	_colocar(padre, PARED, "FrenteEstratificado", posicion, medidas, giro, 60.0)
+	var centro := posicion + Vector3(0, medidas.y * .43, .22)
+	PIEZAS.colision(padre, "CuerpoDeBancada", centro, medidas * Vector3(.89, .86, .79), Vector3(0, giro, 0))
+
 static func _colocar(padre: Node3D, plantilla: PackedScene, nombre: String, centro: Vector3, medidas: Vector3, giro: float, alcance: float) -> void:
 	var modelo := plantilla.instantiate() as Node3D
 	modelo.name = nombre + str(padre.get_child_count())
