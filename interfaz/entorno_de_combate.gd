@@ -68,7 +68,7 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 		elif nodo is OmniLight3D and nodo.is_in_group("luz_local_de_cantera") and nodo.is_visible_in_tree():
 			var alcance_de_luz: float = nodo.omni_range + 6.0
 			if nodo.global_position.distance_squared_to(origen) <= alcance_de_luz * alcance_de_luz:
-				var luz := nodo.duplicate(0) as OmniLight3D
+				var luz := nodo.duplicate(Node.DUPLICATE_SCRIPTS) as OmniLight3D
 				luz.transform = nodo.global_transform
 				add_child(luz)
 		elif nodo is MeshInstance3D or nodo is MultiMeshInstance3D:
@@ -88,6 +88,8 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 				malla.mesh = nodo.mesh
 				if malla.mesh == null:
 					continue
+				if nodo.is_in_group("llama_de_antorcha"):
+					malla.set_instance_shader_parameter(&"fase_de_llama", nodo.get_instance_shader_parameter(&"fase_de_llama"))
 				for superficie in malla.mesh.get_surface_count():
 					malla.set_surface_override_material(superficie, nodo.get_surface_override_material(superficie))
 				copia = malla

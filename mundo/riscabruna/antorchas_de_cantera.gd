@@ -1,6 +1,7 @@
 extends RefCounted
 ## Las sujeciones se miden contra las formas de la bóveda y los frentes de roca.
 const MODELO := preload("res://mundo/riscabruna/modulos_cantera/antorcha_de_pared.scn")
+const LUZ := preload("res://mundo/riscabruna/luz_de_antorcha.gd")
 const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const POSICIONES := [
 	[
@@ -50,7 +51,9 @@ static func instalar(sector: Node3D, tramo: int) -> void:
 	hierro.albedo_color = Color("514238")
 	hierro.roughness = .77
 	hierro.metallic = .34
-	for anclaje: Vector3 in POSICIONES[tramo]:
+	for i: int in POSICIONES[tramo].size():
+		var anclaje: Vector3 = POSICIONES[tramo][i]
+		var fase: float = i * 1.71 + tramo * 2.41
 		var hacia_el_paso := Vector3(0, 0, -signf(anclaje.z))
 		var vuelo := .57 if anclaje.y > 4.0 else .40
 		var antorcha := MODELO.instantiate() as Node3D
@@ -64,6 +67,8 @@ static func instalar(sector: Node3D, tramo: int) -> void:
 		malla.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		malla.lod_bias = .65
 		malla.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		malla.add_to_group("llama_de_antorcha")
+		malla.set_instance_shader_parameter(&"fase_de_llama", fase)
 
 		var centro_de_placa := anclaje - hacia_el_paso * .05 - Vector3.UP * .15
 		var asiento := centro_de_placa + hacia_el_paso * (vuelo + .02) - Vector3.UP * .06
@@ -72,11 +77,12 @@ static func instalar(sector: Node3D, tramo: int) -> void:
 		taller.viga(centro_de_placa - Vector3.UP * .12, asiento, .064, hierro)
 		taller.bloque(asiento, Vector3(.155, .105, .155), hierro)
 
-		var luz := OmniLight3D.new()
+		var luz := LUZ.new()
 		luz.name = "LuzDeAntorcha"
 		luz.position = antorcha.position + Vector3.UP * .82 + hacia_el_paso * .16
 		luz.light_color = Color("ffc388")
-		luz.light_energy = 2.1
+		luz.fase = fase
+		luz.origen_de_brasas = antorcha.position - luz.position + Vector3.UP * .945
 		luz.light_specular = .38
 		luz.omni_range = 19.5
 		luz.omni_attenuation = 1.5

@@ -6,10 +6,19 @@ uniform sampler2D rugosidad : filter_linear_mipmap_anisotropic;
 uniform sampler2D metal : filter_linear_mipmap_anisotropic;
 uniform float inicio_llama = 0.99;
 uniform float emision_llama = 1.25;
+instance uniform float fase_de_llama = 0.0;
 varying float altura;
 
 void vertex() {
 	altura = VERTEX.y;
+	float t = TIME + fase_de_llama;
+	float punta = smoothstep(1.07, 1.90, altura);
+	vec3 deriva = vec3(
+		sin(t * 3.82) * .087 + sin(t * 7.13 + .54) * .035,
+		sin(t * 5.76 + .91) * .036 + sin(t * 8.13) * .019,
+		sin(t * 4.41 + 1.38) * .069 + sin(t * 6.91 + .28) * .038
+	);
+	VERTEX += deriva * punta;
 }
 
 void fragment() {
