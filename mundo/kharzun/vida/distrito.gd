@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	if ciudad.jugador.global_position.distance_to(v.global_position)>ajustes.distancia_de_espera:v.velocidad_narrativa=Vector3.ZERO;return
 	var destino: Vector3=ajustes.ruta_veterano[tramo]
 	var previo:=v.position
-	v.mirar_hacia(destino)
+	v.mirar_hacia(destino,true)
 	v.position=v.position.move_toward(destino,ajustes.velocidad_veterano*delta)
 	v.velocidad_narrativa=(v.position-previo)/maxf(.001,delta)
 	if v.position.distance_to(destino)<.03:
@@ -98,7 +98,7 @@ func _iniciar(interlocutor: Node3D=null) -> bool:
 	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true
 	if is_instance_valid(interlocutor):
 		ciudad.jugador.encarar(interlocutor.global_position)
-		if interlocutor.has_method("mirar_hacia"):interlocutor.mirar_hacia(ciudad.jugador.global_position)
+		if interlocutor.has_method("mirar_hacia"):interlocutor.mirar_hacia(ciudad.jugador.global_position,true)
 		if interlocutor.has_method("atender_dialogo") and interlocutor.atender_dialogo():Guardado.guardar()
 	return true
 func _fin() -> void:
@@ -114,6 +114,8 @@ func elegir_motivacion() -> void:
 
 func _conversar_veterano() -> void:
 	if not _iniciar(ciudad.duelos[2]):return
+	var rumbo: Vector3=ajustes.ruta_veterano[tramo] if tramo<ajustes.ruta_veterano.size() else Vector3(-45,0,39)
+	ciudad.duelos[2].indicar_camino(ciudad.to_global(rumbo))
 	await _decir("Veterano de Guerra","El forjador nos espera." if tramo<ajustes.ruta_veterano.size() else "Aquí es. Entra y habla con el forjador.")
 	_fin()
 func _vecino(_actor: Jugador) -> void:

@@ -16,6 +16,12 @@ var _conversando:=false
 var _retroceso:=0.0
 var _guardia:=0.0
 var _reaccion_recibida: Tween
+var _pieza_de_trabajo: Marker3D
+var _trabajando := false
+var _peso_trabajo := 0.0
+var _peso_atencion := 0.0
+var _destino_indicado := Vector3.ZERO
+var _tiempo_indicacion := 1.35
 
 func _ready() -> void:
 	super._ready()
@@ -64,12 +70,70 @@ func preparar_golpe(carga: float,contacto: float,regreso: float,_fuerza: float) 
 
 func _process(delta: float) -> void:
 	super._process(delta)
-	if esqueleto==null or not _puede_animarse():return
+	if esqueleto==null or not _puede_animarse() or not _animacion_en_alcance(delta):return
+	_animar_gestos_cotidianos(delta)
 	if absf(_retroceso)>.001:_girar("Torax",Vector3.RIGHT,_retroceso*.12)
 	if _guardia>.001:
 		_girar("BrazoDerecho",Vector3.RIGHT,-_guardia*.08)
 		_girar("BrazoIzquierdo",Vector3.RIGHT,-_guardia*.08)
 	_ajustar_hoja_del_duelo()
+
+func animar_trabajo(pieza: Marker3D,activo: bool) -> void:
+	_pieza_de_trabajo=pieza
+	_trabajando=activo
+
+func indicar_camino(destino: Vector3) -> void:
+	_destino_indicado=destino
+	_tiempo_indicacion=0.0
+
+func _animar_gestos_cotidianos(delta: float) -> void:
+	var en_reposo := _rapidez<.12 and _rapidez_objetivo<.12 and _clip_accion.is_empty() and not _derrotado and _guardia<.001
+	var trabaja := en_reposo and _trabajando and is_instance_valid(_pieza_de_trabajo)
+	_peso_trabajo=move_toward(_peso_trabajo,1.0 if trabaja else 0.0,delta*3.6)
+	_peso_atencion=move_toward(_peso_atencion,1.0 if en_reposo and _conversando else 0.0,delta*4.0)
+	if not en_reposo or not _conversando:_tiempo_indicacion=1.35
+	if not en_reposo:return
+	if _peso_trabajo>.001 and is_instance_valid(_pieza_de_trabajo):
+		var vaiven := sin(_tiempo*2.1)+.35*sin(_tiempo*3.7)
+		_girar("Torax",Vector3.RIGHT,-.095*_peso_trabajo)
+		_girar("Cabeza",Vector3.RIGHT,-(.21+.024*vaiven)*_peso_trabajo)
+		var pieza := _pieza_de_trabajo.global_position
+		var lateral := (_posicion_hueso("BrazoDerecho")-_posicion_hueso("BrazoIzquierdo")).normalized()
+		var sobre_mesa := Vector3.UP*(.045+.018*vaiven)
+		_alcanzar_con_mano("Derecho",pieza+lateral*(.12+.032*vaiven)+sobre_mesa,_peso_trabajo)
+		_alcanzar_con_mano("Izquierdo",pieza-lateral*.13+Vector3.UP*.08,_peso_trabajo*.96)
+	if _pieza_de_trabajo!=null and _peso_atencion>.001:
+		# El forjador acompaña una explicación breve con el antebrazo, sin ocupar toda la charla.
+		_girar("Cabeza",Vector3.RIGHT,.065*_peso_atencion)
+		_girar("AntebrazoDerecho",Vector3.RIGHT,(.12+.065*sin(_tiempo*2.4))*_peso_atencion)
+	if _tiempo_indicacion>=1.35:return
+	_tiempo_indicacion=minf(1.35,_tiempo_indicacion+delta)
+	var fuerza := smoothstep(0.0,.38,_tiempo_indicacion)*(1.0-smoothstep(.74,1.35,_tiempo_indicacion))
+	var local := to_local(_destino_indicado)
+	var rumbo := Vector3(local.x,0.0,minf(-.35,local.z)).normalized()
+	var derecha := _posicion_hueso("BrazoDerecho")-_posicion_hueso("BrazoIzquierdo")
+	var lado := "Derecho" if derecha.dot(global_basis*rumbo)>=0.0 else "Izquierdo"
+	var hombro := _posicion_hueso("Brazo"+lado)
+	var objetivo := hombro+global_basis.orthonormalized()*rumbo*.62-Vector3.UP*.14
+	_alcanzar_con_mano(lado,objetivo,fuerza*.94)
+	_girar("Cabeza",Vector3.UP,clampf(atan2(-rumbo.x,-rumbo.z),-.25,.25)*fuerza)
+
+func _posicion_hueso(nombre: String) -> Vector3:
+	return esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos[nombre]).origin)
+
+func _alcanzar_con_mano(lado: String,objetivo: Vector3,peso: float) -> void:
+	var brazo: int=_huesos["Brazo"+lado]
+	var antebrazo: int=_huesos["Antebrazo"+lado]
+	var mano: int=_huesos["Mano"+lado]
+	var hombro := esqueleto.get_bone_pose_rotation(brazo)
+	var codo := esqueleto.get_bone_pose_rotation(antebrazo)
+	var muneca := esqueleto.get_bone_pose_rotation(mano)
+	var opuesto := "Izquierdo" if lado=="Derecho" else "Derecho"
+	var exterior := (_posicion_hueso("Brazo"+lado)-_posicion_hueso("Brazo"+opuesto)).normalized()
+	IKDeDosHuesos.resolver(esqueleto,_reposos,brazo,antebrazo,mano,objetivo,Vector3.DOWN+exterior*.6)
+	esqueleto.set_bone_pose_rotation(brazo,hombro.slerp(esqueleto.get_bone_pose_rotation(brazo),peso))
+	esqueleto.set_bone_pose_rotation(antebrazo,codo.slerp(esqueleto.get_bone_pose_rotation(antebrazo),peso))
+	esqueleto.set_bone_pose_rotation(mano,muneca)
 
 func _ajustar_hoja_del_duelo() -> void:
 	if _mano_del_duelo<0 or _longitud_hoja<.01:return
@@ -95,9 +159,11 @@ func recibir_impacto(dano: int,defendido: bool) -> void:
 	_reaccion_recibida=create_tween();_reaccion_recibida.tween_property(self,"_retroceso",0.0,.3)
 func restaurar_pose() -> void:
 	if _reaccion_recibida!=null and _reaccion_recibida.is_valid():_reaccion_recibida.kill()
+	_tiempo_indicacion=1.35;_peso_trabajo=0.0;_peso_atencion=0.0
 	_retroceso=0;_guardia=0;super.restaurar_pose()
 
 func animar_conversacion(activa: bool) -> void:_conversando=activa
 func _elegir_clip() -> StringName:
+	if _tiempo_indicacion<1.35 and _rapidez_objetivo<.12:return clip_reposo
 	if _conversando and _rapidez<.08 and not clip_conversacion.is_empty() and animador!=null and animador.has_animation(clip_conversacion):return clip_conversacion
 	return super._elegir_clip()

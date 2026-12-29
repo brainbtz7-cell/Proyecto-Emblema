@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Gestos del prólogo de Kharzun.** Se pulen la orientación del Veterano, su indicación hacia la salida y la caminata de guía. El Forjador trabaja sobre una pieza decorativa durante su reposo y escucha antes de reanudar la animación. El Portavoz reacciona a sus interlocutores. Se preservan los hitos y los límites de animación de las figuras distantes. Los focos submarinos usan los puntos urbanos aunque falten raíces junto a la cueva.
+
 **Canteras, Serrabeak y segunda subida.** El cerco y la transición a la meseta dependen del mismo permiso de acceso y conservan su estado al refrescar los encargos. Tras cerrar la Tableta, las tres pasarelas permanecen abiertas en la partida y dejan volver sin guía. Las pruebas usan transiciones y movimiento reales, y la resolución letal inflige todo el daño de la pelea con acciones de combate.
 
 **Tablón, ritmo de viñetas y paisaje de Bajíos/Junco.** E acepta y entrega en el tablón y deja el siguiente anuncio accionable seleccionado. Los cómics permiten avanzar sin esperar al fundido de cada viñeta. La segunda visión termina con la salvación y se muestra una sola figura del animal durante el rescate. Se suman palmeras en Bajíos y se despeja la franja decorativa sur de Junco.

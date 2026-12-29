@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Gestos cotidianos de Kharzun revisados en la copia aislada.** El Veterano gira hacia el Portavoz y señala la salida al hablar de la Forja. El Forjador alterna entre examinar la pieza, atender al jugador y retomar el trabajo. El Portavoz asiente al escuchar y cambia de apoyo en reposo. Se restauran los diez focos de burbujas junto a las raíces urbanas tras despejar las algas de la cueva. Pasaron 25 comprobaciones gráficas y 145 de regresión con perfiles temporales.
+
 **Tramo de Canteras a la Tableta revisado en la copia aislada.** El fundido y el cerco de la meseta comparten el requisito de las tres pasarelas. El cierre repone cualquier pasarela ausente en un guardado anterior. Pasaron 126 comprobaciones en Godot sin ventana y con perfiles temporales. Las pruebas recorren las transiciones desde Canteras al Nidal y cubren la piedad en la cuarta inmovilización, la victoria letal desde vida completa, la Tableta, el regreso a Riscabruna y la segunda subida a pie con el jefe en su puesto. La resolución letal usa un Especialista de nivel 3 con dados controlados. El juego principal permanece en `7482c43`.
 
 **Ajustes de lectura, rescate y tablón.** La segunda visión tiene cinco viñetas y termina con la salvación. Avance manual inmediato, atajo E y selección consecutiva del tablón. Se retira la copia del animal de exploración del decorado de combate. Se refuerza la arboleda de Bajíos y se retiran rocas y matorrales de la franja decorativa sur de Junco, con el límite del pueblo conservado.

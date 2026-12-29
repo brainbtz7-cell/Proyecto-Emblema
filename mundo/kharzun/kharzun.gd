@@ -55,8 +55,15 @@ func _ready() -> void:
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
 	jugador.nivel_de_prueba=1
 	jugador.name="Jugador";jugador.position=ajustes.aparicion_habitacion;jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
-	forjador=_puesto("Forjador",Vector3(2.8,-100,-3.8),"Hablar con el forjador")
-	forjador.zona.position.z=1.8;forjador.usado.connect(_hablar_forjador)
+	forjador=_puesto("Forjador",Vector3(2.43,-100,-3.68),"Hablar con el forjador")
+	# La zona de conversación conserva su emplazamiento frente al banco.
+	forjador.zona.position=Vector3(.37,0,1.68);forjador.usado.connect(_hablar_forjador)
+	var banco: Node3D=interior.get_node("BancoDeForja")
+	CONSTRUCCION.bloque(banco,"PiezaEnRevision",Vector3(1.69,.68,-.52),Vector3(.30,.06,.14),CONSTRUCCION.material(Color("7d776c")),false)
+	var apoyo:=Marker3D.new()
+	apoyo.name="PiezaDelForjador";apoyo.position=Vector3(1.69,.73,-.52);banco.add_child(apoyo)
+	forjador.punto_de_trabajo=apoyo
+	forjador.mirar_hacia(apoyo.global_position)
 	for i in 3:
 		var p: Vector3=[Vector3(-4,0,13),Vector3(13,0,13),Vector3(64,0,18)][i]
 		var puesto:=_puesto(["Primer aspirante","Segundo aspirante","Veterano del coliseo"][i],p,"Iniciar prueba")
@@ -161,6 +168,9 @@ func _process(delta: float) -> void:
 	_sedimento.emitting=not seco and not dentro_habitacion and not dentro_cueva
 	_sedimento.position=jugador.position+Vector3.UP*4
 	_hud.visible=not Interfaz.ocupada()
+	var interlocutor := Interfaz.dialogo._nombre.text if Interfaz.dialogo.abierto else ""
+	if jugador.modelo.has_method("gesto_de_escucha"):
+		jugador.modelo.gesto_de_escucha(not combatiendo and interlocutor in ["Veterano de Guerra","Forjador"])
 	# El objetivo del origen acompaña la brújula local; no muestra encargos de Salbruma.
 	Interfaz.get_node("Seguimiento").hide()
 

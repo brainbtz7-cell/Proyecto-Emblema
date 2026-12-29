@@ -46,6 +46,15 @@ var _estado_locomocion := "reposo"
 var _ritmo_locomocion := 1.0
 var _reloj_locomocion := false
 var _mezcla_locomocion_restante := 0.0
+var _escucha_kharzun := false
+var _peso_escucha := 0.0
+var _tiempo_escucha := 0.0
+var _reposo_kharzun := false
+
+func gesto_de_escucha(activo: bool) -> void:
+	_reposo_kharzun=true
+	if activo and not _escucha_kharzun:_tiempo_escucha=0
+	_escucha_kharzun=activo
 
 func _crear_equipo_visible() -> EquipoVisiblePortavoz:
 	return preload("res://jugador/equipo_visible_meshy.gd").new()
@@ -243,8 +252,17 @@ func _process(delta: float) -> void:
 		elif _guardia_equipo and _arma_actual()!=null and _poses_equipo.preparada.has(_arma_actual().id):_reproducir(_poses_equipo.nombre(_arma_actual().id,true),1.0)
 		else:_reproducir(perfil.reposo,1.0)
 	animador.advance(delta*_velocidad_clip)
+	var escucha := _escucha_kharzun and _en_suelo and not nadando and _rapidez_visual<perfil.umbral_de_marcha and _clip_forzado.is_empty() and _arma_actual()==null
+	_peso_escucha=move_toward(_peso_escucha,1.0 if escucha else 0.0,delta*4.2)
+	if escucha:_tiempo_escucha+=delta
 	if _en_suelo and not nadando and _rapidez_visual<perfil.umbral_de_marcha and not _salto_del_clip and _clip_forzado.is_empty():
-		_rotar("Columna",Vector3.FORWARD,perfil.balanceo_reposo*sin(_tiempo*TAU/maxf(.3,perfil.periodo_respiracion)))
+		var peso := perfil.balanceo_reposo*sin(_tiempo*TAU/maxf(.3,perfil.periodo_respiracion))
+		if _reposo_kharzun and _arma_actual()==null:
+			peso+=.026*sin(_tiempo*.92)+.012*_peso_escucha
+		_rotar("Columna",Vector3.FORWARD,peso)
+		if _peso_escucha>.001 and _arma_actual()==null:
+			var asentir := smoothstep(.15,.48,_tiempo_escucha)*(1.0-smoothstep(.56,1.04,_tiempo_escucha))
+			_rotar("Cabeza",Vector3.RIGHT,-(.09*asentir+.018)*_peso_escucha)
 	if _brazos_del_clip:
 		_capturar_mano_del_clip()
 		if _corte_hacha_en_curso:_actualizar_rumbo_hacha((esqueleto.global_basis*_mano_del_clip.basis.x).normalized(),delta)

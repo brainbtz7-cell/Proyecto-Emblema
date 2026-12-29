@@ -18,7 +18,8 @@
     },
     {
       "habla": "veterano",
-      "texto": "Tendrás tiempo para pensar en ello. Ahora te esperan en la forja."
+      "texto": "Tendrás tiempo para pensar en ello. Ahora te esperan en la forja.",
+      "gesto": "indicar_salida"
     },
     {
       "habla": "protagonista",
