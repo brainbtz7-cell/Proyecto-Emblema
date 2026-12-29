@@ -35,10 +35,7 @@ func _process(delta: float) -> void:
 	pagina.avanzar_tiempo(delta)
 	if pagina.mostradas == 0 and _tiempo >= .7:
 		pagina.revelar(0)
-	var puede_leer: bool = pagina.terminada_aparicion() and (not pagina.todas_aparecieron() or pagina.opacidad_borde() >= .99)
-	if puede_leer and pagina.avanzar.disabled:
-		pagina.avanzar.disabled = false
-		pagina.avanzar.grab_focus()
+		pagina.habilitar_avance()
 
 func _unhandled_input(evento: InputEvent) -> void:
 	if evento.is_action_pressed(&"interactuar") and not evento.is_echo():
@@ -48,9 +45,10 @@ func _unhandled_input(evento: InputEvent) -> void:
 func _avanzar() -> void:
 	if _cerrando or pagina.avanzar.disabled:
 		return
-	pagina.avanzar.disabled = true
-	if pagina.todas_aparecieron():
+	pagina.completar_aparicion()
+	if pagina.mostradas == pagina.datos.paneles.size():
 		_cerrando = true
+		pagina.habilitar_avance(false)
 		_tiempo = 0.0
 		return
 	pagina.revelar(pagina.mostradas)

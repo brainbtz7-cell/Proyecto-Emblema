@@ -1,6 +1,6 @@
 # Segunda visión de Kharzun
 
-> **Revisión en la copia aislada.** La mirada de El Marcado ocupa la tercera viñeta. La cuarta anticipa la salvación en un plano amplio del interior sumergido, con roca y agua oscura hasta el borde superior. El Portavoz asciende casi horizontal, boca arriba, con las extremidades relajadas hacia abajo y un halo que nace de Aliento. Después siguen la pregunta, la promesa de la Voz y el regreso al coliseo. Las siete viñetas conservan el avance manual y el fundido de 2,5 s. [Ilustración](interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png) · [Referencias y encargo artístico](arte_fuente/segunda_vision_aprobada/procedencia_salvacion.json).
+> **Montaje vigente de cinco viñetas.** La Voz llama al Portavoz, aparece la mirada de El Marcado, el Portavoz pregunta «¿Quién es?» y la Voz le responde «No temas. Yo estaré contigo.». La salvación cierra la página y se amplía durante el fundido de regreso de 2,5 s. Las pulsaciones pueden completar de inmediato cada aparición. [Ilustración](interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png) · [Referencias y encargo artístico](arte_fuente/segunda_vision_aprobada/procedencia_salvacion.json).
 
 ## Montaje anterior de seis viñetas
 

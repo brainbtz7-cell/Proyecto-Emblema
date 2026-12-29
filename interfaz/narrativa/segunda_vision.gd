@@ -1,11 +1,11 @@
 extends Control
-## Segunda visión: siete viñetas, lectura manual y confirmación persistente.
+## Segunda visión: cinco viñetas, lectura manual y confirmación persistente.
 signal terminada(completa: bool)
 ## Negro inicial antes de revelar el primer panel.
 @export_range(.1,3,.1) var silencio_inicial := 1.0
 ## Pausa mínima antes de habilitar la siguiente interacción.
-@export_range(.1,2,.05) var pausa_de_lectura := .9
-## Ampliación y fundido de regreso al coliseo.
+@export_range(0,2,.05) var pausa_de_lectura := 0.0
+## Ampliación de la salvación y fundido de regreso al recorrido.
 @export_range(.5,6,.1) var duracion_cierre := 2.5
 var confirmar_cierre: Callable
 var pagina: Control
@@ -30,14 +30,13 @@ func avanzar_tiempo(delta: float) -> void:
 		"silencio":
 			if tiempo>=silencio_inicial:
 				fase="lectura";tiempo=0;pagina.revelar(0)
+				pagina.habilitar_avance(pausa_de_lectura<=0)
 		"lectura","error":
-			var estaba_bloqueado: bool=pagina.avanzar.disabled
-			pagina.avanzar.disabled=tiempo<pausa_de_lectura or not pagina.terminada_aparicion()
-			if estaba_bloqueado and not pagina.avanzar.disabled:pagina.avanzar.grab_focus()
+			pagina.habilitar_avance(tiempo>=pausa_de_lectura)
 		"cierre":
 			pagina.avanzar.disabled=true
 			var p:=clampf(tiempo/duracion_cierre,0,1)
-			# Las palabras se retiran antes de que el coliseo cubra sus antiguos paneles.
+			# Las palabras se retiran antes de ampliar la visión de la salvación.
 			pagina.opacidad_dialogos=1-smoothstep(0,.18,p)
 			pagina.expansion=smoothstep(.18,.72,p);pagina.modulate.a=1-smoothstep(.72,1,p)
 			pagina.actualizar_ui();pagina.queue_redraw()
@@ -46,9 +45,14 @@ func avanzar_tiempo(delta: float) -> void:
 func _avanzar() -> void:
 	if _terminada or pagina.avanzar.disabled or fase not in ["lectura","error"]:return
 	if fase=="error":_confirmar();return
-	tiempo=0;pagina.avanzar.disabled=true
-	if pagina.mostradas<pagina.datos.paneles.size():pagina.revelar(pagina.mostradas)
-	else:fase="cierre"
+	tiempo=0
+	pagina.completar_aparicion()
+	if pagina.mostradas<pagina.datos.paneles.size():
+		pagina.revelar(pagina.mostradas)
+		pagina.habilitar_avance(pausa_de_lectura<=0)
+	else:
+		fase="cierre"
+		pagina.habilitar_avance(false)
 
 func _confirmar() -> void:
 	if not confirmar_cierre.is_valid() or not confirmar_cierre.call():

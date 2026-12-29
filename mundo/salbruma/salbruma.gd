@@ -4,6 +4,7 @@ const T := preload("res://mundo/salbruma/trazado_salbruma.gd")
 const REVISION := 10
 const CAMINO_A_JUNCO := preload("res://encargos/la_voz_camino_a_junco.tres")
 const PASTO_DE_BAJIOS := preload("res://mundo/salbruma/pasto_de_bajios.gd")
+const PAISAJE_DE_BAJIOS := preload("res://mundo/salbruma/paisaje_de_bajios.gd")
 const PRIMER_ENCARGO_JUNCO := preload("res://encargos/puerto_junco_pescador_lomos.tres")
 var _comprobar_llegada_a_junco := false
 const FAROS_ORIGINAL: Array[Vector2] = [Vector2(-33,-123),Vector2(-20,-127),Vector2(-4,-126),Vector2(11,-129),Vector2(24,-135),Vector2(36,-140),Vector2(49,-147),Vector2(62,-155),Vector2(84,-161),Vector2(95,-161)]
@@ -43,6 +44,9 @@ func _ready() -> void:
 	var reforzar_pasto := func() -> void:PASTO_DE_BAJIOS.aplicar($Pasto)
 	terreno.generado.connect(reforzar_pasto)
 	reforzar_pasto.call_deferred()
+	var reforzar_arboleda := func() -> void:PAISAJE_DE_BAJIOS.reforzar_arboleda($Arboleda,terreno)
+	terreno.generado.connect(reforzar_arboleda)
+	reforzar_arboleda.call_deferred()
 	_iniciar_camino_a_junco.call_deferred()
 
 func _iniciar_camino_a_junco() -> void:

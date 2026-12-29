@@ -55,6 +55,8 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 	var luces := 0
 	while not pendientes.is_empty():
 		var nodo: Node = pendientes.pop_back()
+		if nodo.get_meta("excluir_del_entorno_de_combate",false):
+			continue
 		if nodo==propio or nodo==rival or nodo is CharacterBody3D or nodo.has_method("_al_hablar") or nodo.is_in_group("personajes_con_nombre"):
 			continue
 		pendientes.append_array(nodo.get_children(true))

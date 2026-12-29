@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Tablón, ritmo de viñetas y paisaje de Bajíos/Junco.** E acepta y entrega en el tablón y deja el siguiente anuncio accionable seleccionado. Los cómics permiten avanzar sin esperar al fundido de cada viñeta. La segunda visión termina con la salvación y se muestra una sola figura del animal durante el rescate. Se suman palmeras en Bajíos y se despeja la franja decorativa sur de Junco.
+
 **Mirada de El Marcado y anticipo de la salvación.** El coliseo ocupa la cuarta viñeta de la segunda página de apertura y los ojos rojos cierran la quinta. La visión posterior pasa a siete viñetas, con la salvación inmediatamente después de la mirada.
 
 **Llegada a Bajíos y rescate.** Se amplía el radio del Desgarracarnes a 9,4 m y se presenta el peligro antes del combate. El animal ocupa el sitio de acompañante y el rótulo espera su bautismo en Junco. Ambas manadas conservan sus cantidades y evitan el camino. La siembra original precalculada se reutiliza; se agregan matas bajas y 7 m de visibilidad. La preferencia de movimiento subacuático se conserva en Configuración, por perfil.

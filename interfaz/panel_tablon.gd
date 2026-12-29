@@ -72,6 +72,8 @@ func abrir(origen: Node3D) -> void:
 	_mostrar_completados = false
 	show()
 	actualizar()
+	if not _seleccionar_accion(Encargos.Estado.CUMPLIDO,0):
+		_seleccionar_accion(Encargos.Estado.DISPONIBLE,0)
 	lista.grab_focus()
 
 func actualizar() -> void:
@@ -105,6 +107,9 @@ func actualizar() -> void:
 	_describir()
 
 func _seleccionar(indice: int) -> void:
+	if not lista.is_selected(indice):
+		lista.select(indice)
+	lista.ensure_current_is_visible()
 	_detalle_scroll.scroll_vertical=0
 	_seleccion = indice
 	_describir()
@@ -129,14 +134,34 @@ func _describir() -> void:
 		var previo: bool = not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo
 		detalle.text += "\n\n"+("Antes de partir, hablá con %s."%encargo.contacto_previo if previo else encargo.indicacion)+"\n\n"+encargo.oferta
 		accion.text = "Hablar con %s"%encargo.contacto_previo if previo else "Aceptar encargo"
-		accion.disabled = encargo.inicio_en_evento or Encargos.consulta_pendiente(encargo)
+		accion.disabled = not _puede_aceptar(encargo)
 	elif estado==Encargos.Estado.COMPLETADO:
 		detalle.text += "\n\nEntregado. "+encargo.cierre+"\n\n"+encargo.oferta
 		accion.text = "Entregado"
 	else:
 		detalle.text += "\n\n%s · %d/%d\n%s"%[encargo.objetivo,Encargos.avance_de(encargo),encargo.cantidad,Encargos.siguiente_paso(encargo)]+"\n\n"+encargo.oferta
-		accion.text = "Entregar en el tablón" if estado==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"]) else encargo.texto_de_entrega() if estado==Encargos.Estado.CUMPLIDO else "En curso"
-		accion.disabled = not (estado==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"]))
+		accion.text = "Entregar en el tablón" if _puede_entregar(encargo) else encargo.texto_de_entrega() if estado==Encargos.Estado.CUMPLIDO else "En curso"
+		accion.disabled = not _puede_entregar(encargo)
+	if not accion.disabled:
+		accion.text = "%s · %s"%[Interfaz.tecla(&"interactuar",Interfaz.con_mando),accion.text]
+
+func _puede_aceptar(encargo: Encargo) -> bool:
+	return Encargos.puede_aceptar(encargo) and not encargo.inicio_en_evento and not Encargos.consulta_pendiente(encargo)
+
+func _puede_entregar(encargo: Encargo) -> bool:
+	return Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO and (encargo.entrega_en_tablon or encargo.entregar_a in ["el tablón","Puerto Junco"])
+
+func _seleccionar_accion(estado: int,inicio: int) -> bool:
+	for avance in _publicaciones.size():
+		var indice := posmod(inicio+avance,_publicaciones.size())
+		var encargo := _publicaciones[indice] as Encargo
+		if encargo == null:
+			continue
+		var disponible := _puede_aceptar(encargo) if estado==Encargos.Estado.DISPONIBLE else _puede_entregar(encargo)
+		if disponible:
+			_seleccionar(indice)
+			return true
+	return false
 
 func _activar() -> void:
 	if _publicaciones.is_empty() or accion.disabled:return
@@ -145,12 +170,20 @@ func _activar() -> void:
 		cerrar.emit()
 		Interfaz.mostrar_aviso_contextual("Maestro de cacerías","Hablá con el Maestro de cacerías, junto al tablón de Junco, para recibir «%s»."%encargo.titulo)
 		return
-	if Encargos.puede_aceptar(encargo):
+	var indice_anterior := _seleccion
+	var aceptando := _puede_aceptar(encargo)
+	if aceptando:
 		if not encargo.contacto_previo.is_empty() and not encargo.contacto_es_parte_del_objetivo:Encargos.solicitar_contacto(encargo)
 		else:Encargos.aceptar(encargo)
-	elif Encargos.estado_de(encargo)==Encargos.Estado.CUMPLIDO:Encargos.entregar(encargo)
+	elif _puede_entregar(encargo):Encargos.entregar(encargo)
+	else:return
 	Guardado.solicitar_guardado()
 	actualizar()
+	if aceptando:
+		_seleccionar_accion(Encargos.Estado.DISPONIBLE,_publicaciones.find(encargo)+1)
+	elif not _seleccionar_accion(Encargos.Estado.CUMPLIDO,indice_anterior):
+		_seleccionar_accion(Encargos.Estado.DISPONIBLE,indice_anterior)
+	lista.grab_focus()
 
 func mostrar_grupo(completados: bool) -> void:
 	_mostrar_completados = completados

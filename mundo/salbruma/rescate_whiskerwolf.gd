@@ -46,6 +46,7 @@ func _crear() -> void:
 	figura=load("res://fauna/modelos/aprobados/desgarracarnes.tscn").instantiate() if con_modelos else Node3D.new();figura.name="Modelo";enemigo.add_child(figura)
 	_zona(enemigo,"Ahuyentar al Desgarracarnes",_intervenir)
 	companero=Node3D.new();companero.name="WhiskerwolfAcorralado";companero.position=_apoyar(ajustes.posicion_companero);add_child(companero)
+	companero.set_meta("excluir_del_entorno_de_combate",true)
 	var modelo: Node3D=load("res://fauna/companeros/figura_whiskerwolf.gd").new() if con_modelos else Node3D.new();modelo.name="Modelo";companero.add_child(modelo)
 	_zona(companero,"Acercarse al animal",_acercarse)
 	if enemigo.position.distance_to(companero.position)>.1:figura.look_at(companero.global_position);modelo.look_at(enemigo.global_position)

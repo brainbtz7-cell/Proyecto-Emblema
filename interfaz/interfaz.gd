@@ -143,6 +143,9 @@ func _input(evento: InputEvent) -> void:
 		if pausa or evento.is_action_pressed(&"ui_cancel"):
 			_cerrar_tablon()
 			get_viewport().set_input_as_handled()
+		elif evento.is_action_pressed(&"interactuar"):
+			get_viewport().set_input_as_handled()
+			tablon._activar()
 		return
 	if comercio.visible:
 		if pausa or mochila or evento.is_action_pressed(&"ui_cancel"):

@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Ajustes de lectura, rescate y tablón.** La segunda visión tiene cinco viñetas y termina con la salvación. Avance manual inmediato, atajo E y selección consecutiva del tablón. Se retira la copia del animal de exploración del decorado de combate. Se refuerza la arboleda de Bajíos y se retiran rocas y matorrales de la franja decorativa sur de Junco, con el límite del pueblo conservado.
+
 **Dos visiones ajustadas en la copia aislada.** Coliseo y mirada al cierre de la apertura. Mirada y salvación consecutivas en la segunda visión. Ilustración nueva con Aliento, aureola y el Portavoz suspendido boca arriba, casi horizontal, desde un plano más alejado. Revisión estática del montaje, pendiente comprobar su lectura dentro del juego.
 
 **Despedida de Kharzun y llegada a Bajíos en revisión aislada.** Última cartela, matas adicionales y alcance moderado, rescate contextual y postura asustada junto al protagonista, rótulo tras elegir el nombre y Configuración → Nadar/Correr bajo el agua. La revisión visual y de rendimiento queda pendiente.
