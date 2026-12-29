@@ -142,7 +142,9 @@ func _conectar_canteras() -> void:
 			var atajo := _entrada(sector,"EntradaDesdeDistritoAlto",Vector3(20,1.4,2),PI)
 			_paso(etapas[1],"HaciaCanteras",Vector3(-140,1.25,-10),PI*.5,atajo,"Canteras Escalonadas",true)
 			_paso(sector,"RegresoAlDistritoAlto",Vector3(20,1.25,7),0,entradas_oeste[1],"Riscabruna",true)
-			sector.set_meta("puntos_del_plano",[{"posicion":Vector2(20,7),"nombre":"Distrito alto de Riscabruna"}])
+			var puntos: Array = sector.get_meta("puntos_del_plano", [])
+			puntos.append({"posicion": Vector2(20, 7), "nombre": "Distrito alto de Riscabruna"})
+			sector.set_meta("puntos_del_plano", puntos)
 		anterior = sector
 	_conectar_galerias(anterior)
 

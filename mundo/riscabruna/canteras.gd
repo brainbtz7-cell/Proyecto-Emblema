@@ -3,10 +3,14 @@ extends Node3D
 const RELIEVE := preload("res://mundo/riscabruna/terreno_de_riscabruna.gd")
 const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
+const ROCAS := preload("res://mundo/costa/catalogo_rocas_recibidas.gd")
+const TEXTURA_DE_SUELO := preload("res://mundo/riscabruna/suelo_de_cantera.gdshader")
 const NOMBRES := ["Bordes clausurados", "Terrazas activas y rotas", "Frente profundo"]
 @export_range(0, 2) var tramo := 0
-## Cada etapa aporta dos ejemplares. Las bajas se conservan hasta descansar.
+## Dos ejemplares por etapa, con el sistema de reaparición propio de la fauna.
 @export var cantidad_desgarracarnes := 2
+
+var _suelo: Terreno
 
 func contiene(punto: Vector3) -> bool:
 	var local := to_local(punto)
@@ -14,59 +18,105 @@ func contiene(punto: Vector3) -> bool:
 
 func _ready() -> void:
 	add_to_group("regiones_de_ambiente")
-	set_meta("nombre_escenario", "Canteras Escalonadas · " + str(NOMBRES[tramo]))
+	set_meta("nombre_escenario", "Canteras Escalonadas · " + NOMBRES[tramo])
 	set_meta("sentido_del_recorrido", -1)
 	set_meta("etapa_final", tramo == 2)
 	set_meta("color_plano", Color("a99a85"))
-	preload("res://mundo/perfil_visual_regional.gd").registrar.call_deferred(self,contiene,preload("res://mundo/junco/ambiente_junco.tres"),120)
-	var suelo := RELIEVE.new() as Terreno
-	suelo.name = "Terreno"
-	suelo.tamano = 100
-	suelo.celdas = 64
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("ae9c83")
-	suelo.material = material
-	add_child(suelo)
+	preload("res://mundo/perfil_visual_regional.gd").registrar.call_deferred(self, contiene, preload("res://mundo/junco/ambiente_junco.tres"), 120)
+	_suelo = RELIEVE.new()
+	_suelo.name = "Terreno"
+	_suelo.tamano = 100
+	_suelo.celdas = 64
+	var material := ShaderMaterial.new()
+	material.shader = TEXTURA_DE_SUELO
+	_suelo.material = material
+	add_child(_suelo)
+
+	_formar_taludes()
 	var taller := TALLER.new()
 	var m := PIEZAS.materiales(Color("a49c8c"), Color("657278"))
-	for lado in [-1, 1]:
-		for i in 10:
-			var x := -36.0 + 8 * i
-			var borde := 15.0 + 1.8 * sin(i * 1.7 + tramo)
-			var altura := 5.0 + 1.5 * cos(i * 1.2 + tramo)
-			_roca(taller, Vector3(x, 1.25 + altura / 2, lado * borde), Vector3(8.5, altura, 5), m.piedra)
-		for z in [-9, 9]:
-			_roca(taller, Vector3(lado * 34, 4.25, z), Vector3(6, 6, 13.4), m.piedra)
-	match tramo:
-		0:
-			# La cuerda cedida delimita el desprendimiento lateral.
-			for i in 5:
-				var p := Vector3(-14 + i * 4, 1.25, -6)
-				taller.viga(p, p + Vector3.UP * 1.4, .20, m.madera)
-				if i < 4:
-					taller.viga(p + Vector3.UP * 1.1, p + Vector3(2,.72,0), .08, m.crema)
-					taller.viga(p + Vector3(2,.72,0), p + Vector3(4,1.1,0), .08, m.crema)
-		1:
-			for i in 3:
-				_roca(taller, Vector3(3 + i, 1.75 + i, 7 + i * 1.6), Vector3(18 - i * 2, 1 + i * 2, 2), m.piedra)
-		2:
-			for x in [-18, -11, -4]:
-				taller.viga(Vector3(x,1.25,-7), Vector3(x,4.6,-9), .45, m.madera)
-				taller.viga(Vector3(x,4.6,-9), Vector3(x+4,4.8,-9), .36, m.oscura)
 	var lado_derrumbe := 1 if tramo == 1 else -1
-	for i in 7:
-		var p := Vector3(-10 + 2 * i, 1.9, lado_derrumbe * (8 + cos(i * 2.3)))
-		_roca(taller, p, Vector3(2.2, 1.3 + .4 * sin(i), 2.4), m.piedra)
+	match tramo:
+		0: _marcar_borde_cedido(taller, m)
+		1: _formar_terrazas(taller, m)
+		2: _apuntalar_frente(taller, m)
+	_repartir_derrumbe(lado_derrumbe)
 	taller.terminar(self, "FrenteDeExtraccion")
-	_inspeccion(Vector3(-4,1.65,lado_derrumbe * 5.8))
+	_inspeccion(Vector3(-4, 1.65, lado_derrumbe * 5.8))
+
 	var manada := Manada.new()
 	manada.name = "Desgarracarnes"
 	manada.animal = preload("res://fauna/desgarracarnes.tscn")
 	manada.cantidad = cantidad_desgarracarnes
-	manada.position = Vector3(-16,0,8) if tramo==1 else Vector3(14,0,-8)
+	manada.position = Vector3(-16, 0, 8) if tramo == 1 else Vector3(14, 0, -8)
 	manada.radio = 2.8
 	manada.separacion = 2.5
 	add_child(manada)
+
+func _formar_taludes() -> void:
+	for lado: int in [-1, 1]:
+		for i in 8:
+			var x := -36.0 + 10.2 * i
+			var z := lado * (16.7 + 1.2 * sin(i * 1.6 + tramo))
+			var altura := 5.2 + tramo * .9 + 1.45 * cos(i * 1.2 + lado)
+			var variante := (i + tramo) % 2
+			_colocar_roca(Vector2(x, z), Vector3(13.6, altura, 6.8), variante, .15 * sin(i + lado), .85, true, true)
+		for z in [-10.1, 10.1]:
+			_colocar_roca(Vector2(lado * 36.5, z), Vector3(6.4, 4.7 + tramo, 12), 0, .12 * lado, .52, true, true)
+
+func _marcar_borde_cedido(taller: MallasDeEntorno, m: Dictionary) -> void:
+	for i in 5:
+		var p := Vector3(-14 + i * 4, 1.25, -6.9)
+		var cima := p + Vector3(.15 * i, 1.25 if i != 2 else .45, -.1 * i)
+		taller.viga(p, cima, .19, m.madera)
+		if i > 0:
+			var anterior := p + Vector3(-4 + (i - 1) * .15, 1.25 if i != 3 else .45, -.1 * (i - 1))
+			var comba := anterior.lerp(cima, .5) - Vector3.UP * .31
+			taller.viga(anterior, comba, .055, m.crema)
+			taller.viga(comba, cima, .055, m.crema)
+
+func _formar_terrazas(taller: MallasDeEntorno, m: Dictionary) -> void:
+	for nivel in 3:
+		var z := 10.0 + nivel * 2.1
+		_colocar_roca(Vector2(-1.9 + nivel, z), Vector3(20.0 - nivel * 3, 1.0 + nivel * .68, 3.5), 1, -.035 * nivel, .22, true)
+	for i in 4:
+		var p := Vector3(5.3 + i * 1.05, 1.27 + i * .19, 7.7 + i * .34)
+		taller.bloque(p, Vector3(1.2, .16, 1.05), m.madera, Vector3(0, .10 * i, .05 * i))
+
+func _apuntalar_frente(taller: MallasDeEntorno, m: Dictionary) -> void:
+	for x in [-19.0, -13.0, -7.0]:
+		var a := Vector3(x, 1.25, -9.5)
+		var b := Vector3(x + .15, 4.45, -12.0)
+		taller.viga(a, b, .36, m.madera)
+		taller.viga(b, b + Vector3(5, .08, 0), .29, m.oscura)
+		taller.viga(a + Vector3(1.14, 0, -.58), b - Vector3(0, .48, 0), .18, m.madera)
+		var argolla := Vector3(x + 1.8, 2.20, -8.7)
+		taller.viga(argolla, argolla + Vector3(.44, .2, -.34), .11, m.oscura)
+		taller.viga(argolla, argolla - Vector3(.23, .18, 0), .085, m.oscura)
+
+func _repartir_derrumbe(lado: int) -> void:
+	for i in 7:
+		var x := -10.7 + 2.02 * i
+		var z := lado * (8.5 + .65 * cos(i * 2.3 + tramo))
+		var ancho := 1.75 + .56 * sin(i * 2.1 + tramo)
+		var alto := .85 + .42 * cos(i * 1.8 + tramo)
+		_colocar_roca(Vector2(x, z), Vector3(ancho, alto, 1.85), (tramo + i) % 2, i * .93, .10, true)
+		if i % 2 == 0:
+			_colocar_roca(Vector2(x + .5, z - lado * 1.1), Vector3(.56, .27, .48), 0, i * .77, .055, false)
+
+func _colocar_roca(punto: Vector2, tamano: Vector3, variante: int, giro: float, entierro: float, solida: bool, talud := false) -> void:
+	var mundo := to_global(Vector3(punto.x, 0, punto.y))
+	var piso := _suelo.altura_en(mundo.x, mundo.z) - global_position.y
+	if talud:
+		# Los pies de los taludes siguen el lado bajo de la ladera.
+		var frente := mundo + Vector3(0, 0, -signf(punto.y) * tamano.z * .36)
+		piso = minf(piso, _suelo.altura_en(frente.x, frente.z) - global_position.y)
+	var roca := ROCAS.crear(tamano, variante, solida)
+	roca.position = Vector3(punto.x, piso - entierro, punto.y)
+	roca.rotation.y = giro
+	if talud:
+		roca.set("alcance_visual", 83.0)
+	add_child(roca)
 
 func _inspeccion(punto: Vector3) -> void:
 	var zona := Interactuable.new()
@@ -79,13 +129,9 @@ func _inspeccion(punto: Vector3) -> void:
 	forma.shape = alcance
 	zona.add_child(forma)
 	add_child(zona)
-	set_meta("puntos_del_plano", [{"posicion":Vector2(punto.x,punto.z),"nombre":"Derrumbe"}])
+	set_meta("puntos_del_plano", [{"posicion": Vector2(punto.x, punto.z), "nombre": "Derrumbe"}])
 	zona.usado.connect(func(_jugador: Jugador) -> void:
 		if Interfaz.ocupada(): return
 		var indicios := ["La cuerda quedó floja donde cedió el borde.", "La roca caída corta los escalones de extracción.", "El desprendimiento dejó varios anclajes al descubierto."]
 		Interfaz.mostrar_aviso_contextual(NOMBRES[tramo], indicios[tramo])
 		Encargos.contar(&"derrumbe_de_canteras", StringName(name)))
-
-func _roca(taller: RefCounted, punto: Vector3, tamano: Vector3, material: Material) -> void:
-	taller.bloque(punto, tamano, material)
-	PIEZAS.colision(self, "Piedra", punto, tamano)

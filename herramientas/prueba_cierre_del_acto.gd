@@ -31,6 +31,20 @@ func iniciar_pelea() -> void:
 	await hasta_opciones()
 	await elegir(0)
 	await esperar(func() -> bool:return interfaz.combate.visible,"Serrabeak inicia en el combate habitual")
+func avanzar_vinetas(cerrar := true) -> void:
+	var vista: Control = cierre.pagina_tableta
+	vista.set_process(false)
+	vista._process(.71)
+	while not vista.pagina.todas_aparecieron():
+		vista._process(2)
+		if not vista.pagina.todas_aparecieron():
+			vista.pagina.avanzar.pressed.emit()
+	vista._process(.5)
+	if cerrar:
+		vista.pagina.avanzar.pressed.emit()
+		vista._process(.66)
+	await process_frame
+
 func correr() -> void:
 	Sonido.silencio=true
 	guardado=root.get_node("Guardado")
@@ -109,16 +123,18 @@ func correr() -> void:
 	jugador.teletransportar(cierre.cumbre.to_global(Vector3(27,1.5,0)))
 	await cuadros(20)
 	cierre.cumbre.get_node("LecturaDeLaTableta").usar(jugador)
-	await esperar(func() -> bool:return cierre.vision_paso==1 and interfaz.dialogo.abierto,"la Tableta inicia su visión")
+	await esperar(func() -> bool:return cierre.vision_paso==1 and is_instance_valid(cierre.pagina_tableta),"la Tableta inicia su visión")
 	verificar(interfaz.dialogo.manifestacion_publica,"la manifestación de la Tableta no se rotula como voz privada")
+	await avanzar_vinetas(false)
+	verificar(cierre.pagina_tableta.pagina.todas_aparecieron(),"cinco viñetas visibles antes de salir de la visión")
 	verificar(guardado.guardar(),"guarda en mitad de la visión")
-	interfaz.dialogo.cerrar()
-	interfaz.en_secuencia=false
 	verificar(guardado.cargar(),"carga real dentro de la visión")
 	await scene_changed
 	await cuadros(45)
 	enlazar()
-	# La carga puede reconstruir viñetas entre pausas; seguir respondiendo hasta el cierre.
+	await esperar(func() -> bool:return is_instance_valid(cierre.pagina_tableta),"reabre la página guardada")
+	await avanzar_vinetas()
+	# La ceremonia vuelve al diálogo habitual.
 	var limite_vision := Time.get_ticks_msec()+20000
 	while not cierre.finalizado and Time.get_ticks_msec()<limite_vision:
 		await drenar(1)

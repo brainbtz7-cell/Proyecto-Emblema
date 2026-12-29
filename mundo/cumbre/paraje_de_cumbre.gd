@@ -123,7 +123,7 @@ func _crear_meseta(taller: RefCounted,m: Dictionary) -> void:
 	add_child(tableta)
 	luz_tableta=OmniLight3D.new()
 	luz_tableta.position=Vector3(27.5,4,-1)
-	luz_tableta.light_color=Color("ffe4ac")
+	luz_tableta.light_color = preload("res://efectos/voz/identidad_de_la_voz.tres").color_nucleo
 	luz_tableta.light_energy=0
 	luz_tableta.omni_range=18
 	add_child(luz_tableta)
