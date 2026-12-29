@@ -4,7 +4,7 @@ const RELIEVE := preload("res://mundo/riscabruna/terreno_de_riscabruna.gd")
 const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 const ROCAS := preload("res://mundo/costa/catalogo_rocas_recibidas.gd")
-const TEXTURA_DE_SUELO := preload("res://mundo/riscabruna/suelo_de_cantera.gdshader")
+const MODULOS := preload("res://mundo/riscabruna/modulos_canteras.gd")
 const NOMBRES := ["Bordes clausurados", "Terrazas activas y rotas", "Frente profundo"]
 @export_range(0, 2) var tramo := 0
 ## Dos ejemplares por etapa, con el sistema de reaparición propio de la fauna.
@@ -27,12 +27,11 @@ func _ready() -> void:
 	_suelo.name = "Terreno"
 	_suelo.tamano = 100
 	_suelo.celdas = 64
-	var material := ShaderMaterial.new()
-	material.shader = TEXTURA_DE_SUELO
-	_suelo.material = material
+	_suelo.material = MODULOS.material_del_camino()
 	add_child(_suelo)
 
-	_formar_taludes()
+	MODULOS.instalar(self, _suelo, tramo)
+	_rematar_extremos()
 	var taller := TALLER.new()
 	var m := PIEZAS.materiales(Color("a49c8c"), Color("657278"))
 	var lado_derrumbe := 1 if tramo == 1 else -1
@@ -53,15 +52,9 @@ func _ready() -> void:
 	manada.separacion = 2.5
 	add_child(manada)
 
-func _formar_taludes() -> void:
+func _rematar_extremos() -> void:
 	for lado: int in [-1, 1]:
-		for i in 8:
-			var x := -36.0 + 10.2 * i
-			var z := lado * (16.7 + 1.2 * sin(i * 1.6 + tramo))
-			var altura := 5.2 + tramo * .9 + 1.45 * cos(i * 1.2 + lado)
-			var variante := (i + tramo) % 2
-			_colocar_roca(Vector2(x, z), Vector3(13.6, altura, 6.8), variante, .15 * sin(i + lado), .85, true, true)
-		for z in [-10.1, 10.1]:
+		for z: float in [-10.1, 10.1]:
 			_colocar_roca(Vector2(lado * 36.5, z), Vector3(6.4, 4.7 + tramo, 12), 0, .12 * lado, .52, true, true)
 
 func _marcar_borde_cedido(taller: MallasDeEntorno, m: Dictionary) -> void:

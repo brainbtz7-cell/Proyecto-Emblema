@@ -1,0 +1,37 @@
+{
+  "modelos": {
+    "suelo": {
+      "origen": "01a2b919-cfab-73f7-b99b-ce5d6752923d",
+      "remesh": "01a2bf99-65c2-704c-bd11-6ff9e633c5c4",
+      "caras_original": 93760,
+      "caras_remesh": 2400,
+      "texturas": 3,
+      "bytes": 34881168,
+      "bytes_escena_nativa": 1404628
+    },
+    "pared": {
+      "origen": "acf1d677-55d8-427a-85b2-67f19ca06fda",
+      "remesh": "01a2bf99-83fa-7095-a031-7f9ab28aec81",
+      "caras_original": 1708676,
+      "caras_remesh": 3800,
+      "texturas": 3,
+      "bytes": 46391184,
+      "bytes_escena_nativa": 8134504
+    },
+    "techo": {
+      "origen": "cea7597f-a4ac-4576-a664-a7a6381e3778",
+      "remesh": "01a2bf99-7849-775d-ac71-765c5ca9fb4c",
+      "caras_original": 1599026,
+      "caras_remesh": 5000,
+      "texturas": 3,
+      "bytes": 48794636,
+      "bytes_escena_nativa": 8044226
+    }
+  },
+  "material_del_camino": {
+    "fuente": "https://www.meshy.ai/textures/ground/loose-rocky-dirt-ground",
+    "autor": "ambientCG Ground081",
+    "licencia": "CC0 1.0"
+  },
+  "creditos_remesh": 15
+}
