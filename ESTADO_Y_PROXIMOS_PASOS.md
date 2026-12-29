@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Bóveda continua en los tres tramos de las Canteras.** Se solapan cinco módulos por sector, con las bocas abiertas y una colisión alta por tramo. La altura libre en las uniones medidas es de al menos 5,53 m. Pasaron 134 comprobaciones y la revisión gráfica en la copia aislada, sin debugger. Las antorchas laterales quedan para el siguiente paso.
+
 **Terrazas de extracción corregidas en la copia aislada.** Las tres bancadas usan frentes cortos de la pared estratificada, asentados al suelo y separados por el corte del derrumbe. Se reemplazan las rocas costeras estiradas y se apoyan los restos de la escalera. 114 comprobaciones aprobadas sin ventanas.
 
 **Suelo, paredes y bóvedas de Meshy en las Canteras de la copia aislada.** Tres modelos remallados por 15 créditos, con 2.400, 3.800 y 5.000 triángulos. Tierra PBR gratuita de ambientCG distribuida por Meshy y placas poco profundas de grava. Se mantuvieron la colisión del recorrido, los derrumbes, los enlaces y la fauna. 100 comprobaciones sin ventanas, con al menos 5,20 m libres bajo la bóveda en los puntos medidos. [Procedencia y mediciones](mundo/riscabruna/modulos_cantera/procedencia.json). Revisión gráfica y traslado al juego principal pendientes.

@@ -9,7 +9,9 @@ const RUGOSIDAD_SUELO := preload("res://mundo/riscabruna/modulos_cantera/roughne
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 
 const PASO_DE_FRENTES := 13.0
-const TECHO_POR_SECTOR := [[-24.0], [19.0, -17.0], [12.0, 2.4, -7.2, -16.8]]
+const CENTROS_DE_BOVEDA := [-32.0, -16.0, 0.0, 16.0, 32.0]
+## Los módulos se solapan en longitud para que la luz no se filtre por las juntas.
+const PROFUNDIDAD_DE_BOVEDA := 20.3
 
 static func material_del_camino() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
@@ -41,12 +43,21 @@ static func instalar(sector: Node3D, terreno: Terreno, tramo: int) -> void:
 			var apoyo := terreno.altura_en(p.x, p.z) - sector.global_position.y
 			_colocar(piezas, SUELO, "Grava", Vector3(x, apoyo - .15, z),
 				Vector3(5.0 + .9 * cos(i), .184, 3.8), .4 + i * .83 + lado, 40.0)
-	for x: float in TECHO_POR_SECTOR[tramo]:
-		var alto := 13.7 if tramo == 2 else 15.1
-		_colocar(piezas, TECHO, "Boveda", Vector3(x, .83, 0), Vector3(32.5, alto, 10.8), PI * .5, 86.0)
-		# El casco superior no corta el camino ni la cámara al nivel de los personajes.
-		PIEZAS.colision(piezas, "CascoDeLaBoveda", Vector3(x, alto * .70 + .83, 0),
-			Vector3(9.7, 1.1, 10.8))
+	_instalar_boveda(piezas, tramo)
+
+static func _instalar_boveda(padre: Node3D, tramo: int) -> void:
+	var altura := 16.1 - tramo * .92
+	for i in CENTROS_DE_BOVEDA.size():
+		var x: float = CENTROS_DE_BOVEDA[i]
+		var alto := altura + .24 * cos(i * 1.73 + tramo)
+		var ranura_lateral := .18 * sin(i * 1.85 + tramo)
+		_colocar(padre, TECHO, "Boveda", Vector3(x, .83, ranura_lateral),
+			Vector3(33.2, alto, PROFUNDIDAD_DE_BOVEDA), PI * .5, 92.0)
+	var longitud: float = CENTROS_DE_BOVEDA.back() - CENTROS_DE_BOVEDA.front() + PROFUNDIDAD_DE_BOVEDA
+	# Una sola colisión alta evita cascos repetidos por encima del paso.
+	PIEZAS.colision(padre, "CascoDeLaBoveda", Vector3(0, altura * .7 + .83, 0),
+		Vector3(longitud, 1.1, 10.8))
+
 
 static func instalar_bancada(padre: Node3D, posicion: Vector3, medidas: Vector3, giro: float) -> void:
 	_colocar(padre, PARED, "FrenteEstratificado", posicion, medidas, giro, 60.0)
