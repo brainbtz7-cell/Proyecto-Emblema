@@ -1,5 +1,7 @@
 extends Node3D
-## Tres ambientes conectados del plano V1; piedra original agrupada y colisiones independientes.
+## Vestíbulo, pasaje y santuario con un acabado común y el contorno físico del plano aprobado.
+const ACABADO := preload("res://mundo/kharzun/cueva/acabado_de_roca.gd")
+const MONTAJE := preload("res://mundo/kharzun/modulos/montaje.gd")
 var ajustes: Resource
 var contorno:=PackedVector2Array()
 var plano: Dictionary
@@ -12,6 +14,7 @@ func _ready() -> void:
 	set_meta("nombre_escenario","Kharzun · Cueva prohibida")
 	set_meta("plano_rect",Rect2(-32,-18,74,46));set_meta("origen_plano",global_position)
 	set_meta("color_plano",Color("725c40"))
+	set_meta("solo_luces_locales",true)
 	construir()
 func contiene(p: Vector3) -> bool:
 	var local:=to_local(p)
@@ -33,7 +36,14 @@ func construir() -> void:
 		if unidas.size()!=1:push_error("El plano de la cueva debe ser un recinto conectado.");return
 		contorno=unidas[0]
 	terreno=preload("res://mundo/kharzun/cueva/suelo_cueva.gd").new();terreno.name="Terreno";terreno.contorno=contorno;add_child(terreno)
-	var arena:=_material(Color("8d7653"));var roca:=_material(Color("67513a"))
+	var arena: Material = _material(Color("6e6050"))
+	var roca: Material = _material(Color("625b50"))
+	var acabado := ACABADO.new(ajustes.tono_de_la_roca)
+	if not ajustes.muestra_blender:
+		MONTAJE.cueva(self,ajustes.modulos_recibidos,acabado)
+		if get_meta("modulos_recibidos_instalados",false):
+			arena = acabado.superficie(Color("a89782"),.18)
+			roca = acabado.superficie(Color("a29c92"),.16)
 	var triangulos:=Geometry2D.triangulate_polygon(contorno)
 	var piso:=SurfaceTool.new();piso.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var techo:=SurfaceTool.new();techo.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -56,16 +66,27 @@ func construir() -> void:
 			for p: Vector3 in cara:paredes.add_vertex(p)
 	paredes.generate_normals()
 	_malla(self,"ParedesRocosas",paredes.commit(),roca,129)
-	for p: Vector3 in [Vector3(-26,3,14),Vector3(-8,4,5),Vector3(19,5,0)]:
-		var luz:=OmniLight3D.new();luz.name="LuzDifusa";luz.position=p;luz.light_color=Color("c5a578");luz.light_energy=.65;luz.omni_range=18;add_child(luz)
+	_luz("ClaridadDelVano",Vector3(-26,4.2,14),Color("bcac91"),.64,11)
+	_luz("LuzDelPasaje",Vector3(-7,4.4,6),Color("acaaa0"),.47,13)
+	_luz("LuzDelSantuario",Vector3(24,5.2,2),Color("c6b29a"),1.18,18,true)
+	_luz("ContraluzDelMarcado",Vector3(32,3.9,-7),Color("989e98"),.48,10)
 	# Grupos pequeños de algas fuera del eje transitable. Sin objetos de misión o cadáveres.
-	var verde:=StandardMaterial3D.new();verde.albedo_color=Color("48523a");verde.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var verde:=StandardMaterial3D.new();verde.albedo_color=Color("3b483a");verde.cull_mode=BaseMaterial3D.CULL_DISABLED
 	for p: Vector3 in [Vector3(-28,0,17),Vector3(-15,0,11),Vector3(12,0,-5),Vector3(33,0,12)]:
 		for i in 3:
 			var hoja:=MeshInstance3D.new();var m:=PrismMesh.new();m.size=Vector3(.25,.8+i*.25,.12);hoja.mesh=m;hoja.material_override=verde;hoja.position=p+Vector3(i*.25,.4+i*.12,0);hoja.rotation.z=(i-1)*.2;add_child(hoja)
 	if ajustes.muestra_blender:
 		muestra_blender=preload("res://mundo/kharzun/cueva/muestra_blender.gd").new();muestra_blender.recinto=self;add_child(muestra_blender)
-	preload("res://mundo/kharzun/modulos/montaje.gd").cueva(self,ajustes.modulos_recibidos)
+
+func _luz(nombre: String,punto: Vector3,color: Color,intensidad: float,alcance: float,sombras := false) -> void:
+	var luz := OmniLight3D.new()
+	luz.name = nombre
+	luz.position = punto
+	luz.light_color = color
+	luz.light_energy = intensidad
+	luz.omni_range = alcance
+	luz.shadow_enabled = sombras
+	add_child(luz)
 func _material(color: Color) -> ShaderMaterial:
 	var m:=ShaderMaterial.new();m.shader=preload("res://mundo/kharzun/cueva/roca_sumergida.gdshader");m.set_shader_parameter("tono",color);return m
 func _malla(padre: Node3D,nombre: String,malla: ArrayMesh,material: Material,capa: int) -> void:

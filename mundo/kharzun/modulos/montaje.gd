@@ -1,5 +1,6 @@
 extends RefCounted
 ## Montaje de escenas nativas con materiales y colisiones preparados; nunca importa FBX en el juego.
+const ACABADO_DE_ROCA := preload("res://mundo/kharzun/cueva/acabado_de_roca.gd")
 static func vector(valores: Array) -> Vector3:return Vector3(valores[0],valores[1],valores[2])
 static func instancia(id: String,padre: Node3D,posicion: Vector3,giro: float,escala: Vector3) -> Node3D:
 	var escena:=load("res://mundo/kharzun/modulos/preparados/"+id+".scn") as PackedScene
@@ -45,9 +46,22 @@ static func capital(ciudad: Node3D,ajustes: Resource,materiales: Dictionary) -> 
 			var radio: float=d.coliseo.radio_gradas-float(d.coliseo.asiento_z)*escala.z
 			actor.position=Vector3(cos(angulo)*radio,float(d.coliseo.asiento_altura)*escala.y,sin(angulo)*radio);actor.look_at(coliseo.to_global(Vector3.ZERO))
 	ciudad.set_meta("modulos_recibidos_instalados",true)
-static func cueva(recinto: Node3D,ajustes: Resource) -> void:
+static func cueva(recinto: Node3D,ajustes: Resource,acabado: ACABADO_DE_ROCA) -> void:
 	if ajustes==null or not ajustes.habilitados:return
 	var d: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ajustes.distribucion))
-	for dato: Dictionary in d.cueva.paredes:instancia("pared_cueva",recinto,vector(dato.posicion),dato.giro,Vector3.ONE)
-	for dato: Dictionary in d.cueva.bovedas:instancia("boveda_cueva",recinto,vector(dato.posicion),dato.giro,Vector3.ONE)
+	for dato: Dictionary in d.cueva.paredes:
+		var tramo := instancia("pared_cueva",recinto,vector(dato.posicion),dato.giro,vector(dato.escala))
+		acabado.aplicar(tramo)
+		_solo_camara(tramo)
+	for dato: Dictionary in d.cueva.bovedas:
+		var tramo := instancia("boveda_cueva",recinto,vector(dato.posicion),dato.giro,vector(dato.escala))
+		acabado.aplicar(tramo)
+		_solo_camara(tramo)
+		for malla: MeshInstance3D in tramo.find_children("*","MeshInstance3D",true,false):
+			malla.set_meta("conservar_en_combate",false)
 	recinto.set_meta("modulos_recibidos_instalados",true)
+
+## La planta física ya delimita el camino. El relieve añadido solo retrae la cámara.
+static func _solo_camara(modulo: Node3D) -> void:
+	for cuerpo: StaticBody3D in modulo.find_children("*","StaticBody3D",true,false):
+		cuerpo.collision_layer = 128

@@ -12,7 +12,7 @@ func verificar(ok: bool,texto: String) -> void:
 func cuadros(n:=4) -> void:
 	for i in n:await physics_frame
 func libre(espacio: PhysicsDirectSpaceState3D,punto: Vector3) -> bool:
-	var consulta:=PhysicsShapeQueryParameters3D.new();var capsula:=CapsuleShape3D.new();capsula.height=2.4;capsula.radius=.45;consulta.shape=capsula;consulta.transform=Transform3D(Basis.IDENTITY,punto);consulta.collision_mask=129
+	var consulta:=PhysicsShapeQueryParameters3D.new();var capsula:=CapsuleShape3D.new();capsula.height=2.4;capsula.radius=.45;consulta.shape=capsula;consulta.transform=Transform3D(Basis.IDENTITY,punto);consulta.collision_mask=1
 	return espacio.intersect_shape(consulta,1).is_empty()
 func correr() -> void:
 	root.get_node("Guardado").automatico=false;Sonido.silencio=true
@@ -36,7 +36,8 @@ func correr() -> void:
 		suma+=caras;fuente+=int(ficha.triangulos_fuente);modelo.free()
 	verificar(suma<=102010 and fuente>6000000,"reducción global a unos 102.000 triángulos")
 	var ciudad:=CapitalAcotada.new();root.add_child(ciudad)
-	preload("res://mundo/kharzun/construccion_kharzun.gd").construir(ciudad);await cuadros()
+	var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres")
+	preload("res://mundo/kharzun/construccion_kharzun.gd").construir(ciudad,ajustes_cueva);await cuadros()
 	verificar(ciudad.get_meta("modulos_recibidos_instalados",false),"capital instala los módulos recibidos")
 	var instancias:=0
 	for n: Node in ciudad.find_children("*","Node3D",true,false):
@@ -77,6 +78,15 @@ func correr() -> void:
 	var boveda:=boca.get_node_or_null("BovedaDeLaCueva")
 	var plantilla: PackedScene=load("res://mundo/kharzun/modulos/preparados/boveda_cueva.scn")
 	verificar(boveda!=null and boveda.get_meta("plantilla_modulo",null)==plantilla,"el acceso usa la bóveda recibida")
+	verificar(boca.has_node("LechoMineralDelAcceso"),"la piedra del vano continúa sobre el suelo exterior")
+	var tramos_norte:=0
+	for muro: MeshInstance3D in ciudad.find_children("MurallaNorte*","MeshInstance3D",false,false):
+		verificar(not muro.get_aabb().has_point(muro.to_local(boca.global_position+Vector3(0,1,-2))),"la muralla termina antes de la boca")
+		tramos_norte+=1
+	verificar(tramos_norte==2,"dos extremos de muralla alrededor del macizo")
+	var borde_cueva := boca.global_position + Vector3(0,1,-2.4)
+	var limite := espacio.intersect_ray(PhysicsRayQueryParameters3D.create(borde_cueva+Vector3.BACK,borde_cueva+Vector3.FORWARD,1))
+	verificar(not limite.is_empty() and str(limite.collider.get_parent().name).begins_with("LimiteTecnico"),"el macizo conserva el límite físico del distrito")
 	verificar(not boca.has_node("CoronaRocosa") and not boca.has_node("OscuridadInterior"),"la fachada anterior no se superpone a la bóveda")
 	verificar(boca.has_node("FondoRocosoDeLaBoca") and not boca.has_node("FondoEnPenumbra"),"fondo nativo en profundidad en lugar de placa negra")
 	for apoyo: StaticBody3D in boca.get_node("FondoRocosoDeLaBoca").find_children("*","StaticBody3D",true,false):
@@ -93,5 +103,14 @@ func correr() -> void:
 			var piso:=espacio.intersect_ray(PhysicsRayQueryParameters3D.create(base+Vector3.UP*.8,base-Vector3.UP,1))
 			var y: float=piso.position.y if not piso.is_empty() else base.y
 			verificar(libre(espacio,Vector3(base.x,y+1.31,base.z)),"recorrido de cueva libre "+str(p))
+	verificar(not is_instance_valid(cueva.muestra_blender),"la cámara usa el revestimiento de todo el recinto")
+	var marcado: Node3D=ajustes_cueva.modelo_marcado.instantiate()
+	cueva.add_child(marcado)
+	var enlace := marcado.find_child("ArmaDelDuelo",true,false) as BoneAttachment3D
+	verificar(enlace!=null and enlace.bone_name=="ManoDerecho" and enlace.has_node("ModeloMeshy"),"El Marcado lleva el mandoble antes del duelo")
+	var copia := marcado.duplicate() as Node3D
+	cueva.add_child(copia)
+	copia.activar_equipo_del_duelo()
+	verificar(copia.find_children("ArmaDelDuelo*","BoneAttachment3D",true,false).size()==1,"una sola espada en la copia de combate")
 	ciudad.queue_free();cueva.queue_free();await cuadros()
 	print("MODULOS_KHARZUN_FINAL controles=",controles," fallos=",fallos);quit(fallos)

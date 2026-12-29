@@ -1,6 +1,7 @@
 extends Node3D
 ## Decoración submarina local: sin colisiones, sonido, misiones o datos de guardado.
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
+const ACCESO_CUEVA := preload("res://mundo/kharzun/cueva/acceso_de_roca.gd")
 var ajustes: Resource
 ## Las algas enmarcan el acceso sin cubrir el vano de la cueva.
 var acceso_cueva := Vector3(30,0,-53)
@@ -23,16 +24,17 @@ func _crear_algas() -> void:
 	for j in 32:
 		var lado: float=-1.0 if j%2 else 1.0
 		var raiz:=Vector3(-122+(j/2)*15.2,.10,lado*53)
-		if Vector2(raiz.x,raiz.z).distance_to(Vector2(acceso_cueva.x,acceso_cueva.z))<5.0:
-			raiz.x=acceso_cueva.x+5.9
+		if absf(raiz.z-acceso_cueva.z)<4.0 and absf(raiz.x-acceso_cueva.x)<ACCESO_CUEVA.SEMIANCHO+1.5:
+			continue
 		raices.append(raiz)
+	var cantidad_periferica := raices.size()
 	# Bolsillos junto a bordes y fachadas; el eje de calles y las pruebas quedan libres.
 	for p: Vector2 in [Vector2(-78,38.8),Vector2(-66,38.8),Vector2(-54.5,39.4),Vector2(-35.5,39.4),Vector2(-85,13),Vector2(-60.5,13),Vector2(-17.5,28),Vector2(24,28.5),Vector2(40.5,11),Vector2(51,34),Vector2(77,34),Vector2(92,38.8)]:
 		raices.append(Vector3(p.x,.10,p.y))
 	var superficie:=SurfaceTool.new();superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in raices.size():
 		var raiz:=raices[i]
-		var periferia:=i<32
+		var periferia:=i<cantidad_periferica
 		for hoja in (6 if periferia else 5):
 			var altura: float=azar.randf_range(1.35,2.6)*ajustes.escala_algas*(1.1 if periferia else .80)
 			var angulo:=azar.randf_range(0,TAU)

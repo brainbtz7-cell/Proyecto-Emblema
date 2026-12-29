@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Cueva de El Marcado revisada en la copia aislada.** Entrada integrada al macizo, continuidad de piedra en los tres ambientes, penumbra y espada en la mano. La revisión gráfica queda pendiente. [Detalle y antecedentes](CUEVA_KHARZUN_Y_PORTADA_ACABADO.md).
+
 **Llamas de antorcha animadas en la copia aislada.** Oscilación suave encima de la sujeción fija, cinco brasas como máximo por emisor cercano y variación de luz de hasta aproximadamente un 9 %. La arena conserva la fase y las brasas. Pasaron ocho controles sin ventanas. La grabación gráfica se interrumpió a petición del creador; la muestra animada usa una captura anterior para ilustrar la oscilación y no es una grabación del juego.
 
 **Antorchas de pared en las Canteras de la copia aislada.** Diez por sector, alternadas a los costados y con dos piezas más altas junto a las terrazas. Llama fija con emisión cálida, iluminación local también en la arena, modelo original con seis niveles de detalle generados en Godot. Cuatro capturas y controles de colocación e iluminación correctos, sin debugger.

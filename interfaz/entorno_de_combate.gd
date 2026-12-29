@@ -50,14 +50,15 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 		ambiente.environment = perfil.duplicate() as Environment
 		add_child(ambiente)
 	# Mantener coordenadas mundiales permite reutilizar las máscaras de suelo y agua.
-	var pendientes: Array[Node] = [escena_origen]
+	var solo_luces_locales: bool = region.get_meta("solo_luces_locales",false)
+	var pendientes: Array[Node] = [region if solo_luces_locales else escena_origen]
 	var luces := 0
 	while not pendientes.is_empty():
 		var nodo: Node = pendientes.pop_back()
 		if nodo==propio or nodo==rival or nodo is CharacterBody3D or nodo.has_method("_al_hablar") or nodo.is_in_group("personajes_con_nombre"):
 			continue
 		pendientes.append_array(nodo.get_children(true))
-		if nodo is DirectionalLight3D and luces == 0:
+		if nodo is DirectionalLight3D and luces == 0 and not solo_luces_locales:
 			var sol := DirectionalLight3D.new()
 			sol.transform = nodo.global_transform
 			sol.light_color = nodo.light_color
@@ -103,7 +104,7 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 			copia.cast_shadow = nodo.cast_shadow
 			add_child(copia)
 			piezas += 1
-	if luces == 0:
+	if luces == 0 and not solo_luces_locales:
 		var sol := DirectionalLight3D.new()
 		sol.rotation_degrees = Vector3(-50, -38, 0)
 		add_child(sol)

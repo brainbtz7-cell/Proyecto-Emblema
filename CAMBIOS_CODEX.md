@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Cueva de El Marcado.** Se integra la bóveda al borde de Kharzun, se reviste el recinto con los módulos recibidos, se atenúa la luz exterior y se monta la espada desde el diálogo. Cambios preparados en la copia aislada para revisión visual.
+
 **Llamas de antorcha animadas en la copia aislada.** Oscilación suave encima de la sujeción fija, cinco brasas como máximo por emisor cercano y variación de luz de hasta aproximadamente un 9 %. La arena conserva la fase y las brasas. Pasaron ocho controles sin ventanas. La grabación gráfica se interrumpió a petición del creador; la muestra animada usa una captura anterior para ilustrar la oscilación y no es una grabación del juego.
 
 **Antorchas de pared en las Canteras de la copia aislada.** Diez por sector, alternadas a los costados y con dos piezas más altas junto a las terrazas. Llama fija con emisión cálida, iluminación local también en la arena, modelo original con seis niveles de detalle generados en Godot. Cuatro capturas y controles de colocación e iluminación correctos, sin debugger.
