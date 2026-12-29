@@ -11,6 +11,7 @@ func correr() -> void:
 	await scene_changed
 	await cuadros(45)
 	enlazar()
+	jugador.nivel_de_prueba=3
 	await listo_para_misiones()
 	var crisis: Node3D=ciudad.get_node("CrisisMinera")
 	crisis.declarar_hostilidad()
@@ -43,11 +44,27 @@ func correr() -> void:
 	await esperar(func() -> bool:return not cierre._ocupado and cierre.resolucion.is_empty(),"salir derrotado no resuelve la misión ni entrega premios")
 	await cuadros(25)
 	await iniciar_pelea()
-	# Solo se prepara el último PV para aislar el flujo narrativo de las cifras de balance.
 	var motor: MotorDeCombate=combate.motor
-	motor.rival.pv=1
-	motor.tirar=func(caras: int) -> int:return caras
-	combate._accion("atacar")
+	var vida_inicial := motor.rival.pv
+	verificar(vida_inicial==cierre.FICHA.salud,"la Madre empieza la pelea con toda su vida")
+	# Dados reproducibles para verificar el flujo completo con el Especialista de nivel 3.
+	var tirada_normal := motor.tirar
+	motor.tirar=func(caras: int) -> int:
+		return caras if motor.fase==MotorDeCombate.Fase.RESOLVIENDO and not motor._siguiente_jugador else 1
+	var ataques := 0
+	for i in motor.encuentro.reglas.rondas_maximas:
+		if not await esperar(func() -> bool:
+			return motor.terminado() or (motor.fase==MotorDeCombate.Fase.JUGADOR and not combate._ocupado),
+			"turno de la rama letal %d"%(i+1)):
+			break
+		if motor.terminado(): break
+		if motor.puede_despejar():
+			combate._despejar.pressed.emit()
+		else:
+			combate._accion("atacar")
+			ataques+=1
+	motor.tirar=tirada_normal
+	verificar(motor.rival.pv==0 and ataques>1,"victoria letal por daño desde la vida completa")
 	await esperar(func() -> bool:return cierre.resolucion=="muerte" and not cierre._ocupado,"victoria vuelve a la aventura y registra muerte")
 	verificar(not cierre.madre.visible and jugador.llaves.tiene("recursos_serrabeak") and not jugador.llaves.tiene("lagrimas_cumbre"),"muerte entrega solo recursos y retira a la Madre")
 	await cuadros(20)
@@ -69,5 +86,36 @@ func correr() -> void:
 	enlazar()
 	verificar(cierre.finalizado and cierre.resolucion=="muerte" and not cierre.madre.visible,"no reaparece el jefe tras cargar")
 	verificar(ciudad.etapas[1].contiene(jugador.global_position),"retorno guardado dentro de Riscabruna")
+	var jefe := ciudad.get_node("BarrioDeCanteros/Jefe") as Node3D
+	var puesto := jefe.global_position
+	var nidal := ciudad.get_node("NidalHerido") as Node3D
+	# Incluye un guardado anterior que terminaría con una de las pasarelas ausente.
+	cierre.ascenso.mostrar_paso(1,false)
+	cierre.actualizar()
+	await cuadros(2)
+	for puente: Node3D in cierre.ascenso.puentes:
+		var forma := puente.get_node("Piso").get_child(0) as CollisionShape3D
+		verificar(puente.visible and not forma.disabled,"pasarela permanente tras el cierre: "+str(puente.name))
+	if not await llegar_al_nidal() or not await cruzar_a_pie(nidal.get_node("HaciaLaCumbre"),cierre.ascenso,false,-1.0):
+		quit(1)
+		return
+	verificar(not jefe.get_meta("guiando_cumbre",false) and not interfaz.dialogo.abierto,
+		"la segunda subida empieza sin guía ni diálogo")
+	if not await cruzar_a_pie(cierre.paso_cumbre,cierre.cumbre,true):
+		quit(1)
+		return
+	verificar(jefe.global_position.is_equal_approx(puesto) and not jefe.get_meta("guiando_cumbre",false),
+		"el jefe se queda en Riscabruna al cruzar las tres pasarelas a pie")
+	verificar(not cierre.cumbre.get_node("EncuentroDeSerrabeak").disponible,"la meseta se puede visitar sin repetir la pelea")
+	var llaves: Array = jugador.llaves.a_diccionario()
+	var progreso: Dictionary = jugador.progreso.a_diccionario()
+	jugador.teletransportar(cierre.cumbre.to_global(Vector3(27,1.5,0)))
+	await cuadros(20)
+	cierre.cumbre.get_node("LecturaDeLaTableta").usar(jugador)
+	await esperar(func() -> bool:return interfaz.dialogo.abierto,"la Tableta reconoce una segunda visita")
+	await drenar()
+	await cuadros(12)
+	verificar(not is_instance_valid(cierre.pagina_tableta) and jugador.llaves.a_diccionario()==llaves
+		and jugador.progreso.a_diccionario()==progreso,"revisitar la Tableta no reinicia viñetas ni duplica recompensas")
 	print("MUERTE_CUMBRE_FINAL: ",fallos==0," · ",total," comprobaciones")
 	quit(0 if fallos==0 else 1)

@@ -74,6 +74,8 @@ func _ready() -> void:
 	var entrada_cumbre: Marker3D=ciudad._entrada(cumbre,"EntradaDesdeAscenso",Vector3(-29,1.45,0),-PI/2)
 	var vuelta: Marker3D=ciudad._entrada(ascenso,"RetornoDeLaMeseta",Vector3(29,15.1,0),PI/2)
 	paso_cumbre=ciudad._paso(ascenso,"HaciaLaMeseta",Vector3(35,15.25,0),-PI/2,entrada_cumbre,"",false)
+	paso_cumbre.permiso_de_acceso=_puede_cruzar_a_la_meseta
+	paso_cumbre._actualizar()
 	ciudad._paso(cumbre,"RegresoAlAscenso",Vector3(-35,1.25,0),PI/2,vuelta,"",false)
 	viaje_ciudad=BoteDeViaje.new()
 	viaje_ciudad.name="RetornoARiscabruna"
@@ -109,16 +111,20 @@ func actualizar() -> void:
 	madre.visible=resolucion!="muerte"
 	(_colision_madre.get_child(0) as CollisionShape3D).set_deferred("disabled",not resolucion.is_empty())
 	cumbre.get_node("EncuentroDeSerrabeak").disponible=resolucion.is_empty()
-	var listo: bool=finalizado or ascenso.puentes.all(func(p: Node3D) -> bool:return p.visible)
-	paso_cumbre._zona.disponible=listo
-	paso_cumbre._cerco.visible=not listo
-	paso_cumbre._forma_cerco.set_deferred("disabled",listo)
-	for i in ascenso.consultas.size():ascenso.consultas[i].disponible=not finalizado and not ascenso.puentes[i].visible
+	for i in ascenso.consultas.size():
+		if finalizado and not ascenso.puentes[i].visible:
+			# Un Acto 1 cerrado siempre deja instalados los pasos, incluso en guardados antiguos.
+			ascenso.mostrar_paso(i,true)
+		ascenso.consultas[i].disponible=not finalizado and not ascenso.puentes[i].visible
+	paso_cumbre._actualizar()
 	if not resolucion.is_empty():_premio_del_encuentro()
 	if finalizado:
 		jugador.llaves.recibir("estribos_del_risco")
 		jugador.doble_salto=true
 		_restaurar_jefe()
+
+func _puede_cruzar_a_la_meseta() -> bool:
+	return ascenso.puentes.all(func(puente: Node3D) -> bool: return puente.visible)
 
 func _physics_process(_delta: float) -> void:
 	if not _listo or Guardado._restaurando:return
@@ -173,7 +179,7 @@ func _dar_bienvenida() -> void:
 	Guardado.solicitar_guardado()
 
 func preparar_paso(indice: int) -> void:
-	if _ocupado or Interfaz.ocupada() or not Encargos.cadena_completa(CADENA) or ascenso.puentes[indice].visible:return
+	if finalizado or _ocupado or Interfaz.ocupada() or not Encargos.cadena_completa(CADENA) or ascenso.puentes[indice].visible:return
 	if indice>0 and not ascenso.puentes[indice-1].visible:return
 	_ocupado=true
 	Interfaz.en_secuencia=true
