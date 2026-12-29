@@ -23,7 +23,8 @@ func revisar_lector(prefijo: String) -> bool:
 	verificar(lector.pagina.mostradas==0 and luminosidad_media(negro,Rect2(Vector2.ZERO,Vector2(negro.get_size())))<.001,"entrada visual en negro sin viñetas o divisiones")
 	if not await esperar_estado(func()->bool:return lector.pagina.mostradas==1 and not lector.pagina.avanzar.disabled,12):verificar(false,"primera viñeta tras el segundo inicial");return false
 	await foto(prefijo+"02_coliseo_atenuado")
-	for numero in range(2,7):
+	var cantidad: int=lector.pagina.datos.paneles.size()
+	for numero in range(2,cantidad+1):
 		if numero%2==0:await clic(lector.pagina.avanzar)
 		else:await aceptar()
 		if numero==3:
@@ -32,10 +33,10 @@ func revisar_lector(prefijo: String) -> bool:
 			await foto(prefijo+"04_presencia_apareciendo")
 		if not await esperar_estado(func()->bool:return lector.pagina.mostradas==numero and not lector.pagina.avanzar.disabled,12):verificar(false,"lectura manual del panel "+str(numero));return false
 		verificar(lector.pagina.mostradas==numero,"una interacción revela un único panel "+str(numero))
-		if numero<6:verificar(lector.pagina.opacidad_borde()==0,"ninguna división anticipada antes del panel "+str(numero))
-		if numero==6:
+		if numero<cantidad:verificar(lector.pagina.opacidad_borde()==0,"ninguna división anticipada antes del panel "+str(numero))
+		if numero==cantidad:
 			if not await esperar_estado(func()->bool:return lector.pagina.opacidad_borde()>.95,5):verificar(false,"entramado tras completar la página");return false
-		var nombres: Array[String]=["", "", "03_llamado", "05_ojos_rojos", "06_pregunta", "07_promesa", "08_pagina_completa"]
+		var nombres: Array[String]=["", "", "03_llamado", "05_ojos_rojos", "06_salvacion", "07_pregunta", "08_promesa", "09_pagina_completa"]
 		await foto(prefijo+nombres[numero])
 	comprobar_cartelas("1280x720")
 	var mostradas: int=lector.pagina.mostradas

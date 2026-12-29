@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Mirada de El Marcado y anticipo de la salvación.** El coliseo ocupa la cuarta viñeta de la segunda página de apertura y los ojos rojos cierran la quinta. La visión posterior pasa a siete viñetas, con la salvación inmediatamente después de la mirada.
+
 **Llegada a Bajíos y rescate.** Se amplía el radio del Desgarracarnes a 9,4 m y se presenta el peligro antes del combate. El animal ocupa el sitio de acompañante y el rótulo espera su bautismo en Junco. Ambas manadas conservan sus cantidades y evitan el camino. La siembra original precalculada se reutiliza; se agregan matas bajas y 7 m de visibilidad. La preferencia de movimiento subacuático se conserva en Configuración, por perfil.
 
 **Cueva de El Marcado.** Se integra la bóveda al borde de Kharzun, se reviste el recinto con los módulos recibidos, se atenúa la luz exterior y se monta la espada desde el diálogo. Cambios preparados en la copia aislada para revisión visual.

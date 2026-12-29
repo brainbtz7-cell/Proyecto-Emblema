@@ -1,5 +1,5 @@
 extends Control
-## Segunda visión aprobada: seis viñetas, lectura manual y confirmación persistente.
+## Segunda visión: siete viñetas, lectura manual y confirmación persistente.
 signal terminada(completa: bool)
 ## Negro inicial antes de revelar el primer panel.
 @export_range(.1,3,.1) var silencio_inicial := 1.0

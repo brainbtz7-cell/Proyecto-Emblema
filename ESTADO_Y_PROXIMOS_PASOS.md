@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Dos visiones ajustadas en la copia aislada.** Coliseo y mirada al cierre de la apertura. Mirada y salvación consecutivas en la segunda visión. Ilustración nueva con Aliento, aureola y el Portavoz suspendido boca arriba, casi horizontal, desde un plano más alejado. Revisión estática del montaje, pendiente comprobar su lectura dentro del juego.
+
 **Despedida de Kharzun y llegada a Bajíos en revisión aislada.** Última cartela, matas adicionales y alcance moderado, rescate contextual y postura asustada junto al protagonista, rótulo tras elegir el nombre y Configuración → Nadar/Correr bajo el agua. La revisión visual y de rendimiento queda pendiente.
 
 **Cueva de El Marcado revisada en la copia aislada.** Entrada integrada al macizo, continuidad de piedra en los tres ambientes, penumbra y espada en la mano. La revisión gráfica queda pendiente. [Detalle y antecedentes](CUEVA_KHARZUN_Y_PORTADA_ACABADO.md).

@@ -123,7 +123,15 @@ func _draw() -> void:
 		var textura:=_texturas[i]
 		if textura==null:continue
 		var region: Array=panel.get("region_uv",[0,0,1,1]);var origen_uv:=Vector2(region[0],region[1]);var extension_uv:=Vector2(region[2],region[3])
-		var relacion:=marco.size.x/marco.size.y;var imagen_relacion:=float(textura.get_width())*extension_uv.x/(textura.get_height()*extension_uv.y);var ancho_uv:=minf(1,relacion/imagen_relacion);var alto_uv:=minf(1,imagen_relacion/relacion)
+		var relacion:=marco.size.x/marco.size.y
+		var imagen_relacion:=float(textura.get_width())*extension_uv.x/(textura.get_height()*extension_uv.y)
+		# En ilustraciones de cuerpo entero, una pantalla ultrapanorámica añade margen lateral.
+		if panel.get("conservar_altura",false) and relacion>imagen_relacion:
+			var ancho := marco.size.y*imagen_relacion
+			marco = Rect2(Vector2(marco.get_center().x-ancho*.5,marco.position.y),Vector2(ancho,marco.size.y))
+			puntos = PackedVector2Array([marco.position,Vector2(marco.end.x,marco.position.y),marco.end,Vector2(marco.position.x,marco.end.y)])
+			relacion = imagen_relacion
+		var ancho_uv:=minf(1,relacion/imagen_relacion);var alto_uv:=minf(1,imagen_relacion/relacion)
 		var foco:=Vector2(float(panel.foco[0]),float(panel.foco[1]));var inicio:=Vector2(clampf(foco.x-ancho_uv*.5,0,1-ancho_uv),clampf(foco.y-alto_uv*.5,0,1-alto_uv));var uvs:=PackedVector2Array()
 		for p: Vector2 in puntos:uvs.append(origen_uv+(inicio+(p-marco.position)/marco.size*Vector2(ancho_uv,alto_uv))*extension_uv)
 		var alfa: float=smoothstep(0,1,_progresos[i])*(1 if ultimo else 1-expansion)

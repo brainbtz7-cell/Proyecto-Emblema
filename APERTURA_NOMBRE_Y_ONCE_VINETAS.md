@@ -1,5 +1,7 @@
 # Apertura: nombre previo, once viñetas y habitación
 
+**Orden vigente en la copia aislada.** La segunda página de la apertura conserva las dos cartelas de la cueva y los ojos cerrados del Portavoz. En los dos últimos lugares se ven el coliseo y luego la mirada roja. La visión posterior al coliseo anticipa la salvación justo después de volver a mostrar esos ojos. [Segunda visión](SEGUNDA_VISION_APROBADA.md).
+
 **La Voz · cueva progresiva y revisión gráfica V3:** primer llamado con encuadre único e intensidades 0,18/0,48/0,90; respuestas del protagonista sobre negro puro. Revisión gráfica autorizada del menú/nombre, once viñetas, habitación, cámara en bordes, salida/retorno E y recorrido hasta la forja. **51 controles sin ventanas aprobados y 44 verificaciones gráficas funcionales correctas; 22 capturas reales. Aviso de recursos retenidos al cerrar, pendiente.** [Guía y alcance](REVISION_APERTURA_LLAMADO_V3.md) · [galería](arte_fuente/revision_apertura_llamado_v3/index.html). Cámara/puerta no requirieron cambios; mobiliario sigue de prueba. Juego habitual `a0edef3` y partida intactos; sin imágenes nuevas, créditos o publicación remota. Sustituye el tratamiento visual de la primera página anterior; se conservan nombre previo y once viñetas.
 
 Revisión en `codex/ajustes-companeros-20261217`, base `f0d22a9`. La solicitud nueva reemplaza el nombre dentro de la viñeta y el montaje anterior del primer sueño. El Documento Maestro v66 conserva su redacción histórica; no se modifica.

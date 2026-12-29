@@ -1,4 +1,8 @@
-# Segunda visión de Kharzun · seis viñetas aprobadas
+# Segunda visión de Kharzun
+
+> **Revisión en la copia aislada.** La mirada de El Marcado ocupa la tercera viñeta. La cuarta anticipa la salvación en un plano amplio del interior sumergido, con roca y agua oscura hasta el borde superior. El Portavoz asciende casi horizontal, boca arriba, con las extremidades relajadas hacia abajo y un halo que nace de Aliento. Después siguen la pregunta, la promesa de la Voz y el regreso al coliseo. Las siete viñetas conservan el avance manual y el fundido de 2,5 s. [Ilustración](interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png) · [Referencias y encargo artístico](arte_fuente/segunda_vision_aprobada/procedencia_salvacion.json).
+
+## Montaje anterior de seis viñetas
 
 > **Revisión gráfica posterior completada:** se corrigió la superposición de cartelas al cerrar, conservando la duración total. [Capturas, controles y estado de integración](SEGUNDA_VISION_REVISION_VISUAL.md). Las referencias inferiores a revisión pendiente describen el estado anterior.
 

@@ -54,22 +54,24 @@ func correr() -> void:
 	v._avanzar();verificar(pagina.mostradas==1,"doble pulsación temprana bloqueada")
 	v.avanzar_tiempo(100);verificar(pagina.mostradas==1 and confirmaciones==0,"esperar no revela el resto ni completa la visión")
 	var datos: Dictionary=pagina.datos
-	verificar(datos.paneles.size()==6 and datos.dialogos.size()==3,"seis imágenes y solo tres parlamentos aprobados")
+	var paneles: int=datos.paneles.size()
+	verificar(paneles==7 and datos.dialogos.size()==3,"siete imágenes y los tres parlamentos aprobados")
 	var textos: Array[String]=["Émil de Kharzun.","¿Quién es?","No temas. Yo estaré contigo."]
 	var nombres: Array[String]=["Voz en la cueva","Émil de Kharzun","Voz en la cueva"]
 	for i in 3:
 		var columna: VBoxContainer=pagina._dialogos[i].caja.get_child(0)
 		verificar(columna.get_child(0).text==nombres[i] and columna.get_child(1).text==textos[i],"texto e identidad del parlamento "+str(i+1))
-	verificar(datos.dialogos[0].panel==1 and datos.dialogos[1].panel==3 and datos.dialogos[2].panel==4,"llamado, pregunta y promesa en sus paneles")
-	verificar(datos.paneles[0].imagen==datos.paneles[5].imagen and datos.paneles[0].foco==datos.paneles[5].foco,"misma fuente y cámara del coliseo al volver")
-	verificar(datos.paneles[2].imagen.ends_with("presencia_ojos_rojos.png") and datos.paneles[3].imagen.ends_with("rostro_inquieto.png"),"presencia aprobada y reacción propia")
-	verificar(float(datos.paneles[4].luminosidad)>float(datos.paneles[1].luminosidad),"la promesa revela más la cueva que el llamado")
-	verificar(datos.paneles[4].marco[2]>datos.paneles[5].marco[2],"la promesa ocupa dos tercios del cierre")
+	verificar(datos.dialogos[0].panel==1 and datos.dialogos[1].panel==4 and datos.dialogos[2].panel==5,"llamado, pregunta y promesa en sus paneles")
+	verificar(datos.paneles[0].imagen==datos.paneles[6].imagen and datos.paneles[0].foco==datos.paneles[6].foco,"misma fuente y cámara del coliseo al volver")
+	verificar(datos.paneles[2].imagen.ends_with("presencia_ojos_rojos.png") and datos.paneles[3].imagen.ends_with("salvacion_del_portavoz.png") and datos.paneles[4].imagen.ends_with("rostro_inquieto.png"),"a la mirada le sigue la salvación y después la reacción")
+	verificar(datos.paneles[3].conservar_altura,"la figura suspendida se conserva entera al ampliar la pantalla")
+	verificar(float(datos.paneles[5].luminosidad)>float(datos.paneles[1].luminosidad),"la promesa revela más la cueva que el llamado")
+	verificar(datos.paneles[5].marco[2]>datos.paneles[6].marco[2],"la promesa ocupa dos tercios del cierre")
 	var total:=0.0
-	for i in 6:
+	for i in paneles:
 		var poli:=poligono(datos.paneles[i]);total+=area(poli)
 		verificar(pagina._texturas[i]!=null,"imagen disponible sin importación global "+str(i+1))
-		for j in range(i+1,6):
+		for j in range(i+1,paneles):
 			var superpuesta:=0.0
 			for interseccion: PackedVector2Array in Geometry2D.intersect_polygons(poli,poligono(datos.paneles[j])):superpuesta+=area(interseccion)
 			verificar(superpuesta<.1,"paneles contiguos sin superposición "+str(i+1)+"/"+str(j+1))
@@ -97,11 +99,11 @@ func correr() -> void:
 	verificar(pagina.mostradas==3,"Enter revela la presencia")
 	v.avanzar_tiempo(.8);verificar(pagina._progresos[2]<1 and pagina.avanzar.disabled,"aparición de los ojos más lenta y sin salto por pulsaciones")
 	v._avanzar();verificar(pagina.mostradas==3,"la reacción espera a terminar la presencia")
-	for i in 3:
+	for i in range(3,paneles):
 		siguiente(v);verificar(pagina.opacidad_borde()==0,"sin entramado antes de acabar el panel "+str(pagina.mostradas))
-	verificar(pagina.mostradas==6 and v.fase=="lectura","la página completa espera una última interacción")
+	verificar(pagina.mostradas==paneles and v.fase=="lectura","la página completa espera una última interacción")
 	v.avanzar_tiempo(2);v.avanzar_tiempo(.5)
-	verificar(pagina.todas_aparecieron() and pagina.opacidad_borde()>0,"entramado posterior a las seis apariciones")
+	verificar(pagina.todas_aparecieron() and pagina.opacidad_borde()>0,"entramado posterior a las siete apariciones")
 	verificar(FileAccess.get_file_as_string(guardado.ruta)==archivo_antes and estado.origen.paso=="segunda_vision","leer la página no adelanta el progreso guardado")
 	v._avanzar();verificar(v.fase=="cierre" and confirmaciones==0,"la última interacción inicia el cierre, no guarda antes")
 	v.avanzar_tiempo(v.duracion_cierre*.1)
