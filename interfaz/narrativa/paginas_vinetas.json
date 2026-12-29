@@ -323,56 +323,24 @@
             0
           ],
           [
-            1600,
+            650,
             0
           ],
           [
-            1600,
-            220
-          ],
-          [
-            0,
-            220
-          ]
-        ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/coliseo_regreso.png",
-        "marco": [
-          0,
-          0,
-          1600,
-          220
-        ],
-        "foco": [
-          0.5,
-          0.4
-        ],
-        "luminosidad": 0.42
-      },
-      {
-        "poligono": [
-          [
-            0,
-            220
-          ],
-          [
             650,
-            220
-          ],
-          [
-            650,
-            570
+            430
           ],
           [
             0,
-            570
+            430
           ]
         ],
         "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_general.png",
         "marco": [
           0,
-          220,
+          0,
           650,
-          350
+          430
         ],
         "foco": [
           0.5,
@@ -384,27 +352,27 @@
         "poligono": [
           [
             650,
-            220
+            0
           ],
           [
             1600,
-            220
+            0
           ],
           [
             1600,
-            570
+            430
           ],
           [
             650,
-            570
+            430
           ]
         ],
         "imagen": "res://interfaz/narrativa/arte_vinetas/presencia_ojos_rojos.png",
         "marco": [
           650,
-          220,
+          0,
           950,
-          350
+          430
         ],
         "foco": [
           0.5,
@@ -414,64 +382,30 @@
         "duracion_aparicion": 1.4
       },
       {
-        "imagen": "res://interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png",
-        "foco": [
-          0.5,
-          0.5
-        ],
-        "duracion_aparicion": 1.2,
-        "luz_inicial": 0.48,
-        "conservar_altura": true,
-        "marco": [
-          0,
-          570,
-          700,
-          540
-        ],
         "poligono": [
           [
             0,
-            570
+            430
           ],
           [
-            700,
-            570
+            650,
+            430
           ],
           [
-            700,
-            1110
+            650,
+            930
           ],
           [
             0,
-            1110
-          ]
-        ]
-      },
-      {
-        "poligono": [
-          [
-            700,
-            570
-          ],
-          [
-            1600,
-            570
-          ],
-          [
-            1600,
-            1110
-          ],
-          [
-            700,
-            1110
+            930
           ]
         ],
         "imagen": "res://interfaz/narrativa/arte_vinetas/rostro_inquieto.png",
         "marco": [
-          700,
-          570,
-          900,
-          540
+          0,
+          430,
+          650,
+          500
         ],
         "foco": [
           0.5,
@@ -483,14 +417,14 @@
         "poligono": [
           [
             0,
-            1110
+            930
           ],
           [
-            1067,
-            1110
+            650,
+            930
           ],
           [
-            1067,
+            650,
             1400
           ],
           [
@@ -501,9 +435,9 @@
         "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
         "marco": [
           0,
-          1110,
-          1067,
-          290
+          930,
+          650,
+          470
         ],
         "foco": [
           0.5,
@@ -512,131 +446,103 @@
         "luminosidad": 0.76
       },
       {
-        "poligono": [
-          [
-            1067,
-            1110
-          ],
-          [
-            1600,
-            1110
-          ],
-          [
-            1600,
-            1400
-          ],
-          [
-            1067,
-            1400
-          ]
-        ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/coliseo_regreso.png",
-        "marco": [
-          1067,
-          1110,
-          533,
-          290
-        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png",
         "foco": [
           0.5,
-          0.4
+          0.5
         ],
-        "luminosidad": 0.85
+        "duracion_aparicion": 1.2,
+        "luz_inicial": 0.48,
+        "conservar_altura": true,
+        "marco": [
+          650,
+          430,
+          950,
+          970
+        ],
+        "poligono": [
+          [
+            650,
+            430
+          ],
+          [
+            1600,
+            430
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            650,
+            1400
+          ]
+        ]
       }
     ],
     "bordes": [
       [
         [
-          0,
-          220
-        ],
-        [
-          1600,
-          220
-        ]
-      ],
-      [
-        [
           650,
-          220
+          0
         ],
         [
           650,
-          570
-        ]
-      ],
-      [
-        [
-          0,
-          570
-        ],
-        [
-          1600,
-          570
-        ]
-      ],
-      [
-        [
-          700,
-          570
-        ],
-        [
-          700,
-          1110
-        ]
-      ],
-      [
-        [
-          0,
-          1110
-        ],
-        [
-          1600,
-          1110
-        ]
-      ],
-      [
-        [
-          1067,
-          1110
-        ],
-        [
-          1067,
           1400
+        ]
+      ],
+      [
+        [
+          0,
+          430
+        ],
+        [
+          1600,
+          430
+        ]
+      ],
+      [
+        [
+          0,
+          930
+        ],
+        [
+          650,
+          930
         ]
       ]
     ],
     "dialogos": [
       {
-        "panel": 1,
+        "panel": 0,
         "rect": [
-          34,
-          392,
-          582,
-          150
+          35,
+          228,
+          580,
+          170
         ],
         "habla": "Voz en la cueva",
         "texto": "{nombre}.",
         "entidad": "voz"
       },
       {
-        "panel": 4,
+        "panel": 2,
         "rect": [
+          35,
           735,
-          917,
-          830,
-          160
+          580,
+          165
         ],
         "habla": "{nombre}",
         "texto": "¿Quién es?"
       },
       {
-        "panel": 5,
+        "panel": 3,
         "rect": [
-          40,
-          1172,
-          987,
-          191
+          35,
+          1110,
+          580,
+          245
         ],
         "habla": "Voz en la cueva",
         "texto": "No temas. Yo estaré contigo.",

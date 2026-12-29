@@ -17,6 +17,14 @@ func seleccionar(encargo: Resource) -> void:
 	var indice: int = interfaz.tablon._publicaciones.find(encargo)
 	verificar(indice>=0,"anuncio en el grupo actual: "+encargo.titulo)
 	if indice>=0:interfaz.tablon._seleccionar(indice)
+func pulsar_interactuar() -> void:
+	var evento := InputEventAction.new()
+	evento.action = &"interactuar"
+	evento.pressed = true
+	root.push_input(evento)
+	evento = InputEventAction.new()
+	evento.action = &"interactuar"
+	root.push_input(evento)
 func datos_investigacion() -> Array[Dictionary]:
 	var lista: Array[Dictionary] = []
 	for id: StringName in preload("res://encargos/cadenas/puerto_junco.tres").encargos:
@@ -59,12 +67,12 @@ func correr() -> void:
 	verificar(tablon.get_node("Globo").visible,"tablón con un anuncio nuevo muestra exclamación")
 	interfaz.abrir_tablon(tablon)
 	seleccionar(LOMOS)
-	interfaz.tablon._activar()
+	pulsar_interactuar()
 	verificar(gestor.estado_de(LOMOS)==1 and not tablon.get_node("Globo").visible,"aceptar único anuncio apaga exclamación")
 	verificar(not bardo.visible,"aceptar la primera misión no adelanta al bardo")
 	for i in 7:gestor.contar(LOMOS.clave_de_conteo,StringName("lomo%d"%i))
-	verificar(not bardo.visible and not tablon.get_node("Globo").visible,"cumplir sin entregar no adelanta bosque ni muestra oferta")
-	interfaz.tablon._activar()
+	verificar(not bardo.visible and tablon.get_node("Globo").visible and tablon.get_node("Globo").modulate==Color("ffda57"),"cumplir sin entregar señala la entrega sin adelantar al Bardo")
+	pulsar_interactuar()
 	verificar(gestor.estado_de(LOMOS)==3,"primera misión se entrega desde el tablón sin volver al pescador")
 	verificar(bardo.visible and apariciones.momento==apariciones.Momento.BOSQUE and apariciones._musical.visible,"entrega habilita al bardo tocando en el bosque")
 	verificar(interfaz.tablon._publicaciones.size()==2 and not interfaz.tablon._publicaciones.has(LOMOS),"grupo de pendientes no mezcla completados")
@@ -74,11 +82,11 @@ func correr() -> void:
 	verificar(gestor.estado_de(LOMOS)==3,"historial no vuelve a entregar premios")
 	interfaz.tablon.mostrar_grupo(false)
 	seleccionar(DEFENSAS)
-	verificar(interfaz.tablon.accion.text=="Hablar con el jefe pesquero","acción nombra al contacto concreto")
-	interfaz.tablon._activar()
-	verificar(interfaz.tablon.lista.get_item_text(interfaz.tablon._seleccion).contains("jefe pesquero"),"consulta pendiente también nombra al contacto")
-	seleccionar(CUERO)
-	interfaz.tablon._activar()
+	verificar(interfaz.tablon.accion.text.ends_with("Hablar con el jefe pesquero"),"acción nombra al contacto concreto")
+	pulsar_interactuar()
+	verificar(gestor.consulta_pendiente(DEFENSAS),"la consulta sigue requiriendo al jefe pesquero")
+	verificar(interfaz.tablon._publicaciones[interfaz.tablon._seleccion]==CUERO,"aceptar señala el siguiente anuncio disponible")
+	pulsar_interactuar()
 	verificar(not tablon.get_node("Globo").visible,"sin anuncios por tomar no queda exclamación aunque haya consultas")
 	interfaz._cerrar_tablon()
 	await create_timer(.25).timeout

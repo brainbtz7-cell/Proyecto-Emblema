@@ -21,22 +21,22 @@ func comprobar_cartelas(etiqueta: String) -> void:
 func revisar_lector(prefijo: String) -> bool:
 	var negro:=await foto(prefijo+"01_negro_inicial")
 	verificar(lector.pagina.mostradas==0 and luminosidad_media(negro,Rect2(Vector2.ZERO,Vector2(negro.get_size())))<.001,"entrada visual en negro sin viñetas o divisiones")
-	if not await esperar_estado(func()->bool:return lector.pagina.mostradas==1 and not lector.pagina.avanzar.disabled,12):verificar(false,"primera viñeta tras el segundo inicial");return false
-	await foto(prefijo+"02_coliseo_atenuado")
+	if not await esperar_estado(func()->bool:return lector.pagina.mostradas==1 and lector.pagina.terminada_aparicion(),12):verificar(false,"primera viñeta tras el segundo inicial");return false
+	await foto(prefijo+"02_llamado")
 	var cantidad: int=lector.pagina.datos.paneles.size()
 	for numero in range(2,cantidad+1):
 		if numero%2==0:await clic(lector.pagina.avanzar)
 		else:await aceptar()
-		if numero==3:
+		if numero==2:
 			await create_timer(.28).timeout
-			verificar(lector.pagina._progresos[2]>0 and lector.pagina._progresos[2]<1,"ojos aparecen progresivamente sin salto")
-			await foto(prefijo+"04_presencia_apareciendo")
-		if not await esperar_estado(func()->bool:return lector.pagina.mostradas==numero and not lector.pagina.avanzar.disabled,12):verificar(false,"lectura manual del panel "+str(numero));return false
+			verificar(lector.pagina._progresos[1]>0 and lector.pagina._progresos[1]<1,"ojos aparecen progresivamente")
+			await foto(prefijo+"03_presencia_apareciendo")
+		if not await esperar_estado(func()->bool:return lector.pagina.mostradas==numero and lector.pagina.terminada_aparicion(),12):verificar(false,"lectura manual del panel "+str(numero));return false
 		verificar(lector.pagina.mostradas==numero,"una interacción revela un único panel "+str(numero))
 		if numero<cantidad:verificar(lector.pagina.opacidad_borde()==0,"ninguna división anticipada antes del panel "+str(numero))
 		if numero==cantidad:
 			if not await esperar_estado(func()->bool:return lector.pagina.opacidad_borde()>.95,5):verificar(false,"entramado tras completar la página");return false
-		var nombres: Array[String]=["", "", "03_llamado", "05_ojos_rojos", "06_salvacion", "07_pregunta", "08_promesa", "09_pagina_completa"]
+		var nombres: Array[String]=["", "", "04_ojos_rojos", "05_pregunta", "06_promesa", "07_salvacion"]
 		await foto(prefijo+nombres[numero])
 	comprobar_cartelas("1280x720")
 	var mostradas: int=lector.pagina.mostradas

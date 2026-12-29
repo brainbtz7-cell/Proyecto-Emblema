@@ -29,7 +29,7 @@ func avanzar_tiempo(delta: float) -> void:
 		"espera":
 			if tiempo>=ajustes.espera_inicial:_ejecutar("panel",1)
 		"lectura","error_guardado","error_traslado":
-			pagina.avanzar.disabled=tiempo<ajustes.pausa_lectura or not pagina.terminada_aparicion()
+			pagina.habilitar_avance(tiempo>=ajustes.pausa_lectura)
 		"cambio":
 			pagina.avanzar.disabled=true;pagina.modulate.a=1-smoothstep(0,1,clampf(tiempo/ajustes.cambio_pagina,0,1))
 			if tiempo>=ajustes.cambio_pagina:
@@ -43,6 +43,7 @@ func _avanzar() -> void:
 	if fase=="error_guardado":_ejecutar(_pendiente,_valor_pendiente);return
 	if fase=="error_traslado":fase="cierre";tiempo=0;return
 	if fase!="lectura":return
+	pagina.completar_aparicion()
 	if pagina.mostradas<pagina.datos.paneles.size():_ejecutar("panel",pagina.mostradas+1)
 	else:fase="cierre";tiempo=0;pagina.avanzar.disabled=true
 func _ejecutar(accion: String,valor: int) -> void:
@@ -50,7 +51,9 @@ func _ejecutar(accion: String,valor: int) -> void:
 	if not guardar_paso.is_valid() or not guardar_paso.call(accion,valor):
 		fase="error_guardado";pagina.mostrar_error("No se pudo guardar el avance. Pulsá para reintentar.");return
 	pagina._error_visible=false
-	if accion=="panel":pagina.revelar(valor-1);fase="lectura"
+	if accion=="panel":
+		pagina.revelar(valor-1);fase="lectura"
+		pagina.habilitar_avance(ajustes.pausa_lectura<=0)
 	else:fase="cambio"
 func mostrar_error_traslado(texto: String) -> void:
 	fase="error_traslado";tiempo=0;pagina.modulate.a=1;pagina.mostrar_error(texto+" Pulsá para reintentar.")

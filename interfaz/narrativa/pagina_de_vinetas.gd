@@ -87,7 +87,22 @@ func _dimensionar() -> void:
 
 func revelar(indice: int) -> void:
 	if indice!=mostradas or indice>=_progresos.size():return
+	completar_aparicion()
 	mostradas+=1;actualizar_ui();queue_redraw()
+
+func completar_aparicion() -> void:
+	if mostradas == 0 or _progresos[mostradas-1] >= 1.0:
+		return
+	_progresos[mostradas-1] = 1.0
+	actualizar_ui()
+	queue_redraw()
+
+func habilitar_avance(activo := true) -> void:
+	var recuperar_foco := avanzar.disabled and activo
+	avanzar.disabled = not activo
+	if recuperar_foco:
+		avanzar.grab_focus()
+
 func avanzar_tiempo(delta: float) -> void:
 	var completa_antes:=todas_aparecieron()
 	for i in mostradas:

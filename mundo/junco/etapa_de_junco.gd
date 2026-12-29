@@ -140,8 +140,11 @@ func _ambientar() -> void:
 	for i in 100:
 		var p := Vector2(_azar.randf_range(-34,34),_azar.randf_range(19,23)*(1 if i%2 else -1))
 		if indice==2 and p.x>18:continue
+		var escala := _azar.randf_range(1.3,2.4)
+		var giro := _azar.randf()*TAU
+		if p.y>0:continue
 		var h := terreno.altura_en(p.x+global_position.x,p.y+global_position.z)
-		var roca := prop("Roca",Vector3(p.x,h,p.y),"Rocas",_azar.randf_range(1.3,2.4),_azar.randf()*TAU)
+		var roca := prop("Roca",Vector3(p.x,h,p.y),"Rocas",escala,giro)
 		_caja(roca,Vector3(0,.25,0),Vector3(1.3,.65,1.3))
 	for lado in [-1,1]:
 		if (indice!=0 or lado==1):continue
@@ -155,7 +158,10 @@ func _ambientar() -> void:
 		if indice==1 and absf(p.x)<10 and absf(p.y)<12:continue
 		if indice==2 and (p.x>18 or (p.x> -25 and p.x< -2 and p.y> -8 and p.y<8)):continue
 		var h := terreno.altura_en(global_position.x+p.x,global_position.z+p.y)
-		prop("Juncal" if h<.4 else "Matorral",Vector3(p.x,h,p.y),"Vegetacion",_azar.randf_range(.55,1.3),_azar.randf()*TAU)
+		var escala := _azar.randf_range(.55,1.3)
+		var giro := _azar.randf()*TAU
+		if p.y>=15.5 and h>=.4:continue
+		prop("Juncal" if h<.4 else "Matorral",Vector3(p.x,h,p.y),"Vegetacion",escala,giro)
 	for p: Vector2 in [Vector2(-26,-18),Vector2(-7,-22),Vector2(10,-22),Vector2(27,-17),Vector2(-27,20),Vector2(20,21)]:
 		if indice==2 and p.x>18:continue
 		prop("ArbolCostero",Vector3(p.x,terreno.altura_en(global_position.x+p.x,global_position.z+p.y),p.y),"Vegetacion",_azar.randf_range(1.3,1.7),_azar.randf()*TAU)

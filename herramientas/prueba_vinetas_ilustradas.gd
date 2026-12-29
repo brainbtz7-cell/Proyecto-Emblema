@@ -31,9 +31,8 @@ func correr() -> void:
 	verificar(v.pagina.datos.paneles.size()==6 and v.pagina.find_children("*","LineEdit").is_empty(),"seis paneles sin campo de nombre")
 	v.avanzar_tiempo(v.ajustes.silencio_inicial)
 	verificar(v.pagina.mostradas==1,"solo primera viñeta al comenzar")
-	v._avanzar();verificar(v.pagina.mostradas==1,"pulsación temprana bloqueada")
 	v.avanzar_tiempo(.3);verificar(v.pagina._progresos[0]>0 and v.pagina._progresos[0]<1,"aparición gradual")
-	v.avanzar_tiempo(2);verificar(v.avanzar.has_focus(),"foco de teclado tras la aparición")
+	verificar(v.avanzar.has_focus() and not v.avanzar.disabled,"el teclado puede avanzar durante la aparición")
 	var tecla:=InputEventAction.new();tecla.action=&"ui_accept";tecla.pressed=true;root.push_input(tecla);tecla=InputEventAction.new();tecla.action=&"ui_accept";root.push_input(tecla);await cuadros(2)
 	verificar(v.pagina.mostradas==2 and v.pagina._progresos[0]==1,"Enter revela la segunda sin borrar la primera")
 	v.avanzar_tiempo(2)
@@ -71,7 +70,7 @@ func correr() -> void:
 	var segunda:=load("res://interfaz/narrativa/segunda_vision.gd").new() as Control
 	segunda.confirmar_cierre=func() -> bool:return true
 	root.add_child(segunda);segunda.set_process(false)
-	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==7,"visión posterior al coliseo conservada aparte")
+	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==5,"visión posterior al coliseo conservada aparte")
 	segunda.avanzar_tiempo(segunda.silencio_inicial)
 	for i in segunda.pagina.datos.paneles.size():segunda.avanzar_tiempo(2);segunda._avanzar()
 	segunda.avanzar_tiempo(segunda.duracion_cierre);verificar(segunda._terminada,"segunda visión conserva su confirmación")

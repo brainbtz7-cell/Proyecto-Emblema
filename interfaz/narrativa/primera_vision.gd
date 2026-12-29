@@ -26,8 +26,7 @@ func avanzar_tiempo(delta: float) -> void:
 		&"silencio":
 			if tiempo_fase>=ajustes.silencio_inicial:_mostrar_siguiente()
 		&"dialogo",&"reintentar_cierre":
-			var bloqueado:=avanzar.disabled;avanzar.disabled=tiempo_fase<ajustes.pausa_de_lectura or not pagina.terminada_aparicion()
-			if bloqueado and not avanzar.disabled:avanzar.grab_focus()
+			pagina.habilitar_avance(tiempo_fase>=ajustes.pausa_de_lectura)
 		&"cambio_pagina":
 			pagina.modulate.a=1-smoothstep(0,1,clampf(tiempo_fase/ajustes.cambio_de_pagina,0,1))
 			if tiempo_fase>=ajustes.cambio_de_pagina:pagina.cargar_pagina("despertar");_mostrar_siguiente()
@@ -36,11 +35,14 @@ func avanzar_tiempo(delta: float) -> void:
 			pagina.expansion=smoothstep(0,.6,p);pagina.modulate.a=1-smoothstep(.6,1,p);pagina.actualizar_ui();pagina.queue_redraw()
 			if p>=1:_finalizar_vision()
 func _mostrar_siguiente() -> void:
-	_cambiar_fase(&"dialogo");pagina.revelar(pagina.mostradas);avanzar.disabled=true
+	_cambiar_fase(&"dialogo")
+	pagina.revelar(pagina.mostradas)
+	pagina.habilitar_avance(ajustes.pausa_de_lectura<=0)
 func _avanzar() -> void:
 	if avanzar.disabled or _despachada:return
 	if fase==&"reintentar_cierre":_finalizar_vision();return
 	if fase!=&"dialogo":return
+	pagina.completar_aparicion()
 	if pagina.mostradas<pagina.datos.paneles.size():_mostrar_siguiente()
 	elif pagina.tipo=="primera":_cambiar_fase(&"cambio_pagina");avanzar.disabled=true
 	else:_cambiar_fase(&"cierre");avanzar.disabled=true;fondo.ajustes.probabilidad_resonancia=0;fondo._grupo_ya_sono=true

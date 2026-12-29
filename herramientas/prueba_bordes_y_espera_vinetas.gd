@@ -26,9 +26,10 @@ func correr() -> void:
 		pagina.cargar_pagina(tipo)
 		verificar(pagina.opacidad_borde()==0 and not pagina.todas_aparecieron(),"página sin revelar no anticipa bordes: "+tipo)
 		for i in pagina.datos.paneles.size():
-			pagina.revelar(i);pagina.avanzar_tiempo(pagina.duracion_aparicion*.5)
+			var duracion: float=pagina.datos.paneles[i].get("duracion_aparicion",pagina.duracion_aparicion)
+			pagina.revelar(i);pagina.avanzar_tiempo(duracion*.5)
 			verificar(pagina.opacidad_borde()==0,"sin bordes con panel parcial: "+tipo+"/"+str(i+1))
-			pagina.avanzar_tiempo(pagina.duracion_aparicion*.5)
+			pagina.avanzar_tiempo(duracion*.5)
 			verificar(pagina.opacidad_borde()==0,"terminar un panel no adelanta la trama: "+tipo+"/"+str(i+1))
 			if i==0:
 				pagina.avanzar_tiempo(20)

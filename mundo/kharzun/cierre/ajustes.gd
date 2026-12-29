@@ -6,7 +6,7 @@ extends Resource
 ## Despedida breve de la habitación, sin cambiar colisiones o movimiento del jugador.
 @export_range(.1,3,.1) var salida_veterano := 1.6
 @export_range(0,4,.1) var espera_inicial := 1.0
-@export_range(.1,3,.1) var pausa_lectura := .9
+@export_range(0,3,.1) var pausa_lectura := 0.0
 @export_range(.1,3,.1) var aparicion := .7
 @export_range(.1,3,.1) var cambio_pagina := .8
 @export_range(.1,4,.1) var fundido_final := 1.5
