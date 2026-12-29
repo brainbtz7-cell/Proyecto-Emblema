@@ -5,6 +5,7 @@ const TALLER := preload("res://mundo/mallas_de_entorno.gd")
 const PIEZAS := preload("res://mundo/edificios/interior_de_taberna.gd")
 const ROCAS := preload("res://mundo/costa/catalogo_rocas_recibidas.gd")
 const MODULOS := preload("res://mundo/riscabruna/modulos_canteras.gd")
+const ANTORCHAS := preload("res://mundo/riscabruna/antorchas_de_cantera.gd")
 # Las bancadas se abren en el centro, donde el derrumbe cortó el frente.
 const CORTES_DE_TERRAZA := [
 	[Vector2(-11.8, 4.8), Vector2(-7.55, 4.5), Vector2(-3.7, 3.6), Vector2(3.8, 3.8)],
@@ -37,6 +38,7 @@ func _ready() -> void:
 	add_child(_suelo)
 
 	MODULOS.instalar(self, _suelo, tramo)
+	ANTORCHAS.instalar(self, tramo)
 	_rematar_extremos()
 	var taller := TALLER.new()
 	var m := PIEZAS.materiales(Color("a49c8c"), Color("657278"))

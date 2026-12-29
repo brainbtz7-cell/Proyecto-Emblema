@@ -1,6 +1,6 @@
 class_name EntornoDeCombate
 extends Node3D
-## Copia solo geometría visible. No duplica NPC, scripts, colisiones ni lógica del mapa.
+## Copia geometría y luces decorativas del entorno al escenario del combate.
 
 ## Radio del decorado que acompaña a la pelea.
 @export var radio := 70.0
@@ -65,6 +65,12 @@ func preparar(propio: Node3D, rival: Node3D, _vista: SubViewport,
 			sol.shadow_enabled = nodo.shadow_enabled
 			add_child(sol)
 			luces += 1
+		elif nodo is OmniLight3D and nodo.is_in_group("luz_local_de_cantera") and nodo.is_visible_in_tree():
+			var alcance_de_luz: float = nodo.omni_range + 6.0
+			if nodo.global_position.distance_squared_to(origen) <= alcance_de_luz * alcance_de_luz:
+				var luz := nodo.duplicate(0) as OmniLight3D
+				luz.transform = nodo.global_transform
+				add_child(luz)
 		elif nodo is MeshInstance3D or nodo is MultiMeshInstance3D:
 			if not nodo.is_visible_in_tree():
 				continue

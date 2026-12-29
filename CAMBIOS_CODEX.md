@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Antorchas de pared en las Canteras de la copia aislada.** Diez por sector, alternadas a los costados y con dos piezas más altas junto a las terrazas. Llama fija con emisión cálida, iluminación local también en la arena, modelo original con seis niveles de detalle generados en Godot. Cuatro capturas y controles de colocación e iluminación correctos, sin debugger.
+
 **Bóveda continua en los tres tramos de las Canteras.** Se solapan cinco módulos por sector, con las bocas abiertas y una colisión alta por tramo. La altura libre en las uniones medidas es de al menos 5,53 m. Pasaron 134 comprobaciones y la revisión gráfica en la copia aislada, sin debugger. Las antorchas laterales quedan para el siguiente paso.
 
 **Terrazas de extracción corregidas en la copia aislada.** Las tres bancadas usan frentes cortos de la pared estratificada, asentados al suelo y separados por el corte del derrumbe. Se reemplazan las rocas costeras estiradas y se apoyan los restos de la escalera. 114 comprobaciones aprobadas sin ventanas.
