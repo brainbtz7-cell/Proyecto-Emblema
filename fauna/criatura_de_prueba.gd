@@ -33,6 +33,7 @@ extends CharacterBody3D
 @export var velocidad := 1.5
 ## Hasta qué distancia de su punto de aparición se aleja.
 @export var radio_de_paseo := 7.0
+var filtro_de_paseo := Callable()
 ## Segundos que se queda quieto entre un paseo y otro.
 @export var pausa_minima := 1.5
 @export var pausa_maxima := 5.0
@@ -165,6 +166,7 @@ func _trayecto_de_paseo(destino: Vector3) -> bool:
 	var espacio:=get_world_3d().direct_space_state
 	for tramo in range(1,tramos+1):
 		var posicion:=global_position.lerp(destino,float(tramo)/tramos)
+		if filtro_de_paseo.is_valid() and not filtro_de_paseo.call(posicion):return false
 		posicion.y=apoyo_anterior.y
 		var apoyo:=Suelo.apoyo_cercano(self,posicion,.46,.52)
 		if apoyo.is_empty() or apoyo.position.y<altura_minima or apoyo.normal.y<normal_minima:return false

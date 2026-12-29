@@ -1,5 +1,6 @@
 extends "res://jugador/jugador.gd"
 ## El controlador general permanece intacto: esta regla solo existe en Kharzun.
+const MOVIMIENTO := preload("res://nucleo/preferencias_de_movimiento.gd")
 var regresando_al_apoyo := false
 func _init() -> void:nivel_de_prueba=1
 func _ready() -> void:
@@ -28,11 +29,11 @@ func _actualizar_acompanante_domador() -> void:
 	if is_instance_valid(modelo):modelo.set_meta("whiskerwolf_reclutado",false)
 func _physics_process(delta: float) -> void:
 	var ciudad := get_parent()
-	var seco: bool = ciudad.en_camara_seca(global_position)
+	var seco: bool = ciudad.en_camara_seca(global_position) or ciudad.en_habitacion(global_position)
 	var entrada := Input.get_vector("mover_izquierda","mover_derecha","mover_adelante","mover_atras") if not Interfaz.ocupada() else Vector2.ZERO
-	var esprintando := not seco and Input.is_action_pressed("correr") and entrada.length_squared()>.01
-	if esprintando or (regresando_al_apoyo and not seco):
-		_desplazamiento_sumergido(delta,entrada,esprintando)
+	var nadar_rapido := not seco and MOVIMIENTO.nadar_al_acelerar() and Input.is_action_pressed("correr") and entrada.length_squared()>.01
+	if nadar_rapido or (regresando_al_apoyo and not seco):
+		_desplazamiento_sumergido(delta,entrada,nadar_rapido)
 	else:
 		nadando=false;modelo.nadando=false;regresando_al_apoyo=false
 		super._physics_process(delta)

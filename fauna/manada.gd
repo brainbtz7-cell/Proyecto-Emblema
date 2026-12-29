@@ -17,6 +17,11 @@ extends Node3D
 ## Solo aparecen donde el suelo esté entre estas dos alturas, en metros.
 @export var altura_minima := -0.25
 @export var altura_maxima := 2.0
+## Margen libre medido desde los senderos de Salbruma. Cero permite cruzarlos.
+@export var margen_del_sendero := 0.0
+## Claro reservado a una escena o encuentro cercano.
+@export var centro_excluido := Vector2.ZERO
+@export var radio_excluido := 0.0
 
 
 ## Segundos de juego desde cada derrota. La pausa detiene las cuentas; cerrar el juego las conserva.
@@ -68,6 +73,8 @@ func _crear_uno(clave: String) -> void:
 		var distancia := sqrt(randf()) * radio
 		var x := global_position.x + cos(angulo) * distancia
 		var z := global_position.z + sin(angulo) * distancia
+		if not _permite_punto(Vector3(x,0,z)):
+			continue
 		var altura := Suelo.altura_en(self, x, z)
 		if is_nan(altura) or altura < altura_minima or altura > altura_maxima:
 			continue
@@ -79,12 +86,20 @@ func _crear_uno(clave: String) -> void:
 		# Cada animal que aparece tira por su cuenta para ser Anómalo.
 		if nuevo is CriaturaDePrueba:
 			nuevo.clave_de_experiencia = clave
+			if margen_del_sendero>0.0 or radio_excluido>0.0:
+				nuevo.filtro_de_paseo = _permite_punto
 			if FaunaAnomala.tirar():
 				nuevo.anomala = true
 		nuevo.position = to_local(sitio)
 		nuevo.rotation.y = randf() * TAU
 		add_child(nuevo)
 		return
+
+func _permite_punto(punto: Vector3) -> bool:
+	var plano := Vector2(punto.x,punto.z)
+	if radio_excluido>0.0 and plano.distance_squared_to(centro_excluido)<radio_excluido*radio_excluido:
+		return false
+	return margen_del_sendero<=0.0 or TrazadoSalbruma.distancia_a_camino(plano)>=margen_del_sendero
 
 func _libre_de_obstaculos(sitio: Vector3) -> bool:
 	var esfera:=SphereShape3D.new()

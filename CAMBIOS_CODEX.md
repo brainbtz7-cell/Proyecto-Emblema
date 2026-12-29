@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Llegada a Bajíos y rescate.** Se amplía el radio del Desgarracarnes a 9,4 m y se presenta el peligro antes del combate. El animal ocupa el sitio de acompañante y el rótulo espera su bautismo en Junco. Ambas manadas conservan sus cantidades y evitan el camino. La siembra original precalculada se reutiliza; se agregan matas bajas y 7 m de visibilidad. La preferencia de movimiento subacuático se conserva en Configuración, por perfil.
+
 **Cueva de El Marcado.** Se integra la bóveda al borde de Kharzun, se reviste el recinto con los módulos recibidos, se atenúa la luz exterior y se monta la espada desde el diálogo. Cambios preparados en la copia aislada para revisión visual.
 
 **Llamas de antorcha animadas en la copia aislada.** Oscilación suave encima de la sujeción fija, cinco brasas como máximo por emisor cercano y variación de luz de hasta aproximadamente un 9 %. La arena conserva la fase y las brasas. Pasaron ocho controles sin ventanas. La grabación gráfica se interrumpió a petición del creador; la muestra animada usa una captura anterior para ilustrar la oscilación y no es una grabación del juego.

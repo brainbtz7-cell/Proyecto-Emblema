@@ -119,9 +119,7 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 			companero_domador.add_child(rotulo)
 		companero_domador.name = "WhiskerwolfEnCombate"
 		escenario.add_child(companero_domador)
-		companero_domador.position = puntos[0]+desplazamiento_companero
-		companero_domador.position.y = entorno.altura(companero_domador.position.x,companero_domador.position.z,puntos[0].y)
-		companero_domador.look_at(Vector3(puntos[1].x,companero_domador.position.y,puntos[1].z))
+		_colocar_al_lado_del_jugador(companero_domador)
 	camara.position = centro + camara_del_encuentro
 	camara.position.y = maxf(camara.position.y, entorno.altura(camara.position.x, camara.position.z, centro.y) + 3)
 	camara.look_at(Vector3(centro.x, (puntos[0].y + puntos[1].y) * .5, centro.z) + mira_del_encuentro)
@@ -132,6 +130,18 @@ func presentar(propio: Node3D, rival: Node3D, arma := "") -> void:
 	if _camara_origen != null:
 		_capas_origen = _camara_origen.cull_mask
 		_camara_origen.cull_mask = 0
+
+func mostrar_animal_del_rescate() -> void:
+	var rescatado: Node3D = load("res://fauna/companeros/figura_whiskerwolf.gd").new()
+	rescatado.name = "AnimalAcorraladoEnCombate"
+	crear_contexto().add_child(rescatado)
+	_colocar_al_lado_del_jugador(rescatado)
+	rescatado.asustarse(true)
+
+func _colocar_al_lado_del_jugador(animal: Node3D) -> void:
+	animal.position = modelo_propio.position + desplazamiento_companero
+	animal.position.y = entorno.altura(animal.position.x,animal.position.z,modelo_propio.position.y)
+	animal.look_at(Vector3(modelo_rival.position.x,animal.position.y,modelo_rival.position.z))
 
 func limpiar() -> void:
 	if is_instance_valid(contexto):contexto.queue_free()

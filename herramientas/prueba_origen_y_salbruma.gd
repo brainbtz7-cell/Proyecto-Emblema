@@ -93,9 +93,19 @@ func correr() -> void:
 	await cuadros(12)
 	verificar(encargos.estado_de(JUNCO) == encargos.Estado.ACTIVO and JUNCO.de_la_voz,
 		"El objetivo dorado aparece después de la huida de Kharzun")
-	var punto: Vector2 = rescate.ajustes.posicion_enemigo + Vector2(-4, 0)
+	var punto: Vector2 = rescate.ajustes.posicion_enemigo + Vector2(-8, 0)
 	var y: float = mundo.terreno.altura_en(punto.x, punto.y)
 	jugador.teletransportar(Vector3(punto.x, y + .08, punto.y))
+	for i in 120:
+		if interfaz.dialogo.abierto:break
+		await physics_frame
+	verificar(interfaz.dialogo.abierto and not interfaz.combate.visible,
+		"El radio ampliado presenta el rescate antes de abrir combate")
+	for i in 2:
+		if interfaz.dialogo.abierto:
+			interfaz.dialogo._terminar_de_escribir()
+			interfaz.dialogo._seguir_dialogo()
+		await cuadros(2)
 	for i in 120:
 		if interfaz.combate.visible:break
 		await physics_frame
@@ -106,6 +116,9 @@ func correr() -> void:
 	await cuadros(2)
 	verificar(rescate.fase == "rescatado" and jugador.whiskerwolf_reclutado and is_instance_valid(jugador.acompanante_domador),
 		"La victoria hace que el compañero empiece a seguir al jugador")
+	if is_instance_valid(jugador.acompanante_domador):
+		var rotulo: Label3D = jugador.acompanante_domador.get_node("NombreDelAcompanante")
+		verificar(not rotulo.visible and rotulo.text.is_empty(),"Sin rótulo hasta elegir un nombre")
 	var anfitrion: Node3D = mundo.get_node("MaestroYLeyendas").maestro
 	verificar(is_instance_valid(anfitrion) and anfitrion.necesita_nombre(jugador),
 		"El maestro detecta al acompañante aún sin nombre")

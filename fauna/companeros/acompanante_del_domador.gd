@@ -52,7 +52,8 @@ func _ready() -> void:
 	reunirse()
 
 func actualizar_nombre(nombre_elegido: String) -> void:
-	_rotulo.text = nombre_elegido if not nombre_elegido.is_empty() else "Whiskerwolf"
+	_rotulo.text = nombre_elegido
+	_rotulo.visible = not nombre_elegido.is_empty()
 
 
 func reunirse() -> void:
