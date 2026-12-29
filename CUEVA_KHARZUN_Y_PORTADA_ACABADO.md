@@ -1,5 +1,14 @@
 # Cueva, Kharzun y portada · acabado en copia aislada
 
+## Revisión vigente en el juego principal
+
+- Se abre un tramo de la muralla norte para prolongar la bóveda con los módulos de pared recibidos. El lecho de la boca alcanza la calle, el fondo oscuro queda en profundidad y el límite técnico del distrito queda detrás del macizo.
+- Vestíbulo, pasaje y santuario usan las mismas piezas y texturas de roca. El revestimiento refuerza la forma del recinto y deja el plano físico original para el personaje. La muestra anterior de Blender queda disponible como referencia.
+- La iluminación exterior cede a focos locales en el interior y en la arena. El Marcado lleva su espada durante el diálogo y el combate, unida a su mano derecha. El plano y los hitos de salvación se conservan.
+- La revisión de recursos, geometría fuente y rutas se realiza sin abrir Godot. Contrastar el encuadre, el agarre, las sombras y el contraste en movimiento durante la revisión visual de la copia aislada.
+
+## Antecedente de la muestra de Blender
+
 El creador pidió retomar la muestra de Blender, corregir su visibilidad y extender la revisión gráfica a Kharzun. También pidió corrientes intermitentes, tres respiraderos de burbujas y un título menor en la portada. Todo permanece en la copia aislada `codex/ajustes-companeros-20261217`, sobre `0b97fc9`. El juego habitual conserva `a6a5373`; no se cambiaron sus archivos, lanzador o partida. Tampoco se alteró el perfil jugable aislado.
 
 ## Resultado y alcance

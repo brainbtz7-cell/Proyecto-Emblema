@@ -25,6 +25,7 @@ var estado := ""
 var esqueleto: Skeleton3D
 var apoyo := preload("res://fauna/companeros/apoyo_visual_whiskerwolf.gd").new()
 const REPOSO := &"Reposo_Whiskerwolf"
+const ASUSTADO := &"Asustado_Whiskerwolf"
 
 func _ready() -> void:
 	cuerpo = MODELO.instantiate()
@@ -42,6 +43,7 @@ func _ready() -> void:
 	for clip in ["dog_walk","dog_run","horse_Swim_Forward"]:
 		animaciones.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_crear_reposo()
+	_crear_postura_asustada()
 	apoyo.preparar(cuerpo,esqueleto)
 	locomocion(0.0,false)
 	_process(0.0)
@@ -74,6 +76,32 @@ func _crear_reposo() -> void:
 	_agregar_respiracion_del_torax(animacion)
 	animaciones.get_animation_library(&"").add_animation(REPOSO,animacion)
 
+func _crear_postura_asustada() -> void:
+	var animacion := animaciones.get_animation(REPOSO).duplicate(true) as Animation
+	var raiz := animaciones.get_node(animaciones.root_node).get_path_to(esqueleto)
+	var postura := {
+		"spine_04":.10, "head_01":.24, "head_02":-.08,
+		"head_05":-.32, "head_06":-.32, "tail_01":-.28, "tail_02":-.16,
+		"frontLeg.L_02":-.21, "frontLeg.R_02":-.21,
+		"frontLeg.L_03":.28, "frontLeg.R_03":.28,
+	}
+	for nombre: String in postura:
+		var indice := esqueleto.find_bone(nombre)
+		if indice<0:
+			continue
+		var ruta := NodePath(str(raiz)+":"+nombre)
+		var pista := animacion.find_track(ruta,Animation.TYPE_ROTATION_3D)
+		var reposo := esqueleto.get_bone_rest(indice).basis.get_rotation_quaternion()
+		if pista<0:
+			pista = animacion.add_track(Animation.TYPE_ROTATION_3D)
+			animacion.track_set_path(pista,ruta)
+		var angulo: float = postura[nombre]
+		for i in 5:
+			var tiempo := periodo_reposo*i/4.0
+			var temblor := sin(TAU*i/4.0)*.025
+			animacion.rotation_track_insert_key(pista,tiempo,reposo*Quaternion(Vector3.RIGHT,angulo+temblor))
+	animaciones.get_animation_library(&"").add_animation(ASUSTADO,animacion)
+
 func _agregar_respiracion_del_torax(animacion: Animation) -> void:
 	var torax:=esqueleto.find_bone("spine_03")
 	if torax<0:return
@@ -96,7 +124,7 @@ func _agregar_respiracion_del_torax(animacion: Animation) -> void:
 func _process(delta: float) -> void:
 	if animaciones==null:return
 	animaciones.advance(delta)
-	if estado not in ["reposo","caminar"]:return
+	if estado not in ["reposo","caminar","asustado"]:return
 	cuerpo.position.y = 0.0
 	var padre := get_parent() as CharacterBody3D
 	if padre!=null and not padre.is_on_floor():return
@@ -116,6 +144,13 @@ func locomocion(rapidez: float,nadando: bool) -> void:
 	cuerpo.position.y = 0.0
 	var clip: StringName = &"horse_Swim_Forward" if nadando else &"dog_run" if nuevo=="carrera" else REPOSO if nuevo=="reposo" else &"dog_walk"
 	animaciones.play(clip,.10)
+
+func asustarse(activo: bool) -> void:
+	if activo and estado!="asustado":
+		estado = "asustado"
+		animaciones.play(ASUSTADO,.12)
+	elif not activo and estado=="asustado":
+		locomocion(0.0,false)
 
 func atacar(orden: String) -> float:
 	estado = "ataque"

@@ -1,0 +1,42 @@
+extends RefCounted
+## Sustituye un tramo de muralla por el macizo donde se abre la cueva.
+const MONTAJE := preload("res://mundo/kharzun/modulos/montaje.gd")
+const ACABADO := preload("res://mundo/kharzun/cueva/acabado_de_roca.gd")
+const SEMIANCHO := 13.5
+
+static func instalar(boca: Node3D,ajustes: Resource) -> void:
+	var acabado := ACABADO.new(ajustes.tono_de_la_entrada)
+	var boveda := MONTAJE.instancia("boveda_cueva",boca,ajustes.desfase_boveda_acceso,0,Vector3.ONE)
+	boveda.name = "BovedaDeLaCueva"
+	acabado.aplicar(boveda)
+	for lado: float in [-1.0,1.0]:
+		var flanco := MONTAJE.instancia("pared_cueva",boca,Vector3(lado*8.1,-.38,-2.65),lado*11,Vector3(1.04,.78,1.88))
+		acabado.aplicar(flanco)
+		var estribo := MONTAJE.instancia("pared_cueva",boca,Vector3(lado*12.2,-.54,-3.05),lado*19,Vector3(.86,.54,1.43))
+		acabado.aplicar(estribo)
+	var fondo := MONTAJE.instancia("pared_cueva",boca,Vector3(.3,-.38,-5.1),-18,Vector3(.89,1.02,1.5))
+	fondo.name = "FondoRocosoDeLaBoca"
+	ACABADO.new(Color("574e42")).aplicar(fondo)
+	for cuerpo: StaticBody3D in fondo.find_children("*","StaticBody3D",true,false):
+		cuerpo.collision_layer = 0
+		cuerpo.collision_mask = 0
+	_asentar_umbral(boca,acabado.superficie(Color("bdb1a0"),.22))
+
+static func _asentar_umbral(boca: Node3D,material: Material) -> void:
+	# El piso existente soporta el recorrido. La roca del vano se prolonga hasta la calle.
+	var borde := PackedVector2Array([
+		Vector2(-6.2,-2.4),Vector2(5.9,-2.45),Vector2(5.0,1.9),
+		Vector2(3.4,3.35),Vector2(2.0,4.15),Vector2(-1.65,4.38),
+		Vector2(-3.45,3.4),Vector2(-4.9,2.3)
+	])
+	var malla := SurfaceTool.new()
+	malla.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for indice in Geometry2D.triangulate_polygon(borde):
+		var punto := borde[indice]
+		malla.set_normal(Vector3.UP)
+		malla.add_vertex(Vector3(punto.x,.062,punto.y))
+	var umbral := MeshInstance3D.new()
+	umbral.name = "LechoMineralDelAcceso"
+	umbral.mesh = malla.commit()
+	umbral.material_override = material
+	boca.add_child(umbral)

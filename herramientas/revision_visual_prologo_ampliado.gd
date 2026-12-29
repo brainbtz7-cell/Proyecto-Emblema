@@ -207,20 +207,20 @@ func rescatar() -> void:
 	var rescate: Node3D=ciudad.get_node("RescateWhiskerwolf")
 	if not await esperar_estado(func()->bool:return is_instance_valid(rescate.enemigo),35):verificar(false,"evento de rescate aparece");return
 	verificar(not jugador.whiskerwolf_reclutado and not is_instance_valid(jugador.acompanante_domador),"todavía no hay seguidor duplicado")
-	await poner(rescate.enemigo.global_position+Vector3(-4,.1,4),-45,-22);await cuadros(35)
+	await poner(rescate.enemigo.global_position+Vector3(-9,.1,5),-45,-22);await cuadros(35)
 	cuerpo_visible(rescate.enemigo,1.0,"Desgarracarnes");cuerpo_visible(rescate.companero,.7,"Whiskerwolf acorralado");await foto("20_encuentro_rescate")
 	observaciones.append({"enemigo":str(rescate.enemigo.position),"animal":str(rescate.companero.position),"suelo_protagonista":str(jugador.global_position)})
-	await poner(rescate.enemigo.global_position+Vector3(-1.5,.2,0),-90,-25);rescate.enemigo.get_node("Interactuable").usado.emit(jugador);await cuadros(10)
-	if not await elegir(0):return
+	await poner(rescate.enemigo.global_position+Vector3(-8,.2,0),-90,-25)
+	if not await esperar_estado(func()->bool:return ui.dialogo.abierto):return
+	if not await terminar_dialogo(func()->bool:return ui.combate.visible,4):return
+	var arena: ArenaDeCombate = ui.combate.arena
+	var rescatado := arena.contexto.get_node_or_null("AnimalAcorraladoEnCombate") as Node3D
+	verificar(is_instance_valid(rescatado) and rescatado.estado=="asustado","el animal espera asustado junto al protagonista")
+	if is_instance_valid(rescatado):
+		var diferencia := (rescatado.position-arena.modelo_propio.position)*Vector3(1,0,1)
+		verificar(diferencia.is_equal_approx(arena.desplazamiento_companero),"el rescate usa el sitio normal de acompañante")
 	if not await resolver_batalla("21_rescate"):return
-	verificar(rescate.fase=="vencido" and not rescate.enemigo.visible,"derrotado no reaparece en evento único")
-	await poner(rescate.companero.global_position+Vector3(-1.3,.1,1.2),-40,-25);rescate.companero.get_node("Interactuable").usado.emit(jugador);await cuadros(10);ui.dialogo._terminar_de_escribir()
-	var lente: Camera3D=jugador.camara.get_node("Brazo/Lente")
-	var consulta:=PhysicsRayQueryParameters3D.create(lente.global_position,rescate.companero.global_position+Vector3.UP*.5,131)
-	var obstruccion:=ciudad.get_world_3d().direct_space_state.intersect_ray(consulta)
-	verificar(obstruccion.is_empty(),"animal visible sin protagonista o árbol entre él y la cámara")
-	await foto("22_calmar_al_whiskerwolf")
-	await terminar_dialogo(func()->bool:return not rescate.ocupado,5);await cuadros(50)
+	await esperar_estado(func()->bool:return rescate.fase=="rescatado")
 	verificar(jugador.whiskerwolf_reclutado and is_instance_valid(jugador.acompanante_domador) and rescate.fase=="rescatado","rescate incorpora acompañante físico")
 	verificar(not rescate.companero.visible and not rescate.enemigo.visible,"sin copias estáticas al reclutar")
 	var datos: Dictionary=load("res://nucleo/combate/reglas_especialista.tres").leer();jugador.configurar_duelo(datos)

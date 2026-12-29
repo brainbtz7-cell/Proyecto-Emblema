@@ -45,7 +45,7 @@ func correr() -> void:
 	espera.entrando();await cuadros(2);change_scene_to_packed(escena);await scene_changed
 	espera.queue_free();preparacion=null;escena=null;ciudad=current_scene;jugador=ciudad.jugador;cueva=ciudad.cueva
 	await cuadros(65)
-	verificar(cueva.recinto.muestra_blender.instalada,"muestra nativa de Blender instalada")
+	verificar(cueva.recinto.get_meta("modulos_recibidos_instalados",false),"revestimiento continuo de la cueva instalado")
 	verificar(cueva.recinto.get_meta("ambiente").fog_light_color.is_equal_approx(cueva.ajustes.color_agua),"agua parda conservada")
 	verificar(jugador.nivel_de_prueba==1 and ciudad.preparados,"capital real y protagonista N1 activos")
 	verificar(ciudad.get_meta("acabado_biselado",0)>0,"Kharzun con aristas de Blender y texturas minerales")

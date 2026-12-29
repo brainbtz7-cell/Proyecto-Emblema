@@ -31,8 +31,8 @@ func _ready() -> void:
 	zona=_zona(rival,"Acercarse a la presencia",2.0);zona.usado.connect(_encontrar)
 	ciudad.estado.cambiado.connect(_actualizar);_actualizar()
 func _registrar_ambiente() -> void:
-	var ambiente:=Environment.new();ambiente.background_mode=Environment.BG_COLOR;ambiente.background_color=Color("15110d")
-	ambiente.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;ambiente.ambient_light_color=Color("a38a62");ambiente.ambient_light_energy=.3
+	var ambiente:=Environment.new();ambiente.background_mode=Environment.BG_COLOR;ambiente.background_color=Color("0a0807")
+	ambiente.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;ambiente.ambient_light_color=Color("a59a89");ambiente.ambient_light_energy=ajustes.luz_ambiente
 	if ajustes.muestra_blender:
 		ambiente.ambient_light_color=Color("b6af9d");ambiente.ambient_light_energy=.45;ambiente.ssao_enabled=false # Evita oscurecimiento total de superficies en la RX 580.
 	ambiente.fog_enabled=true;ambiente.fog_light_color=ajustes.color_agua;ambiente.fog_density=.017;ambiente.tonemap_mode=Environment.TONE_MAPPER_FILMIC
@@ -53,21 +53,7 @@ func _crear_fachada() -> void:
 	negro.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	var rotulo:=Vector3(0,5.5,0)
 	if ajustes.modulos_recibidos!=null and ajustes.modulos_recibidos.habilitados:
-		var montaje:=preload("res://mundo/kharzun/modulos/montaje.gd")
-		var boveda:=montaje.instancia("boveda_cueva",boca,ajustes.desfase_boveda_acceso,0,Vector3.ONE)
-		boveda.name="BovedaDeLaCueva"
-		# La roca en penumbra cierra la perspectiva detrás del vano transitable.
-		var fondo:=montaje.instancia("pared_cueva",boca,Vector3(0,-.1,-1.46),0,Vector3(.57,.64,.59))
-		fondo.name="FondoRocosoDeLaBoca"
-		for cuerpo: StaticBody3D in fondo.find_children("*","StaticBody3D",true,false):
-			cuerpo.collision_layer=0
-		for pieza: MeshInstance3D in fondo.find_children("*","MeshInstance3D",true,false):
-			for i in pieza.mesh.get_surface_count():
-				var original:=pieza.get_active_material(i) as StandardMaterial3D
-				if original==null:continue
-				var sombra:=original.duplicate() as StandardMaterial3D
-				sombra.albedo_color*=Color(.34,.27,.22)
-				pieza.set_surface_override_material(i,sombra)
+		preload("res://mundo/kharzun/cueva/acceso_de_roca.gd").instalar(boca,ajustes)
 		rotulo=Vector3(0,6.4,0)
 	else:
 		var piedra: Material=recinto._material(Color("68543d"))
@@ -125,6 +111,8 @@ func _plano_del_marcado() -> Camera3D:
 		var camara:=Camera3D.new()
 		camara.name="PlanoDelMarcado"
 		camara.fov=42.0
+		camara.environment=recinto.get_meta("ambiente",null) as Environment
+		camara.far=85.0
 		recinto.add_child(camara)
 		camara.global_position=posicion
 		camara.look_at(mira)

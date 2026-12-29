@@ -68,7 +68,7 @@ text = "Nueva partida"
 [node name="Controles" type="Button" parent="Inicio/Columna/Acciones"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Controles"
+text = "Configuración"
 
 [node name="Salir" type="Button" parent="Inicio/Columna/Acciones"]
 custom_minimum_size = Vector2(0, 44)
@@ -129,7 +129,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Titulo"
-text = "Controles"
+text = "Configuración"
 
 [node name="Volver" type="Button" parent="Controles/Columna/Cabecera"]
 custom_minimum_size = Vector2(120, 40)

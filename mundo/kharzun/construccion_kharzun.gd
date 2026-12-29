@@ -1,5 +1,6 @@
 extends RefCounted
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
+const ACCESO_CUEVA := preload("res://mundo/kharzun/cueva/acceso_de_roca.gd")
 static func material(color: Color) -> ShaderMaterial:
 	var m:=ShaderMaterial.new();m.shader=preload("res://mundo/kharzun/piedra_y_arcilla.gdshader");m.set_shader_parameter("tono",color);return m
 static func bloque(padre: Node3D,nombre: String,p: Vector3,t: Vector3,m: Material,solido := true,giro := 0.0) -> MeshInstance3D:
@@ -32,7 +33,7 @@ static func edificio(padre: Node3D,nombre: String,p: Vector3,t: Vector3,m: Dicti
 	lote.terminar(casa,"Fachada")
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").fachada(casa,t,m)
 	return casa
-static func construir(ciudad: Node3D) -> Dictionary:
+static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary:
 	var a: Resource=ciudad.ajustes
 	var m: Dictionary={"piedra":material(a.color_piedra),"clara":material(a.color_arena),"arcilla":material(a.color_arcilla),"oscura":material(Color("493c2c")),"brillo":material(Color("b68b4a"))}
 	var suelo: Node3D=load("res://mundo/kharzun/suelo_kharzun.gd").new();suelo.name="Terreno";ciudad.add_child(suelo)
@@ -87,7 +88,12 @@ static func construir(ciudad: Node3D) -> Dictionary:
 	rotulo(coliseo,"Coliseo de la prueba",Vector3(-18,6.8,0))
 	# Cerco visible y volumen técnico alto: ni el salto ni el nado cruzan el perímetro.
 	for lado in [-1.0,1.0]:
-		bloque(ciudad,"Muralla",Vector3(0,1.2,lado*55),Vector3(260,2.4,1),m.piedra)
+		if lado < 0 and ajustes_cueva != null and ajustes_cueva.modulos_recibidos != null and ajustes_cueva.modulos_recibidos.habilitados:
+			var boca_x: float = ajustes_cueva.acceso_ciudad.x
+			_tramo_de_muralla(ciudad,"MurallaNorteOeste",m.piedra,-130,boca_x-ACCESO_CUEVA.SEMIANCHO)
+			_tramo_de_muralla(ciudad,"MurallaNorteEste",m.piedra,boca_x+ACCESO_CUEVA.SEMIANCHO,130)
+		else:
+			bloque(ciudad,"Muralla",Vector3(0,1.2,lado*55),Vector3(260,2.4,1),m.piedra)
 		var limite:=bloque(ciudad,"LimiteTecnico",Vector3(0,5,lado*55.4),Vector3(260,10,.35),m.oscura);limite.visible=false
 		bloque(ciudad,"Muralla",Vector3(lado*129,1.2,0),Vector3(1,2.4,112),m.piedra)
 		limite=bloque(ciudad,"LimiteTecnico",Vector3(lado*129.4,5,0),Vector3(.35,10,112),m.oscura);limite.visible=false
@@ -111,6 +117,9 @@ static func construir(ciudad: Node3D) -> Dictionary:
 	if a.acabado_definido:preload("res://mundo/kharzun/acabado_visual.gd").aplicar(ciudad,m)
 	preload("res://mundo/kharzun/modulos/montaje.gd").capital(ciudad,a.modulos_recibidos,m)
 	return {"materiales":m,"interior":interior,"coliseo":coliseo}
+
+static func _tramo_de_muralla(ciudad: Node3D,nombre: String,piedra: Material,desde: float,hasta: float) -> void:
+	bloque(ciudad,nombre,Vector3((desde+hasta)*.5,1.2,-55),Vector3(hasta-desde,2.4,1),piedra)
 
 static func _puerta_interior(interior: Node3D,m: Dictionary) -> void:
 	for lado in [-1.0,1.0]:bloque(interior,"MarcoPuerta",Vector3(lado*1.8,2.2,5.65),Vector3(.35,4.4,.5),m.clara)

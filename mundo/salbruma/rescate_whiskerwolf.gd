@@ -13,6 +13,7 @@ var _pv_previos:=0
 var _combate:=false
 var _amenaza:=0.0
 var _salir_para_reintentar := false
+var _presentacion_vista := false
 func _ready() -> void:add_to_group("persistentes")
 func pendiente(jugador: Node3D) -> bool:
 	return jugador!=null and jugador.estilo_de_pelea is EstiloDelExplorador and jugador.estilo_de_pelea.estilo=="domador" and not jugador.whiskerwolf_reclutado and fase!="rescatado"
@@ -37,7 +38,7 @@ func _process(delta: float) -> void:
 		return
 	if absf(actor.global_position.y - enemigo.global_position.y) > 3.0:return
 	if fase == "amenaza":
-		abrir_combate()
+		_presentar_encuentro()
 	elif fase == "vencido":
 		_acercarse(actor)
 func _crear() -> void:
@@ -46,7 +47,7 @@ func _crear() -> void:
 	_zona(enemigo,"Ahuyentar al Desgarracarnes",_intervenir)
 	companero=Node3D.new();companero.name="WhiskerwolfAcorralado";companero.position=_apoyar(ajustes.posicion_companero);add_child(companero)
 	var modelo: Node3D=load("res://fauna/companeros/figura_whiskerwolf.gd").new() if con_modelos else Node3D.new();modelo.name="Modelo";companero.add_child(modelo)
-	_zona(companero,"Acercarse al Whiskerwolf",_acercarse)
+	_zona(companero,"Acercarse al animal",_acercarse)
 	if enemigo.position.distance_to(companero.position)>.1:figura.look_at(companero.global_position);modelo.look_at(enemigo.global_position)
 func _apoyar(punto: Vector2) -> Vector3:
 	var altura:=0.0
@@ -63,9 +64,26 @@ func _actualizar() -> void:
 	enemigo.get_node("Interactuable").disponible=fase=="amenaza" and not ocupado
 	companero.get_node("Interactuable").disponible=fase=="vencido" and not ocupado
 	companero.get_node("Indicador").visible=fase=="vencido"
+	var modelo := companero.get_node("Modelo")
+	if modelo.has_method("asustarse"):
+		modelo.asustarse(fase=="amenaza")
 func _intervenir(jugador: Jugador) -> void:
 	if ocupado or fase != "amenaza" or not pendiente(jugador) or Interfaz.ocupada():return
 	actor = jugador
+	_presentar_encuentro()
+
+func _presentar_encuentro() -> void:
+	if not _presentacion_vista:
+		ocupado = true
+		Interfaz.en_secuencia = true
+		actor.velocity = Vector3.ZERO
+		actor.encarar(enemigo.global_position)
+		await Interfaz.dialogo.decir("","Un gruñido llega desde los pastos. Un Desgarracarnes tiene acorralado a un animal joven.")
+		await Interfaz.dialogo.decir("","La cría retrocede hacia vos. Al verte interponerte, la bestia se vuelve y se prepara para embestir.")
+		Interfaz.dialogo.cerrar()
+		Interfaz.en_secuencia = false
+		_presentacion_vista = true
+		ocupado = false
 	abrir_combate()
 
 func abrir_combate() -> bool:
@@ -80,6 +98,8 @@ func abrir_combate() -> bool:
 	var ficha: Resource=ajustes.ficha
 	Interfaz.combate.terminado.connect(_fin_combate,CONNECT_ONE_SHOT)
 	Interfaz.combate.iniciar(actor.modelo,figura,"Desgarracarnes",ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ficha,{"incluido_en_hito":true,"repetible":false,"clave":"rescate:whiskerwolf","retorno_automatico_derrota":true})
+	if con_modelos:
+		Interfaz.combate.arena.mostrar_animal_del_rescate()
 	_actualizar();return true
 func _fin_combate(victoria: bool) -> void:
 	_compacto_fin()
@@ -100,10 +120,10 @@ func _reclutar_al_salir() -> void:
 	if not is_instance_valid(actor) or fase != "vencido":
 		return
 	if confirmar_reclutamiento():
-		Interfaz.mostrar_aviso_contextual("Un nuevo compañero", "El Whiskerwolf se queda con vos. Buscá al Maestro de cacerías, junto al tablón de Junco, para ponerle un nombre.")
+		Interfaz.mostrar_aviso_contextual("Un nuevo compañero", "El animal se queda con vos. Buscá al Maestro de cacerías, junto al tablón de Junco, para ponerle un nombre.")
 	else:
 		_salir_para_reintentar = true
-		Interfaz.mostrar_aviso_contextual("No se pudo guardar", "El rescate ya quedó guardado. Acercate al Whiskerwolf para que te acompañe.")
+		Interfaz.mostrar_aviso_contextual("No se pudo guardar", "El rescate ya quedó guardado. Acercate al animal para que te acompañe.")
 	_actualizar()
 func _compacto_fin() -> void:
 	_liberar_combate();actor.camara.restaurar_exploracion()
@@ -123,14 +143,14 @@ func _acercarse(jugador: Jugador) -> void:
 	if absf(angle_difference(giro_anterior,giro_dialogo))>PI*.5:giro_dialogo+=PI
 	actor.camara.rotation.y=giro_dialogo;actor.camara.ventana_en_el_follaje=maxf(2.6,follaje_anterior);actor.camara.centrar()
 	await Interfaz.dialogo.decir(Guardado.nombre_protagonista,"Tranquilo. Ya se ha ido. No voy a hacerte daño.")
-	await Interfaz.dialogo.decir("","El Whiskerwolf te observa. Cuando comienzas a alejarte, da unos pasos detrás de ti.")
+	await Interfaz.dialogo.decir("","El animal te observa. Cuando empezás a alejarte, da unos pasos detrás de vos.")
 	Interfaz.dialogo.cerrar()
 	if absf(angle_difference(actor.camara.rotation.y,giro_dialogo))<.01:actor.camara.rotation.y=giro_anterior
 	actor.camara.ventana_en_el_follaje=follaje_anterior
 	var ok:=confirmar_reclutamiento()
 	ocupado=false;Interfaz.en_secuencia=false;_actualizar()
-	if ok:Interfaz.mostrar_aviso_contextual("Whiskerwolf","Te acompaña. El ataque coordinado aún requiere la cacería del Uscita especial.")
-	else:Interfaz.mostrar_aviso_contextual("No se pudo guardar","Volvé a acercarte al Whiskerwolf. El rescate ya conseguido se conserva.")
+	if ok:Interfaz.mostrar_aviso_contextual("Un nuevo compañero","Buscá al Maestro de cacerías, junto al tablón de Junco, para ponerle un nombre.")
+	else:Interfaz.mostrar_aviso_contextual("No se pudo guardar","Volvé a acercarte al animal. El rescate ya conseguido se conserva.")
 func confirmar_reclutamiento() -> bool:
 	if fase!="vencido" or actor==null or actor.whiskerwolf_reclutado:return false
 	fase="rescatado";actor.whiskerwolf_reclutado=true

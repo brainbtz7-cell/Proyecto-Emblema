@@ -2,8 +2,8 @@ extends Resource
 ## Módulos Meshy recibidos, optimizados y reversibles desde el Inspector.
 @export var modulos_recibidos: Resource = preload("res://mundo/kharzun/modulos/ajustes.tres")
 ## Recinto del plano aprobado; todas las cifras narrativas son de prueba y editables.
-## Muestra reversible; desactivar conserva el acabado funcional anterior.
-@export var muestra_blender := true
+## Conserva la muestra anterior para el visor histórico.
+@export var muestra_blender := false
 @export var desplazamiento := Vector3(0,-130,0)
 @export var acceso_ciudad := Vector3(30,0,-53)
 ## Asienta la bóveda sobre el suelo y deja la boca orientada hacia el camino.
@@ -29,6 +29,9 @@ extends Resource
 @export_range(.2,4,.1) var tiempo_resplandor := 1.8
 @export_range(.2,3,.1) var tiempo_fundido := 1.0
 @export var color_agua := Color("46392a")
+@export var tono_de_la_roca := Color("b8afa3")
+@export var tono_de_la_entrada := Color("c6b9a9")
+@export_range(0.0,1.0,.01) var luz_ambiente := .17
 ## Sin símbolo nuevo: luminosidad provisional hasta adaptar la Marca aprobada.
 @export var color_resplandor := Color("f0d6a2")
 @export var modelo_marcado: PackedScene

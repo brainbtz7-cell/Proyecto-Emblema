@@ -38,6 +38,7 @@ var _sedimento: CPUParticles3D
 var ambiente_sumergido: Node3D
 var ambiente_exterior: Environment
 var ambiente_interior: Environment
+var luz_filtrada: DirectionalLight3D
 
 func _ready() -> void:
 	# Reiniciar desde pausa también vuelve a la identidad antes de crear el origen.
@@ -46,7 +47,7 @@ func _ready() -> void:
 	set_meta("nombre_escenario","Kharzun · Distrito de la prueba")
 	set_meta("plano_rect",ajustes.recinto);set_meta("origen_plano",global_position)
 	set_meta("pueblo_unificado",true);set_meta("color_plano",Color("9e825e"))
-	var piezas := CONSTRUCCION.construir(self);interior=piezas.interior
+	var piezas := CONSTRUCCION.construir(self,ajustes_cueva);interior=piezas.interior
 	habitacion=preload("res://mundo/kharzun/habitacion_del_protagonista.gd").construir(self,piezas.materiales)
 	estado=preload("res://mundo/kharzun/estado_bloque.gd").new();estado.ajustes_antico=ajustes_antico;estado.name="ProgresoDelOrigen";add_child(estado)
 	_ambientes()
@@ -127,7 +128,7 @@ func _ambientes() -> void:
 	ambiente_exterior=_ambiente(ajustes.color_agua,ajustes.densidad_agua)
 	ambiente_interior=_ambiente(Color("59462e"),.001)
 	var mundo:=WorldEnvironment.new();mundo.name="AguaParda";mundo.environment=ambiente_exterior;add_child(mundo)
-	var luz:=DirectionalLight3D.new();luz.name="LuzFiltrada";luz.rotation_degrees=Vector3(-48,-35,0);luz.light_color=Color("ecd6ae");luz.light_energy=ajustes.luz_filtrada;luz.shadow_enabled=true;add_child(luz)
+	luz_filtrada=DirectionalLight3D.new();luz_filtrada.name="LuzFiltrada";luz_filtrada.rotation_degrees=Vector3(-48,-35,0);luz_filtrada.light_color=Color("ecd6ae");luz_filtrada.light_energy=ajustes.luz_filtrada;luz_filtrada.shadow_enabled=true;add_child(luz_filtrada)
 func _registrar_ambientes() -> void:
 	preload("res://mundo/perfil_visual_regional.gd").registrar(self,contiene,ambiente_exterior,240.0)
 	preload("res://mundo/perfil_visual_regional.gd").registrar(interior,en_camara_seca,ambiente_interior,35.0)
@@ -147,6 +148,7 @@ func _process(delta: float) -> void:
 	var dentro_cueva:=en_cueva(jugador.global_position)
 	var sala: Node3D=cueva.recinto if dentro_cueva else habitacion if dentro_habitacion else interior if seco else null
 	if sala!=_sala_de_camara:
+		luz_filtrada.visible=not dentro_cueva
 		if is_instance_valid(_sala_de_camara):jugador.camara.salir_de_edificio(_sala_de_camara)
 		_sala_de_camara=sala;_interior_anterior=seco
 		if sala!=null:

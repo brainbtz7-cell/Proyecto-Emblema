@@ -5,7 +5,7 @@ extends "res://personajes/figura_humanoide_meshy.gd"
 @export var nombre_recibido := "Antico"
 ## Gesto recibido para las intervenciones del Veterano. Vacío conserva el reposo habitual.
 @export var clip_conversacion: StringName=&""
-## Reutiliza un modelo del catálogo en la mano derecha cuando la figura entra en la arena.
+## Reutiliza un modelo del catálogo en la mano derecha. El Marcado también lo lleva en la cueva.
 @export var modelo_arma_del_duelo := ""
 @export_range(.4,1.3,.01) var escala_arma_del_duelo := 1.0
 var _arma_del_duelo: BoneAttachment3D
@@ -20,7 +20,9 @@ var _reaccion_recibida: Tween
 func _ready() -> void:
 	super._ready()
 	set_meta("modelo_recibido","El Marcado" if es_marcado else nombre_recibido)
-	if es_marcado:set_meta("marca_en_pecho_recibida",true)
+	if es_marcado:
+		set_meta("marca_en_pecho_recibida",true)
+		activar_equipo_del_duelo()
 	if animador!=null and not clip_conversacion.is_empty() and animador.has_animation(clip_conversacion):animador.get_animation(clip_conversacion).loop_mode=Animation.LOOP_LINEAR
 
 func activar_equipo_del_duelo() -> void:
@@ -34,11 +36,14 @@ func activar_equipo_del_duelo() -> void:
 	# El mango cruza el ancho de la palma, cerca de los nudillos, y sigue su giro en el corte.
 	var centro_nudillos := (_reposos[indice].origin+_reposos[medio].origin)*.5
 	var agarre: Vector3 = _reposos[mano].affine_inverse()*centro_nudillos*.75-Vector3(.027,0,0)
-	_arma_del_duelo=BoneAttachment3D.new()
-	_arma_del_duelo.name="ArmaDelDuelo"
-	_arma_del_duelo.bone_name="ManoDerecho"
-	esqueleto.add_child(_arma_del_duelo)
-	catalogo.instanciar(modelo_arma_del_duelo,_arma_del_duelo)
+	# La copia de la arena puede traer el enlace que ya tenía durante el diálogo.
+	_arma_del_duelo=esqueleto.get_node_or_null("ArmaDelDuelo") as BoneAttachment3D
+	if _arma_del_duelo==null:
+		_arma_del_duelo=BoneAttachment3D.new()
+		_arma_del_duelo.name="ArmaDelDuelo"
+		_arma_del_duelo.bone_name="ManoDerecho"
+		esqueleto.add_child(_arma_del_duelo)
+		catalogo.instanciar(modelo_arma_del_duelo,_arma_del_duelo)
 	var arma := _arma_del_duelo.get_node("ModeloMeshy") as Node3D
 	_mano_del_duelo=mano
 	_agarre_del_duelo=agarre

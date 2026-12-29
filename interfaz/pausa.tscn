@@ -89,7 +89,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 toggle_mode = true
 alignment = 0
-text = "Controles"
+text = "Configuración"
 
 [node name="Interior" type="ScrollContainer" parent="Caja/Columna/Cuerpo"]
 layout_mode = 2

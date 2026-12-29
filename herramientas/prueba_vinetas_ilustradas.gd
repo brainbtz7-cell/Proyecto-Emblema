@@ -60,10 +60,10 @@ func correr() -> void:
 	v.avanzar_tiempo(v.ajustes.cambio_de_pagina);verificar(v.pagina.tipo=="despertar" and v.pagina.mostradas==1,"segunda página comienza solo con viñeta siete")
 	verificar(v.pagina._dialogos[0].caja.get_child(0).get_child(1).text=="Hay algo que debes ver." and v.pagina._dialogos[1].caja.get_child(0).get_child(1).text=="¡Despierta!","invitación y despertar en el orden indicado")
 	for i in 4:siguiente(v)
-	verificar(v.pagina.datos.paneles[2].imagen.ends_with("rostro_cerrado.png") and v.pagina.datos.paneles[3].imagen.ends_with("rostro_abierto.png") and v.pagina.datos.paneles[4].imagen.ends_with("coliseo_general.png"),"viñetas nueve, diez y once: ojos cerrados, abiertos y coliseo")
+	verificar(v.pagina.datos.paneles[2].imagen.ends_with("rostro_cerrado.png") and v.pagina.datos.paneles[3].imagen.ends_with("coliseo_general.png") and v.pagina.datos.paneles[4].imagen.ends_with("presencia_ojos_rojos.png"),"viñetas nueve, diez y once: ojos cerrados, coliseo y mirada")
 	await comprobar_textos(v)
-	v.avanzar_tiempo(100);verificar(v.fase==&"dialogo","coliseo no cierra sin una última interacción")
-	v._avanzar();v.avanzar_tiempo(v.ajustes.fundido_final*.3);verificar(v.pagina.expansion>0 and not guardado.primera_vision_completada,"coliseo se amplía antes del fundido")
+	v.avanzar_tiempo(100);verificar(v.fase==&"dialogo","la mirada permanece hasta la última interacción")
+	v._avanzar();v.avanzar_tiempo(v.ajustes.fundido_final*.3);verificar(v.pagina.expansion>0 and not guardado.primera_vision_completada,"la mirada se amplía antes del fundido")
 	var ruta: String=guardado.ruta;guardado.ruta="user://carpeta_ausente/partida.json";v.avanzar_tiempo(v.ajustes.fundido_final);verificar(v.fase==&"reintentar_cierre" and not guardado.primera_vision_completada,"fallo al guardar conserva el sueño pendiente")
 	guardado.ruta=ruta;siguiente(v);verificar(salidas==1 and guardado.primera_vision_completada,"cierre confirmado continúa automáticamente")
 	v._terminar(true);verificar(salidas==1,"salida única")
@@ -71,7 +71,7 @@ func correr() -> void:
 	var segunda:=load("res://interfaz/narrativa/segunda_vision.gd").new() as Control
 	segunda.confirmar_cierre=func() -> bool:return true
 	root.add_child(segunda);segunda.set_process(false)
-	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==6,"visión posterior al coliseo conservada aparte")
+	verificar(segunda.pagina.tipo=="segunda" and segunda.pagina.datos.paneles.size()==7,"visión posterior al coliseo conservada aparte")
 	segunda.avanzar_tiempo(segunda.silencio_inicial)
 	for i in segunda.pagina.datos.paneles.size():segunda.avanzar_tiempo(2);segunda._avanzar()
 	segunda.avanzar_tiempo(segunda.duracion_cierre);verificar(segunda._terminada,"segunda visión conserva su confirmación")
