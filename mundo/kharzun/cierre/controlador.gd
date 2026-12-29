@@ -44,7 +44,8 @@ func colocar_veterano() -> void:
 	var en_cuarto:=_etapa()=="intro" or paso=="posada"
 	if en_cuarto:
 		v.position=ajustes.posicion_veterano
-		v.show();v.habilitar(not ocupado);v.zona.accion="Hablar con el Veterano";v.mirar_hacia(ciudad.jugador.global_position)
+		v.show();v.habilitar(not ocupado);v.zona.accion="Hablar con el Veterano"
+		if not ocupado:v.mirar_hacia(ciudad.to_global(Vector3(0,-50,5.4)),true)
 		var etapa:=_etapa()
 		v.indicar_dialogo(StringName(etapa) if etapa in ["intro","aviso"] else &"")
 	elif paso in ["huida","completado"]:v.hide();v.habilitar(false)
@@ -61,7 +62,9 @@ func comenzar() -> void:
 	_ultimo_intento=etapa
 	ciudad.duelos[2].atender_dialogo()
 	colocar_veterano()
-	if etapa in ["intro","aviso"] and ciudad.duelos.size()>=3 and ciudad.jugador.has_method("encarar"):ciudad.jugador.encarar(ciudad.duelos[2].global_position)
+	if etapa in ["intro","aviso"] and ciudad.duelos.size()>=3:
+		ciudad.jugador.encarar(ciudad.duelos[2].global_position)
+		ciudad.duelos[2].mirar_hacia(ciudad.jugador.global_position,true)
 	if etapa in ["intro","aviso"]:
 		if not await _dialogar(etapa):_liberar();return
 		if etapa=="intro":
@@ -72,6 +75,8 @@ func _dialogar(tipo: String) -> bool:
 	var dialogos: Array=JSON.parse_string(FileAccess.get_file_as_string(ajustes.archivo_dialogos))[tipo]
 	while linea<dialogos.size():
 		var fila: Dictionary=dialogos[linea]
+		if fila.get("gesto","")=="indicar_salida":
+			ciudad.duelos[2].indicar_camino(ciudad.to_global(Vector3(0,-50,5.4)))
 		if tipo=="aviso" and linea==dialogos.size()-1:ciudad.duelos[2].mirar_hacia(Vector3(0,-50,6))
 		var nombre: String="Veterano de Guerra" if fila.habla=="veterano" else Guardado.nombre_protagonista
 		await Interfaz.dialogo.decir(nombre,str(fila.texto).replace("{nombre}",Guardado.nombre_protagonista))
@@ -94,7 +99,7 @@ func _reintentar_dialogo() -> bool:
 func _despedir() -> void:
 	if ciudad.duelos.size()<3:_despidiendo=false;return
 	var v: Node3D=ciudad.duelos[2];var destino:=Vector3(0,-50,5.4)
-	v.mirar_hacia(destino);v.velocidad_narrativa=(destino-v.position)/maxf(.1,ajustes.salida_veterano)
+	v.mirar_hacia(ciudad.to_global(destino),true);v.velocidad_narrativa=(destino-v.position)/maxf(.1,ajustes.salida_veterano)
 	var tween:=create_tween();tween.tween_property(v,"position",destino,ajustes.salida_veterano);await tween.finished
 	v.velocidad_narrativa=Vector3.ZERO;_despidiendo=false
 func _abrir_comic() -> void:

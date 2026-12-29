@@ -2,6 +2,11 @@ extends Node3D
 ## Decoración submarina local: sin colisiones, sonido, misiones o datos de guardado.
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
 const ACCESO_CUEVA := preload("res://mundo/kharzun/cueva/acceso_de_roca.gd")
+const RAICES_JUNTO_A_EDIFICIOS := [
+	Vector2(-78,38.8),Vector2(-66,38.8),Vector2(-54.5,39.4),Vector2(-35.5,39.4),
+	Vector2(-85,13),Vector2(-60.5,13),Vector2(-17.5,28),Vector2(24,28.5),
+	Vector2(40.5,11),Vector2(51,34),Vector2(77,34),Vector2(92,38.8),
+]
 var ajustes: Resource
 ## Las algas enmarcan el acceso sin cubrir el vano de la cueva.
 var acceso_cueva := Vector3(30,0,-53)
@@ -29,7 +34,7 @@ func _crear_algas() -> void:
 		raices.append(raiz)
 	var cantidad_periferica := raices.size()
 	# Bolsillos junto a bordes y fachadas; el eje de calles y las pruebas quedan libres.
-	for p: Vector2 in [Vector2(-78,38.8),Vector2(-66,38.8),Vector2(-54.5,39.4),Vector2(-35.5,39.4),Vector2(-85,13),Vector2(-60.5,13),Vector2(-17.5,28),Vector2(24,28.5),Vector2(40.5,11),Vector2(51,34),Vector2(77,34),Vector2(92,38.8)]:
+	for p: Vector2 in RAICES_JUNTO_A_EDIFICIOS:
 		raices.append(Vector3(p.x,.10,p.y))
 	var superficie:=SurfaceTool.new();superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in raices.size():
@@ -77,7 +82,9 @@ func _crear_burbujas() -> void:
 	burbujas_cercanas=_emisor("BurbujasSuspendidas",ajustes.burbujas_cercanas,Vector3(7,1.5,7),true)
 	for i in [0,1,2,3,6,7,8,9,10,11]:
 		var emisor:=_emisor("BurbujasDeBorde",ajustes.burbujas_por_foco,Vector3(.16,.1,.16),false)
-		emisor.position=raices[32+i]+Vector3.UP*.15;focos.append(emisor)
+		var raiz: Vector2=RAICES_JUNTO_A_EDIFICIOS[i]
+		emisor.position=Vector3(raiz.x,.25,raiz.y)
+		focos.append(emisor)
 
 func actualizar(posicion_jugador: Vector3,sumergido: bool) -> void:
 	visible=sumergido

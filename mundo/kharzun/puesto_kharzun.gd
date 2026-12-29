@@ -8,6 +8,9 @@ var velocidad_narrativa := Vector3.ZERO
 var zona: Interactuable
 var rotulo: Label3D
 var figura: Node3D
+var punto_de_trabajo: Marker3D
+var _girando := false
+var _giro_objetivo := 0.0
 var _oculto_por_interfaz:=false
 var _marca_dialogo: Sprite3D
 var _dialogo_pendiente: StringName
@@ -47,7 +50,17 @@ func _process(delta: float) -> void:
 	elif _oculto_por_interfaz:rotulo.show();_oculto_por_interfaz=false
 	_actualizar_marca()
 	if figura.has_method("animar_conversacion"):
-		figura.animar_conversacion(titulo.begins_with("Veterano") and Interfaz.dialogo.abierto and Interfaz.dialogo._nombre.text=="Veterano de Guerra")
+		var habla := Interfaz.dialogo._nombre.text if Interfaz.dialogo.abierto else ""
+		figura.animar_conversacion((titulo.begins_with("Veterano") and habla=="Veterano de Guerra")
+			or (punto_de_trabajo!=null and habla==titulo))
+		if punto_de_trabajo!=null and figura.has_method("animar_trabajo"):
+			var jugador := get_tree().get_first_node_in_group("protagonista") as Node3D
+			var atiende := habla==titulo and jugador!=null
+			mirar_hacia(jugador.global_position if atiende else punto_de_trabajo.global_position,true)
+			figura.animar_trabajo(punto_de_trabajo,not Interfaz.dialogo.abierto and not Interfaz.en_travesia)
+	if _girando:
+		figura.global_rotation.y=rotate_toward(figura.global_rotation.y,_giro_objetivo,minf(delta,.05)*3.4)
+		_girando=absf(angle_difference(figura.global_rotation.y,_giro_objetivo))>.002
 	var camara:=get_viewport().get_camera_3d()
 	if camara!=null:rotulo.scale=Vector3.ONE*clampf(camara.global_position.distance_to(rotulo.global_position)/6.0,.35,1.0)
 	if figura.has_method("animar"):figura.animar(delta,velocidad_narrativa,5.5,true,velocidad_narrativa.normalized() if velocidad_narrativa.length_squared()>.001 else Vector3.BACK)
@@ -79,6 +92,12 @@ func desde_diccionario(datos: Dictionary) -> void:
 		_dialogos_vistos=PackedStringArray(vistos)
 		_actualizar_marca()
 
-func mirar_hacia(destino: Vector3) -> void:
-	var punto:=Vector3(destino.x,figura.global_position.y,destino.z)
-	if figura.global_position.distance_squared_to(punto)>.001:figura.look_at(punto)
+func mirar_hacia(destino: Vector3,gradual := false) -> void:
+	var diferencia := destino-figura.global_position
+	if Vector2(diferencia.x,diferencia.z).length_squared()<=.001:return
+	_giro_objetivo=atan2(-diferencia.x,-diferencia.z)
+	_girando=gradual
+	if not gradual:figura.global_rotation.y=_giro_objetivo
+
+func indicar_camino(destino: Vector3) -> void:
+	if figura.has_method("indicar_camino"):figura.indicar_camino(destino)
