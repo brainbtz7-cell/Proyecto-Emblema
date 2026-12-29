@@ -54,6 +54,8 @@ func correr() -> void:
 	jugador.teletransportar(cierre.cumbre.to_global(Vector3(27,1.5,0)))
 	await cuadros(20)
 	cierre.cumbre.get_node("LecturaDeLaTableta").usar(jugador)
+	await esperar(func() -> bool:return is_instance_valid(cierre.pagina_tableta),"la rama letal también abre el cómic")
+	await avanzar_vinetas()
 	await drenar(0)
 	await drenar(0)
 	await esperar(func() -> bool:return cierre.finalizado and not cierre._ocupado,"la otra resolución también completa el Acto 1")

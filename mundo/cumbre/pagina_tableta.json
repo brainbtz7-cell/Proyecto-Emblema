@@ -1,0 +1,293 @@
+{
+  "tableta": {
+    "paneles": [
+      {
+        "poligono": [
+          [
+            0,
+            0
+          ],
+          [
+            1600,
+            0
+          ],
+          [
+            1600,
+            330
+          ],
+          [
+            0,
+            330
+          ]
+        ],
+        "marco": [
+          0,
+          0,
+          1600,
+          330
+        ],
+        "imagen": "res://mundo/cumbre/arte_tableta.png",
+        "region_uv": [
+          0,
+          0,
+          0.5,
+          0.3333333333333333
+        ],
+        "foco": [
+          0.5,
+          0.57
+        ],
+        "variantes": {
+          "muerte": [
+            0.5,
+            0,
+            0.5,
+            0.3333333333333333
+          ]
+        }
+      },
+      {
+        "poligono": [
+          [
+            0,
+            330
+          ],
+          [
+            800,
+            330
+          ],
+          [
+            800,
+            730
+          ],
+          [
+            0,
+            730
+          ]
+        ],
+        "marco": [
+          0,
+          330,
+          800,
+          400
+        ],
+        "imagen": "res://mundo/cumbre/arte_tableta.png",
+        "region_uv": [
+          0,
+          0.3333333333333333,
+          0.5,
+          0.3333333333333333
+        ],
+        "foco": [
+          0.5,
+          0.47
+        ]
+      },
+      {
+        "poligono": [
+          [
+            800,
+            330
+          ],
+          [
+            1600,
+            330
+          ],
+          [
+            1600,
+            730
+          ],
+          [
+            800,
+            730
+          ]
+        ],
+        "marco": [
+          800,
+          330,
+          800,
+          400
+        ],
+        "imagen": "res://mundo/cumbre/arte_tableta.png",
+        "region_uv": [
+          0.5,
+          0.3333333333333333,
+          0.5,
+          0.3333333333333333
+        ],
+        "foco": [
+          0.5,
+          0.47
+        ]
+      },
+      {
+        "poligono": [
+          [
+            0,
+            730
+          ],
+          [
+            1600,
+            730
+          ],
+          [
+            1600,
+            1110
+          ],
+          [
+            0,
+            1110
+          ]
+        ],
+        "marco": [
+          0,
+          730,
+          1600,
+          380
+        ],
+        "imagen": "res://mundo/cumbre/arte_tableta.png",
+        "region_uv": [
+          0,
+          0.6666666666666666,
+          0.5,
+          0.3333333333333333
+        ],
+        "foco": [
+          0.5,
+          0.47
+        ],
+        "duracion_aparicion": 1.15,
+        "luz_inicial": 0.48
+      },
+      {
+        "poligono": [
+          [
+            0,
+            1110
+          ],
+          [
+            1600,
+            1110
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            0,
+            1400
+          ]
+        ],
+        "marco": [
+          0,
+          1110,
+          1600,
+          290
+        ],
+        "imagen": "res://mundo/cumbre/arte_tableta.png",
+        "region_uv": [
+          0.5,
+          0.6666666666666666,
+          0.5,
+          0.3333333333333333
+        ],
+        "foco": [
+          0.5,
+          0.47
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "habla": "Jefe de Riscabruna",
+        "texto": "Mirá. La piedra sigue dentro de la montaña. Ninguna de nuestras cuadrillas pudo moverla.",
+        "panel": 1,
+        "rect": [
+          38,
+          541,
+          724,
+          173
+        ],
+        "tamano_maximo": 25
+      },
+      {
+        "habla": "Bardo viajero",
+        "texto": "Mon Dieu… Es la piedra de mi sueño.",
+        "panel": 2,
+        "rect": [
+          838,
+          541,
+          724,
+          173
+        ],
+        "tamano_maximo": 25
+      },
+      {
+        "habla": "La Voz",
+        "texto": "La Marca responde ante vosotros. Este es mi Portavoz.",
+        "panel": 3,
+        "rect": [
+          48,
+          956,
+          793,
+          131
+        ],
+        "tamano_maximo": 26
+      },
+      {
+        "habla": "La Voz",
+        "texto": "Más allá de Salbruma, alguien necesita tu ayuda. Ve a su encuentro.",
+        "panel": 4,
+        "rect": [
+          48,
+          1250,
+          1124,
+          131
+        ],
+        "tamano_maximo": 26
+      }
+    ],
+    "bordes": [
+      [
+        [
+          0,
+          330
+        ],
+        [
+          1600,
+          330
+        ]
+      ],
+      [
+        [
+          800,
+          330
+        ],
+        [
+          800,
+          730
+        ]
+      ],
+      [
+        [
+          0,
+          730
+        ],
+        [
+          1600,
+          730
+        ]
+      ],
+      [
+        [
+          0,
+          1110
+        ],
+        [
+          1600,
+          1110
+        ]
+      ]
+    ]
+  }
+}

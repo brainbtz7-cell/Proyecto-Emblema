@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Canteras Escalonadas y cierre de la Tableta incorporados al juego principal.** Los tres tramos comparten una bóveda continua y tienen antorchas con llama irregular, brasas y luz cálida. El cierre presenta cinco viñetas y su primera imagen refleja la decisión con Serrabeak. Archivos y referencias verificados sin ejecutar Godot durante el traslado. Mismo acceso habitual. Respaldo codex/respaldo-canteras-tableta-b0b41b6. [Detalles](CIERRE_TABLETA_Y_CANTERAS.md).
+
 **HUD de combate, Ficha y movimientos en el juego principal.** Atacar y Defender, las habilidades y Ficha se centran en tres espacios propios. Conserva los avisos al intentar una acción y las ayudas por clase. Incluye el balanceo de reposo, el paso corto de ataque y los apoyos de la fauna. Arranque y 60 comprobaciones funcionales correctos en ambas copias, sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-hud-aca8d27.
 
 **Prólogo de Kharzun y armas de sus rivales incorporados al juego principal.** Incluye la Forja y el patio, el foco del Aliento invertido, la huida y la precarga de Salbruma. Los dos aspirantes llevan armas de práctica y sus poses correspondientes. El Veterano y El Marcado usan espadas provisionales sujetas a la mano en la arena. Pasaron 204 controles, la compilación y el arranque sin ventanas. Mismo acceso habitual. Respaldo codex/respaldo-kharzun-eaa0095.

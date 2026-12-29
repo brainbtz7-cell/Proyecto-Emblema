@@ -52,16 +52,10 @@ func correr() -> void:
 	jugador.camara.rotation.y=0
 	await cuadros(25)
 	cierre.cumbre.get_node("LecturaDeLaTableta").usar(jugador)
-	var fin := Time.get_ticks_msec()+6000
-	while cierre.vision_paso<2 and Time.get_ticks_msec()<fin:
-		await process_frame
-		if interfaz.dialogo.abierto:
-			interfaz.dialogo._terminar_de_escribir()
-			await process_frame
-			interfaz.dialogo._avanzado.emit()
-	await cuadros(10)
-	interfaz.dialogo._terminar_de_escribir()
+	await esperar(func() -> bool:return is_instance_valid(cierre.pagina_tableta),"página de la Tableta lista")
+	await avanzar_vinetas(false)
 	await foto("tableta_vision")
+	await avanzar_vinetas()
 	await drenar(1)
 	await drenar(1)
 	print("CAPTURAS_CIERRE: true")

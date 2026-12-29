@@ -183,6 +183,9 @@ func _construir_hud() -> void:
 	_guardia_duelo=_boton(_extras_hud,"Cambiar guardia",_cambiar_guardia_duelo,Vector2(146,35))
 	_despejar=_boton(_extras_hud,"Despejar obstáculo",_accion_contextual.bind(false),Vector2(146,35))
 	_anclaje=_boton(_extras_hud,"Retirar el anclaje",_accion_contextual.bind(true),Vector2(146,35))
+	_anclaje.tooltip_text = "Retirar el anclaje ocupa tu acción y termina el combate sin matar a Serrabeak."
+	_anclaje.add_theme_stylebox_override("normal", piel.estilo(Color("526047")))
+	_anclaje.add_theme_stylebox_override("hover", piel.estilo(Color("647356")))
 	var enemigo := _caja(_controles, Vector2(-245, 20), Vector2(220, 74), Vector2(1, 0))
 	_rival_hud=enemigo.get_parent()
 	_rival_hud.gui_input.connect(_tarjeta_rival)
@@ -465,7 +468,7 @@ func _actualizar() -> void:
 	_despejar.disabled=_ocupado or not motor.puede_despejar()
 	_anclaje.disabled=_ocupado or not motor.puede_retirar_anclaje()
 	if motor.encuentro!=null:
-		_ciclo.text=motor.encuentro.resumen()
+		_ciclo.text = motor.encuentro.resumen(str(motor.rival.datos.species).get_slice(" · ", 0))
 		_actualizar_obstaculo_visual()
 	if motor.has_method("resumen_narrativo"):_ciclo.text=motor.resumen_narrativo()
 	_postura.visible = not motor.jugador.postura_actual.is_empty()

@@ -1,6 +1,12 @@
 extends Node3D
 ## Orquesta el cierre sobre la aventura, el guardado y el motor de combate existentes.
 const PARAJE := preload("res://mundo/cumbre/paraje_de_cumbre.gd")
+const VISION := preload("res://mundo/cumbre/vision_de_tableta.gd")
+const LINEAS_DEL_ASCENSO := [
+	"Probá las tablas cuando tense la cuerda. Yo me quedo de este lado hasta que cruces.",
+	"Pasame el extremo de la cuerda. Si repartimos el peso entre los dos apoyos, aguanta.",
+	"Reconozco el hierro de este anclaje. El que hirió a la Madre salió de nuestra mina. Al llegar, buscaré cómo sujetar el mecanismo.",
+]
 const PIEDAD := preload("res://encargos/la_voz_piedad.tres")
 const CADENA := preload("res://encargos/cadenas/riscabruna.tres")
 const FICHA := preload("res://nucleo/combate/serrabeak_prueba.tres")
@@ -19,6 +25,9 @@ var viaje_ciudad: BoteDeViaje
 var paso_cumbre: BoteDeViaje
 var resolucion := ""
 var vision_paso := 0
+var vision_en_vinetas_completa := false
+var pagina_tableta: Control
+var _raton_antes_de_tableta := Input.MOUSE_MODE_CAPTURED
 var preguntar_por_profeta := false
 var finalizado := false
 var bienvenida := false
@@ -168,7 +177,7 @@ func preparar_paso(indice: int) -> void:
 	if indice>0 and not ascenso.puentes[indice-1].visible:return
 	_ocupado=true
 	Interfaz.en_secuencia=true
-	await Interfaz.dialogo.decir("Jefe de Riscabruna","El apoyo aún es firme. Aseguro las cuerdas: cruzá por las tablas cuando termine.")
+	await Interfaz.dialogo.decir("Jefe de Riscabruna", LINEAS_DEL_ASCENSO[indice])
 	Interfaz.dialogo.cerrar()
 	var puente: Node3D=ascenso.puentes[indice]
 	puente.visible=true
@@ -243,6 +252,27 @@ func _testigo() -> void:
 func _hablar(clave: String) -> void:
 	for linea: Array in _guion[clave]:await Interfaz.dialogo.decir(str(linea[0]),str(linea[1]))
 
+func _presentar_tableta() -> void:
+	_raton_antes_de_tableta = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	pagina_tableta = VISION.new()
+	pagina_tableta.resolucion = resolucion
+	pagina_tableta.presencia_revelada.connect(_iluminar_tableta)
+	Interfaz.add_child(pagina_tableta)
+	await pagina_tableta.terminada
+	_cerrar_pagina_tableta()
+
+func _iluminar_tableta() -> void:
+	create_tween().tween_property(cumbre.luz_tableta, "light_energy", 3.0, 1.15)
+
+func _cerrar_pagina_tableta() -> void:
+	if not is_instance_valid(pagina_tableta):
+		return
+	pagina_tableta.hide()
+	pagina_tableta.queue_free()
+	pagina_tableta = null
+	Input.mouse_mode = _raton_antes_de_tableta
+
 func iniciar_vision() -> void:
 	if _ocupado or Interfaz.ocupada():return
 	if finalizado:
@@ -262,15 +292,18 @@ func iniciar_vision() -> void:
 	while vision_paso<7:
 		Guardado.solicitar_guardado()
 		match vision_paso:
-			1:await _hablar("llegada")
-			2:
-				cumbre.luz_tableta.light_energy=3
-				await _hablar("marca")
+			1, 2:
+				await _presentar_tableta()
+				vision_en_vinetas_completa = true
+				# Un guardado anterior en el paso 2 vuelve a ver la página completa.
+				vision_paso = 2
 			3:
 				var opcion: int=await Interfaz.dialogo.preguntar("Portavoz","La Voz se manifiesta ante los tres.",["Preguntar por el falso profeta","Escuchar el llamado"],1)
 				preguntar_por_profeta=opcion==0
 				if preguntar_por_profeta:await _hablar("profeta")
-			4:await _hablar("llamado")
+			4:
+				if not vision_en_vinetas_completa:
+					await _hablar("llamado")
 			5:
 				_modelo_jefe.rotation.x=-.35
 				await _hablar("jefe")
@@ -299,18 +332,20 @@ func iniciar_vision() -> void:
 	Guardado.solicitar_guardado()
 
 func a_diccionario() -> Dictionary:
-	return {"resolucion":resolucion,"vision_paso":vision_paso,"pregunta_profeta":preguntar_por_profeta,"finalizado":finalizado,"bienvenida":bienvenida}
+	return {"resolucion":resolucion,"vision_paso":vision_paso,"vision_en_vinetas_completa":vision_en_vinetas_completa,"pregunta_profeta":preguntar_por_profeta,"finalizado":finalizado,"bienvenida":bienvenida}
 
 func desde_diccionario(datos: Dictionary) -> void:
 	resolucion=str(datos.get("resolucion",""))
 	if resolucion not in ["","piedad","muerte"]:resolucion=""
 	vision_paso=clampi(int(datos.get("vision_paso",0)),0,7) if not resolucion.is_empty() else 0
+	vision_en_vinetas_completa = vision_paso >= 3 and datos.get("vision_en_vinetas_completa", false) == true
 	preguntar_por_profeta=datos.get("pregunta_profeta",false)==true
 	finalizado=datos.get("finalizado",false)==true and vision_paso==7
 	bienvenida=datos.get("bienvenida",false)==true
 	actualizar.call_deferred()
 
 func _exit_tree() -> void:
+	_cerrar_pagina_tableta()
 	if _ocupado and is_instance_valid(Interfaz):
 		Interfaz.en_secuencia=false
 		Interfaz.dialogo.manifestacion_publica=false

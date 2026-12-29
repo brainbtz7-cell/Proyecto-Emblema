@@ -1,0 +1,28 @@
+{
+  "zip_sha256": "f3c1390cb4da72bb98068e6d93ae20522a530cac5f70a5fc88f33fa57f25849a",
+  "version_fbx": 7400,
+  "mallas": [
+    {
+      "caras": 68336,
+      "triangulos": 68336
+    }
+  ],
+  "archivo_original": "Antorcha de pared.zip",
+  "triangulos_nativos": 68336,
+  "triangulos_por_lod": [
+    34168,
+    17084,
+    8542,
+    4270,
+    2134,
+    1554
+  ],
+  "instancias_por_tramo": 10,
+  "texturas_px": {
+    "color": 2048,
+    "normal": 1024,
+    "rugosidad": 512,
+    "metal": 512
+  },
+  "llama": "malla original deformada por shader por encima de la base; luz y brasas procedimentales"
+}

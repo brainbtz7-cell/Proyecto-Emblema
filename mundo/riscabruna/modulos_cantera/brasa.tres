@@ -1,0 +1,14 @@
+[gd_resource type="SphereMesh" load_steps=2 format=3]
+
+[sub_resource type="StandardMaterial3D" id="BrasaCalida"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.25, 1.12, 1, 1)
+
+[resource]
+material = SubResource("BrasaCalida")
+radius = 0.011
+height = 0.022
+radial_segments = 6
+rings = 3

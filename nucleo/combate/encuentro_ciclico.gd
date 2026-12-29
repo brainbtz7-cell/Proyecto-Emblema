@@ -39,10 +39,18 @@ func consumir_impacto() -> void:
 	# Nunca se acumulan obstáculos, aunque el anterior se haya ignorado.
 	obstaculo=true
 
-func resumen() -> String:
+func resumen(nombre := "El rival") -> String:
 	var numero := rondas if inmovilizado else mini(rondas+1,int(reglas.rondas_maximas))
-	var texto := "Ronda %d/%d · %s"%[numero,int(reglas.rondas_maximas),"Respuesta al mecanismo" if inmovilizado else intencion()]
-	if inmovilizado:texto+="\nMecanismo del guía · Próximo ataque: acierto garantizado, sin crítico automático"
-	if puede_piedad():texto+="\nPodés retirar el anclaje en lugar de atacar"
-	if obstaculo:texto+="\nUn obstáculo: despejar, usar magia a distancia o aprovechar el próximo anclaje"
+	var aviso := intencion()
+	if inmovilizado:
+		aviso = "Inmovilizado · Próximo ataque certero"
+		if puede_piedad():
+			aviso = "Inmovilizado · Podés retirar el anclaje"
+	elif accion_siguiente() == int(reglas.periodo) - 1:
+		aviso = "%s se prepara para cargar" % nombre
+	elif accion_siguiente() == int(reglas.periodo):
+		aviso = "Carga inminente · Podés defender"
+	var texto := "Ronda %d/%d\n%s" % [numero, int(reglas.rondas_maximas), aviso]
+	if obstaculo and not inmovilizado:
+		texto += "\nObstáculo en tu camino"
 	return texto

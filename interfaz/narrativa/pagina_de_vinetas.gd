@@ -12,6 +12,7 @@ signal solicitar_avance
 var _tiempo_borde := 0.0
 var _malla_borde: ArrayMesh
 var datos: Dictionary
+var variante_primera := ""
 var mostradas := 0
 var expansion := 0.0
 ## Permite retirar las cartelas antes de ampliar la última imagen.
@@ -36,6 +37,11 @@ func cargar_pagina(nueva: String) -> void:
 	for fila: Dictionary in _dialogos:fila.caja.hide();fila.caja.queue_free()
 	_dialogos.clear();_progresos.clear();_texturas.clear();mostradas=0;expansion=0;opacidad_dialogos=1;modulate.a=1;_error_visible=false;_tiempo_borde=0;tipo=nueva
 	datos=JSON.parse_string(FileAccess.get_file_as_string(archivo_paginas))[tipo]
+	if not variante_primera.is_empty() and not datos.paneles.is_empty():
+		var primero: Dictionary = datos.paneles[0]
+		var variantes: Dictionary = primero.get("variantes", {})
+		if variantes.has(variante_primera):
+			primero.region_uv = variantes[variante_primera]
 	var compartidas: Dictionary={}
 	for panel: Dictionary in datos.paneles:
 		var textura: Texture2D
@@ -122,6 +128,7 @@ func _draw() -> void:
 		for p: Vector2 in puntos:uvs.append(origen_uv+(inicio+(p-marco.position)/marco.size*Vector2(ancho_uv,alto_uv))*extension_uv)
 		var alfa: float=smoothstep(0,1,_progresos[i])*(1 if ultimo else 1-expansion)
 		var luz: float=clampf(float(panel.get("luminosidad",1.0)),0,1)
+		luz *= lerpf(float(panel.get("luz_inicial", 1.0)), 1.0, smoothstep(.2, 1.0, _progresos[i]))
 		draw_polygon(puntos,PackedColorArray([Color(luz,luz,luz,alfa)]),uvs,textura)
 	var alfa_borde:=opacidad_borde()
 	if alfa_borde>0 and _malla_borde!=null:draw_mesh(_malla_borde,null,Transform2D.IDENTITY,Color(1,1,1,alfa_borde))

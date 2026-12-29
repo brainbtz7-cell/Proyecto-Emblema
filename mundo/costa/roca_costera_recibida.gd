@@ -4,6 +4,8 @@ extends Node3D
 @export_range(0,1,1) var variante:=0
 @export var tamano:=Vector3(2.8,2.0,2.8)
 @export var solida:=true
+## Permite que una misma roca sirva de talud visible a distancia.
+@export_range(0, 140, 1) var alcance_visual := 0.0
 @export_range(0,.3,.01) var hundimiento:=.07
 static var _perfil: Resource
 func _ready() -> void:
@@ -18,7 +20,7 @@ func _ready() -> void:
 	visual.scale=factor
 	visual.position=Vector3(-caja.get_center().x*factor.x,-caja.position.y*factor.y-hundimiento,-caja.get_center().z*factor.z)
 	for pieza: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
-		pieza.visibility_range_end = 44.0 if solida else 32.0
+		pieza.visibility_range_end = alcance_visual if alcance_visual > 0 else (44.0 if solida else 32.0)
 		pieza.visibility_range_end_margin = 5.0
 		pieza.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	add_child(visual)
