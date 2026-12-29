@@ -1,5 +1,13 @@
 extends "res://herramientas/prueba_decision_del_constructor.gd"
 var cierre: Node3D
+const SECTORES_DE_MINA := [
+	"BordesClausurados", "TerrazasRotas", "FrenteProfundo", "BocaDeMina",
+	"GaleriasDeRescate", "CamaraDelRemanente", "VetaHerida", "NidalHerido",
+]
+const PASOS_DE_MINA := [
+	"HaciaCanteras", "HaciaCanteras", "HaciaGalerias", "HaciaGalerias",
+	"HaciaInvestigacion", "HaciaInvestigacion", "HaciaInvestigacion",
+]
 func enlazar() -> void:
 	mundo=current_scene
 	jugador=mundo.get_node("Jugador")
@@ -45,6 +53,38 @@ func avanzar_vinetas(cerrar := true) -> void:
 		vista._process(.66)
 	await process_frame
 
+## Usa la zona automática y el fundido real. En la mina se toma carrera cerca de cada boca.
+func cruzar_a_pie(paso: Node3D, region: Node3D, desde_llegada := false, lado := 1.0) -> bool:
+	if not desde_llegada:
+		var inicio := paso.global_position + paso.global_basis.z * 4.5 * lado
+		jugador.teletransportar(inicio)
+		await cuadros(12)
+	jugador.camara.rotation.y = 0
+	var fin := Time.get_ticks_msec() + (32000 if desde_llegada else 5000)
+	while not interfaz.en_travesia and Time.get_ticks_msec() < fin:
+		var direccion := paso.global_position - jugador.global_position
+		direccion.y = 0
+		mover(direccion.normalized())
+		await physics_frame
+	mover(Vector3.ZERO)
+	var trayecto_activo: bool = interfaz.en_travesia
+	verificar(trayecto_activo,"cruce físico: " + str(paso.name))
+	if not trayecto_activo: return false
+	return await esperar(func() -> bool:
+		return not interfaz.en_travesia and region.contiene(jugador.global_position) and jugador.is_on_floor(),
+		"llegada sobre suelo firme: " + str(region.name))
+
+func llegar_al_nidal() -> bool:
+	var sector: Node3D = ciudad.etapas[1]
+	var bordes := ciudad.get_node("BordesClausurados") as Node3D
+	if not await cruzar_a_pie(sector.get_node("HaciaCanteras"),bordes): return false
+	sector = bordes
+	for i in PASOS_DE_MINA.size():
+		var siguiente := ciudad.get_node(SECTORES_DE_MINA[i + 1]) as Node3D
+		if not await cruzar_a_pie(sector.get_node(PASOS_DE_MINA[i]),siguiente): return false
+		sector = siguiente
+	return true
+
 func correr() -> void:
 	Sonido.silencio=true
 	guardado=root.get_node("Guardado")
@@ -74,16 +114,19 @@ func correr() -> void:
 	verificar(ciudad.get_node("NidalHerido/HaciaLaCumbre")._zona.disponible,"cadena completa habilita el ascenso")
 	await andar(salida.punto_en(-160)+Vector3.UP*.15,salida.punto_en(-170),"nuevo sendero de Albor, sin saltar")
 	await andar(salida.punto_en(-171)+Vector3.UP*.15,salida.punto_en(-181),"puesto abierto de Praderas, sin saltar")
-	jugador.teletransportar(ciudad.get_node("NidalHerido").to_global(Vector3(15,1.5,4)))
-	await cuadros(20)
-	ciudad.get_node("NidalHerido/HaciaLaCumbre")._al_usar(jugador)
-	await esperar(func() -> bool:return cierre.ascenso.contiene(jugador.global_position),"fundido real desde el Nidal al ascenso")
+	if not await llegar_al_nidal() or not await cruzar_a_pie(ciudad.get_node("NidalHerido/HaciaLaCumbre"),cierre.ascenso,false,-1.0):
+		quit(1)
+		return
 	await cuadros(90)
 	await drenar()
 	await esperar(func() -> bool:return cierre.bienvenida and not cierre._ocupado,"bienvenida del guía terminada")
 	await cuadros(20)
 	verificar(ciudad.get_node("BarrioDeCanteros/Jefe").get_meta("guiando_cumbre",false),"el jefe real abandona temporalmente su puesto")
 	verificar(not cierre.paso_cumbre._zona.disponible,"no se saltea la preparación de pasos")
+	cierre.paso_cumbre._actualizar()
+	await cuadros(2)
+	verificar(not cierre.paso_cumbre._zona.disponible and not cierre.paso_cumbre._forma_cerco.disabled,
+		"refrescar el paso conserva el bloqueo mientras falten pasarelas")
 	for i in 3:
 		var zona: Area3D=cierre.ascenso.consultas[i]
 		jugador.teletransportar(zona.global_position+Vector3(.2,.15,1))
@@ -99,11 +142,11 @@ func correr() -> void:
 			await cuadros(45)
 			enlazar()
 			verificar(cierre.ascenso.puentes[0].visible and not cierre.ascenso.puentes[1].visible,"solo se restaura el paso instalado")
+			verificar(not cierre.paso_cumbre._zona.disponible,"una sola pasarela guardada no abre la meseta")
 	verificar(cierre.paso_cumbre._zona.disponible,"tres pasos habilitan la meseta")
-	jugador.teletransportar(cierre.ascenso.to_global(Vector3(29,15.3,0)))
-	await cuadros(20)
-	cierre.paso_cumbre._al_usar(jugador)
-	await esperar(func() -> bool:return cierre.cumbre.contiene(jugador.global_position),"fundido interno a la meseta sin rótulo")
+	if not await cruzar_a_pie(cierre.paso_cumbre,cierre.cumbre):
+		quit(1)
+		return
 	await cuadros(75)
 	await iniciar_pelea()
 	var combate: Control=interfaz.combate
@@ -112,9 +155,15 @@ func correr() -> void:
 	var motor: MotorDeCombate=combate.motor
 	motor.tirar=func(_caras: int) -> int:return 1
 	for i in 12:
-		motor.cubrirse();motor.avanzar();motor.responder();motor.avanzar()
+		if motor.fase == MotorDeCombate.Fase.JUGADOR:
+			motor.cubrirse()
+			motor.avanzar()
+		if motor.fase == MotorDeCombate.Fase.RIVAL:
+			motor.responder()
+			motor.avanzar()
 	combate._actualizar()
-	verificar(combate._anclaje.visible,"cuarta inmovilización ofrece piedad")
+	verificar(combate._anclaje.visible and motor.encuentro.rondas==12 and motor.encuentro.inmovilizaciones==4,
+		"la cuarta inmovilización en la ronda 12 ofrece piedad")
 	combate._anclaje.pressed.emit()
 	await esperar(func() -> bool:return cierre.resolucion=="piedad" and not cierre._ocupado,"piedad vuelve a exploración y registra el desenlace")
 	verificar(jugador.llaves.tiene("lagrimas_cumbre") and not jugador.llaves.tiene("recursos_serrabeak"),"premio pacífico único y excluyente")

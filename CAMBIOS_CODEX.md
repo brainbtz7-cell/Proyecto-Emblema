@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Canteras, Serrabeak y segunda subida.** El cerco y la transición a la meseta dependen del mismo permiso de acceso y conservan su estado al refrescar los encargos. Tras cerrar la Tableta, las tres pasarelas permanecen abiertas en la partida y dejan volver sin guía. Las pruebas usan transiciones y movimiento reales, y la resolución letal inflige todo el daño de la pelea con acciones de combate.
+
 **Tablón, ritmo de viñetas y paisaje de Bajíos/Junco.** E acepta y entrega en el tablón y deja el siguiente anuncio accionable seleccionado. Los cómics permiten avanzar sin esperar al fundido de cada viñeta. La segunda visión termina con la salvación y se muestra una sola figura del animal durante el rescate. Se suman palmeras en Bajíos y se despeja la franja decorativa sur de Junco.
 
 **Mirada de El Marcado y anticipo de la salvación.** El coliseo ocupa la cuarta viñeta de la segunda página de apertura y los ojos rojos cierran la quinta. La visión posterior pasa a siete viñetas, con la salvación inmediatamente después de la mirada.
