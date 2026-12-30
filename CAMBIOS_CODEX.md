@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Resplandor de Aliento.** Un halo dorado y difuso asciende desde la Marca junto al Portavoz. La luz de la cueva se conserva y el cuerpo oculta el halo según la profundidad. Veinte comprobaciones gráficas completadas en Kharzun.
+
 **El Portavoz suspendido dentro de la cueva.** Tras las viñetas, se usa una copia del modelo y la armadura de la partida. El Portavoz queda boca arriba en la postura de la ilustración y se eleva antes del fundido a la posada. El guardado se confirma después del plano y permite reintentar si falla.
 
 **Revisión visual del remate de El Marcado.** En la copia aislada se acerca a distancia de espada, cambia el encuadre y se alumbra a los dos combatientes sin modificar la ambientación del recinto. El contacto aparece antes del corte a las viñetas. Comprobados el avance manual y la ampliación de la imagen de la salvación antes de volver a la posada.

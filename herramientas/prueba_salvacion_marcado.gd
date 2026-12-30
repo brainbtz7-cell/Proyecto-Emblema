@@ -101,6 +101,7 @@ func correr() -> void:
 		var manos_caidas: bool=plano_salvacion.posicion_hueso("ManoDerecho").y<plano_salvacion.posicion_hueso("BrazoDerecho").y-.2 and plano_salvacion.posicion_hueso("ManoIzquierdo").y<plano_salvacion.posicion_hueso("BrazoIzquierdo").y-.2
 		var piernas_caidas: bool=plano_salvacion.posicion_hueso("PieDerecho").y<pelvis.y-.2 and plano_salvacion.posicion_hueso("PieIzquierdo").y<pelvis.y-.2
 		verificar(pecho_arriba>.95 and manos_caidas and piernas_caidas and not ciudad.jugador.modelo.visible,"Portavoz suspendido boca arriba, con manos y pies relajados")
+		verificar(is_instance_valid(plano_salvacion._halo) and plano_salvacion._halo.visible and float(plano_salvacion._material_del_halo.get_shader_parameter("intensidad"))>.5,"el plano crea un resplandor visible separado de la luz del pecho")
 	await create_timer(.28).timeout
 	verificar(lector.fase=="error" and ciudad.estado.origen.paso=="salvacion","fallar el guardado de la posada conserva la secuencia para reintentar")
 	guardado.ruta=ruta_valida

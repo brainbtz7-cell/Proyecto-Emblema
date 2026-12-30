@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-**Salvación en 3D después de las viñetas.** En la copia aislada, la última viñeta da paso a un plano de la cueva con el Portavoz suspendido en la postura del sueño. Conserva su armadura, la Marca se enciende y su cuerpo se eleva con las extremidades relajadas. El despertar se confirma después de este plano. Pendiente llevarlo al juego principal tras la revisión del creador.
+**Salvación en 3D incorporada al juego principal (`18cd161`).** El último golpe abre las viñetas y la última da paso al Portavoz suspendido en la postura del sueño. La Marca enciende un halo dorado que asciende con él antes de despertar en la posada. Veinte comprobaciones gráficas en la copia aislada y 147 comprobaciones funcionales más arranque en el juego principal. Capturas y clip en `Codex/Revisiones/ResplandorSalvacion/revision_halo`.
 
 **El Marcado revisado en la copia aislada.** Al terminar las tres rondas, El Marcado acorta la distancia, la cámara se acerca y una luz local deja leer el golpe de espada. Tras el contacto se corta a negro y se abren tres viñetas de avance manual. El último cuadro reutiliza la ilustración del sueño y se amplía antes de despertar en la posada. Pasaron 17 controles gráficos sobre el escenario real. Capturas y clip en `Codex/Revisiones/HuellasWhiskercatYMarcado/revision_entrega`. Pendiente incorporar al juego principal tras la revisión del creador.
 

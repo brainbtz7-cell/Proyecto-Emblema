@@ -8,6 +8,8 @@ var _modelo_original: Node3D
 var _modelo_era_visible := true
 var _inicio_figura: Vector3
 var _luz_de_la_marca: OmniLight3D
+var _halo: MeshInstance3D
+var _material_del_halo: ShaderMaterial
 
 func preparar(original: FiguraPortavoz,centro: Vector3,ambiente: Environment) -> void:
 	_modelo_original=original
@@ -52,7 +54,20 @@ func preparar(original: FiguraPortavoz,centro: Vector3,ambiente: Environment) ->
 	_luz_de_la_marca.omni_attenuation=1.2
 	figura.add_child(_luz_de_la_marca)
 	_luz_de_la_marca.global_position=posicion_hueso("Torax")+Vector3(.16,.65,.64)
+	_crear_halo()
 	progresar(0.0)
+
+func _crear_halo() -> void:
+	_halo=MeshInstance3D.new()
+	_halo.name="ResplandorDeAliento"
+	_halo.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var malla:=QuadMesh.new()
+	malla.size=Vector2(4.55,3.40)
+	_halo.mesh=malla
+	_material_del_halo=ShaderMaterial.new()
+	_material_del_halo.shader=preload("res://mundo/kharzun/cueva/halo_salvacion.gdshader")
+	_halo.material_override=_material_del_halo
+	add_child(_halo)
 
 func posicion_hueso(nombre: String) -> Vector3:
 	return figura.esqueleto.to_global(figura.esqueleto.get_bone_global_pose(figura._huesos[nombre]).origin)
@@ -94,6 +109,11 @@ func progresar(fraccion: float) -> void:
 	var brillo:=lerpf(.72,1.0,smoothstep(0.0,.35,fraccion))
 	ALIENTO.establecer_resplandor(figura,brillo*ALIENTO.PERFIL.intensidad_salvacion*.8)
 	_luz_de_la_marca.light_energy=brillo*1.65
+	var frente_a_camara:=camara.global_basis.orthonormalized()
+	var centro_del_halo:=posicion_hueso("Torax")+frente_a_camara*Vector3(.39,.34,-.78)
+	_halo.global_transform=Transform3D(frente_a_camara,centro_del_halo)
+	_material_del_halo.set_shader_parameter("intensidad",brillo)
+	_material_del_halo.set_shader_parameter("progreso",fraccion)
 
 func restaurar() -> void:
 	if is_instance_valid(_modelo_original):_modelo_original.visible=_modelo_era_visible
