@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Oficios y pisadas en Salbruma.** Gestos asociados a las instancias y acotados por la distancia de animación previa. Se despejan los secaderos y el borde del muelle de Junco, conservando el límite rocoso y el tránsito hacia ambos muelles. Las huellas del Portavoz alternan sobre el terreno real y se desvanecen. La revisión estática se realiza sin abrir Godot.
+
 **Gestos del prólogo de Kharzun.** Se pulen la orientación del Veterano, su indicación hacia la salida y la caminata de guía. El Forjador trabaja sobre una pieza decorativa durante su reposo y escucha antes de reanudar la animación. El Portavoz reacciona a sus interlocutores. Se preservan los hitos y los límites de animación de las figuras distantes. Los focos submarinos usan los puntos urbanos aunque falten raíces junto a la cueva.
 
 **Canteras, Serrabeak y segunda subida.** El cerco y la transición a la meseta dependen del mismo permiso de acceso y conservan su estado al refrescar los encargos. Tras cerrar la Tableta, las tres pasarelas permanecen abiertas en la partida y dejan volver sin guía. Las pruebas usan transiciones y movimiento reales, y la resolución letal inflige todo el daño de la pelea con acciones de combate.

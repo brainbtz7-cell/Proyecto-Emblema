@@ -47,6 +47,7 @@ func preparar() -> void:
 		var fila: Array = ubicaciones[ruta]
 		nodo.global_position = etapas[int(fila[0])].to_global(fila[1])
 	var pescador := mundo.get_node("Pescador") as DadorDeEncargos
+	FiguraHabitante.asignar_oficio(pescador,&"pescador",pescador.nombre)
 	pescador.orientacion_al_tablon = "¡Llegaste justo para que me tome un respiro! Soy pescador de Junco. Si querés darnos una mano, seguí hasta la plaza. Dejé mis pedidos en el tablón. Ahí mismo los podés aceptar y entregar lo que consigas."
 	pescador._actualizar()
 	mundo.get_node("HerreroJunco").conversacion = "Entrá. Si el yunque está callado es porque justo me agarraste tomando aire. ¿Ves esas tenazas con el mango torcido? Son las primeras que hice. Todavía son las que mejor me calzan."
@@ -88,6 +89,7 @@ func preparar() -> void:
 				interior.arboles_adicionales.append(Vector2(arbol.global_position.x,arbol.global_position.z))
 	add_child(interior)
 	if interior.necesita_recolocar(_jugador.global_position):_jugador.teletransportar(apoyo.global_position)
+	_despejar_viviendas_del_muelle(_jugador)
 	_paso(etapas[0],"RegresoABajios",Vector3(-32,1.25,8),PI/2,regreso,"Bajíos de Salbruma",true)
 	preload("res://mundo/pueblos/presentacion_de_pueblo.gd").vista(self,[etapas[0].arquitectura],Vector3(77,.7,-862))
 	# El embarque y ambos retornos del Bastión ahora apuntan al muelle físico nuevo.
@@ -122,6 +124,16 @@ func preparar() -> void:
 	set_meta("casas_del_plano",casas)
 	preload("res://mundo/pueblos/paisaje_del_pueblo.gd").ambientar_junco(self,terreno)
 	preparada = true
+
+## Los guardados previos pueden haber quedado dentro de la nueva huella de una casa cerrada.
+func _despejar_viviendas_del_muelle(actor: CharacterBody3D) -> void:
+	for casa: Node3D in etapas[2].solares:
+		var local := casa.to_local(actor.global_position)
+		var mitad: Vector2 = casa.get("planta")*.5
+		if absf(local.x)<mitad.x+.35 and absf(local.z)<mitad.y+.35 and absf(local.y)<2.2:
+			var despeje: Vector3 = etapas[2].to_global(Vector3(-10,1.5,0))
+			actor.teletransportar(despeje)
+			return
 func _entrada(padre: Node3D,nombre: String,p: Vector3) -> Marker3D:
 	var marcador := Marker3D.new()
 	marcador.name = nombre

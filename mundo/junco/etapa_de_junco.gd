@@ -40,9 +40,9 @@ func _ready() -> void:
 				prop("MesaDeTaberna",Vector3(x,1.25,-3.2),"CercosYOficios")
 				_caja(self,Vector3(x,1.65,-3.2),Vector3(1.25,.8,1.25))
 		2:
-			casa("CasaDePescadores",Vector2(-15,-11),Vector2(6.3,4.5),0)
-			casa("AlmacenDeRedes",Vector2(1,-14),Vector2(6.3,4.5),0)
-			casa("CobertizoDelMuelle",Vector2(-17,13),Vector2(6.3,4.5),PI)
+			casa("CasaDePescadores",Vector2(-7,-15),Vector2(6.3,4.5),0)
+			casa("AlmacenDeRedes",Vector2(4,-21),Vector2(6.3,4.5),0)
+			casa("CobertizoDelMuelle",Vector2(-2,18),Vector2(6.3,4.5),PI)
 			for z in [-8.0,6.0]:
 				prop("Muelle",Vector3(25,1,z),"CercosYOficios")
 				_caja(self,Vector3(25,1.25,z),Vector3(10.2,.18,2.8))
@@ -137,15 +137,7 @@ func _caja(padre: Node3D,p: Vector3,t: Vector3) -> void:
 	padre.add_child(cuerpo)
 	cuerpo.add_child(forma)
 func _ambientar() -> void:
-	for i in 100:
-		var p := Vector2(_azar.randf_range(-34,34),_azar.randf_range(19,23)*(1 if i%2 else -1))
-		if indice==2 and p.x>18:continue
-		var escala := _azar.randf_range(1.3,2.4)
-		var giro := _azar.randf()*TAU
-		if p.y>0:continue
-		var h := terreno.altura_en(p.x+global_position.x,p.y+global_position.z)
-		var roca := prop("Roca",Vector3(p.x,h,p.y),"Rocas",escala,giro)
-		_caja(roca,Vector3(0,.25,0),Vector3(1.3,.65,1.3))
+	# El perímetro lo genera CierreRocosoInterior; no necesita otra hilera dentro del pueblo.
 	for lado in [-1,1]:
 		if (indice!=0 or lado==1):continue
 		for z in [-16.0,-10.0,17.0]:
@@ -160,6 +152,8 @@ func _ambientar() -> void:
 		var h := terreno.altura_en(global_position.x+p.x,global_position.z+p.y)
 		var escala := _azar.randf_range(.55,1.3)
 		var giro := _azar.randf()*TAU
+		# La franja del muelle empieza antes de la unión entre Plaza y Muelle.
+		if h>=.4 and global_position.x+p.x>=63.0:continue
 		if p.y>=15.5 and h>=.4:continue
 		prop("Juncal" if h<.4 else "Matorral",Vector3(p.x,h,p.y),"Vegetacion",escala,giro)
 	for p: Vector2 in [Vector2(-26,-18),Vector2(-7,-22),Vector2(10,-22),Vector2(27,-17),Vector2(-27,20),Vector2(20,21)]:

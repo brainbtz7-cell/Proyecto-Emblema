@@ -81,6 +81,7 @@ func _ready() -> void:
 	guardia.girar_al_hablar=false
 	guardia.position=albor.to_local(punto_en(-177))
 	add_child(guardia)
+	FiguraHabitante.asignar_oficio(guardia,&"guardia",guardia.nombre)
 	guardia.get_node("Modelo").rotation.y=PI
 	bloqueo=StaticBody3D.new()
 	bloqueo.name="PasoCustodiado"
