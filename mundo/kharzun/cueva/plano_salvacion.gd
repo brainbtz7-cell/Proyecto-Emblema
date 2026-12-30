@@ -1,6 +1,9 @@
 extends Node3D
 ## Plano de la salvación. El doble conserva el rig y las armaduras de la partida.
 const ALIENTO := preload("res://efectos/marcas/marca_aliento.gd")
+## Altura e inclinación iniciales alineadas con la silueta de la última viñeta.
+const PROGRESO_DEL_EMPALME := .32
+const INCLINACION_DEL_EMPALME := 72.5
 var figura: FiguraPortavoz
 var camara: Camera3D
 var _camara_previa: Camera3D
@@ -28,7 +31,7 @@ func preparar(original: FiguraPortavoz,centro: Vector3,ambiente: Environment) ->
 		figura.animador.stop(true)
 	figura.get_node("Inclinacion").transform=Transform3D.IDENTITY
 	figura.get_node("Inclinacion/Giro").rotation=Vector3.ZERO
-	figura.global_basis=Basis(Vector3.UP,-PI*.5)*Basis(Vector3.RIGHT,deg_to_rad(76.0))
+	figura.global_basis=Basis(Vector3.UP,-PI*.5)*Basis(Vector3.RIGHT,deg_to_rad(INCLINACION_DEL_EMPALME))
 	figura.global_position=centro
 	figura.global_position+=centro-posicion_hueso("Pelvis")
 	_reposar_extremidades()
@@ -55,7 +58,7 @@ func preparar(original: FiguraPortavoz,centro: Vector3,ambiente: Environment) ->
 	figura.add_child(_luz_de_la_marca)
 	_luz_de_la_marca.global_position=posicion_hueso("Torax")+Vector3(.16,.65,.64)
 	_crear_halo()
-	progresar(0.0)
+	progresar(PROGRESO_DEL_EMPALME)
 
 func _crear_halo() -> void:
 	_halo=MeshInstance3D.new()

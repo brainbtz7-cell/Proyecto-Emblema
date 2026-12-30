@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Cuatro viñetas de la salvación en la copia aislada.** Ilustraciones nuevas del golpe, la mano, Aliento y la elevación. La página conserva su proporción y aparece cuadro a cuadro. La última viñeta se amplía y funde con el Portavoz inmóvil en el mismo plano de la cueva. La elevación continúa cuando termina el empalme. Pasaron 23 controles gráficos y 155 sin ventanas. Capturas y clip en `Codex/Revisiones/FundidoVinetasMarcado/entrega`. Pendiente revisar esta versión antes de incorporarla al juego principal.
+
 **Salvación: ajustes en la copia aislada.** Los brazos caen separados, con una flexión leve en los codos y las muñecas alineadas con los antebrazos. Pasaron 46 controles sin ventanas con el rig real. Propuesta pendiente de revisión: cuatro ilustraciones propias del encuentro (el impacto visto a ras del suelo, la mano del Portavoz al ceder, el encendido de Aliento con la promesa de la Voz y una vista amplia de la elevación que enlaza con el plano 3D).
 
 **Salvación en 3D incorporada al juego principal (`18cd161`).** El último golpe abre las viñetas y la última da paso al Portavoz suspendido en la postura del sueño. La Marca enciende un halo dorado que asciende con él antes de despertar en la posada. Veinte comprobaciones gráficas en la copia aislada y 147 comprobaciones funcionales más arranque en el juego principal. Capturas y clip en `Codex/Revisiones/ResplandorSalvacion/revision_halo`.

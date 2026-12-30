@@ -1,4 +1,5 @@
 extends Node
+const PLANO_DE_SALVACION := preload("res://mundo/kharzun/cueva/plano_salvacion.gd")
 ## Conecta recinto, combate común y checkpoint de salvación; no implementa denuncia o huida.
 var ciudad: Node3D
 var ajustes: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.gd").new()
@@ -209,10 +210,22 @@ func _salvar() -> void:
 	_lector_salvacion.archivo_paginas="res://mundo/kharzun/cueva/salvacion.json"
 	_lector_salvacion.permitir_cancelar=false
 	_lector_salvacion.silencio_inicial=.35
+	_lector_salvacion.preparar_empalme=_preparar_empalme_de_salvacion
 	_lector_salvacion.confirmar_cierre=func() -> bool:return true
 	_lector_salvacion.terminada.connect(_al_cerrar_vinetas_de_salvacion)
 	_capa.add_child(_lector_salvacion)
 	_lector_salvacion.pagina.datos.paneles.back().duracion_aparicion=ajustes.tiempo_resplandor
+
+func _preparar_empalme_de_salvacion() -> bool:
+	var modelo: FiguraPortavoz=ciudad.jugador.modelo as FiguraPortavoz
+	if modelo==null:return false
+	_plano_salvacion=PLANO_DE_SALVACION.new()
+	_plano_salvacion.name="PlanoSalvacion"
+	recinto.add_child(_plano_salvacion)
+	var centro: Vector3=recinto.to_global(ajustes.centro_combate)+Vector3.UP*2.1
+	_plano_salvacion.preparar(modelo,centro,recinto.get_meta("ambiente",null) as Environment)
+	_negro.color.a=0.0
+	return true
 
 func _al_cerrar_vinetas_de_salvacion(completa: bool) -> void:
 	if not completa:return
@@ -220,20 +233,13 @@ func _al_cerrar_vinetas_de_salvacion(completa: bool) -> void:
 	if ciudad.estado.origen.paso=="posada":
 		_mostrar_posada()
 		return
-	var modelo: FiguraPortavoz=ciudad.jugador.modelo as FiguraPortavoz
-	if modelo==null:
+	if not is_instance_valid(_plano_salvacion):
 		_finalizar_salvacion()
 		return
-	_plano_salvacion=preload("res://mundo/kharzun/cueva/plano_salvacion.gd").new()
-	_plano_salvacion.name="PlanoSalvacion"
-	recinto.add_child(_plano_salvacion)
-	var centro: Vector3=recinto.to_global(ajustes.centro_combate)+Vector3.UP*2.1
-	_plano_salvacion.preparar(modelo,centro,recinto.get_meta("ambiente",null) as Environment)
 	var duracion: float=ajustes.tiempo_plano_salvacion
 	var fundido: float=minf(.52,duracion*.22)
 	_transicion=create_tween().set_parallel()
-	_transicion.tween_method(_plano_salvacion.progresar,0.0,1.0,duracion).set_trans(Tween.TRANS_SINE)
-	_transicion.tween_property(_negro,"color:a",0.0,fundido)
+	_transicion.tween_method(_plano_salvacion.progresar,PLANO_DE_SALVACION.PROGRESO_DEL_EMPALME,1.0,duracion).set_trans(Tween.TRANS_SINE)
 	_transicion.tween_property(_negro,"color:a",1.0,fundido).from(0.0).set_delay(duracion-fundido)
 	await _transicion.finished
 	if not is_inside_tree():return

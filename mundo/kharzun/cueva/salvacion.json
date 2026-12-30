@@ -1,14 +1,15 @@
 {
   "salvacion": {
-    "ancho": 1600,
-    "alto": 1400,
+    "ancho": 1440,
+    "alto": 1560,
+    "encajar_pagina": true,
     "paneles": [
       {
         "marco": [
           0,
           0,
-          800,
-          485
+          1440,
+          320
         ],
         "poligono": [
           [
@@ -16,122 +17,161 @@
             0
           ],
           [
-            800,
+            1440,
             0
           ],
           [
-            800,
-            485
+            1440,
+            320
           ],
           [
             0,
-            485
+            320
           ]
         ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/presencia_ojos_rojos.png",
+        "imagen": "res://interfaz/narrativa/arte_salvacion/01_el_impacto.png",
         "foco": [
           0.5,
-          0.5
+          0.533333
         ],
-        "luminosidad": 0.82,
         "duracion_aparicion": 0.45
       },
       {
         "marco": [
-          800,
           0,
-          800,
-          485
+          320,
+          535,
+          430
         ],
         "poligono": [
           [
-            800,
-            0
+            0,
+            320
           ],
           [
-            1600,
-            0
+            535,
+            320
           ],
           [
-            1600,
-            485
+            535,
+            750
           ],
           [
-            800,
-            485
+            0,
+            750
           ]
         ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "imagen": "res://interfaz/narrativa/arte_salvacion/02_la_mano_cede.png",
+        "foco": [
+          0.48466,
+          0.5
+        ]
+      },
+      {
+        "marco": [
+          535,
+          320,
+          905,
+          430
+        ],
+        "poligono": [
+          [
+            535,
+            320
+          ],
+          [
+            1440,
+            320
+          ],
+          [
+            1440,
+            750
+          ],
+          [
+            535,
+            750
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_salvacion/03_aliento_se_enciende.png",
         "foco": [
           0.5,
           0.5
-        ],
-        "luminosidad": 0.83
+        ]
       },
       {
         "marco": [
           0,
-          485,
-          1600,
-          915
+          750,
+          1440,
+          810
         ],
         "poligono": [
           [
             0,
-            485
+            750
           ],
           [
-            1600,
-            485
+            1440,
+            750
           ],
           [
-            1600,
-            1400
+            1440,
+            1560
           ],
           [
             0,
-            1400
+            1560
           ]
         ],
-        "imagen": "res://interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png",
+        "imagen": "res://interfaz/narrativa/arte_salvacion/04_la_elevacion.png",
         "foco": [
           0.5,
           0.5
         ],
-        "luz_inicial": 0.32,
-        "conservar_altura": true
+        "conservar_altura": true,
+        "luz_inicial": 0.72
       }
     ],
     "bordes": [
       [
         [
-          800,
-          0
+          0,
+          320
         ],
         [
-          800,
-          485
+          1440,
+          320
+        ]
+      ],
+      [
+        [
+          535,
+          320
+        ],
+        [
+          535,
+          750
         ]
       ],
       [
         [
           0,
-          485
+          750
         ],
         [
-          1600,
-          485
+          1440,
+          750
         ]
       ]
     ],
     "dialogos": [
       {
-        "panel": 1,
+        "panel": 2,
         "rect": [
-          845,
-          300,
-          710,
-          160
+          946,
+          621,
+          462,
+          109
         ],
         "habla": "Voz en la cueva",
         "texto": "No temas. Yo estaré contigo.",
@@ -139,10 +179,10 @@
       }
     ],
     "error": [
-      70,
-      1090,
-      1100,
-      250
+      85,
+      1280,
+      1270,
+      240
     ]
   }
 }

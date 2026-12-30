@@ -114,7 +114,7 @@ func correr() -> void:
 	var lector: Control=cueva._lector_salvacion
 	vision_actual=lector
 	var pagina: Control=lector.pagina
-	for i in 3:
+	for i in 4:
 		if not await esperar(func()->bool:return pagina.mostradas==i+1,6):
 			verificar(false,"revelación de la viñeta "+str(i+1))
 			finalizar()
@@ -125,27 +125,33 @@ func correr() -> void:
 			finalizar()
 			return
 		await cuadros(25)
-		await foto(["03_mirada","04_la_voz","05_salvacion_pagina"][i])
+		await foto(["03_impacto","04_la_mano","05_aliento","06_pagina_completa"][i])
 		verificar(ui.en_secuencia and not ui._panel_experiencia.visible and ciudad.estado.origen.paso=="salvacion","sin HUD y avance manual en viñeta "+str(i+1))
-		if i<2:
+		if i<3:
 			if i==0:await clic(pagina.avanzar)
 			else:await aceptar()
 	var ultimo: Dictionary=pagina.datos.paneles.back()
-	verificar(ultimo.imagen.ends_with("salvacion_del_portavoz.png") and ultimo.conservar_altura,"el cuadro muestra la figura completa del sueño")
+	verificar(ultimo.imagen.ends_with("04_la_elevacion.png") and ultimo.conservar_altura,"el dibujo nuevo conserva el encuadre de la elevación en 3D")
 	await aceptar()
 	var ampliada:=false
+	var empalme:=false
 	var fotograma_cierre:=0
 	while is_instance_valid(lector) and lector.fase=="cierre" and not lector._terminada:
 		await process_frame
 		if not root.has_focus():lector.avanzar_tiempo(root.get_process_delta_time())
 		if not ampliada and pagina.expansion>.92 and pagina.modulate.a>.89:
-			await foto("06_el_portavoz_salvado")
+			await foto("07_ilustracion_a_pantalla_completa")
 			ampliada=true
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(salida.path_join("cierre_%02d.png"%fotograma_cierre))
+		var imagen:=root.get_texture().get_image()
+		imagen.save_png(salida.path_join("cierre_%02d.png"%fotograma_cierre))
+		if not empalme and pagina.fondo_transparente and pagina.modulate.a>.18 and pagina.modulate.a<.82:
+			guardar_toma(imagen,"08_dibujo_fundido_con_el_modelo")
+			empalme=is_instance_valid(cueva._plano_salvacion) and cueva._negro.color.a<.01
 		fotograma_cierre+=1
 		await create_timer(.08).timeout
 	verificar(ampliada,"la pose se ve a pantalla completa antes del fundido")
+	verificar(empalme,"el dibujo y el modelo 3D aparecen juntos sin una pantalla en negro")
 	if not await esperar(func()->bool:return is_instance_valid(cueva._plano_salvacion) and cueva._negro.color.a<.12,8):
 		verificar(false,"la cueva vuelve a verse después del cómic")
 		finalizar()
@@ -154,7 +160,7 @@ func correr() -> void:
 	var cuerpo: Node3D=plano.figura
 	var altura_del_cuerpo:=cuerpo.global_position.y
 	verificar(plano.camara.current and not jugador.modelo.visible and not ui.combate.visible,"la toma usa el rig 3D del protagonista en la cueva")
-	await foto("07_portavoz_suspendido_en_3D")
+	await foto("09_portavoz_suspendido_en_3D")
 	var caida:=0
 	while is_instance_valid(cueva._plano_salvacion):
 		await RenderingServer.frame_post_draw
@@ -162,11 +168,11 @@ func correr() -> void:
 		caida+=1
 		await create_timer(.12).timeout
 		if is_instance_valid(cuerpo) and cuerpo.global_position.y>altura_del_cuerpo+.16 and caida<8:
-			await foto("08_elevacion_3D")
+			await foto("10_elevacion_3D")
 			altura_del_cuerpo+=1.0
 	verificar(await esperar(func()->bool:return ciudad.estado.origen.paso=="posada" and not cueva.ocupado,10),"despertar y recuperar el control")
 	await cuadros(35)
-	await foto("09_despertar")
+	await foto("11_despertar")
 	finalizar()
 
 func guardar_toma(imagen: Image,nombre: String) -> void:

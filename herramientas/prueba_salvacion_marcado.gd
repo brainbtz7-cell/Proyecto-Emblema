@@ -13,7 +13,7 @@ func cuadros(n:=6) -> void:
 func leer_salvacion(lector: Control) -> void:
 	lector.set_process(false)
 	lector.avanzar_tiempo(.5)
-	for i in 3:
+	for i in lector.pagina.datos.paneles.size():
 		lector._avanzar()
 	lector.avanzar_tiempo(lector.duracion_cierre)
 
@@ -82,19 +82,28 @@ func correr() -> void:
 	if not is_instance_valid(lector):print("SALVACION_FINAL controles=",controles," fallos=",fallos);quit(1);return
 	var golpe: Dictionary=ui.combate.motor.historial.back()
 	verificar(golpe.instancia=="remate_narrativo" and golpe.pv_jugador==0,"la espada asesta un solo golpe narrativo al terminar las tres rondas")
-	verificar(lector.pagina.datos.paneles.size()==3 and lector.pagina.datos.paneles.back().imagen.ends_with("salvacion_del_portavoz.png"),"el último cuadro reutiliza la postura exacta del sueño")
+	var cuadros_del_comic: Array=lector.pagina.datos.paneles
+	verificar(cuadros_del_comic.size()==4 and cuadros_del_comic.back().imagen.ends_with("04_la_elevacion.png") and lector.pagina._texturas.all(func(t: Texture2D)->bool:return t!=null),"carga los cuatro cuadros propios del encuentro")
+	verificar(lector.pagina.datos.dialogos.front().panel==2,"la promesa de la Voz permanece dentro del tercer cuadro")
 	lector.set_process(false)
+	lector.pagina.size=Vector2(1280,720)
+	var marco: Rect2=lector.pagina._rect(cuadros_del_comic.back().marco)
+	verificar(is_equal_approx(marco.size.aspect(),16.0/9.0) and marco.size.x<1280,"la página centrada conserva el encuadre panorámico de la última imagen")
 	lector.avanzar_tiempo(.5)
 	verificar(lector.pagina.mostradas==1 and ciudad.estado.origen.paso=="salvacion","la primera viñeta espera el avance del jugador")
 	lector._avanzar()
 	verificar(lector.pagina.mostradas==2 and ciudad.estado.origen.paso=="salvacion","una interacción revela exactamente otra viñeta")
 	lector._avanzar()
+	verificar(lector.pagina.mostradas==3 and lector.fase=="lectura","el tercer cuadro conserva las ilustraciones previas")
+	lector._avanzar()
+	verificar(lector.pagina.mostradas==4 and lector.fase=="lectura" and not is_instance_valid(cueva._plano_salvacion),"la cuarta viñeta queda visible hasta que el jugador continúa")
 	lector._avanzar()
 	var ruta_valida: String=guardado.ruta
 	guardado.ruta="user://ausente/cueva.json"
-	lector.avanzar_tiempo(lector.duracion_cierre)
+	lector.avanzar_tiempo(lector.duracion_cierre*.85)
 	var plano_salvacion: Node3D=cueva._plano_salvacion
-	verificar(is_instance_valid(plano_salvacion) and plano_salvacion.camara.current and ciudad.estado.origen.paso=="salvacion","tras el cómic hay un plano 3D real antes de guardar la posada")
+	verificar(is_instance_valid(plano_salvacion) and plano_salvacion.camara.current and ciudad.estado.origen.paso=="salvacion","el plano 3D ya está detrás de la ilustración durante el fundido")
+	verificar(lector.pagina.expansion>=1.0 and lector.pagina.fondo_transparente and lector.pagina.modulate.a>0.0 and lector.pagina.modulate.a<1.0 and cueva._negro.color.a==0.0,"el dibujo y el plano 3D se funden sin pasar por negro")
 	if is_instance_valid(plano_salvacion):
 		var pecho_arriba: float=(-plano_salvacion.figura.global_basis.z).dot(Vector3.UP)
 		var pelvis: Vector3=plano_salvacion.posicion_hueso("Pelvis")
@@ -113,6 +122,10 @@ func correr() -> void:
 			verificar(flexion>10 and flexion<37 and muneca<18 and (mano-hombro).dot(costado)>.12,
 				"brazo %s cuelga por fuera · codo %.1f° · muñeca %.1f°"%[lado,flexion,muneca])
 		verificar(is_instance_valid(plano_salvacion._halo) and plano_salvacion._halo.visible and float(plano_salvacion._material_del_halo.get_shader_parameter("intensidad"))>.5,"el plano crea un resplandor visible separado de la luz del pecho")
+		var posicion_del_empalme: Vector3=plano_salvacion.figura.global_position
+		await cuadros(4)
+		verificar(plano_salvacion.figura.global_position.is_equal_approx(posicion_del_empalme),"el cuerpo sostiene la postura mientras la ilustración se desvanece")
+	lector.avanzar_tiempo(lector.duracion_cierre*.16)
 	await create_timer(.28).timeout
 	verificar(lector.fase=="error" and ciudad.estado.origen.paso=="salvacion","fallar el guardado de la posada conserva la secuencia para reintentar")
 	guardado.ruta=ruta_valida
