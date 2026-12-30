@@ -9,6 +9,14 @@ func verificar(ok: bool,texto: String) -> void:
 	print("SALVACION: ",texto," = ",ok)
 func cuadros(n:=6) -> void:
 	for i in n:await process_frame
+
+func leer_salvacion(lector: Control) -> void:
+	lector.set_process(false)
+	lector.avanzar_tiempo(.5)
+	for i in 3:
+		lector._avanzar()
+	lector.avanzar_tiempo(lector.duracion_cierre)
+
 func correr() -> void:
 	var guardado:=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://cueva.json";guardado.reiniciar_progreso();guardado.nombre_protagonista="Ensayo cueva";guardado.primera_vision_completada=true;Sonido.silencio=true
 	var ui:=root.get_node("Interfaz");ui.establecer_en_menu_principal(false)
@@ -65,11 +73,32 @@ func correr() -> void:
 	cueva.ajustes.tiempo_resplandor=.02;cueva.ajustes.tiempo_fundido=.02;ui.combate.pausa_de_resultado=.01;ui.combate.pausa_de_victoria=.01
 	var antes_encargos: Dictionary=root.get_node("Encargos").a_diccionario().duplicate(true)
 	# Acciones del motor real; la interfaz conserva su respuesta automática y su cierre.
-	for i in 300:
+	for i in 700:
 		await create_timer(.01).timeout
 		if ui.combate.visible and not ui.combate._ocupado and ui.combate.motor.fase==MotorDeCombate.Fase.JUGADOR:ui.combate._accion("guardia")
-		if ciudad.estado.origen.paso=="posada" and not cueva.ocupado:break
-	verificar(ciudad.estado.origen.paso=="posada" and ciudad.estado.origen.hitos.has_all(["derrota_marcado","salvacion_marca"]),"tres rondas, salvación y despertar automáticos")
+		if is_instance_valid(cueva._lector_salvacion):break
+	var lector: Control=cueva._lector_salvacion
+	verificar(is_instance_valid(lector) and ui.en_secuencia and ciudad.estado.origen.paso=="salvacion","el último golpe abre las viñetas y bloquea la exploración")
+	if not is_instance_valid(lector):print("SALVACION_FINAL controles=",controles," fallos=",fallos);quit(1);return
+	var golpe: Dictionary=ui.combate.motor.historial.back()
+	verificar(golpe.instancia=="remate_narrativo" and golpe.pv_jugador==0,"la espada asesta un solo golpe narrativo al terminar las tres rondas")
+	verificar(lector.pagina.datos.paneles.size()==3 and lector.pagina.datos.paneles.back().imagen.ends_with("salvacion_del_portavoz.png"),"el último cuadro reutiliza la postura exacta del sueño")
+	lector.set_process(false)
+	lector.avanzar_tiempo(.5)
+	verificar(lector.pagina.mostradas==1 and ciudad.estado.origen.paso=="salvacion","la primera viñeta espera el avance del jugador")
+	lector._avanzar()
+	verificar(lector.pagina.mostradas==2 and ciudad.estado.origen.paso=="salvacion","una interacción revela exactamente otra viñeta")
+	lector._avanzar()
+	lector._avanzar()
+	var ruta_valida: String=guardado.ruta
+	guardado.ruta="user://ausente/cueva.json"
+	lector.avanzar_tiempo(lector.duracion_cierre)
+	verificar(lector.fase=="error" and ciudad.estado.origen.paso=="salvacion","fallar el guardado de la posada conserva la secuencia para reintentar")
+	guardado.ruta=ruta_valida
+	lector.avanzar_tiempo(.1)
+	lector._avanzar()
+	await create_timer(.12).timeout
+	verificar(ciudad.estado.origen.paso=="posada" and ciudad.estado.origen.hitos.has_all(["derrota_marcado","salvacion_marca"]),"completar las viñetas despierta al Portavoz en la posada")
 	verificar(ui.combate.motor.ronda==4 and ui.combate.motor.fase==MotorDeCombate.Fase.DERROTA,"resolución narrativa exacta tras las tres rondas")
 	verificar(not ui.combate.visible and not ui.combate._reintentar.visible and not ui.combate._volver.visible,"derrota narrativa no pide reintento ni confirmación")
 	verificar(ciudad.jugador.global_position.is_equal_approx(cueva.ajustes.despertar),"llegada a la habitación de la posada")
@@ -85,8 +114,11 @@ func correr() -> void:
 	guardado.ruta=ruta
 	verificar(cueva.confirmar_despertar() and ciudad.estado.origen.paso=="posada","reintento del despertar sin repetir combate")
 	ciudad.estado.origen.paso="salvacion";ciudad.estado.origen.hitos.erase("salvacion_marca");cueva._recuperacion_intentada=false
-	await cuadros(40)
-	verificar(ciudad.estado.origen.paso=="posada","fase de salvación recuperada automáticamente")
+	await cuadros(12)
+	verificar(is_instance_valid(cueva._lector_salvacion),"fase de salvación vuelve al cómic sin repetir el duelo")
+	if is_instance_valid(cueva._lector_salvacion):leer_salvacion(cueva._lector_salvacion)
+	await create_timer(.12).timeout
+	verificar(ciudad.estado.origen.paso=="posada","la salvación recuperada puede terminarse")
 	cueva._limpiar();current_scene=null;ciudad.queue_free();await cuadros()
 	verificar(guardado.cargar() and guardado.escena_de_entrada()=="res://mundo/kharzun/kharzun.tscn","Continuar conserva el prólogo sin adelantar Salbruma")
 	change_scene_to_packed(escena);await scene_changed;ciudad=current_scene;await cuadros()

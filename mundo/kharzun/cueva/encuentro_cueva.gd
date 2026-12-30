@@ -14,7 +14,8 @@ var _combate_activo:=false
 var _recuperacion_intentada:=false
 var _capa: CanvasLayer
 var _negro: ColorRect
-var _resplandor: OmniLight3D
+var _lector_salvacion: Control
+var _raton_previo := Input.MOUSE_MODE_CAPTURED
 var _transicion: Tween
 func _ready() -> void:
 	recinto=preload("res://mundo/kharzun/cueva/recinto.gd").new();recinto.ajustes=ajustes;ciudad.add_child(recinto)
@@ -127,7 +128,7 @@ func abrir_encuentro(actor: Jugador) -> bool:
 	actor.nadando=false;actor.modelo.nadando=false;actor.regresando_al_apoyo=false;actor.velocity=Vector3.ZERO
 	actor.encarar(rival.global_position);actor.camara.encuadrar_combate(rival)
 	Interfaz.combate.terminado.connect(_cerrar_encuentro,CONNECT_ONE_SHOT)
-	Interfaz.combate.iniciar(actor.modelo,figura,"Desconocido",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true})
+	Interfaz.combate.iniciar(actor.modelo,figura,"Desconocido",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true,"al_impactar_remate":_cubrir_remate})
 	var arena: ArenaDeCombate=Interfaz.combate.arena
 	# El copiador general omite luces locales. Este recinto conserva las suyas en el duelo.
 	var contexto:=arena.crear_contexto()
@@ -138,55 +139,54 @@ func abrir_encuentro(actor: Jugador) -> bool:
 	_actualizar();return true
 func _cerrar_encuentro(victoria: bool) -> void:
 	var motor: MotorDeCombate=Interfaz.combate.motor
-	var completa: bool=not victoria and motor!=null and motor.has_method("resumen_narrativo") and motor.fase==MotorDeCombate.Fase.DERROTA and motor.ronda>ajustes.ficha.rondas_narrativas
+	var completa: bool=not victoria and motor!=null and motor.has_method("golpe_final_narrativo") and motor.fase==MotorDeCombate.Fase.DERROTA and motor.jugador.pv==0
 	_combate_fin()
-	if not completa:_actualizar();return
-	if ciudad.confirmar_accion("derrota_marcado"):_salvar.call_deferred()
-	else:_actualizar()
+	if completa and ciudad.confirmar_accion("derrota_marcado"):
+		_salvar()
+		return
+	if is_instance_valid(_capa):_limpiar()
+	_actualizar()
 func _combate_fin() -> void:
 	_combate_activo=false;ocupado=false;ciudad.combatiendo=false;ciudad.jugador.camara.restaurar_exploracion()
+func _cubrir_remate() -> void:
+	if is_instance_valid(_capa):return
+	_capa=CanvasLayer.new();_capa.name="SalvacionPorLaMarca";_capa.layer=130;add_child(_capa)
+	_negro=ColorRect.new();_negro.color=Color.BLACK;_negro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);_capa.add_child(_negro)
+
 func _salvar() -> void:
 	if ocupado or ciudad.estado.origen.paso!="salvacion":return
 	ocupado=true;ciudad.conversando=true;Interfaz.en_secuencia=true
-	_capa=CanvasLayer.new();_capa.name="SalvacionPorLaMarca";_capa.layer=130;add_child(_capa)
-	_negro=ColorRect.new();_negro.color=Color(0,0,0,0);_negro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);_capa.add_child(_negro)
-	_resplandor=OmniLight3D.new();_resplandor.name="ResplandorDeLaMarca";_resplandor.light_color=ajustes.color_resplandor;_resplandor.light_energy=0;_resplandor.omni_range=12;ciudad.jugador.add_child(_resplandor);_resplandor.position=Vector3(0,1.2,0)
-	_transicion=create_tween()
-	_transicion.tween_method(_iluminar_marca,0.0,1.0,ajustes.tiempo_resplandor)
-	_transicion.parallel().tween_property(_resplandor,"light_energy",5.0,ajustes.tiempo_resplandor).set_trans(Tween.TRANS_SINE)
-	_transicion.tween_property(_negro,"color:a",1.0,ajustes.tiempo_fundido)
-	await _transicion.finished
-	if not is_inside_tree():return
-	_intentar_despertar()
-func _iluminar_marca(fraccion: float) -> void:
-	preload("res://efectos/marcas/marca_aliento.gd").establecer_resplandor(ciudad.jugador,fraccion*preload("res://efectos/marcas/aliento.tres").intensidad_salvacion)
+	_cubrir_remate()
+	_raton_previo=Input.mouse_mode
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	_lector_salvacion=preload("res://interfaz/narrativa/segunda_vision.gd").new()
+	_lector_salvacion.tipo_pagina="salvacion"
+	_lector_salvacion.archivo_paginas="res://mundo/kharzun/cueva/salvacion.json"
+	_lector_salvacion.permitir_cancelar=false
+	_lector_salvacion.silencio_inicial=.35
+	_lector_salvacion.confirmar_cierre=confirmar_despertar
+	_lector_salvacion.terminada.connect(_mostrar_posada)
+	_capa.add_child(_lector_salvacion)
+	_lector_salvacion.pagina.datos.paneles.back().duracion_aparicion=ajustes.tiempo_resplandor
+
 func confirmar_despertar() -> bool:
 	if ciudad.estado.origen.paso!="salvacion":return false
 	var anterior: Vector3=ciudad.jugador.global_position
 	ciudad.jugador.teletransportar(ajustes.despertar)
 	if ciudad.confirmar_accion("salvacion_marca"):return true
 	ciudad.jugador.teletransportar(anterior);return false
-func _intentar_despertar() -> void:
-	if ciudad.estado.origen.paso!="salvacion":return
-	if not confirmar_despertar():
-		if not _negro.has_node("Reintentar"):
-			var columna:=VBoxContainer.new();columna.name="Reintentar";columna.set_anchors_and_offsets_preset(Control.PRESET_CENTER);_negro.add_child(columna)
-			var aviso:=Label.new();aviso.text="No se pudo guardar la llegada a la posada.";columna.add_child(aviso)
-			var boton:=Button.new();boton.text="Reintentar guardado";boton.pressed.connect(_intentar_despertar);columna.add_child(boton);boton.grab_focus()
-		return
-	if _negro.has_node("Reintentar"):_negro.get_node("Reintentar").queue_free()
-	_iluminar_marca(0.0)
-	if is_instance_valid(_resplandor):_resplandor.queue_free();_resplandor=null
+func _mostrar_posada(completa: bool) -> void:
+	if not completa:return
+	_lector_salvacion.hide()
 	_transicion=create_tween();_transicion.tween_property(_negro,"color:a",0.0,ajustes.tiempo_fundido)
 	await _transicion.finished
 	if is_inside_tree():
 		_limpiar();Interfaz.mostrar_aviso_contextual("Posada de Kharzun","Has despertado. La cueva quedó atrás.")
 func _limpiar() -> void:
-	if is_instance_valid(ciudad):_iluminar_marca(0.0)
 	if _transicion!=null:_transicion.kill();_transicion=null
-	if is_instance_valid(_resplandor):_resplandor.queue_free()
 	if is_instance_valid(_capa):_capa.queue_free()
-	_resplandor=null;_capa=null;_negro=null;ocupado=false
+	if is_instance_valid(_lector_salvacion):Input.mouse_mode=_raton_previo
+	_lector_salvacion=null;_capa=null;_negro=null;ocupado=false
 	if is_instance_valid(ciudad):ciudad.conversando=false;ciudad.combatiendo=false
 	if is_instance_valid(Interfaz):Interfaz.en_secuencia=false
 func _exit_tree() -> void:

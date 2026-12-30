@@ -6,8 +6,15 @@ func _init(configuracion: ReglasDeCombate,definicion: Dictionary,dados:=Callable
 func _cerrar_accion(propia: bool) -> void:
 	super._cerrar_accion(propia)
 	if ronda>rondas_previstas and not terminado():
-		fase=Fase.DERROTA;ultimo_mensaje="Tus fuerzas ceden. La Marca comienza a resplandecer."
+		fase=Fase.DERROTA;ultimo_mensaje="El Desconocido alza su espada."
 		derrota.emit();cambiado.emit()
+
+## El último golpe pertenece a la escena. Se aplica al contacto, fuera de las tres rondas.
+func golpe_final_narrativo() -> void:
+	if fase!=Fase.DERROTA or ronda<=rondas_previstas or jugador.pv<=0:return
+	var vida_antes:=jugador.pv
+	jugador.pv=0
+	historial.append({"propio":false,"objetivo":"jugador","dano":vida_antes,"efectivo":vida_antes,"resultado":"Impacto","evento":"Último golpe","instancia":"remate_narrativo","pv_jugador_antes":vida_antes,"pv_jugador":0,"pv_rival":rival.pv})
 func _aplicar_dano(atacante: Combatiente,defensor: Combatiente,dano: int,magico: bool,aplicar_ritmo:=true,permitir_respuesta:=true) -> Dictionary:
 	var antes:=defensor.pv
 	var aplicacion:=super._aplicar_dano(atacante,defensor,dano,magico,aplicar_ritmo,permitir_respuesta)

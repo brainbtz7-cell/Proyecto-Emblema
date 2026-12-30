@@ -1,5 +1,5 @@
 extends Control
-## Segunda visión: cinco viñetas, lectura manual y confirmación persistente.
+## Presentación de lectura manual con ampliación del último panel y confirmación persistente.
 signal terminada(completa: bool)
 ## Negro inicial antes de revelar el primer panel.
 @export_range(.1,3,.1) var silencio_inicial := 1.0
@@ -8,6 +8,9 @@ signal terminada(completa: bool)
 ## Ampliación de la salvación y fundido de regreso al recorrido.
 @export_range(.5,6,.1) var duracion_cierre := 2.5
 var confirmar_cierre: Callable
+var tipo_pagina := "segunda"
+var archivo_paginas := ""
+var permitir_cancelar := true
 var pagina: Control
 var fase := "silencio"
 var tiempo := 0.0
@@ -16,7 +19,9 @@ var _terminada := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	pagina=preload("res://interfaz/narrativa/pagina_de_vinetas.gd").new()
-	pagina.tipo="segunda";add_child(pagina)
+	pagina.tipo=tipo_pagina
+	if not archivo_paginas.is_empty():pagina.archivo_paginas=archivo_paginas
+	add_child(pagina)
 	pagina.solicitar_avance.connect(_avanzar);pagina.avanzar.disabled=true
 
 func _process(delta: float) -> void:
@@ -62,4 +67,6 @@ func _confirmar() -> void:
 
 func _unhandled_input(evento: InputEvent) -> void:
 	if evento.is_action_pressed(&"ui_cancel") and not evento.is_echo() and not _terminada:
-		_terminada=true;terminada.emit(false);get_viewport().set_input_as_handled()
+		get_viewport().set_input_as_handled()
+		if permitir_cancelar:
+			_terminada=true;terminada.emit(false)

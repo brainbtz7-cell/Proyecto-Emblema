@@ -1,6 +1,8 @@
 # Registro local de adaptación
 
-**Oficios y pisadas en Salbruma.** Gestos asociados a las instancias y acotados por la distancia de animación previa. Se despejan los secaderos y el borde del muelle de Junco, conservando el límite rocoso y el tránsito hacia ambos muelles. Las huellas del Portavoz alternan sobre el terreno real y se desvanecen. La revisión estática se realiza sin abrir Godot.
+**Último golpe de El Marcado y salvación en viñetas.** En la copia aislada, la espada cierra el duelo tras las tres rondas. El impacto da paso a una secuencia manual. La Voz repite su promesa y el cuadro final emplea la ilustración aprobada del sueño. Guardar al despertar lleva a la posada y mantiene el progreso anterior.
+
+**Oficios y pisadas en Salbruma.** Gestos asociados a las instancias y acotados por la distancia de animación previa. Se despejan los secaderos y el borde del muelle de Junco, conservando el límite rocoso y el tránsito hacia ambos muelles. Las huellas del Portavoz alternan sobre el terreno real y se desvanecen. La revisión gráfica autorizada en la copia aislada pasó 29 controles e incluyó clips de los oficios, pisadas en arena y tierra y mediciones del perímetro.
 
 **Gestos del prólogo de Kharzun.** Se pulen la orientación del Veterano, su indicación hacia la salida y la caminata de guía. El Forjador trabaja sobre una pieza decorativa durante su reposo y escucha antes de reanudar la animación. El Portavoz reacciona a sus interlocutores. Se preservan los hitos y los límites de animación de las figuras distantes. Los focos submarinos usan los puntos urbanos aunque falten raíces junto a la cueva.
 
