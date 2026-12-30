@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Revisión visual del remate de El Marcado.** En la copia aislada se acerca a distancia de espada, cambia el encuadre y se alumbra a los dos combatientes sin modificar la ambientación del recinto. El contacto aparece antes del corte a las viñetas. Comprobados el avance manual y la ampliación de la imagen de la salvación antes de volver a la posada.
+
 **Último golpe de El Marcado y salvación en viñetas.** En la copia aislada, la espada cierra el duelo tras las tres rondas. El impacto da paso a una secuencia manual. La Voz repite su promesa y el cuadro final emplea la ilustración aprobada del sueño. Guardar al despertar lleva a la posada y mantiene el progreso anterior.
 
 **Oficios y pisadas en Salbruma.** Gestos asociados a las instancias y acotados por la distancia de animación previa. Se despejan los secaderos y el borde del muelle de Junco, conservando el límite rocoso y el tránsito hacia ambos muelles. Las huellas del Portavoz alternan sobre el terreno real y se desvanecen. La revisión gráfica autorizada en la copia aislada pasó 29 controles e incluyó clips de los oficios, pisadas en arena y tierra y mediciones del perímetro.

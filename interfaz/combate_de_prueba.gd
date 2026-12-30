@@ -925,6 +925,9 @@ func _programar_retorno() -> void:
 		if motor.has_method("golpe_final_narrativo"):
 			_ocupado=true
 			_titulo.text="Último golpe"
+			var preparar: Callable=_premio.get("preparar_remate",Callable())
+			if preparar.is_valid():await preparar.call(arena)
+			if encuentro!=_encuentro or not visible or _cerrando:return
 			var golpe_final: Callable=_premio.get("al_impactar_remate",Callable())
 			var contacto:=func() -> void:
 				motor.call("golpe_final_narrativo")

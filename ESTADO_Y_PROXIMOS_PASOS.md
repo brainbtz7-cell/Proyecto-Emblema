@@ -1,6 +1,6 @@
 # Estado del frente Godot
 
-**El Marcado en la copia aislada.** Al terminar las tres rondas, asesta un último golpe de espada. El impacto abre una página de tres viñetas: ojos de El Marcado, respuesta de la Voz en la cueva y salvación. El último cuadro reutiliza la ilustración del sueño y su postura exacta. Completar la página guarda el despertar en la posada. Queda pendiente la revisión gráfica.
+**El Marcado revisado en la copia aislada.** Al terminar las tres rondas, El Marcado acorta la distancia, la cámara se acerca y una luz local deja leer el golpe de espada. Tras el contacto se corta a negro y se abren tres viñetas de avance manual. El último cuadro reutiliza la ilustración del sueño y se amplía antes de despertar en la posada. Pasaron 17 controles gráficos sobre el escenario real. Capturas y clip en `Codex/Revisiones/HuellasWhiskercatYMarcado/revision_entrega`. Pendiente incorporar al juego principal tras la revisión del creador.
 
 **Oficios, ribera de Junco y huellas en el juego principal (`fa98e56`).** Se incorporan los gestos del Pescador, los vecinos de Albor y el Maestro de obras. Se quitan los arbustos de Junco y la hilera interior del muelle. Las tres casas quedan cerca del perímetro y mantienen libres sus colisiones. El Portavoz y el Whiskercat dejan huellas temporales en arena y tierra. Arranque principal correcto y 26 controles ligeros completados en la copia aislada. Hay seis paquetes en Codex/Entregas/PerspectivasJunco con cuatro PNG independientes por personaje.
 

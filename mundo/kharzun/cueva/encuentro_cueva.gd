@@ -128,7 +128,7 @@ func abrir_encuentro(actor: Jugador) -> bool:
 	actor.nadando=false;actor.modelo.nadando=false;actor.regresando_al_apoyo=false;actor.velocity=Vector3.ZERO
 	actor.encarar(rival.global_position);actor.camara.encuadrar_combate(rival)
 	Interfaz.combate.terminado.connect(_cerrar_encuentro,CONNECT_ONE_SHOT)
-	Interfaz.combate.iniciar(actor.modelo,figura,"Desconocido",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true,"al_impactar_remate":_cubrir_remate})
+	Interfaz.combate.iniciar(actor.modelo,figura,"Desconocido",ajustes.ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ajustes.ficha,{"incluido_en_hito":true,"repetible":false,"clave":"kharzun:marcado","retorno_automatico_derrota":true,"preparar_remate":_preparar_remate,"al_impactar_remate":_mostrar_impacto_del_remate})
 	var arena: ArenaDeCombate=Interfaz.combate.arena
 	# El copiador general omite luces locales. Este recinto conserva las suyas en el duelo.
 	var contexto:=arena.crear_contexto()
@@ -148,6 +148,50 @@ func _cerrar_encuentro(victoria: bool) -> void:
 	_actualizar()
 func _combate_fin() -> void:
 	_combate_activo=false;ocupado=false;ciudad.combatiendo=false;ciudad.jugador.camara.restaurar_exploracion()
+
+func _preparar_remate(arena: ArenaDeCombate) -> void:
+	var atacante:=arena.modelo_rival
+	var defensor:=arena.modelo_propio
+	var terreno:=arena.entorno
+	var origen:=atacante.position
+	var rumbo:=defensor.position-origen
+	rumbo.y=0
+	var distancia:=rumbo.length()
+	if distancia<.01:return
+	rumbo/=distancia
+	var avance:=maxf(0,distancia-1.78)
+	var termino:=origen+rumbo*avance
+	var centro: Vector3=defensor.position-rumbo*1.12
+	var lateral:=rumbo.cross(Vector3.UP)
+	if lateral.dot(arena.camara.position-centro)<0:lateral=-lateral
+	var plano:=Transform3D(Basis.IDENTITY,centro+lateral*5.7+Vector3.UP*3.05).looking_at(centro+Vector3.UP*.84)
+	var foco:=OmniLight3D.new()
+	foco.name="LuzDelRemate"
+	foco.light_color=Color("e6b786")
+	foco.light_energy=0
+	foco.omni_range=9
+	arena.contexto.add_child(foco)
+	foco.position=centro+lateral*2.5-rumbo*.8+Vector3.UP*3.1
+	arena.marca.hide()
+	var duracion:=maxf(.4,avance/3.7)
+	var acercarse:=arena.create_tween().set_parallel()
+	acercarse.tween_method(func(fraccion: float) -> void:
+		if not is_instance_valid(atacante) or not atacante.is_inside_tree():return
+		var punto:=origen.lerp(termino,fraccion)
+		punto.y=terreno.altura(punto.x,punto.z,origen.y)
+		atacante.position=punto
+		atacante.animar_movimiento(0,rumbo*(avance/duracion),3.7,true)
+	,0.0,1.0,duracion).set_trans(Tween.TRANS_SINE)
+	acercarse.tween_property(arena.camara,"transform",plano,duracion).set_trans(Tween.TRANS_SINE)
+	acercarse.tween_property(foco,"light_energy",1.8,duracion)
+	await acercarse.finished
+	if is_instance_valid(atacante):atacante.animar_movimiento(0,Vector3.ZERO,3.7,true)
+
+func _mostrar_impacto_del_remate() -> void:
+	# Deja leer el contacto de la hoja en el plano antes de cortar a las viñetas.
+	await get_tree().create_timer(.075).timeout
+	if _combate_activo:_cubrir_remate()
+
 func _cubrir_remate() -> void:
 	if is_instance_valid(_capa):return
 	_capa=CanvasLayer.new();_capa.name="SalvacionPorLaMarca";_capa.layer=130;add_child(_capa)
