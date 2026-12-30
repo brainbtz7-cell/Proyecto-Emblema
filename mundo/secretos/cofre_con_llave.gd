@@ -107,7 +107,9 @@ func _generar_visual() -> void:
 		var frasco := SphereMesh.new()
 		frasco.radius = .13
 		frasco.height = .3
-		_malla(_premio,"Curativo",frasco,_material("ba8860"),Vector3.ZERO)
+		var recursos := preload("res://mundo/kharzun/recursos_recibidos.gd")
+		if recursos.colocar("pocion", _premio, "PocionDeCuracion", Vector3(0,-.12,0), Vector3(.25,.37,.25)) == null:
+			_malla(_premio,"Curativo",frasco,_material("ba8860"),Vector3.ZERO)
 	_premio.visible = false
 	var forma_cuerpo: CollisionShape3D = $CuerpoDelCofre/Forma
 	var cuerpo := BoxShape3D.new()

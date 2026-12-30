@@ -1,5 +1,6 @@
 extends RefCounted
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const ACCESO_CUEVA := preload("res://mundo/kharzun/cueva/acceso_de_roca.gd")
 static func material(color: Color) -> ShaderMaterial:
 	var m:=ShaderMaterial.new();m.shader=preload("res://mundo/kharzun/piedra_y_arcilla.gdshader");m.set_shader_parameter("tono",color);return m
@@ -37,7 +38,7 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 	var a: Resource=ciudad.ajustes
 	var m: Dictionary={"piedra":material(a.color_piedra),"clara":material(a.color_arena),"arcilla":material(a.color_arcilla),"oscura":material(Color("493c2c")),"brillo":material(Color("b68b4a"))}
 	var suelo: Node3D=load("res://mundo/kharzun/suelo_kharzun.gd").new();suelo.name="Terreno";ciudad.add_child(suelo)
-	bloque(suelo,"PlataformaContinua",Vector3(0,-.2,0),Vector3(a.recinto.size.x,.4,a.recinto.size.y),m.piedra)
+	bloque(suelo,"PlataformaContinua",Vector3(0,-.2,0),Vector3(a.recinto.size.x,.4,a.recinto.size.y),RECIBIDOS.suelo("suelo_ciudad",m.piedra))
 	bloque(ciudad,"LechoRocoso",Vector3(0,-3,0),Vector3(340,4,190),m.oscura,false)
 	var calles:=TALLER.new()
 	for z in [-18.0,44.0]:calles.bloque(Vector3(0,.013,z),Vector3(248,.02,8),m.clara)
@@ -114,6 +115,19 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 	_puerta_interior(interior,m)
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").espacio(ciudad,m)
 	preload("res://mundo/kharzun/detalle_arquitectonico.gd").taller(interior,m)
+	var banco := RECIBIDOS.reemplazar("mesa_forjador", interior.get_node("BancoDeForja"), Vector3(4.0,1.30,1.6))
+	if banco.has_meta("medidas"):
+		banco.position.x = .63
+		var medidas: Vector3 = banco.get_meta("medidas")
+		RECIBIDOS.colocar("latigo", banco, "LatigoSobreLaMesa", Vector3(-medidas.x*.25,medidas.y,0), Vector3(1.4,.20,.58), PI*.18)
+	var original_yunque := interior.get_node("Yunque") as MeshInstance3D
+	if RECIBIDOS.disponible("yunque"):
+		var altura_banco := float(banco.get_meta("medidas", Vector3(4,1.3,1.6)).y)
+		var yunque := RECIBIDOS.colocar("yunque", interior, "YunqueDeTrabajo", Vector3(1.26,altura_banco,-3.22), Vector3(.72,.38,.45), 0.0, true)
+		var superficie: Vector3 = yunque.get_meta("medidas")
+		yunque.set_meta("contacto", yunque.position + Vector3.UP * superficie.y)
+		original_yunque.free()
+	RECIBIDOS.reemplazar("horno", interior.get_node("Horno"), Vector3(2.35,2.65,2.15))
 	if a.acabado_definido:preload("res://mundo/kharzun/acabado_visual.gd").aplicar(ciudad,m)
 	preload("res://mundo/kharzun/modulos/montaje.gd").capital(ciudad,a.modulos_recibidos,m)
 	return {"materiales":m,"interior":interior,"coliseo":coliseo}

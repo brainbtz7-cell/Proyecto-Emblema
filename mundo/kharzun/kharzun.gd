@@ -15,6 +15,7 @@ var continuacion: Node
 var cueva: Node
 var salida_de_prueba: Node
 var encuentro_antico: Node
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const CONSTRUCCION = preload("res://mundo/kharzun/construccion_kharzun.gd")
 const PUESTO = preload("res://mundo/kharzun/puesto_kharzun.gd")
 var jugador: Jugador
@@ -55,13 +56,22 @@ func _ready() -> void:
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
 	jugador.nivel_de_prueba=1
 	jugador.name="Jugador";jugador.position=ajustes.aparicion_habitacion;jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
-	forjador=_puesto("Forjador",Vector3(2.43,-100,-3.68),"Hablar con el forjador")
+	var x_forjador := 2.06 if RECIBIDOS.disponible("mesa_forjador") else 2.43
+	forjador=_puesto("Forjador",Vector3(x_forjador,-100,-3.68),"Hablar con el forjador")
 	# La zona de conversación conserva su emplazamiento frente al banco.
 	forjador.zona.position=Vector3(.37,0,1.68);forjador.usado.connect(_hablar_forjador)
 	var banco: Node3D=interior.get_node("BancoDeForja")
-	CONSTRUCCION.bloque(banco,"PiezaEnRevision",Vector3(1.69,.68,-.52),Vector3(.30,.06,.14),CONSTRUCCION.material(Color("7d776c")),false)
-	var apoyo:=Marker3D.new()
-	apoyo.name="PiezaDelForjador";apoyo.position=Vector3(1.69,.73,-.52);banco.add_child(apoyo)
+	var yunque := interior.get_node_or_null("YunqueDeTrabajo") as Node3D
+	var contacto := banco.position + Vector3(1.69,.73,-.52)
+	if yunque != null:
+		contacto = yunque.get_meta("contacto") + Vector3(.18,.06,-.02)
+	CONSTRUCCION.bloque(interior,"PiezaEnRevision",contacto-Vector3.UP*.05,Vector3(.30,.06,.14),CONSTRUCCION.material(Color("7d776c")),false)
+	var apoyo := Marker3D.new()
+	apoyo.name = "PiezaDelForjador"
+	apoyo.position = contacto
+	interior.add_child(apoyo)
+	if yunque != null and RECIBIDOS.disponible("martillo"):
+		forjador.figura.preparar_martillo_del_oficio(apoyo)
 	forjador.punto_de_trabajo=apoyo
 	forjador.mirar_hacia(apoyo.global_position)
 	for i in 3:

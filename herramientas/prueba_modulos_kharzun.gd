@@ -36,7 +36,7 @@ func correr() -> void:
 		suma+=caras;fuente+=int(ficha.triangulos_fuente);modelo.free()
 	verificar(suma<=102010 and fuente>6000000,"reducción global a unos 102.000 triángulos")
 	var ciudad:=CapitalAcotada.new();root.add_child(ciudad)
-	var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres")
+	var ajustes_cueva: Resource=preload("res://mundo/kharzun/cueva/ajustes_cueva.gd").new()
 	preload("res://mundo/kharzun/construccion_kharzun.gd").construir(ciudad,ajustes_cueva);await cuadros()
 	verificar(ciudad.get_meta("modulos_recibidos_instalados",false),"capital instala los módulos recibidos")
 	var instancias:=0
@@ -65,7 +65,7 @@ func correr() -> void:
 	verificar(vida.caja.y==-100 and vida.trabajador.y==-100,"caja y trabajador al alcance sin un segundo viaje exterior")
 	for x: float in [-4.0,13.0]:
 		verificar(libre(espacio,Vector3(x,1.31,18)),"abertura del patio señalizada y libre x="+str(x))
-	var cueva: Node3D=preload("res://mundo/kharzun/cueva/recinto.gd").new();cueva.ajustes=preload("res://mundo/kharzun/cueva/ajustes_cueva.tres");root.add_child(cueva);await cuadros()
+	var cueva: Node3D=preload("res://mundo/kharzun/cueva/recinto.gd").new();cueva.ajustes=ajustes_cueva;root.add_child(cueva);await cuadros()
 	verificar(cueva.get_meta("modulos_recibidos_instalados",false),"paredes y bóvedas de cueva instaladas")
 	var encuentro: Node=load("res://mundo/kharzun/cueva/encuentro_cueva.gd").new()
 	encuentro.ciudad=ciudad
@@ -77,7 +77,11 @@ func correr() -> void:
 	var boca:=ciudad.get_node("AccesoCuevaProhibida") as Node3D
 	var boveda:=boca.get_node_or_null("BovedaDeLaCueva")
 	var plantilla: PackedScene=load("res://mundo/kharzun/modulos/preparados/boveda_cueva.scn")
-	verificar(boveda!=null and boveda.get_meta("plantilla_modulo",null)==plantilla,"el acceso usa la bóveda recibida")
+	var puerta := boca.get_node_or_null("EntradaRocosaRecibida")
+	if ResourceLoader.exists("res://mundo/kharzun/recibidos/puerta_cueva.scn"):
+		verificar(puerta!=null and boveda==null,"la nueva puerta reemplaza la bóveda exterior")
+	else:
+		verificar(boveda!=null and boveda.get_meta("plantilla_modulo",null)==plantilla,"el acceso usa la bóveda recibida")
 	verificar(boca.has_node("LechoMineralDelAcceso"),"la piedra del vano continúa sobre el suelo exterior")
 	var tramos_norte:=0
 	for muro: MeshInstance3D in ciudad.find_children("MurallaNorte*","MeshInstance3D",false,false):
@@ -104,13 +108,6 @@ func correr() -> void:
 			var y: float=piso.position.y if not piso.is_empty() else base.y
 			verificar(libre(espacio,Vector3(base.x,y+1.31,base.z)),"recorrido de cueva libre "+str(p))
 	verificar(not is_instance_valid(cueva.muestra_blender),"la cámara usa el revestimiento de todo el recinto")
-	var marcado: Node3D=ajustes_cueva.modelo_marcado.instantiate()
-	cueva.add_child(marcado)
-	var enlace := marcado.find_child("ArmaDelDuelo",true,false) as BoneAttachment3D
-	verificar(enlace!=null and enlace.bone_name=="ManoDerecho" and enlace.has_node("ModeloMeshy"),"El Marcado lleva el mandoble antes del duelo")
-	var copia := marcado.duplicate() as Node3D
-	cueva.add_child(copia)
-	copia.activar_equipo_del_duelo()
-	verificar(copia.find_children("ArmaDelDuelo*","BoneAttachment3D",true,false).size()==1,"una sola espada en la copia de combate")
+	# La espada de El Marcado se comprueba con el prólogo completo en prueba_recursos_kharzun.gd.
 	ciudad.queue_free();cueva.queue_free();await cuadros()
 	print("MODULOS_KHARZUN_FINAL controles=",controles," fallos=",fallos);quit(fallos)

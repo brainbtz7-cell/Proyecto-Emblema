@@ -1,6 +1,7 @@
 extends RefCounted
 ## Habitación inicial inundada, asociada a la posada existente de Kharzun.
 const OBRA=preload("res://mundo/kharzun/construccion_kharzun.gd")
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const TALLER=preload("res://mundo/mallas_de_entorno.gd")
 static func construir(ciudad: Node3D,m: Dictionary) -> Node3D:
 	var sala:=Node3D.new();sala.name="HabitacionDelProtagonista";sala.position=Vector3(0,-50,0);ciudad.add_child(sala)
@@ -13,14 +14,20 @@ static func construir(ciudad: Node3D,m: Dictionary) -> Node3D:
 	OBRA.bloque(sala,"Puerta",Vector3(0,1.9,6.15),Vector3(3.2,3.8,.16),m.oscura).get_child(0).collision_layer=129
 	OBRA.bloque(sala,"MuroDeCabecera",Vector3(0,3.5,-6),Vector3(14,7,.5),m.arcilla).get_child(0).collision_layer=129
 	OBRA.bloque(sala,"Techo",Vector3(0,7.1,0),Vector3(14,.4,12),m.piedra).get_child(0).collision_layer=129
-	OBRA.bloque(sala,"LechoDePiedra",Vector3(-4.3,.45,-1),Vector3(2.5,.9,4.4),m.piedra)
-	OBRA.bloque(sala,"Esterilla",Vector3(-4.3,.94,-1),Vector3(2.35,.08,4.15),m.oscura,false)
-	_vestir_lecho(sala,m)
-	OBRA.bloque(sala,"Mesa",Vector3(4.4,.7,-3.3),Vector3(2,1.4,1.25),m.oscura)
-	OBRA.bloque(sala,"Banco",Vector3(4.4,.5,-1.7),Vector3(1.7,1,.65),m.piedra)
+	var cama := RECIBIDOS.colocar("cama", sala, "CamaRecibida", Vector3(-4.3,0,-1), Vector3(2.5,1.5,4.1), 0.0, true)
+	if cama == null:
+		OBRA.bloque(sala,"LechoDePiedra",Vector3(-4.3,.45,-1),Vector3(2.5,.9,4.4),m.piedra)
+		OBRA.bloque(sala,"Esterilla",Vector3(-4.3,.94,-1),Vector3(2.35,.08,4.15),m.oscura,false)
+		_vestir_lecho(sala,m)
+	var mesa := RECIBIDOS.colocar("mesa_habitacion", sala, "MesaRecibida", Vector3(4.4,0,-3.3), Vector3(2.1,1.3,1.35), 0.0, true)
+	if mesa == null:
+		OBRA.bloque(sala,"Mesa",Vector3(4.4,.7,-3.3),Vector3(2,1.4,1.25),m.oscura)
+		_detalle_de_la_mesa(sala,m)
+	var silla := RECIBIDOS.colocar("silla", sala, "SillaRecibida", Vector3(4.4,0,-1.85), Vector3(1.25,1.8,1.0), PI, true)
+	if silla == null:
+		OBRA.bloque(sala,"Banco",Vector3(4.4,.5,-1.7),Vector3(1.7,1,.65),m.piedra)
 	OBRA.bloque(sala,"Nicho",Vector3(2,3.5,-5.73),Vector3(2.4,2.5,.08),m.oscura,false)
 	for x in [1.2,2,2.8]:OBRA.bloque(sala,"Celosia",Vector3(x,3.5,-5.65),Vector3(.1,2.5,.12),m.piedra,false)
-	_detalle_de_la_mesa(sala,m)
 	var luz:=OmniLight3D.new();luz.name="ClaridadFiltrada";luz.position=Vector3(0,5,0);luz.omni_range=16;luz.light_energy=1.1;luz.light_color=Color("cbb38b");sala.add_child(luz)
 	return sala
 

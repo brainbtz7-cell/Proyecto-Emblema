@@ -1,5 +1,6 @@
 extends RefCounted
 ## Ornamentación original agrupada por material; no añade colisiones al paso.
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
 static func fachada(casa: Node3D,t: Vector3,m: Dictionary) -> void:
 	var lote:=TALLER.new()
@@ -52,6 +53,8 @@ static func espacio(ciudad: Node3D,m: Dictionary) -> void:
 		if p.x<47:continue
 		lote.bloque(p,Vector3(.9,5.4,1.4),m.piedra,Vector3(0,-angulo,0))
 	lote.terminar(ciudad,"DetalleUrbano")
+	if _formaciones_recibidas(ciudad):
+		return
 	# Rocas de borde reutilizables, fuera de la calzada y sin tapar la circulación.
 	var rocas:=TALLER.new()
 	for i in 30:
@@ -61,6 +64,26 @@ static func espacio(ciudad: Node3D,m: Dictionary) -> void:
 		var escala:=Vector3(2.4+(i%3)*.7,2.0+(i%4)*.6,2.8)
 		rocas.agregar(piedra,Transform3D(Basis.from_euler(Vector3(.2,i*.7,.3)).scaled(escala),Vector3(x,.1,z)),m.oscura)
 	rocas.terminar(ciudad,"RocaPerimetral")
+static func _formaciones_recibidas(ciudad: Node3D) -> bool:
+	if not RECIBIDOS.disponible("roca_1"):
+		return false
+	var formas := Node3D.new()
+	formas.name = "FormacionesRecibidas"
+	ciudad.add_child(formas)
+	for i in 10:
+		var lado := -1.0 if i % 2 == 0 else 1.0
+		var x := -123.0 + (i / 2.0) * 25.0
+		if lado < 0 and absf(x-30.0) < 23.0:
+			continue
+		RECIBIDOS.colocar("roca_1", formas, "Afloramiento", Vector3(x,-.7,lado*62), Vector3(13,7,10), i*.82)
+	for lugar: Vector3 in [Vector3(-112,-.15,48),Vector3(-91,-.15,-43),Vector3(9,-.15,49),Vector3(99,-.15,-42)]:
+		RECIBIDOS.colocar("roca_2", formas, "RocaDeLaCiudad", lugar, Vector3(3.5,1.35,2.6), lugar.x*.1, true)
+	for lugar: Vector3 in [Vector3(-92,-3,-84),Vector3(107,-3,-95),Vector3(-55,-3,88),Vector3(87,-3,88)]:
+		RECIBIDOS.colocar("roca_3", formas, "EstratoDistante", lugar, Vector3(45,20,28), lugar.x*.03)
+	for lugar: Vector3 in [Vector3(-142,-4,-78),Vector3(141,-5,-100),Vector3(149,-4,76)]:
+		RECIBIDOS.colocar("roca_4", formas, "MacizoDelHorizonte", lugar, Vector3(60,28,43), lugar.x*.02)
+	return true
+
 static func reserva_de_camara(interior: Node3D,p: Vector3,t: Vector3) -> void:
 	var cuerpo:=StaticBody3D.new();cuerpo.name="ReservaDeCamara";cuerpo.position=p;cuerpo.collision_layer=128;cuerpo.collision_mask=0
 	var forma:=CollisionShape3D.new();var caja:=BoxShape3D.new();caja.size=t;forma.shape=caja;cuerpo.add_child(forma);interior.add_child(cuerpo)
@@ -73,9 +96,21 @@ static func taller(interior: Node3D,m: Dictionary) -> void:
 		lote.bloque(Vector3(lado*4.8,.7,0),Vector3(1.2,1.4,2.5),m.oscura)
 		reserva_de_camara(interior,Vector3(lado*5.5,1.8,-2),Vector3(2.1,3.1,3.1))
 		reserva_de_camara(interior,Vector3(lado*4.8,.7,0),Vector3(1.25,1.4,2.55))
-		for y in [1.5,2.25,3.0]:lote.bloque(Vector3(lado*5.5,y,-2),Vector3(2,.13,3),m.piedra)
+		if not RECIBIDOS.disponible("repisa"):
+			for y in [1.5,2.25,3.0]:lote.bloque(Vector3(lado*5.5,y,-2),Vector3(2,.13,3),m.piedra)
 	for z in [-4.8,0.0,4.8]:lote.bloque(Vector3(0,6.3,z),Vector3(13.5,.45,.6),m.piedra)
+	if RECIBIDOS.disponible("repisa"):
+		for altura in [1.45,2.20,2.95]:
+			RECIBIDOS.colocar("repisa", interior, "RepisaDeLaForja", Vector3(6.52,altura,-2), Vector3(.75,.26,2.55), PI*.5)
 	# Arco de ladrillo coloreado alrededor de la boca de la fragua.
+	if not RECIBIDOS.disponible("horno"):
+		_decorar_horno(lote,m)
+	if not RECIBIDOS.disponible("mesa_forjador"):
+		_decorar_banco(lote,m)
+	lote.terminar(interior,"OficioYRelieves")
+	var horno:=OmniLight3D.new();horno.position=Vector3(-4,1.3,-2.5);horno.omni_range=5;horno.light_color=Color("eaa45e");horno.light_energy=.8;interior.add_child(horno)
+
+static func _decorar_horno(lote: RefCounted,m: Dictionary) -> void:
 	for i in range(7):
 		var angulo:=PI*i/6.0
 		var p:=Vector3(-4.0+cos(angulo)*.70,1.28+sin(angulo)*.72,-2.89)
@@ -84,15 +119,15 @@ static func taller(interior: Node3D,m: Dictionary) -> void:
 		for y: float in [.74,1.02]:
 			lote.bloque(Vector3(-4+lado*.70,y,-2.89),Vector3(.28,.24,.16),m.piedra)
 	lote.bloque(Vector3(-4,1.3,-2.96),Vector3(1.10,1.22,.08),m.oscura)
-	# Estantes y lingotes se mantienen en el banco, fuera del recorrido de la cámara.
+	lote.bloque(Vector3(-4,.9,-2.89),Vector3(1.0,.45,.08),m.brillo)
+
+static func _decorar_banco(lote: RefCounted,m: Dictionary) -> void:
 	lote.bloque(Vector3(0,.48,-2.14),Vector3(3.65,.12,.14),m.clara)
 	for x: float in [-1.68,1.68]:
 		lote.bloque(Vector3(x,.68,-2.13),Vector3(.14,1.27,.15),m.piedra)
 	for i in 4:
 		lote.bloque(Vector3(-1.5+i*.20,1.36,-2.8),Vector3(.16,.12,.38),m.clara)
-	lote.bloque(Vector3(0,1.94,-3),Vector3(1.50,.10,.58),m.oscura)
-	lote.bloque(Vector3(-4,.9,-2.89),Vector3(1.0,.45,.08),m.brillo)
+	if not RECIBIDOS.disponible("yunque"):
+		lote.bloque(Vector3(0,1.94,-3),Vector3(1.50,.10,.58),m.oscura)
 	lote.viga(Vector3(1.3,1.4,-2.5),Vector3(2.0,1.4,-2.4),.10,m.oscura)
 	lote.bloque(Vector3(1.3,1.48,-2.5),Vector3(.36,.22,.22),m.piedra)
-	lote.terminar(interior,"OficioYRelieves")
-	var horno:=OmniLight3D.new();horno.position=Vector3(-4,1.3,-2.5);horno.omni_range=5;horno.light_color=Color("eaa45e");horno.light_energy=.8;interior.add_child(horno)

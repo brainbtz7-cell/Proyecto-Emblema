@@ -1,5 +1,6 @@
 extends Node3D
 ## Decoración submarina local: sin colisiones, sonido, misiones o datos de guardado.
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const TALLER = preload("res://mundo/mallas_de_entorno.gd")
 const ACCESO_CUEVA := preload("res://mundo/kharzun/cueva/acceso_de_roca.gd")
 const RAICES_JUNTO_A_EDIFICIOS := [
@@ -36,6 +37,8 @@ func _crear_algas() -> void:
 	# Bolsillos junto a bordes y fachadas; el eje de calles y las pruebas quedan libres.
 	for p: Vector2 in RAICES_JUNTO_A_EDIFICIOS:
 		raices.append(Vector3(p.x,.10,p.y))
+	if RECIBIDOS.algas(self, raices, ajustes.escala_algas, ajustes.amplitud_corriente, ajustes.velocidad_corriente):
+		return
 	var superficie:=SurfaceTool.new();superficie.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in raices.size():
 		var raiz:=raices[i]

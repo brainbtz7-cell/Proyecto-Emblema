@@ -1,5 +1,6 @@
 extends Node
 ## Vida cotidiana del día de prueba; los oficios reutilizan figuras diferenciadas.
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const MOTIVACIONES: Array[String]=["Quiero servir a mi pueblo.","Quiero demostrar que estoy preparado.","Todavía estoy intentando entenderlo."]
 
 var ciudad: Node3D
@@ -25,6 +26,9 @@ func _ready() -> void:
 	guardia.mirar_hacia(Vector3(-26,0,44))
 	caja=_objeto("Caja de herramientas",ajustes.caja,Vector3(1.1,.65,.8),Color("735333"),_ayudar)
 	banco=_objeto("Banco de preparación",ajustes.banco,Vector3(2.8,.8,1.0),Color("725336"),_preparar)
+	var mesa := RECIBIDOS.colocar("mesa_ayudante", banco, "MesaDelAyudante", Vector3.ZERO, Vector3(2.85,1.02,1.2), PI*.5, true)
+	if mesa != null:
+		banco.get_child(0).free()
 	if ajustes.mostrar_equipo_en_banco:_mostrar_equipo()
 	ciudad.estado.cambiado.connect(actualizar);actualizar()
 func _mostrar_equipo() -> void:
@@ -44,11 +48,13 @@ func _mostrar_equipo() -> void:
 			else:limites=limites.expand(punto)
 	if primero:return
 	var factor:=minf(1.0,minf(2.4/maxf(.01,limites.size.x),.75/maxf(.01,limites.size.z)))
-	soporte.scale=Vector3.ONE*factor;soporte.position=-limites.get_center()*factor+Vector3.UP*(.86+limites.size.y*factor*.5)
+	var mesa := banco.get_node_or_null("MesaDelAyudante")
+	var altura := .86 if mesa == null else float(mesa.get_meta("medidas").y)+.06
+	soporte.scale=Vector3.ONE*factor;soporte.position=-limites.get_center()*factor+Vector3.UP*(altura+limites.size.y*factor*.5)
 	if id=="whip":
 		for radio: float in [.18,.25]:
 			var cuerda:=MeshInstance3D.new();cuerda.name="CuerdaRecogida";var anillo:=TorusMesh.new();anillo.inner_radius=radio-.015;anillo.outer_radius=radio+.015;anillo.rings=24;anillo.ring_segments=8;cuerda.mesh=anillo
-			var cuero:=StandardMaterial3D.new();cuero.albedo_color=Color("382519");cuero.roughness=.88;cuerda.material_override=cuero;cuerda.position=Vector3(.4,.86,0);banco.add_child(cuerda)
+			var cuero:=StandardMaterial3D.new();cuero.albedo_color=Color("382519");cuero.roughness=.88;cuerda.material_override=cuero;cuerda.position=Vector3(.4,altura,0);banco.add_child(cuerda)
 
 func activa() -> bool:return ajustes!=null and ajustes.habilitada
 func _objeto(titulo: String,p: Vector3,tamano: Vector3,color: Color,accion: Callable) -> Node3D:

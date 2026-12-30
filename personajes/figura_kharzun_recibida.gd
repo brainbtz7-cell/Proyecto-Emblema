@@ -8,6 +8,10 @@ extends "res://personajes/figura_humanoide_meshy.gd"
 ## Reutiliza un modelo del catálogo en la mano derecha. El Marcado también lo lleva en la cueva.
 @export var modelo_arma_del_duelo := ""
 @export_range(.4,1.3,.01) var escala_arma_del_duelo := 1.0
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
+var _martillo_del_oficio: Node3D
+var _martillo_en_reposo: Node3D
+var _longitud_martillo := .4
 var _arma_del_duelo: BoneAttachment3D
 var _mano_del_duelo := -1
 var _agarre_del_duelo := Vector3.ZERO
@@ -82,6 +86,44 @@ func animar_trabajo(pieza: Marker3D,activo: bool) -> void:
 	_pieza_de_trabajo=pieza
 	_trabajando=activo
 
+func preparar_martillo_del_oficio(contacto: Marker3D) -> void:
+	if esqueleto == null or esqueleto.find_bone("ManoDerecho") < 0:
+		return
+	var mano := BoneAttachment3D.new()
+	mano.name = "AgarreDelMartillo"
+	mano.bone_name = "ManoDerecho"
+	esqueleto.add_child(mano)
+	var limite := Vector3(.32,.49,.28)
+	_martillo_del_oficio = RECIBIDOS.colocar("martillo", mano, "MartilloDelForjador", Vector3.ZERO, limite)
+	if _martillo_del_oficio == null:
+		mano.free()
+		return
+	var medidas: Vector3 = _martillo_del_oficio.get_meta("medidas")
+	_longitud_martillo = medidas.y
+	_martillo_del_oficio.hide()
+	_martillo_en_reposo = RECIBIDOS.colocar("martillo", contacto, "MartilloApoyado", Vector3(-.53,.005,-.08), limite)
+	_martillo_en_reposo.rotation.z = -PI*.5
+
+func _acomodar_martillo(pieza: Vector3, lateral: Vector3, vaiven: float) -> void:
+	var alzada := smoothstep(0.0, 1.0, clampf(.5 + vaiven*.35, 0, 1))
+	var direccion := (Vector3.UP * lerpf(-.56,.55,alzada) - global_basis.z.normalized()).normalized()
+	var la_mano := pieza + lateral*.09 + global_basis.z.normalized()*.24 + Vector3.UP*(.18+alzada*.23)
+	_alcanzar_con_mano("Derecho", la_mano, _peso_trabajo)
+	var hueso := esqueleto.find_bone("ManoDerecho")
+	var indice := esqueleto.find_bone("Indice1Derecho")
+	var medio := esqueleto.find_bone("Medio1Derecho")
+	var pose := esqueleto.global_transform * esqueleto.get_bone_global_pose(hueso)
+	var centro := pose.origin - pose.basis.x.normalized() * .027
+	if indice >= 0 and medio >= 0:
+		centro = centro.lerp((_posicion_hueso("Indice1Derecho") + _posicion_hueso("Medio1Derecho"))*.5, .72)
+	var longitud := _longitud_martillo * .80
+	var altura_segura := clampf((pieza.y - centro.y) / longitud, -.95, 0.90)
+	if direccion.y < altura_segura:
+		var rumbo := Vector3(direccion.x, 0, direccion.z).normalized()
+		direccion = rumbo * sqrt(1.0-altura_segura*altura_segura) + Vector3.UP*altura_segura
+	var giro := Basis(Quaternion(Vector3.UP, direccion))
+	_martillo_del_oficio.global_transform = Transform3D(giro, centro - direccion * _longitud_martillo*.20)
+
 func indicar_camino(destino: Vector3) -> void:
 	_destino_indicado=destino
 	_tiempo_indicacion=0.0
@@ -92,6 +134,10 @@ func _animar_gestos_cotidianos(delta: float) -> void:
 	_peso_trabajo=move_toward(_peso_trabajo,1.0 if trabaja else 0.0,delta*3.6)
 	_peso_atencion=move_toward(_peso_atencion,1.0 if en_reposo and _conversando else 0.0,delta*4.0)
 	if not en_reposo or not _conversando:_tiempo_indicacion=1.35
+	if is_instance_valid(_martillo_del_oficio):
+		var empunado := en_reposo and _peso_trabajo > .63
+		_martillo_del_oficio.visible = empunado
+		_martillo_en_reposo.visible = not empunado
 	if not en_reposo:return
 	if _peso_trabajo>.001 and is_instance_valid(_pieza_de_trabajo):
 		var vaiven := sin(_tiempo*2.1)+.35*sin(_tiempo*3.7)
@@ -100,7 +146,10 @@ func _animar_gestos_cotidianos(delta: float) -> void:
 		var pieza := _pieza_de_trabajo.global_position
 		var lateral := (_posicion_hueso("BrazoDerecho")-_posicion_hueso("BrazoIzquierdo")).normalized()
 		var sobre_mesa := Vector3.UP*(.045+.018*vaiven)
-		_alcanzar_con_mano("Derecho",pieza+lateral*(.12+.032*vaiven)+sobre_mesa,_peso_trabajo)
+		if is_instance_valid(_martillo_del_oficio) and _martillo_del_oficio.visible:
+			_acomodar_martillo(pieza, lateral, vaiven)
+		else:
+			_alcanzar_con_mano("Derecho",pieza+lateral*(.12+.032*vaiven)+sobre_mesa,_peso_trabajo)
 		_alcanzar_con_mano("Izquierdo",pieza-lateral*.13+Vector3.UP*.08,_peso_trabajo*.96)
 	if _pieza_de_trabajo!=null and _peso_atencion>.001:
 		# El forjador acompaña una explicación breve con el antebrazo, sin ocupar toda la charla.

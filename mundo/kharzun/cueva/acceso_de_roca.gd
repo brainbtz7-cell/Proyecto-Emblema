@@ -1,14 +1,29 @@
 extends RefCounted
 ## Sustituye un tramo de muralla por el macizo donde se abre la cueva.
 const MONTAJE := preload("res://mundo/kharzun/modulos/montaje.gd")
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const ACABADO := preload("res://mundo/kharzun/cueva/acabado_de_roca.gd")
 const SEMIANCHO := 13.5
 
 static func instalar(boca: Node3D,ajustes: Resource) -> void:
 	var acabado := ACABADO.new(ajustes.tono_de_la_entrada)
-	var boveda := MONTAJE.instancia("boveda_cueva",boca,ajustes.desfase_boveda_acceso,0,Vector3.ONE)
-	boveda.name = "BovedaDeLaCueva"
-	acabado.aplicar(boveda)
+	var puerta := RECIBIDOS.colocar("puerta_cueva", boca, "EntradaRocosaRecibida", Vector3(0,-.48,-.8), Vector3(15.2,9.0,5.9))
+	if puerta == null:
+		var boveda := MONTAJE.instancia("boveda_cueva",boca,ajustes.desfase_boveda_acceso,0,Vector3.ONE)
+		boveda.name = "BovedaDeLaCueva"
+		acabado.aplicar(boveda)
+	else:
+		acabado.aplicar(puerta)
+		for lado: float in [-1.0, 1.0]:
+			var cuerpo := StaticBody3D.new()
+			cuerpo.collision_layer = 129
+			cuerpo.position = Vector3(lado*5.15,1.45,-.95)
+			var forma := CollisionShape3D.new()
+			var caja := BoxShape3D.new()
+			caja.size = Vector3(4.4,2.9,1.95)
+			forma.shape = caja
+			cuerpo.add_child(forma)
+			boca.add_child(cuerpo)
 	for lado: float in [-1.0,1.0]:
 		var flanco := MONTAJE.instancia("pared_cueva",boca,Vector3(lado*8.1,-.38,-2.65),lado*11,Vector3(1.04,.78,1.88))
 		acabado.aplicar(flanco)

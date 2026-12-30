@@ -1,5 +1,6 @@
 extends Node3D
 ## Vestíbulo, pasaje y santuario con un acabado común y el contorno físico del plano aprobado.
+const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
 const ACABADO := preload("res://mundo/kharzun/cueva/acabado_de_roca.gd")
 const MONTAJE := preload("res://mundo/kharzun/modulos/montaje.gd")
 var ajustes: Resource
@@ -53,7 +54,7 @@ func construir() -> void:
 	for i in range(0,triangulos.size(),3):
 		for j in [2,1,0]:
 			var p:=contorno[triangulos[i+j]];techo.set_normal(Vector3.DOWN);techo.add_vertex(Vector3(p.x,ajustes.altura_techo,p.y))
-	_malla(terreno,"LechoDeArena",piso.commit(),arena,1)
+	_malla(terreno,"LechoDeArena",piso.commit(),RECIBIDOS.suelo("suelo_cueva",arena),1)
 	_malla(self,"BovedaDeRoca",techo.commit(),roca,129)
 	var paredes:=SurfaceTool.new();paredes.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in contorno.size():
@@ -71,12 +72,18 @@ func construir() -> void:
 	_luz("LuzDelSantuario",Vector3(24,5.2,2),Color("c6b29a"),1.18,18,true)
 	_luz("ContraluzDelMarcado",Vector3(32,3.9,-7),Color("989e98"),.48,10)
 	# Grupos pequeños de algas fuera del eje transitable. Sin objetos de misión o cadáveres.
-	var verde:=StandardMaterial3D.new();verde.albedo_color=Color("3b483a");verde.cull_mode=BaseMaterial3D.CULL_DISABLED
-	for p: Vector3 in [Vector3(-28,0,17),Vector3(-15,0,11),Vector3(12,0,-5),Vector3(33,0,12)]:
-		for i in 3:
-			var hoja:=MeshInstance3D.new();var m:=PrismMesh.new();m.size=Vector3(.25,.8+i*.25,.12);hoja.mesh=m;hoja.material_override=verde;hoja.position=p+Vector3(i*.25,.4+i*.12,0);hoja.rotation.z=(i-1)*.2;add_child(hoja)
+	_crear_algas()
 	if ajustes.muestra_blender:
 		muestra_blender=preload("res://mundo/kharzun/cueva/muestra_blender.gd").new();muestra_blender.recinto=self;add_child(muestra_blender)
+
+func _crear_algas() -> void:
+	var raices: Array[Vector3] = [Vector3(-28,0,17),Vector3(-15,0,11),Vector3(12,0,-5),Vector3(33,0,12)]
+	if RECIBIDOS.algas(self, raices, .63, .13, .43):
+		return
+	var verde:=StandardMaterial3D.new();verde.albedo_color=Color("3b483a");verde.cull_mode=BaseMaterial3D.CULL_DISABLED
+	for p in raices:
+		for i in 3:
+			var hoja:=MeshInstance3D.new();var m:=PrismMesh.new();m.size=Vector3(.25,.8+i*.25,.12);hoja.mesh=m;hoja.material_override=verde;hoja.position=p+Vector3(i*.25,.4+i*.12,0);hoja.rotation.z=(i-1)*.2;add_child(hoja)
 
 func _luz(nombre: String,punto: Vector3,color: Color,intensidad: float,alcance: float,sombras := false) -> void:
 	var luz := OmniLight3D.new()
