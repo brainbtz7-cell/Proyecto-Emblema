@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Segundo lote de recursos en la copia aislada.** Algas, tierras, mobiliario, seis habitantes, martillo del Forjador y cofre articulado. Pasaron 422 comprobaciones sin ventanas. [Montaje y controles](SEGUNDO_LOTE_KHARZUN_Y_SALBRUMA.md).
+
 **Primer lote de recursos de Kharzun y Salbruma en la copia aislada.** Mobiliario, herramientas de la forja, nueva boca de la cueva, rocas y poción en los cofres. Pasaron 308 controles sin ventanas. La preparación del resto de los modelos y texturas está pendiente. [Detalle](RECURSOS_KHARZUN_Y_SALBRUMA.md).
 
 **Cuatro viñetas de la salvación en la copia aislada.** Ilustraciones nuevas del golpe, la mano, Aliento y la elevación. La página conserva su proporción y aparece cuadro a cuadro. La última viñeta se amplía y funde con el Portavoz inmóvil en el mismo plano de la cueva. La elevación continúa cuando termina el empalme. Pasaron 23 controles gráficos y 155 sin ventanas. Capturas y clip en `Codex/Revisiones/FundidoVinetasMarcado/entrega`. Pendiente revisar esta versión antes de incorporarla al juego principal.

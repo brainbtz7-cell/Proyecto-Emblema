@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://personajes/figura_kharzun_recibida.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://mundo/kharzun/recibidos/guardia.scn" id="malla"]
+
+[node name="GuardiaDelDistrito" type="Node3D"]
+script = ExtResource("figura")
+nombre_recibido = "Guardia del distrito"
+
+[node name="Visual" parent="." instance=ExtResource("malla")]
+rotation = Vector3(0, 3.14159265, 0)

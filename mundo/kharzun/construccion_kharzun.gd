@@ -38,17 +38,20 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 	var a: Resource=ciudad.ajustes
 	var m: Dictionary={"piedra":material(a.color_piedra),"clara":material(a.color_arena),"arcilla":material(a.color_arcilla),"oscura":material(Color("493c2c")),"brillo":material(Color("b68b4a"))}
 	var suelo: Node3D=load("res://mundo/kharzun/suelo_kharzun.gd").new();suelo.name="Terreno";ciudad.add_child(suelo)
-	bloque(suelo,"PlataformaContinua",Vector3(0,-.2,0),Vector3(a.recinto.size.x,.4,a.recinto.size.y),RECIBIDOS.suelo("suelo_ciudad",m.piedra))
+	var tierra := RECIBIDOS.suelo("suelo_ciudad", m.piedra) as StandardMaterial3D
+	var tramos := PackedVector4Array()
+	for z in [-18.0,44.0]:tramos.append(Vector4(0,z,124,4))
+	for x in [-95.0,-58.0,-22.0,30.0,100.0]:tramos.append(Vector4(x,-2.5,2,46.5))
+	tramos.append_array(PackedVector4Array([Vector4(-72,27.5,1.5,16.5),Vector4(-45,41,2,3),
+		Vector4(5,35,2.5,9),Vector4(36,31,2.5,13),Vector4(42,18,6,2.5)]))
+	var superficie_urbana: Material = m.piedra if tierra==null else RECIBIDOS.lecho_de_ciudad(tierra,tramos,a.color_arena)
+	bloque(suelo,"PlataformaContinua",Vector3(0,-.2,0),Vector3(a.recinto.size.x,.4,a.recinto.size.y),superficie_urbana)
 	bloque(ciudad,"LechoRocoso",Vector3(0,-3,0),Vector3(340,4,190),m.oscura,false)
-	var calles:=TALLER.new()
-	for z in [-18.0,44.0]:calles.bloque(Vector3(0,.013,z),Vector3(248,.02,8),m.clara)
-	for x in [-95.0,-58.0,-22.0,30.0,100.0]:calles.bloque(Vector3(x,.026,-2.5),Vector3(4,.02,93),m.clara)
-	calles.bloque(Vector3(-72,.04,27.5),Vector3(3,.02,33),m.clara)
-	calles.bloque(Vector3(-45,.04,41),Vector3(4,.02,6),m.clara)
-	calles.bloque(Vector3(5,.04,35),Vector3(5,.02,18),m.clara)
-	calles.bloque(Vector3(36,.04,31),Vector3(5,.02,26),m.clara)
-	calles.bloque(Vector3(42,.04,18),Vector3(12,.02,5),m.clara)
-	calles.terminar(ciudad,"Calzadas")
+	if tierra==null:
+		var calles:=TALLER.new()
+		for tramo in tramos:
+			calles.bloque(Vector3(tramo.x,.032,tramo.y),Vector3(tramo.z*2,.02,tramo.w*2),m.clara)
+		calles.terminar(ciudad,"Calzadas")
 	edificio(ciudad,"Posada",Vector3(-72,0,3),Vector3(20,9,16),m)
 	edificio(ciudad,"ForjaExterior",Vector3(-45,0,30),Vector3(20,6,16),m)
 	rotulo(ciudad,"Posada",Vector3(-72,4.7,11.8));rotulo(ciudad,"Forja",Vector3(-45,4.7,38.8))

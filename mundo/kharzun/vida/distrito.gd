@@ -21,6 +21,10 @@ func _ready() -> void:
 	vecino=ciudad._puesto("Vecino de la posada",ajustes.vecino,"Conversar");vecino.usado.connect(_vecino)
 	trabajador=ciudad._puesto("Trabajador del taller",ajustes.trabajador,"Conversar");trabajador.usado.connect(_trabajador)
 	guardia=ciudad._puesto("Guardia del distrito",ajustes.guardia,"Conversar");guardia.usado.connect(_guardia)
+	if RECIBIDOS.disponible("posadera"):
+		var posadera: Node3D = ciudad._puesto("Posadera",Vector3(-78.1,0,13.8),"")
+		posadera.habilitar(false)
+		posadera.mirar_hacia(Vector3(-73,0,15.8))
 	vecino.mirar_hacia(Vector3(-72,0,17))
 	trabajador.mirar_hacia(Vector3(0,-100,1.6))
 	guardia.mirar_hacia(Vector3(-26,0,44))

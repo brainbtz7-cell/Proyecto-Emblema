@@ -26,15 +26,26 @@ func correr() -> void:
 		root.mode=Window.MODE_WINDOWED;root.position=Vector2i(40,40);root.size=Vector2i(1280,720);root.content_scale_size=Vector2i.ZERO
 	var guardado:=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://ambiente_kharzun.json";guardado.reiniciar_progreso();guardado.nombre_protagonista="Portavoz";guardado.primera_vision_completada=true
 	ui=root.get_node("Interfaz");Sonido.silencio=true
-	change_scene_to_file("res://mundo/kharzun/kharzun.tscn");await scene_changed;ciudad=current_scene;await cuadros(60)
+	change_scene_to_file("res://mundo/kharzun/kharzun.tscn");await scene_changed;ciudad=current_scene
+	ciudad.continuacion.automatico=false
+	ciudad.vida_del_distrito.automatico=false
+	ciudad.jugador.teletransportar(ciudad.ajustes.salida_habitacion)
+	await cuadros(60)
 	if ciudad.get("preparados")!=true:
 		verificar(false,"construcción disponible");print("KHARZUN_AMBIENTE_FINAL controles=",controles," fallos=",fallos);quit(1);return
 	var actor: CharacterBody3D=ciudad.jugador
 	var ambiente: Node3D=ciudad.ambiente_sumergido
 	verificar(ciudad.preparados and ambiente.visible,"ambiente presente en la ciudad real")
-	verificar(ambiente.raices.size()==44,"grupos de algas de borde y rincones urbanos")
-	verificar(ambiente.algas.mesh.get_surface_count()==1,"algas agrupadas en una sola malla")
-	verificar(ambiente.algas.material_override.shader!=null,"material de movimiento de algas disponible")
+	verificar(ambiente.raices.size()==43,"grupos de algas en los bordes y el vano de la cueva despejado")
+	var grupo_recibido := ambiente.get_node_or_null("AlgasRecibidas")
+	if grupo_recibido==null:
+		verificar(ambiente.algas.mesh.get_surface_count()==1,"algas agrupadas en una sola malla")
+		verificar(ambiente.algas.material_override.shader!=null,"material de movimiento de algas disponible")
+	else:
+		var algas_nuevas := grupo_recibido.find_children("*","MultiMeshInstance3D",true,false)
+		var lote: MultiMesh = algas_nuevas[0].multimesh
+		verificar(algas_nuevas.size()==1 and lote.instance_count==ambiente.raices.size(),"algas recibidas comparten una sola malla")
+		verificar(lote.mesh.surface_get_material(0) is ShaderMaterial,"corriente animada sobre las algas recibidas")
 	verificar(ambiente.focos.size()==10 and ambiente.burbujas_cercanas.emitting,"diez focos de burbujas y suspensión cercana activos")
 	var total: int=ambiente.burbujas_cercanas.amount
 	for foco: CPUParticles3D in ambiente.focos:total+=foco.amount
@@ -47,7 +58,7 @@ func correr() -> void:
 		for puerta: Vector3 in [Vector3(-45,0,39),Vector3(46,0,18)]:despejado=despejado and Vector2(p.x-puerta.x,p.z-puerta.z).length()>3
 	verificar(despejado,"círculos de duelo y accesos libres de plantas")
 	await foto("01_llegada_bajo_el_agua")
-	actor.teletransportar(Vector3(-45,.05,41));await cuadros(35);await foto("02_forja_algas_y_burbujas")
+	actor.teletransportar(Vector3(-45,.05,40.15));await cuadros(35);await foto("02_forja_algas_y_burbujas")
 	await pulsar_e();await cuadros(90)
 	verificar(ciudad.en_camara_seca(actor.global_position),"entrada real a la forja conservada")
 	verificar(not ambiente.visible and not ambiente.burbujas_cercanas.emitting and not ciudad._sedimento.emitting,"cámara seca sin burbujas, algas o sedimento visibles")

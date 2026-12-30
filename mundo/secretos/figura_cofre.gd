@@ -56,6 +56,9 @@ func _construir() -> void:
 	if _animacion and _animacion.is_valid():_animacion.kill()
 	for hijo in get_children():hijo.free()
 	var escala := tamano.clamp(Vector3.ONE*.2,Vector3.ONE*5)
+	if _montar_cofre_recibido(escala):
+		_posar()
+		return
 	var madera := _material(color_madera)
 	var oscura := _material(color_madera.darkened(.2))
 	var clara := _material(color_madera.lightened(.1))
@@ -87,3 +90,38 @@ func _construir() -> void:
 	_bloque(_cierre,"Cerradura",Vector3(0,.62,.535),Vector3(.17,.23,.055),hierro)
 	_bloque(_cierre,"OjoDeLlave",Vector3(0,.62,.567),Vector3(.04,.095,.012),sombra)
 	_posar()
+
+func _montar_cofre_recibido(escala: Vector3) -> bool:
+	const RUTA := "res://mundo/kharzun/recibidos/cofre.scn"
+	if not ResourceLoader.exists(RUTA):
+		return false
+	var recurso := load(RUTA) as PackedScene
+	var original := recurso.instantiate()
+	var cuerpo := original.find_child("CuerpoRecibido",true,false) as MeshInstance3D
+	var tapa := original.find_child("TapaRecibida",true,false) as MeshInstance3D
+	if cuerpo==null or tapa==null:
+		original.free()
+		return false
+	var factor := escala / Vector3(1.001,.809,.698)
+	var bisagra := Vector3(0,.478,-.331) * factor
+	cuerpo.get_parent().remove_child(cuerpo)
+	tapa.get_parent().remove_child(tapa)
+	original.free()
+	add_child(cuerpo)
+	cuerpo.scale = factor
+	_tapa = Node3D.new()
+	_tapa.name = "TapaArticulada"
+	_tapa.position = bisagra
+	add_child(_tapa)
+	_tapa.add_child(tapa)
+	tapa.scale = factor
+	tapa.position = -bisagra
+	for pieza: MeshInstance3D in [cuerpo,tapa]:
+		var material := pieza.get_active_material(0).duplicate() as StandardMaterial3D
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pieza.set_surface_override_material(0,material)
+	# La pieza de unión queda del lado interior para conservar el hueco del botín.
+	var madera := _material(color_madera.darkened(.26))
+	_bloque(_tapa,"InteriorDeLaTapa",Vector3(0,.008,.31)*factor,Vector3(.93,.022,.59)*factor,madera)
+	set_meta("cofre_recibido",true)
+	return true

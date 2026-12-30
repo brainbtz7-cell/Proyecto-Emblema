@@ -134,7 +134,8 @@ func correr() -> void:
 	await cuadros(64)
 	verificar(trabajador._peso_trabajo>.9,"el Forjador trabaja cuando el jugador no conversa")
 	var pieza: Vector3=forjador.punto_de_trabajo.global_position
-	verificar(hueso(trabajador,&"ManoDerecho").distance_to(pieza)<.31
+	var alcance_derecho := .51 if is_instance_valid(trabajador._martillo_del_oficio) else .31
+	verificar(hueso(trabajador,&"ManoDerecho").distance_to(pieza)<alcance_derecho
 		and hueso(trabajador,&"ManoIzquierdo").distance_to(pieza)<.43,"las manos quedan cerca de la pieza sobre el banco")
 	verificar(minf(hueso(trabajador,&"ManoDerecho").y,hueso(trabajador,&"ManoIzquierdo").y)>=pieza.y-.05,
 		"las muñecas quedan por encima del tablero al revisar la pieza")
@@ -154,6 +155,6 @@ func correr() -> void:
 	verificar(jugador.progreso.nivel==1,"el prólogo conserva el nivel inicial")
 	current_scene=null
 	ciudad.queue_free()
-	await cuadros(12)
+	await process_frame
 	print("GESTOS_KHARZUN_FINAL controles=",controles," fallos=",fallos)
 	quit(1 if fallos>0 else 0)

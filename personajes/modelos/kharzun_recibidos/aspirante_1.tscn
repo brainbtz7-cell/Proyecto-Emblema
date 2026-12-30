@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://personajes/figura_kharzun_recibida.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://mundo/kharzun/recibidos/aspirante_1.scn" id="malla"]
+
+[node name="PrimerAspirante" type="Node3D"]
+script = ExtResource("figura")
+nombre_recibido = "Primer aspirante"
+modelo_arma_del_duelo = "espada_corta"
+
+[node name="Visual" parent="." instance=ExtResource("malla")]
+rotation = Vector3(0, 3.14159265, 0)

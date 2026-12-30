@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://personajes/figura_kharzun_articulada.gd" id="figura"]
+[ext_resource type="PackedScene" path="res://mundo/kharzun/recibidos/ayudante.scn" id="malla"]
+
+[node name="AyudanteDeForja" type="Node3D"]
+script = ExtResource("figura")
+oficio_de_kharzun = &"maestro_de_obras"
+
+[node name="Visual" parent="." instance=ExtResource("malla")]
+rotation = Vector3(0, 3.14159265, 0)

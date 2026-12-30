@@ -71,7 +71,7 @@ func _ready() -> void:
 	apoyo.position = contacto
 	interior.add_child(apoyo)
 	if yunque != null and RECIBIDOS.disponible("martillo"):
-		forjador.figura.preparar_martillo_del_oficio(apoyo)
+		forjador.figura.preparar_martillo_del_oficio(banco)
 	forjador.punto_de_trabajo=apoyo
 	forjador.mirar_hacia(apoyo.global_position)
 	for i in 3:
@@ -129,12 +129,17 @@ func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
 	match titulo:
 		"Forjador":npc.modelo=modelo_forjador
 		"Veterano del coliseo":npc.modelo=modelo_veterano
-		"Vecino de la posada":npc.modelo=load("res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
-		"Trabajador del taller":npc.modelo=load("res://personajes/modelos/klaimyr/masculino_principal.tscn")
-		"Guardia del distrito":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn")
-		"Primer aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.tscn")
-		"Segundo aspirante":npc.modelo=load("res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn")
+		"Vecino de la posada":npc.modelo=_figura_recibida("vecino", "res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
+		"Trabajador del taller":npc.modelo=_figura_recibida("ayudante", "res://personajes/modelos/klaimyr/masculino_principal.tscn")
+		"Guardia del distrito":npc.modelo=_figura_recibida("guardia", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn")
+		"Primer aspirante":npc.modelo=_figura_recibida("aspirante_1", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.tscn")
+		"Segundo aspirante":npc.modelo=_figura_recibida("aspirante_2", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn")
+		"Posadera":npc.modelo=_figura_recibida("posadera", "res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
 	add_child(npc);return npc
+
+func _figura_recibida(id: String, alternativa: String) -> PackedScene:
+	var ruta := "res://personajes/modelos/kharzun_recibidos/" + id + ".tscn"
+	return load(ruta if RECIBIDOS.disponible(id) else alternativa) as PackedScene
 
 func _ambiente(color: Color,densidad: float) -> Environment:
 	var e:=Environment.new();e.background_mode=Environment.BG_COLOR;e.background_color=color*.42
@@ -308,7 +313,7 @@ func abrir_duelo(indice: int) -> bool:
 	Interfaz.combate.iniciar(jugador.modelo,duelos[indice].figura,ficha.nombre,ficha.salud,1,ManiobrasDeCombate.Estilo.USCITA,0,ficha,{"nivel":ficha.nivel,"repetible":false,"incluido_en_hito":true,"clave":"kharzun:"+str(indice)})
 	# La arena comparte el motor actual; en estas pruebas la copia del compañero se retira.
 	var arena: ArenaDeCombate=Interfaz.combate.arena
-	if arena.modelo_rival is FiguraKlaimyrArmado:arena.modelo_rival.poner_guardia(true)
+	if indice < 2 and arena.modelo_rival.has_method("poner_guardia"):arena.modelo_rival.poner_guardia(true)
 	if is_instance_valid(arena.companero_domador):arena.companero_domador.queue_free();arena.companero_domador=null
 	return true
 func _cerrar_duelo(victoria: bool,indice: int) -> void:

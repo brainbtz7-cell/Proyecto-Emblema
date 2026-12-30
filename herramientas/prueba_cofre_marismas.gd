@@ -45,7 +45,7 @@ func correr() -> void:
 	guardado = root.get_node("Guardado")
 	interfaz = root.get_node("Interfaz")
 	guardado.automatico = false
-	ruta = "res://.godot/cofre_marismas_%d.json"%OS.get_process_id()
+	ruta = "user://cofre_marismas_%d.json"%OS.get_process_id()
 	guardado.ruta = ruta
 	guardado.reiniciar_progreso()
 	var llaves := LlavesJugador.new()
@@ -63,7 +63,7 @@ func correr() -> void:
 	var encargos: Node = root.get_node("Encargos")
 	verificar(DEFENSAS.recompensa_llave.id==LLAVE_ID and cofre.llave_requerida.id==LLAVE_ID,"misión y cofre comparten llave configurable")
 	verificar(cofre.pieza.id==PIEZA and cofre.pieza.defensa==1 and cofre.pieza.ranura=="brazos","premio aprobado y editable")
-	verificar(not cofre.revelado and not cofre._premio.visible and cofre._figura._cierre.visible,"cerradura visible, interior y premio ocultos")
+	verificar(not cofre.revelado and not cofre._premio.visible and is_zero_approx(cofre._figura._tapa.rotation.x),"tapa cerrada, interior y premio ocultos")
 	verificar(not cofre.get_node("Interactuable").accion.contains("Brazales"),"cofre cerrado no revela contenido en el aviso")
 	var terreno: Node3D = current_scene.get_node("Terreno")
 	var inicio: Vector2 = cofre.desvio[0]
@@ -113,7 +113,7 @@ func correr() -> void:
 	verificar(cofre.get_node("Interactuable").accion=="Abrir cofre","llave actualiza el aviso sin revelar el premio")
 	await tecla(KEY_E)
 	await create_timer(.45).timeout
-	verificar(cofre.revelado and cofre._premio.visible and not cofre._figura._cierre.visible,"llave abre y revela sin entregar automáticamente")
+	verificar(cofre.revelado and cofre._premio.visible and cofre._figura._tapa.rotation.x < -1.0,"llave abre y revela sin entregar automáticamente")
 	verificar(is_equal_approx(cofre._figura._tapa.rotation.x,deg_to_rad(-105)),"tapa termina su apertura")
 	verificar(not jugador.equipo.propiedad.has(PIEZA),"abrir no equipó ni entregó todavía")
 	await continuar()
@@ -167,8 +167,11 @@ func correr() -> void:
 	await fisica(35)
 	enlazar()
 	verificar(jugador.llaves.tiene(LLAVE_ID) and jugador.llaves.propiedad.size()==1,"partida anterior recibe llave pendiente sin repetir misión")
+	var antes_del_intervalo: Dictionary = guardado._leer(ruta)
+	verificar(not antes_del_intervalo.escenarios[ESCENA].Jugador.get("llaves",[]).has(LLAVE_ID),"la llave recuperada respeta el intervalo de autoguardado")
+	guardado._process(guardado.intervalo_autoguardado)
 	var actualizado: Dictionary = guardado._leer(ruta)
-	verificar(actualizado.escenarios[ESCENA].Jugador.get("llaves",[]).has(LLAVE_ID),"llave histórica se autoguarda después de restaurar todos los nodos")
+	verificar(actualizado.escenarios[ESCENA].Jugador.get("llaves",[]).has(LLAVE_ID),"la llave histórica se conserva en el siguiente autoguardado")
 	verificar(is_equal_approx(jugador.progreso.porcentaje,xp),"recuperar llave histórica no repite EXP")
 	verificar(not cofre.revelado and not cofre._premio.visible and not jugador.equipo.propiedad.has(PIEZA),"compatibilidad no abre ni regala los brazales")
 	guardado.automatico = false

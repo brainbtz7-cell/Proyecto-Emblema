@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Segundo lote de recursos en la copia aislada.** Algas, tierras, mobiliario, seis habitantes, martillo del Forjador y cofre articulado. Pasaron 422 comprobaciones sin ventanas. [Montaje y controles](SEGUNDO_LOTE_KHARZUN_Y_SALBRUMA.md).
+
 **Primer lote de recursos de Kharzun y Salbruma en la copia aislada.** Mobiliario, herramientas de la forja, nueva boca de la cueva, rocas y poción en los cofres. Pasaron 308 controles sin ventanas. La preparación del resto de los modelos y texturas está pendiente. [Detalle](RECURSOS_KHARZUN_Y_SALBRUMA.md).
 
 **Cómic de la salvación y empalme con el modelo.** Las cuatro viñetas aprobadas sustituyen la composición anterior del encuentro. La cartela se mantiene en el tercer cuadro y el encuadre de la elevación se conserva durante el fundido al rig 3D. La posada se confirma al término de la escena.

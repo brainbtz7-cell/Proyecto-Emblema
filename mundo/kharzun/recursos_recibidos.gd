@@ -2,6 +2,7 @@ extends RefCounted
 ## Mallas compartidas y colocación independiente de las misiones y el suelo físico.
 const CARPETA := "res://mundo/kharzun/recibidos/"
 const CORRIENTE := preload("res://mundo/kharzun/corriente_alga_recibida.gdshader")
+const LECHO_DE_CIUDAD := preload("res://mundo/kharzun/lecho_de_ciudad.gdshader")
 
 static func disponible(id: String) -> bool:
 	return ResourceLoader.exists(CARPETA + id + ".scn")
@@ -9,6 +10,15 @@ static func disponible(id: String) -> bool:
 static func suelo(id: String, original: Material) -> Material:
 	var ruta := CARPETA + id + ".res"
 	return load(ruta) as Material if ResourceLoader.exists(ruta) else original
+
+static func lecho_de_ciudad(tierra: StandardMaterial3D, caminos: PackedVector4Array, arena: Color) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = LECHO_DE_CIUDAD
+	material.set_shader_parameter("color_de_la_tierra", tierra.albedo_texture)
+	material.set_shader_parameter("normal_de_la_tierra", tierra.normal_texture)
+	material.set_shader_parameter("tramos", caminos)
+	material.set_shader_parameter("tinte_del_camino", arena)
+	return material
 
 ## El origen de cada escena preparada está centrado en la base.
 static func colocar(id: String, padre: Node3D, nombre: String, posicion: Vector3, limite: Vector3, giro := 0.0, solido := false) -> Node3D:
@@ -30,7 +40,7 @@ static func colocar(id: String, padre: Node3D, nombre: String, posicion: Vector3
 	montaje.set_meta("medidas", medidas * factor)
 	modelo.scale = Vector3.ONE * factor
 	montaje.add_child(modelo)
-	padre.add_child(montaje)
+	padre.add_child(montaje,true)
 	if solido:
 		var caja := BoxShape3D.new()
 		caja.size = medidas * factor
@@ -90,6 +100,7 @@ static func algas(padre: Node3D, raices: Array[Vector3], escala: float, amplitud
 		lote.set_instance_custom_data(i, Color(azar.randf(), 0, 0, 0))
 	var vista := MultiMeshInstance3D.new()
 	vista.multimesh = lote
+	vista.custom_aabb = lote.get_aabb().grow(.22)
 	vista.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	grupo.add_child(vista)
 	return true
