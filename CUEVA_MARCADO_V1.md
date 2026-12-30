@@ -1,6 +1,6 @@
 # Cueva y primer encuentro con El Marcado · V1 aislada
 
-**El Marcado y la salvación en el juego principal.** Tras el remate de espada y las tres viñetas, el Portavoz queda suspendido en 3D en la cueva. La Marca encendida irradia un halo dorado durante el ascenso y luego el juego guarda el despertar en la posada. El acceso habitual y los perfiles se conservan.
+**Cuatro viñetas y salvación de El Marcado en el juego principal.** El impacto abre las cuatro ilustraciones de avance manual. La última se amplía y funde con el Portavoz en 3D, con los brazos relajados y la postura sostenida durante el empalme. El ascenso continúa con el halo dorado de Aliento hasta el despertar en la posada. Mismo acceso habitual. El lote pasó 23 comprobaciones gráficas y 155 funcionales en la copia aislada. El traslado se comprobó por huellas de archivo, sin ejecutar Godot.
 
 > Revisión gráfica posterior completada con autorización: [resultados y correcciones](CUEVA_REVISION_VISUAL.md), con [doce capturas finales](arte_fuente/cueva_revision_visual/index.html). Los 174 controles inferiores y su alcance sin ventanas corresponden a la construcción inicial.
 

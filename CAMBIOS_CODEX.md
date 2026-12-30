@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Cuatro viñetas y salvación de El Marcado en el juego principal.** El impacto abre las cuatro ilustraciones de avance manual. La última se amplía y funde con el Portavoz en 3D, con los brazos relajados y la postura sostenida durante el empalme. El ascenso continúa con el halo dorado de Aliento hasta el despertar en la posada. Mismo acceso habitual. El lote pasó 23 comprobaciones gráficas y 155 funcionales en la copia aislada. El traslado se comprobó por huellas de archivo, sin ejecutar Godot.
+
 **El Marcado y la salvación en el juego principal.** Tras el remate de espada y las tres viñetas, el Portavoz queda suspendido en 3D en la cueva. La Marca encendida irradia un halo dorado durante el ascenso y luego el juego guarda el despertar en la posada. El acceso habitual y los perfiles se conservan.
 
 **Oficios, muelle de Junco y huellas en el juego principal.** Se incorporan los gestos de trabajo, la ribera despejada y las huellas de arena y tierra del Portavoz y el Whiskercat. Las tres casas mantienen separación respecto de las rocas del perímetro. Se conservan palmeras y juncales. La copia aislada pasó 26 comprobaciones sin ventanas, además de la revisión gráfica anterior de los oficios y las huellas del Portavoz.

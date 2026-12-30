@@ -1,6 +1,9 @@
 extends Node3D
 ## Plano de la salvación. El doble conserva el rig y las armaduras de la partida.
 const ALIENTO := preload("res://efectos/marcas/marca_aliento.gd")
+## Altura e inclinación iniciales alineadas con la silueta de la última viñeta.
+const PROGRESO_DEL_EMPALME := .32
+const INCLINACION_DEL_EMPALME := 72.5
 var figura: FiguraPortavoz
 var camara: Camera3D
 var _camara_previa: Camera3D
@@ -28,7 +31,7 @@ func preparar(original: FiguraPortavoz,centro: Vector3,ambiente: Environment) ->
 		figura.animador.stop(true)
 	figura.get_node("Inclinacion").transform=Transform3D.IDENTITY
 	figura.get_node("Inclinacion/Giro").rotation=Vector3.ZERO
-	figura.global_basis=Basis(Vector3.UP,-PI*.5)*Basis(Vector3.RIGHT,deg_to_rad(76.0))
+	figura.global_basis=Basis(Vector3.UP,-PI*.5)*Basis(Vector3.RIGHT,deg_to_rad(INCLINACION_DEL_EMPALME))
 	figura.global_position=centro
 	figura.global_position+=centro-posicion_hueso("Pelvis")
 	_reposar_extremidades()
@@ -55,7 +58,7 @@ func preparar(original: FiguraPortavoz,centro: Vector3,ambiente: Environment) ->
 	figura.add_child(_luz_de_la_marca)
 	_luz_de_la_marca.global_position=posicion_hueso("Torax")+Vector3(.16,.65,.64)
 	_crear_halo()
-	progresar(0.0)
+	progresar(PROGRESO_DEL_EMPALME)
 
 func _crear_halo() -> void:
 	_halo=MeshInstance3D.new()
@@ -78,31 +81,40 @@ func _reposar_extremidades() -> void:
 	var lateral:=figura.global_basis.x.normalized()
 	for lado: String in ["Derecho","Izquierdo"]:
 		var signo:=1.0 if lado=="Derecho" else -1.0
-		_colgar("Brazo"+lado,"Antebrazo"+lado,"Mano"+lado,
-			(Vector3.DOWN*.86-hacia_la_cabeza*(.49+.10*signo)+lateral*.17*signo).normalized()*.92,
-			(lateral*.55*signo-hacia_la_cabeza*.5).normalized())
+		_colgar_brazo(lado,hacia_la_cabeza,lateral*signo,signo)
 		_colgar("Muslo"+lado,"Pierna"+lado,"Pie"+lado,
 			(-hacia_la_cabeza*(.63+.06*signo)+Vector3.DOWN*.64+lateral*.12*signo),frente)
-		_relajar_tobillo(lado,(Vector3.DOWN*.94-hacia_la_cabeza*.34+lateral*.05*signo).normalized())
+		_orientar_extremo("Pie"+lado,"DedosPie"+lado,
+			(Vector3.DOWN*.94-hacia_la_cabeza*.34+lateral*.05*signo).normalized(),.92)
+
+func _colgar_brazo(lado: String,hacia_la_cabeza: Vector3,afuera: Vector3,signo: float) -> void:
+	var antebrazo:="Antebrazo"+lado
+	var mano:="Mano"+lado
+	# Los codos quedan flojos y las manos caen a alturas distintas, por fuera del torso.
+	var caida:=(Vector3.DOWN*.92-hacia_la_cabeza*(.34+.12*signo)+afuera*.32).normalized()
+	_colgar("Brazo"+lado,antebrazo,mano,caida*(.977+.006*signo),(afuera-hacia_la_cabeza*.23).normalized())
+	var eje_del_antebrazo:=posicion_hueso(antebrazo).direction_to(posicion_hueso(mano))
+	var palma:=(eje_del_antebrazo+Vector3.DOWN*.12+afuera*.06).normalized()
+	_orientar_extremo(mano,"PuntaMano"+lado,palma,1.35)
 
 func _colgar(inicio: String,union: String,fin: String,direccion: Vector3,polo: Vector3) -> void:
 	var largo:=posicion_hueso(inicio).distance_to(posicion_hueso(union))+posicion_hueso(union).distance_to(posicion_hueso(fin))
 	var destino:=posicion_hueso(inicio)+direccion*largo
 	figura._resolver_cadena(figura._huesos[inicio],figura._huesos[union],figura._huesos[fin],destino,polo,1.0)
 
-func _relajar_tobillo(lado: String,direccion: Vector3) -> void:
+func _orientar_extremo(hueso: String,extremo: String,direccion: Vector3,angulo_maximo: float) -> void:
 	var esqueleto:=figura.esqueleto
-	var pie: int=figura._huesos["Pie"+lado]
-	var origen:=posicion_hueso("Pie"+lado)
-	var punta:=posicion_hueso("DedosPie"+lado)
+	var indice: int=figura._huesos[hueso]
+	var origen:=posicion_hueso(hueso)
+	var punta:=posicion_hueso(extremo)
 	var base_global:=esqueleto.global_basis.orthonormalized()
 	var desde:=base_global.inverse()*(punta-origen).normalized()
 	var hasta:=base_global.inverse()*direccion
 	var giro:=Quaternion(desde,hasta)
-	var ajuste:=Basis(Quaternion.IDENTITY.slerp(giro,minf(1,.92/maxf(.01,giro.get_angle()))))
-	var padre:=esqueleto.get_bone_global_pose(esqueleto.get_bone_parent(pie)).basis.orthonormalized()
-	var orientacion:=esqueleto.get_bone_global_pose(pie).basis.orthonormalized()
-	esqueleto.set_bone_pose_rotation(pie,(padre.inverse()*ajuste*orientacion).get_rotation_quaternion())
+	var ajuste:=Basis(Quaternion.IDENTITY.slerp(giro,minf(1,angulo_maximo/maxf(.01,giro.get_angle()))))
+	var padre:=esqueleto.get_bone_global_pose(esqueleto.get_bone_parent(indice)).basis.orthonormalized()
+	var orientacion:=esqueleto.get_bone_global_pose(indice).basis.orthonormalized()
+	esqueleto.set_bone_pose_rotation(indice,(padre.inverse()*ajuste*orientacion).get_rotation_quaternion())
 
 func progresar(fraccion: float) -> void:
 	figura.global_position=_inicio_figura+Vector3.UP*(.46*fraccion)

@@ -8,6 +8,8 @@ signal terminada(completa: bool)
 ## Ampliación de la salvación y fundido de regreso al recorrido.
 @export_range(.5,6,.1) var duracion_cierre := 2.5
 var confirmar_cierre: Callable
+## Deja preparada la toma 3D bajo la imagen ya ampliada. Devuelve si puede fundir con ella.
+var preparar_empalme: Callable
 var tipo_pagina := "segunda"
 var archivo_paginas := ""
 var permitir_cancelar := true
@@ -15,6 +17,7 @@ var pagina: Control
 var fase := "silencio"
 var tiempo := 0.0
 var _terminada := false
+var _empalme_iniciado := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -43,7 +46,12 @@ func avanzar_tiempo(delta: float) -> void:
 			var p:=clampf(tiempo/duracion_cierre,0,1)
 			# Las palabras se retiran antes de ampliar la visión de la salvación.
 			pagina.opacidad_dialogos=1-smoothstep(0,.18,p)
-			pagina.expansion=smoothstep(.18,.72,p);pagina.modulate.a=1-smoothstep(.72,1,p)
+			pagina.expansion=smoothstep(.18,.72,p)
+			if p>=.72 and preparar_empalme.is_valid() and not _empalme_iniciado:
+				_empalme_iniciado=true
+				pagina.fondo_transparente=preparar_empalme.call()
+			var inicio_del_fundido:=.76 if pagina.fondo_transparente else .72
+			pagina.modulate.a=1-smoothstep(inicio_del_fundido,1,p)
 			pagina.actualizar_ui();pagina.queue_redraw()
 			if p>=1:_confirmar()
 
