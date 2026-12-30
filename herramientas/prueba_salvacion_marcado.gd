@@ -101,6 +101,17 @@ func correr() -> void:
 		var manos_caidas: bool=plano_salvacion.posicion_hueso("ManoDerecho").y<plano_salvacion.posicion_hueso("BrazoDerecho").y-.2 and plano_salvacion.posicion_hueso("ManoIzquierdo").y<plano_salvacion.posicion_hueso("BrazoIzquierdo").y-.2
 		var piernas_caidas: bool=plano_salvacion.posicion_hueso("PieDerecho").y<pelvis.y-.2 and plano_salvacion.posicion_hueso("PieIzquierdo").y<pelvis.y-.2
 		verificar(pecho_arriba>.95 and manos_caidas and piernas_caidas and not ciudad.jugador.modelo.visible,"Portavoz suspendido boca arriba, con manos y pies relajados")
+		for lado: String in ["Derecho","Izquierdo"]:
+			var hombro: Vector3=plano_salvacion.posicion_hueso("Brazo"+lado)
+			var codo: Vector3=plano_salvacion.posicion_hueso("Antebrazo"+lado)
+			var mano: Vector3=plano_salvacion.posicion_hueso("Mano"+lado)
+			var dedo: Vector3=plano_salvacion.posicion_hueso("PuntaMano"+lado)
+			var eje:=codo.direction_to(mano)
+			var flexion:=rad_to_deg(hombro.direction_to(codo).angle_to(eje))
+			var muneca:=rad_to_deg(eje.angle_to(mano.direction_to(dedo)))
+			var costado: Vector3=plano_salvacion.figura.global_basis.x*(1.0 if lado=="Derecho" else -1.0)
+			verificar(flexion>10 and flexion<37 and muneca<18 and (mano-hombro).dot(costado)>.12,
+				"brazo %s cuelga por fuera · codo %.1f° · muñeca %.1f°"%[lado,flexion,muneca])
 		verificar(is_instance_valid(plano_salvacion._halo) and plano_salvacion._halo.visible and float(plano_salvacion._material_del_halo.get_shader_parameter("intensidad"))>.5,"el plano crea un resplandor visible separado de la luz del pecho")
 	await create_timer(.28).timeout
 	verificar(lector.fase=="error" and ciudad.estado.origen.paso=="salvacion","fallar el guardado de la posada conserva la secuencia para reintentar")

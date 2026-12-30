@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Brazos del Portavoz en la salvación.** En la copia aislada se ajustan la caída, los codos y las muñecas sobre las articulaciones del modelo real. La pose del tronco, la elevación y el resplandor conservan sus tiempos. Comprobación funcional sin ventanas completa.
+
 **Resplandor de Aliento.** Un halo dorado y difuso asciende desde la Marca junto al Portavoz. La luz de la cueva se conserva y el cuerpo oculta el halo según la profundidad. Veinte comprobaciones gráficas completadas en Kharzun.
 
 **El Portavoz suspendido dentro de la cueva.** Tras las viñetas, se usa una copia del modelo y la armadura de la partida. El Portavoz queda boca arriba en la postura de la ilustración y se eleva antes del fundido a la posada. El guardado se confirma después del plano y permite reintentar si falla.
