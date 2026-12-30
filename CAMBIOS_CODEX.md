@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Oficios, muelle de Junco y huellas en el juego principal.** Se incorporan los gestos de trabajo, la ribera despejada y las huellas de arena y tierra del Portavoz y el Whiskercat. Las tres casas mantienen separación respecto de las rocas del perímetro. Se conservan palmeras y juncales. La copia aislada pasó 26 comprobaciones sin ventanas, además de la revisión gráfica anterior de los oficios y las huellas del Portavoz.
+
 **Gestos del Veterano, el Forjador y el Portavoz incorporados al juego principal.** El Veterano gira al saludar y señala el camino a la Forja. El Forjador revisa una pieza en el banco, levanta la mirada durante el diálogo y retoma el trabajo. El Portavoz asiente y cambia de apoyo durante el reposo. Se corrige la ubicación de los diez focos de burbujas tras despejar las algas de la cueva. Revisión gráfica y regresiones en la copia aislada con perfil temporal. Mismo acceso habitual. Respaldo codex/respaldo-gestos-kharzun-5a5f233.
 
 **Canteras, Serrabeak y regreso a la cumbre en el juego principal.** El cerco y el fundido a la meseta exigen instalar las tres pasarelas. Tras completar la Tableta, los pasos quedan abiertos para volver desde Riscabruna sin el guía, incluso al recuperar un guardado anterior que omita una pasarela. Las dos resoluciones y el segundo ascenso pasaron 126 comprobaciones en la copia aislada. El traslado se verificó sin ejecutar Godot. Mismo acceso habitual. Respaldo codex/respaldo-regreso-cumbre-7482c43.

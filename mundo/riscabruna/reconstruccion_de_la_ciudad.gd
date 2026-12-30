@@ -56,6 +56,7 @@ func _ready() -> void:
 	constructor.encargos.assign([ficha("almacenes"),ficha("union"),ficha("regreso"),ficha("cobros")])
 	constructor.set("conversacion","No puedo mover la montaña solo. Pero podemos repartir el trabajo y abrir un camino para los demás.")
 	add_child(constructor)
+	FiguraHabitante.asignar_oficio(constructor,&"maestro_de_obras",constructor.nombre)
 	var artesano := ciudad.get_node("CaminoMinero/Artesano") as DadorDeEncargos
 	artesano.encargos.append_array([ficha("manos"),ficha("taller")])
 	# El servicio conserva su descanso. La consulta de raciones usa una zona separada en el porche.

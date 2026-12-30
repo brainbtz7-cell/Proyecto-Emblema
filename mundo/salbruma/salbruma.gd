@@ -31,6 +31,13 @@ func _ready() -> void:
 	$Bardo.add_child(apariciones)
 	super._ready()
 	$Jugador.doble_salto=false
+	var huellas := preload("res://mundo/salbruma/huellas_del_portavoz.gd").new()
+	huellas.name="HuellasDelPortavoz"
+	huellas.jugador=jugador
+	huellas.arenas.assign([$Junco.terreno,$Albor.terreno])
+	for sector: String in ["BordesClausurados","TerrazasRotas","FrenteProfundo"]:
+		huellas.tierra.append($Riscabruna.get_node(sector).get_node("Terreno"))
+	add_child(huellas)
 	var reacciones := preload("res://mundo/salbruma/reacciones_de_los_pueblos.gd").new()
 	reacciones.name = "ReaccionesDeLosPueblos"
 	add_child(reacciones)

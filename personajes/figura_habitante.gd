@@ -50,6 +50,17 @@ var _parpadeo := -1.0
 var _azar := RandomNumberGenerator.new()
 var _cuerpo: CollisionObject3D
 var _estaba_activo := false
+var oficio: StringName
+var _nombre_de_charla := ""
+var _peso_del_oficio := 0.0
+
+## Las escenas asignan el oficio a la instancia, incluso cuando comparten un modelo.
+static func asignar_oficio(actor: Node3D,clave: StringName,nombre: String) -> void:
+	for nodo: Node3D in actor.find_children("*","Node3D",true,false):
+		if nodo is FiguraHabitante:
+			nodo.oficio=clave
+			nodo._nombre_de_charla=nombre
+			return
 
 func _ready() -> void:
 	var encontrados := find_children("*","Skeleton3D",true,false)
@@ -126,6 +137,7 @@ func _process(delta: float) -> void:
 		_girar("Antebrazo"+sufijo,Vector3.RIGHT,.15*carrera*_marcha)
 		_girar("Falda"+sufijo,Vector3.RIGHT,-sin(fase)*.055*_marcha)
 		_pisada(sufijo,paso,carrera)
+	if oficio!=&"":_animar_oficio(delta)
 	_hasta_parpadeo -= delta
 	if _hasta_parpadeo<=0 and _parpadeo<0:_parpadeo = 0
 	if _parpadeo>=0:
@@ -135,6 +147,69 @@ func _process(delta: float) -> void:
 		if _parpadeo>=duracion_parpadeo:
 			_parpadeo = -1
 			_hasta_parpadeo = _azar.randf_range(intervalo_parpadeo.x,intervalo_parpadeo.y)
+
+func _animar_oficio(delta: float) -> void:
+	_peso_del_oficio=move_toward(_peso_del_oficio,1.0-_marcha,delta*4.5)
+	if _peso_del_oficio<.001:return
+	var desfase := float(absi(_azar.seed%997))/997.0
+	var fase := fposmod(_tiempo*.22+desfase,1.0)
+	var tarea := smoothstep(.06,.26,fase)*(1.0-smoothstep(.64,.89,fase))
+	var alternar := sin(_tiempo*3.2+desfase*TAU)*.5+.5
+	var dialogo := Interfaz.dialogo
+	var atiende := dialogo.abierto and dialogo._nombre.text==_nombre_de_charla
+	var gesto := tarea*_peso_del_oficio*(.68 if atiende else 1.0)
+	# Los vectores describen hombro, codo y apertura lateral, en radianes.
+	var derecha := Vector3.ZERO
+	var izquierda := Vector3.ZERO
+	var cabeza := Vector2.ZERO
+	match oficio:
+		&"pescador":
+			derecha=Vector3(.25,.24+alternar*.20,.04)
+			izquierda=Vector3(.30,.33+alternar*.16,-.10)
+			cabeza=Vector2(-.19,-.06)
+		&"redes":
+			derecha=Vector3(.36,.56-alternar*.26,.15)
+			izquierda=Vector3(.34,.30+alternar*.25,-.20)
+			cabeza=Vector2(-.21,.11*(alternar-.5))
+		&"barquero":
+			derecha=Vector3(.28+alternar*.19,.48,.24)
+			izquierda=Vector3(.51-alternar*.18,.33,-.18)
+			cabeza=Vector2(-.07,.33)
+		&"mercader":
+			derecha=Vector3(.38,.61,.09)
+			izquierda=Vector3(.30,.41+alternar*.20,-.08)
+			cabeza=Vector2(-.22,-.10)
+		&"instructor":
+			derecha=Vector3(.43,.42,.13)
+			izquierda=Vector3(.19,.38,-.14)
+			cabeza=Vector2(.025,-.18)
+		&"tabernera":
+			derecha=Vector3(.27,.36+alternar*.23,.08)
+			izquierda=Vector3(.36,.55,-.09)
+			cabeza=Vector2(-.18,.06)
+		&"maestro_de_obras":
+			derecha=Vector3(.53,.29,.32)
+			izquierda=Vector3(.31,.55,-.18)
+			cabeza=Vector2(-.12,.34*(alternar-.5))
+		&"lider":
+			derecha=Vector3(.40,.48,.18)
+			cabeza=Vector2(.06,-.16)
+		&"guardia":
+			cabeza=Vector2(.035,(alternar-.5)*.65)
+		&"vecino":
+			derecha=Vector3(.14,.35,.08) if atiende else Vector3.ZERO
+			cabeza=Vector2(-.06,.34*(alternar-.5))
+	_girar("Torax",Vector3.RIGHT,cabeza.x*.25*gesto)
+	_girar("Cabeza",Vector3.RIGHT,cabeza.x*gesto*(.25 if atiende else 1.0))
+	_girar("Cabeza",Vector3.UP,cabeza.y*gesto)
+	_gesto_del_brazo("Derecho",derecha*gesto)
+	_gesto_del_brazo("Izquierdo",izquierda*gesto)
+
+func _gesto_del_brazo(lado: String,pose: Vector3) -> void:
+	if pose.is_zero_approx():return
+	_girar("Brazo"+lado,Vector3.RIGHT,pose.x)
+	_girar("Brazo"+lado,Vector3.BACK,pose.z)
+	_girar("Antebrazo"+lado,Vector3.RIGHT,pose.y)
 
 func _neutra() -> void:
 	for i: int in _reposos:
@@ -147,6 +222,7 @@ func restaurar_pose() -> void:
 	_rapidez = 0
 	_rapidez_objetivo = 0
 	_marcha = 0
+	_peso_del_oficio = 0.0
 	_parpadeo = -1
 	if esqueleto!=null:_neutra()
 

@@ -83,6 +83,7 @@ func preparar() -> void:
 	_ambientar()
 	_modulos_de_oficio()
 	_trasladar_recinto()
+	_animar_oficios(intriga,taberna)
 	PERFIL.registrar(self,contiene,ambiente,320)
 	var casas: Array[Dictionary] = []
 	for solar: Node3D in get_parent().get_node("Elementos").get_children():
@@ -100,6 +101,22 @@ func preparar() -> void:
 	salida.name="SenderoDeSalidaAPraderas"
 	add_child(salida)
 	preparada = true
+
+func _animar_oficios(intriga: Node3D,taberna: Node3D) -> void:
+	var mundo := get_parent()
+	for fila: Array in [
+		["HabitanteDeAlbor",&"vecino"],["Barquero",&"barquero"],
+		["Pescadora",&"redes"],["InstructorAlbor",&"instructor"],["MercaderAlbor",&"mercader"],
+	]:
+		var actor := mundo.get_node(fila[0]) as Node3D
+		FiguraHabitante.asignar_oficio(actor,fila[1],actor.get("nombre"))
+	var lider: Node3D=intriga._lider
+	FiguraHabitante.asignar_oficio(lider,&"lider",lider.nombre)
+	var vecino: Node3D=intriga.get_node("HabitanteDesconfiado")
+	FiguraHabitante.asignar_oficio(vecino,&"vecino",vecino.nombre)
+	for testigo: Node3D in intriga._bloqueadores:
+		FiguraHabitante.asignar_oficio(testigo,&"vecino",testigo.get("nombre"))
+	FiguraHabitante.asignar_oficio(taberna,&"tabernera",taberna.nombre)
 
 func _acabados(nodo: Node) -> void:
 	if nodo is MeshInstance3D and nodo.material_override is ShaderMaterial:

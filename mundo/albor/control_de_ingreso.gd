@@ -31,6 +31,7 @@ func _preparar() -> void:
 		guardia.nombre="Guardia de Puerto Albor"
 		guardia.modelo_visual=figura_guardia
 		add_child(guardia)
+		FiguraHabitante.asignar_oficio(guardia,&"guardia",guardia.nombre)
 		var sitio: Vector3=entrada.global_position+Vector3(-3,0,1.5)
 		sitio.y=mundo.get_node("Terreno").altura_en(sitio.x,sitio.z)+.05
 		guardia.global_position=sitio
