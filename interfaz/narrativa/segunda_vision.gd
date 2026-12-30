@@ -61,9 +61,15 @@ func _avanzar() -> void:
 
 func _confirmar() -> void:
 	if not confirmar_cierre.is_valid() or not confirmar_cierre.call():
-		fase="error";tiempo=0;pagina.avanzar.disabled=true
-		pagina.mostrar_error("Volvé a pulsar para reintentar el guardado.");return
+		reintentar_cierre(confirmar_cierre)
+		return
 	_terminada=true;pagina.avanzar.disabled=true;terminada.emit(true)
+
+func reintentar_cierre(confirmacion: Callable) -> void:
+	confirmar_cierre=confirmacion
+	_terminada=false;fase="error";tiempo=0;pagina.avanzar.disabled=true
+	show()
+	pagina.mostrar_error("Volvé a pulsar para reintentar el guardado.")
 
 func _unhandled_input(evento: InputEvent) -> void:
 	if evento.is_action_pressed(&"ui_cancel") and not evento.is_echo() and not _terminada:

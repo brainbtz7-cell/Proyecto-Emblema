@@ -15,6 +15,7 @@ var _recuperacion_intentada:=false
 var _capa: CanvasLayer
 var _negro: ColorRect
 var _lector_salvacion: Control
+var _plano_salvacion: Node3D
 var _raton_previo := Input.MOUSE_MODE_CAPTURED
 var _transicion: Tween
 func _ready() -> void:
@@ -208,10 +209,46 @@ func _salvar() -> void:
 	_lector_salvacion.archivo_paginas="res://mundo/kharzun/cueva/salvacion.json"
 	_lector_salvacion.permitir_cancelar=false
 	_lector_salvacion.silencio_inicial=.35
-	_lector_salvacion.confirmar_cierre=confirmar_despertar
-	_lector_salvacion.terminada.connect(_mostrar_posada)
+	_lector_salvacion.confirmar_cierre=func() -> bool:return true
+	_lector_salvacion.terminada.connect(_al_cerrar_vinetas_de_salvacion)
 	_capa.add_child(_lector_salvacion)
 	_lector_salvacion.pagina.datos.paneles.back().duracion_aparicion=ajustes.tiempo_resplandor
+
+func _al_cerrar_vinetas_de_salvacion(completa: bool) -> void:
+	if not completa:return
+	_lector_salvacion.hide()
+	if ciudad.estado.origen.paso=="posada":
+		_mostrar_posada()
+		return
+	var modelo: FiguraPortavoz=ciudad.jugador.modelo as FiguraPortavoz
+	if modelo==null:
+		_finalizar_salvacion()
+		return
+	_plano_salvacion=preload("res://mundo/kharzun/cueva/plano_salvacion.gd").new()
+	_plano_salvacion.name="PlanoSalvacion"
+	recinto.add_child(_plano_salvacion)
+	var centro: Vector3=recinto.to_global(ajustes.centro_combate)+Vector3.UP*2.1
+	_plano_salvacion.preparar(modelo,centro,recinto.get_meta("ambiente",null) as Environment)
+	var duracion: float=ajustes.tiempo_plano_salvacion
+	var fundido: float=minf(.52,duracion*.22)
+	_transicion=create_tween().set_parallel()
+	_transicion.tween_method(_plano_salvacion.progresar,0.0,1.0,duracion).set_trans(Tween.TRANS_SINE)
+	_transicion.tween_property(_negro,"color:a",0.0,fundido)
+	_transicion.tween_property(_negro,"color:a",1.0,fundido).from(0.0).set_delay(duracion-fundido)
+	await _transicion.finished
+	if not is_inside_tree():return
+	_quitar_plano_salvacion()
+	_finalizar_salvacion()
+
+func _finalizar_salvacion() -> void:
+	if confirmar_despertar():_mostrar_posada()
+	else:_lector_salvacion.reintentar_cierre(confirmar_despertar)
+
+func _quitar_plano_salvacion() -> void:
+	if not is_instance_valid(_plano_salvacion):return
+	_plano_salvacion.restaurar()
+	_plano_salvacion.queue_free()
+	_plano_salvacion=null
 
 func confirmar_despertar() -> bool:
 	if ciudad.estado.origen.paso!="salvacion":return false
@@ -219,15 +256,14 @@ func confirmar_despertar() -> bool:
 	ciudad.jugador.teletransportar(ajustes.despertar)
 	if ciudad.confirmar_accion("salvacion_marca"):return true
 	ciudad.jugador.teletransportar(anterior);return false
-func _mostrar_posada(completa: bool) -> void:
-	if not completa:return
-	_lector_salvacion.hide()
+func _mostrar_posada() -> void:
 	_transicion=create_tween();_transicion.tween_property(_negro,"color:a",0.0,ajustes.tiempo_fundido)
 	await _transicion.finished
 	if is_inside_tree():
 		_limpiar();Interfaz.mostrar_aviso_contextual("Posada de Kharzun","Has despertado. La cueva quedó atrás.")
 func _limpiar() -> void:
 	if _transicion!=null:_transicion.kill();_transicion=null
+	_quitar_plano_salvacion()
 	if is_instance_valid(_capa):_capa.queue_free()
 	if is_instance_valid(_lector_salvacion):Input.mouse_mode=_raton_previo
 	_lector_salvacion=null;_capa=null;_negro=null;ocupado=false

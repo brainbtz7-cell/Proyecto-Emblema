@@ -16,7 +16,7 @@ func leer_salvacion(cueva: Node) -> void:
 	lector.avanzar_tiempo(.5)
 	for i in lector.pagina.datos.paneles.size():lector._avanzar()
 	lector.avanzar_tiempo(lector.duracion_cierre)
-	await create_timer(.12).timeout
+	await create_timer(.31).timeout
 func correr() -> void:
 	var guardado:=root.get_node("Guardado");guardado.automatico=false;guardado.ruta="user://cueva.json";guardado.reiniciar_progreso();guardado.nombre_protagonista="Ensayo cueva";guardado.primera_vision_completada=true;Sonido.silencio=true
 	var ui:=root.get_node("Interfaz");ui.establecer_en_menu_principal(false)
@@ -60,7 +60,7 @@ func correr() -> void:
 	verificar(ciudad.estado.origen.paso=="cueva" and not ciudad.combatiendo,"cancelación externa no simula tres rondas ni salva al personaje")
 	verificar(cueva.abrir_encuentro(ciudad.jugador),"encuentro interrumpido puede reanudarse sin premios")
 	verificar(ui.combate.motor.has_method("resumen_narrativo") and not ui.combate._usando_legado and not ui.combate._permite_retirada,"motor compartido, perfil de tres rondas y sin retirada")
-	cueva.ajustes.tiempo_resplandor=.02;cueva.ajustes.tiempo_fundido=.02;ui.combate.pausa_de_resultado=.01;ui.combate.pausa_de_victoria=.01
+	cueva.ajustes.tiempo_resplandor=.02;cueva.ajustes.tiempo_plano_salvacion=.20;cueva.ajustes.tiempo_fundido=.02;ui.combate.pausa_de_resultado=.01;ui.combate.pausa_de_victoria=.01
 	var antes_encargos: Dictionary=root.get_node("Encargos").a_diccionario().duplicate(true)
 	# Acciones del motor real; la interfaz conserva su respuesta automática y su cierre.
 	for i in 700:

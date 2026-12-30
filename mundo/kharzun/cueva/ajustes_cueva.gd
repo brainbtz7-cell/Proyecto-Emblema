@@ -28,6 +28,8 @@ extends Resource
 @export_range(-45,-15,1) var inclinacion_camara := -28.0
 ## Aparición del cuadro en el que la Marca se enciende.
 @export_range(.2,4,.1) var tiempo_resplandor := 1.8
+## Duración del plano 3D después del cómic, en segundos.
+@export_range(1.0,6.0,.1) var tiempo_plano_salvacion := 3.0
 @export_range(.2,3,.1) var tiempo_fundido := 1.0
 @export var color_agua := Color("46392a")
 @export var tono_de_la_roca := Color("b8afa3")

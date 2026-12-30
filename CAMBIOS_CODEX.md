@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**El Portavoz suspendido dentro de la cueva.** Tras las viñetas, se usa una copia del modelo y la armadura de la partida. El Portavoz queda boca arriba en la postura de la ilustración y se eleva antes del fundido a la posada. El guardado se confirma después del plano y permite reintentar si falla.
+
 **Revisión visual del remate de El Marcado.** En la copia aislada se acerca a distancia de espada, cambia el encuadre y se alumbra a los dos combatientes sin modificar la ambientación del recinto. El contacto aparece antes del corte a las viñetas. Comprobados el avance manual y la ampliación de la imagen de la salvación antes de volver a la posada.
 
 **Último golpe de El Marcado y salvación en viñetas.** En la copia aislada, la espada cierra el duelo tras las tres rondas. El impacto da paso a una secuencia manual. La Voz repite su promesa y el cuadro final emplea la ilustración aprobada del sueño. Guardar al despertar lleva a la posada y mantiene el progreso anterior.

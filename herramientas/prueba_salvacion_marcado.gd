@@ -23,7 +23,7 @@ func correr() -> void:
 	var escena: PackedScene=load("res://herramientas/dobles/kharzun_cueva_acotado.tscn")
 	verificar(escena!=null,"controlador y recinto compilados en alojamiento ligero")
 	if escena==null:print("SALVACION_FINAL controles=",controles," fallos=1");quit(1);return
-	ciudad=escena.instantiate();root.add_child(ciudad);current_scene=ciudad;await cuadros()
+	ciudad=escena.instantiate();ciudad.usar_modelo_real=true;root.add_child(ciudad);current_scene=ciudad;await cuadros()
 	var cueva: Node=ciudad.cueva
 	verificar(not cueva.acceso._zona.disponible and not cueva.rival.visible,"acceso y encuentro cerrados antes de la misión")
 	verificar(not ciudad.en_camara_seca(Vector3(0,-130,0)) and ciudad.en_camara_seca(Vector3(0,-100,0)),"cueva inundada no se confunde con forja seca")
@@ -70,7 +70,7 @@ func correr() -> void:
 	verificar(ciudad.estado.origen.paso=="cueva" and not ciudad.combatiendo,"cancelación externa no simula tres rondas ni salva al personaje")
 	verificar(cueva.abrir_encuentro(ciudad.jugador),"encuentro interrumpido puede reanudarse sin premios")
 	verificar(ui.combate.motor.has_method("resumen_narrativo") and not ui.combate._usando_legado and not ui.combate._permite_retirada,"motor compartido, perfil de tres rondas y sin retirada")
-	cueva.ajustes.tiempo_resplandor=.02;cueva.ajustes.tiempo_fundido=.02;ui.combate.pausa_de_resultado=.01;ui.combate.pausa_de_victoria=.01
+	cueva.ajustes.tiempo_resplandor=.02;cueva.ajustes.tiempo_plano_salvacion=.21;cueva.ajustes.tiempo_fundido=.02;ui.combate.pausa_de_resultado=.01;ui.combate.pausa_de_victoria=.01
 	var antes_encargos: Dictionary=root.get_node("Encargos").a_diccionario().duplicate(true)
 	# Acciones del motor real; la interfaz conserva su respuesta automática y su cierre.
 	for i in 700:
@@ -93,6 +93,15 @@ func correr() -> void:
 	var ruta_valida: String=guardado.ruta
 	guardado.ruta="user://ausente/cueva.json"
 	lector.avanzar_tiempo(lector.duracion_cierre)
+	var plano_salvacion: Node3D=cueva._plano_salvacion
+	verificar(is_instance_valid(plano_salvacion) and plano_salvacion.camara.current and ciudad.estado.origen.paso=="salvacion","tras el cómic hay un plano 3D real antes de guardar la posada")
+	if is_instance_valid(plano_salvacion):
+		var pecho_arriba: float=(-plano_salvacion.figura.global_basis.z).dot(Vector3.UP)
+		var pelvis: Vector3=plano_salvacion.posicion_hueso("Pelvis")
+		var manos_caidas: bool=plano_salvacion.posicion_hueso("ManoDerecho").y<plano_salvacion.posicion_hueso("BrazoDerecho").y-.2 and plano_salvacion.posicion_hueso("ManoIzquierdo").y<plano_salvacion.posicion_hueso("BrazoIzquierdo").y-.2
+		var piernas_caidas: bool=plano_salvacion.posicion_hueso("PieDerecho").y<pelvis.y-.2 and plano_salvacion.posicion_hueso("PieIzquierdo").y<pelvis.y-.2
+		verificar(pecho_arriba>.95 and manos_caidas and piernas_caidas and not ciudad.jugador.modelo.visible,"Portavoz suspendido boca arriba, con manos y pies relajados")
+	await create_timer(.28).timeout
 	verificar(lector.fase=="error" and ciudad.estado.origen.paso=="salvacion","fallar el guardado de la posada conserva la secuencia para reintentar")
 	guardado.ruta=ruta_valida
 	lector.avanzar_tiempo(.1)
@@ -117,8 +126,8 @@ func correr() -> void:
 	await cuadros(12)
 	verificar(is_instance_valid(cueva._lector_salvacion),"fase de salvación vuelve al cómic sin repetir el duelo")
 	if is_instance_valid(cueva._lector_salvacion):leer_salvacion(cueva._lector_salvacion)
-	await create_timer(.12).timeout
-	verificar(ciudad.estado.origen.paso=="posada","la salvación recuperada puede terminarse")
+	await create_timer(.30).timeout
+	verificar(ciudad.estado.origen.paso=="posada" and ciudad.jugador.modelo.visible and not is_instance_valid(cueva._plano_salvacion),"la salvación recuperada limpia el plano y devuelve al Portavoz")
 	cueva._limpiar();current_scene=null;ciudad.queue_free();await cuadros()
 	verificar(guardado.cargar() and guardado.escena_de_entrada()=="res://mundo/kharzun/kharzun.tscn","Continuar conserva el prólogo sin adelantar Salbruma")
 	change_scene_to_packed(escena);await scene_changed;ciudad=current_scene;await cuadros()
