@@ -24,10 +24,19 @@ float contorno(vec2 p) {
 	return min(min(palma, dedo_central), min(dedo_exterior, dedo_interior));
 }
 
+float almohadillas(vec2 p) {
+	float palma = ovalo(p, vec2(0.0, -0.145), vec2(0.22, 0.18), 0.0);
+	float dedo_izquierdo = ovalo(p, vec2(-0.26, 0.09), vec2(0.088, 0.125), 0.27);
+	float dedo_derecho = ovalo(p, vec2(0.26, 0.09), vec2(0.088, 0.125), -0.27);
+	float centro_izquierdo = ovalo(p, vec2(-0.093, 0.22), vec2(0.080, 0.13), 0.10);
+	float centro_derecho = ovalo(p, vec2(0.093, 0.23), vec2(0.080, 0.13), -0.10);
+	return min(min(min(palma, dedo_izquierdo), dedo_derecho), min(centro_izquierdo, centro_derecho));
+}
+
 void fragment() {
 	vec2 p = vec2(UV.x - 0.5, 0.5 - UV.y);
 	p.x *= mix(1.0, -1.0, marca.z);
-	float d = contorno(p);
+	float d = marca.w > 1.5 ? almohadillas(p) : contorno(p);
 	float borde = max(fwidth(d), 0.009);
 	float hueco = 1.0 - smoothstep(-borde, borde, d);
 	float reborde = 1.0 - smoothstep(0.0, 0.035, abs(d - 0.012));
@@ -37,5 +46,5 @@ void fragment() {
 	vec3 relieve = mix(vec3(0.30, 0.209, 0.121), vec3(0.51, 0.406, 0.245), marca.y);
 	ALBEDO = mix(relieve, sombra, hueco);
 	ROUGHNESS = 0.96;
-	ALPHA = (hueco * 0.34 + (1.0 - hueco) * reborde * 0.21) * desvanecer * marca.w;
+	ALPHA = (hueco * 0.34 + (1.0 - hueco) * reborde * 0.21) * desvanecer * min(marca.w, 1.0);
 }

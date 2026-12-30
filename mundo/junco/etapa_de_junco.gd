@@ -152,10 +152,7 @@ func _ambientar() -> void:
 		var h := terreno.altura_en(global_position.x+p.x,global_position.z+p.y)
 		var escala := _azar.randf_range(.55,1.3)
 		var giro := _azar.randf()*TAU
-		# La franja del muelle empieza antes de la unión entre Plaza y Muelle.
-		if h>=.4 and global_position.x+p.x>=63.0:continue
-		if p.y>=15.5 and h>=.4:continue
-		prop("Juncal" if h<.4 else "Matorral",Vector3(p.x,h,p.y),"Vegetacion",escala,giro)
+		if h<.4:prop("Juncal",Vector3(p.x,h,p.y),"Vegetacion",escala,giro)
 	for p: Vector2 in [Vector2(-26,-18),Vector2(-7,-22),Vector2(10,-22),Vector2(27,-17),Vector2(-27,20),Vector2(20,21)]:
 		if indice==2 and p.x>18:continue
 		prop("ArbolCostero",Vector3(p.x,terreno.altura_en(global_position.x+p.x,global_position.z+p.y),p.y),"Vegetacion",_azar.randf_range(1.3,1.7),_azar.randf()*TAU)

@@ -21,6 +21,7 @@ var _rotulo: Label3D
 var recorrido: Array[Vector3] = []
 var ultima_posicion := Vector3.ZERO
 var nadando := false
+var reencuentros := 0
 var _atasco := 0.0
 var _colocacion_pendiente := true
 var _siguiendo := false
@@ -57,6 +58,7 @@ func actualizar_nombre(nombre_elegido: String) -> void:
 
 
 func reunirse() -> void:
+	reencuentros += 1
 	global_position = jugador.global_position
 	var agua: float = jugador._superficie_agua()
 	if jugador.nadando and is_finite(agua) and global_position.y<agua+.15:global_position.y = agua
