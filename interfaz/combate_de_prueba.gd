@@ -922,6 +922,20 @@ func _programar_retorno() -> void:
 		if _legado.visible and _legado._victoria:
 			_legado._cerrar()
 	elif motor != null and (motor.fase == MotorDeCombate.Fase.VICTORIA or (motor.fase==MotorDeCombate.Fase.DERROTA and _premio.get("retorno_automatico_derrota",false))):
+		if motor.has_method("golpe_final_narrativo"):
+			_ocupado=true
+			_titulo.text="Último golpe"
+			var preparar: Callable=_premio.get("preparar_remate",Callable())
+			if preparar.is_valid():await preparar.call(arena)
+			if encuentro!=_encuentro or not visible or _cerrando:return
+			var golpe_final: Callable=_premio.get("al_impactar_remate",Callable())
+			var contacto:=func() -> void:
+				motor.call("golpe_final_narrativo")
+				_mostrar_pv(0,motor.rival.pv,true)
+				if golpe_final.is_valid():golpe_final.call()
+			await _gestos.golpear(arena.modelo_rival,arena.modelo_propio,motor.jugador.pv,false,contacto,1.25)
+			if encuentro!=_encuentro or not visible or _cerrando:return
+			_ocupado=false
 		_cerrar()
 
 func _abrir_ficha(propia: bool) -> void:

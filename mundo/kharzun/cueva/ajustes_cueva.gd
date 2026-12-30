@@ -26,14 +26,15 @@ extends Resource
 @export_range(7,14,.5) var altura_techo := 10.0
 @export_range(4,8,.1) var distancia_camara := 6.0
 @export_range(-45,-15,1) var inclinacion_camara := -28.0
+## Aparición del cuadro en el que la Marca se enciende.
 @export_range(.2,4,.1) var tiempo_resplandor := 1.8
+## Duración del plano 3D después del cómic, en segundos.
+@export_range(1.0,6.0,.1) var tiempo_plano_salvacion := 3.0
 @export_range(.2,3,.1) var tiempo_fundido := 1.0
 @export var color_agua := Color("46392a")
 @export var tono_de_la_roca := Color("b8afa3")
 @export var tono_de_la_entrada := Color("c6b9a9")
 @export_range(0.0,1.0,.01) var luz_ambiente := .17
-## Sin símbolo nuevo: luminosidad provisional hasta adaptar la Marca aprobada.
-@export var color_resplandor := Color("f0d6a2")
 @export var modelo_marcado: PackedScene
 @export var ficha: FichaRival = preload("res://mundo/kharzun/cueva/marcado_prueba.tres")
 ## Frase del Maestro, sin revelar su identidad ancestral ni el acuerdo con Antico.

@@ -1,5 +1,7 @@
 # Cueva y primer encuentro con El Marcado · V1 aislada
 
+**El Marcado y la salvación en el juego principal.** Tras el remate de espada y las tres viñetas, el Portavoz queda suspendido en 3D en la cueva. La Marca encendida irradia un halo dorado durante el ascenso y luego el juego guarda el despertar en la posada. El acceso habitual y los perfiles se conservan.
+
 > Revisión gráfica posterior completada con autorización: [resultados y correcciones](CUEVA_REVISION_VISUAL.md), con [doce capturas finales](arte_fuente/cueva_revision_visual/index.html). Los 174 controles inferiores y su alcance sin ventanas corresponden a la construcción inicial.
 
 Construcción solicitada por el creador sobre el plano V1 aprobado. Solamente en `C:/Users/Emi/.codex/worktrees/ajustes-companeros/EmblemaGodot-Revision`, rama `codex/ajustes-companeros-20261217`. La carpeta habitual mantiene `a6a5373`, sin cambios a sus archivos, lanzador o perfiles. Sin publicación en GitHub, generaciones Meshy, créditos o cambios a Windows.

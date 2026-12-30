@@ -1,0 +1,148 @@
+{
+  "salvacion": {
+    "ancho": 1600,
+    "alto": 1400,
+    "paneles": [
+      {
+        "marco": [
+          0,
+          0,
+          800,
+          485
+        ],
+        "poligono": [
+          [
+            0,
+            0
+          ],
+          [
+            800,
+            0
+          ],
+          [
+            800,
+            485
+          ],
+          [
+            0,
+            485
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/presencia_ojos_rojos.png",
+        "foco": [
+          0.5,
+          0.5
+        ],
+        "luminosidad": 0.82,
+        "duracion_aparicion": 0.45
+      },
+      {
+        "marco": [
+          800,
+          0,
+          800,
+          485
+        ],
+        "poligono": [
+          [
+            800,
+            0
+          ],
+          [
+            1600,
+            0
+          ],
+          [
+            1600,
+            485
+          ],
+          [
+            800,
+            485
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/cueva_interior.png",
+        "foco": [
+          0.5,
+          0.5
+        ],
+        "luminosidad": 0.83
+      },
+      {
+        "marco": [
+          0,
+          485,
+          1600,
+          915
+        ],
+        "poligono": [
+          [
+            0,
+            485
+          ],
+          [
+            1600,
+            485
+          ],
+          [
+            1600,
+            1400
+          ],
+          [
+            0,
+            1400
+          ]
+        ],
+        "imagen": "res://interfaz/narrativa/arte_vinetas/salvacion_del_portavoz.png",
+        "foco": [
+          0.5,
+          0.5
+        ],
+        "luz_inicial": 0.32,
+        "conservar_altura": true
+      }
+    ],
+    "bordes": [
+      [
+        [
+          800,
+          0
+        ],
+        [
+          800,
+          485
+        ]
+      ],
+      [
+        [
+          0,
+          485
+        ],
+        [
+          1600,
+          485
+        ]
+      ]
+    ],
+    "dialogos": [
+      {
+        "panel": 1,
+        "rect": [
+          845,
+          300,
+          710,
+          160
+        ],
+        "habla": "Voz en la cueva",
+        "texto": "No temas. Yo estaré contigo.",
+        "entidad": "voz"
+      }
+    ],
+    "error": [
+      70,
+      1090,
+      1100,
+      250
+    ]
+  }
+}
