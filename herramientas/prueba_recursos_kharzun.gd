@@ -55,9 +55,9 @@ func probar() -> void:
 	verificar(principal.x > secundaria.x and principal.x > secundaria.z, "El tablero más amplio corresponde al Forjador")
 	var latigo := mesa.get_node("LatigoSobreLaMesa") as Node3D
 	var medida_latigo: Vector3 = latigo.get_meta("medidas")
-	verificar(absf(latigo.position.y - principal.y) < .01 and medida_latigo.y < medida_latigo.x*.25,
+	verificar(absf(latigo.position.y - float(mesa.get_meta("altura_tablero"))) < .01 and medida_latigo.y < medida_latigo.x*.25,
 		"El látigo está tendido sobre la mesa a la altura del tablero")
-	verificar(absf(yunque.position.y - principal.y) < .015, "Yunque apoyado sobre el tablero")
+	verificar(absf(yunque.position.y - float(mesa.get_meta("altura_tablero"))) < .015, "Yunque apoyado sobre el tablero")
 	verificar(ciudad.forjador.punto_de_trabajo.global_position.y > yunque.global_position.y, "Punto de trabajo sobre el yunque")
 	for punto: Vector3 in [Vector3(0,0,4.5),Vector3(0,0,2),Vector3(0,0,-.5),Vector3(-2.75,0,1.8),Vector3(2.3,0,-1.7)]:
 		verificar(libre(ciudad, forja.to_global(punto)), "Paso libre en la forja " + str(punto))

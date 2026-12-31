@@ -1,4 +1,11 @@
 extends FiguraKlaimyrArmado
+const POSTURA := preload("res://personajes/postura_erguida_kharzun.gd")
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if esqueleto != null and absf(_golpe)+_guardia+_impacto+_caida+_carga < .01:
+		POSTURA.aplicar(esqueleto,_huesos,_reposos,-global_basis.z,1.0-smoothstep(.05,.32,_rapidez))
+
 ## El tridente se monta en el hueso de equipo y el gesto existente resuelve ambas manos.
 
 func _ready() -> void:

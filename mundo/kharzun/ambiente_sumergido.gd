@@ -27,12 +27,19 @@ func _ready() -> void:
 
 func _crear_algas() -> void:
 	var azar:=RandomNumberGenerator.new();azar.seed=62212
-	for j in 32:
-		var lado: float=-1.0 if j%2 else 1.0
-		var raiz:=Vector3(-122+(j/2)*15.2,.10,lado*53)
-		if absf(raiz.z-acceso_cueva.z)<4.0 and absf(raiz.x-acceso_cueva.x)<ACCESO_CUEVA.SEMIANCHO+1.5:
-			continue
-		raices.append(raiz)
+	# Los claros entre matas dejan respirar las fachadas y el acceso.
+	var grupos: Array[Vector3] = [
+		Vector3(-119,-51,4), Vector3(-80,-51,3), Vector3(-48,-49,5),
+		Vector3(5,-51,3), Vector3(59,-50,4), Vector3(107,-51,3),
+		Vector3(-110,51,2), Vector3(-47,51,3), Vector3(81,49,4),
+	]
+	for grupo in grupos:
+		for i in int(grupo.z):
+			var raiz := Vector3(grupo.x+(i-(grupo.z-1.0)*.5)*1.65+azar.randf_range(-.38,.38),
+				.10,grupo.y+azar.randf_range(-1.35,1.35))
+			if absf(raiz.z-acceso_cueva.z)<6.0 and absf(raiz.x-acceso_cueva.x)<ACCESO_CUEVA.SEMIANCHO+1.5:
+				continue
+			raices.append(raiz)
 	var cantidad_periferica := raices.size()
 	# Bolsillos junto a bordes y fachadas; el eje de calles y las pruebas quedan libres.
 	for p: Vector2 in RAICES_JUNTO_A_EDIFICIOS:

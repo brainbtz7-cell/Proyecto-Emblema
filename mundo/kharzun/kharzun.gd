@@ -56,10 +56,11 @@ func _ready() -> void:
 	jugador.set_script(preload("res://mundo/kharzun/jugador_de_kharzun.gd"))
 	jugador.nivel_de_prueba=1
 	jugador.name="Jugador";jugador.position=ajustes.aparicion_habitacion;jugador.altura_minima=-150;jugador.puede_nadar=false;add_child(jugador)
-	var x_forjador := 2.06 if RECIBIDOS.disponible("mesa_forjador") else 2.43
-	forjador=_puesto("Forjador",Vector3(x_forjador,-100,-3.68),"Hablar con el forjador")
-	# La zona de conversación conserva su emplazamiento frente al banco.
-	forjador.zona.position=Vector3(.37,0,1.68);forjador.usado.connect(_hablar_forjador)
+	var mesa_recibida := RECIBIDOS.disponible("mesa_forjador")
+	var posicion_forjador := Vector3(.42,-100,-2.03) if mesa_recibida else Vector3(2.43,-100,-3.68)
+	forjador=_puesto("Forjador",posicion_forjador,"Hablar con el forjador")
+	forjador.zona.position=Vector3(.32,0,.65) if mesa_recibida else Vector3(.37,0,1.68)
+	forjador.usado.connect(_hablar_forjador)
 	var banco: Node3D=interior.get_node("BancoDeForja")
 	var yunque := interior.get_node_or_null("YunqueDeTrabajo") as Node3D
 	var contacto := banco.position + Vector3(1.69,.73,-.52)
@@ -82,6 +83,14 @@ func _ready() -> void:
 		duelos.append(puesto)
 		puesto.figura.set_meta("encuadre_combate",{"centro":Vector3(64,.05,18)})
 		if i==2:puesto.mirar_hacia(Vector3(46,0,18))
+	if RECIBIDOS.disponible("guardia"):
+		for lado: float in [-1.0,1.0]:
+			var posicion: Vector3 = piezas.coliseo.position+Vector3(-21.5,0,lado*4.35)
+			var centinela := _puesto("Guardia del coliseo",posicion,"")
+			centinela.name = "GuardiaDelColiseoNorte" if lado<0 else "GuardiaDelColiseoSur"
+			centinela.habilitar(false)
+			centinela.rotulo.text = ""
+			centinela.mirar_hacia(posicion+Vector3.LEFT)
 	_crear_viaje(Vector3(-45,0,39),Vector3(0,-99.95,-.5),"Entrar en la forja")
 	_crear_viaje(Vector3(0,-100,4.5),Vector3(-45,.05,42),"Salir a Kharzun")
 	_crear_viaje(Vector3(0,-50,4.5),ajustes.salida_habitacion,"Salir de la habitación")
@@ -131,7 +140,7 @@ func _puesto(titulo: String,p: Vector3,accion: String) -> Node3D:
 		"Veterano del coliseo":npc.modelo=modelo_veterano
 		"Vecino de la posada":npc.modelo=_figura_recibida("vecino", "res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
 		"Trabajador del taller":npc.modelo=_figura_recibida("ayudante", "res://personajes/modelos/klaimyr/masculino_principal.tscn")
-		"Guardia del distrito":npc.modelo=_figura_recibida("guardia", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn")
+		"Guardia del distrito","Guardia del coliseo":npc.modelo=_figura_recibida("guardia", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_robusto_espada.tscn")
 		"Primer aspirante":npc.modelo=_figura_recibida("aspirante_1", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_ocre_espada.tscn")
 		"Segundo aspirante":npc.modelo=_figura_recibida("aspirante_2", "res://personajes/modelos/klaimyr/variantes_jugables/bandido_naranja_tridente.tscn")
 		"Posadera":npc.modelo=_figura_recibida("posadera", "res://personajes/modelos/klaimyr/masculino_alternativo.tscn")
@@ -336,7 +345,7 @@ func datos_minimapa() -> Dictionary:
 	var p: Vector3=jugador.global_position
 	if en_cueva(p):return cueva.recinto.datos_minimapa(p,jugador.modelo.global_rotation.y,estado.origen.paso)
 	var habitacion_actual:=en_habitacion(p);var forja_actual:=en_camara_seca(p)
-	var objetivo:=preload("res://mundo/kharzun/guia_del_origen.gd").destino(estado,p,habitacion_actual,forja_actual,ajustes_antico.posicion,ajustes_cueva.acceso_ciudad)
+	var objetivo:=preload("res://mundo/kharzun/guia_del_origen.gd").destino(estado,p,habitacion_actual,forja_actual,ajustes_antico.posicion,ajustes_cueva.acceso_ciudad,forjador.zona.global_position)
 	if is_instance_valid(vida_del_distrito):
 		var cotidiano: Dictionary=vida_del_distrito.destino()
 		if not cotidiano.is_empty():objetivo=cotidiano

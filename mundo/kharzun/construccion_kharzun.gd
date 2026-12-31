@@ -46,7 +46,7 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 		Vector4(5,35,2.5,9),Vector4(36,31,2.5,13),Vector4(42,18,6,2.5)]))
 	var superficie_urbana: Material = m.piedra if tierra==null else RECIBIDOS.lecho_de_ciudad(tierra,tramos,a.color_arena)
 	bloque(suelo,"PlataformaContinua",Vector3(0,-.2,0),Vector3(a.recinto.size.x,.4,a.recinto.size.y),superficie_urbana)
-	bloque(ciudad,"LechoRocoso",Vector3(0,-3,0),Vector3(340,4,190),m.oscura,false)
+	_lecho_exterior(ciudad,RECIBIDOS.suelo("suelo_ciudad",m.arcilla))
 	if tierra==null:
 		var calles:=TALLER.new()
 		for tramo in tramos:
@@ -99,7 +99,8 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 		else:
 			bloque(ciudad,"Muralla",Vector3(0,1.2,lado*55),Vector3(260,2.4,1),m.piedra)
 		var limite:=bloque(ciudad,"LimiteTecnico",Vector3(0,5,lado*55.4),Vector3(260,10,.35),m.oscura);limite.visible=false
-		bloque(ciudad,"Muralla",Vector3(lado*129,1.2,0),Vector3(1,2.4,112),m.piedra)
+		bloque(ciudad,"Muralla",Vector3(lado*129,1.2,17),Vector3(1,2.4,78),m.piedra)
+		bloque(ciudad,"FlancoNorte",Vector3(lado*129,3.5,-38.5),Vector3(1.45,7,35),m.piedra)
 		limite=bloque(ciudad,"LimiteTecnico",Vector3(lado*129.4,5,0),Vector3(.35,10,112),m.oscura);limite.visible=false
 
 	var interior:=Node3D.new();interior.name="CamaraSeca";interior.position=Vector3(0,-100,0);ciudad.add_child(interior)
@@ -121,12 +122,13 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 	var banco := RECIBIDOS.reemplazar("mesa_forjador", interior.get_node("BancoDeForja"), Vector3(4.0,1.30,1.6))
 	if banco.has_meta("medidas"):
 		banco.position.x = .63
-		var medidas: Vector3 = banco.get_meta("medidas")
-		RECIBIDOS.colocar("latigo", banco, "LatigoSobreLaMesa", Vector3(-medidas.x*.25,medidas.y,0), Vector3(1.4,.20,.58), PI*.18)
+		# El tablero está 17 cm debajo del extremo superior de las herramientas de la malla.
+		banco.set_meta("altura_tablero",1.131)
+		RECIBIDOS.colocar("latigo", banco, "LatigoSobreLaMesa", Vector3(.43,1.131,.19), Vector3(.91,.16,.43), PI*.10)
 	var original_yunque := interior.get_node("Yunque") as MeshInstance3D
 	if RECIBIDOS.disponible("yunque"):
-		var altura_banco := float(banco.get_meta("medidas", Vector3(4,1.3,1.6)).y)
-		var yunque := RECIBIDOS.colocar("yunque", interior, "YunqueDeTrabajo", Vector3(1.26,altura_banco,-3.22), Vector3(.72,.38,.45), 0.0, true)
+		var altura_banco := float(banco.get_meta("altura_tablero",1.30))
+		var yunque := RECIBIDOS.colocar("yunque", interior, "YunqueDeTrabajo", banco.position+Vector3(-.59,altura_banco,.16), Vector3(.72,.38,.45), 0.0, true)
 		var superficie: Vector3 = yunque.get_meta("medidas")
 		yunque.set_meta("contacto", yunque.position + Vector3.UP * superficie.y)
 		original_yunque.free()
@@ -136,7 +138,30 @@ static func construir(ciudad: Node3D,ajustes_cueva: Resource=null) -> Dictionary
 	return {"materiales":m,"interior":interior,"coliseo":coliseo}
 
 static func _tramo_de_muralla(ciudad: Node3D,nombre: String,piedra: Material,desde: float,hasta: float) -> void:
-	bloque(ciudad,nombre,Vector3((desde+hasta)*.5,1.2,-55),Vector3(hasta-desde,2.4,1),piedra)
+	var centro := (desde+hasta)*.5
+	var ancho := hasta-desde
+	bloque(ciudad,nombre,Vector3(centro,3.8,-55),Vector3(ancho,7.6,1.6),piedra)
+	bloque(ciudad,"Coronamiento"+nombre,Vector3(centro,7.67,-55.1),Vector3(ancho,.22,1.9),piedra,false)
+
+static func _lecho_exterior(ciudad: Node3D,tierra: Material) -> void:
+	var malla := SurfaceTool.new()
+	malla.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for z in range(54,198,8):
+		for x in range(-192,192,8):
+			for punto: Vector2 in [Vector2(x,z),Vector2(x+8,z),Vector2(x,z+8),Vector2(x+8,z),Vector2(x+8,z+8),Vector2(x,z+8)]:
+				var distancia := maxf(0.0,punto.y-56)
+				var ondulacion := sin(punto.x*.048+punto.y*.041)*.62 + sin(punto.x*.082-punto.y*.031)*.28
+				var altura := -.36 + smoothstep(0,24,distancia)*ondulacion
+				malla.set_uv(punto*.16)
+				malla.add_vertex(Vector3(punto.x,altura,punto.y))
+	malla.index()
+	malla.generate_normals()
+	var lecho := MeshInstance3D.new()
+	lecho.name = "LechoRocoso"
+	lecho.mesh = malla.commit()
+	lecho.material_override = tierra
+	lecho.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ciudad.add_child(lecho)
 
 static func _puerta_interior(interior: Node3D,m: Dictionary) -> void:
 	for lado in [-1.0,1.0]:bloque(interior,"MarcoPuerta",Vector3(lado*1.8,2.2,5.65),Vector3(.35,4.4,.5),m.clara)

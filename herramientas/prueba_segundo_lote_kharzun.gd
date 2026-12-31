@@ -51,6 +51,8 @@ func correr() -> void:
 		"tres repisas recibidas, sobre la misma pared")
 	verificar(ciudad.get_node("FormacionesRecibidas").find_children("EstratoDistante*","Node3D",false,false).size()==4,
 		"tercera formación distribuida solo al fondo")
+
+	_revisar_guardia_y_perimetro()
 	await _martillo()
 	await _actores()
 	await _cofre()
@@ -58,6 +60,45 @@ func correr() -> void:
 	await process_frame
 	print("SEGUNDO_LOTE_KHARZUN_FINAL controles=",controles," fallos=",fallos)
 	quit(0 if fallos==0 else 1)
+
+func _revisar_guardia_y_perimetro() -> void:
+	var centinelas := ciudad.find_children("GuardiaDelColiseo*","Node3D",false,false)
+	verificar(centinelas.size()==2 and (centinelas[0].position.z-18)*(centinelas[1].position.z-18)<0,
+		"una guardia a cada lado del vano")
+	for puesto: Node3D in [ciudad.vida_del_distrito.guardia]+centinelas:
+		var figura: Node3D = puesto.figura
+		figura._process(0)
+		if not is_instance_valid(figura._lanza_de_guardia) or not is_instance_valid(figura._escudo_de_guardia):
+			verificar(false,"la guardia tiene su equipo")
+			continue
+		var hombro: Vector3 = figura._posicion_hueso("BrazoDerecho")
+		var codo: Vector3 = figura._posicion_hueso("AntebrazoDerecho")
+		var muneca: Vector3 = figura._posicion_hueso("ManoDerecho")
+		var flexion := rad_to_deg(codo.direction_to(hombro).angle_to(codo.direction_to(muneca)))
+		verificar(absf(flexion-90.0)<5.0 and figura._lanza_de_guardia.global_basis.y.normalized().dot(Vector3.UP)>.98,
+			"lanza vertical y codo flexionado a 90 grados")
+		verificar(_rodillas_rectas(figura),"guardia firme con piernas erguidas")
+	var yunque := ciudad.interior.get_node("YunqueDeTrabajo") as Node3D
+	var mesa := ciudad.interior.get_node("BancoDeForja") as Node3D
+	verificar(yunque.position.x<mesa.position.x and absf(yunque.position.y-1.131)<.013,
+		"el yunque apoya en la esquina libre del tablero")
+	verificar(ciudad.vida_del_distrito.banco.position.x<-4 and ciudad.vida_del_distrito.banco.has_node("MesaDelAyudante"),
+		"la mesa recibida ocupa el lugar junto al ayudante")
+	for pieza: Node3D in ciudad.get_node("FormacionesRecibidas").get_children():
+		if not str(pieza.name).begins_with("RocaDeLaCiudad"):
+			verificar(pieza.position.z>56,"formación de paisaje al lado opuesto de la cueva")
+	var flancos := ciudad.find_children("MurallaNorte*","MeshInstance3D",false,false)
+	verificar(flancos.size()>=2 and flancos[0].get_aabb().size.y>7.0,"lado de la cueva cubierto por muralla alta")
+
+func _rodillas_rectas(figura: Node3D) -> bool:
+	for lado: String in ["Derecho","Izquierdo"]:
+		var cadera: Vector3 = figura._posicion_hueso("Muslo"+lado)
+		var rodilla: Vector3 = figura._posicion_hueso("Pierna"+lado)
+		var pie: Vector3 = figura._posicion_hueso("Pie"+lado)
+		var grados := rad_to_deg(cadera.direction_to(rodilla).angle_to(rodilla.direction_to(pie)))
+		if grados>13.0:
+			return false
+	return true
 
 func _martillo() -> void:
 	var forjador: Node3D = ciudad.forjador
@@ -81,7 +122,7 @@ func _martillo() -> void:
 	for i in 125:
 		await physics_frame
 		var centro: Vector3 = figura._pose_de_la_mano_del_martillo() * figura._agarre_del_martillo
-		var mango := martillo.to_global(Vector3.UP * longitud*.26)
+		var mango := martillo.to_global(Vector3.UP * longitud*.21)
 		deslizamiento = maxf(deslizamiento, mango.distance_to(centro))
 		var cara := martillo.to_global(Vector3(.226,.865,0)*longitud)
 		mejor_contacto = minf(mejor_contacto, cara.distance_to(objetivo))
@@ -96,8 +137,8 @@ func _martillo() -> void:
 	verificar(minimo_borde >= -.012 and mano_libre > .09,"la cabeza no atraviesa el yunque ni toca la mano de apoyo")
 	forjador.zona.usar(ciudad.jugador)
 	await cuadros(33)
-	var tablero: Vector3 = mesa.get_meta("medidas")
-	verificar(apagado.visible and not martillo.visible and absf(apagado.position.y-tablero.y)<.13,
+	var tablero := float(mesa.get_meta("altura_tablero"))
+	verificar(apagado.visible and not martillo.visible and absf(apagado.position.y-tablero)<.13,
 		"al hablar apoya el martillo a la altura del tablero")
 	root.get_node("Interfaz").dialogo.cerrar()
 

@@ -29,13 +29,21 @@ static func instalar(boca: Node3D,ajustes: Resource) -> void:
 		acabado.aplicar(flanco)
 		var estribo := MONTAJE.instancia("pared_cueva",boca,Vector3(lado*12.2,-.54,-3.05),lado*19,Vector3(.86,.54,1.43))
 		acabado.aplicar(estribo)
-	var fondo := MONTAJE.instancia("pared_cueva",boca,Vector3(.3,-.38,-5.1),-18,Vector3(.89,1.02,1.5))
+	var fondo := MONTAJE.instancia("pared_cueva",boca,Vector3(.05,-.43,-5.32),-12,Vector3(1.21,1.13,1.72))
 	fondo.name = "FondoRocosoDeLaBoca"
 	ACABADO.new(Color("574e42")).aplicar(fondo)
+	for lado: float in [-1.0,1.0]:
+		var junta := MONTAJE.instancia("pared_cueva",boca,Vector3(lado*6.3,-.52,-4.75),lado*7,Vector3(.70,1.04,1.35))
+		junta.name = "JuntaDeRoca"
+		ACABADO.new(Color("574e42")).aplicar(junta)
+		_quitar_colision_de_fondo(junta)
+	_quitar_colision_de_fondo(fondo)
+	_asentar_umbral(boca,acabado.superficie(Color("bdb1a0"),.22))
+
+static func _quitar_colision_de_fondo(fondo: Node3D) -> void:
 	for cuerpo: StaticBody3D in fondo.find_children("*","StaticBody3D",true,false):
 		cuerpo.collision_layer = 0
 		cuerpo.collision_mask = 0
-	_asentar_umbral(boca,acabado.superficie(Color("bdb1a0"),.22))
 
 static func _asentar_umbral(boca: Node3D,material: Material) -> void:
 	# El piso existente soporta el recorrido. La roca del vano se prolonga hasta la calle.

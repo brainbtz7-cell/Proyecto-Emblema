@@ -59,7 +59,7 @@ static func espacio(ciudad: Node3D,m: Dictionary) -> void:
 	var rocas:=TALLER.new()
 	for i in 30:
 		var x: float=-126+(i/2)*17.5
-		var z: float=60.5 if i%2 else -60.5
+		var z := 63.0 + 6.0*sin(i*1.55)
 		var piedra:=SphereMesh.new();piedra.radius=1;piedra.height=2;piedra.radial_segments=9;piedra.rings=5
 		var escala:=Vector3(2.4+(i%3)*.7,2.0+(i%4)*.6,2.8)
 		rocas.agregar(piedra,Transform3D(Basis.from_euler(Vector3(.2,i*.7,.3)).scaled(escala),Vector3(x,.1,z)),m.oscura)
@@ -70,18 +70,17 @@ static func _formaciones_recibidas(ciudad: Node3D) -> bool:
 	var formas := Node3D.new()
 	formas.name = "FormacionesRecibidas"
 	ciudad.add_child(formas)
-	for i in 10:
-		var lado := -1.0 if i % 2 == 0 else 1.0
-		var x := -123.0 + (i / 2.0) * 25.0
-		if lado < 0 and absf(x-30.0) < 23.0:
-			continue
-		RECIBIDOS.colocar("roca_1", formas, "Afloramiento", Vector3(x,-.7,lado*62), Vector3(13,7,10), i*.82)
+	# Dos bordes erosionados dejan corredores hacia el fondo de la cuenca.
+	for lugar: Vector3 in [Vector3(-116,-.68,66),Vector3(-106,-.64,71),Vector3(-94,-.55,76),
+			Vector3(-35,-.6,74),Vector3(-24,-.6,68),Vector3(-15,-.5,70),
+			Vector3(51,-.58,70),Vector3(61,-.6,74),Vector3(102,-.6,68),Vector3(110,-.6,73)]:
+		RECIBIDOS.colocar("roca_1", formas, "Afloramiento", lugar, Vector3(14,6,12), lugar.x*.113)
 	for lugar: Vector3 in [Vector3(-112,-.15,48),Vector3(-91,-.15,-43),Vector3(9,-.15,49),Vector3(99,-.15,-42)]:
 		RECIBIDOS.colocar("roca_2", formas, "RocaDeLaCiudad", lugar, Vector3(3.5,1.35,2.6), lugar.x*.1, true)
-	for lugar: Vector3 in [Vector3(-92,-3,-84),Vector3(107,-3,-95),Vector3(-55,-3,88),Vector3(87,-3,88)]:
-		RECIBIDOS.colocar("roca_3", formas, "EstratoDistante", lugar, Vector3(45,20,28), lugar.x*.03)
-	for lugar: Vector3 in [Vector3(-142,-4,-78),Vector3(141,-5,-100),Vector3(149,-4,76)]:
-		RECIBIDOS.colocar("roca_4", formas, "MacizoDelHorizonte", lugar, Vector3(60,28,43), lugar.x*.02)
+	for lugar: Vector3 in [Vector3(-118,-2,85),Vector3(-86,-2,96),Vector3(28,-2,103),Vector3(58,-2,91)]:
+		RECIBIDOS.colocar("roca_3", formas, "EstratoDistante", lugar, Vector3(46,16,34), lugar.x*.022)
+	for lugar: Vector3 in [Vector3(-145,-3,104),Vector3(78,-3,116),Vector3(118,-3,110)]:
+		RECIBIDOS.colocar("roca_4", formas, "MacizoDelHorizonte", lugar, Vector3(65,25,48), lugar.x*.016)
 	return true
 
 static func reserva_de_camara(interior: Node3D,p: Vector3,t: Vector3) -> void:
@@ -93,9 +92,10 @@ static func taller(interior: Node3D,m: Dictionary) -> void:
 		for z in [-4.8,0.0,4.8]:
 			lote.bloque(Vector3(lado*6.65,3,z),Vector3(.6,6,.6),m.clara)
 			reserva_de_camara(interior,Vector3(lado*6.65,3,z),Vector3(.65,6,.65))
-		lote.bloque(Vector3(lado*4.8,.7,0),Vector3(1.2,1.4,2.5),m.oscura)
 		reserva_de_camara(interior,Vector3(lado*5.5,1.8,-2),Vector3(2.1,3.1,3.1))
-		reserva_de_camara(interior,Vector3(lado*4.8,.7,0),Vector3(1.25,1.4,2.55))
+		if lado > 0.0:
+			lote.bloque(Vector3(4.8,.7,0),Vector3(1.2,1.4,2.5),m.oscura)
+			reserva_de_camara(interior,Vector3(4.8,.7,0),Vector3(1.25,1.4,2.55))
 		if not RECIBIDOS.disponible("repisa"):
 			for y in [1.5,2.25,3.0]:lote.bloque(Vector3(lado*5.5,y,-2),Vector3(2,.13,3),m.piedra)
 	for z in [-4.8,0.0,4.8]:lote.bloque(Vector3(0,6.3,z),Vector3(13.5,.45,.6),m.piedra)

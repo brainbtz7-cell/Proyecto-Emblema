@@ -10,7 +10,10 @@ extends "res://personajes/figura_humanoide_meshy.gd"
 @export_range(.4,1.3,.01) var escala_arma_del_duelo := 1.0
 ## Centro de la palma en rigs cuya malla no tiene falanges articuladas.
 @export var agarre_sin_dedos := Vector3(-.027,.065,0)
+const POSTURA := preload("res://personajes/postura_erguida_kharzun.gd")
 const RECIBIDOS := preload("res://mundo/kharzun/recursos_recibidos.gd")
+var _lanza_de_guardia: Node3D
+var _escudo_de_guardia: Node3D
 var _martillo_del_oficio: Node3D
 var _martillo_en_reposo: Node3D
 var _longitud_martillo := .4
@@ -37,6 +40,10 @@ func _ready() -> void:
 	if es_marcado:
 		set_meta("marca_en_pecho_recibida",true)
 		activar_equipo_del_duelo()
+	if nombre_recibido=="Guardia del distrito":
+		_lanza_de_guardia = _equipo_de_guardia("lanza","ManoDerecho","LanzaDeGuardia")
+		_escudo_de_guardia = _equipo_de_guardia("escudo","AntebrazoIzquierdo","EscudoDeGuardia")
+		_posar_guardia()
 	if nombre_recibido=="Primer aspirante":
 		activar_equipo_del_duelo()
 	if animador!=null and not clip_conversacion.is_empty() and animador.has_animation(clip_conversacion):animador.get_animation(clip_conversacion).loop_mode=Animation.LOOP_LINEAR
@@ -83,7 +90,12 @@ func preparar_golpe(carga: float,contacto: float,regreso: float,_fuerza: float) 
 func _process(delta: float) -> void:
 	super._process(delta)
 	if esqueleto==null or not _puede_animarse() or not _animacion_en_alcance(delta):return
+	if _clip_accion.is_empty() and not _derrotado and _guardia<.001:
+		var peso := 1.0-smoothstep(.06,.33,maxf(_rapidez,_rapidez_objetivo))
+		POSTURA.aplicar(esqueleto,_huesos,_reposos,-global_basis.z,peso)
 	_animar_gestos_cotidianos(delta)
+	if is_instance_valid(_lanza_de_guardia):
+		_posar_guardia()
 	if absf(_retroceso)>.001:_girar("Torax",Vector3.RIGHT,_retroceso*.12)
 	if _guardia>.001:
 		_girar("BrazoDerecho",Vector3.RIGHT,-_guardia*.08)
@@ -101,7 +113,7 @@ func preparar_martillo_del_oficio(banco: Node3D) -> void:
 	if mini(_mano_del_martillo, mini(indice, medio)) < 0:
 		return
 	var centro_nudillos := (_reposos[indice].origin + _reposos[medio].origin) * .5
-	_agarre_del_martillo = (_reposos[_mano_del_martillo].affine_inverse() * centro_nudillos) * .72 - Vector3(.018,0,0)
+	_agarre_del_martillo = (_reposos[_mano_del_martillo].affine_inverse() * centro_nudillos) * .68 - Vector3(.039,0,0)
 	var mano := BoneAttachment3D.new()
 	mano.name = "AgarreDelMartillo"
 	mano.bone_name = "ManoDerecho"
@@ -115,7 +127,7 @@ func preparar_martillo_del_oficio(banco: Node3D) -> void:
 	_longitud_martillo = medidas.y
 	_martillo_del_oficio.hide()
 	var tablero: Vector3 = banco.get_meta("medidas", Vector3(4,1.3,1.6))
-	var sobre_tablero := Vector3(.04, tablero.y + medidas.x*.50 + .004, -tablero.z*.29)
+	var sobre_tablero := Vector3(.37, float(banco.get_meta("altura_tablero",tablero.y)) + medidas.x*.50 + .004, -tablero.z*.16)
 	_martillo_en_reposo = RECIBIDOS.colocar("martillo", banco, "MartilloApoyado", sobre_tablero, limite)
 	_martillo_en_reposo.rotation.z = -PI*.5
 
@@ -130,11 +142,12 @@ func _acomodar_martillo(pieza: Vector3) -> void:
 	var eje_mango := rumbo*cos(angulo) + Vector3.UP*sin(angulo)
 	var eje_cara := rumbo*sin(angulo) - Vector3.UP*cos(angulo)
 	var giro := Basis(eje_cara, eje_mango, eje_cara.cross(eje_mango))
-	var mango_local := Vector3.UP * (_longitud_martillo*.26)
+	var mango_local := Vector3.UP * (_longitud_martillo*.21)
 	var cara_local := Vector3(.226,.865,0) * _longitud_martillo
 	var cara_objetivo := pieza + Vector3.UP*(.006+.26*alzada)
 	var centro_objetivo := cara_objetivo - giro*(cara_local - mango_local)
-	for i in 3:
+	for i in 4:
+		_alinear_muneca_del_martillo(eje_mango)
 		var pose_actual := _pose_de_la_mano_del_martillo()
 		var correccion_de_mano := centro_objetivo - (pose_actual * _agarre_del_martillo)
 		if correccion_de_mano.length_squared() < .000004:
@@ -148,14 +161,31 @@ func _acomodar_martillo(pieza: Vector3) -> void:
 	var correccion := maxf(0.0, pieza.y + margen - (centro+borde).y)
 	if correccion > .001:
 		_alcanzar_con_mano("Derecho", mano.origin+Vector3.UP*correccion, 1.0, true)
+		_alinear_muneca_del_martillo(eje_mango)
 		centro = _pose_de_la_mano_del_martillo() * _agarre_del_martillo
-	_martillo_del_oficio.global_transform = Transform3D(giro, centro - giro*mango_local)
+	_martillo_del_oficio.transform = _pose_de_la_mano_del_martillo().affine_inverse()*Transform3D(giro, centro-giro*mango_local)
 	_cerrar_mano_del_martillo()
+
+func _alinear_muneca_del_martillo(eje_mango: Vector3) -> void:
+	var pose := _pose_de_la_mano_del_martillo()
+	var antebrazo := (_posicion_hueso("ManoDerecho")-_posicion_hueso("AntebrazoDerecho")).normalized()
+	var dedos := pose.basis.y.normalized()
+	var objetivo := antebrazo.slide(eje_mango).normalized()
+	if objetivo.is_zero_approx() or dedos.dot(objetivo)<.05:
+		return
+	var giro := Quaternion(dedos,objetivo)
+	var peso := minf(.56,.28/maxf(.01,giro.get_angle()))*_peso_trabajo
+	_orientar_muneca(_mano_del_martillo,Basis(Quaternion.IDENTITY.slerp(giro,peso))*pose.basis)
+
+func _orientar_muneca(hueso: int,orientacion: Basis) -> void:
+	var padre := esqueleto.get_bone_parent(hueso)
+	var base := esqueleto.global_basis*esqueleto.get_bone_global_pose(padre).basis
+	esqueleto.set_bone_pose_rotation(hueso,(base.inverse()*orientacion).orthonormalized().get_rotation_quaternion())
 
 func _cerrar_mano_del_martillo() -> void:
 	# Cada falange se flexiona hacia su sección del mango. El pulgar cierra desde el otro lado.
 	var eje := _martillo_del_oficio.global_basis.y.normalized()
-	var centro := _martillo_del_oficio.to_global(Vector3.UP*_longitud_martillo*.26)
+	var centro := _martillo_del_oficio.to_global(Vector3.UP*_longitud_martillo*.21)
 	var radio := _longitud_martillo*.061
 	for dedo: String in ["Indice", "Medio", "Anular", "Menique", "Pulgar"]:
 		for falange in [1,2,3]:
@@ -207,7 +237,7 @@ func _animar_gestos_cotidianos(delta: float) -> void:
 		var sobre_mesa := Vector3.UP*(.045+.018*vaiven)
 		if is_instance_valid(_martillo_del_oficio) and _martillo_del_oficio.visible:
 			_acomodar_martillo(pieza)
-			_alcanzar_con_mano("Izquierdo",pieza-lateral*.18+Vector3.UP*.07,_peso_trabajo*.96)
+			_sostener_pieza(pieza-lateral*.18)
 		else:
 			_alcanzar_con_mano("Derecho",pieza+lateral*(.12+.032*vaiven)+sobre_mesa,_peso_trabajo)
 			_alcanzar_con_mano("Izquierdo",pieza-lateral*.13+Vector3.UP*.08,_peso_trabajo*.96)
@@ -226,6 +256,69 @@ func _animar_gestos_cotidianos(delta: float) -> void:
 	var objetivo := hombro+global_basis.orthonormalized()*rumbo*.62-Vector3.UP*.14
 	_alcanzar_con_mano(lado,objetivo,fuerza*.94)
 	_girar("Cabeza",Vector3.UP,clampf(atan2(-rumbo.x,-rumbo.z),-.25,.25)*fuerza)
+
+func _sostener_pieza(apoyo: Vector3) -> void:
+	var mano: int = _huesos["ManoIzquierdo"]
+	_alcanzar_con_mano("Izquierdo",apoyo+Vector3.UP*.065,_peso_trabajo*.96,true)
+	var pose := esqueleto.global_transform*esqueleto.get_bone_global_pose(mano)
+	var dedos := pose.basis.y.normalized()
+	var direccion := (apoyo-pose.origin).normalized()
+	var giro := Quaternion(dedos,direccion)
+	var peso := minf(.62,.32/maxf(.01,giro.get_angle()))*_peso_trabajo
+	_orientar_muneca(mano,Basis(Quaternion.IDENTITY.slerp(giro,peso))*pose.basis)
+	for dedo: String in ["Indice","Medio","Anular","Menique","Pulgar"]:
+		for tramo in [1,2]:
+			var id := esqueleto.find_bone(dedo+str(tramo)+"Izquierdo")
+			if id < 0:
+				continue
+			var falange := esqueleto.global_transform*esqueleto.get_bone_global_pose(id)
+			var eje := falange.basis.y.normalized()
+			var hacia := (apoyo-falange.origin).normalized()
+			var curva := Quaternion(eje,hacia)
+			var fuerza := minf(.45,.30/maxf(.01,curva.get_angle()))*_peso_trabajo
+			_orientar_muneca(id,Basis(Quaternion.IDENTITY.slerp(curva,fuerza))*falange.basis)
+
+func _equipo_de_guardia(id: String,hueso: String,nombre: String) -> Node3D:
+	if esqueleto == null or not _huesos.has(hueso):
+		return null
+	var enlace := BoneAttachment3D.new()
+	enlace.name = nombre
+	enlace.bone_name = hueso
+	esqueleto.add_child(enlace)
+	var catalogo: Resource = load("res://objetos/modelos/armas/catalogo_meshy.tres")
+	catalogo.instanciar(id,enlace)
+	return enlace.get_node("ModeloMeshy") as Node3D
+
+func _posar_guardia() -> void:
+	if not is_instance_valid(_lanza_de_guardia) or not is_instance_valid(_escudo_de_guardia):
+		return
+	var frente := -global_basis.z.normalized()
+	var derecha := (_posicion_hueso("BrazoDerecho")-_posicion_hueso("BrazoIzquierdo")).normalized()
+	var mano := _posar_brazo_de_guardia("Derecho",frente,derecha*.16)
+	var apoyo := _posar_brazo_de_guardia("Izquierdo",(frente+derecha*.42+Vector3.UP*.30).normalized(),-derecha*.28)
+	var base := Basis.looking_at(frente,Vector3.UP)
+	var empunadura := mano.origin+mano.basis.y.normalized()*.064+derecha*.022
+	_lanza_de_guardia.transform = mano.affine_inverse()*Transform3D(base.scaled(Vector3.ONE*.94),empunadura)
+	var codo := _posicion_hueso("AntebrazoIzquierdo")
+	var borde := (codo.lerp(apoyo.origin,.63)+frente*.13)
+	var brazo: int = _huesos["AntebrazoIzquierdo"]
+	var pose_brazo := esqueleto.global_transform*esqueleto.get_bone_global_pose(brazo)
+	_escudo_de_guardia.transform = pose_brazo.affine_inverse()*Transform3D(base.scaled(Vector3.ONE*.86),borde)
+
+func _posar_brazo_de_guardia(lado: String,orientacion: Vector3,salida: Vector3) -> Transform3D:
+	var brazo: int = _huesos["Brazo"+lado]
+	var antebrazo: int = _huesos["Antebrazo"+lado]
+	var mano: int = _huesos["Mano"+lado]
+	var origen := _posicion_hueso("Brazo"+lado)
+	var largo_brazo := esqueleto.to_global(_reposos[brazo].origin).distance_to(esqueleto.to_global(_reposos[antebrazo].origin))
+	var largo_antebrazo := esqueleto.to_global(_reposos[antebrazo].origin).distance_to(esqueleto.to_global(_reposos[mano].origin))
+	var caida := (Vector3.DOWN+salida).slide(orientacion).normalized()
+	var objetivo := origen+caida*largo_brazo+orientacion*largo_antebrazo
+	IKDeDosHuesos.resolver(esqueleto,_reposos,brazo,antebrazo,mano,objetivo,caida,true)
+	var pose := esqueleto.global_transform*esqueleto.get_bone_global_pose(mano)
+	var dedos := pose.basis.y.normalized()
+	_orientar_muneca(mano,Basis(Quaternion(dedos,orientacion))*pose.basis)
+	return esqueleto.global_transform*esqueleto.get_bone_global_pose(mano)
 
 func _posicion_hueso(nombre: String) -> Vector3:
 	return esqueleto.to_global(esqueleto.get_bone_global_pose(_huesos[nombre]).origin)
