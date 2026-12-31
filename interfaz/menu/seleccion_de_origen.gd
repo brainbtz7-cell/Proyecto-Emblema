@@ -6,13 +6,15 @@ signal volver
 const TEXTO_KHARZUN := """Sos un orgulloso Klaimyr de Kharzun, una ciudad donde el combate y el respeto por la jerarquía son parte de la vida. Hoy te espera la última prueba para ganarte un lugar entre los defensores de tu pueblo. Lo que ocurra después te exigirá más de lo que te enseñaron.
 
 ¡Levántate, joven kharzuniano, y anda!"""
+const RETRATO_ORIGEN := preload("res://interfaz/menu/retrato_de_origen.gd")
 
 var opciones: OptionButton
 var aceptar: Button
 var descripcion_kharzun := ""
 var _contenido: BoxContainer
 var _descripcion: Label
-var _retrato: RetratoDeEquipo
+var _retrato: RETRATO_ORIGEN
+var _muestra: VBoxContainer
 
 
 func _ready() -> void:
@@ -41,12 +43,19 @@ func _ready() -> void:
 	_descripcion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	textos.add_child(_descripcion)
 
-	_retrato = RetratoDeEquipo.new()
+	_muestra = VBoxContainer.new()
+	_muestra.add_theme_constant_override("separation", 2)
+	_muestra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_contenido.add_child(_muestra)
+	_retrato = RETRATO_ORIGEN.new()
 	_retrato.name = "PersonajeEnReposo"
-	_retrato.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_contenido.add_child(_retrato)
-	_retrato.custom_minimum_size = Vector2(250, 275)
-	_retrato.stretch_shrink = 1
+	_muestra.add_child(_retrato)
+	_retrato.custom_minimum_size = Vector2(220, 340)
+	var ayuda := Label.new()
+	ayuda.text = "Arrastrá para girar"
+	ayuda.theme_type_variation = &"Secundario"
+	ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_muestra.add_child(ayuda)
 
 	var acciones := HBoxContainer.new()
 	acciones.add_theme_constant_override("separation", 24)
@@ -69,6 +78,7 @@ func _ready() -> void:
 
 func adaptar(ancho: float) -> void:
 	_contenido.vertical = ancho < 690
+	_retrato.custom_minimum_size.y = clampf(ancho*.52,220.0,290.0) if _contenido.vertical else 340.0
 
 
 func reiniciar() -> void:
@@ -76,9 +86,8 @@ func reiniciar() -> void:
 	opciones.text = "Elegí un origen"
 	aceptar.disabled = true
 	_descripcion.text = ""
-	_retrato.hide()
-	if is_instance_valid(_retrato.modelo):
-		_retrato.modelo.process_mode = Node.PROCESS_MODE_DISABLED
+	_muestra.hide()
+	_retrato.reiniciar_modelo()
 
 
 func mostrar_eleccion() -> void:
@@ -90,18 +99,10 @@ func mostrar_eleccion() -> void:
 
 func _seleccionar(_indice: int) -> void:
 	_descripcion.text = descripcion_kharzun if not descripcion_kharzun.is_empty() else TEXTO_KHARZUN
-	if not is_instance_valid(_retrato.modelo):
-		var escena: PackedScene = load("res://jugador/modelos/portavoz_meshy.tscn")
-		_retrato.modelo = escena.instantiate()
-		_retrato.vista.add_child(_retrato.modelo)
-		_retrato.modelo.animar(0.0, Vector3.ZERO, 1.0, true, Vector3.FORWARD)
-	_retrato.modelo.process_mode = Node.PROCESS_MODE_INHERIT
-	_retrato.show()
-	_retrato._encuadrar.call_deferred()
+	_muestra.show()
+	_retrato.mostrar_modelo()
 	aceptar.disabled = false
 
 
 func ocultar_eleccion() -> void:
-	if is_instance_valid(_retrato.modelo):
-		_retrato.modelo.process_mode = Node.PROCESS_MODE_DISABLED
 	hide()

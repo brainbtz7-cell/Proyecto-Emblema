@@ -1,5 +1,7 @@
 # Estado del frente Godot
 
+**Visor Klaimyr actualizado en la copia aislada.** Retrato mayor, giro con el ratón y tres reposos alternados cada cinco segundos. Se comprobaron 24 controles del menú sin ventanas.
+
 **Segundo lote de recursos en la copia aislada.** Algas, tierras, mobiliario, seis habitantes, martillo del Forjador y cofre articulado. Pasaron 422 comprobaciones sin ventanas. [Montaje y controles](SEGUNDO_LOTE_KHARZUN_Y_SALBRUMA.md).
 
 **Primer lote de recursos de Kharzun y Salbruma en la copia aislada.** Mobiliario, herramientas de la forja, nueva boca de la cueva, rocas y poción en los cofres. Pasaron 308 controles sin ventanas. La preparación del resto de los modelos y texturas está pendiente. [Detalle](RECURSOS_KHARZUN_Y_SALBRUMA.md).
