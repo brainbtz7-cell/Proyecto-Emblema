@@ -1,5 +1,7 @@
 # Registro local de adaptación
 
+**Visor de Origen incorporado al juego principal.** El Klaimyr ocupa más espacio, gira al arrastrarlo y alterna tres reposos cada cinco segundos. Arranque y 24 controles del menú verificados con perfil temporal.
+
 **Cuatro viñetas y salvación de El Marcado en el juego principal.** El impacto abre las cuatro ilustraciones de avance manual. La última se amplía y funde con el Portavoz en 3D, con los brazos relajados y la postura sostenida durante el empalme. El ascenso continúa con el halo dorado de Aliento hasta el despertar en la posada. Mismo acceso habitual. El lote pasó 23 comprobaciones gráficas y 155 funcionales en la copia aislada. El traslado se comprobó por huellas de archivo, sin ejecutar Godot.
 
 **El Marcado y la salvación en el juego principal.** Tras el remate de espada y las tres viñetas, el Portavoz queda suspendido en 3D en la cueva. La Marca encendida irradia un halo dorado durante el ascenso y luego el juego guarda el despertar en la posada. El acceso habitual y los perfiles se conservan.

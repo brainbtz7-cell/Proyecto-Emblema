@@ -19,6 +19,67 @@ func cuadros(cantidad: int) -> void:
 	for i in cantidad:
 		await physics_frame
 
+func comprobar_visor(menu: Control, origen: VBoxContainer) -> void:
+	var retrato: RetratoDeEquipo = origen._retrato
+	var portavoz := retrato.modelo as FiguraPortavozMeshy
+	var escala := retrato.camara.size
+	verificar(retrato.size.y>=335.0 and escala<2.9,"El modelo ocupa un visor más alto con cámara cercana")
+	verificar(retrato.mouse_filter==Control.MOUSE_FILTER_STOP,"El visor recibe el arrastre del ratón")
+	var zona: ScrollContainer = menu._zona_seleccion
+	verificar(zona.get_global_rect().encloses(origen.aceptar.get_global_rect()),"Continuar queda visible en el diseño de escritorio")
+	var angulo := portavoz.rotation.y
+	var centro := retrato.get_global_rect().get_center()
+	var giro := InputEventMouseMotion.new()
+	giro.relative = Vector2(130,20)
+	giro.button_mask = MOUSE_BUTTON_MASK_LEFT
+	giro.position = centro
+	root.push_input(giro,true)
+	verificar(is_equal_approx(portavoz.rotation.y,angulo),"Mover el ratón sobre el retrato no gira sin pulsar")
+	var boton := InputEventMouseButton.new()
+	boton.button_index = MOUSE_BUTTON_LEFT
+	boton.pressed = true
+	boton.position = centro
+	root.push_input(boton,true)
+	giro.position = centro + giro.relative
+	root.push_input(giro,true)
+	verificar(absf(angle_difference(angulo,portavoz.rotation.y))>1.0 and is_zero_approx(portavoz.rotation.x),
+		"Arrastrar en horizontal gira el cuerpo alrededor de su eje vertical")
+	angulo = portavoz.rotation.y
+	boton.pressed = false
+	boton.position = giro.position
+	root.push_input(boton,true)
+	root.push_input(giro,true)
+	verificar(is_equal_approx(portavoz.rotation.y,angulo) and is_equal_approx(retrato.camara.size,escala),
+		"Soltar el ratón conserva el ángulo y el encuadre")
+
+	retrato.set_process(false)
+	var reposos: Array[StringName] = retrato.get("_reposos_del_visor")
+	var cabeza := portavoz.esqueleto.find_bone("Cabeza")
+	var pose_neutra := portavoz.esqueleto.get_bone_pose_rotation(cabeza)
+	verificar(reposos == [portavoz.perfil.reposo,&"Idle_MirarAlrededor",&"Idle_RelajarHombros"],
+		"El visor alterna solo las tres animaciones de reposo")
+	retrato._process(5.0-float(retrato.get("_tiempo_del_idle"))-.02)
+	verificar(portavoz.animador.current_animation==reposos[0],"Conserva el reposo inicial hasta los cinco segundos")
+	retrato._process(.04)
+	verificar(portavoz.animador.current_animation==reposos[1],"Tras cinco segundos mira alrededor")
+	retrato._process(1.10)
+	verificar(pose_neutra.angle_to(portavoz.esqueleto.get_bone_pose_rotation(cabeza))>.14,
+		"La primera variante mueve efectivamente la cabeza")
+	retrato._process(3.90)
+	verificar(portavoz.animador.current_animation==reposos[2],"Cinco segundos después relaja los hombros")
+	retrato._process(5.0)
+	verificar(portavoz.animador.current_animation==reposos[0] and is_equal_approx(portavoz.rotation.y,angulo),
+		"Repite los reposos y conserva el giro elegido")
+	var medidas := menu.size
+	menu.size = Vector2(640,480)
+	menu._acomodar_menu()
+	await cuadros(5)
+	verificar(origen._contenido.vertical and retrato.custom_minimum_size.y<=290.0,
+		"La vista se apila y se adapta en pantallas angostas")
+	menu.size = medidas
+	menu._acomodar_menu()
+	retrato.set_process(true)
+
 
 func correr() -> void:
 	var guardado := root.get_node("Guardado")
@@ -47,9 +108,11 @@ func correr() -> void:
 		" tiempo=", modelo.animador.current_animation_position, " suelo=", modelo._en_suelo)
 	verificar(is_instance_valid(modelo) and modelo.animador.is_playing() and modelo.animador.current_animation == modelo.perfil.reposo and modelo.animador.current_animation_position > 0.0,
 		"El Portavoz usa el clip de reposo en la vista previa")
+	await comprobar_visor(menu,origen)
 	origen.aceptar.pressed.emit()
 	verificar(menu._origen_elegido == "kharzun" and menu._seleccion.visible and not origen.visible,
 		"Elegir Kharzun abre el selector de clases")
+	verificar(not origen._retrato.is_processing(),"El reloj de reposo se pausa al salir de Origen")
 	var clase: VBoxContainer = menu._seleccion
 	clase.clases.select(3)
 	clase.clases.item_selected.emit(3)
@@ -62,6 +125,7 @@ func correr() -> void:
 	menu._volver_a_clase()
 	menu._volver_a_origen()
 	verificar(origen.visible and origen.opciones.selected == 0, "Volver a Origen conserva la selección")
+	verificar(origen._retrato.modelo==modelo and origen._retrato.is_processing(),"Volver conserva el modelo y reanuda sus reposos")
 	verificar(menu._fondo_cueva.titulo.material == null and is_equal_approx(menu.get_node("BrilloDePortada").material.get_shader_parameter("brillo"), 1.1),
 		"Logo en primer plano y brillo global del 10 por ciento")
 	var tecla_a := InputEventKey.new()
